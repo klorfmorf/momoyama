@@ -149,27 +149,38 @@ WRONG_ROM = "The build needs the US version of the game, in big-endian order (.z
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Write build.ninja, the build file for ninja.", formatter_class=argparse.RawDescriptionHelpFormatter
+        usage="%(prog)s [options]",
+        description="Set up the build. When it is done, run ninja to build the game.",
+        add_help=False,
     )
-    parser.add_argument(
+
+    options = parser.add_argument_group("options")
+    options.add_argument("-h", "--help", action="help", help="Show this help message.")
+    options.add_argument(
         "--profiler",
         action="store_true",
-        help="show the developers' CPU and RCP load bars in the game (src/sys/profiler.c); builds mnsg.boot.z64",
+        help="Show how busy the CPU and RCP are while you play. The ROM to run is mnsg.boot.z64.",
     )
-    parser.add_argument(
-        "--cross", help=f"prefix of the MIPS binutils (default: the first of {', '.join(CROSS_PREFIXES)})"
-    )
-    parser.add_argument(
-        "--host-cc",
-        default=os.environ.get("HOST_CC", "gcc"),
-        help="C compiler for this computer (default: $HOST_CC or gcc)",
-    )
-    parser.add_argument(
+    options.add_argument(
         "--no-check",
         action="store_true",
-        help="do not check the syntax with the host compiler; ninja then does not notice changes to headers",
+        help="Turn off the syntax check. Ninja will no longer notice when you change a header.",
     )
-    parser.add_argument("--ido", type=Path, help="cc of an IDO 5.3 to use in place of the one that is downloaded")
+
+    tools = parser.add_argument_group("tools", "You only need these if the build cannot find the right tool.")
+    tools.add_argument("--cross", metavar="PREFIX", help="The prefix of your MIPS binutils, such as mips-linux-gnu-.")
+    tools.add_argument(
+        "--host-cc",
+        metavar="COMPILER",
+        default=os.environ.get("HOST_CC", "gcc"),
+        help="The C compiler for your own computer. This is normally gcc.",
+    )
+    tools.add_argument(
+        "--ido",
+        type=Path,
+        metavar="PATH",
+        help="The path to cc from your own copy of IDO 5.3. Without it, the build downloads IDO for you.",
+    )
     return parser.parse_args()
 
 
