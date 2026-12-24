@@ -14,8 +14,6 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 #### 2. Install MIPS Binutils and a Host C Compiler
 
-The host C compiler checks the syntax, finds the headers each file uses, and builds the SDK's tools for samples (`vadpcm_enc` and `tabledesign`). The build downloads IDO 5.3, the original compiler, by itself.
-
 **Debian / Ubuntu:**
 
 ```bash
@@ -53,7 +51,7 @@ sudo pacman -S base-devel
    uv run ninja
    ```
 
-   This splits the ROM into `asm/`, `bin/` and `data/`, builds `build/usa/mnsg.z64` and compares its SHA-1 checksum. That ROM has all its files decompressed; `uv run ninja compressed` makes the one that was sold.
+   This splits the ROM into `asm/`, `bin/` and `data/`, builds `build/usa/mnsg.z64` and compares its SHA-1 checksum. The built ROM has all its files decompressed. If you run `uv run ninja compressed` it will build a ROM identical to the retail release.
 
 ### Commands
 
@@ -61,32 +59,9 @@ sudo pacman -S base-devel
 | --- | --- |
 | `uv run ninja` | Build the ROM and verify its SHA-1 checksum. If you changed the game, the check fails, but you can still run `build/usa/mnsg.z64`. |
 | `uv run ninja compressed` | Also compress it to `build/usa/mnsg.compressed.z64`, which is identical to the retail ROM. |
-| `uv run ninja build/usa/src/sys/anime.c.o` | Build a single object file. |
-| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. `uv run ninja` does it too. |
+| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. |
 | `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools and split files as well). |
 
-The files in `data/` can be edited: scripts, textures, models, animations, music and the objects of the stages. A split keeps those that were changed. To get the original of a file back, delete it and run `uv run ninja`.
-
-## Development
-
-### Comparing code
-
-When a change to the code makes the ROM differ, [`asm-differ`](https://github.com/simonlindholm/asm-differ) shows what changed in a function. It needs a copy of a matching build:
-
-```bash
-uv run ninja && mkdir -p expected/build && cp -r build/usa expected/build/
-uv run ninja asm-differ
-uv run --group diff python build/tools/asm-differ-*/diff.py -mwo FUNCTION
-```
-
-### Build scripts
-
-`configure.py` writes `build.ninja`. What the build runs is in `tools/build/`, and what extracts and compiles the files in `data/` is in `tools/assets/`, with a folder for each format. `tools/splat_ext/` connects these to [splat](https://github.com/ethteck/splat). To check changes to them:
-
-```bash
-uv run --group dev pytest
-uv run --group dev ruff check
-uv run --group dev mypy
-```
+The files in `data/` can be edited: scripts, textures, models, animations, music and the objects of the stages. Re-splitting keeps those that were changed. To get the original of a file back, delete it and run `uv run ninja`.
 
 To rename a file of the game everywhere, run `uv run python -m tools.rename_file OLD NEW`. It lists the changes; `--write` makes them.
