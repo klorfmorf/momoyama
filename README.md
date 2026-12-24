@@ -62,6 +62,6 @@ sudo pacman -S base-devel
 | `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. |
 | `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools and split files as well). |
 
-The files in `data/` can be edited, it contains scripts, textures, models, animations, music and the objects of the stages. Re-splitting keeps those that were changed. To get the original of a file back, delete it and run `uv run ninja`.
+The files in `data/` can be edited, it contains scripts, textures, models, animations, music and the objects of the stages. Splitting again does not overwrite your changes. To get the original file back, delete it and run `uv run ninja`.
 
 To rename a file of the game everywhere, run `uv run python -m tools.rename_file OLD NEW`.
