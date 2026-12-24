@@ -1,0 +1,15 @@
+// Wave 1225 (0x4C9)
+g_bomber_enemy3_kijiguruma_anim = 0x08000064; // type:anim
+g_bomber_enemy3_nagasibina_dl = 0x08001570; // type:dl
+g_bomber_enemy3_kabuki_head_dl = 0x08001FC0; // type:dl
+g_bomber_enemy3_nagasibina_jet_dl = 0x08002310; // type:dl
+g_bomber_enemy3_tex_1 = 0x080023B0; // type:tex pic:bomberenemy3_01_Rtex
+g_bomber_enemy3_tex_2 = 0x080033B0; // type:tex pic:bomberenemy3_02_Rtex
+g_bomber_enemy3_tex_3 = 0x080043B0; // type:tex pic:bomberenemy3_03_Rtex
+g_bomber_enemy3_tex_4 = 0x080053B0; // type:tex pic:bomberenemy3_04_Rtex
+g_bomber_enemy3_tex_5 = 0x080063B0; // type:tex pic:bomberenemy3_05_Rtex
+g_bomber_enemy3_tex_6 = 0x080073B0; // type:tex pic:bomberenemy3_06_Rtex
+g_bomber_enemy3_tex_7 = 0x080083B0; // type:tex pic:I8_bomberenemy3_07_Rtex
+g_bomber_enemy3_tex_8 = 0x08008BB0; // type:tex pic:bomberenemy3_08_Rtex
+g_bomber_enemy3_tex_9 = 0x08009BB0; // type:tex pic:bomberenemy3_09_Rtex
+g_bomber_enemy3_tex_10 = 0x0800ABB0; // type:tex pic:bomberenemy3_10_Rtex

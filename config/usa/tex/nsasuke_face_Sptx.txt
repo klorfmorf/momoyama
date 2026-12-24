@@ -1,0 +1,13 @@
+sasuke_face01_Stex = 0x0; // raw:32x64
+sasuke_face02_Stex = 0x1000; // raw:32x64
+sasuke_face03_Stex = 0x2000; // raw:32x64
+sasuke_face04_Stex = 0x3000; // raw:32x64
+sasuke_face05_Stex = 0x4000; // raw:32x64
+sasuke_face06_Stex = 0x5000; // raw:32x64
+sasuke_face07_Stex = 0x6000; // raw:32x64
+sasuke_face08_Stex = 0x7000; // raw:32x64
+sasuke_face09_Stex = 0x8000; // raw:32x64
+sasuke_face10_Stex = 0x9000; // raw:32x64
+sasuke_face11_Stex = 0xA000; // raw:32x64
+sasuke_face12_Stex = 0xB000; // raw:32x64
+sasuke_face13_Stex = 0xC000; // raw:32x64

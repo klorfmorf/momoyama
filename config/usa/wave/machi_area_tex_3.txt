@@ -1,0 +1,6 @@
+// Wave 207 (0xCF)
+g_machi_area_tex_3_1 = 0x09000000; // type:tex pic:machi_area3_01_Mtex
+g_machi_area_tex_3_2 = 0x09001000; // type:tex pic:machi_area3_02_Mtex
+g_machi_area_tex_3_3 = 0x09002000; // type:tex pic:machi_area3_03_Mtex
+g_machi_area_tex_3_4 = 0x09003000; // type:tex pic:machi_area3_04_Mtex
+g_machi_area_tex_3_5 = 0x09004000; // type:tex pic:machi_area3_05_Mtex

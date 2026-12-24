@@ -1,108 +1,88 @@
-#include "sys/pic.h"
-#include "macros.h"
-#include "segments.h"
-#include "unk.h"
-#include "sys/sys.h"
-#define NO_PROTO_bitRead
-#include "sys/bit.h"
-#include "sys/amem.h"
+/*
+ * Author: Noriyuki Gonda (likely)
+ */
 
-void *picDecode8(unsigned char *arg0, void *buf, Pic *pic);
-void *picDecode4(unsigned char *arg0, void *buf, Pic *pic);
-void picReadPalette(int n, Pic *pic);
-void picReadHeader(Pic *pic);
-void picExpand16(Pic *pic);
-void picExpandChain16(Pic *pic, int x, int y, int c);
-void picExpand8(Pic *pic);
-void picExpand4(Pic *pic);
-int picReadLenIndexed(Pic *pic);
-void picExpandChain8(Pic *pic, int x, int y, int c);
-void picExpandChain4(Pic *pic, int x, int y, int c);
-int picReadLen(void);
-int picReadColor(Pic *pic);
-void picColorCacheInit(void);
-int picNewColor(Pic *pic, int c);
-int picGetColor(Pic *pic, int idx);
-int picPoint(int x, int y);
-void picPset(Pic *pic, int x, int y, int c);
-void picPset8(int x, int y, int c);
-int picPoint4(int x, int y);
-void picPset4(int x, int y, int c);
-int picParseHex(unsigned char *s);
-void picClearTransparent(Pic *pic);
-void picFlagSet(unsigned char *bits, int i);
-void picFlagClear(unsigned char *bits, int i);
-int picFlagTest(unsigned char *bits, int i);
+#include "sys/pic.h"
+#include "memory_map.h"
+#include "segments.h"
+#include "sys/amem.h"
+#include "sys/bit_reader.h"
+#include "sys/sys.h"
+#include "data/files/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-WaveReq D_8006ADD0 = {
-    FILE_1 | WAVE_REQ_LAST,
-    D_80301000,
+FileReq g_ascii_req = {
+    FILE_ASCII | FILE_REQ_LAST,
+    g_ascii_buffer,
 };
 
-WaveReq D_8006ADD8 = {
-    FILE_3 | WAVE_REQ_LAST,
-    D_80304000,
+FileReq g_sprite_req = {
+    FILE_SPRITE | FILE_REQ_LAST,
+    g_wave_uty_buffer,
 };
 
 // <<<<< bss >>>>>
-int             s_pic_bit_len;
-int             s_pic_width;
-int             s_pic_height;
-int             s_pic_transparent;
-unsigned char  *s_pic_buff_ptr;
-unsigned char   s_pic_bit_buff;
-ColorCacheEntry s_pic_color_cache[128];
-int             s_pic_color_cache_top;
-unsigned short *s_pic_image16;
-unsigned char  *s_pic_image_indexed;
-unsigned char  *s_pic_chain_flags;
+static int             bit_len;
+static int             pic_width;
+static int             pic_height;
+static int             transparent;
+static unsigned char  *buff_ptr;
+static unsigned char   bit_buff;
+static ColorCacheEntry color_cache[128];
+static int             color_cache_top;
+static unsigned short *img16;
+static unsigned char  *img_indexed;
+static unsigned char  *chain_flags;
 
 // clang-format on
 
-Pic *picOpen(unsigned char *data, Pic *pic)
+Pic *pic_open(unsigned char *data, Pic *pic)
 {
-    bitInit(data);
+    bit_reader_init(data);
     pic->data = data;
-    s_pic_bit_len = 8;
-    s_pic_buff_ptr = pic->data;
-    s_pic_bit_buff = *s_pic_buff_ptr;
-    picColorCacheInit();
-    picReadHeader(pic);
+    bit_len = 8;
+    buff_ptr = pic->data;
+    bit_buff = *buff_ptr;
+    pic_init_color_cache();
+    pic_read_header(pic);
 
     return pic;
 }
 
-Pic *picDecode(unsigned char *arg0, void *buf, Pic *pic)
+Pic *picDecode(unsigned char *src, void *buf, Pic *pic)
 {
     int size;
     int i;
 
-    picColorCacheInit();
+    pic_init_color_cache();
 
     switch (pic->bits) {
         case 15:
         case 16:
-            pic->image = s_pic_image16 = buf;
+            pic->image = img16 = buf;
             size = pic->width * pic->height;
 
             for (i = 0; i < size; i++) {
-                s_pic_image16[i] = 0;
+                img16[i] = 0;
             }
-            picExpand16(pic);
+
+            pic_expand_16bit(pic);
 
             if (pic->bits == 15 && pic->transparent != PIC_NO_COLOR) {
-                picClearTransparent(pic);
+                pic_clear_transparent(pic);
             }
             break;
+
         case 8:
-            picDecode8(arg0, buf, pic);
+            pic_decode_8bit(src, buf, pic);
             break;
+
         case 4:
-            picDecode4(arg0, buf, pic);
+            pic_decode_4bit(src, buf, pic);
             break;
+
         default:
             PRINTF(("picDecode: unknown format\n"));
             break;
@@ -111,7 +91,7 @@ Pic *picDecode(unsigned char *arg0, void *buf, Pic *pic)
     return pic;
 }
 
-void *picDecode8(unsigned char *arg0, void *buf, Pic *pic)
+void *pic_decode_8bit(unsigned char *src, void *buf, Pic *pic)
 {
     int size;
     int i;
@@ -119,23 +99,22 @@ void *picDecode8(unsigned char *arg0, void *buf, Pic *pic)
     int c;
 
     allocated = FALSE;
-    s_pic_image_indexed = buf;
+    img_indexed = buf;
     pic->image = buf;
 
-    if (pic->type == PIC_TYPE_PALETTE) {
+    if (pic->type == PIC_TYPE_PAL) {
         pic->palette = (unsigned short *)(((int)pic->image + pic->width * pic->height + 7) & ~7);
-        picReadPalette(256, pic);
+        pic_read_pal(256, pic);
     }
-    size = pic->width * pic->height;
-    s_pic_chain_flags = amemAlloc(g_sys->memory_blocks, size / 8 + 1);
 
-    if (s_pic_chain_flags == NULL) {
+    size = pic->width * pic->height;
+    chain_flags = amem_alloc(g_sys->memory_blocks, size / 8 + 1);
+
+    if (chain_flags == NULL) {
         if (g_sys->disable_graphics_tasks) {
             PRINTF(("PIC: warning: use frame buffer\n"));
-            s_pic_chain_flags =
-                (unsigned char *)g_frame_buffers[(g_sys->current_frame_buffer == 2)
-                                                     ? 0
-                                                     : g_sys->current_frame_buffer + 1];
+            chain_flags = (unsigned char *)
+                g_frame_buffers[(g_sys->cur_frame_buf == 2) ? 0 : g_sys->cur_frame_buf + 1];
         } else {
             PRINTF(("PIC: fatal: no memory\n"));
 
@@ -146,26 +125,28 @@ void *picDecode8(unsigned char *arg0, void *buf, Pic *pic)
     }
 
     for (i = 0; i < size; i++) {
-        s_pic_image_indexed[i] = 0;
-        picFlagClear(s_pic_chain_flags, i);
+        img_indexed[i] = 0;
+        pic_clear_chain_flag(chain_flags, i);
     }
-    picExpand8(pic);
+
+    pic_expand_8bit(pic);
 
     for (i = 0; i < size; i++) {
-        if (picFlagTest(s_pic_chain_flags, i)) {
-            c = s_pic_image_indexed[i];
+        if (pic_test_chain_flag(chain_flags, i)) {
+            c = img_indexed[i];
         }
-        s_pic_image_indexed[i] = c;
+
+        img_indexed[i] = c;
     }
 
     if (allocated) {
-        amemFree(g_sys->memory_blocks, s_pic_chain_flags);
+        amem_free(g_sys->memory_blocks, chain_flags);
     }
 
     return buf;
 }
 
-void *picDecode4(unsigned char *arg0, void *buf, Pic *pic)
+void *pic_decode_4bit(unsigned char *src, void *buf, Pic *pic)
 {
     int width;
     int size;
@@ -178,22 +159,21 @@ void *picDecode4(unsigned char *arg0, void *buf, Pic *pic)
 
     width = (pic->width + 1) & ~1;
     size = pic->height * width;
-    pic->image = s_pic_image_indexed = buf;
+    pic->image = img_indexed = buf;
 
-    if (pic->type == PIC_TYPE_PALETTE) {
+    if (pic->type == PIC_TYPE_PAL) {
         pic->palette =
             (unsigned short *)(((unsigned int)pic->image + (size / 2 + (size & 1)) + 7) & ~7);
-        picReadPalette(16, pic);
+        pic_read_pal(16, pic);
     }
-    s_pic_chain_flags = amemAlloc(g_sys->memory_blocks, size / 8 + 1);
 
-    if (s_pic_chain_flags == NULL) {
+    chain_flags = amem_alloc(g_sys->memory_blocks, size / 8 + 1);
+
+    if (chain_flags == NULL) {
         if (g_sys->disable_graphics_tasks) {
             PRINTF(("PIC: warning: use frame buffer\n"));
-            s_pic_chain_flags =
-                (unsigned char *)g_frame_buffers[(g_sys->current_frame_buffer == 2)
-                                                     ? 0
-                                                     : g_sys->current_frame_buffer + 1];
+            chain_flags = (unsigned char *)
+                g_frame_buffers[(g_sys->cur_frame_buf == 2) ? 0 : g_sys->cur_frame_buf + 1];
         } else {
             PRINTF(("PIC: fatal: no memory\n"));
 
@@ -204,28 +184,28 @@ void *picDecode4(unsigned char *arg0, void *buf, Pic *pic)
     }
 
     for (i = 0; i < size / 8 + 1; i++) {
-        s_pic_chain_flags[i] = 0;
+        chain_flags[i] = 0;
     }
+
     i = 0;
-    picExpand4(pic);
+    pic_expand_4bit(pic);
 
     for (y = 0; y < pic->height; y++) {
         for (x = 0; x < width; x++) {
-            if (picFlagTest(s_pic_chain_flags, i++)) {
-                c = picPoint4(x, y);
+            if (pic_test_chain_flag(chain_flags, i++)) {
+                c = pic_pget4(x, y);
             }
-            picPset4(x, y, c);
+
+            pic_pset4(x, y, c);
         }
     }
 
     if (allocated) {
-        amemFree(g_sys->memory_blocks, s_pic_chain_flags);
+        amem_free(g_sys->memory_blocks, chain_flags);
     }
 }
 
-int bitRead(unsigned int n);
-
-void picReadPalette(int n, Pic *pic)
+void pic_read_pal(int n, Pic *pic)
 {
     int i;
     int r;
@@ -233,15 +213,16 @@ void picReadPalette(int n, Pic *pic)
     int b;
 
     for (i = 0; i < n; i++) {
-        g = bitRead(5);
-        r = bitRead(5);
-        b = bitRead(5);
+        g = bit_reader_get(5);
+        r = bit_reader_get(5);
+        b = bit_reader_get(5);
 
-        if (bitRead(1)) {
+        if (bit_reader_get(1)) {
             g = 1;
             b = 1;
             r = 1;
         }
+
         pic->palette[i] = (r << 11) | (g << 6) | (b << 1) | 1;
 
         if (pic->transparent != PIC_NO_COLOR && pic->transparent == (pic->palette[i] & 0xFFFE)) {
@@ -250,62 +231,64 @@ void picReadPalette(int n, Pic *pic)
     }
 }
 
-void picReadHeader(Pic *pic)
+void pic_read_header(Pic *pic)
 {
     unsigned char hex[4];
     int mode;
     int c;
 
-    bitRead(8);
-    bitRead(8);
-    bitRead(8);
-    s_pic_transparent = PIC_NO_COLOR;
-    c = (unsigned char)bitRead(8);
+    bit_reader_get(8);
+    bit_reader_get(8);
+    bit_reader_get(8);
+    transparent = PIC_NO_COLOR;
+    c = (unsigned char)bit_reader_get(8);
     hex[0] = c;
 
     if (c != 0x1A) {
-        hex[1] = bitRead(8);
-        hex[2] = bitRead(8);
-        hex[3] = bitRead(8);
-        s_pic_transparent = picParseHex(hex);
+        hex[1] = bit_reader_get(8);
+        hex[2] = bit_reader_get(8);
+        hex[3] = bit_reader_get(8);
+        transparent = pic_parse_hex(hex);
 
-        while (bitRead(8) != 0x1A) {
+        while (bit_reader_get(8) != 0x1A) {
         }
     }
-    while (bitRead(8) != 0) {
-    }
-    bitRead(8);
-    mode = bitRead(4);
-    bitRead(4);
-    pic->bits = bitRead(16);
-    s_pic_width = bitRead(16);
-    s_pic_height = bitRead(16);
 
-    if (s_pic_height > 512) {
-        s_pic_height = 512;
+    while (bit_reader_get(8) != 0) {
     }
-    pic->width = s_pic_width;
-    pic->height = s_pic_height;
+    bit_reader_get(8);
+    mode = bit_reader_get(4);
+    bit_reader_get(4);
+    pic->bits = bit_reader_get(16);
+    pic_width = bit_reader_get(16);
+    pic_height = bit_reader_get(16);
+
+    if (pic_height > 512) {
+        pic_height = 512;
+    }
+
+    pic->width = pic_width;
+    pic->height = pic_height;
     pic->image = NULL;
     pic->palette = NULL;
-    pic->transparent = s_pic_transparent;
+    pic->transparent = transparent;
 
     if (mode == 4) {
-        pic->type = PIC_TYPE_NO_PALETTE;
-        pic->size = ((s_pic_width + 1) & ~1) * s_pic_height * pic->bits / 8;
+        pic->type = PIC_TYPE_NO_PAL;
+        pic->size = ((pic_width + 1) & ~1) * pic_height * pic->bits / 8;
     } else if (pic->bits == 15 || pic->bits == 16) {
         pic->type = PIC_TYPE_DIRECT;
-        pic->size = s_pic_width * s_pic_height * 2;
+        pic->size = pic_width * pic_height * 2;
     } else {
-        pic->type = PIC_TYPE_PALETTE;
+        pic->type = PIC_TYPE_PAL;
         // clang-format off
-        pic->size = ((s_pic_width * s_pic_height * pic->bits) / 8 + (s_pic_width * s_pic_height & 1) * 2 +
+        pic->size = ((pic_width * pic_height * pic->bits) / 8 + (pic_width * pic_height & 1) * 2 +
                      (pic->bits == 4) * 32 + (pic->bits == 8) * 512 + 7) & ~7;
         // clang-format on
     }
 }
 
-void picExpand16(Pic *pic)
+void pic_expand_16bit(Pic *pic)
 {
     int x = -1;
     int y = 0;
@@ -314,175 +297,183 @@ void picExpand16(Pic *pic)
     int a;
 
     for (;;) {
-        l = picReadLen();
+        l = pic_read_len();
 
         while (--l) {
-            if (++x == s_pic_width) {
+            if (++x == pic_width) {
                 x = 0;
 
-                if (++y == s_pic_height) {
+                if (++y == pic_height) {
                     return;
                 }
             }
 
-            if ((a = picPoint(x, y)) != 0) {
+            if ((a = pic_pget(x, y)) != 0) {
                 if (pic->bits == 16) {
                     c = a;
                 } else {
                     c = a & 0xFFFE;
                 }
             }
-            picPset(pic, x, y, c);
+
+            pic_pset(pic, x, y, c);
         }
 
-        if (++x == s_pic_width) {
+        if (++x == pic_width) {
             x = 0;
 
-            if (++y == s_pic_height) {
+            if (++y == pic_height) {
                 return;
             }
         }
-        c = picReadColor(pic);
-        picPset(pic, x, y, c);
 
-        if (bitRead(1)) {
-            picExpandChain16(pic, x, y, c);
+        c = pic_read_color(pic);
+        pic_pset(pic, x, y, c);
+
+        if (bit_reader_get(1)) {
+            pic_expand_chain_16bit(pic, x, y, c);
         }
     }
 }
 
-void picExpandChain16(Pic *pic, int x, int y, int c)
+void pic_expand_chain_16bit(Pic *pic, int x, int y, int c)
 {
     int in_range = TRUE;
 
     for (;;) {
-        switch (bitRead(2)) {
+        switch (bit_reader_get(2)) {
             case 0:
-                if (bitRead(1) == 0) {
+                if (bit_reader_get(1) == 0) {
                     return;
                 }
 
-                if (bitRead(1) == 0) {
+                if (bit_reader_get(1) == 0) {
                     x -= 2;
                 } else {
                     x += 2;
                 }
                 break;
+
             case 1:
                 x--;
                 break;
+
             case 2:
                 break;
+
             case 3:
                 x++;
                 break;
         }
 
-        if (x >= s_pic_width) {
+        if (x >= pic_width) {
             return;
         }
 
-        if (++y >= s_pic_height) {
+        if (++y >= pic_height) {
             in_range = FALSE;
         }
 
         if (in_range) {
-            picPset(pic, x, y, c);
+            pic_pset(pic, x, y, c);
         }
     }
 }
 
-void picExpand8(Pic *pic)
+void pic_expand_8bit(Pic *pic)
 {
     int i;
     int x;
     int y;
 
-    picPset8(0, 0, 0);
+    pic_pset8(0, 0, 0);
     i = -1;
 
     while (i < pic->width * pic->height) {
-        i += picReadLenIndexed(pic);
+        i += pic_read_len_indexed(pic);
 
         if (i < pic->width * pic->height) {
             x = i % pic->width;
             y = i / pic->width;
-            picExpandChain8(pic, x, y, bitRead(pic->bits));
+            pic_expand_chain_8bit(pic, x, y, bit_reader_get(pic->bits));
         }
     }
 }
 
-void picExpand4(Pic *pic)
+void pic_expand_4bit(Pic *pic)
 {
     int i;
     int x;
     int y;
 
-    picPset4(0, 0, 0);
+    pic_pset4(0, 0, 0);
     i = -1;
 
     while (i < pic->width * pic->height) {
-        i += picReadLenIndexed(pic);
+        i += pic_read_len_indexed(pic);
 
         if (i < pic->width * pic->height) {
             x = i % pic->width;
             y = i / pic->width;
-            picExpandChain4(pic, x, y, bitRead(pic->bits));
+            pic_expand_chain_4bit(pic, x, y, bit_reader_get(pic->bits));
         }
     }
 }
 
-int picReadLenIndexed(Pic *pic)
+int pic_read_len_indexed(Pic *pic)
 {
     int base;
     int n;
 
     // clang-format off
-    base = 2; n = 1; while (bitRead(1) == 1) {
+    base = 2; n = 1; while (bit_reader_get(1) == 1) {
         // clang-format on
         base *= 2;
         n++;
     }
 
-    return bitRead(n) + base - 1;
+    return bit_reader_get(n) + base - 1;
 }
 
-void picExpandChain8(Pic *pic, int x, int y, int c)
+void pic_expand_chain_8bit(Pic *pic, int x, int y, int c)
 {
     unsigned char done;
 
-    picPset8(x, y, c);
+    pic_pset8(x, y, c);
 
-    if (bitRead(1) == 1) {
+    if (bit_reader_get(1) == 1) {
         done = FALSE;
 
         do {
-            switch (bitRead(2)) {
+            switch (bit_reader_get(2)) {
                 case 1:
                     x--;
                     y++;
-                    picPset8(x, y, c);
+                    pic_pset8(x, y, c);
                     break;
+
                 case 2:
                     y++;
-                    picPset8(x, y, c);
+                    pic_pset8(x, y, c);
                     break;
+
                 case 3:
                     x++;
                     y++;
-                    picPset8(x, y, c);
+                    pic_pset8(x, y, c);
                     break;
+
                 case 0:
-                    if (bitRead(1) == 0) {
+                    if (bit_reader_get(1) == 0) {
                         done = TRUE;
-                    } else if (bitRead(1) == 0) {
+                    } else if (bit_reader_get(1) == 0) {
                         x -= 2;
                         y++;
-                        picPset8(x, y, c);
+                        pic_pset8(x, y, c);
                     } else {
                         x += 2;
                         y++;
-                        picPset8(x, y, c);
+                        pic_pset8(x, y, c);
                     }
                     break;
             }
@@ -490,42 +481,45 @@ void picExpandChain8(Pic *pic, int x, int y, int c)
     }
 }
 
-void picExpandChain4(Pic *pic, int x, int y, int c)
+void pic_expand_chain_4bit(Pic *pic, int x, int y, int c)
 {
     unsigned char done;
 
-    picPset4(x, y, c);
+    pic_pset4(x, y, c);
 
-    if (bitRead(1) == 1) {
+    if (bit_reader_get(1) == 1) {
         done = FALSE;
 
         do {
-            switch (bitRead(2)) {
+            switch (bit_reader_get(2)) {
                 case 1:
                     x--;
                     y++;
-                    picPset4(x, y, c);
+                    pic_pset4(x, y, c);
                     break;
+
                 case 2:
                     y++;
-                    picPset4(x, y, c);
+                    pic_pset4(x, y, c);
                     break;
+
                 case 3:
                     x++;
                     y++;
-                    picPset4(x, y, c);
+                    pic_pset4(x, y, c);
                     break;
+
                 case 0:
-                    if (bitRead(1) == 0) {
+                    if (bit_reader_get(1) == 0) {
                         done = TRUE;
-                    } else if (bitRead(1) == 0) {
+                    } else if (bit_reader_get(1) == 0) {
                         x -= 2;
                         y++;
-                        picPset4(x, y, c);
+                        pic_pset4(x, y, c);
                     } else {
                         x += 2;
                         y++;
-                        picPset4(x, y, c);
+                        pic_pset4(x, y, c);
                     }
                     break;
             }
@@ -533,162 +527,167 @@ void picExpandChain4(Pic *pic, int x, int y, int c)
     }
 }
 
-int picReadLen(void)
+int pic_read_len(void)
 {
     int a = 1;
 
-    while (bitRead(1)) {
+    while (bit_reader_get(1)) {
         a++;
     }
 
-    return bitRead(a) + (1 << a) - 1;
+    return bit_reader_get(a) + (1 << a) - 1;
 }
 
-int picReadColor(Pic *pic)
+int pic_read_color(Pic *pic)
 {
     unsigned int bits = pic->bits;
 
     if (bits == 15 || bits == 16) {
-        if (bitRead(1) == 0) {
-            return picNewColor(pic, bitRead(pic->bits));
+        if (bit_reader_get(1) == 0) {
+            return pic_new_color(pic, bit_reader_get(pic->bits));
         }
-        return picGetColor(pic, bitRead(7));
+
+        return pic_get_color(pic, bit_reader_get(7));
     }
 
-    return bitRead(bits);
+    return bit_reader_get(bits);
 }
 
-void picColorCacheInit(void)
+void pic_init_color_cache(void)
 {
     int i;
 
     for (i = 0; i < 128; i++) {
-        s_pic_color_cache[i].color = 0;
-        s_pic_color_cache[i].prev = i + 1;
-        s_pic_color_cache[i].next = i - 1;
+        color_cache[i].color = 0;
+        color_cache[i].prev = i + 1;
+        color_cache[i].next = i - 1;
     }
-    s_pic_color_cache[127].prev = 0;
-    s_pic_color_cache[0].next = 127;
-    s_pic_color_cache_top = 0;
+
+    color_cache[127].prev = 0;
+    color_cache[0].next = 127;
+    color_cache_top = 0;
 }
 
-int picNewColor(Pic *pic, int c)
+int pic_new_color(Pic *pic, int c)
 {
     if (pic->bits == 15) {
         c = ((c >> 5) & 0x3FF) + ((c & 0x1F) << 10);
-        s_pic_color_cache_top = s_pic_color_cache[s_pic_color_cache_top].prev;
-        s_pic_color_cache[s_pic_color_cache_top].color = c;
+        color_cache_top = color_cache[color_cache_top].prev;
+        color_cache[color_cache_top].color = c;
 
         return c << 1;
     }
+
     c = ((c & 0xFFC0) >> 5) | ((c & 0x3E) << 10) | (c & 1);
-    s_pic_color_cache_top = s_pic_color_cache[s_pic_color_cache_top].prev;
-    s_pic_color_cache[s_pic_color_cache_top].color = c;
+    color_cache_top = color_cache[color_cache_top].prev;
+    color_cache[color_cache_top].color = c;
 
     return c;
 }
 
-int picGetColor(Pic *pic, int idx)
+int pic_get_color(Pic *pic, int idx)
 {
     int c;
 
-    if (s_pic_color_cache_top != idx) {
-        s_pic_color_cache[s_pic_color_cache[idx].prev].next = s_pic_color_cache[idx].next;
-        s_pic_color_cache[s_pic_color_cache[idx].next].prev = s_pic_color_cache[idx].prev;
-        s_pic_color_cache[s_pic_color_cache[s_pic_color_cache_top].prev].next = idx;
-        s_pic_color_cache[idx].prev = s_pic_color_cache[s_pic_color_cache_top].prev;
-        s_pic_color_cache[s_pic_color_cache_top].prev = idx;
-        s_pic_color_cache[idx].next = s_pic_color_cache_top;
-        s_pic_color_cache_top = idx;
+    if (color_cache_top != idx) {
+        color_cache[color_cache[idx].prev].next = color_cache[idx].next;
+        color_cache[color_cache[idx].next].prev = color_cache[idx].prev;
+        color_cache[color_cache[color_cache_top].prev].next = idx;
+        color_cache[idx].prev = color_cache[color_cache_top].prev;
+        color_cache[color_cache_top].prev = idx;
+        color_cache[idx].next = color_cache_top;
+        color_cache_top = idx;
     }
 
     if (pic->bits == 16) {
-        c = s_pic_color_cache[idx].color;
+        c = color_cache[idx].color;
     } else {
-        c = s_pic_color_cache[idx].color * 2;
+        c = color_cache[idx].color * 2;
     }
 
     return c;
 }
 
-int picPoint(int x, int y)
+int pic_pget(int x, int y)
 {
-    unsigned short c = s_pic_image16[s_pic_width * y + x];
+    unsigned short c = img16[pic_width * y + x];
 
     return (((c & 0x3E) >> 1) << 11) | (((c & 0x7C0) >> 6) << 6) | (((c & 0xF800) >> 11) << 1)
          | (c & 1);
 }
 
-void picPset(Pic *pic, int x, int y, int c)
+void pic_pset(Pic *pic, int x, int y, int c)
 {
     int a;
 
-    if (x >= 0 && x < s_pic_width && y >= 0 && y <= s_pic_height) {
+    if (x >= 0 && x < pic_width && y >= 0 && y <= pic_height) {
         a = (pic->bits == 16) ? (c & 1) : 1;
-        s_pic_image16[s_pic_width * y + x] =
+        img16[pic_width * y + x] =
             (((c & 0x3E) >> 1) << 11) | (((c & 0x7C0) >> 6) << 6) | (((c & 0xF800) >> 11) << 1) | a;
     } else {
         PRINTF(("PIC: decode overrun(pset). x=%d, y=%d\n", x, y));
     }
 }
 
-void picReset(int x, int y)
+void pic_reset(int x, int y)
 {
-    if (x >= 0 && x < s_pic_width && y >= 0 && y <= s_pic_height) {
-        s_pic_image16[s_pic_width * y + x] = 0;
+    if (x >= 0 && x < pic_width && y >= 0 && y <= pic_height) {
+        img16[pic_width * y + x] = 0;
     } else {
         PRINTF(("PIC: decode overrun(reset). x=%d, y=%d\n", x, y));
     }
 }
 
-void picUnused(void) {}
+void pic_nop(void) {}
 
-void picPset8(int x, int y, int c)
+void pic_pset8(int x, int y, int c)
 {
-    if (x < 0 || x >= s_pic_width || y < 0 || y > s_pic_height) {
+    if (x < 0 || x >= pic_width || y < 0 || y > pic_height) {
         PRINTF(("PIC: decode overrun(pset8). x=%d, y=%d\n", x, y));
     }
-    s_pic_image_indexed[s_pic_width * y + x] = c;
-    picFlagSet(s_pic_chain_flags, s_pic_width * y + x);
+
+    img_indexed[pic_width * y + x] = c;
+    pic_set_chain_flag(chain_flags, pic_width * y + x);
 }
 
-int picPoint4(int x, int y)
+int pic_pget4(int x, int y)
 {
-    int width = s_pic_width;
+    int width = pic_width;
     int i;
 
     width = (width + 1) & ~1;
     i = width * y + x;
 
     if (i & 1) {
-        return s_pic_image_indexed[i / 2] & 0xF;
+        return img_indexed[i / 2] & 0xF;
     }
 
-    return (s_pic_image_indexed[i / 2] & 0xF0) >> 4;
+    return (img_indexed[i / 2] & 0xF0) >> 4;
 }
 
-void picPset4(int x, int y, int c)
+void pic_pset4(int x, int y, int c)
 {
-    int width = (s_pic_width + 1) & ~1;
+    int width = (pic_width + 1) & ~1;
     int i;
     char color;
 
-    if (x >= 0 && x < s_pic_width && y >= 0 && y <= s_pic_height) {
+    if (x >= 0 && x < pic_width && y >= 0 && y <= pic_height) {
         i = width * y + x;
         color = c;
 
         if (i & 1) {
-            s_pic_image_indexed[i / 2] |= color;
+            img_indexed[i / 2] |= color;
         } else {
-            s_pic_image_indexed[i / 2] |= color << 4;
+            img_indexed[i / 2] |= color << 4;
         }
-        picFlagSet(s_pic_chain_flags, i);
+
+        pic_set_chain_flag(chain_flags, i);
     } else {
         PRINTF(("PIC: decode overrun(pset4). x=%d, y=%d\n", x, y));
     }
 }
 
-int picParseHex(unsigned char *s)
+int pic_parse_hex(unsigned char *s)
 {
     int value = 0;
     int i;
@@ -705,6 +704,7 @@ int picParseHex(unsigned char *s)
         }
 
         return PIC_NO_COLOR;
+
     found:
         s++;
         value += j << shift;
@@ -713,31 +713,31 @@ int picParseHex(unsigned char *s)
     return value;
 }
 
-void picClearTransparent(Pic *pic)
+void pic_clear_transparent(Pic *pic)
 {
     int x;
     int y;
 
     for (y = 0; y < pic->height; y++) {
         for (x = 0; x < pic->width; x++) {
-            if (pic->transparent == (picPoint(x, y) & 0xFFFE)) {
-                picReset(x, y);
+            if (pic->transparent == (pic_pget(x, y) & 0xFFFE)) {
+                pic_reset(x, y);
             }
         }
     }
 }
 
-void picFlagSet(unsigned char *bits, int i)
+void pic_set_chain_flag(unsigned char *bits, int i)
 {
     bits[i >> 3] |= 1 << (i & 7);
 }
 
-void picFlagClear(unsigned char *bits, int i)
+void pic_clear_chain_flag(unsigned char *bits, int i)
 {
     bits[i >> 3] &= ~(1 << (i & 7));
 }
 
-int picFlagTest(unsigned char *bits, int i)
+int pic_test_chain_flag(unsigned char *bits, int i)
 {
     int set;
 

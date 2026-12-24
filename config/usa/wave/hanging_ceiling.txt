@@ -1,0 +1,2 @@
+// Wave 423 (0x1A7)
+g_hanging_ceiling_tex_1 = 0x08000CE0; // type:tex pic:hangingceiling01_Ntex

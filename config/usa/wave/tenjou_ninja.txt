@@ -1,0 +1,4 @@
+// Wave 462 (0x1CE)
+g_tenjou_ninja_tex_1 = 0x08003D70; // type:tex pic:tenjouninja01_Ntex
+g_tenjou_ninja_tex_2 = 0x08004D70; // type:tex pic:tenjouninja02_Ntex
+g_tenjou_ninja_tex_3 = 0x08005D70; // type:tex pic:tenjouninja03_Ntex

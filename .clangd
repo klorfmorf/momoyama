@@ -1,0 +1,23 @@
+# The flags are in compile_flags.txt. This only sets which diagnostics the editor shows:
+# the code has to match what IDO compiled, so it breaks some rules of modern C on purpose.
+CompileFlags:
+  Add:
+    - -Wno-error=incompatible-pointer-types
+    - -Wno-error=incompatible-function-pointer-types
+Diagnostics:
+  UnusedIncludes: None
+  Suppress:
+    - -Wbraced-scalar-init
+    - -Wdeprecated-non-prototype
+    - -Wreturn-type
+    - -Wreturn-mismatch
+  ClangTidy:
+    Remove:
+      - bugprone-integer-division
+      - bugprone-sizeof-expression
+---
+# Pieces of a .c file, which do not compile on their own.
+If:
+  PathMatch: .*\.inc\.c
+Diagnostics:
+  Suppress: "*"

@@ -1,0 +1,12 @@
+yae01_Ytex = 0x0;
+yae02_Ytex = 0x30;
+yae03_Ytex = 0x1D0;
+yae04_Ytex = 0x290;
+yae05_Ytex = 0xC20;
+yae06_Ytex = 0xE90;
+yae07_Ytex = 0x12A0;
+yae08_Ytex = 0x19C0;
+yae09_Ytex = 0x1CA0;
+yae10_Ytex = 0x2270;
+I8_yae11_Ytex = 0x24F0;
+I8_yae12_Ytex = 0x2560;

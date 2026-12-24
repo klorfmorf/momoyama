@@ -1,0 +1,10 @@
+// Wave 1226 (0x4CA)
+g_bomber_prop3_oil_tank_dl = 0x08000850; // type:dl
+g_bomber_prop3_crane_dl = 0x08001580; // type:dl
+g_bomber_prop3_boxes_dl = 0x08001B00; // type:dl
+g_bomber_prop3_tex_1 = 0x08001C00; // type:tex pic:bomberprop3_01_Rtex
+g_bomber_prop3_tex_2 = 0x08002C00; // type:tex pic:bomberprop3_02_Rtex
+g_bomber_prop3_tex_3 = 0x08003C00; // type:tex pic:bomberprop3_03_Rtex
+g_bomber_prop3_tex_4 = 0x08004C00; // type:tex pic:bomberprop3_04_Rtex
+g_bomber_prop3_tex_5 = 0x08005C00; // type:tex pic:bomberprop3_05_Rtex
+g_bomber_prop3_tex_6 = 0x08006C00; // type:tex pic:bomberprop3_06_Rtex

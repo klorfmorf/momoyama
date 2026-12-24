@@ -1,0 +1,21 @@
+// Wave 653 (0x28D)
+g_title_town_tex_1 = 0x0800E8C0; // type:tex pic:C4_titletown01_Ntex
+g_title_town_tex_2 = 0x0800F0E0; // type:tex pic:titletown02_Ntex
+g_title_town_tex_3 = 0x080100E0; // type:tex pic:titletown03_Ntex
+g_title_town_tex_4 = 0x080110E0; // type:tex pic:titletown04_Ntex
+g_title_town_tex_5 = 0x080120E0; // type:tex pic:titletown05_Ntex
+g_title_town_tex_6 = 0x080130E0; // type:tex pic:titletown06_Ntex
+g_title_town_tex_7 = 0x080140E0; // type:tex pic:titletown07_Ntex
+g_title_town_tex_8 = 0x080150E0; // type:tex pic:titletown08_Ntex
+g_title_town_tex_9 = 0x080160E0; // type:tex pic:titletown09_Ntex
+g_title_town_tex_10 = 0x080170E0; // type:tex pic:titletown10_Ntex
+g_title_town_tex_11 = 0x080180E0; // type:tex pic:titletown11_Ntex
+g_title_town_tex_12 = 0x080190E0; // type:tex pic:titletown12_Ntex
+g_title_town_tex_13 = 0x0801A0E0; // type:tex pic:titletown13_Ntex
+g_title_town_tex_14 = 0x0801B0E0; // type:tex pic:titletown14_Ntex
+g_title_town_tex_15 = 0x0801C0E0; // type:tex pic:titletown15_Ntex
+g_title_town_tex_16 = 0x0801D0E0; // type:tex pic:titletown16_Ntex
+g_title_town_tex_17 = 0x0801E0E0; // type:tex pic:titletown17_Ntex
+g_title_town_tex_18 = 0x0801F0E0; // type:tex pic:titletown18_Ntex
+g_title_town_tex_19 = 0x080200E0; // type:tex pic:titletown19_Ntex
+g_title_town_tex_20 = 0x080210E0; // type:tex pic:titletown20_Ntex

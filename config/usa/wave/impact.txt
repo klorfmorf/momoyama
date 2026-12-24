@@ -1,0 +1,9 @@
+// Wave 1212 (0x4BC)
+g_impact_tex_1 = 0x08009540; // type:tex pic:impact01_Rtex
+g_impact_tex_2 = 0x0800A540; // type:tex pic:impact02_Rtex
+g_impact_tex_3 = 0x0800B540; // type:tex pic:impact03_Rtex
+g_impact_tex_4 = 0x0800C540; // type:tex pic:impact04_Rtex
+g_impact_tex_5 = 0x0800D540; // type:tex pic:impact05_Rtex
+g_impact_tex_6 = 0x0800E540; // type:tex pic:impact06_Rtex
+g_impact_tex_7 = 0x0800F540; // type:tex pic:impact07_Rtex
+g_impact_tex_8 = 0x08010540; // type:tex pic:impact08_Rtex

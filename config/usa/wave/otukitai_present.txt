@@ -1,0 +1,5 @@
+// Wave 408 (0x198)
+g_otukitai_present_tex_1 = 0x08005520; // type:tex pic:otukitaipresent01_Ntex
+g_otukitai_present_tex_2 = 0x08006520; // type:tex pic:otukitaipresent02_Ntex
+g_otukitai_present_tex_3 = 0x08007520; // type:tex pic:otukitaipresent03_Ntex
+g_otukitai_present_tex_4 = 0x08008520; // type:tex pic:otukitaipresent04_Ntex

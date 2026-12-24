@@ -1,0 +1,4 @@
+// Wave 680 (0x2A8)
+g_tensouki_tex_1 = 0x08003770; // type:tex pic:tensouki01_Ntex
+g_tensouki_tex_2 = 0x08004770; // type:tex pic:tensouki02_Ntex
+g_tensouki_tex_3 = 0x08005770; // type:tex pic:tensouki03_Ntex

@@ -1,0 +1,3 @@
+// Wave 692 (0x2B4)
+g_kyushu_signboard_tex_1 = 0x08000170; // type:tex pic:kyushusignboard01_Ntex
+g_kyushu_signboard_tex_2 = 0x08001170; // type:tex pic:kyushusignboard02_Ntex

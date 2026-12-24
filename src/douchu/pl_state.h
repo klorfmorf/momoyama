@@ -1,8 +1,10 @@
-#ifndef PL_STATE_H
-#define PL_STATE_H
+#ifndef DOUCHU_PL_STATE_H
+#define DOUCHU_PL_STATE_H
 
 #include "common.h"
-#include "structs.h"
+#include "task.h"
+
+#define PL_SET_ACT(task, action, func) ((task)->Pstate = (action), tsk_chg((func)))
 
 void pl_state_talk_approach(Task *task, ObjSolid *obj);
 void pl_state_interact(Task *task, ObjSolid *obj);
@@ -79,6 +81,8 @@ void pl_state_swim_idle(Task *task, ObjSolid *obj);
 void pl_state_swim(Task *task, ObjSolid *obj);
 void pl_state_swim_start(Task *task, ObjSolid *obj);
 void pl_state_swim_end(Task *task, ObjSolid *obj);
+int pl_state_try_ground_stop(Task *task);
+int pl_state_try_jump(Task *task);
 void pl_state_pick_up(Task *task, ObjSolid *obj);
 void pl_state_pick_up_idle(Task *task, ObjSolid *obj);
 void pl_state_throw_start(Task *task, ObjSolid *obj);
@@ -86,10 +90,13 @@ void pl_state_throw_end(Task *task, ObjSolid *obj);
 void pl_state_carry(Task *task, ObjSolid *obj);
 void pl_state_push_start(Task *task, ObjSolid *obj);
 void pl_state_push(Task *task, ObjSolid *obj);
-void pl_state_push_end(Task *task, ObjSolid *obj);
+#ifndef JAPAN_0
+int pl_state_is_too_weak_to_push(Task *task);
+#endif
+void push_to_stand(Task *task, ObjSolid *obj);
 void pl_state_pull_start(Task *task, ObjSolid *obj);
 void pl_state_pull(Task *task, ObjSolid *obj);
-void pl_state_pull_end(Task *task, ObjSolid *obj);
+void pull_to_stand(Task *task, ObjSolid *obj);
 void pl_state_push_to_pull(Task *task, ObjSolid *obj);
 void pl_state_pull_to_push(Task *task, ObjSolid *obj);
 void pl_state_ladder_climb_onto_top_start(Task *task, ObjSolid *obj);
@@ -102,8 +109,8 @@ void pl_state_slide_kung_fu(Task *task, ObjSolid *obj);
 void pl_state_slide(Task *task, ObjSolid *obj);
 void pl_state_slide_kung_fu_stand_up(Task *task, ObjSolid *obj);
 void pl_state_slide_stand_up(Task *task, ObjSolid *obj);
-void pl_state_change_character(Task *task, ObjSolid *obj);
-void pl_state_change_character_2(Task *task, ObjSolid *obj);
+void pl_state_change_chr(Task *task, ObjSolid *obj);
+void pl_state_start_as_chr(Task *task, ObjSolid *obj);
 void pl_state_item_get(Task *task, ObjSolid *obj);
 void pl_state_item_get_2(Task *task, ObjSolid *obj);
 void pl_state_item_get_2_loop(Task *task, ObjSolid *obj);
@@ -118,22 +125,23 @@ void pl_state_impatient_idle_start_cancel(Task *task, ObjSolid *obj);
 void pl_state_impatient_idle_loop_cancel(Task *task, ObjSolid *obj);
 void pl_state_impatient_idle_end_cancel(Task *task, ObjSolid *obj);
 void pl_state_impatient_idle_end_2_cancel(Task *task, ObjSolid *obj);
+void pl_state_reset_at_anim_end(Task *task);
 void pl_state_demo_idle(Task *task, ObjSolid *obj);
 void pl_state_demo_run(Task *task, ObjSolid *obj);
 void pl_state_demo_stop(Task *task, ObjSolid *obj);
 void pl_state_demo_low_health_idle(Task *task, ObjSolid *obj);
 void pl_state_look_left_slowly(Task *task, ObjSolid *obj);
-void pl_state_193(Task *task, ObjSolid *obj);
+void pl_state_demo_look_up(Task *task, ObjSolid *obj);
 void pl_state_talk_angrily(Task *task, ObjSolid *obj);
-void pl_state_195(Task *task, ObjSolid *obj);
-void pl_state_196(Task *task, ObjSolid *obj);
+void pl_state_demo_look_up_loop(Task *task, ObjSolid *obj);
+void pl_state_demo_stand(Task *task, ObjSolid *obj);
 void pl_state_demo_pick_up(Task *task, ObjSolid *obj);
 void pl_state_demo_pick_up_idle(Task *task, ObjSolid *obj);
 void pl_state_demo_throw_start(Task *task, ObjSolid *obj);
 void pl_state_demo_throw_end(Task *task, ObjSolid *obj);
-void pl_state_215(Task *task, ObjSolid *obj);
+void pl_state_demo_pick_up_hold(Task *task, ObjSolid *obj);
 void pl_state_call_impact(Task *task, ObjSolid *obj);
-void pl_state_221(Task *task, ObjSolid *obj);
+void pl_state_demo_run_fast(Task *task, ObjSolid *obj);
 void pl_state_die(Task *task, ObjSolid *obj);
 void pl_state_knocked_back(Task *task, ObjSolid *obj);
 void pl_state_knocked_forward_jump_up(Task *task, ObjSolid *obj);
@@ -148,22 +156,21 @@ void pl_state_pump_muscles(Task *task, ObjSolid *obj);
 void pl_state_gasp(Task *task, ObjSolid *obj);
 void pl_state_sad(Task *task, ObjSolid *obj);
 void pl_state_demo_jump_start(Task *task, ObjSolid *obj);
-void pl_state_217(Task *task, ObjSolid *obj);
+void pl_state_demo_jump(Task *task, ObjSolid *obj);
 void pl_state_demo_fall(Task *task, ObjSolid *obj);
 void pl_state_sit(Task *task, ObjSolid *obj);
 void pl_state_demo_faint(Task *task, ObjSolid *obj);
-void pl_state_222(Task *task, ObjSolid *obj);
+void pl_state_demo_burnt(Task *task, ObjSolid *obj);
 void pl_state_talk_slowly(Task *task, ObjSolid *obj);
 void pl_state_yes(Task *task, ObjSolid *obj);
 void pl_state_look_behind(Task *task, ObjSolid *obj);
-void pl_state_226(Task *task, ObjSolid *obj);
-void pl_state_227(Task *task, ObjSolid *obj);
+void pl_state_demo_run_slow(Task *task, ObjSolid *obj);
+void pl_state_demo_stop_slow(Task *task, ObjSolid *obj);
 void pl_state_talk_proudly(Task *task, ObjSolid *obj);
 void pl_state_panic_run_start(Task *task, ObjSolid *obj);
 void pl_state_panic_run(Task *task, ObjSolid *obj);
-void pl_state_231(Task *task, ObjSolid *obj);
+void pl_state_demo_gasp(Task *task, ObjSolid *obj);
 
-extern unsigned char g_pl_state_idle_anim_types[4][4];
-extern unsigned char g_pl_state_res_load_entry[];
+extern unsigned char g_res_load_entry[];
 
-#endif  // PL_STATE_H
+#endif  // DOUCHU_PL_STATE_H

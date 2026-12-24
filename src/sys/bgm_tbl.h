@@ -1,12 +1,12 @@
-#ifndef BGM_TBL_H
-#define BGM_TBL_H
+#ifndef SYS_BGM_TBL_H
+#define SYS_BGM_TBL_H
 
 #include "common.h"
-#include "structs.h"
+#include "sd_work.h"
 
-extern unsigned char D_8006F130[8];
-extern unsigned char D_8006F138[5][4];
-extern SoundEntry D_8006F14C[95];
-extern SoundScripts D_8006F2C8[1];
+extern unsigned char g_bgm_tbl_group_counts[8];
+extern unsigned char g_bgm_tbl_groups[][4];
+extern SdEntry g_bgm_tbl_entries[95];
+extern SdScripts g_staff_roll_bgm[1];
 
-#endif  // BGM_TBL_H
+#endif  // SYS_BGM_TBL_H

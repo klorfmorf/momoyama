@@ -1,0 +1,7 @@
+// Wave 1240 (0x4D8)
+g_tombi_tex_1 = 0x08005540; // type:tex pic:tombi01_Otex
+g_tombi_tex_2 = 0x08006540; // type:tex pic:tombi02_Otex
+g_tombi_tex_3 = 0x08007540; // type:tex pic:tombi03_Otex
+g_tombi_tex_4 = 0x08008540; // type:tex pic:tombi04_Otex
+g_tombi_tex_5 = 0x08009540; // type:tex pic:tombi05_Otex
+g_tombi_tex_6 = 0x0800A540; // type:tex pic:tombi06_Otex

@@ -1,0 +1,2 @@
+// Wave 359 (0x167)
+g_water_st3_tex_1 = 0x09000000; // type:tex pic:waterst3_01_Ntex

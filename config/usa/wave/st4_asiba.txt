@@ -1,0 +1,2 @@
+// Wave 595 (0x253)
+g_st4_asiba_tex_1 = 0x080006D0; // type:tex pic:st4asiba01_Ntex

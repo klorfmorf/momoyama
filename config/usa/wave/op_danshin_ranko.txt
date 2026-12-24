@@ -1,0 +1,27 @@
+// Wave 1244 (0x4DC)
+g_op_danshin_ranko_danshin_1_anim = 0x0800051C; // type:anim
+g_op_danshin_ranko_danshin_2_anim = 0x08000D20; // type:anim
+g_op_danshin_ranko_ranko_1_anim = 0x08000F94; // type:anim
+g_op_danshin_ranko_ranko_2_anim = 0x08001238; // type:anim
+g_op_danshin_ranko_ranko_3_anim = 0x08001498; // type:anim
+g_op_danshin_ranko_baron_1_anim = 0x08001754; // type:anim
+g_op_danshin_ranko_baron_2_anim = 0x08001B64; // type:anim
+g_op_danshin_ranko_monitor_screen_dl = 0x0800B3D0; // type:dl
+g_op_danshin_ranko_monitor_frame_dl = 0x0800B5C0; // type:dl
+g_op_danshin_ranko_tex_1 = 0x0800B680; // type:tex pic:opdanshinranko01_Otex
+g_op_danshin_ranko_tex_2 = 0x0800C680; // type:tex pic:opdanshinranko02_Otex
+g_op_danshin_ranko_tex_3 = 0x0800D680; // type:tex pic:opdanshinranko03_Otex
+g_op_danshin_ranko_tex_4 = 0x0800E680; // type:tex pic:C4_opdanshinranko04_Otex
+g_op_danshin_ranko_tex_5 = 0x0800EEA0; // type:tex pic:opdanshinranko05_Otex
+g_op_danshin_ranko_tex_6 = 0x0800FEA0; // type:tex pic:opdanshinranko06_Otex
+g_op_danshin_ranko_tex_7 = 0x08010EA0; // type:tex pic:opdanshinranko07_Otex
+g_op_danshin_ranko_tex_8 = 0x08011EA0; // type:tex pic:opdanshinranko08_Otex
+g_op_danshin_ranko_tex_9 = 0x08012EA0; // type:tex pic:C4_opdanshinranko09_Otex
+g_op_danshin_ranko_tex_10 = 0x080136C0; // type:tex pic:opdanshinranko10_Otex
+g_op_danshin_ranko_tex_11 = 0x080146C0; // type:tex pic:opdanshinranko11_Otex
+g_op_danshin_ranko_tex_12 = 0x080156C0; // type:tex pic:opdanshinranko12_Otex
+g_op_danshin_ranko_tex_13 = 0x080166C0; // type:tex pic:opdanshinranko13_Otex
+g_op_danshin_ranko_tex_14 = 0x080176C0; // type:tex pic:opdanshinranko14_Otex
+g_op_danshin_ranko_tex_15 = 0x080186C0; // type:tex pic:opdanshinranko15_Otex
+g_op_danshin_ranko_tex_16 = 0x080196C0; // type:tex pic:opdanshinranko16_Otex
+g_op_danshin_ranko_tex_17 = 0x0801A6C0; // type:tex pic:opdanshinranko17_Otex

@@ -26,3 +26,8 @@ g_stage_siro_69_planes = 0x08029030; // type:planes
 g_stage_siro_69_tree = 0x0802A4D0; // type:tree
 g_stage_siro_70_planes = 0x0802BFD0; // type:planes
 g_stage_siro_70_tree = 0x0802E0A0; // type:tree
+
+g_stage_siro_61_tex_1 = 0x08030370; // type:tex pic:siro61_01_Ctex
+g_stage_siro_61_tex_2 = 0x08031370; // type:tex pic:siro61_02_Ctex
+g_stage_siro_61_tex_3 = 0x08032370; // type:tex pic:siro61_03_Ctex
+g_stage_siro_61_tex_4 = 0x08033370; // type:tex pic:siro61_04_Ctex

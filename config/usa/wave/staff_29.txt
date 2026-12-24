@@ -1,0 +1,2 @@
+// Wave 1283 (0x503)
+g_staff_29_tex_1 = 0x08000000; // type:tex pic:C4_staff29_01_Otex

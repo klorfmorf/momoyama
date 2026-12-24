@@ -1,0 +1,17 @@
+// Wave 1202 (0x4B2)
+g_taisanba_tex_1 = 0x0800FF50; // type:tex pic:taisanba01_Btex
+g_taisanba_tex_2 = 0x08010F50; // type:tex pic:taisanba02_Btex
+g_taisanba_tex_3 = 0x08011F50; // type:tex pic:taisanba03_Btex
+g_taisanba_tex_4 = 0x08012F50; // type:tex pic:taisanba04_Btex
+g_taisanba_tex_5 = 0x08013F50; // type:tex pic:taisanba05_Btex
+g_taisanba_tex_6 = 0x08014F50; // type:tex pic:I8_taisanba06_Btex
+g_taisanba_tex_7 = 0x08015750; // type:tex pic:taisanba07_Btex
+g_taisanba_tex_8 = 0x08016750; // type:tex pic:taisanba08_Btex
+g_taisanba_tex_9 = 0x08017750; // type:tex pic:taisanba09_Btex
+g_taisanba_tex_10 = 0x08018750; // type:tex pic:taisanba10_Btex
+g_taisanba_tex_11 = 0x08019750; // type:tex pic:taisanba11_Btex
+g_taisanba_tex_12 = 0x0801A750; // type:tex pic:taisanba12_Btex
+g_taisanba_tex_13 = 0x0801B750; // type:tex pic:taisanba13_Btex
+g_taisanba_tex_14 = 0x0801C750; // type:tex pic:taisanba14_Btex
+g_taisanba_tex_15 = 0x0801D750; // type:tex pic:taisanba15_Btex
+g_taisanba_tex_16 = 0x0801E750; // type:tex pic:taisanba16_Btex

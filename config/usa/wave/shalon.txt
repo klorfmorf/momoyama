@@ -1,0 +1,4 @@
+// Wave 717 (0x2CD)
+g_shalon_tex_1 = 0x08005210; // type:tex pic:shalon01_Ntex
+g_shalon_tex_2 = 0x08006210; // type:tex pic:shalon02_Ntex
+g_shalon_tex_3 = 0x08007210; // type:tex pic:shalon03_Ntex

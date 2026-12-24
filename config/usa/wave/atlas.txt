@@ -1,0 +1,24 @@
+// Wave 1232 (0x4D0)
+g_atlas_map_dl = 0x0800A078; // type:dl
+g_atlas_ground_dl = 0x0800C938; // type:dl
+g_atlas_cursor_dl = 0x0800D680; // type:dl
+g_atlas_koryuta_head_dl = 0x0800E8C0; // type:dl
+g_atlas_koryuta_body_1_dl = 0x0800F4D0; // type:dl
+g_atlas_koryuta_body_2_dl = 0x0800F8F0; // type:dl
+g_atlas_koryuta_body_3_dl = 0x08010220; // type:dl
+g_atlas_koryuta_body_4_dl = 0x080104C0; // type:dl
+g_atlas_tex_1 = 0x08010580; // type:tex pic:C8_atlas01_Ptex
+g_atlas_tex_2 = 0x08035F80; // type:tex pic:atlas02_Ptex
+g_atlas_tex_3 = 0x08036F80; // type:tex pic:atlas03_Ptex
+g_atlas_tex_4 = 0x08037F80; // type:tex pic:atlas04_Ptex
+g_atlas_tex_5 = 0x08038F80; // type:tex pic:atlas05_Ptex
+g_atlas_tex_6 = 0x08039F80; // type:tex pic:atlas06_Ptex
+g_atlas_tex_7 = 0x0803AF80; // type:tex pic:atlas07_Ptex
+g_atlas_tex_8 = 0x0803BF80; // type:tex pic:atlas08_Ptex
+g_atlas_tex_9 = 0x0803CF80; // type:tex pic:atlas09_Ptex
+g_atlas_tex_10 = 0x0803DF80; // type:tex pic:atlas10_Ptex
+g_atlas_tex_11 = 0x0803EF80; // type:tex pic:atlas11_Ptex
+g_atlas_tex_12 = 0x0803FF80; // type:tex pic:atlas12_Ptex
+g_atlas_tex_13 = 0x08040F80; // type:tex pic:atlas13_Ptex
+g_atlas_tex_14 = 0x08041F80; // type:tex pic:atlas14_Ptex
+g_atlas_tex_15 = 0x08042F80; // type:tex pic:atlas15_Ptex

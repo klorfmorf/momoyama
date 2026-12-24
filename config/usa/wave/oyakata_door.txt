@@ -1,0 +1,2 @@
+// Wave 483 (0x1E3)
+g_oyakata_door_tex_1 = 0x08000550; // type:tex pic:oyakatadoor01_Ntex

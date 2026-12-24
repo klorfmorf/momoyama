@@ -1,0 +1,2 @@
+// Wave 708 (0x2C4)
+g_propeller_tex_1 = 0x080008C0; // type:tex pic:C4_propeller01_Ntex

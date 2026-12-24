@@ -1,0 +1,5 @@
+I4_smile_Stex = 0x0; // raw:32x32 flaw:end_in_front
+I8_smile_Stex = 0x208; // raw:32x32
+smile_Stex = 0x608; // raw:32x32
+I4_yaji01_Stex = 0xE08; // raw:64x24
+I4_yaji02_Stex = 0x1108; // raw:64x48

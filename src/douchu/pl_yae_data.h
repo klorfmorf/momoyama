@@ -1,9 +1,9 @@
-#ifndef PL_YAE_DATA_H
-#define PL_YAE_DATA_H
+#ifndef DOUCHU_PL_YAE_DATA_H
+#define DOUCHU_PL_YAE_DATA_H
 
 #include "common.h"
-#include "structs.h"
+#include "douchu/pl_change.h"
 
-extern PlayerAction g_pl_yae_data_actions[];
+extern PlAct g_pl_yae_data_actions[];
 
-#endif  // PL_YAE_DATA_H
+#endif  // DOUCHU_PL_YAE_DATA_H

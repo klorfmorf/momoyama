@@ -1,106 +1,101 @@
+/*
+ * Author: Makoto Yamaguchi
+ */
+
 #include "douchu/cam_look.h"
-#include "common.h"
-#include "douchu/pl_init.h"
-#include "douchu/pl_move.h"
+#include "math_types.h"
+#include "memory_map.h"
 #include "douchu/cam_main.h"
-#include "douchu/cam_update.h"
 #include "douchu/cam_mode.h"
+#include "douchu/cam_update.h"
+#include "douchu/pl_act.h"
+#include "douchu/pl_init.h"
 #include "douchu/pl_interact.h"
-#include "douchu/pl_main.h"
+#include "douchu/pl_move.h"
+#include "enemy/ene_talk.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
-#include "sys/gfx_util.h"
 #include "sys/math.h"
+#include "sys/scenario.h"
 #include "sys/sys.h"
-#include "data/ebisumaru_model.h"
-#include "data/goemon_model.h"
-#include "data/sasuke_model.h"
-#include "data/yae_model.h"
-#include "unk.h"
-
-void cam_look_joy_cam_enter(Task *task);
-void cam_look_joy_cam_exit(Task *task);
-int cam_look_joy_cam_allowed(Task *task);
-
-#pragma intrinsic(sqrtf)
-
-void cam_look_zoom_buttons(Task *task, AnimeCamera *key);
-void cam_look_turn_player_objects(Task *task, AnimeCamera *key);
-void cam_look_joy_cam_show_model(void);
-void cam_look_joy_cam_look_angles(unsigned short *yaw, unsigned short *pitch);
-void cam_look_joy_cam_turn_light(unsigned short yaw, unsigned short pitch);
-void cam_look_joy_cam_turn_model(unsigned short yaw, unsigned short pitch);
+#include "sys/trig.h"
+#include "data/gfx/ebisumaru/ebisumaru.h"
+#include "data/gfx/goemon/goemon.h"
+#include "data/gfx/sasuke/sasuke.h"
+#include "data/gfx/yae/yae.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned int s_cam_look_joy_cam_parts_1[] = {
-    (unsigned int) g_goemon_model_head_dl,
+static unsigned int joy_cam_parts_1[] = {
+    (unsigned int) g_goemon_head_dl,
     0,
 };
 
-unsigned int s_cam_look_joy_cam_parts_2[] = {
-    (unsigned int) g_ebisumaru_model_head_dl,
-    (unsigned int) g_ebisumaru_model_head_2_dl,
+static unsigned int joy_cam_parts_2[] = {
+    (unsigned int) g_ebisumaru_head_dl,
+    (unsigned int) g_ebisumaru_head_2_dl,
     0,
 };
 
-unsigned int s_cam_look_joy_cam_parts_3[] = {
-    (unsigned int) g_sasuke_model_head_dl,
-    (unsigned int) g_sasuke_model_head_2_dl,
-    (unsigned int) g_sasuke_model_head_3_dl,
+static unsigned int joy_cam_parts_3[] = {
+    (unsigned int) g_sasuke_head_dl,
+    (unsigned int) g_sasuke_head_2_dl,
+    (unsigned int) g_sasuke_head_3_dl,
     0,
 };
 
-unsigned int s_cam_look_joy_cam_parts_4[] = {
-    (unsigned int) g_yae_model_head_dl,
-    (unsigned int) g_yae_model_head_2_dl,
-    (unsigned int) g_yae_model_head_3_dl,
-    (unsigned int) g_yae_model_head_4_dl,
-    (unsigned int) g_yae_model_head_5_dl,
-    (unsigned int) g_yae_model_head_6_dl,
-    (unsigned int) g_yae_model_head_7_dl,
+static unsigned int joy_cam_parts_4[] = {
+    (unsigned int) g_yae_head_dl,
+    (unsigned int) g_yae_head_2_dl,
+    (unsigned int) g_yae_head_3_dl,
+    (unsigned int) g_yae_head_4_dl,
+    (unsigned int) g_yae_head_5_dl,
+    (unsigned int) g_yae_head_6_dl,
+    (unsigned int) g_yae_head_7_dl,
     0,
 };
 
-unsigned int s_cam_look_joy_cam_parts_5[] = {
-    (unsigned int) g_goemon_model_isshoku_head_dl,
+static unsigned int joy_cam_parts_5[] = {
+    (unsigned int) g_goemon_isshoku_head_dl,
     0,
 };
 
-unsigned int *s_cam_look_joy_cam_part_lists[] = {
-    s_cam_look_joy_cam_parts_1, s_cam_look_joy_cam_parts_2, s_cam_look_joy_cam_parts_3, s_cam_look_joy_cam_parts_4, s_cam_look_joy_cam_parts_5,
+static unsigned int *joy_cam_part_lists[] = {
+    joy_cam_parts_1, joy_cam_parts_2, joy_cam_parts_3, joy_cam_parts_4, joy_cam_parts_5,
 };
 
-unsigned int s_cam_look_joy_cam_model_ids[] = {
-    (unsigned int) g_goemon_model_joy_cam_head,
-    (unsigned int) g_ebisumaru_model_joy_cam_head,
-    (unsigned int) g_sasuke_model_joy_cam_head,
-    (unsigned int) g_yae_model_joy_cam_head,
-    (unsigned int) g_goemon_model_isshoku_head_dl,
+static unsigned int joy_cam_model_ids[] = {
+    (unsigned int) g_goemon_joy_cam_head,
+    (unsigned int) g_ebisumaru_joy_cam_head,
+    (unsigned int) g_sasuke_joy_cam_head,
+    (unsigned int) g_yae_joy_cam_head,
+    (unsigned int) g_goemon_isshoku_head_dl,
 };
 
-LookLimits s_cam_look_look_limits[4] = {
+static LookLimits look_limits[4] = {
     { 0xEC00, 0x0800, 0x3000, 0xF000, 0xD000, 0, 0x3000 }, { 0xEC00, 0x0800, 0x3000, 0xF000, 0xD000, 0, 0x3000 },
     { 0xEC00, 0x0200, 0x3000, 0xF000, 0xD000, 0, 0x3000 }, { 0xEC00, 0x0800, 0x3000, 0xF000, 0xD000, 0, 0x3000 },
 };
 
 // <<<<< bss >>>>>
-unsigned char s_cam_look_joy_cam_saved_draw;
+static unsigned char joy_cam_saved_draw;
 
 // clang-format on
 
-void cam_look_task_late(Task *task, ObjSolid *obj)
+void cam_look_after(Task *task, ObjSolid *obj)
 {
-    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
-    cam_look_turn_player_objects(task, key);
+    cam_look_turn_pl_objs(task, key);
+
     if (obj->hidden == 0) {
-        cam_look_zoom_buttons(task, key);
+        cam_look_check_btns(task, key);
+
         if (task->Cactive) {
-            task->Crequested_mode = task->Cmode = g_cam_update_mode_request;
+            task->Crequested_mode = task->Cmode = g_cam_update_mode_req;
             // clang-format off
-            if (g_cam_update_mode_request) {}
+            if (g_cam_update_mode_req) {}
             // clang-format on
             cam_look_joy_cam_show_model();
         }
@@ -110,7 +105,7 @@ void cam_look_task_late(Task *task, ObjSolid *obj)
 void cam_look_key_orbit(Task *task, unsigned short angle, float offset, float depth)
 {
     ObjSolid *obj = (ObjSolid *)task->obj_head;
-    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
     float limit;
     float step[3];
     float move[3];
@@ -119,61 +114,70 @@ void cam_look_key_orbit(Task *task, unsigned short angle, float offset, float de
     float side;
 
     step[0] = step[1] = 0.0f;
-    step[2] = g_cam_mode_eye_dist;
-    limit = func_80003CC8(0x800) * g_cam_mode_eye_dist;
+    step[2] = g_eye_dist;
+
+    limit = trig_sinf(0x800) * g_eye_dist;
     if (limit < 0.1) {
         limit = 0.1f;
     }
-    height = g_cam_mode_eye_dist - ABS(g_cam_mode_eye_offset.y);
-    length = sqrtf(g_cam_mode_eye_ground_dist * g_cam_mode_eye_ground_dist + height * height);
+
+    height = g_eye_dist - ABS(g_eye_offset.y);
+    length = sqrtf(g_eye_ground_dist * g_eye_ground_dist + height * height);
     step[2] += depth;
+
     if (offset != 0.0f) {
         float square;
         float width;
 
         if (length - offset < limit
-            && ((g_cam_mode_view_dir.y >= 0.0f) ? 0x8000 : 0) == ((angle - 0x4000) & 0x8000)) {
+            && ((g_view_dir.y >= 0.0f) ? 0x8000 : 0) == ((angle - 0x4000) & 0x8000)) {
             if (length < limit) {
-                angle = (g_cam_mode_view_dir.y >= 0.0f) ? 0x8000 : 0;
+                angle = (g_view_dir.y >= 0.0f) ? 0x8000 : 0;
                 offset = limit - length;
             } else {
                 offset = limit - length;
             }
         }
+
         square = offset * offset;
-        width = sqrtf(g_cam_mode_eye_dist * g_cam_mode_eye_dist - square / 4);
-        side = offset * width / g_cam_mode_eye_dist;
-        step[2] = g_cam_mode_eye_dist - square / (2 * g_cam_mode_eye_dist);
-        step[0] = func_80003CC8(angle) * -side;
-        step[1] = func_80003D28(angle) * side;
+        width = sqrtf(g_eye_dist * g_eye_dist - square / 4);
+        side = offset * width / g_eye_dist;
+        step[2] = g_eye_dist - square / (2 * g_eye_dist);
+        step[0] = trig_sinf(angle) * -side;
+        step[1] = trig_cosf(angle) * side;
     }
+
     if (step[2] <= 1.0f) {
         step[2] = 1.0f;
     }
     if (step[2] >= 20000.0f) {
         step[2] = 20000.0f;
     }
-    func_8001D5B8((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
-    move[0] -= g_cam_mode_eye_offset.x;
-    move[1] -= g_cam_mode_eye_offset.y;
-    move[2] -= g_cam_mode_eye_offset.z;
-    g_cam_mode_no_wall_probe = 1;
+
+    math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
+    move[0] -= g_eye_offset.x;
+    move[1] -= g_eye_offset.y;
+    move[2] -= g_eye_offset.z;
+    g_no_wall_probe = 1;
     cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0x3F00);
-    if ((TaskFunc)((unsigned int)task->exec[1] & ~0x800000) != cam_mode_update_fixed) {
+
+    if ((TaskFunc)((unsigned int)task->exec[1] & ~TASK_EXEC_OFF) != cam_mode_update_fixed) {
         if (!(ABS(offset) < 1e-05)) {
-            task->Cyaw = g_cam_mode_eye_yaw;
-            task->Cpitch = g_cam_mode_eye_pitch;
+            task->Cyaw = g_eye_yaw;
+            task->Cpitch = g_eye_pitch;
         }
+
         task->Cpitch_kept = 1;
     }
-    task->Crequested_mode = task->Cmode = g_cam_update_mode_request;
+
+    task->Crequested_mode = task->Cmode = g_cam_update_mode_req;
 }
 
-void cam_look_zoom_buttons(Task *task, AnimeCamera *key)
+void cam_look_check_btns(Task *task, AnimeCam *key)
 {
     float step[3];
     float move[3];
-    float last_distance = task->Ctarget_distance;
+    float last_dist = task->Ctarget_dist;
     unsigned short held;
     unsigned short pressed;
     unsigned short turn;
@@ -187,23 +191,26 @@ void cam_look_zoom_buttons(Task *task, AnimeCamera *key)
     float max_speed = 10.0f;
 
     moved = 0.0f;
-    held = g_sys_real.controller_copy.button_held_down;
-    pressed = g_sys_real.controller_copy.button_pressed;
+    held = g_sys_real.controller_copy.btn_held_down;
+    pressed = g_sys_real.controller_copy.btn_pressed;
     turn = 0;
-    can_look = cam_look_joy_cam_allowed(g_pl_init_player);
-    if (!can_look && task->Cfocus_override) {
+
+    can_look = cam_look_joy_cam_is_allowed(g_pl_1);
+    if (!can_look && task->Cjoy_cam_on) {
         cam_look_joy_cam_exit(task);
     }
+
     if (!task->Czoom_changed && (held & R_TRIG)) {
         if (task->Czoom_level == 0) {
 #ifdef JAPAN_0
             if (held & U_CBUTTONS) {
 #else
-            if ((pressed & U_CBUTTONS) && g_sys_real.intended_stage_id != 0x1AF) {
+            if ((pressed & U_CBUTTONS) && g_sys_real.stage_no != 0x1AF) {
 #endif
-                g_pl_init_player->Pjoy_cam_request = 1;
-                can_look = cam_look_joy_cam_allowed(g_pl_init_player);
-                if (can_look && task->Cmode != CAMERA_MODE_JOY_CAM) {
+
+                g_pl_1->Pjoy_cam_req = 1;
+                can_look = cam_look_joy_cam_is_allowed(g_pl_1);
+                if (can_look && task->Cmode != CAM_MODE_JOY_CAM) {
                     cam_look_joy_cam_enter(task);
                 }
             }
@@ -211,8 +218,9 @@ void cam_look_zoom_buttons(Task *task, AnimeCamera *key)
             task->Czoom_level--;
             task->Czoom_changed = 1;
         }
+
         if (pressed & D_CBUTTONS) {
-            if (task->Cfocus_override) {
+            if (task->Cjoy_cam_on) {
                 cam_look_joy_cam_exit(task);
             } else if (task->Czoom_level + 1 < g_cam_main_modes[task->Cmode].zoom_count) {
                 task->Czoom_level++;
@@ -220,54 +228,64 @@ void cam_look_zoom_buttons(Task *task, AnimeCamera *key)
             }
         }
     }
+
     if (task->Czoom_changed) {
-        if (task->Ctarget_distance
-            != g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance) {
+        if (task->Ctarget_dist != g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance) {
             if (g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance
-                < task->Ctarget_distance) {
-                task->Cdistance_speed -= accel;
-                if (task->Cdistance_speed < min_speed) {
-                    task->Cdistance_speed = min_speed;
+                < task->Ctarget_dist) {
+                task->Cdist_speed -= accel;
+
+                if (task->Cdist_speed < min_speed) {
+                    task->Cdist_speed = min_speed;
                 }
-                task->Ctarget_distance += task->Cdistance_speed;
-                if (task->Ctarget_distance
+
+                task->Ctarget_dist += task->Cdist_speed;
+
+                if (task->Ctarget_dist
                     <= g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance) {
-                    task->Ctarget_distance =
+                    task->Ctarget_dist =
                         g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance;
-                    task->Cdistance_speed = 0.0f;
+                    task->Cdist_speed = 0.0f;
                 }
             } else {
-                task->Cdistance_speed += accel;
-                if (task->Cdistance_speed > max_speed) {
-                    task->Cdistance_speed = max_speed;
+                task->Cdist_speed += accel;
+
+                if (task->Cdist_speed > max_speed) {
+                    task->Cdist_speed = max_speed;
                 }
-                task->Ctarget_distance += task->Cdistance_speed;
-                if (task->Ctarget_distance
+
+                task->Ctarget_dist += task->Cdist_speed;
+
+                if (task->Ctarget_dist
                     >= g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance) {
-                    task->Ctarget_distance =
+                    task->Ctarget_dist =
                         g_cam_main_modes[task->Cmode].zooms[task->Czoom_level].distance;
-                    task->Cdistance_speed = 0.0f;
+                    task->Cdist_speed = 0.0f;
                 }
             }
         }
-        moved = task->Ctarget_distance - last_distance;
+
+        moved = task->Ctarget_dist - last_dist;
     }
+
     if (moved != 0.0f) {
         step[0] = step[1] = 0.0f;
         step[2] = moved;
-        func_8001D5B8((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
+        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
         cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0);
-        if ((TaskFunc)((unsigned int)task->exec[1] & ~0x800000) != cam_mode_update_fixed) {
-            task->Cpitch = g_cam_mode_eye_pitch;
+
+        if ((TaskFunc)((unsigned int)task->exec[1] & ~TASK_EXEC_OFF) != cam_mode_update_fixed) {
+            task->Cpitch = g_eye_pitch;
             task->Cpitch_kept = 1;
         }
     } else {
         task->Czoom_changed = 0;
     }
-    if (task->Cturn_dir
-        && (unsigned short)(task->Cturn_target_yaw - g_cam_mode_eye_yaw + 0x20) < 0x40) {
+
+    if (task->Cturn_dir && (unsigned short)(task->Cturn_target_yaw - g_eye_yaw + 0x20) < 0x40) {
         task->Cturn_dir = 0;
     }
+
     if (held & R_TRIG) {
         if (pressed & L_CBUTTONS) {
             turn = 1;
@@ -275,31 +293,34 @@ void cam_look_zoom_buttons(Task *task, AnimeCamera *key)
         if (pressed & R_CBUTTONS) {
             turn |= 2;
         }
+
         if ((turn & 3) == 0 && (turn & 3) == 3) {
             turn = 0;
         }
+
         if (turn) {
             task->Cturn_dir = turn;
             right = (turn & 1) ? eighth : 0;
             left = (turn & 2) ? eighth : 0;
             task->Cturn_target_yaw = task->Clook_angle
-                                   + ((g_cam_mode_eye_yaw - task->Clook_angle + 0x1000) & 0xE000)
-                                   + right - left;
+                                   + ((g_eye_yaw - task->Clook_angle + 0x1000) & 0xE000) + right
+                                   - left;
         }
     }
 }
 
-int cam_look_joy_cam_allowed(Task *task)
+int cam_look_joy_cam_is_allowed(Task *task)
 {
 #ifdef JAPAN_0
-    if (!pl_interact_in_idle_state(task)) {
+    if (!pl_interact_is_in_idle_state(task)) {
         return 0;
     }
-    if (task->Ppushed != 0 || task->Pcontrol->velocity_length > 0.08) {
+    if (task->Ppushed != 0 || task->Pcontrol->vel_len > 0.08) {
 #else
-    if (!pl_interact_in_idle_state(task) || func_8003F1D8() || task->Ppushed != 0
-        || task->Pcontrol->velocity_length > 0.08 || g_pl_init_camera_task->Cstill_frames == 0) {
+    if (!pl_interact_is_in_idle_state(task) || scenario_is_running() || task->Ppushed != 0
+        || task->Pcontrol->vel_len > 0.08 || g_cam_task->Cstill_frames == 0) {
 #endif
+
         return 0;
     }
     return 1;
@@ -307,25 +328,21 @@ int cam_look_joy_cam_allowed(Task *task)
 
 void cam_look_joy_cam_enter(Task *task)
 {
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_yaw =
-        LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_pitch = 0;
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->start_view[0] =
-        g_cam_main_camera[0].eye.x - g_cam_main_camera[0].at.x;
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->start_view[1] =
-        g_cam_main_camera[0].eye.y - g_cam_main_camera[0].at.y;
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->start_view[2] =
-        g_cam_main_camera[0].eye.z - g_cam_main_camera[0].at.z;
+    g_head_cam_objs[0]->Olook_yaw = g_head_cam_objs[0]->Olook_pitch = 0;
+    g_head_cam_objs[0]->Ostart_view_x = g_cam_main_cam[0].eye.x - g_cam_main_cam[0].at.x;
+    g_head_cam_objs[0]->Ostart_view_y = g_cam_main_cam[0].eye.y - g_cam_main_cam[0].at.y;
+    g_head_cam_objs[0]->Ostart_view_z = g_cam_main_cam[0].eye.z - g_cam_main_cam[0].at.z;
+
 #ifndef JAPAN_0
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->start_yaw =
-        func_80003A94(g_cam_main_camera[0].eye.z - g_pl_init_player_head->tz,
-                      g_cam_main_camera[0].eye.x - g_pl_init_player_head->tx);
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->start_look_scale =
-        g_pl_init_camera_task->Clook_scale;
+    g_head_cam_objs[0]->Ostart_yaw = trig_atan2f(g_cam_main_cam[0].eye.z - g_pl_1_sld->tz,
+                                                 g_cam_main_cam[0].eye.x - g_pl_1_sld->tx);
+    g_head_cam_objs[0]->Ostart_look_scale = g_cam_task->Clook_scale;
 #endif
+
     task->Cjoy_step = 0;
-    task->Cfocus_override = 1;
+    task->Cjoy_cam_on = 1;
     task->Ctarget_blend_frames = 4;
-    func_80221F70_5DD440();
+    ene_talk_lock_input();
 }
 
 void cam_look_joy_cam_exit(Task *task)
@@ -335,33 +352,33 @@ void cam_look_joy_cam_exit(Task *task)
     }
 }
 
-void cam_look_turn_player_objects(Task *task, AnimeCamera *key)
+void cam_look_turn_pl_objs(Task *task, AnimeCam *key)
 {
     float sin;
     float cos;
     unsigned short angle;
 
 #ifdef JAPAN_0
-    if (g_pl_init_player->Pstate < PLAYER_STATE_HOT_IDLE
-        || g_pl_init_player->Pstate >= PLAYER_STATE_TIPTOE) {
+    if (g_pl_1->Pstate < PL_STATE_HOT_IDLE || g_pl_1->Pstate >= PL_STATE_TIPTOE) {
 #else
-    if (g_pl_init_player->Pstate < PLAYER_STATE_HOT_IDLE
-        || g_pl_init_player->Pstate >= PLAYER_STATE_TIPTOE || (g_sys_real.player_event_mode & 3)) {
+    if (g_pl_1->Pstate < PL_STATE_HOT_IDLE || g_pl_1->Pstate >= PL_STATE_TIPTOE
+        || (g_sys_real.pl_event_mode & 3)) {
 #endif
-        task->Cidle_face_angle = g_pl_init_player->Pangle;
+
+        task->Cidle_face_angle = g_pl_1->Pangle;
         return;
     }
     if (!(task->Cidle_face_angle & 0x400)) {
-        angle = pl_move_angle_to_point(g_pl_init_player, key->eye.x, key->eye.y, key->eye.z, &sin,
-                                       &cos);
+        angle = pl_move_get_angle_to_point(g_pl_1, key->eye.x, key->eye.y, key->eye.z, &sin, &cos);
         task->Cidle_face_angle = angle | 0x400;
     }
-    func_8001DB04(&g_pl_init_player_follow_object->rx, &g_pl_init_player->Pcontrol->up.x, 0,
-                  task->Cidle_face_angle & ANGLE_MASK, 0);
-    func_8001DB04(&g_pl_init_player_head->rx, &g_pl_init_player->Pcontrol->up.x, 0,
-                  task->Cidle_face_angle & ANGLE_MASK, 0);
-    func_8001DB04(&g_pl_init_player_alpha_object->rx, &g_pl_init_player->Pground_normal.x, 0,
-                  task->Cidle_face_angle & ANGLE_MASK, 0);
+
+    math_tilt_rotation(&g_pl_follow_obj->rx, &g_pl_1->Pcontrol->up, 0,
+                       task->Cidle_face_angle & ANGLE_MASK, 0);
+    math_tilt_rotation(&g_pl_1_sld->rx, &g_pl_1->Pcontrol->up, 0,
+                       task->Cidle_face_angle & ANGLE_MASK, 0);
+    math_tilt_rotation(&g_pl_shadow_obj->rx, &g_pl_1->Pground_normal, 0,
+                       task->Cidle_face_angle & ANGLE_MASK, 0);
     task->Cidle_face_angle |= 0x8000;
 }
 
@@ -375,64 +392,71 @@ void cam_look_joy_cam_show_model(void)
     unsigned char index;
     unsigned int *parts;
 
-    ids[1] = (unsigned int)D_8006DFF8;
-    ids[3] = (unsigned int)D_8006E000;
-    ids[5] = (unsigned int)D_8006E008;
-    ids[7] = (unsigned int)D_8006E010;
-    ids[9] = (unsigned int)D_8006E018;
-    ids[11] = (unsigned int)D_8006E020;
-    ids[13] = (unsigned int)D_8006E028;
-    if (g_pl_init_camera_task->Cfocus_override == 0) {
+    ids[1] = (unsigned int)g_joy_cam_part_0_dl;
+    ids[3] = (unsigned int)g_joy_cam_part_1_dl;
+    ids[5] = (unsigned int)g_joy_cam_part_2_dl;
+    ids[7] = (unsigned int)g_joy_cam_part_3_dl;
+    ids[9] = (unsigned int)g_joy_cam_part_4_dl;
+    ids[11] = (unsigned int)g_joy_cam_part_5_dl;
+    ids[13] = (unsigned int)g_joy_cam_part_6_dl;
+
+    if (g_cam_task->Cjoy_cam_on == 0) {
         return;
     }
-    index = g_pl_init_player->Pcharacter;
-    if (!index && g_pl_init_player->Pcontrol->jyutu_time) {
+
+    index = g_pl_1->Pcharacter;
+    if (!index && g_pl_1->Pcontrol->jyutu_time) {
         index = 4;
     }
-    s_cam_look_joy_cam_saved_draw = g_pl_init_player_head->header.pri;
-    *g_pl_init_joy_cam_model = *g_pl_init_player_head;
-    g_pl_init_joy_cam_model->header.next = NULL;
+
+    joy_cam_saved_draw = g_pl_1_sld->header.pri;
+    *g_joy_cam_model = *g_pl_1_sld;
+    g_joy_cam_model->header.next = NULL;
+
     if (index != 4) {
-        g_pl_init_joy_cam_model->AModel = s_cam_look_joy_cam_model_ids[index] + ANIME_KIND_ANIME;
+        g_joy_cam_model->AModel = joy_cam_model_ids[index] + ANIME_KIND_ANIME;
     } else {
-        g_pl_init_joy_cam_model->AModel = s_cam_look_joy_cam_model_ids[index] + ANIME_KIND_MODEL;
+        g_joy_cam_model->AModel = joy_cam_model_ids[index] + ANIME_KIND_MODEL;
     }
 
-    parts = s_cam_look_joy_cam_part_lists[index];
+    parts = joy_cam_part_lists[index];
     // clang-format off
     for (j = 0, i = 0; parts[i] != 0; i++, j += 2) { ids[j] = parts[i]; }
     // clang-format on
     ids[j] = 0;
-    anime_locate_joint(g_pl_init_joy_cam_model, g_pl_init_player_head, parts[0]);
-    anime_swap_models(g_pl_init_player_head, g_pl_init_player_head->AModel, ids);
-    g_pl_init_camera_task->Chead_swap_index = index + 1;
+    anime_locate_joint(g_joy_cam_model, g_pl_1_sld, parts[0]);
+    anime_replace_models(g_pl_1_sld, g_pl_1_sld->AModel, ids);
+    g_cam_task->Chead_swap_idx = index + 1;
     yaw = pitch = 0;
-    if (g_pl_init_camera_task->Cjoy_step == 1) {
-        cam_look_joy_cam_look_angles(&yaw, &pitch);
+
+    if (g_cam_task->Cjoy_step == 1) {
+        cam_look_joy_cam_get_angles(&yaw, &pitch);
     }
-    cam_look_joy_cam_turn_light(yaw, pitch);
-    cam_look_joy_cam_turn_model(LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_yaw,
-                                LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_pitch);
-    g_pl_init_light_objects[0]->hidden = g_pl_init_camera_object->hidden;
-    g_pl_init_light_objects[0]->header.pri = 8;
-    g_pl_init_light_objects[0]->init_glist =
-        (unsigned int)D_8006E0F0 | ANIME_GLIST_COPY | ANIME_GLIST_LOOKAT;
-    gDPSetColorImage(&D_8006E0F0[1], G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel,
+
+    cam_look_joy_cam_ease_angles(yaw, pitch);
+    cam_look_joy_cam_turn_head(g_head_cam_objs[0]->Olook_yaw, g_head_cam_objs[0]->Olook_pitch);
+    g_head_cam_objs[0]->hidden = g_cam_obj->hidden;
+    g_head_cam_objs[0]->header.pri = 8;
+    g_head_cam_objs[0]->init_glist =
+        (Gfx *)((unsigned int)g_clear_depth_branch_dl | ANIME_GLIST_COPY | ANIME_GLIST_LOOKAT);
+
+    gDPSetColorImage(&g_clear_depth_branch_dl[1], G_IM_FMT_RGBA, g_sys->frame_buf_bits_per_pixel,
                      SCREEN_WIDTH,
-                     (unsigned int)g_frame_buffers[g_sys->current_frame_buffer] + 0x80000000);
-    osWritebackDCache(&D_8006E0F0[1], sizeof(Gfx));
-    g_cam_main_light_camera = g_cam_main_camera[0];
-    if (g_cam_main_light_camera.near > 15.0f) {
-        g_cam_main_light_camera.near = 15.0f;
-        g_cam_main_light_camera.far = 2000.0f;
-        g_pl_init_player_head->header.pri = 9;
-        g_pl_init_joy_cam_model->header.pri = g_pl_init_player_head->header.pri;
+                     (unsigned int)g_frame_buffers[g_sys->cur_frame_buf] + 0x80000000);
+    osWritebackDCache(&g_clear_depth_branch_dl[1], sizeof(Gfx));
+
+    g_head_cam = g_cam_main_cam[0];
+    if (g_head_cam.near > 15.0f) {
+        g_head_cam.near = 15.0f;
+        g_head_cam.far = 2000.0f;
+        g_pl_1_sld->header.pri = 9;
+        g_joy_cam_model->header.pri = g_pl_1_sld->header.pri;
     } else {
-        g_pl_init_light_objects[0]->hidden = 1;
+        g_head_cam_objs[0]->hidden = 1;
     }
 }
 
-void cam_look_joy_cam_look_angles(unsigned short *yaw, unsigned short *pitch)
+void cam_look_joy_cam_get_angles(unsigned short *yaw, unsigned short *pitch)
 {
     float dir[3];
     float move[3];
@@ -444,22 +468,25 @@ void cam_look_joy_cam_look_angles(unsigned short *yaw, unsigned short *pitch)
     unsigned char character;
     LookLimits *limits;
 
-    character = g_pl_init_player->Pcharacter;
-    sin = func_80003F30(g_pl_init_player->Pangle, &cos);
+    character = g_pl_1->Pcharacter;
+    sin = trig_sincos(g_pl_1->Pangle, &cos);
     dir[0] = sin;
     dir[2] = cos;
     dir[1] = 0.0f;
-    func_8001D718((Vec3f *)dir, (Vec3f *)move, &g_pl_init_player->Pground_normal);
-    facing = func_80003A94(move[0], move[2]);
-    view_yaw = func_80003A94(-g_cam_mode_eye_offset.x, -g_cam_mode_eye_offset.z);
+
+    math_plane_to_world((Vec3f *)dir, (Vec3f *)move, &g_pl_1->Pground_normal);
+    facing = trig_atan2f(move[0], move[2]);
+    view_yaw = trig_atan2f(-g_eye_offset.x, -g_eye_offset.z);
     *yaw = view_yaw - facing;
-    view_pitch = func_80003A94(g_cam_mode_eye_offset.y, g_cam_mode_eye_ground_dist);
-    *pitch = view_pitch - (g_pl_init_player->Pvel_y_halves.lo << 6);
+    view_pitch = trig_atan2f(g_eye_offset.y, g_eye_ground_dist);
+    *pitch = view_pitch - (((unsigned short *)&g_pl_1->Pvel_y)[1] << 6);
+
     if ((*yaw + 0x4000) & 0x8000) {
         *yaw += 0x8000;
         *pitch = -*pitch;
-        limits = &s_cam_look_look_limits[character];
+        limits = &look_limits[character];
         *pitch += limits->back_pitch;
+
         if ((short)*pitch < (short)limits->back_low) {
             *pitch = limits->back_low;
         }
@@ -473,7 +500,7 @@ void cam_look_joy_cam_look_angles(unsigned short *yaw, unsigned short *pitch)
             *yaw = -limits->back_yaw;
         }
     } else {
-        limits = &s_cam_look_look_limits[character];
+        limits = &look_limits[character];
         if ((short)*pitch < (short)limits->pitch_low) {
             *pitch = limits->pitch_low;
         }
@@ -489,9 +516,9 @@ void cam_look_joy_cam_look_angles(unsigned short *yaw, unsigned short *pitch)
     }
 }
 
-void cam_look_joy_cam_turn_light(unsigned short yaw, unsigned short pitch)
+void cam_look_joy_cam_ease_angles(unsigned short yaw, unsigned short pitch)
 {
-    unsigned short yaw_step = yaw - LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_yaw;
+    unsigned short yaw_step = yaw - g_head_cam_objs[0]->Olook_yaw;
     unsigned short pitch_step;
 
     if ((short)yaw_step > 0x200) {
@@ -500,37 +527,39 @@ void cam_look_joy_cam_turn_light(unsigned short yaw, unsigned short pitch)
     if ((short)yaw_step < -0x200) {
         yaw_step = -0x200;
     }
-    pitch_step = pitch - LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_pitch;
+
+    pitch_step = pitch - g_head_cam_objs[0]->Olook_pitch;
     if ((short)pitch_step > 0x100) {
         pitch_step = 0x100;
     }
     if ((short)pitch_step < -0x100) {
         pitch_step = -0x100;
     }
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_yaw += yaw_step;
-    LIGHT_SOLID_WORK(g_pl_init_light_objects[0])->look_pitch += pitch_step;
+
+    g_head_cam_objs[0]->Olook_yaw += yaw_step;
+    g_head_cam_objs[0]->Olook_pitch += pitch_step;
 }
 
-void cam_look_joy_cam_turn_model(unsigned short yaw, unsigned short pitch)
+void cam_look_joy_cam_turn_head(unsigned short yaw, unsigned short pitch)
 {
     float rot[4][4];
     float m[4][4];
     unsigned char index;
 
-    func_8001E2BC(m, g_pl_init_player_head);
-    func_8001E4A4(rot, (pitch >> 6) & ANGLE_MASK, (yaw >> 6) & ANGLE_MASK, 0);
-    func_8001F2D8(m, rot);
-    func_8001EEF4(NULL, NULL, NULL, &g_pl_init_joy_cam_model->rx, &g_pl_init_joy_cam_model->ry,
-                  &g_pl_init_joy_cam_model->rz, NULL, NULL, NULL, rot);
-    g_pl_init_joy_cam_model->hidden = 0;
-    index = g_pl_init_camera_task->Chead_swap_index - 1;
+    math_solid_to_mtx(m, g_pl_1_sld);
+    math_mtx_rotate(rot, (pitch >> 6) & ANGLE_MASK, (yaw >> 6) & ANGLE_MASK, 0);
+    math_mtx_multiply(m, rot);
+    math_mtx_decompose(NULL, NULL, NULL, &g_joy_cam_model->rx, &g_joy_cam_model->ry,
+                       &g_joy_cam_model->rz, NULL, NULL, NULL, rot);
+    g_joy_cam_model->hidden = 0;
+
+    index = g_cam_task->Chead_swap_idx - 1;
     if (index == 3) {
         if ((short)pitch > 0) {
-            g_pl_init_joy_cam_model->time = 0.0f;
+            g_joy_cam_model->time = 0.0f;
         } else {
-            g_pl_init_joy_cam_model->time =
-                (anime_frame_count(g_pl_init_joy_cam_model) - 1.0f)
-                * ((float)(short)pitch / (short)s_cam_look_look_limits[index].back_low);
+            g_joy_cam_model->time = (anime_get_frame_count(g_joy_cam_model) - 1.0f)
+                                  * ((float)(short)pitch / (short)look_limits[index].back_low);
         }
     }
 }
@@ -543,33 +572,35 @@ void cam_look_joy_cam_hide_model(void)
     unsigned char i;
     unsigned char j;
 
-    ids[0] = (unsigned int)D_8006DFF8;
-    ids[2] = (unsigned int)D_8006E000;
-    ids[4] = (unsigned int)D_8006E008;
-    ids[6] = (unsigned int)D_8006E010;
-    ids[8] = (unsigned int)D_8006E018;
-    ids[10] = (unsigned int)D_8006E020;
-    ids[12] = (unsigned int)D_8006E028;
-    if (g_pl_init_camera_task->Chead_swap_index != 0) {
-        index = g_pl_init_camera_task->Chead_swap_index - 1;
-        parts = s_cam_look_joy_cam_part_lists[index];
+    ids[0] = (unsigned int)g_joy_cam_part_0_dl;
+    ids[2] = (unsigned int)g_joy_cam_part_1_dl;
+    ids[4] = (unsigned int)g_joy_cam_part_2_dl;
+    ids[6] = (unsigned int)g_joy_cam_part_3_dl;
+    ids[8] = (unsigned int)g_joy_cam_part_4_dl;
+    ids[10] = (unsigned int)g_joy_cam_part_5_dl;
+    ids[12] = (unsigned int)g_joy_cam_part_6_dl;
+
+    if (g_cam_task->Chead_swap_idx != 0) {
+        index = g_cam_task->Chead_swap_idx - 1;
+        parts = joy_cam_part_lists[index];
 
         // clang-format off
         for (j = 0, i = 0; parts[i] != 0; i++, j += 2) { ids[j + 1] = parts[i]; }
         // clang-format on
 
         ids[j] = 0;
-        anime_swap_models(g_pl_init_player_head, g_pl_init_player_head->AModel, ids);
-        g_pl_init_player_head->header.pri = s_cam_look_joy_cam_saved_draw;
+        anime_replace_models(g_pl_1_sld, g_pl_1_sld->AModel, ids);
+        g_pl_1_sld->header.pri = joy_cam_saved_draw;
     }
-    g_pl_init_camera_task->Chead_swap_index = 0;
-    g_pl_init_joy_cam_model->hidden = 1;
-    g_pl_init_light_objects[0]->hidden = g_pl_init_joy_cam_model->hidden;
-    if (g_pl_init_camera_task->Cidle_face_angle & 0x8000) {
-        func_8001DB04(&g_pl_init_player_follow_object->rx, &g_pl_init_player->Pcontrol->up.x, 0,
-                      g_pl_init_player->Pangle, 0);
-        func_8001DB04(&g_pl_init_player_head->rx, &g_pl_init_player->Pcontrol->up.x, 0,
-                      g_pl_init_player->Pangle, 0);
+
+    g_cam_task->Chead_swap_idx = 0;
+    g_joy_cam_model->hidden = 1;
+    g_head_cam_objs[0]->hidden = g_joy_cam_model->hidden;
+
+    if (g_cam_task->Cidle_face_angle & 0x8000) {
+        math_tilt_rotation(&g_pl_follow_obj->rx, &g_pl_1->Pcontrol->up, 0, g_pl_1->Pangle, 0);
+        math_tilt_rotation(&g_pl_1_sld->rx, &g_pl_1->Pcontrol->up, 0, g_pl_1->Pangle, 0);
     }
-    g_pl_init_camera_task->Cidle_face_angle &= 0x7FFF;
+
+    g_cam_task->Cidle_face_angle &= 0x7FFF;
 }

@@ -1,0 +1,2 @@
+// Wave 497 (0x1F1)
+g_ufo_seed_tex_1 = 0x08004790; // type:tex pic:ufoseed01_Ntex

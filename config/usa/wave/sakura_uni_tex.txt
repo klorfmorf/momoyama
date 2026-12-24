@@ -1,0 +1,2 @@
+// Wave 363 (0x16B)
+g_sakura_uni_tex_1 = 0x09000000; // type:tex pic:sakurauni01_Ntex

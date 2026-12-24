@@ -14,7 +14,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 #### 2. Install MIPS Binutils and a Host C Compiler
 
-A host C compiler like GCC is required to perform C syntax checks and collect header dependencies. You do not need to install IDO 5.3 or `asm-processor` manually, as they are downloaded automatically during the build.
+The host C compiler checks the syntax, finds the headers each file uses, and builds the SDK's tools for samples (`vadpcm_enc` and `tabledesign`). The build downloads IDO 5.3, the original compiler, by itself.
 
 **Debian / Ubuntu:**
 
@@ -53,23 +53,42 @@ sudo pacman -S base-devel
    uv run ninja
    ```
 
-You can also use the following `ninja` commands for common build tasks:
+   This splits the ROM into `asm/`, `bin/` and `data/`, builds `build/usa/mnsg.z64` and compares its SHA-1 checksum. That ROM has all its files decompressed; `uv run ninja compressed` makes the one that was sold.
+
+### Commands
 
 | Command | Description |
 | --- | --- |
 | `uv run ninja` | Build the ROM and verify its SHA-1 checksum. |
+| `uv run ninja compressed` | Also compress it to `build/usa/mnsg.compressed.z64`, which is identical to the retail ROM. |
+| `uv run ninja boot` | Write `build/usa/mnsg.boot.z64` with a header checksum that matches its contents. Use it to run a modified ROM; the SHA-1 check of `uv run ninja` fails for those. |
 | `uv run ninja build/usa/src/sys/anime.c.o` | Build a single object file. |
-| `uv run ninja tools` | Download all optional tools (`m2c`, `asm-differ`, `decomp-permuter`, and `objdiff-cli`). |
+| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. `uv run ninja` and `uv run ninja boot` do it too. |
 | `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools and split files as well). |
+| `uv run configure.py --profiler` | Then run `uv run ninja`: `build/usa/mnsg.boot.z64` shows the developers' load bars (`src/sys/profiler.c`). Run `uv run configure.py` again to go back to the matching build. |
 
-## Decompilation Tools
+The files in `data/` can be edited: scripts, textures, models, animations, music and the objects of the stages. A split keeps those that were changed. To get the original of a file back, delete it and run `uv run ninja`.
 
-Once you have downloaded the optional tools with `uv run ninja tools`, you can run the Python-based utilities through `uv`:
+## Development
+
+### Comparing code
+
+When a change to the code makes the ROM differ, [`asm-differ`](https://github.com/simonlindholm/asm-differ) shows what changed in a function. It needs a copy of a matching build:
 
 ```bash
-uv run python build/tools/m2c-*/m2c.py -t mips-ido-c asm/usa/nonmatchings/...
-uv run python build/tools/asm-differ-*/diff.py -mw FUNC
-uv run python build/tools/decomp-permuter-*/permuter.py DIR
+uv run ninja && mkdir -p expected/build && cp -r build/usa expected/build/
+uv run ninja asm-differ
+uv run --group diff python build/tools/asm-differ-*/diff.py -mwo FUNCTION
 ```
 
-Running `configure.py` also generates an `objdiff.json` configuration file for use with `objdiff`.
+### Build scripts
+
+`configure.py` writes `build.ninja`. What the build runs is in `tools/build/`, and what extracts and compiles the files in `data/` is in `tools/assets/`, with a folder for each format. `tools/splat_ext/` connects these to [splat](https://github.com/ethteck/splat). To check changes to them:
+
+```bash
+uv run --group dev pytest
+uv run --group dev ruff check
+uv run --group dev mypy
+```
+
+To rename a file of the game everywhere, run `uv run python -m tools.rename_file OLD NEW`. It lists the changes; `--write` makes them.

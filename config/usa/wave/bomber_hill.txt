@@ -1,0 +1,4 @@
+// Wave 1215 (0x4BF)
+g_bomber_hill_dl = 0x08001CF0; // type:dl
+g_bomber_hill_tex_1 = 0x08001DF0; // type:tex pic:bomberhill01_Rtex
+g_bomber_hill_tex_2 = 0x08002DF0; // type:tex pic:bomberhill02_Rtex

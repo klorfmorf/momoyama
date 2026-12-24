@@ -1,0 +1,2 @@
+// Wave 310 (0x136)
+g_tree_douchu_18_anim = 0x0800004C; // type:anim

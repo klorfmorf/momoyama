@@ -1,0 +1,2 @@
+// Wave 590 (0x24E)
+g_suimon_tex_1 = 0x08000350; // type:tex pic:suimon01_Ntex

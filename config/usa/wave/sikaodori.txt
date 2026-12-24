@@ -1,0 +1,3 @@
+// Wave 415 (0x19F)
+g_sikaodori_tex_1 = 0x080034A0; // type:tex pic:sikaodori01_Ntex
+g_sikaodori_tex_2 = 0x080044A0; // type:tex pic:sikaodori02_Ntex

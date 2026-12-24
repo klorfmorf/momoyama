@@ -1,0 +1,2 @@
+// Wave 406 (0x196)
+g_ooiri_tex_1 = 0x08000180; // type:tex pic:ooiri01_Ntex

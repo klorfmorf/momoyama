@@ -1,0 +1,5 @@
+// Wave 655 (0x28F)
+g_title_kashiwagi_tex_1 = 0x080060C0; // type:tex pic:titlekashiwagi01_Ntex
+g_title_kashiwagi_tex_2 = 0x080070C0; // type:tex pic:titlekashiwagi02_Ntex
+g_title_kashiwagi_tex_3 = 0x080080C0; // type:tex pic:titlekashiwagi03_Ntex
+g_title_kashiwagi_tex_4 = 0x080090C0; // type:tex pic:titlekashiwagi04_Ntex

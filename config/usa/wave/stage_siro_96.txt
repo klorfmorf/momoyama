@@ -23,3 +23,5 @@ g_stage_siro_102_planes = 0x080224A0; // type:planes
 g_stage_siro_102_tree = 0x08023954; // type:tree
 g_stage_siro_103_planes = 0x080252B0; // type:planes
 g_stage_siro_103_tree = 0x08026C28; // type:tree
+
+g_stage_siro_96_tex_1 = 0x080296F0; // type:tex pic:C4_siro96_01_Ctex

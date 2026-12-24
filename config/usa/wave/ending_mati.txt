@@ -1,0 +1,17 @@
+// Wave 1252 (0x4E4)
+g_ending_mati_tex_1 = 0x08007910; // type:tex pic:endingmati01_Otex
+g_ending_mati_tex_2 = 0x08008910; // type:tex pic:endingmati02_Otex
+g_ending_mati_tex_3 = 0x08009910; // type:tex pic:endingmati03_Otex
+g_ending_mati_tex_4 = 0x0800A910; // type:tex pic:endingmati04_Otex
+g_ending_mati_tex_5 = 0x0800B910; // type:tex pic:endingmati05_Otex
+g_ending_mati_tex_6 = 0x0800C910; // type:tex pic:endingmati06_Otex
+g_ending_mati_tex_7 = 0x0800D910; // type:tex pic:endingmati07_Otex
+g_ending_mati_tex_8 = 0x0800E910; // type:tex pic:endingmati08_Otex
+g_ending_mati_tex_9 = 0x0800F910; // type:tex pic:endingmati09_Otex
+g_ending_mati_tex_10 = 0x08010910; // type:tex pic:endingmati10_Otex
+g_ending_mati_tex_11 = 0x08011910; // type:tex pic:endingmati11_Otex
+g_ending_mati_tex_12 = 0x08012910; // type:tex pic:endingmati12_Otex
+g_ending_mati_tex_13 = 0x08013910; // type:tex pic:endingmati13_Otex
+g_ending_mati_tex_14 = 0x08014910; // type:tex pic:endingmati14_Otex
+g_ending_mati_tex_15 = 0x08015910; // type:tex pic:endingmati15_Otex
+g_ending_mati_tex_16 = 0x08016910; // type:tex pic:endingmati16_Otex

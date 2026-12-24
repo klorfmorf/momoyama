@@ -1,0 +1,2 @@
+// Wave 432 (0x1B0)
+g_stone_pillar_tex_1 = 0x08000490; // type:tex pic:stonepillar01_Ntex

@@ -1,10 +1,10 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/spline.h"
-#include "common.h"
-#include "structs.h"
 
-#include "prevent_bss_reordering.h"
-
-void func_800376B0(Vec3f *out, Vec3f *points, float tension, float t)
+void spline_eval_cardinal(Vec3f *out, Vec3f *points, float tension, float t)
 {
     float t2;
     float s;
@@ -29,7 +29,7 @@ void func_800376B0(Vec3f *out, Vec3f *points, float tension, float t)
            + points[3].z * ((t3 - t2) * tension);
 }
 
-void func_800377F4(Vec3f *out, SplinePath *path, float t)
+void spline_get_pos(Vec3f *out, SplinePath *path, float t)
 {
     short index;
     Vec3f *p;
@@ -37,29 +37,33 @@ void func_800377F4(Vec3f *out, SplinePath *path, float t)
     if (t < 0.0f || t > 1.0f) {
         return;
     }
+
     if (t < 1.0f) {
         t *= path->count - 1;
         index = t;
         t -= index;
+
         switch (path->type) {
-            case 0:
+            case SPLINE_LINEAR:
                 p = &path->points[index];
                 out->x = (p[1].x - p[0].x) * t + p[0].x;
                 out->y = (p[1].y - p[0].y) * t + p[0].y;
                 out->z = (p[1].z - p[0].z) * t + p[0].z;
                 break;
-            case 1:
-                func_800376B0(out, &path->points[index], path->tension, t);
+
+            case SPLINE_CARDINAL:
+                spline_eval_cardinal(out, &path->points[index], path->tension, t);
                 break;
         }
     } else {
         index = path->count - 1;
+
         switch (path->type) {
-            case 0:
+            case SPLINE_LINEAR:
                 p = &path->points[index];
                 *out = *p;
                 break;
-            case 1:
+            case SPLINE_CARDINAL:
                 p = &path->points[index + 1];
                 *out = *p;
                 break;

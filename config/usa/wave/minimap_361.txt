@@ -1,0 +1,2 @@
+// Wave 768 (0x300)
+g_minimap_361_tex_1 = 0x08000000; // type:tex pic:C4_minimap361_01_Ntex

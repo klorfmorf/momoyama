@@ -1,0 +1,9 @@
+// Wave 437 (0x1B5)
+g_daruma_tex_1 = 0x0800FEC0; // type:tex pic:I8_daruma01_Ntex
+g_daruma_tex_2 = 0x080106C0; // type:tex pic:daruma02_Ntex
+g_daruma_tex_3 = 0x080116C0; // type:tex pic:daruma03_Ntex
+g_daruma_tex_4 = 0x080126C0; // type:tex pic:daruma04_Ntex
+g_daruma_tex_5 = 0x080136C0; // type:tex pic:daruma05_Ntex
+g_daruma_tex_6 = 0x080146C0; // type:tex pic:daruma06_Ntex
+g_daruma_tex_7 = 0x080156C0; // type:tex pic:daruma07_Ntex
+g_daruma_tex_8 = 0x080166C0; // type:tex pic:daruma08_Ntex

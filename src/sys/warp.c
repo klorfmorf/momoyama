@@ -1,16 +1,22 @@
+/*
+ * Author: Makoto Yamaguchi (possible)
+ */
+
 #include "sys/warp.h"
-#include "common.h"
-#include "sys/stage.h"
-#include "sys/step.h"
-#include "sys/sys.h"
-#include "douchu/stage_sub.h"
+#include "math_types.h"
+#include "task.h"
+#include "diary/option.h"
 #include "douchu/pl_init.h"
-#include "unk.h"
+#include "douchu/stage_setup.h"
+#include "sys/game_step.h"
+#include "sys/save.h"
+#include "sys/stage.h"
+#include "sys/sys.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-EntryPoint D_8006D410[16] = {
+static EntryPoint entry_points[16] = {
     { 350, -440, 0, 57, 512, 19 },
     { 300, 730, 222, 334, 135, 19 },
     { 358, 150, 171, -55, 512, 19 },
@@ -31,167 +37,175 @@ EntryPoint D_8006D410[16] = {
 
 // clang-format on
 
-void func_80037000(void)
+void warp_to_next_boss3d_op(void)
 {
-    if (g_sys->intended_stage_id >= 0x263) {
-        g_sys->next_stage_id = 0x25F;
+    if (g_sys->stage_no >= STAGE_FIRST_BOSS3D_OP + 4) {
+        g_sys->next_stage_no = STAGE_FIRST_BOSS3D_OP;
     } else {
-        g_sys->next_stage_id = g_sys->intended_stage_id + 1;
+        g_sys->next_stage_no = g_sys->stage_no + 1;
     }
-    func_80003728(GAME_STEP_WARP_NEXT);
+
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void func_80037060(void)
+void warp_options_to_erase(void)
 {
-    g_sys_real.stepw_end = 2;
+    g_sys_real.stepw_end = OPTIONS_END_ERASE;
 }
 
-void func_80037070(void)
+void warp_erase_to_options(void)
 {
-    g_sys_real.stepw_end = 1;
+    g_sys_real.stepw_end = OPTIONS_END_REOPEN;
 }
 
-void func_80037080(void)
+void warp_options_to_title(void)
 {
-    g_sys_real.stepw_end = 3;
+    g_sys_real.stepw_end = OPTIONS_END_TITLE;
 }
 
-void func_80037090(void)
+void warp_to_options(void)
 {
-    func_80003728(GAME_STEP_OPTIONS);
+    game_step_set(GAME_STEP_OPTIONS);
 }
 
-void func_800370B0(void)
+void warp_to_first_boss3d_op(void)
 {
-    g_sys->next_stage_id = 0x260;
-    func_80003728(GAME_STEP_WARP_NEXT);
+    g_sys->next_stage_no = STAGE_FIRST_BOSS3D_OP + 1;
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void func_800370E8(void)
+void warp_to_goe_training(void)
 {
-    g_sys->entry.x = g_pl_init_player_head->tx;
-    g_sys->entry.y = g_pl_init_player_head->ty;
-    g_sys->entry.z = g_pl_init_player_head->tz;
-    g_sys->entry.facing = g_pl_init_player->Pangle;
-    stage_sub_set_start_position(0x1E0, 0, 25, 0, 0, 1);
+    g_sys->cont_pos.x = g_pl_1_sld->tx;
+    g_sys->cont_pos.y = g_pl_1_sld->ty;
+    g_sys->cont_pos.z = g_pl_1_sld->tz;
+    g_sys->cont_pos.direction = g_pl_1->Pangle;
+    stage_setup_set_start_pos(0x1E0, 0, 25, 0, 0, 1);
 }
 
-void func_800371B4(void)
+void warp_to_sas_training(void)
 {
-    g_sys->entry.x = g_pl_init_player_head->tx;
-    g_sys->entry.y = g_pl_init_player_head->ty;
-    g_sys->entry.z = g_pl_init_player_head->tz;
-    g_sys->entry.facing = g_pl_init_player->Pangle;
-    stage_sub_set_start_position(0x1E2, -213, 0, -357, 0x60, 1);
+    g_sys->cont_pos.x = g_pl_1_sld->tx;
+    g_sys->cont_pos.y = g_pl_1_sld->ty;
+    g_sys->cont_pos.z = g_pl_1_sld->tz;
+    g_sys->cont_pos.direction = g_pl_1->Pangle;
+    stage_setup_set_start_pos(0x1E2, -213, 0, -357, 0x60, 1);
 }
 
-int func_80037284(void)
+int warp_try_to_world_map(void)
 {
-    if (g_sys->intended_stage_group != 1 && g_sys->intended_stage_group != 2) {
+    if (g_sys->stage_group != STAGE_GROUP_ROAD && g_sys->stage_group != STAGE_GROUP_TOWN) {
         return 0;
     }
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = 0x226;
+
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = STAGE_FIRST_WORLD_MAP + 1;
     return 1;
 }
 
-void func_800372E8(void)
+void warp_to_world_map(void)
 {
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = 0x226;
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = STAGE_FIRST_WORLD_MAP + 1;
 }
 
-void func_8003731C(unsigned char index)
+void warp_to_entry_point(unsigned char index)
 {
-    EntryPoint *params = &D_8006D410[index];
+    EntryPoint *params = &entry_points[index];
 
-    g_sys->next_stage_id = params->stage_id;
-    g_sys->next_entry.x = params->x;
-    g_sys->next_entry.y = params->y;
-    g_sys->next_entry.z = params->z;
-    g_sys->next_entry.facing = params->player_yaw;
-    g_sys->next_entry.camera_yaw_step = params->camera_yaw;
-    func_80003728(GAME_STEP_WARP_NEXT);
+    g_sys->next_stage_no = params->stage_no;
+    g_sys->next_pos.x = params->x;
+    g_sys->next_pos.y = params->y;
+    g_sys->next_pos.z = params->z;
+    g_sys->next_pos.direction = params->pl_yaw;
+    g_sys->next_pos.cam_yaw_step = params->cam_yaw;
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void func_800373DC(void)
+void warp_to_ending(void)
 {
-    g_sys->next_stage_id = 0x240;
-    func_80003728(GAME_STEP_WARP_NEXT);
+    g_sys->next_stage_no = STAGE_FIRST_OP + 15;
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void func_80037414(void)
+void warp_to_boss3d_1(void)
 {
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = 0x221;
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = STAGE_FIRST_BOSS3D + 1;
 }
 
-void func_80037448(void)
+void warp_to_konami_logo(void)
 {
-    func_8000383C();
-    func_80003728(GAME_STEP_KONAMI_LOGO);
+    game_step_reset_all();
+    game_step_set(GAME_STEP_KONAMI_LOGO);
 }
 
-void func_80037470(unsigned char index)
+void warp_to_geton(unsigned char index)
 {
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = index + 0x239;
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = index + (STAGE_FIRST_OP + 8);
 }
 
-void func_800374AC(unsigned char index)
+void warp_to_bomber(unsigned char index)
 {
-    g_sys->next_stage_id = index + 0x21C;
-    func_80003728(GAME_STEP_WARP_NEXT);
+    g_sys->next_stage_no = index + STAGE_FIRST_BOMBER;
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void func_800374EC(void)
+void warp_retry_or_game_over(void)
 {
-    if (func_8000B578() == 0) {
-        func_80003728(GAME_STEP_GAME_OVER);
+    if (stage_lose_life() == 0) {
+        game_step_set(GAME_STEP_GAME_OVER);
     } else {
-        g_sys->next_stage_id = g_sys->intended_stage_id;
-        func_80003728(GAME_STEP_WARP_NEXT);
+        g_sys->next_stage_no = g_sys->stage_no;
+        game_step_set(GAME_STEP_START_NEXT);
     }
 }
 
-void func_80037548(void)
+void warp_after_boss(void)
 {
-    func_80003728(GAME_STEP_WARP_NEXT);
-    if (g_sys->intended_stage_group == 4) {
-        D_8015C608.bomber_reached[g_sys->intended_stage_group_index] = 1;
-        g_sys->next_stage_id = g_sys->intended_stage_group_index + 0x221;
+    game_step_set(GAME_STEP_START_NEXT);
+
+    if (g_sys->stage_group == STAGE_GROUP_BOMBER) {
+        g_save.bomber_reached[g_sys->stage_nai_no] = 1;
+        g_sys->next_stage_no = g_sys->stage_nai_no + (STAGE_FIRST_BOSS3D + 1);
     } else {
-        D_8015C608.stage_reached[g_sys->intended_stage_group_index] = 1;
-        switch (g_sys->intended_stage_group_index) {
+        g_save.stage_reached[g_sys->stage_nai_no] = 1;
+
+        switch (g_sys->stage_nai_no) {
             case 0:
                 break;
+
             case 1:
-                g_sys_real.next_stage_id = 0x132;
-                g_sys_real.next_entry.camera_yaw_step = 0;
-                g_sys_real.next_entry.x = 0x6C4;
-                g_sys_real.next_entry.y = 0x1B2;
-                g_sys_real.next_entry.z = 5;
-                g_sys_real.next_entry.facing = ANGLE_HALF;
+                g_sys_real.next_stage_no = 0x132;
+                g_sys_real.next_pos.cam_yaw_step = 0;
+                g_sys_real.next_pos.x = 0x6C4;
+                g_sys_real.next_pos.y = 0x1B2;
+                g_sys_real.next_pos.z = 5;
+                g_sys_real.next_pos.direction = ANGLE_HALF;
                 break;
+
             case 2:
                 g_sys_real.bgm = 0x49;
-                g_sys_real.next_stage_id = 0x14D;
-                g_sys_real.next_entry.camera_yaw_step = 0;
-                g_sys_real.next_entry.x = 0xE1;
-                g_sys_real.next_entry.y = 0x202;
-                g_sys_real.next_entry.z = -0x1F3;
-                g_sys_real.next_entry.facing = ANGLE_HALF;
+                g_sys_real.next_stage_no = 0x14D;
+                g_sys_real.next_pos.cam_yaw_step = 0;
+                g_sys_real.next_pos.x = 0xE1;
+                g_sys_real.next_pos.y = 0x202;
+                g_sys_real.next_pos.z = -0x1F3;
+                g_sys_real.next_pos.direction = ANGLE_HALF;
                 break;
+
             case 3:
                 break;
         }
     }
 }
 
-int func_8003767C(void)
+int warp_is_same_stage(void)
 {
-    if (g_sys_real.prev_stage_id == g_sys_real.intended_stage_id) {
+    if (g_sys_real.prev_stage_no == g_sys_real.stage_no) {
         return 1;
     }
+
     return 0;
 }

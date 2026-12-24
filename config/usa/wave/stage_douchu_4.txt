@@ -2,3 +2,6 @@
 g_stage_douchu_4_dl = 0x080036B0; // type:dl
 g_stage_douchu_4_planes = 0x08004D00; // type:planes
 g_stage_douchu_4_tree = 0x0800785C; // type:tree
+
+g_stage_douchu_4_tex_1 = 0x0800A690; // type:tex pic:douchu4_01_Dtex
+g_stage_douchu_4_tex_2 = 0x0800B690; // type:tex pic:douchu4_02_Dtex

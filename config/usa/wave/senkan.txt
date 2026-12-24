@@ -1,0 +1,6 @@
+// Wave 1245 (0x4DD)
+g_senkan_tex_1 = 0x08005210; // type:tex pic:C4_senkan01_Otex
+g_senkan_tex_2 = 0x08005A30; // type:tex pic:C4_senkan02_Otex
+g_senkan_tex_3 = 0x08006250; // type:tex pic:C4_senkan03_Otex
+g_senkan_tex_4 = 0x08006A70; // type:tex pic:senkan04_Otex
+g_senkan_tex_5 = 0x08007A70; // type:tex pic:senkan05_Otex

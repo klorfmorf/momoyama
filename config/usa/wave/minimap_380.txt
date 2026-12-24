@@ -1,0 +1,2 @@
+// Wave 786 (0x312)
+g_minimap_380_tex_1 = 0x08000000; // type:tex pic:C4_minimap380_01_Ntex

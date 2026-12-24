@@ -1,0 +1,2 @@
+// Wave 706 (0x2C2)
+g_st4_door_tex_1 = 0x08000650; // type:tex pic:st4door01_Ntex

@@ -1,0 +1,3 @@
+// Wave 1199 (0x4AF)
+g_ryo_tex_1 = 0x080001C0; // type:tex pic:ryo01_Btex
+g_ryo_tex_2 = 0x080011C0; // type:tex pic:ryo02_Btex

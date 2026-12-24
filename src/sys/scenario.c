@@ -1,233 +1,45 @@
-#include "prevent_bss_reordering.h"
+/*
+ * Author: Noriyuki Gonda (likely)
+ */
+
 #include "sys/scenario.h"
+#include "save_flags.h"
 #include "douchu/pl_init.h"
+#include "enemy/ene_main.h"
+#include "enemy/ene_util.h"
+#include "sys/flag.h"
 #include "sys/gfx_data.h"
-#include "sys/rom_trans.h"
-#include "sys/save_flags.h"
+#include "sys/rom_file.h"
 #include "sys/sd_main.h"
 #include "sys/sys.h"
-#include "sys/task.h"
-#include "sys/vibration_pak.h"
+#include "sys/tsk.h"
+#include "sys/vpak.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "unk.h"
+#include "data/files/enums.h"
+#include "data/scenario.h"
 
-int func_8003D9B8(int op, int a, int b);
-int func_8003DF68(void);
-int func_8003EACC(ChoiceEntry *item);
-int func_8003D468(int, int);
-int *func_8003DE48(int);
-char *func_8003CFA0(int);
-short *func_8003DF98(int, short *);
-unsigned int func_8003F038(int, int);
-void func_8003CFD0(Task *task, Obj *obj);
-void func_8003F18C(Task *task, Obj *obj);
-void func_8003D0B0(void);
-void func_8003E5EC(void);
-void func_8003E620(void);
-void func_8003E680(void);
-void func_8003E9E8(ChoiceEntry *item);
-void func_8003EB34(int window, short *text);
-int func_8003D68C(void);
-int func_8003EA14(void);
-int func_8003E888(ChoiceEntry *item);
-void func_8003EBAC(int, int);
-void func_8003E234(void);
-void func_8003E1A8(void);
-void func_8003E548(void);
-void func_8003E5B8(void);
-short *func_8003DE80(int, short *);
-void func_8003D17C(void);
-void func_8003DBEC(void);
-int *func_8003DB0C(int *);
-int *func_8003E6C0(int *);
-void func_8003E3EC(void);
-void func_8003E4C0(void);
-void func_8003E654(void);
-void func_8003E81C(void);
-int func_8003DDC4(int, int);
+typedef enum ScenarioState {
+    SCENARIO_RUN = 0,
+    SCENARIO_TEXT = 1,
+    SCENARIO_MENU = 2,
+    SCENARIO_PAGE = 3,
+    SCENARIO_BUTTON = 4,
+    SCENARIO_WINDOW_OPEN = 5,
+    SCENARIO_WINDOW_CLOSE = 6,
+    SCENARIO_WAIT = 7
+} ScenarioState;
 
-extern void *D_800779A0[794];
-extern short D_80078608[794];
+extern void *scripts[794];
+extern short script_file_ids[794];
 
 // clang-format off
 
 // <<<<< data >>>>>
-Gfx D_80076140[] = {
-    gsSPEndDisplayList(),
-};
+#include "sys/scenario_cursor_tex.inc.c"
+#include "sys/scenario_page_mark_tex.inc.c"
 
-unsigned short D_80076148[2048] = {
-    0x0000, 0x1001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xB801, 0x5001, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xE001, 0xD801, 0x9001, 0x2001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xD801, 0xD001, 0xD801, 0xC801, 0x7801, 0x1001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xD001, 0xD001, 0xD001, 0xD001, 0xD001, 0xA801, 0x4801, 0x1001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x0801, 0x1001, 0x1001, 0x1001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xD001, 0xC801, 0xC801, 0xD001, 0xC801, 0xD801, 0xC801, 0x9001, 0x4801, 0x0801, 0x1001, 0x0000, 0x0000, 0x0000,
-    0x3001, 0x9001, 0x9001, 0x8001, 0x8801, 0x8801, 0x7001, 0x5801, 0x5001, 0x5801, 0x5001, 0x5801, 0x2001, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xD001, 0xC801, 0xC801, 0xC801, 0xC801, 0xC801, 0xC801, 0xD001, 0xC001, 0x6801, 0x1801, 0x0000, 0x0000, 0x0000,
-    0x3801, 0xC801, 0xE001, 0xB801, 0xA801, 0xB001, 0xA801, 0xA801, 0xA801, 0xA001, 0xA001, 0xA801, 0x7801, 0x3001, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xD001, 0xC001, 0xC801, 0xC801, 0xC801, 0xC801, 0xC001, 0xC801, 0xC801, 0xA801, 0x4801, 0x1001, 0x0000, 0x0000,
-    0x1001, 0x8801, 0xF801, 0xC001, 0xB001, 0xB801, 0xA801, 0x9801, 0x9001, 0x9001, 0x9001, 0x9801, 0x4801, 0x3001, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xC801, 0xC001, 0xC001, 0xC001, 0xC001, 0xC801, 0xC001, 0xB001, 0x7801, 0x3001, 0x1001, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3001, 0x5001, 0x4801, 0x4801, 0x4801, 0x3001, 0x1801, 0x1801, 0x1001, 0x1801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xC801, 0xC001, 0xC001, 0xC001, 0xC001, 0xB801, 0x8801, 0x4001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x0000, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xC001, 0xC001, 0xC001, 0xC001, 0xA001, 0x5001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xC801, 0xA801, 0x9001, 0x7001, 0x3001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0x9001, 0x4801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1801, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x5001, 0x5001, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x7801, 0xC801, 0x9801, 0x4001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x7001, 0xB001, 0xC801, 0xB801, 0x8801, 0x2801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x6001, 0x8001, 0x9801, 0xA801, 0xC801, 0xA801, 0x3801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x1001, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x5801, 0x8801, 0x8001, 0x8001, 0x9801, 0xC801, 0xC001, 0x9801, 0x4001, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x6001, 0xC801, 0x8001, 0x6001, 0x3801, 0x2001, 0x1001, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x5801, 0x8801, 0x8001, 0x8001, 0x8001, 0x9001, 0xA801, 0xC801, 0xC801, 0x9001, 0x3001, 0x2801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0801, 0xB001, 0xF801, 0xF801, 0xF801, 0xF801, 0xE801, 0xD001, 0x7001, 0x6801, 0x4801, 0x1001, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x5801, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x7801, 0x9001, 0xA801, 0xC801, 0xA801, 0x6801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xD001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF001, 0xD801, 0xA001, 0x4001, 0x3001, 0x0000, 0x0000,
-    0x0801, 0x5801, 0x7801, 0x7001, 0x7801, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x9801, 0x7801, 0x2801, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x8001, 0xF801, 0xF801, 0xF001, 0xD801, 0xC001, 0xA801, 0x7801, 0x6001, 0x4801, 0x5001, 0x4001, 0x1001, 0x0000, 0x0000,
-    0x0000, 0x3001, 0x7801, 0x7001, 0x7001, 0x7801, 0x7801, 0x8001, 0x8001, 0x7001, 0x3001, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1801, 0x8801, 0xC001, 0xA801, 0x7801, 0x6001, 0x5001, 0x4801, 0x5001, 0x4801, 0x4001, 0x4001, 0x0801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2001, 0x8001, 0x7001, 0x7801, 0x7001, 0x8001, 0x7801, 0x4801, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1801, 0x4801, 0x4801, 0x4801, 0x5001, 0x4801, 0x4801, 0x4801, 0x3801, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2001, 0x5801, 0x5801, 0x7801, 0x7801, 0x4801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1001, 0x4801, 0x4801, 0x4801, 0x4001, 0x2001, 0x1801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2001, 0x5801, 0x5801, 0x4801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1001, 0x3001, 0x2001, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2001, 0x5801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x6001, 0x6001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x3001, 0xC801, 0x6001, 0x1001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x3801, 0xF001, 0xF801, 0xD801, 0x5801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x4801, 0xA801, 0x8801, 0x4801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x2001, 0x6801, 0xB001, 0xF001, 0xF801, 0xD001, 0x6001, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x9001, 0xF801, 0xF801, 0xE001, 0x9801, 0x7001, 0x2801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x4001, 0x4801, 0x6001, 0xB001, 0xE001, 0xF801, 0xD001, 0x6001, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xA801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xC801, 0xA001, 0x2801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2801, 0x4801, 0x4801, 0x4001, 0x5001, 0x9001, 0xD801, 0xF801, 0xD001, 0x6801, 0x3801, 0x2801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0801, 0xB001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xE001, 0xD001, 0x2801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x2801, 0x5001, 0x4801, 0x4801, 0x5001, 0x4001, 0x5001, 0x8801, 0xE001, 0xF801, 0xD801, 0x4001, 0x2801, 0x0000, 0x0000,
-    0x0000, 0x4001, 0xD001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xC801, 0x7801, 0x2001, 0x0000, 0x0000,
-    0x0000, 0x2801, 0x5001, 0x4801, 0x4801, 0x4801, 0x4801, 0x5001, 0x4001, 0x4801, 0x7801, 0xB801, 0x7801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x4801, 0xE801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xE801, 0xA001, 0x7801, 0x5801, 0x2801, 0x0801, 0x0000, 0x0000,
-    0x0000, 0x2001, 0x5001, 0x4801, 0x4801, 0x4801, 0x5001, 0x5001, 0x4801, 0x4801, 0x3801, 0x2801, 0x2801, 0x0000, 0x0000, 0x0000,
-    0x1001, 0x7801, 0xE801, 0xF801, 0xF801, 0xF801, 0xF001, 0xA001, 0x6801, 0x5001, 0x3801, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0801, 0x5001, 0x4801, 0x5001, 0x5001, 0x4801, 0x4001, 0x4001, 0x2801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x9801, 0xF801, 0xF801, 0xC801, 0x9001, 0x6801, 0x5001, 0x3801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0801, 0x4001, 0x5001, 0x4001, 0x3801, 0x2801, 0x1801, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1001, 0xA801, 0xD001, 0x8001, 0x5801, 0x5001, 0x3801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0801, 0x1801, 0x3001, 0x1801, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x1001, 0x5001, 0x6801, 0x4801, 0x3801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x1801, 0x3001, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0801, 0x4801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1801, 0xA801, 0xA001, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x3001, 0x8001, 0x5001, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xB001, 0xF801, 0xD801, 0x6801, 0x1801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x4001, 0xF801, 0xE001, 0xB001, 0xA001, 0x6001, 0x2001, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xB001, 0xF801, 0xF801, 0xF801, 0xD801, 0x6801, 0x1801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x6001, 0xF801, 0xF801, 0xF801, 0xF801, 0xE801, 0xC001, 0xA801, 0x7001, 0x4801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xB001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xD801, 0x6801, 0x4801, 0x1001, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x4001, 0x8801, 0xA001, 0xB801, 0xE801, 0xF001, 0xF801, 0xF801, 0xE801, 0xD001, 0xB001, 0x8801, 0x3801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xB001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xA001, 0x3801, 0x1001, 0x0000, 0x0000, 0x0000,
-    0x1001, 0x4801, 0x5001, 0x6001, 0x6801, 0x8001, 0x9801, 0xB001, 0xE001, 0xF001, 0xF801, 0xE801, 0x6801, 0x0801, 0x0000, 0x0000,
-    0x0000, 0x1001, 0xB001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0x9001, 0x1801, 0x0000, 0x0000,
-    0x0000, 0x3001, 0x5001, 0x4801, 0x4801, 0x4801, 0x5801, 0x5801, 0x7001, 0x7801, 0x9801, 0xA001, 0x7801, 0x1001, 0x0000, 0x0000,
-    0x0000, 0x2001, 0xB801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xE001, 0x9801, 0x1801, 0x0000, 0x0000,
-    0x0000, 0x1801, 0x5001, 0x4801, 0x5001, 0x5001, 0x4001, 0x2801, 0x3001, 0x3001, 0x3001, 0x1801, 0x1801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3001, 0xD001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xE801, 0xB001, 0x4001, 0x3801, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x2001, 0x3001, 0x3001, 0x3001, 0x0801, 0x0801, 0x0801, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3801, 0xD001, 0xF801, 0xF801, 0xF801, 0xF801, 0xF801, 0xC001, 0x6001, 0x3001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0801, 0x0000, 0x0801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x5001, 0xE001, 0xF801, 0xF801, 0xF001, 0xD001, 0x8801, 0x2001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x6001, 0xE801, 0xF801, 0xD801, 0x9001, 0x3001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x6001, 0xB801, 0x9801, 0x5001, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x3001, 0x2801, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-};
-
-Gfx D_80077148[] = {
-    gsSPEndDisplayList(),
-};
-
-unsigned short D_80077150[512] = {
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0009, 0x001D, 0x0031, 0x003B, 0x003D, 0x0031, 0x001D, 0x0007, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0009, 0x0033, 0x003B, 0x003D, 0x003B, 0x003F, 0x003D, 0x003D, 0x003F, 0x003D, 0x002D, 0x000F, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0003, 0x0015, 0x0025, 0x0031, 0x0039, 0x003B, 0x003D, 0x003D, 0x003F, 0x10BF, 0x213F, 0x087F, 0x002F, 0x000B, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0007, 0x000F, 0x001B, 0x001B, 0x0025, 0x002D, 0x003B, 0x10BF, 0x423F, 0xFFFF, 0xB5BF, 0x213F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000F, 0x000D, 0x001B, 0x0025, 0x002F, 0x087B, 0x297F, 0x39FF, 0x297F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0009, 0x001D, 0x0031, 0x003B, 0x003D, 0x0031, 0x001D, 0x0007, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0027, 0x0033, 0x0039, 0x087F, 0x087F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0000, 0x0009, 0x0033, 0x003B, 0x003D, 0x003B, 0x003F, 0x003D, 0x003D, 0x003F, 0x003D, 0x002D, 0x000F, 0x0000, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0025, 0x002F, 0x0037, 0x003F, 0x003F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0003, 0x0015, 0x0025, 0x0031, 0x0039, 0x003B, 0x003D, 0x003D, 0x003F, 0x10BF, 0x213F, 0x087F, 0x002F, 0x000B, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0025, 0x002D, 0x0037, 0x003F, 0x003F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0007, 0x000F, 0x001B, 0x001B, 0x0025, 0x002D, 0x003B, 0x10BF, 0x423F, 0xFFFF, 0xB5BF, 0x213F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0025, 0x002D, 0x0035, 0x003F, 0x003F, 0x003F, 0x003F, 0x0015, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000F, 0x000D, 0x001B, 0x0025, 0x002F, 0x087B, 0x297F, 0x39FF, 0x297F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0025, 0x002D, 0x0035, 0x003F, 0x003F, 0x003F, 0x003F, 0x0015, 0x0000, 0x0000,
-    0x0007, 0x000D, 0x000D, 0x000D, 0x0011, 0x001B, 0x0027, 0x0033, 0x0039, 0x087F, 0x087F, 0x003F, 0x003F, 0x0017, 0x0000, 0x0000,
-    0x0003, 0x000B, 0x000B, 0x000D, 0x0011, 0x001B, 0x0023, 0x002D, 0x0035, 0x003F, 0x003F, 0x003F, 0x002F, 0x0005, 0x0000, 0x0000,
-    0x0003, 0x000B, 0x000B, 0x000D, 0x0011, 0x001B, 0x0023, 0x002D, 0x0035, 0x003F, 0x003F, 0x003F, 0x002F, 0x0005, 0x0000, 0x0000,
-    0x0000, 0x0003, 0x0007, 0x0007, 0x000D, 0x001B, 0x0023, 0x002B, 0x0037, 0x003D, 0x0037, 0x0019, 0x0005, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0003, 0x0007, 0x0007, 0x000D, 0x001B, 0x0023, 0x002B, 0x0037, 0x003D, 0x0037, 0x0019, 0x0005, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0009, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-};
-
-void *D_80077550[123] = {
+static void *file_names[123] = {
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
@@ -261,7 +73,7 @@ void *D_80077550[123] = {
     "StageDanshin", "StageGojou", "Stage313",
 };
 
-void *D_8007773C[45] = {
+static void *msg_names[45] = {
     "ShopDigestSelect", "m_agito", "m_ajito2", "m_aki",
     "m_akiyoshi", "m_bossname", "m_danshin", "m_doutyu",
     "m_dragon", "m_eding", "m_eraya", "m_fuji",
@@ -276,7 +88,7 @@ void *D_8007773C[45] = {
     "sc_test_102",
 };
 
-Gfx D_800777F0[] = {
+static Gfx sprite_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
@@ -292,492 +104,544 @@ Gfx D_800777F0[] = {
     gsSPEndDisplayList(),
 };
 
-int *D_80077858 = NULL;
+static int *script_pos = NULL;
 
-unsigned int D_8007785C = 0x00000100;
+unsigned int g_scenario_face_id = 0x00000100;
 
-Task *D_80077860 = NULL;
+Task *g_scenario_task = NULL;
 
-char D_80077864[] = "**********************************************\n";
+static char separator[] = "**********************************************\n";
 
-unsigned short D_80077894[16] = {
-    697, 697, 697, 697, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 0,
+static unsigned short face_file_ids[16] = {
+    FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER,
+    FILE_SC_FACE_SHALON, FILE_SC_FACE_BARON, FILE_SC_FACE_COLON, FILE_SC_FACE_DANSHIN,
+    FILE_SC_FACE_POLON, FILE_SC_FACE_IMPACT, FILE_SC_FACE_KOREZOU, FILE_SC_FACE_KORYUTA,
+    FILE_SC_FACE_MONOSHIRI, FILE_SC_FACE_OMITSU, FILE_SC_FACE_RANKO,
+    0,
 };
 
-
 // <<<<< bss >>>>>
-unsigned int D_801C7740;
-unsigned int D_801C7744;
-int            D_801C7748;
-int            D_801C774C;
-int            D_801C7750;
-int            D_801C7754;
-int            D_801C7758;
-int            D_801C775C;
-int            D_801C7760;
-int            D_801C7764;
-int            D_801C7768;
-int            D_801C776C;
-int            D_801C7770;
-unsigned int   D_801C7774;
-int            D_801C7778[2];
-unsigned char  D_801C7780[24];
-int            D_801C7798;
-int            D_801C779C;
-int            D_801C77A0[2];
-unsigned char  D_801C77A8[48];
-int            D_801C77D8;
-int            D_801C77DC;
-int            D_801C77E0[2];
-ScriptWaitState D_801C77E8;
-ChoiceEntry   *D_801C7800;
-ChoiceEntry    D_801C7808[10];
-TaskFunc D_801C78D0;
-int            D_801C78D4;
-ScriptPageMark D_801C78D8;
-int            D_801C78E8;
-int            D_801C78EC;
-int            D_801C78F0;
-int            D_801C78F4;
-int            D_801C78F8;
-unsigned char  D_801C78FC[4];
-int            D_801C7900;
-int            D_801C7904;
-Controller     D_801C7908;
-int            D_801C7920;
-int            D_801C7924;
-int            D_801C7928;
-int            D_801C792C;
-unsigned char  D_801C7930[16];
+unsigned int             g_scenario_arg_1;
+unsigned int             g_scenario_arg_2;
+int                      g_scenario_arg_3;
+int                      g_scenario_arg_4;
+int                      g_scenario_result;
+int                      g_scenario_window_id;
+int                      g_scenario_window_x;
+int                      g_scenario_window_y;
+static int               window_from_x;
+static int               window_from_y;
+int                      g_scenario_window_style;
+static int               window_effect;
+int                      g_scenario_no_cancel;
+static unsigned int      cancel_script;
+static int               unused_words[2];
+int                      g_scenario_char_wait;
+int                      g_scenario_char_timer[2];
+int                      g_scenario_chars_per_frame;
+static int               state[2];
+static ScenarioProgress  progress;
+static ChoiceEntry      *cur_choice;
+static ChoiceEntry       choices[10];
+static TaskFunc          menu_exec;
+static int               unused_2;
+static ScenarioPageMark  page_mark;
+static int               file_id;
+static int               seg_id;
+static int               addr_offset;
+static int               return_pos;
+static int               return_file_id;
+static unsigned char     paused[4];
+static int               controller_id;
+static int               chr;
+Controller               g_scenario_controller;
+int                      g_scenario_is_choosing;
+static int               was_choosing;
+static int               chose;
+int                      g_scenario_choice_id;
+unsigned char            g_scenario_delay[16];
 
 // clang-format on
 
-char *func_8003CFA0(int id)
+char *scenario_get_file_name(int id)
 {
-    return (D_80077550[id] != NULL) ? D_80077550[id] : "?";
+    return (file_names[id] != NULL) ? file_names[id] : "?";
 }
 
-void func_8003CFD0(Task *task, Obj *obj)
+void scenario_task_main(Task *task, Obj *obj)
 {
-    if (D_801C7930[0] != 0) {
-        D_801C7930[0]--;
+    if (g_scenario_delay[0] != 0) {
+        g_scenario_delay[0]--;
     } else {
-        func_8003D68C();
-        func_8003D0B0();
+        scrun();
+        scenario_update_choosing();
     }
 }
 
-void func_8003D01C(Task *task, Obj *obj)
+void scenario_task_init(Task *task, Obj *obj)
 {
-    D_80077860 = task;
-    func_8003D428();
-    func_8003521C(func_8003CFD0);
-    D_801C7930[0] = 5;
+    g_scenario_task = task;
+    scenario_stop();
+    tsk_chg(scenario_task_main);
+    g_scenario_delay[0] = 5;
 }
 
-void func_8003D058(void)
+void scenario_create_task(void)
 {
-    func_80034B24(func_8003D01C, 0);
+    tsk_create(scenario_task_init, 0);
 }
 
-void func_8003D080(void)
+void scenario_kill_task(void)
 {
-    func_8000C838();
-    func_80035044(D_80077860);
-    D_80077860 = NULL;
+    window_clear_all();
+    tsk_kill(g_scenario_task);
+    g_scenario_task = NULL;
 }
 
-void func_8003D0B0(void)
+void scenario_update_choosing(void)
 {
-    D_801C792C = func_8003F0FC();
-    if (D_801C792C == -1) {
-        if (D_801C7924 == 1) {
-            D_801C7928 = 1;
+    g_scenario_choice_id = scenario_get_choice_id();
+    if (g_scenario_choice_id == -1) {
+        if (was_choosing == 1) {
+            chose = 1;
         } else {
-            D_801C7928 = 0;
+            chose = 0;
         }
-        D_801C7924 = D_801C7920;
-        D_801C7920 = 0;
+
+        was_choosing = g_scenario_is_choosing;
+        g_scenario_is_choosing = 0;
     } else {
-        D_801C7928 = 0;
-        D_801C7924 = D_801C7920;
-        D_801C7920 = 1;
+        chose = 0;
+        was_choosing = g_scenario_is_choosing;
+        g_scenario_is_choosing = 1;
     }
-    if (D_801C7920 == 0 && D_801C7924 == 1) {
-        D_801C7928 = 1;
+
+    if (g_scenario_is_choosing == 0 && was_choosing == 1) {
+        chose = 1;
     } else {
-        D_801C7928 = 0;
+        chose = 0;
     }
 }
 
-void func_8003D17C(void)
+void scenario_read_controller(void)
 {
-    if (D_801C7900 == 1) {
-        D_801C7908 = g_sys->controller[0];
-    } else if (D_801C7900 == 2) {
-        D_801C7908 = g_sys->controller[1];
-    } else if (D_801C7900 == 3) {
-        D_801C7908.status = g_sys->controller[0].status | g_sys->controller[1].status;
-        D_801C7908.button_held_down =
-            g_sys->controller[0].button_held_down | g_sys->controller[1].button_held_down;
-        D_801C7908.button_pressed =
-            g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed;
-        D_801C7908.stick_raw_x =
+    if (controller_id == 1) {
+        g_scenario_controller = g_sys->controller[0];
+    } else if (controller_id == 2) {
+        g_scenario_controller = g_sys->controller[1];
+    } else if (controller_id == 3) {
+        g_scenario_controller.status = g_sys->controller[0].status | g_sys->controller[1].status;
+        g_scenario_controller.btn_held_down =
+            g_sys->controller[0].btn_held_down | g_sys->controller[1].btn_held_down;
+        g_scenario_controller.btn_pressed =
+            g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed;
+        g_scenario_controller.stick_raw_x =
             g_sys->controller[0].stick_raw_x + g_sys->controller[1].stick_raw_x;
-        D_801C7908.stick_raw_y =
+        g_scenario_controller.stick_raw_y =
             g_sys->controller[0].stick_raw_y + g_sys->controller[1].stick_raw_y;
-        if (D_801C7908.stick_raw_x >= 128) {
-            D_801C7908.stick_raw_x = 128;
+
+        if (g_scenario_controller.stick_raw_x >= 128) {
+            g_scenario_controller.stick_raw_x = 128;
         }
-        if (D_801C7908.stick_raw_x < -128) {
-            D_801C7908.stick_raw_x = -128;
+        if (g_scenario_controller.stick_raw_x < -128) {
+            g_scenario_controller.stick_raw_x = -128;
         }
-        if (D_801C7908.stick_raw_y >= 128) {
-            D_801C7908.stick_raw_y = 128;
+        if (g_scenario_controller.stick_raw_y >= 128) {
+            g_scenario_controller.stick_raw_y = 128;
         }
-        if (D_801C7908.stick_raw_y < -128) {
-            D_801C7908.stick_raw_y = -128;
+        if (g_scenario_controller.stick_raw_y < -128) {
+            g_scenario_controller.stick_raw_y = -128;
         }
     }
 }
 
-int func_8003D310(int index)
+int scTalkStart(int index)
 {
-    if (func_8003F1D8()) {
-        func_8003D428();
-        func_8000C838();
+    if (scenario_is_running()) {
+        scenario_stop();
+        window_clear_all();
     }
-    D_801C7900 = 3;
-    D_801C7904 = -1;
-    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index, D_80078608[index],
-            D_800779A0[index]));
-    return func_8003D468((int)D_800779A0[index], D_80078608[index]);
+
+    controller_id = 3;
+    chr = -1;
+    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index, script_file_ids[index],
+            scripts[index]));
+    return scrunPrepare((int)scripts[index], script_file_ids[index]);
 }
 
-int func_8003D388(int index, int controller)
+int scTalkStartPl(int index, int controller)
 {
-    if (func_8003F1D8()) {
-        func_8003D428();
-        func_8000C838();
+    if (scenario_is_running()) {
+        scenario_stop();
+        window_clear_all();
     }
-    D_801C7900 = controller;
-    if (g_pl_init_task_view[controller] != NULL) {
-        D_801C7904 = g_pl_init_task_view[controller]->Pcharacter;
+
+    controller_id = controller;
+
+    if (g_pl_tasks[controller] != NULL) {
+        chr = g_pl_tasks[controller]->Pcharacter;
     } else {
-        D_801C7904 = -1;
+        chr = -1;
     }
-    return func_8003D468((int)D_800779A0[index], D_80078608[index]);
+
+    return scrunPrepare((int)scripts[index], script_file_ids[index]);
 }
 
-void func_8003D428(void)
+void scenario_stop(void)
 {
-    func_8003D468(0, -1);
+    scrunPrepare(0, -1);
 }
 
-void func_8003D44C(void)
+void scenario_pause(void)
 {
-    D_801C78FC[0] = 1;
+    paused[0] = 1;
 }
 
-void func_8003D45C(void)
+void scenario_resume(void)
 {
-    D_801C78FC[0] = 0;
+    paused[0] = 0;
 }
 
-int func_8003D468(int script, int id)
+int scrunPrepare(int script, int id)
 {
-    if (D_80077860 == NULL) {
+    if (g_scenario_task == NULL) {
         PRINTF(("scrun: no scenario task?\n"));
         return 0;
     }
+
     PRINTF(("scrunprepare: %08x\n", script));
-    D_801C78E8 = id;
+    file_id = id;
+
     if (id != -1) {
-        D_801C77E8.file_addr = func_800141C4(D_801C78E8);
-        if (D_801C77E8.file_addr == -1) {
-            PRINTF(("scrunPrepare: fatal: undecoded wave: %d.\n", D_801C78E8));
-            func_80013B14(D_801C78E8);
+        progress.file_addr = wave_uty_get_addr(file_id);
+        if (progress.file_addr == -1) {
+            PRINTF(("scrunPrepare: fatal: undecoded wave: %d.\n", file_id));
+            wave_uty_load(file_id);
+
             PRINTF(("次の行のコマンドを入力してください\n"));
-            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8,
-                    func_8003CFA0(D_801C78E8)));
-            D_801C77E8.file_addr = func_800141C4(D_801C78E8);
+            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", file_id,
+                    scenario_get_file_name(file_id)));
+            progress.file_addr = wave_uty_get_addr(file_id);
         }
-        D_801C77E8.file_addr &= ~WAVE_DATA_TLB;
-        D_801C78EC = func_80001E50(D_801C78E8);
-        D_801C78F0 = func_8003DDC4(script, id) - script;
-        D_80077858 = func_8003DE48(script);
+
+        progress.file_addr &= ~LOADED_FILE_TLB;
+        seg_id = rom_file_get_segment(file_id);
+        addr_offset = scGetAddress(script, id) - script;
+        script_pos = scenario_to_pointer(script);
     } else {
-        D_801C77E8.file_addr = 0;
-        D_801C78EC = 0;
-        D_801C78F0 = 0;
-        D_80077858 = NULL;
-        D_801C7900 = 3;
-        D_801C7904 = -1;
+        progress.file_addr = 0;
+        seg_id = 0;
+        addr_offset = 0;
+        script_pos = NULL;
+        controller_id = 3;
+        chr = -1;
     }
-    D_801C7740 = 0;
-    D_801C7744 = 0;
-    D_801C7748 = 0;
-    D_801C774C = 0;
-    D_801C7750 = 0;
-    D_801C7754 = 0;
-    D_801C7758 = 24;
-    D_801C775C = 24;
-    D_801C7760 = 24;
-    D_801C7764 = 24;
-    D_801C7768 = 0;
-    D_801C776C = 0;
-    D_801C7770 = 0;
-    D_801C7774 = 0;
-    D_801C7798 = 1;
-    D_801C77A0[0] = 0;
-    D_801C77D8 = 1;
-    D_801C77E0[0] = 0;
-    D_801C77E8.text = NULL;
-    D_801C77E8.last_char = -1;
-    D_801C78D0 = NULL;
-    D_801C77E8.choice_state = 0;
-    D_801C78FC[0] = 0;
-    D_801C77E8.hurry = 0;
-    D_801C7920 = 0;
-    D_801C7924 = 0;
-    D_801C7928 = 0;
-    D_801C792C = 0;
-    func_80024088(0x82);
-    D_8007785C = SCRIPT_FACE_NONE;
-    SCRIPT_WORK(D_80077860)->cursor_blink = 0;
-    SCRIPT_WORK(D_80077860)->page_mark_blink = 0;
+
+    g_scenario_arg_1 = 0;
+    g_scenario_arg_2 = 0;
+    g_scenario_arg_3 = 0;
+    g_scenario_arg_4 = 0;
+    g_scenario_result = 0;
+    g_scenario_window_id = 0;
+    g_scenario_window_x = 24;
+    g_scenario_window_y = 24;
+    window_from_x = 24;
+    window_from_y = 24;
+    g_scenario_window_style = 0;
+    window_effect = 0;
+    g_scenario_no_cancel = 0;
+    cancel_script = 0;
+    g_scenario_char_wait = 1;
+    g_scenario_char_timer[0] = 0;
+    g_scenario_chars_per_frame = 1;
+    state[0] = SCENARIO_RUN;
+    progress.text = NULL;
+    progress.last_char = -1;
+    menu_exec = NULL;
+    progress.choice_state = 0;
+    paused[0] = 0;
+    progress.hurry = 0;
+    g_scenario_is_choosing = 0;
+    was_choosing = 0;
+    chose = 0;
+    g_scenario_choice_id = 0;
+    flag_clear(SAVE_FLAG_SILENT_CHOICE);
+    g_scenario_face_id = SCENARIO_FACE_NONE;
+    SCENARIO_WORK(g_scenario_task)->cursor_blink = 0;
+    SCENARIO_WORK(g_scenario_task)->page_mark_blink = 0;
+
     return 1;
 }
 
-int func_8003D68C(void)
+int scrun(void)
 {
     int cmd;
     int *var;
     int op;
     int word;
 
-    if (D_80077858 == NULL) {
+    if (script_pos == NULL) {
         return 0;
     }
-    if (D_801C78FC[0] != 0) {
+    if (paused[0] != 0) {
         return 2;
     }
-    func_8003D17C();
-    while (D_80077858 != NULL) {
-        switch (D_801C77E0[0]) {
-            case 1:
-                func_8003DBEC();
+
+    scenario_read_controller();
+
+    while (script_pos != NULL) {
+        switch (state[0]) {
+            case SCENARIO_TEXT:
+                scenario_run_text();
                 return 1;
-            case 2:
-                func_8003E81C();
+
+            case SCENARIO_MENU:
+                scenario_run_menu();
                 return 1;
-            case 3:
-                func_8003E3EC();
+
+            case SCENARIO_PAGE:
+                scenario_wait_page();
                 return 1;
-            case 4:
-                func_8003E4C0();
+
+            case SCENARIO_BUTTON:
+                scenario_wait_btn();
                 return 1;
-            case 5:
-                func_8003E5EC();
-                if (D_801C77E0[0] == 0) {
+
+            case SCENARIO_WINDOW_OPEN:
+                scenario_wait_window_open();
+
+                if (state[0] == SCENARIO_RUN) {
                     break;
                 }
+
                 return 1;
-            case 6:
-                func_8003E620();
-                if (D_801C77E0[0] == 0) {
+
+            case SCENARIO_WINDOW_CLOSE:
+                scenario_wait_window_close();
+
+                if (state[0] == SCENARIO_RUN) {
                     break;
                 }
+
                 return 1;
-            case 7:
-                func_8003E654();
+
+            case SCENARIO_WAIT:
+                scenario_wait_frames();
                 return 1;
         }
-        cmd = *D_80077858++;
+
+        cmd = *script_pos++;
         switch (cmd) {
-            case SCRIPT_OP_LET:
-                D_80077858 = func_8003DE48((int)func_8003DB0C(D_80077858));
+            case SCENARIO_OP_LET:
+                script_pos = scenario_to_pointer((int)scenario_let(script_pos));
                 break;
-            case SCRIPT_OP_IF:
-                var = (int *)*D_80077858++;
-                op = *D_80077858++;
-                word = *D_80077858++;
-                if (!func_8003D9B8(op, *var, word)) {
-                    D_80077858++;
-                    D_80077858++;
+
+            case SCENARIO_OP_IF:
+                var = (int *)*script_pos++;
+                op = *script_pos++;
+
+                word = *script_pos++;
+                if (!scenario_compare(op, *var, word)) {
+                    script_pos++;
+                    script_pos++;
                 }
                 break;
-            case SCRIPT_OP_END:
+
+            case SCENARIO_OP_END:
                 PRINTF(("scrun: scenario end\n"));
-                func_8003D428();
-                D_801C7930[0] = 3;
+                scenario_stop();
+                g_scenario_delay[0] = 3;
                 return 1;
-            case SCRIPT_OP_JUMP:
-                D_80077858 = func_8003DE48(*D_80077858);
+
+            case SCENARIO_OP_JUMP:
+                script_pos = scenario_to_pointer(*script_pos);
                 break;
-            case SCRIPT_OP_CALL:
-                word = *D_80077858++;
+
+            case SCENARIO_OP_CALL:
+                word = *script_pos++;
                 ((void (*)(void))word)();
                 break;
-            case SCRIPT_OP_TEXT:
-                D_801C77E8.text = (short *)func_8003DE48(*D_80077858);
-                func_8003DBEC();
-                if (D_80077858 == NULL) {
+
+            case SCENARIO_OP_TEXT:
+                progress.text = (short *)scenario_to_pointer(*script_pos);
+                scenario_run_text();
+
+                if (script_pos == NULL) {
                     continue;
                 }
-                D_80077858++;
-                if (D_801C77E0[0] == 5) {
+
+                script_pos++;
+
+                if (state[0] == SCENARIO_WINDOW_OPEN) {
                     continue;
                 }
                 break;
-            case SCRIPT_OP_MENU:
-                D_80077858 = func_8003DE48((int)func_8003E6C0(D_80077858));
+
+            case SCENARIO_OP_MENU:
+                script_pos = scenario_to_pointer((int)scenario_start_menu(script_pos));
                 break;
-            case SCRIPT_OP_FLAG_SET:
-                func_80024038(*D_80077858++);
+
+            case SCENARIO_OP_FLAG_SET:
+                flag_set(*script_pos++);
                 break;
-            case SCRIPT_OP_FLAG_CLEAR:
-                func_80024088(*D_80077858++);
+
+            case SCENARIO_OP_FLAG_CLEAR:
+                flag_clear(*script_pos++);
                 break;
-            case SCRIPT_OP_FLAG_JUMP:
-                if (func_800240DC(*D_80077858++)) {
-                    D_80077858 = func_8003DE48(*D_80077858);
+
+            case SCENARIO_OP_FLAG_JUMP:
+                if (flag_test(*script_pos++)) {
+                    script_pos = scenario_to_pointer(*script_pos);
                 } else {
-                    D_80077858++;
+                    script_pos++;
                 }
                 break;
+
             default:
-                func_8003D428();
+                scenario_stop();
                 break;
         }
     }
+
     return 0;
 }
 
-int func_8003D9B8(int op, int a, int b)
+int scenario_compare(int op, int a, int b)
 {
     int result = 0;
 
-    if (op == SCRIPT_OP_EQ) {
+    if (op == SCENARIO_OP_EQ) {
         if (a == b) {
             result = 1;
         }
-    } else if (op == SCRIPT_OP_NE) {
+    } else if (op == SCENARIO_OP_NE) {
         if (a != b) {
             result = 1;
         }
-    } else if (op == SCRIPT_OP_LT) {
+    } else if (op == SCENARIO_OP_LT) {
         if (a < b) {
             result = 1;
         }
-    } else if (op == SCRIPT_OP_GT) {
+    } else if (op == SCENARIO_OP_GT) {
         if (a > b) {
             result = 1;
         }
-    } else if (op == SCRIPT_OP_LE) {
+    } else if (op == SCENARIO_OP_LE) {
         if (a <= b) {
             result = 1;
         }
-    } else if (op == SCRIPT_OP_GE) {
+    } else if (op == SCENARIO_OP_GE) {
         if (a >= b) {
             result = 1;
         }
     } else {
         b = *(int *)b;
-        if (op == SCRIPT_OP_EQ_VAR) {
+
+        if (op == SCENARIO_OP_EQ_VAR) {
             if (a == b) {
                 result = 1;
             }
-        } else if (op == SCRIPT_OP_NE_VAR) {
+        } else if (op == SCENARIO_OP_NE_VAR) {
             if (a != b) {
                 result = 1;
             }
-        } else if (op == SCRIPT_OP_LT_VAR) {
+        } else if (op == SCENARIO_OP_LT_VAR) {
             if (a < b) {
                 result = 1;
             }
-        } else if (op == SCRIPT_OP_GT_VAR) {
+        } else if (op == SCENARIO_OP_GT_VAR) {
             if (a > b) {
                 result = 1;
             }
-        } else if (op == SCRIPT_OP_LE_VAR) {
+        } else if (op == SCENARIO_OP_LE_VAR) {
             if (a <= b) {
                 result = 1;
             }
-        } else if (op == SCRIPT_OP_GE_VAR) {
+        } else if (op == SCENARIO_OP_GE_VAR) {
             if (a >= b) {
                 result = 1;
             }
         }
     }
+
     return result;
 }
 
-int *func_8003DB0C(int *pos)
+int *scenario_let(int *pos)
 {
-    int *var = func_8003DE48(*pos++);
+    int *var = scenario_to_pointer(*pos++);
 
     switch (*pos++) {
-        case SCRIPT_OP_SET:
+        case SCENARIO_OP_SET:
             *var = *pos++;
             break;
-        case SCRIPT_OP_ADD:
+        case SCENARIO_OP_ADD:
             *var += *pos++;
             break;
-        case SCRIPT_OP_SUB:
+        case SCENARIO_OP_SUB:
             *var -= *pos++;
             break;
-        case SCRIPT_OP_COPY:
-            *var = *func_8003DE48(*pos);
+        case SCENARIO_OP_COPY:
+            *var = *scenario_to_pointer(*pos);
             pos++;
             break;
-        case SCRIPT_OP_SET_PRINT:
-        case SCRIPT_OP_SET_PRINT2:
+        case SCENARIO_OP_SET_PRINT:
+        case SCENARIO_OP_SET_PRINT2:
             PRINTF(("%=: 0x%08x\n", *pos));
             *var = *pos++;
             break;
     }
+
     return pos;
 }
 
-void func_8003DBEC(void)
+void scenario_run_text(void)
 {
     int count;
     int extra = 0;
 
-    for (count = 0; count < D_801C77D8 && extra < 3; count++) {
+    for (count = 0; count < g_scenario_chars_per_frame && extra < 3; count++) {
     next:
-        D_801C77E8.text = func_8003DE80(D_801C7754, D_801C77E8.text);
-        if (D_801C77E0[0] == 3 || D_801C77E0[0] == 4 || D_801C77E0[0] == 5 || D_801C77E0[0] == 6) {
-            D_801C77E8.hurry = 0;
+        progress.text = scenario_put_char(g_scenario_window_id, progress.text);
+
+        if (state[0] == SCENARIO_PAGE || state[0] == SCENARIO_BUTTON
+            || state[0] == SCENARIO_WINDOW_OPEN || state[0] == SCENARIO_WINDOW_CLOSE) {
+            progress.hurry = 0;
             return;
         }
-        D_801C77E0[0] = 1;
-        if (D_801C77E8.text == NULL) {
-            D_801C77E8.text = NULL;
-            D_801C77E0[0] = 0;
+
+        state[0] = SCENARIO_TEXT;
+
+        if (progress.text == NULL) {
+            progress.text = NULL;
+            state[0] = SCENARIO_RUN;
             return;
         }
-        if (D_801C7770 == 0) {
-            if (D_801C7908.button_pressed & B_BUTTON) {
-                D_801C77E8.hurry = 0;
-                if (D_801C7774 == 0) {
-                    func_8003E680();
+
+        if (g_scenario_no_cancel == 0) {
+            if (g_scenario_controller.btn_pressed & B_BUTTON) {
+                progress.hurry = 0;
+
+                if (cancel_script == 0) {
+                    scenario_cancel();
                     return;
                 }
-                D_801C77E0[0] = 0;
-                D_80077858 = func_8003DE48(D_801C7774);
+
+                state[0] = SCENARIO_RUN;
+                script_pos = scenario_to_pointer(cancel_script);
             }
-            if (D_801C77E8.hurry != 0) {
-                if (D_801C7908.button_held_down & A_BUTTON) {
+
+            if (progress.hurry != 0) {
+                if (g_scenario_controller.btn_held_down & A_BUTTON) {
                     if (extra++ < 3) {
                         goto next;
                     }
                 } else {
-                    D_801C77E8.hurry = 0;
+                    progress.hurry = 0;
                 }
-            } else if (D_801C7908.button_pressed & A_BUTTON) {
-                D_801C77E8.hurry = 1;
+            } else if (g_scenario_controller.btn_pressed & A_BUTTON) {
+                progress.hurry = 1;
+
                 if (extra++ < 3) {
                     goto next;
                 }
@@ -786,72 +650,81 @@ void func_8003DBEC(void)
     }
 }
 
-int func_8003DDC4(int offset, int id)
+int scGetAddress(int offset, int id)
 {
-    unsigned int addr = func_800141C4(id);
+    unsigned int addr = wave_uty_get_addr(id);
     int slot;
 
     if (addr == -1) {
-        PRINTF(("scGetAddress: fatal: undecoded wave: %d.\n", D_801C78E8));
-        func_80013B14(D_801C78E8);
+        PRINTF(("scGetAddress: fatal: undecoded wave: %d.\n", file_id));
+        wave_uty_load(file_id);
         PRINTF(("次の行のコマンドを入力してください\n"));
-        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", D_801C78E8,
-                func_8003CFA0(D_801C78E8)));
-        addr = func_800141C4(D_801C78E8);
+        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", file_id,
+                scenario_get_file_name(file_id)));
+        addr = wave_uty_get_addr(file_id);
     }
-    slot = func_80001E50(id);
-    addr &= ~WAVE_DATA_TLB;
+
+    slot = rom_file_get_segment(id);
+    addr &= ~LOADED_FILE_TLB;
     return offset - (slot << 24) + addr;
 }
 
-int *func_8003DE48(int word)
+int *scenario_to_pointer(int word)
 {
     if (word < 0) {
         return (int *)word;
     }
-    if (D_801C78EC != -1) {
-        return (int *)(word + D_801C78F0);
+    if (seg_id != -1) {
+        return (int *)(word + addr_offset);
     }
+
     return (int *)word;
 }
 
-short *func_8003DE80(int window, short *text)
+short *scenario_put_char(int window, short *text)
 {
 next:
-    if (*text >= 0) {
-        if (func_8003DF68()) {
-            int *length = &D_801C7798;
 
-            D_801C77E8.last_char = -1;
+    if (*text >= 0) {
+        if (scenario_wait_char()) {
+            int *length = &g_scenario_char_wait;
+
+            progress.last_char = -1;
             PRINTF_DEAD(("sc: B button cancel\n"));
-            D_801C77A0[0] = *length;
+            g_scenario_char_timer[0] = *length;
             goto end;
         }
-        func_8000D060(window, *text);
-        D_801C77E8.last_char = *text++;
-        if (D_801C7798 == 0) {
+
+        window_add_char(window, *text);
+        progress.last_char = *text++;
+
+        if (g_scenario_char_wait == 0) {
             goto next;
         }
-        D_801C77A0[0] = D_801C7798;
+
+        g_scenario_char_timer[0] = g_scenario_char_wait;
         goto end;
     }
+
     if (*text == -1) {
-        D_801C77E8.last_char = -1;
+        progress.last_char = -1;
         return NULL;
     }
-    {
-        int *length = &D_801C7798;
 
-        D_801C77E8.last_char = -1;
-        text = func_8003DF98(window, text);
-        D_801C77A0[0] = *length;
+    {
+        int *length = &g_scenario_char_wait;
+
+        progress.last_char = -1;
+        text = scenario_put_ctrl_code(window, text);
+        g_scenario_char_timer[0] = *length;
     }
+
 end:
     return text;
 }
 
 // clang-format off
-char *D_800778B4[15] = {
+static char *face_names[15] = {
     "player",
     "player",
     "player",
@@ -869,32 +742,26 @@ char *D_800778B4[15] = {
     "ranko",
 };
 
-unsigned int D_800778F0[44] = {
-    82, 83, 84, 85, 86, 87, 88, 89,
-    90, 91, 92, 93, 94, 95, 96, 97,
-    98, 99, 100, 101, 102, 103, 104, 105,
-    106, 107, 108, 109, 110, 111, 112, 113,
-    114, 115, 116, 117, 118, 119, 120, 121,
-    122, 81, 0, 0,
+unsigned int g_scenario_file_ids[] = {
+#include "data/files/scenario_file_ids.inc"
+    0, 0,
 };
 
-void *D_800779A0[794] = {
-    (void *) 0x08000040, NULL, NULL, NULL,
-    NULL, (void *) 0x0800005C, NULL, NULL,
-    NULL, NULL, (void *) 0x08000028, NULL,
-    NULL, NULL, NULL, (void *) 0x080000A0,
-    (void *) 0x080000DC, NULL, NULL, NULL,
-    (void *) 0x08000504, (void *) 0x08000548, (void *) 0x080005CC, (void *) 0x0800067C,
-    NULL, (void *) 0x08000040, NULL, NULL,
-    NULL, NULL, (void *) 0x080000A0, (void *) 0x080000DC,
-    NULL, NULL, NULL, (void *) 0x08000040,
+void *scripts[794] = {
+    scenario_message_0, NULL, NULL, NULL,
+    NULL, scenario_message_5, NULL, NULL,
+    NULL, NULL, scenario_message_10, NULL,
+    NULL, NULL, NULL, scenario_message_15,
+    scenario_message_16, NULL, NULL, NULL,
+    scenario_message_20, scenario_message_21, scenario_message_22, scenario_message_23,
+    NULL, scenario_message_25, NULL, NULL,
+    NULL, NULL, scenario_message_30, scenario_message_31,
+    NULL, NULL, NULL, scenario_message_35,
     NULL, NULL, NULL, NULL,
-    (void *) 0x08000088, (void *) 0x080000C4, NULL, NULL,
-    NULL, (void *) 0x08000138, (void *) 0x08000184, NULL,
-    NULL, NULL, (void *) 0x0800010C, (void *) 0x08000160,
-    (void *) 0x080001AC, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
+    scenario_message_40, scenario_message_41, NULL, NULL,
+    NULL, scenario_message_45, scenario_message_46, NULL,
+    NULL, NULL, scenario_message_50, scenario_message_51,
+    scenario_message_52, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
@@ -904,22 +771,24 @@ void *D_800779A0[794] = {
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    (void *) 0x08001A84, (void *) 0x08001C14, (void *) 0x08001C3C, (void *) 0x08001D98,
-    (void *) 0x08001E0C, (void *) 0x08001E80, (void *) 0x08001F2C, (void *) 0x08002050,
-    (void *) 0x080022DC, (void *) 0x08002548, (void *) 0x0800275C, (void *) 0x08002970,
-    (void *) 0x08002B84, (void *) 0x08002C48, (void *) 0x08002CDC, (void *) 0x08002D88,
-    (void *) 0x08002E34, (void *) 0x08002EEC, (void *) 0x08002F90, (void *) 0x0800302C,
-    (void *) 0x080030B0, (void *) 0x08003168, (void *) 0x0800320C, (void *) 0x08003298,
-    (void *) 0x0800331C, (void *) 0x080033D4, (void *) 0x08003478, (void *) 0x08003504,
-    (void *) 0x08003588, (void *) 0x08003634, (void *) 0x080036E0, (void *) 0x08003834,
-    (void *) 0x08003978, (void *) 0x08003AD4, (void *) 0x08003C18, (void *) 0x08003D0C,
-    (void *) 0x08003D98, (void *) 0x08003E24, (void *) 0x08003EB0, (void *) 0x08003F3C,
-    (void *) 0x08003FA0, (void *) 0x0800401C, (void *) 0x08004098, (void *) 0x0800411C,
-    (void *) 0x08004188, (void *) 0x08004204, (void *) 0x08004280, (void *) 0x080042FC,
-    (void *) 0x08004378, (void *) 0x080043E4, (void *) 0x08004448, (void *) 0x080044AC,
-    (void *) 0x08004510, (void *) 0x08004574, (void *) 0x080045D8, (void *) 0x0800463C,
-    (void *) 0x080046A0, (void *) 0x0800471C, (void *) 0x08004798, (void *) 0x08004814,
-    (void *) 0x08004890, (void *) 0x0800490C, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    scenario_message_100, scenario_message_101, scenario_message_102, scenario_message_103,
+    scenario_message_104, scenario_message_105, scenario_message_106, scenario_message_107,
+    scenario_message_108, scenario_message_109, scenario_message_110, scenario_message_111,
+    scenario_message_112, scenario_message_113, scenario_message_114, scenario_message_115,
+    scenario_message_116, scenario_message_117, scenario_message_118, scenario_message_119,
+    scenario_message_120, scenario_message_121, scenario_message_122, scenario_message_123,
+    scenario_message_124, scenario_message_125, scenario_message_126, scenario_message_127,
+    scenario_message_128, scenario_message_129, scenario_message_130, scenario_message_131,
+    scenario_message_132, scenario_message_133, scenario_message_134, scenario_message_135,
+    scenario_message_136, scenario_message_137, scenario_message_138, scenario_message_139,
+    scenario_message_140, scenario_message_141, scenario_message_142, scenario_message_143,
+    scenario_message_144, scenario_message_145, scenario_message_146, scenario_message_147,
+    scenario_message_148, scenario_message_149, scenario_message_150, scenario_message_151,
+    scenario_message_152, scenario_message_153, scenario_message_154, scenario_message_155,
+    scenario_message_156, scenario_message_157, scenario_message_158, scenario_message_159,
+    scenario_message_160, scenario_message_161, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
@@ -929,158 +798,158 @@ void *D_800779A0[794] = {
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    (void *) 0x08004444, (void *) 0x08004720, (void *) 0x08004B70, (void *) 0x08004CEC,
-    (void *) 0x08004D8C, (void *) 0x08004E28, (void *) 0x08004E74, (void *) 0x08004EE8,
-    (void *) 0x080054D4, (void *) 0x08005708, (void *) 0x0800589C, (void *) 0x08005F08,
-    (void *) 0x08005F9C, (void *) 0x08005FE0, (void *) 0x08006024, (void *) 0x08006070,
-    (void *) 0x080062F8, (void *) 0x08006548, (void *) 0x08006698, (void *) 0x08006728,
-    (void *) 0x08006AB4, (void *) 0x08006AF8, (void *) 0x08006B3C, (void *) 0x08006B78,
-    (void *) 0x08006BB4, (void *) 0x08006BD8, (void *) 0x08006C0C, NULL,
+    scenario_message_200, scenario_message_201, scenario_message_202, scenario_message_203,
+    scenario_message_204, scenario_message_205, scenario_message_206, scenario_message_207,
+    scenario_message_208, scenario_message_209, scenario_message_210, scenario_message_211,
+    scenario_message_212, scenario_message_213, scenario_message_214, scenario_message_215,
+    scenario_message_216, scenario_message_217, scenario_message_218, scenario_message_219,
+    scenario_message_220, scenario_message_221, scenario_message_222, scenario_message_223,
+    scenario_message_224, scenario_message_225, scenario_message_226, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x08002790, (void *) 0x08002B50,
-    (void *) 0x08002CA4, (void *) 0x08002EE0, (void *) 0x080030B4, (void *) 0x08003170,
-    (void *) 0x08003274, (void *) 0x08003310, (void *) 0x08003354, (void *) 0x08003398,
-    (void *) 0x080033D4, (void *) 0x080036F0, (void *) 0x08003D24, (void *) 0x08003E60,
-    (void *) 0x08004138, (void *) 0x08004194, NULL, NULL,
-    NULL, NULL, (void *) 0x08008258, (void *) 0x08008318,
-    (void *) 0x08008420, (void *) 0x08008574, (void *) 0x08008668, (void *) 0x08008774,
-    (void *) 0x080087F0, (void *) 0x0800894C, (void *) 0x08008A48, (void *) 0x08008B04,
-    (void *) 0x08008C50, (void *) 0x08008CD4, (void *) 0x08008D90, (void *) 0x08008E7C,
-    (void *) 0x08008F68, (void *) 0x0800906C, (void *) 0x08009158, (void *) 0x08009234,
-    (void *) 0x080092B0, (void *) 0x080093C4, (void *) 0x0800957C, (void *) 0x08009680,
-    (void *) 0x0800973C, (void *) 0x08009880, (void *) 0x080099CC, (void *) 0x08009A40,
-    (void *) 0x08009B8C, (void *) 0x08009C70, (void *) 0x08009E44, (void *) 0x08009FE8,
-    (void *) 0x0800A0AC, (void *) 0x0800A198, (void *) 0x0800A364, (void *) 0x0800A420,
-    (void *) 0x0800A4F4, (void *) 0x0800A5D0, (void *) 0x0800A69C, (void *) 0x0800A6D0,
-    (void *) 0x0800A8D0, (void *) 0x0800A90C, (void *) 0x0800A9A8, (void *) 0x0800AA4C,
-    (void *) 0x0800AAD8, (void *) 0x0800AB0C, (void *) 0x0800AB40, (void *) 0x0800AB74,
-    (void *) 0x0800ABA8, (void *) 0x0800ABEC, (void *) 0x0800AC20, (void *) 0x0800AC54,
-    (void *) 0x0800ACE0, (void *) 0x0800AD78, NULL, NULL,
+    NULL, NULL, scenario_message_250, scenario_message_251,
+    scenario_message_252, scenario_message_253, scenario_message_254, scenario_message_255,
+    scenario_message_256, scenario_message_257, scenario_message_258, scenario_message_259,
+    scenario_message_260, scenario_message_261, scenario_message_262, scenario_message_263,
+    scenario_message_264, scenario_message_265, NULL, NULL,
+    NULL, NULL, scenario_message_270, scenario_message_271,
+    scenario_message_272, scenario_message_273, scenario_message_274, scenario_message_275,
+    scenario_message_276, scenario_message_277, scenario_message_278, scenario_message_279,
+    scenario_message_280, scenario_message_281, scenario_message_282, scenario_message_283,
+    scenario_message_284, scenario_message_285, scenario_message_286, scenario_message_287,
+    scenario_message_288, scenario_message_289, scenario_message_290, scenario_message_291,
+    scenario_message_292, scenario_message_293, scenario_message_294, scenario_message_295,
+    scenario_message_296, scenario_message_297, scenario_message_298, scenario_message_299,
+    scenario_message_300, scenario_message_301, scenario_message_302, scenario_message_303,
+    scenario_message_304, scenario_message_305, scenario_message_306, scenario_message_307,
+    scenario_message_308, scenario_message_309, scenario_message_310, scenario_message_311,
+    scenario_message_312, scenario_message_313, scenario_message_314, scenario_message_315,
+    scenario_message_316, scenario_message_317, scenario_message_318, scenario_message_319,
+    scenario_message_320, scenario_message_321, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x080095D0, (void *) 0x08009758,
-    (void *) 0x08009904, (void *) 0x08009C60, (void *) 0x08009CBC, (void *) 0x08009E60,
-    (void *) 0x08009FA4, (void *) 0x0800A0A8, (void *) 0x0800A1FC, (void *) 0x0800A340,
-    (void *) 0x0800A444, (void *) 0x0800A600, (void *) 0x0800A74C, (void *) 0x0800A930,
-    (void *) 0x0800AF68, (void *) 0x0800B0CC, (void *) 0x0800B2B0, (void *) 0x0800B3F4,
-    (void *) 0x0800B6A0, (void *) 0x0800B75C, (void *) 0x0800B798, (void *) 0x0800BBB4,
-    (void *) 0x0800C028, (void *) 0x0800CD50, (void *) 0x0800CD8C, (void *) 0x0800D320,
-    (void *) 0x0800D678, (void *) 0x0800D6AC, (void *) 0x0800D6E0, (void *) 0x0800D714,
-    (void *) 0x0800D748, (void *) 0x0800D77C, (void *) 0x0800D7B0, (void *) 0x0800D7E4,
-    (void *) 0x0800D810, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x08002410, (void *) 0x080025D8,
-    (void *) 0x080028BC, (void *) 0x08002A78, (void *) 0x08002AD4, (void *) 0x08002D40,
-    (void *) 0x08003260, (void *) 0x080033BC, (void *) 0x08003650, (void *) 0x080037E4,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x08002698, (void *) 0x080026FC,
-    (void *) 0x08002748, (void *) 0x08002794, (void *) 0x08002828, (void *) 0x080028A4,
-    (void *) 0x080028F8, (void *) 0x0800294C, (void *) 0x080029B8, (void *) 0x08002A44,
-    (void *) 0x08002AF8, (void *) 0x08002B74, (void *) 0x08002BE0, (void *) 0x08002C1C,
-    (void *) 0x08002C50, (void *) 0x08002C84, (void *) 0x08002D08, (void *) 0x08002D4C,
-    (void *) 0x08002D78, (void *) 0x08002DB4, (void *) 0x08002E00, (void *) 0x08002E4C,
-    (void *) 0x08002F70, (void *) 0x08002FBC, (void *) 0x08003038, (void *) 0x0800308C,
-    (void *) 0x080030D8, (void *) 0x08003324, (void *) 0x08003358, (void *) 0x0800338C,
+    NULL, NULL, scenario_message_330, scenario_message_331,
+    scenario_message_332, scenario_message_333, scenario_message_334, scenario_message_335,
+    scenario_message_336, scenario_message_337, scenario_message_338, scenario_message_339,
+    scenario_message_340, scenario_message_341, scenario_message_342, scenario_message_343,
+    scenario_message_344, scenario_message_345, scenario_message_346, scenario_message_347,
+    scenario_message_348, scenario_message_349, scenario_message_350, scenario_message_351,
+    scenario_message_352, scenario_message_353, scenario_message_354, scenario_message_355,
+    scenario_message_356, scenario_message_357, scenario_message_358, scenario_message_359,
+    scenario_message_360, scenario_message_361, scenario_message_362, scenario_message_363,
+    scenario_message_364, NULL, NULL, NULL,
+    NULL, NULL, scenario_message_370, scenario_message_371,
+    scenario_message_372, scenario_message_373, scenario_message_374, scenario_message_375,
+    scenario_message_376, scenario_message_377, scenario_message_378, scenario_message_379,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x080027C4, (void *) 0x08002830,
-    (void *) 0x080028BC, (void *) 0x08002948, (void *) 0x080029AC, (void *) 0x08002A40,
-    (void *) 0x08002ABC, (void *) 0x08002B98, (void *) 0x08002C74, (void *) 0x08002D48,
-    (void *) 0x08002E84, (void *) 0x08002ED0, (void *) 0x08002F6C, (void *) 0x08003010,
-    (void *) 0x080030E4, (void *) 0x08003158, (void *) 0x08003184, (void *) 0x080031E8,
-    (void *) 0x08003244, (void *) 0x080032C8, (void *) 0x08003314, (void *) 0x08003370,
-    (void *) 0x0800359C, (void *) 0x08003704, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    (void *) 0x08001784, (void *) 0x0800185C, (void *) 0x080019BC, (void *) 0x08001A20,
-    (void *) 0x08001CC4, (void *) 0x08001E10, (void *) 0x08001ED0, (void *) 0x08001F24,
-    (void *) 0x0800208C, (void *) 0x08002190, (void *) 0x08002270, (void *) 0x08002350,
-    (void *) 0x080023E4, (void *) 0x08002460, (void *) 0x08002514, (void *) 0x080025F4,
-    (void *) 0x08002670, (void *) 0x0800271C, (void *) 0x08002760, (void *) 0x080027A8,
-    (void *) 0x080027F4, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x080063FC, (void *) 0x080067DC,
-    (void *) 0x08006A44, (void *) 0x08006B44, (void *) 0x08006C28, (void *) 0x080072B4,
-    (void *) 0x080078C8, (void *) 0x0800797C, (void *) 0x08007E44, (void *) 0x080087C8,
-    (void *) 0x08009314, (void *) 0x08009418, (void *) 0x080096D0, (void *) 0x08009788,
-    (void *) 0x080097DC, (void *) 0x08009CE0, (void *) 0x08009F34, (void *) 0x08009FE8,
-    (void *) 0x0800A078, NULL, NULL, NULL,
+    NULL, NULL, scenario_message_390, scenario_message_391,
+    scenario_message_392, scenario_message_393, scenario_message_394, scenario_message_395,
+    scenario_message_396, scenario_message_397, scenario_message_398, scenario_message_399,
+    scenario_message_400, scenario_message_401, scenario_message_402, scenario_message_403,
+    scenario_message_404, scenario_message_405, scenario_message_406, scenario_message_407,
+    scenario_message_408, scenario_message_409, scenario_message_410, scenario_message_411,
+    scenario_message_412, scenario_message_413, scenario_message_414, scenario_message_415,
+    scenario_message_416, scenario_message_417, scenario_message_418, scenario_message_419,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
+    NULL, NULL, scenario_message_430, scenario_message_431,
+    scenario_message_432, scenario_message_433, scenario_message_434, scenario_message_435,
+    scenario_message_436, scenario_message_437, scenario_message_438, scenario_message_439,
+    scenario_message_440, scenario_message_441, scenario_message_442, scenario_message_443,
+    scenario_message_444, scenario_message_445, scenario_message_446, scenario_message_447,
+    scenario_message_448, scenario_message_449, scenario_message_450, scenario_message_451,
+    scenario_message_452, scenario_message_453, NULL, NULL,
     NULL, NULL, NULL, NULL,
+    scenario_message_460, scenario_message_461, scenario_message_462, scenario_message_463,
+    scenario_message_464, scenario_message_465, scenario_message_466, scenario_message_467,
+    scenario_message_468, scenario_message_469, scenario_message_470, scenario_message_471,
+    scenario_message_472, scenario_message_473, scenario_message_474, scenario_message_475,
+    scenario_message_476, scenario_message_477, scenario_message_478, scenario_message_479,
+    scenario_message_480, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x08000530, (void *) 0x080005FC,
-    NULL, NULL, NULL, (void *) 0x080006DC,
-    NULL, NULL, NULL, NULL,
-    (void *) 0x080027E4, (void *) 0x08002828, (void *) 0x0800285C, (void *) 0x080028A0,
-    (void *) 0x080028DC, (void *) 0x08002920, (void *) 0x08002964, (void *) 0x08002B00,
-    (void *) 0x08002B44, (void *) 0x08002B90, (void *) 0x080031F0, (void *) 0x08003A14,
-    (void *) 0x08003C30, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    (void *) 0x080024A8, (void *) 0x080026D8, (void *) 0x08002734, (void *) 0x08002778,
-    (void *) 0x0800299C, (void *) 0x080029F0, (void *) 0x08002A54, (void *) 0x08002A90,
-    (void *) 0x08002AEC, (void *) 0x08002B28, (void *) 0x08002B84, (void *) 0x08002BE0,
-    (void *) 0x08002C14, (void *) 0x08002C58, (void *) 0x08002C94, (void *) 0x08002D00,
-    (void *) 0x08002E84, (void *) 0x08002F78, (void *) 0x08003084, NULL,
-    (void *) 0x08001B20, (void *) 0x08002180, (void *) 0x08002B64, (void *) 0x080033F4,
-    (void *) 0x08003C9C, (void *) 0x0800419C, (void *) 0x08004234, (void *) 0x08004314,
-    (void *) 0x08004670, (void *) 0x08004734, (void *) 0x08001CEC, (void *) 0x08002344,
-    (void *) 0x08002D10, (void *) 0x080035B0, (void *) 0x08003E50, (void *) 0x08004358,
-    (void *) 0x080043E0, (void *) 0x080044B8, (void *) 0x080047F4, NULL,
-    (void *) 0x0800286C, (void *) 0x080030E8, (void *) 0x08003854, (void *) 0x080040E4,
-    (void *) 0x08004984, (void *) 0x08004EA4, (void *) 0x08004F34, (void *) 0x0800500C,
-    (void *) 0x08005350, (void *) 0x08005414, (void *) 0x080055A4, (void *) 0x08005628,
-    (void *) 0x0800568C, (void *) 0x0800588C, (void *) 0x080059AC, (void *) 0x080059E8,
-    NULL, NULL, NULL, NULL,
-    (void *) 0x08001D50, (void *) 0x08002660, (void *) 0x08002F74, (void *) 0x08003824,
-    (void *) 0x080040CC, (void *) 0x080045DC, (void *) 0x08004674, (void *) 0x0800474C,
-    (void *) 0x08004A90, NULL, NULL, NULL,
-    NULL, NULL, NULL, (void *) 0x08001C2C,
-    (void *) 0x08002488, (void *) 0x08002E14, (void *) 0x0800369C, (void *) 0x08003F34,
-    (void *) 0x08004434, (void *) 0x080044BC, (void *) 0x08004594, (void *) 0x080048D8,
-    NULL, NULL, NULL, NULL,
-    (void *) 0x08002F98, NULL, (void *) 0x08000B2C, (void *) 0x08000BA0,
-    (void *) 0x08000C14, (void *) 0x08000CB8, (void *) 0x08000E64, (void *) 0x08000F00,
-    (void *) 0x08000FDC, (void *) 0x08001048, (void *) 0x0800110C, (void *) 0x080011B8,
-    (void *) 0x0800122C, (void *) 0x080012F0, (void *) 0x080013C4, NULL,
-    NULL, (void *) 0x08000318, (void *) 0x080003AC, (void *) 0x08000440,
-    (void *) 0x080004D4, (void *) 0x08000570, (void *) 0x08000604, (void *) 0x08000698,
-    NULL, NULL, NULL, (void *) 0x080011B8,
-    (void *) 0x080011EC, (void *) 0x08001218, (void *) 0x08001244, (void *) 0x08001270,
-    (void *) 0x080012A4, (void *) 0x080012D8, (void *) 0x08001304, (void *) 0x08001358,
-    (void *) 0x08001384, (void *) 0x080013C0, (void *) 0x08001404, (void *) 0x08001438,
-    (void *) 0x0800149C, (void *) 0x080014C8, (void *) 0x0800150C, (void *) 0x08001530,
-    (void *) 0x0800155C, (void *) 0x08001590, (void *) 0x080015C4, (void *) 0x08001610,
-    (void *) 0x0800165C, (void *) 0x080016A0, (void *) 0x080016E4, (void *) 0x08001730,
-    (void *) 0x08001784, (void *) 0x080017D0, (void *) 0x0800181C, (void *) 0x08001868,
-    (void *) 0x080018B4, (void *) 0x08001900, (void *) 0x0800194C, (void *) 0x08001990,
-    (void *) 0x080019D4, (void *) 0x08001A18, (void *) 0x08001A5C, (void *) 0x08001AB0,
-    (void *) 0x08001AF4, (void *) 0x08001B40, (void *) 0x08001B8C, (void *) 0x08001BD0,
-    (void *) 0x08001C1C, (void *) 0x08001C68, (void *) 0x08001CB4, (void *) 0x08001D00,
-    (void *) 0x08001DC0, (void *) 0x08001E68, NULL, NULL,
+    NULL, NULL, scenario_message_490, scenario_message_491,
+    scenario_message_492, scenario_message_493, scenario_message_494, scenario_message_495,
+    scenario_message_496, scenario_message_497, scenario_message_498, scenario_message_499,
+    scenario_message_500, scenario_message_501, scenario_message_502, scenario_message_503,
+    scenario_message_504, scenario_message_505, scenario_message_506, scenario_message_507,
+    scenario_message_508, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
+    NULL, NULL, scenario_message_530, scenario_message_531,
+    NULL, NULL, NULL, scenario_message_535,
+    NULL, NULL, NULL, NULL,
+    scenario_message_540, scenario_message_541, scenario_message_542, scenario_message_543,
+    scenario_message_544, scenario_message_545, scenario_message_546, scenario_message_547,
+    scenario_message_548, scenario_message_549, scenario_message_550, scenario_message_551,
+    scenario_message_552, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    scenario_message_560, scenario_message_561, scenario_message_562, scenario_message_563,
+    scenario_message_564, scenario_message_565, scenario_message_566, scenario_message_567,
+    scenario_message_568, scenario_message_569, scenario_message_570, scenario_message_571,
+    scenario_message_572, scenario_message_573, scenario_message_574, scenario_message_575,
+    scenario_message_576, scenario_message_577, scenario_message_578, NULL,
+    scenario_message_580, scenario_message_581, scenario_message_582, scenario_message_583,
+    scenario_message_584, scenario_message_585, scenario_message_586, scenario_message_587,
+    scenario_message_588, scenario_message_589, scenario_message_590, scenario_message_591,
+    scenario_message_592, scenario_message_593, scenario_message_594, scenario_message_595,
+    scenario_message_596, scenario_message_597, scenario_message_598, NULL,
+    scenario_message_600, scenario_message_601, scenario_message_602, scenario_message_603,
+    scenario_message_604, scenario_message_605, scenario_message_606, scenario_message_607,
+    scenario_message_608, scenario_message_609, scenario_message_610, scenario_message_611,
+    scenario_message_612, scenario_message_613, scenario_message_614, scenario_message_615,
+    NULL, NULL, NULL, NULL,
+    scenario_message_620, scenario_message_621, scenario_message_622, scenario_message_623,
+    scenario_message_624, scenario_message_625, scenario_message_626, scenario_message_627,
+    scenario_message_628, NULL, NULL, NULL,
+    NULL, NULL, NULL, scenario_message_635,
+    scenario_message_636, scenario_message_637, scenario_message_638, scenario_message_639,
+    scenario_message_640, scenario_message_641, scenario_message_642, scenario_message_643,
+    NULL, NULL, NULL, NULL,
+    scenario_message_648, NULL, scenario_message_650, scenario_message_651,
+    scenario_message_652, scenario_message_653, scenario_message_654, scenario_message_655,
+    scenario_message_656, scenario_message_657, scenario_message_658, scenario_message_659,
+    scenario_message_660, scenario_message_661, scenario_message_662, NULL,
+    NULL, scenario_message_665, scenario_message_666, scenario_message_667,
+    scenario_message_668, scenario_message_669, scenario_message_670, scenario_message_671,
+    NULL, NULL, NULL, scenario_message_675,
+    scenario_message_676, scenario_message_677, scenario_message_678, scenario_message_679,
+    scenario_message_680, scenario_message_681, scenario_message_682, scenario_message_683,
+    scenario_message_684, scenario_message_685, scenario_message_686, scenario_message_687,
+    scenario_message_688, scenario_message_689, scenario_message_690, scenario_message_691,
+    scenario_message_692, scenario_message_693, scenario_message_694, scenario_message_695,
+    scenario_message_696, scenario_message_697, scenario_message_698, scenario_message_699,
+    scenario_message_700, scenario_message_701, scenario_message_702, scenario_message_703,
+    scenario_message_704, scenario_message_705, scenario_message_706, scenario_message_707,
+    scenario_message_708, scenario_message_709, scenario_message_710, scenario_message_711,
+    scenario_message_712, scenario_message_713, scenario_message_714, scenario_message_715,
+    scenario_message_716, scenario_message_717, scenario_message_718, scenario_message_719,
+    scenario_message_720, scenario_message_721, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
-    NULL, NULL, (void *) 0x08000D7C, (void *) 0x08000DE8,
-    (void *) 0x08000E98, (void *) 0x08001020, (void *) 0x0800117C, (void *) 0x080012F8,
-    (void *) 0x0800138C, (void *) 0x08001580, NULL, NULL,
-    (void *) 0x08000D7C, (void *) 0x08000EE0, (void *) 0x08000F64, (void *) 0x080010B8,
-    (void *) 0x0800119C, (void *) 0x08001370, (void *) 0x080013F4, (void *) 0x08001470,
-    (void *) 0x0800162C, (void *) 0x08001720, (void *) 0x08001804, (void *) 0x08001920,
-    (void *) 0x080019A4, NULL, NULL, (void *) 0x08000364,
-    (void *) 0x080003E0, (void *) 0x080002A0, NULL, NULL,
-    (void *) 0x08001CD8, (void *) 0x08002460, (void *) 0x0800251C, NULL,
-    NULL, (void *) 0x0800024C, (void *) 0x08000278, (void *) 0x080002B0,
-    (void *) 0x0800040C, (void *) 0x08000480, (void *) 0x080004F4, (void *) 0x090000E4,
-    (void *) 0x09000100, (void *) 0x0900011C,
+    NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    NULL, NULL, NULL, NULL,
+    NULL, NULL, scenario_message_750, scenario_message_751,
+    scenario_message_752, scenario_message_753, scenario_message_754, scenario_message_755,
+    scenario_message_756, scenario_message_757, NULL, NULL,
+    scenario_message_760, scenario_message_761, scenario_message_762, scenario_message_763,
+    scenario_message_764, scenario_message_765, scenario_message_766, scenario_message_767,
+    scenario_message_768, scenario_message_769, scenario_message_770, scenario_message_771,
+    scenario_message_772, NULL, NULL, scenario_message_775,
+    scenario_message_776, scenario_message_777, NULL, NULL,
+    scenario_message_780, scenario_message_781, scenario_message_782, NULL,
+    NULL, scenario_message_785, scenario_message_786, scenario_message_787,
+    scenario_message_788, scenario_message_789, scenario_message_790, scenario_message_791,
+    scenario_message_792, scenario_message_793,
 };
 
-short D_80078608[794] = {
+short script_file_ids[794] = {
     0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0054, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0055, 0x0055, 0x0000, 0x0000, 0x0000, 0x0056, 0x0056, 0x0056, 0x0056,
     0x0000, 0x0057, 0x0000, 0x0000, 0x0000, 0x0000, 0x0058, 0x0058, 0x0000, 0x0000, 0x0000, 0x0059,
@@ -1150,7 +1019,7 @@ short D_80078608[794] = {
     0x0051, 0x0051,
 };
 
-unsigned short D_80078C3C[1018] = {
+static unsigned short unused_table[1018] = {
     0x0000, 0x0000, 0x0005, 0x0000, 0x000A, 0x0000, 0x000F, 0x0000, 0x0010, 0x0000, 0x0014, 0x0000,
     0x0015, 0x0000, 0x0016, 0x0000, 0x0017, 0x0000, 0x0019, 0x0000, 0x001E, 0x0000, 0x001F, 0x0000,
     0x0023, 0x0000, 0x0028, 0x0000, 0x0029, 0x0000, 0x002D, 0x0000, 0x002E, 0x0000, 0x0032, 0x0000,
@@ -1239,337 +1108,385 @@ unsigned short D_80078C3C[1018] = {
 };
 // clang-format on
 
-int func_8003DF68(void)
+int scenario_wait_char(void)
 {
-    if (D_801C77A0[0] >= 2) {
-        D_801C77A0[0]--;
+    if (g_scenario_char_timer[0] >= 2) {
+        g_scenario_char_timer[0]--;
         return 1;
     }
+
     return 0;
 }
 
-#ifdef NON_MATCHING
-short *func_8003DF98(int window, short *text)
+short *scenario_put_ctrl_code(int window, short *text)
 {
     switch (*text) {
-        case (-0x3C):
-            func_8000C3EC(window);
+        case SCENARIO_CTRL_NEW_LINE:
+            window_new_line(window);
             text++;
             break;
-        case (-0x3D):
-            func_8003E1A8();
+
+        case SCENARIO_CTRL_PAGE:
+            scenario_start_page_wait();
             text++;
             break;
-        case (-0x3E):
-            D_801C77E0[0] = 4;
+
+        case SCENARIO_CTRL_BUTTON:
+            state[0] = SCENARIO_BUTTON;
             text++;
             break;
-        case (-0x3F):
-            func_8000D2C0(D_801C7754);
+
+        case SCENARIO_CTRL_CLEAR:
+            window_clear_text(g_scenario_window_id);
             text++;
             break;
-        case (-0x46):
-            func_8003E548();
+
+        case SCENARIO_CTRL_OPEN:
+            scenario_open_window();
             text++;
             break;
-        case (-0x47):
-            func_8003E5B8();
+
+        case SCENARIO_CTRL_CLOSE:
+            scenario_close_window();
             text++;
             break;
-        case (-0x20):
-            func_8000C53C(D_801C7754, 0);
+
+        case SCENARIO_CTRL_WHITE:
+            window_set_pal(g_scenario_window_id, 0);
             text++;
             break;
-        case (-0x21):
-            func_8000C53C(D_801C7754, 2);
+
+        case SCENARIO_CTRL_YELLOW:
+            window_set_pal(g_scenario_window_id, 2);
             text++;
             break;
-        case (-0x22):
-            func_8000C53C(D_801C7754, 4);
+
+        case SCENARIO_CTRL_RED:
+            window_set_pal(g_scenario_window_id, 4);
             text++;
             break;
-        case (-0x23):
-            func_8000C53C(D_801C7754, 6);
+
+        case SCENARIO_CTRL_BLUE:
+            window_set_pal(g_scenario_window_id, 6);
             text++;
             break;
-        case (-0x24):
-            func_8000C53C(D_801C7754, 8);
+
+        case SCENARIO_CTRL_GREEN:
+            window_set_pal(g_scenario_window_id, 8);
             text++;
             break;
-        case (-0x25):
-            func_8000C53C(D_801C7754, 0);
+
+        case SCENARIO_CTRL_WHITE_2:
+            window_set_pal(g_scenario_window_id, 0);
             text++;
             break;
-        case (-0x32):
-            func_8000C454(D_801C7754);
+
+        case SCENARIO_CTRL_BLINK:
+            window_enable_blink(g_scenario_window_id);
             text++;
             break;
-        case (-0x33):
-            func_8000C488(D_801C7754);
+
+        case SCENARIO_CTRL_BLINK_END:
+            window_disable_blink(g_scenario_window_id);
             text++;
             break;
-        case (-0x34):
-            func_8000C430(D_801C7754, 7);
+
+        case SCENARIO_CTRL_NARROW:
+#ifdef JAPAN_0
+            window_set_char_advance(g_scenario_window_id, 7);
+#else
+            window_set_char_advance(g_scenario_window_id, 9);
+#endif
+
             text++;
             break;
-        case (-0x35):
-            func_8000C430(D_801C7754, 13);
+
+        case SCENARIO_CTRL_WIDE:
+#ifdef JAPAN_0
+            window_set_char_advance(g_scenario_window_id, 13);
+#else
+            window_set_char_advance(g_scenario_window_id, 9);
+#endif
+
             text++;
             break;
-        case (-0x36):
-            func_8000C570(D_801C7754);
-            func_8000C568(D_801C7754, 3.0f);
+
+        case SCENARIO_CTRL_SPIN:
+            window_enable_spin(g_scenario_window_id);
+            window_set_spin(g_scenario_window_id, 3.0f);
             text++;
             break;
-        case (-0x37):
-            func_8000C5A4(D_801C7754);
+
+        case SCENARIO_CTRL_SPIN_END:
+            window_disable_spin(g_scenario_window_id);
             text++;
             break;
-        case (-0x38):
-            func_8000C5E4(D_801C7754, 2.0f);
-            func_8000C60C(D_801C7754);
+
+        case SCENARIO_CTRL_ZOOM:
+            window_set_char_scale(g_scenario_window_id, 2.0f);
+            window_enable_char_scale(g_scenario_window_id);
             text++;
             break;
-        case (-0x39):
-            func_8000C640(D_801C7754);
+
+        case SCENARIO_CTRL_ZOOM_END:
+            window_disable_char_scale(g_scenario_window_id);
             text++;
             break;
+
         default:
             text++;
             break;
     }
+
     return text;
 }
-#else
-#pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/scenario/func_8003DF98.s")
-#endif
 
-void func_8003E1A8(void)
+void scenario_start_page_wait(void)
 {
-    Window *window = D_80167C48[D_801C7754];
-    ScriptPageMark *mark = &D_801C78D8;
+    Window *window = g_windows[g_scenario_window_id];
+    ScenarioPageMark *mark = &page_mark;
 
     mark->x = window->x + window->width - window->text_left - 14;
     mark->y = window->y + window->strip_height * window->strip_count - window->text_top - 12;
-    mark->texture = D_80077150;
+    mark->texture = page_mark_tex;
     mark->blink_pattern = 0xFF00FF;
-    D_801C77E0[0] = 3;
+    state[0] = SCENARIO_PAGE;
 }
 
-void func_8003E234(void)
+void scenario_draw_page_mark(void)
 {
-    gSPDisplayList(g_sys_glistp++, D_800777F0);
-    gDPLoadTextureBlock(g_sys_glistp++, D_80077150, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
+    gSPDisplayList(g_glistp++, sprite_dl);
+    gDPLoadTextureBlock(g_glistp++, page_mark_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPTextureRectangle(g_sys_glistp++, D_801C78D8.x << 2, D_801C78D8.y << 2,
-                        (D_801C78D8.x + 15) << 2, (D_801C78D8.y + 15) << 2, G_TX_RENDERTILE,
-                        (SCRIPT_WORK(D_80077860)->page_mark_blink & 1) * 16 << 5, 0, 4 << 10,
+    gSPTextureRectangle(g_glistp++, page_mark.x << 2, page_mark.y << 2, (page_mark.x + 15) << 2,
+                        (page_mark.y + 15) << 2, G_TX_RENDERTILE,
+                        (SCENARIO_WORK(g_scenario_task)->page_mark_blink & 1) * 16 << 5, 0, 4 << 10,
                         1 << 10);
 }
 
-void func_8003E3EC(void)
+void scenario_wait_page()
 {
-    D_801C78D8.blink_pattern = (D_801C78D8.blink_pattern >> 1) | (D_801C78D8.blink_pattern << 31);
+    page_mark.blink_pattern = (page_mark.blink_pattern >> 1) | (page_mark.blink_pattern << 31);
+
     if ((g_sys->game_loops_count & 0xF) == 0) {
-        SCRIPT_WORK(D_80077860)->page_mark_blink++;
+        SCENARIO_WORK(g_scenario_task)->page_mark_blink++;
     }
-    if (D_801C7908.button_pressed & A_BUTTON) {
-        D_801C77E0[0] = 1;
-    } else if (D_801C7908.button_pressed & B_BUTTON) {
-        if (D_801C7770 == 0) {
-            D_801C77E0[0] = 0;
-            if (D_801C7774 == 0) {
-                func_8003E680();
+
+    if (g_scenario_controller.btn_pressed & A_BUTTON) {
+        state[0] = SCENARIO_TEXT;
+    } else if (g_scenario_controller.btn_pressed & B_BUTTON) {
+        if (g_scenario_no_cancel == 0) {
+            state[0] = SCENARIO_RUN;
+
+            if (cancel_script == 0) {
+                scenario_cancel();
             } else {
-                D_80077858 = func_8003DE48(D_801C7774);
+                script_pos = scenario_to_pointer(cancel_script);
             }
         }
     }
 }
 
-void func_8003E4C0(void)
+void scenario_wait_btn()
 {
-    if (D_801C7908.button_pressed & A_BUTTON) {
-        D_801C77E0[0] = 1;
-    } else if (D_801C7908.button_pressed & B_BUTTON) {
-        if (D_801C7770 == 0) {
-            D_801C77E0[0] = 0;
-            if (D_801C7774 == 0) {
-                func_8003E680();
+    if (g_scenario_controller.btn_pressed & A_BUTTON) {
+        state[0] = SCENARIO_TEXT;
+    } else if (g_scenario_controller.btn_pressed & B_BUTTON) {
+        if (g_scenario_no_cancel == 0) {
+            state[0] = SCENARIO_RUN;
+
+            if (cancel_script == 0) {
+                scenario_cancel();
             } else {
-                D_80077858 = func_8003DE48(D_801C7774);
+                script_pos = scenario_to_pointer(cancel_script);
             }
         }
     }
 }
 
-void func_8003E548(void)
+void scenario_open_window()
 {
-    func_8000C260(D_801C7754, D_801C7758, D_801C775C, D_801C7760, D_801C7764, D_801C7768,
-                  D_801C776C);
-    D_801C77E0[0] = 5;
-    func_8003E5EC();
+    window_open(g_scenario_window_id, g_scenario_window_x, g_scenario_window_y, window_from_x,
+                window_from_y, g_scenario_window_style, window_effect);
+    state[0] = SCENARIO_WINDOW_OPEN;
+    scenario_wait_window_open();
 }
 
-void func_8003E5B8(void)
+void scenario_close_window()
 {
-    func_8000C3A0(D_801C7754);
-    D_801C77E0[0] = 6;
-    func_8003E620();
+    window_close(g_scenario_window_id);
+    state[0] = SCENARIO_WINDOW_CLOSE;
+    scenario_wait_window_close();
 }
 
-void func_8003E5EC(void)
+void scenario_wait_window_open()
 {
-    if (func_8000C314(D_801C7754) == 0) {
-        D_801C77E0[0] = 1;
+    if (window_get_motion(g_scenario_window_id) == 0) {
+        state[0] = SCENARIO_TEXT;
     }
 }
 
-void func_8003E620(void)
+void scenario_wait_window_close(void)
 {
-    if (func_8000C314(D_801C7754) == 0) {
-        D_801C77E0[0] = 1;
+    if (window_get_motion(g_scenario_window_id) == 0) {
+        state[0] = SCENARIO_TEXT;
     }
 }
 
-void func_8003E654(void)
+void scenario_wait_frames(void)
 {
-    D_801C77E8.wait_frames--;
-    if (D_801C77E8.wait_frames <= 0) {
-        D_801C77E0[0] = 0;
-        D_801C77E8.wait_frames = 0;
+    progress.wait_frames--;
+    if (progress.wait_frames <= 0) {
+        state[0] = SCENARIO_RUN;
+        progress.wait_frames = 0;
     }
 }
 
-void func_8003E680(void)
+void scenario_cancel(void)
 {
-    D_801C77E8.last_char = -1;
-    func_8000C838();
-    D_8007785C = SCRIPT_FACE_NONE;
-    func_8003D428();
-    D_801C7930[0] = 3;
+    progress.last_char = -1;
+    window_clear_all();
+    g_scenario_face_id = SCENARIO_FACE_NONE;
+    scenario_stop();
+    g_scenario_delay[0] = 3;
 }
 
-int *func_8003E6C0(int *pos)
+int *scenario_start_menu(int *pos)
 {
     int count;
     Window *window;
 
-    if (D_801C78D0 != NULL) {
-        func_80034B24(D_801C78D0, 0);
+    if (menu_exec != NULL) {
+        tsk_create(menu_exec, 0);
     }
-    window = D_80167C48[D_801C7754];
-    for (count = 0; *pos != SCRIPT_OP_MENU_END; count++) {
+
+    window = g_windows[g_scenario_window_id];
+
+    for (count = 0; *pos != SCENARIO_OP_MENU_END; count++) {
         pos++;
-        D_801C7808[count].x = window->x + window->cursor_x + window->text_left;
-        D_801C7808[count].y = window->y + window->cursor_y + window->text_top;
-        D_801C7808[count].prev = &D_801C7808[count - 1];
-        D_801C7808[count].next = &D_801C7808[count + 1];
-        func_8003EB34(D_801C7754, (short *)func_8003DE48(*pos));
+        choices[count].x = window->x + window->cursor_x + window->text_left;
+        choices[count].y = window->y + window->cursor_y + window->text_top;
+        choices[count].prev = &choices[count - 1];
+        choices[count].next = &choices[count + 1];
+
+        scenario_put_text(g_scenario_window_id, (short *)scenario_to_pointer(*pos));
         pos++;
-        D_801C7808[count].script = pos;
+        choices[count].script = pos;
         pos += 2;
     }
-    D_801C7808[0].prev = NULL;
-    D_801C7808[count - 1].next = NULL;
-    func_8003E9E8(D_801C7808);
-    D_801C77E0[0] = 2;
+
+    choices[0].prev = NULL;
+    choices[count - 1].next = NULL;
+    scenario_select_choice(choices);
+    state[0] = SCENARIO_MENU;
+
     return pos;
 }
 
-void func_8003E81C(void)
+void scenario_run_menu(void)
 {
-    int result = func_8003E888(D_801C7808);
+    int result = scenario_update_menu(choices);
 
     if (result == 1) {
-        D_80077858 = D_801C7800->script;
-        D_801C77E0[0] = 0;
-        D_801C78D0 = NULL;
+        script_pos = cur_choice->script;
+        state[0] = SCENARIO_RUN;
+        menu_exec = NULL;
     } else if (result == -1) {
-        D_801C77E0[0] = 0;
-        D_801C78D0 = NULL;
+        state[0] = SCENARIO_RUN;
+        menu_exec = NULL;
     }
 }
 
-int func_8003E888(ChoiceEntry *item)
+int scenario_update_menu(ChoiceEntry *item)
 {
     if (!(g_sys->game_loops_count & 1)) {
-        SCRIPT_WORK(D_80077860)->cursor_blink += 2;
+        SCENARIO_WORK(g_scenario_task)->cursor_blink += 2;
     }
-    if (D_801C77E8.choice_state == 0) {
-        func_8003E9E8(item);
+
+    if (progress.choice_state == 0) {
+        scenario_select_choice(item);
         return 0;
     }
-    if (D_801C77E8.choice_state == 1) {
-        switch (func_8003EACC(D_801C7800)) {
+
+    if (progress.choice_state == 1) {
+        switch (scenario_move_cursor(cur_choice)) {
             case -1:
-                D_801C7800 = D_801C7800->prev;
-                func_80038B98(0x2B1);
+                cur_choice = cur_choice->prev;
+                SdSet(0x2B1);
                 break;
             case 1:
-                D_801C7800 = D_801C7800->next;
-                func_80038B98(0x2B1);
+                cur_choice = cur_choice->next;
+                SdSet(0x2B1);
                 break;
         }
-        if (D_801C7908.button_pressed & A_BUTTON) {
-            D_801C77E8.choice_state = 0;
-            if ((*func_800240DC)(0x82) == 0) {
-                func_80038B98(0x2B0);
+
+        if (g_scenario_controller.btn_pressed & A_BUTTON) {
+            progress.choice_state = 0;
+
+            if ((*flag_test)(SAVE_FLAG_SILENT_CHOICE) == 0) {
+                SdSet(0x2B0);
             }
+
             return 1;
         }
-        if ((D_801C7908.button_pressed & B_BUTTON) && D_801C7770 == 0) {
-            D_80077858++;
-            D_801C77E8.choice_state = 0;
-            D_801C78D0 = NULL;
+
+        if ((g_scenario_controller.btn_pressed & B_BUTTON) && g_scenario_no_cancel == 0) {
+            script_pos++;
+            progress.choice_state = 0;
+            menu_exec = NULL;
             return -1;
         }
     }
+
     return 0;
 }
 
-void func_8003E9E8(ChoiceEntry *item)
+void scenario_select_choice(ChoiceEntry *item)
 {
-    D_801C7800 = item;
-    D_801C77E8.choice_state = 1;
-    D_801C77E8.held_frames = 0;
-    D_801C77E8.held_dir = 0;
+    cur_choice = item;
+    progress.choice_state = 1;
+    progress.held_frames = 0;
+    progress.held_dir = 0;
 }
 
-void func_8003EA0C(void) {}
+void scenario_nop(void) {}
 
-int func_8003EA14(void)
+int scenario_read_stick(void)
 {
     int dir = 0;
     int ret;
 
-    if (D_801C7908.stick_raw_y > 40 || D_801C7908.stick_raw_x < -40
-        || (D_801C7908.button_pressed & (U_JPAD | L_JPAD))) {
+    if (g_scenario_controller.stick_raw_y > 40 || g_scenario_controller.stick_raw_x < -40
+        || (g_scenario_controller.btn_pressed & (U_JPAD | L_JPAD))) {
         dir = U_JPAD;
-    } else if (D_801C7908.stick_raw_y < -40 || D_801C7908.stick_raw_x > 40
-               || (D_801C7908.button_pressed & (D_JPAD | R_JPAD))) {
+    } else if (g_scenario_controller.stick_raw_y < -40 || g_scenario_controller.stick_raw_x > 40
+               || (g_scenario_controller.btn_pressed & (D_JPAD | R_JPAD))) {
         dir = D_JPAD;
     }
+
     ret = dir;
-    if (dir == D_801C77E8.held_dir) {
-        D_801C77E8.held_dir = dir;
-        if (D_801C77E8.held_frames >= 10) {
-            D_801C77E8.held_frames = 0;
+
+    if (dir == progress.held_dir) {
+        progress.held_dir = dir;
+
+        if (progress.held_frames >= 10) {
+            progress.held_frames = 0;
         } else {
-            D_801C77E8.held_frames++;
+            progress.held_frames++;
             ret = 0;
         }
     } else {
-        D_801C77E8.held_dir = dir;
-        D_801C77E8.held_frames = 0;
+        progress.held_dir = dir;
+        progress.held_frames = 0;
     }
+
     return ret;
 }
 
-int func_8003EACC(ChoiceEntry *item)
+int scenario_move_cursor(ChoiceEntry *item)
 {
-    unsigned short dir = func_8003EA14();
+    unsigned short dir = scenario_read_stick();
 
     if (dir & U_JPAD) {
         if (item->prev != NULL) {
@@ -1580,270 +1497,304 @@ int func_8003EACC(ChoiceEntry *item)
             return 1;
         }
     }
+
     return 0;
 }
 
-void func_8003EB34(int window, short *text)
+void scenario_put_text(int window, short *text)
 {
     for (;;) {
         if (*text >= 0) {
-            func_8000D060(window, *text);
+            window_add_char(window, *text);
             text++;
         } else {
             if (*text == -1) {
                 break;
             }
-            text = func_8003DF98(window, text);
+
+            text = scenario_put_ctrl_code(window, text);
         }
     }
 }
 
-void func_8003EBA4(void) {}
+void scenario_nop_2(void) {}
 
-void func_8003EBAC(int x, int y)
+void scenario_draw_cursor(int x, int y)
 {
-    gSPDisplayList(g_sys_glistp++, D_800777F0);
-    gDPLoadTextureBlock(g_sys_glistp++, D_80076148, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0,
+    gSPDisplayList(g_glistp++, sprite_dl);
+    gDPLoadTextureBlock(g_glistp++, cursor_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+
+#ifndef JAPAN_0
     y -= 2;
+#endif
+
     {
-        Gfx *rect = g_sys_glistp++;
+        Gfx *rect = g_glistp++;
 
         rect->words.w0 = _SHIFTL(G_TEXRECT, 24, 8) | _SHIFTL((x + 15) << 2, 12, 12)
                        | _SHIFTL((y + 15) << 2, 0, 12);
         rect->words.w1 =
             _SHIFTL(G_TX_RENDERTILE, 24, 3) | _SHIFTL(x << 2, 12, 12) | _SHIFTL(y << 2, 0, 12);
-        gImmp1(g_sys_glistp++, G_RDPHALF_1,
-               _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 3) * 16 << 5, 0, 16)
-                   | _SHIFTL((SCRIPT_WORK(D_80077860)->cursor_blink & 4) * 4 << 5, 16, 16));
-        gImmp1(g_sys_glistp++, G_RDPHALF_2, _SHIFTL(4 << 10, 16, 16) | _SHIFTL(1 << 10, 0, 16));
+        gImmp1(g_glistp++, G_RDPHALF_1,
+               _SHIFTL((SCENARIO_WORK(g_scenario_task)->cursor_blink & 3) * 16 << 5, 0, 16)
+                   | _SHIFTL((SCENARIO_WORK(g_scenario_task)->cursor_blink & 4) * 4 << 5, 16, 16));
+        gImmp1(g_glistp++, G_RDPHALF_2, _SHIFTL(4 << 10, 16, 16) | _SHIFTL(1 << 10, 0, 16));
     }
 }
 
-void func_8003ED60(void)
+void scenario_draw_face(void)
 {
     Window *window;
     int x;
     int y;
 
-    if (func_8003F038(D_8007785C, 0) == 0) {
+    if (scenario_get_face_addr(g_scenario_face_id, 0) == 0) {
         return;
     }
-    window = D_80167C48[0];
-    if (window != NULL && window->active != 0 && window->state == 4) {
-        gSPDisplayList(g_sys_glistp++, D_800777F0);
-        gDPSetTextureLUT(g_sys_glistp++, G_TT_NONE);
-        gDPLoadTextureBlock(g_sys_glistp++, func_8003F038(D_8007785C, 0), G_IM_FMT_RGBA,
-                            G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+
+    window = g_windows[0];
+    if (window != NULL && window->active != 0 && window->state == WINDOW_OPEN) {
+        gSPDisplayList(g_glistp++, sprite_dl);
+        gDPSetTextureLUT(g_glistp++, G_TT_NONE);
+        gDPLoadTextureBlock(g_glistp++, scenario_get_face_addr(g_scenario_face_id, 0),
+                            G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
-        x = D_801C7758 + 15;
-        y = D_801C775C + 30;
-        gSPTextureRectangle(g_sys_glistp++, x << 2, y << 2, (x + 31) << 2, (y + 31) << 2,
-                            G_TX_RENDERTILE, (D_8007785C & 1) ? 32 << 5 : 0, 32 << 5, 4 << 10,
-                            1 << 10);
+
+        x = g_scenario_window_x + 15;
+        y = g_scenario_window_y + 30;
+        gSPTextureRectangle(g_glistp++, x << 2, y << 2, (x + 31) << 2, (y + 31) << 2,
+                            G_TX_RENDERTILE, (g_scenario_face_id & 1) ? 32 << 5 : 0, 32 << 5,
+                            4 << 10, 1 << 10);
     }
 }
 
-void func_8003EFB0(void)
+void scenario_draw(void)
 {
-    if (D_801C77E0[0] == 2 && D_801C77E8.choice_state == 1) {
-        func_8003EBAC(D_801C7800->x, D_801C7800->y);
+    if (state[0] == SCENARIO_MENU && progress.choice_state == 1) {
+        scenario_draw_cursor(cur_choice->x, cur_choice->y);
     }
-    if (D_801C77E0[0] == 3) {
-        func_8003E234();
+    if (state[0] == SCENARIO_PAGE) {
+        scenario_draw_page_mark();
     }
-    if (D_8007785C != SCRIPT_FACE_NONE) {
-        func_8003ED60();
+    if (g_scenario_face_id != SCENARIO_FACE_NONE) {
+        scenario_draw_face();
     }
 }
 
-unsigned int func_8003F038(int face, int unused)
+unsigned int scenario_get_face_addr(int face, int unused)
 {
     short file;
     unsigned int addr;
 
-    if (face == SCRIPT_FACE_NONE) {
+    if (face == SCENARIO_FACE_NONE) {
         return 0;
     }
-    file = D_80077894[face / 2];
-    if (func_800141C4(file) == -1) {
+
+    file = face_file_ids[face / 2];
+    if (wave_uty_get_addr(file) == -1) {
         PRINTF(("****顔ウェーブ未展開 (%d)。展開登録せよ*******\n", file));
         PRINTF(("次の行のコマンドを入力してください\n"));
-        PRINTF(("echo \"%d %%ene_wave sc_face_%s\" | mail usr01630\n", file, D_800778B4[face / 2]));
-        func_80013B14(file);
+        PRINTF(("echo \"%d %%ene_wave sc_face_%s\" | mail usr01630\n", file, face_names[face / 2]));
+        wave_uty_load(file);
     }
-    addr = func_800141C4(file);
+
+    addr = wave_uty_get_addr(file);
     if (addr == -1) {
         return 0;
     }
     if (face / 2 < 4) {
         addr += face * 0x800 / 2;
     }
+
     return addr;
 }
 
-int func_8003F0FC(void)
+int scenario_get_choice_id(void)
 {
     int i;
     ChoiceEntry *choice;
     ChoiceEntry *selected;
 
-    if (D_801C77E0[0] != 2) {
+    if (state[0] != SCENARIO_MENU) {
         return -1;
     }
-    for (i = 0, choice = D_801C7808; i < 10; i++, choice++) {
-        selected = D_801C7800;
+
+    for (i = 0, choice = choices; i < 10; i++, choice++) {
+        selected = cur_choice;
         if (selected == choice) {
             break;
         }
     }
+
     return i;
 }
 
-void func_8003F14C(Task *task, Obj *obj)
+void scenario_start_wait(Task *task, Obj *obj)
 {
-    D_8015CC30.flags |= 1;
-    func_8003521C(func_8003F18C);
+    g_ene_mgr.flags |= ENE_MGR_STOPPED;
+    tsk_chg(scenario_wait_end);
 }
 
-void func_8003F18C(Task *task, Obj *obj)
+void scenario_wait_end(Task *task, Obj *obj)
 {
-    if (D_80077858 == NULL) {
-        D_8015CC30.flags &= ~1;
-        func_8003521C(task->Enext_exec);
+    if (script_pos == NULL) {
+        g_ene_mgr.flags &= ~ENE_MGR_STOPPED;
+        tsk_chg(task->Enext_exec);
     }
 }
 
-int func_8003F1D8(void)
+int scenario_is_running(void)
 {
-    return (D_80077858 == NULL) ? 0 : 1;
+    return (script_pos == NULL) ? 0 : 1;
 }
 
-short func_8003F1FC(int value)
+short scenario_get_last_char(int style)
 {
-    return (value == (D_801C7768 & ~1)) ? D_801C77E8.last_char : -1;
+    return (style == (g_scenario_window_style & ~1)) ? progress.last_char : -1;
 }
 
-void func_8003F23C(void)
+void sc_wave_call(void)
 {
-    D_801C78F4 = (int)D_80077858;
-    D_801C78F8 = D_801C78E8;
-    D_801C78E8 = D_801C7744;
-    PRINTF(("wavecall: %d\n", D_801C78E8));
-    D_801C77E8.file_addr = func_800141C4(D_801C78E8);
-    D_801C78EC = func_80001E50(D_801C78E8);
-    D_801C78F0 = func_8003DDC4(D_801C7740, D_801C78E8) - D_801C7740;
-    D_80077858 = func_8003DE48(D_801C7740);
+    return_pos = (int)script_pos;
+    return_file_id = file_id;
+    file_id = g_scenario_arg_2;
+    PRINTF(("wavecall: %d\n", file_id));
+    progress.file_addr = wave_uty_get_addr(file_id);
+    seg_id = rom_file_get_segment(file_id);
+    addr_offset = scGetAddress(g_scenario_arg_1, file_id) - g_scenario_arg_1;
+    script_pos = scenario_to_pointer(g_scenario_arg_1);
 }
 
-void func_8003F2D4(void)
+void sc_wave_return(void)
 {
-    D_801C78E8 = D_801C78F8;
-    D_801C77E8.file_addr = func_800141C4(D_801C78E8);
-    D_801C78EC = func_80001E50(D_801C78E8);
-    D_801C78F0 = func_8003DDC4(D_801C78F4, D_801C78E8) - D_801C78F4;
-    D_80077858 = func_8003DE48(D_801C78F4);
+    file_id = return_file_id;
+    progress.file_addr = wave_uty_get_addr(file_id);
+    seg_id = rom_file_get_segment(file_id);
+    addr_offset = scGetAddress(return_pos, file_id) - return_pos;
+    script_pos = scenario_to_pointer(return_pos);
 }
 
-void func_8003F350(void)
+void sc_task_create(void)
 {
-    D_801C7750 = (int)func_80034B24(D_801C7740, 0);
+    g_scenario_result = (int)tsk_create((TaskFunc)g_scenario_arg_1, 0);
 }
 
-void func_8003F37C(void)
+void sc_ene_create(void)
 {
     Task *task;
 
-    task = func_80035690(D_8015CC30.parents[0], D_801C7740, 0, D_8006D920, 0.0f, 0.0f, 0.0f, 0, 0,
-                         0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
+    task = tsk_create_model_file_from(g_ene_mgr.main_task, (TaskFunc)g_scenario_arg_1, 0,
+                                      g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f,
+                                      0.1f, 0, 0, 0);
 
-    task->Eid = D_8015CC30.next_id;
-    D_8015CC30.next_id++;
-    D_801C7750 = (int)task;
-    func_80035244(task, func_80218F30_5D4400);
-    func_80035214(task, func_8021925C_5D472C);
+    task->Eid = g_ene_mgr.next_id;
+    g_ene_mgr.next_id++;
+    g_scenario_result = (int)task;
+    tsk_chg_after_for(task, ene_util_after);
+    tsk_chg_before_for(task, ene_util_before);
 }
 
-void func_8003F43C(void)
+void sc_task_kill(void)
 {
-    func_80034EF8((Task *)D_801C7740);
+    tsk_kill_with_children((Task *)g_scenario_arg_1);
 }
 
-void func_8003F460(void)
+void sc_wait(void)
 {
-    D_801C77E8.wait_frames = D_801C7740;
-    D_801C77E0[0] = 7;
+    progress.wait_frames = g_scenario_arg_1;
+    state[0] = SCENARIO_WAIT;
 }
 
-#pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/scenario/func_8003F480.s")
-
-void func_8003F524(void)
+void sc_number_put(void)
 {
-    D_801C7750 = D_801C7740 + D_801C7744;
+    static unsigned char number_ascii[24];
+    static unsigned char *number_end;
+    static short number_text[24];
+    static short *number_text_end;
+
+    sprintf((char *)number_ascii, "%d", g_scenario_arg_1);
+    number_end = number_ascii;
+    number_text_end = number_text;
+
+    while (*number_end != '\0') {
+        *number_text_end++ = *number_end++ - '0';
+    }
+
+    *number_text_end = -1;
+    scenario_put_text(g_scenario_window_id, number_text);
 }
 
-void func_8003F544(void)
+void sc_add(void)
 {
-    D_801C7750 = D_801C7740 - D_801C7744;
+    g_scenario_result = g_scenario_arg_1 + g_scenario_arg_2;
 }
 
-void func_8003F564(void)
+void sc_sub(void)
 {
-    func_8003D468(*D_80077858, D_801C78E8);
+    g_scenario_result = g_scenario_arg_1 - g_scenario_arg_2;
 }
 
-void func_8003F594(void)
+void sc_jump(void)
 {
-    if (g_pl_init_task_view[1] != NULL) {
-        D_801C7750 = g_pl_init_task_view[1]->Pcharacter;
+    scrunPrepare(*script_pos, file_id);
+}
+
+void sc_chr_get_1p(void)
+{
+    if (g_pl_tasks[1] != NULL) {
+        g_scenario_result = g_pl_tasks[1]->Pcharacter;
     } else {
-        D_801C7750 = -1;
+        g_scenario_result = -1;
     }
 }
 
-void func_8003F5C8(void)
+void sc_chr_get_2p(void)
 {
-    if (g_pl_init_task_view[2] != NULL) {
-        D_801C7750 = g_pl_init_task_view[2]->Pcharacter;
+    if (g_pl_tasks[2] != NULL) {
+        g_scenario_result = g_pl_tasks[2]->Pcharacter;
     } else {
-        D_801C7750 = -1;
+        g_scenario_result = -1;
     }
 }
 
-void func_8003F5FC(int frames)
+void scenario_set_wait_frames(int frames)
 {
-    D_801C77E8.wait_frames = frames;
+    progress.wait_frames = frames;
 }
 
-void func_8003F608(void)
+void sc_sd_play(void)
 {
-    func_80038BC8(D_801C7740);
+    SdSet2(g_scenario_arg_1);
 }
 
-void func_8003F62C(void)
+void sc_sd_play_pan(void)
 {
-    func_80038C30(D_801C7740, D_801C7744, D_801C7748);
+    SdSetPosVol(g_scenario_arg_1, g_scenario_arg_2, g_scenario_arg_3);
 }
 
-void func_8003F660(void)
+void sc_sd_stop(void)
 {
-    func_80038B98(D_801C7740 + 0x8000);
+    SdSet(g_scenario_arg_1 + SD_SE_FADE_OUT);
 }
 
-void func_8003F694(void)
+void sc_vib_set(void)
 {
-    func_80037C9C(0, D_801C7740);
+    vpak_set_duration(0, g_scenario_arg_1);
 }
 
-void func_8003F6BC(void)
+void sc_vib_start(void)
 {
-    func_80037C20(0, 1, D_801C7740);
+    vpak_action(0, VPAK_START, g_scenario_arg_1);
 }
 
-void func_8003F6E8(void)
+void sc_vib_stop(void)
 {
-    func_80037C20(0, 2, 0);
+    vpak_action(0, VPAK_STOP, 0);
 }
 
-void func_8003F710(void) {}
+void sc_wave_decode(void)
+{
+    PRINTF(("sc_wave_decode: この関数は近いうちに消えます\n"));
+}

@@ -1,21 +1,43 @@
-#ifndef SD_LOCATION_H
-#define SD_LOCATION_H
+#ifndef SYS_SD_LOCATION_H
+#define SYS_SD_LOCATION_H
 
 #include "common.h"
-#include "structs.h"
+#include "task.h"
+#include "sys/anime.h"
 
-void func_8000F240(unsigned short id, AnimeCamera *camera, ObjSolid *obj);
-void func_8000F280(unsigned short id, AnimeCamera *camera, float x, float y, float z);
-void func_8000F3D8(unsigned short id, AnimeCamera *camera, ObjSolid *obj, float range);
-void func_8000F420(unsigned short id, AnimeCamera *camera, ObjSolid *obj, float range);
-void func_8000F468(unsigned short id, AnimeCamera *camera, ObjSolid *obj, float range);
-void func_8000F52C(unsigned short id, AnimeCamera *camera, ObjSolid *obj, float range);
-void func_8000F5F8(unsigned short id, AnimeCamera *camera, float x, float y, float z, float range);
-void func_8000F6E8(unsigned short id, AnimeCamera *camera, float x, float y, float z, float range);
-int func_8000FBA8(Task *task);
-Task *func_8000FBE0(Task *parent, unsigned short id, AnimeCamera *camera, ObjSolid *obj,
-                    float range);
-void func_8000FDD4(unsigned short id, AnimeCamera *camera, ObjSolid *obj, float range);
-void func_8000FE1C(unsigned short id, AnimeCamera *camera, float x, float y, float z, float range);
+typedef struct SdTaskWork {
+    /* 0x00 */ unsigned short sd_id;
+    /* 0x04 */ AnimeCam *camera;
+    /* 0x08 */ ObjSolid *solid;
+    /* 0x0C */ float range;
+} SdTaskWork;  // size = 0x10
 
-#endif  // SD_LOCATION_H
+#define SD_TASK_WORK(task) ((SdTaskWork *)(task)->work.words)
+
+void sd_location_play_solid(unsigned short id, AnimeCam *camera, ObjSolid *obj);
+void sd_location_play_pos(unsigned short id, AnimeCam *camera, float x, float y, float z);
+void sd_location_play_screen_x(unsigned short id, float screen_x);
+void sd_location_play_solid_range(unsigned short id, AnimeCam *camera, ObjSolid *obj, float range);
+void sd_location_play_solid_yaw_range(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+                                      float range);
+void sd_location_play_solid_on_screen(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+                                      float range);
+void sd_location_play_solid_near_screen(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+                                        float range);
+void sd_location_play_pos_range(unsigned short id, AnimeCam *camera, float x, float y, float z,
+                                float range);
+void sd_location_play_pos_yaw_range(unsigned short id, AnimeCam *camera, float x, float y, float z,
+                                    float range);
+void sd_location_play_screen_x_range(unsigned short id, float screen_x, float distance);
+void sd_location_main(Task *task, Obj *obj);
+int sd_location_stop(Task *task);
+Task *sd_location_create(Task *parent, unsigned short id, AnimeCam *camera, ObjSolid *obj,
+                         float range);
+void sd_location_play_solid_yaw(unsigned short id, AnimeCam *camera, ObjSolid *obj);
+void sd_location_play_pos_yaw(unsigned short id, AnimeCam *camera, float x, float y, float z);
+void sd_location_play_solid_yaw_range_2(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+                                        float range);
+void sd_location_play_pos_yaw_range_2(unsigned short id, AnimeCam *camera, float x, float y,
+                                      float z, float range);
+
+#endif  // SYS_SD_LOCATION_H

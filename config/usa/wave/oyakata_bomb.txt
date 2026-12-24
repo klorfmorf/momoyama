@@ -1,0 +1,2 @@
+// Wave 481 (0x1E1)
+g_oyakata_bomb_tex_1 = 0x080000E0; // type:tex pic:oyakatabomb01_Ntex

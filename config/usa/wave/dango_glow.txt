@@ -1,0 +1,2 @@
+// Wave 649 (0x289)
+g_dango_glow_tex_1 = 0x080000E0; // type:tex pic:I8_dangoglow01_Ntex

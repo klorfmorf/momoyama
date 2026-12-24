@@ -1,0 +1,3 @@
+// Wave 271 (0x10F)
+g_siro_3_area_tex_2_1 = 0x09000000; // type:tex pic:siro_3_area2_01_Ctex
+g_siro_3_area_tex_2_2 = 0x09001000; // type:tex pic:siro_3_area2_02_Ctex

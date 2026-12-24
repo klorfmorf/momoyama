@@ -1,0 +1,6 @@
+// Wave 433 (0x1B1)
+g_dogu_tex_1 = 0x08002B90; // type:tex pic:dogu01_Ntex
+g_dogu_tex_2 = 0x08003B90; // type:tex pic:dogu02_Ntex
+g_dogu_tex_3 = 0x08004B90; // type:tex pic:dogu03_Ntex
+g_dogu_tex_4 = 0x08005B90; // type:tex pic:dogu04_Ntex
+g_dogu_tex_5 = 0x08006B90; // type:tex pic:dogu05_Ntex

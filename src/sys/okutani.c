@@ -1,24 +1,28 @@
+/*
+ * Author: Tomoharu Okutani (likely)
+ */
+
 #include "sys/okutani.h"
-#include "common.h"
+#include "math_types.h"
+#include "sys/anime.h"
 #include "sys/math.h"
-#include "sys/wave_uty.h"
-#include "sys/gfx_util.h"
+#include "sys/obj.h"
 #include "sys/obj_alloc.h"
 #include "sys/sys.h"
-#include "sys/task.h"
-#include "unk.h"
-
-void func_8000EFD0(Task *, ObjSolid *);
-void func_8000F178(Task *, unsigned char);
+#include "sys/trig.h"
+#include "sys/tsk.h"
+#include "sys/wave_uty.h"
+#include "data/files/enums.h"
+#include "data/gfx/kirakira/kirakira.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned int D_800636D0[4] = {
+static unsigned int tex_segments[4] = {
     0x00000003, 0x00000004, 0x00000005, 0x00000000,
 };
 
-Gfx D_800636E0[] = {
+Gfx g_kiran_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -33,20 +37,20 @@ Gfx D_800636E0[] = {
 };
 
 // <<<<< bss >>>>>
-int D_80167C60[4];
+int g_okutani_rand_state[4];
 
 // clang-format on
 
-ObjSolid *func_8000DBF0(Task *task, unsigned int id, Gfx *gfx, float x, float y, float z,
-                        unsigned short rot_x, unsigned short rot_y, unsigned short rot_z,
-                        float scale_x, float scale_y, float scale_z, unsigned short file0,
-                        unsigned short file1)
+ObjSolid *okutani_add_solid(Task *task, unsigned int id, Gfx *gfx, float x, float y, float z,
+                            unsigned short rot_x, unsigned short rot_y, unsigned short rot_z,
+                            float scale_x, float scale_y, float scale_z, unsigned short file0,
+                            unsigned short file1)
 {
-    ObjSolid *obj = (ObjSolid *)func_80035EEC(task, OBJ_KIND_SOLID, 1);
+    ObjSolid *obj = (ObjSolid *)obj_alloc_back(task, OBJ_KIND_SOLID, 1);
 
     if (task != NULL && obj != NULL) {
         obj->AModel = id;
-        obj->init_glist = (unsigned int)gfx;
+        obj->init_glist = gfx;
         obj->tx = x;
         obj->ty = y;
         obj->tz = z;
@@ -57,25 +61,27 @@ ObjSolid *func_8000DBF0(Task *task, unsigned int id, Gfx *gfx, float x, float y,
         obj->sy = scale_y;
         obj->sz = scale_z;
         obj->hidden = 0;
-        obj->disabled = 0;
+        obj->cull = 0;
         obj->sibling = NULL;
         obj->child = NULL;
-        obj->param = 0;
-        obj->param_fx8 = 0;
-        obj->time = obj->scratch_f[0] = obj->scratch_f[1] = obj->blend = 0.0f;
-        obj->SegWave[0].wave_no = file0;
-        obj->SegWave[1].wave_no = file1;
-        obj->SegWave[2].wave_no = g_sys->common_wave_no;
-        obj->SegWave[3].wave_no = 0;
-        obj->SegWave[4].wave_no = 0;
-        obj->SegWave[5].wave_no = 0;
-        func_80014218(obj);
+        obj->ani_fg = 0;
+        obj->ani_tm = 0;
+        obj->time = obj->cull_size[0] = obj->cull_size[1] = obj->blend = 0.0f;
+        obj->SegWave[0].file_id = file0;
+        obj->SegWave[1].file_id = file1;
+        obj->SegWave[2].file_id = g_sys->common_file_id;
+        obj->SegWave[3].file_id = 0;
+        obj->SegWave[4].file_id = 0;
+        obj->SegWave[5].file_id = 0;
+
+        wave_uty_set_solid_segments(obj);
         return obj;
     }
+
     return NULL;
 }
 
-void func_8000DD04(ObjSolid *src, ObjSolid *dst)
+void okutani_copy_solid_transform(ObjSolid *src, ObjSolid *dst)
 {
     dst->tx = src->tx;
     dst->ty = src->ty;
@@ -89,75 +95,80 @@ void func_8000DD04(ObjSolid *src, ObjSolid *dst)
     dst->hidden = src->hidden;
 }
 
-int func_8000DD58(int range)
+int okutani_rand(int range)
 {
     float value;
 
-    D_80167C60[0] = (D_80167C60[0] * 23 + 2345) % 4535;
-    value = 0.0002204585537918871 * D_80167C60[0] * range;
+    g_okutani_rand_state[0] = (g_okutani_rand_state[0] * 23 + 2345) % 4535;
+    value = 1.0 / 4536 * g_okutani_rand_state[0] * range;
     return value;
 }
 
-int func_8000DDC0(void)
+int okutani_rand_bool(void)
 {
-    if (func_8000DD58(100) >= 50) {
+    if (okutani_rand(100) >= 50) {
         return 1;
     }
+
     return 0;
 }
 
-Gfx *func_8000DDF0(Task *task, Gfx *dl, int r, int g, int b, int a)
+Gfx *okutani_set_prim_color(Task *task, Gfx *dl, int r, int g, int b, int a)
 {
-    Gfx *list = (Gfx *)(&(task)->BSbuf16U);
+    Gfx *list = (Gfx *)&task->BSbuf16U;
     Gfx *gfx = list;
 
     gSPDisplayList(gfx++, dl);
     gDPSetPrimColor(gfx++, 0, 0, r, g, b, a);
     gSPEndDisplayList(gfx++);
     osWritebackDCache(list, (unsigned char *)gfx - (unsigned char *)list);
+
     return list;
 }
 
-Gfx *func_8000DE80(Task *task, Gfx *dl, int r, int g, int b, int a)
+Gfx *okutani_set_prim_color_2(Task *task, Gfx *dl, int r, int g, int b, int a)
 {
-    Gfx *list = (Gfx *)(&(task)->BSbuf08U);
+    Gfx *list = (Gfx *)&task->BSbuf08U;
     Gfx *gfx = list;
 
     gSPDisplayList(gfx++, dl);
     gDPSetPrimColor(gfx++, 0, 0, r, g, b, a);
     gSPEndDisplayList(gfx++);
     osWritebackDCache(list, (unsigned char *)gfx - (unsigned char *)list);
+
     return list;
 }
 
-Gfx *func_8000DF10(Task *task, Gfx *dl, int r, int g, int b, int a)
+Gfx *okutani_set_env_color(Task *task, Gfx *dl, int r, int g, int b, int a)
 {
-    Gfx *list = (Gfx *)(&(task)->BSbuf16U);
+    Gfx *list = (Gfx *)&task->BSbuf16U;
     Gfx *gfx = list;
 
     gSPDisplayList(gfx++, dl);
     gDPSetEnvColor(gfx++, r, g, b, a);
     gSPEndDisplayList(gfx++);
     osWritebackDCache(list, (unsigned char *)gfx - (unsigned char *)list);
+
     return list;
 }
 
-Gfx *func_8000DFA0(Task *task, Gfx *dl, int r, int g, int b, int a)
+Gfx *okutani_set_env_color_2(Task *task, Gfx *dl, int r, int g, int b, int a)
 {
-    Gfx *list = (Gfx *)(&(task)->BSbuf08U);
+    Gfx *list = (Gfx *)&task->BSbuf08U;
     Gfx *gfx = list;
 
     gSPDisplayList(gfx++, dl);
     gDPSetEnvColor(gfx++, r, g, b, a);
     gSPEndDisplayList(gfx++);
     osWritebackDCache(list, (unsigned char *)gfx - (unsigned char *)list);
+
     return list;
 }
 
-Gfx *func_8000E030(Task *task, Gfx *dl, int prim_r, int prim_g, int prim_b, int prim_a, int env_r,
-                   int env_g, int env_b, int env_a)
+Gfx *okutani_set_prim_env_color(Task *task, Gfx *dl, int prim_r, int prim_g, int prim_b, int prim_a,
+                                int env_r, int env_g, int env_b, int env_a)
 {
-    Gfx *list = (Gfx *)(&(task)->BSbuf14U);
+    Gfx *list = (Gfx *)&task->BSbuf14U;
     Gfx *gfx = list;
 
     gSPDisplayList(gfx++, dl);
@@ -165,75 +176,79 @@ Gfx *func_8000E030(Task *task, Gfx *dl, int prim_r, int prim_g, int prim_b, int 
     gDPSetEnvColor(gfx++, env_r, env_g, env_b, env_a);
     gSPEndDisplayList(gfx++);
     osWritebackDCache(list, (unsigned char *)gfx - (unsigned char *)list);
+
     return list;
 }
 
-void func_8000E100(ObjSolid *obj, unsigned int id, unsigned char frame_count,
-                   unsigned short file_id)
+void okutani_set_anim(ObjSolid *obj, unsigned int id, unsigned char frame_count,
+                      unsigned short file_id)
 {
     obj->AModel = id;
     obj->time = 0.0f;
-    SEG_ANIM_SOLID_WORK(obj)->frame_count = frame_count;
-    obj->SegWave[0].wave_no = file_id;
-    func_80014218(obj);
+    obj->Oseg_frames = frame_count;
+    obj->SegWave[0].file_id = file_id;
+    wave_uty_set_solid_segments(obj);
 }
 
-void func_8000E160(ObjSolid *obj, unsigned int *images, int i)
+void okutani_init_tex_anim(ObjSolid *obj, unsigned int *images, int i)
 {
     unsigned int image = images[0];
 
-    SEG_ANIM_SOLID_WORK(obj)->timer[i] = 0;
-    SEG_ANIM_SOLID_WORK(obj)->index[i] = 0;
-    obj->SegWave[D_800636D0[i]].data = obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
+    obj->Oseg_timer[i] = 0;
+    obj->Oseg_index[i] = 0;
+    obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
 }
 
-int func_8000E1A0(ObjSolid *obj, unsigned int *images, int i, unsigned char count,
-                  unsigned char delay)
+int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned char count,
+                          unsigned char delay)
 {
     int wrapped = 0;
     unsigned char frame;
     unsigned int image;
 
-    if (++SEG_ANIM_SOLID_WORK(obj)->timer[i] > delay) {
-        frame = ++SEG_ANIM_SOLID_WORK(obj)->index[i];
+    if (++obj->Oseg_timer[i] > delay) {
+        frame = ++obj->Oseg_index[i];
         if (frame >= count) {
             wrapped = 1;
-            frame = SEG_ANIM_SOLID_WORK(obj)->index[i] = 0;
+            frame = obj->Oseg_index[i] = 0;
         }
+
         image = images[frame];
-        SEG_ANIM_SOLID_WORK(obj)->timer[i] = 0;
-        obj->SegWave[D_800636D0[i]].data = obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
+        obj->Oseg_timer[i] = 0;
+        obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
     }
+
     return wrapped;
 }
 
-void func_8000E23C(ObjSolid *obj, unsigned int *images, int i, unsigned char frame)
+void okutani_set_tex_anim_frame(ObjSolid *obj, unsigned int *images, int i, unsigned char frame)
 {
     unsigned int image;
 
-    SEG_ANIM_SOLID_WORK(obj)->timer[i] = 0;
-    SEG_ANIM_SOLID_WORK(obj)->index[i] = frame;
-    image = images[SEG_ANIM_SOLID_WORK(obj)->index[i]];
-    obj->SegWave[D_800636D0[i]].data = obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
+    obj->Oseg_timer[i] = 0;
+    obj->Oseg_index[i] = frame;
+    image = images[obj->Oseg_index[i]];
+    obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
 }
 
-unsigned short func_8000E28C(float x1, float y1, float x2, float y2)
+unsigned short okutani_angle_to(float x1, float y1, float x2, float y2)
 {
-    return func_800040A8(y1 - y2, x1 - x2) & ANGLE_MASK;
+    return trig_atan2(y1 - y2, x1 - x2) & ANGLE_MASK;
 }
 
-int func_8000E2D4(float speed, unsigned short pitch, unsigned short yaw, Task *task)
+int okutani_set_vel(float speed, unsigned short pitch, unsigned short yaw, Task *task)
 {
     float horizontal;
 
-    task->BSvel_y = ((speed < 0.0f) ? -speed : speed) * func_80003E10(pitch);
-    horizontal = ((speed < 0.0f) ? -speed : speed) * func_80003EA0(pitch);
-    task->BSvel_x = func_80003E10(yaw) * horizontal;
-    task->BSvel_z = func_80003EA0(yaw) * horizontal;
+    task->BSvy = ABSF(speed) * trig_sin(pitch);
+    horizontal = ABSF(speed) * trig_cos(pitch);
+    task->BSvx = trig_sin(yaw) * horizontal;
+    task->BSvz = trig_cos(yaw) * horizontal;
+
     return 1;
 }
 
-int func_8000E39C(float length, float x, float y, float z, Task *task)
+int okutani_set_vel_to(float length, float x, float y, float z, Task *task)
 {
     float dx;
     float dy;
@@ -251,22 +266,29 @@ int func_8000E39C(float length, float x, float y, float z, Task *task)
     dz2 = dz * dz;
     length2 = length * length;
     dist2 = dx * dx + dy2 + dz2;
-    task->BSvel_x = _nsqrtf(dx * dx * length2 / dist2);
+    task->BSvx = _nsqrtf(dx * dx * length2 / dist2);
+
     if (dx < 0.0f) {
-        task->BSvel_x = -task->BSvel_x;
+        task->BSvx = -task->BSvx;
     }
-    task->BSvel_y = _nsqrtf(dy2 * length2 / dist2);
+
+    task->BSvy = _nsqrtf(dy2 * length2 / dist2);
+
     if (dy < 0.0f) {
-        task->BSvel_y = -task->BSvel_y;
+        task->BSvy = -task->BSvy;
     }
-    task->BSvel_z = _nsqrtf(dz2 * length2 / dist2);
+
+    task->BSvz = _nsqrtf(dz2 * length2 / dist2);
+
     if (dz < 0.0f) {
-        task->BSvel_z = -task->BSvel_z;
+        task->BSvz = -task->BSvz;
     }
+
     return 1;
 }
 
-int func_8000E4E4(float length, float x, float y, float z, float *out_x, float *out_y, float *out_z)
+int okutani_calc_vel_to(float length, float x, float y, float z, float *out_x, float *out_y,
+                        float *out_z)
 {
     float dx = x - *out_x;
     float dy = y - *out_y;
@@ -277,54 +299,60 @@ int func_8000E4E4(float length, float x, float y, float z, float *out_x, float *
     float dist2 = dx * dx + dy2 + dz2;
 
     *out_x = _nsqrtf(dx * dx * length2 / dist2);
+
     if (dx < 0.0f) {
         *out_x = -*out_x;
     }
+
     *out_y = _nsqrtf(dy2 * length2 / dist2);
+
     if (dy < 0.0f) {
         *out_y = -*out_y;
     }
+
     *out_z = _nsqrtf(dz2 * length2 / dist2);
+
     if (dz < 0.0f) {
         *out_z = -*out_z;
     }
+
     return 1;
 }
 
-int func_8000E630(float radius, unsigned short angle, float *out_cos, float *out_sin)
+int okutani_polar_to_xy(float radius, unsigned short angle, float *out_cos, float *out_sin)
 {
-    *out_cos = func_80003EA0(angle) * radius;
-    *out_sin = func_80003E10(angle) * radius;
+    *out_cos = trig_cos(angle) * radius;
+    *out_sin = trig_sin(angle) * radius;
     return 1;
 }
 
-int func_8000E68C(float radius, unsigned short yaw, unsigned short pitch, float *out_x,
-                  float *out_y, float *out_z)
+int okutani_polar_to_xyz(float radius, unsigned short yaw, unsigned short pitch, float *out_x,
+                         float *out_y, float *out_z)
 {
-    func_8000E630(radius, yaw, out_z, out_y);
+    okutani_polar_to_xy(radius, yaw, out_z, out_y);
     pitch = ANGLE_FULL - (pitch & ANGLE_MASK);
-    func_8000E630(*out_z, pitch, out_x, out_z);
+    okutani_polar_to_xy(*out_z, pitch, out_x, out_z);
     return 1;
 }
 
-int func_8000E6F4(float radius, unsigned short yaw, unsigned short pitch, ObjSolid *obj)
+int okutani_set_solid_polar(float radius, unsigned short yaw, unsigned short pitch, ObjSolid *obj)
 {
-    func_8000E630(radius, yaw, &obj->tz, &obj->ty);
+    okutani_polar_to_xy(radius, yaw, &obj->tz, &obj->ty);
     pitch = ANGLE_FULL - (pitch & ANGLE_MASK);
-    func_8000E630(obj->tz, pitch, &obj->tx, &obj->tz);
+    okutani_polar_to_xy(obj->tz, pitch, &obj->tx, &obj->tz);
     return 1;
 }
 
-int func_8000E764(unsigned short angle, float x, float z, float *out_x, float *out_z)
+int okutani_rotate_xz(unsigned short angle, float x, float z, float *out_x, float *out_z)
 {
     angle &= ANGLE_MASK;
-    *out_x = x * func_80003EA0(angle) + func_80003E10(angle) * z;
-    *out_z = -(x * func_80003E10(angle)) + func_80003EA0(angle) * z;
+    *out_x = x * trig_cos(angle) + trig_sin(angle) * z;
+    *out_z = -(x * trig_sin(angle)) + trig_cos(angle) * z;
     return 1;
 }
 
-int func_8000E808(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
-                  float *y, float *z)
+int okutani_rotate_xyz(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
+                       float *y, float *z)
 {
     float sin_x;
     float cos_x;
@@ -338,9 +366,9 @@ int func_8000E808(unsigned short rot_x, unsigned short rot_y, unsigned short rot
     float new_y;
     float new_z;
 
-    sin_x = func_80003F30(rot_x, &cos_x);
-    sin_y = func_80003F30(rot_y, &cos_y);
-    sin_z = func_80003F30(rot_z, &cos_z);
+    sin_x = trig_sincos(rot_x, &cos_x);
+    sin_y = trig_sincos(rot_y, &cos_y);
+    sin_z = trig_sincos(rot_z, &cos_z);
     sin_xsin_y = sin_x * sin_y;
     cos_xsin_y = cos_x * sin_y;
     new_x = cos_y * cos_z * *x + (sin_xsin_y * cos_z - cos_x * sin_z) * *y
@@ -351,61 +379,62 @@ int func_8000E808(unsigned short rot_x, unsigned short rot_y, unsigned short rot
     *x = new_x;
     *y = new_y;
     *z = new_z;
+
     return 1;
 }
 
-unsigned short func_8000E9B0(float y, float z, ObjSolid *obj)
+unsigned short okutani_solid_pitch_to(float y, float z, ObjSolid *obj)
 {
     float dy = y - obj->ty;
     float dz = z - obj->tz;
 
-    return (ANGLE_FULL - func_800040A8(dy, dz)) & ANGLE_MASK;
+    return (ANGLE_FULL - trig_atan2(dy, dz)) & ANGLE_MASK;
 }
 
-unsigned short func_8000E9F4(float x, float z, ObjSolid *obj)
+unsigned short okutani_solid_yaw_to(float x, float z, ObjSolid *obj)
 {
     float dx = x - obj->tx;
     float dz = z - obj->tz;
 
-    return func_800040A8(dx, dz) & ANGLE_MASK;
+    return trig_atan2(dx, dz) & ANGLE_MASK;
 }
 
-unsigned short func_8000EA34(float x, float y, ObjSolid *obj)
+unsigned short okutani_solid_roll_to(float x, float y, ObjSolid *obj)
 {
     float dx = x - obj->tx;
     float dy = y - obj->ty;
 
-    return func_800040A8(dy, dx) & ANGLE_MASK;
+    return trig_atan2(dy, dx) & ANGLE_MASK;
 }
 
-unsigned short func_8000EA74(float x1, float y1, float x2, float y2)
+unsigned short okutani_roll_to(float x1, float y1, float x2, float y2)
 {
-    return func_800040A8(y1 - y2, x1 - x2) & ANGLE_MASK;
+    return trig_atan2(y1 - y2, x1 - x2) & ANGLE_MASK;
 }
 
-unsigned short func_8000EABC(float x1, float y1, float x2, float y2)
+unsigned short okutani_pitch_to(float x1, float y1, float x2, float y2)
 {
-    return (ANGLE_FULL - func_800040A8(x1 - x2, y1 - y2)) & ANGLE_MASK;
+    return (ANGLE_FULL - trig_atan2(x1 - x2, y1 - y2)) & ANGLE_MASK;
 }
 
-unsigned short func_8000EB08(float x1, float y1, float x2, float y2)
+unsigned short okutani_yaw_to(float x1, float y1, float x2, float y2)
 {
-    return func_800040A8(x1 - x2, y1 - y2) & ANGLE_MASK;
+    return trig_atan2(x1 - x2, y1 - y2) & ANGLE_MASK;
 }
 
-void func_8000EB50(float x, float y, float z, ObjSolid *obj)
+void okutani_turn_solid_to(float x, float y, float z, ObjSolid *obj)
 {
     float dx = x - obj->tx;
     float dy = y - obj->ty;
     float dz = z - obj->tz;
     float dist = _nsqrtf(dx * dx + dz * dz);
 
-    obj->rx = (ANGLE_FULL - func_800040A8(dy, (dist < 0.0f) ? -dist : dist)) & ANGLE_MASK;
-    obj->ry = func_800040A8(dx, dz);
+    obj->rx = (ANGLE_FULL - trig_atan2(dy, ABSF(dist))) & ANGLE_MASK;
+    obj->ry = trig_atan2(dx, dz);
 }
 
-void func_8000EC04(float x1, float y1, float z1, float x2, float y2, float z2,
-                   unsigned short *pitch, unsigned short *yaw)
+void okutani_pitch_yaw_to(float x1, float y1, float z1, float x2, float y2, float z2,
+                          unsigned short *pitch, unsigned short *yaw)
 {
     float dx = x1 - x2;
     float dy = y1 - y2;
@@ -413,24 +442,26 @@ void func_8000EC04(float x1, float y1, float z1, float x2, float y2, float z2,
     float dist = _nsqrtf(dx * dx + dz * dz);
     int angle;
 
-    angle = func_800040A8(dy, (dist < 0.0f) ? -dist : dist);
+    angle = trig_atan2(dy, ABSF(dist));
     *pitch = (ANGLE_FULL - angle) & ANGLE_MASK;
-    *yaw = func_800040A8(dx, dz);
+    *yaw = trig_atan2(dx, dz);
 }
 
-void func_8000ECB4(unsigned short *pitch, unsigned short *yaw)
+void okutani_reverse_pitch_yaw(unsigned short *pitch, unsigned short *yaw)
 {
     *yaw += ANGLE_HALF;
+
     if (*yaw >= ANGLE_FULL) {
         *yaw -= ANGLE_FULL;
     }
+
     *pitch = ANGLE_FULL - *pitch;
     if (*pitch >= ANGLE_FULL) {
         *pitch -= ANGLE_FULL;
     }
 }
 
-float func_8000ED00(Task *a, Task *b)
+float okutani_task_dist(Task *a, Task *b)
 {
     ObjSolid *model_a = (ObjSolid *)a->obj_head;
     ObjSolid *model_b = (ObjSolid *)b->obj_head;
@@ -441,7 +472,7 @@ float func_8000ED00(Task *a, Task *b)
     return _nsqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-float func_8000ED5C(ObjSolid *a, ObjSolid *b)
+float okutani_solid_dist(ObjSolid *a, ObjSolid *b)
 {
     float dx = b->tx - a->tx;
     float dy = b->ty - a->ty;
@@ -450,7 +481,7 @@ float func_8000ED5C(ObjSolid *a, ObjSolid *b)
     return _nsqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-float func_8000EDB0(ObjSolid *a, ObjSolid *b)
+float okutani_solid_dist_xz(ObjSolid *a, ObjSolid *b)
 {
     float dx = b->tx - a->tx;
     float dz = b->tz - a->tz;
@@ -458,7 +489,7 @@ float func_8000EDB0(ObjSolid *a, ObjSolid *b)
     return _nsqrtf(dx * dx + dz * dz);
 }
 
-float func_8000EDF4(float x1, float y1, float z1, float x2, float y2, float z2)
+float okutani_dist(float x1, float y1, float z1, float x2, float y2, float z2)
 {
     float dx = x1 - x2;
     float dy = y1 - y2;
@@ -467,66 +498,71 @@ float func_8000EDF4(float x1, float y1, float z1, float x2, float y2, float z2)
     return _nsqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-void func_8000EE50(ObjSolid *obj, float x, float y, float z, unsigned short roll)
+void okutani_align_solid(ObjSolid *obj, float x, float y, float z, unsigned short roll)
 {
-    float dir[3];
+    Vec3f dir;
 
-    dir[0] = x;
-    dir[1] = y;
-    dir[2] = z;
-    func_8001D394((Vec3f *)dir);
-    func_8001DB04(&obj->rx, dir, 0, roll, 0);
+    dir.x = x;
+    dir.y = y;
+    dir.z = z;
+    math_normalize(&dir);
+    math_tilt_rotation(&obj->rx, &dir, 0, roll, 0);
 }
 
-int func_8000EEAC(Task *parent, float x, float y, float z, float growth, float scale,
-                  unsigned char draw_list, unsigned char draw_list2)
+int okutani_create_kiran(Task *parent, float x, float y, float z, float growth, float scale,
+                         unsigned char priority, unsigned char priority_2)
 {
     Task *task;
     ObjSolid *second;
     Obj *head;
 
-    task = func_800358E8(parent, func_8000EFD0, (unsigned int)D_8000048 + ANIME_KIND_ANIME,
-                         D_800636E0, x, y, z, 0, 0, 0, scale, scale, scale, 0x4AE, 0);
+    task = tsk_create_model_last_from(
+        parent, okutani_kiran_main, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME, g_kiran_dl,
+        x, y, z, 0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
     if (task != NULL) {
         head = task->obj_head;
         task->BSbuf00_fl = growth;
-        head->pri = draw_list;
-        second = func_8000DBF0(task, (unsigned int)D_8000170 + ANIME_KIND_MODEL, D_800636E0, x, y,
-                               z, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, scale, scale,
-                               scale, 0x4AE, 0);
+        head->pri = priority;
+
+        second = okutani_add_solid(task, ANIME_MODEL(g_kirakira_dl_170), g_kiran_dl, x, y, z,
+                                   ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, scale, scale,
+                                   scale, FILE_KIRAKIRA, 0);
         if (second != NULL) {
-            second->header.pri = draw_list2;
+            second->header.pri = priority_2;
         }
-        func_8000F178(task, 0x20);
+
+        okutani_set_kiran_alpha(task, 0x20);
     }
 }
 
-void func_8000EFD0(Task *task, ObjSolid *obj)
+void okutani_kiran_main(Task *task, ObjSolid *obj)
 {
     float alpha;
 
     obj->time += task->BSbuf00_fl;
     PRINTF(("KIRAN ANIME TIME = %f\n", obj->time));
+
     if (19.0f < obj->time) {
-        func_80034ED4();
+        tsk_kill_self_and_children();
     } else {
-        alpha = 255.0 * func_80003E10(obj->time * 25.6);
-        func_8000F178(task, alpha);
+        alpha = 255.0 * trig_sin(obj->time * 25.6);
+        okutani_set_kiran_alpha(task, alpha);
     }
 }
 
-void func_8000F178(Task *task, unsigned char alpha)
+void okutani_set_kiran_alpha(Task *task, unsigned char alpha)
 {
     ObjSolid *first = (ObjSolid *)task->obj_head;
     ObjSolid *second = (ObjSolid *)first->header.next;
     Gfx *list;
 
     if (first != NULL) {
-        list = func_8000DF10(task, D_800636E0, 0x20, 0x20, 0xFF, alpha);
-        first->init_glist = (unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY;
+        list = okutani_set_env_color(task, g_kiran_dl, 0x20, 0x20, 0xFF, alpha);
+        first->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     }
+
     if (second != NULL) {
-        list = func_8000DFA0(task, D_800636E0, 0x60, 0x60, 0xFF, alpha);
-        second->init_glist = (unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY;
+        list = okutani_set_env_color_2(task, g_kiran_dl, 0x60, 0x60, 0xFF, alpha);
+        second->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     }
 }

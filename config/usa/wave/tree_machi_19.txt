@@ -1,0 +1,2 @@
+// Wave 333 (0x14D)
+g_tree_machi_19_anim = 0x08000064; // type:anim

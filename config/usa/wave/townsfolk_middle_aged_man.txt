@@ -1,0 +1,4 @@
+// Wave 634 (0x27A)
+g_townsfolk_middle_aged_man_tex_1 = 0x080018B0; // type:tex pic:townsfolkmiddleagedman01_Ntex
+g_townsfolk_middle_aged_man_tex_2 = 0x080028B0; // type:tex pic:townsfolkmiddleagedman02_Ntex
+g_townsfolk_middle_aged_man_tex_3 = 0x080038B0; // type:tex pic:townsfolkmiddleagedman03_Ntex

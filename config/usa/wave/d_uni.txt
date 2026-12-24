@@ -1,0 +1,3 @@
+// Wave 399 (0x18F)
+g_d_uni_tex_1 = 0x08001CC0; // type:tex pic:duni01_Ntex
+g_d_uni_tex_2 = 0x08002CC0; // type:tex pic:duni02_Ntex

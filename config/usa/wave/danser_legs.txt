@@ -1,0 +1,3 @@
+// Wave 441 (0x1B9)
+g_danser_legs_tex_1 = 0x08002A80; // type:tex pic:danserlegs01_Ntex
+g_danser_legs_tex_2 = 0x08003A80; // type:tex pic:danserlegs02_Ntex

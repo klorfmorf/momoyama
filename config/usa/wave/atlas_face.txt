@@ -1,0 +1,7 @@
+// Wave 1233 (0x4D1)
+g_atlas_face_goemon_dl = 0x08000040; // type:dl
+g_atlas_face_ebisumaru_dl = 0x08000120; // type:dl
+g_atlas_face_sasuke_dl = 0x08000200; // type:dl
+g_atlas_face_yae_dl = 0x080002E0; // type:dl
+g_atlas_face_place_dl = 0x080003C0; // type:dl
+g_atlas_face_tex_1 = 0x08000460; // type:tex pic:atlasface01_Ptex

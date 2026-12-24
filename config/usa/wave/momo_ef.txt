@@ -1,0 +1,5 @@
+// Wave 1206 (0x4B6)
+g_momo_ef_tex_1 = 0x080009A0; // type:tex pic:momoef01_Btex
+g_momo_ef_tex_2 = 0x080019A0; // type:tex pic:momoef02_Btex
+g_momo_ef_tex_3 = 0x080029A0; // type:tex pic:I8_momoef03_Btex
+g_momo_ef_tex_4 = 0x080039A0; // type:tex pic:I8_momoef04_Btex

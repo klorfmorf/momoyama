@@ -1,0 +1,2 @@
+// Wave 498 (0x1F2)
+g_koro_tex_1 = 0x080003A0; // type:tex pic:koro01_Ntex

@@ -1,0 +1,5 @@
+// Wave 632 (0x278)
+g_suri_tex_1 = 0x08001E70; // type:tex pic:suri01_Ntex
+g_suri_tex_2 = 0x08002E70; // type:tex pic:suri02_Ntex
+g_suri_tex_3 = 0x08003E70; // type:tex pic:suri03_Ntex
+g_suri_tex_4 = 0x08004E70; // type:tex pic:suri04_Ntex

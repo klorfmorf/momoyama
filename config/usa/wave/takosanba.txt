@@ -1,0 +1,5 @@
+// Wave 465 (0x1D1)
+g_takosanba_tex_1 = 0x08002980; // type:tex pic:takosanba01_Ntex
+g_takosanba_tex_2 = 0x08003980; // type:tex pic:takosanba02_Ntex
+g_takosanba_tex_3 = 0x08004980; // type:tex pic:takosanba03_Ntex
+g_takosanba_tex_4 = 0x08005980; // type:tex pic:takosanba04_Ntex

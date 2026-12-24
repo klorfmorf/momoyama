@@ -1,0 +1,2 @@
+// Wave 815 (0x32F)
+g_shop_glass_tex_1 = 0x08000BC0; // type:tex pic:shopglass01_Ntex

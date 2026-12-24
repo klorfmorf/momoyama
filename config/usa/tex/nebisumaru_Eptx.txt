@@ -1,0 +1,10 @@
+ebisumaru01_Etex = 0x0;
+ebisumaru02_Etex = 0x140;
+ebisumaru03_Etex = 0x3D0;
+ebisumaru04_Etex = 0x560;
+ebisumaru05_Etex = 0x590;
+ebisumaru06_Etex = 0x850;
+ebisumaru07_Etex = 0x11F0;
+ebisumaru08_Etex = 0x15E0;
+ebisumaru09_Etex = 0x1EA0;
+I8_ebisumaru10_Etex = 0x2440;

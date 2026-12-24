@@ -1,0 +1,2 @@
+// Wave 313 (0x139)
+g_tree_douchu_14_anim = 0x080000DC; // type:anim

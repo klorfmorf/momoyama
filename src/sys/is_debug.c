@@ -1,55 +1,52 @@
+/*
+ * Author: unknown
+ */
+
+#include "sys/is_debug.h"
 #include <stdarg.h>
-
-#include "structs.h"
+#include "memory_map.h"
 #include "sys/main.h"
-#include "unk.h"
-
-#include "prevent_bss_reordering.h"
-
-void func_80001928(unsigned int *func, unsigned int jump);
-void func_800019C0(const char *fmt, ...);
-void func_80001A00(const char *fmt, ...);
-char *func_80001A40(char *arg, const char *str, int count);
 
 int _Printf(char *(*prout)(char *, const char *, int), char *arg, const char *fmt, va_list args);
 
 // clang-format off
 
 // <<<<< data >>>>>
-void *D_80054900[4] = {
-    osSyncPrintf, rmonPrintf, NULL, NULL,
+static void *printf_funcs[4] = {
+    rmonPrintf, osSyncPrintf, NULL, NULL,
 };
 
 // clang-format on
 
-void func_80001810(void)
+void is_debug_init(void)
 {
     if (*KMC_DEBUG_ADDR != 0x4B4D4300) {
-        osPiWriteIo((unsigned int)&IS_DEBUG_BUFFER->put, 0);
-        osPiWriteIo((unsigned int)&IS_DEBUG_BUFFER->get, 0);
-        osPiWriteIo((unsigned int)&IS_DEBUG_BUFFER->magic, IS_DEBUG_MAGIC);
+        osPiWriteIo((unsigned int)&IS_DEBUG_BUF->put, 0);
+        osPiWriteIo((unsigned int)&IS_DEBUG_BUF->get, 0);
+        osPiWriteIo((unsigned int)&IS_DEBUG_BUF->magic, IS_DEBUG_MAGIC);
     }
 }
 
-void func_8000186C(void)
+void is_debug_hook_printf(void)
 {
     unsigned short i;
 
     if (*KMC_DEBUG_ADDR != 0x4B4D4300) {
-        func_80001640(0, &D_80304000[0x000], 0x100);
-        func_80001640(0x01000000, &D_80304000[0x100], 0x100);
+        main_read_rom(0, &g_wave_uty_buffer[0x000], 0x100);
+        main_read_rom(0x01000000, &g_wave_uty_buffer[0x100], 0x100);
 
         for (i = 0; i < 0x100; i++) {
-            if (D_80304000[i] != D_80304000[i + 0x100]) {
-                func_80001928((unsigned int *)rmonPrintf, (unsigned int)func_800019C0);
-                func_80001928((unsigned int *)osSyncPrintf, (unsigned int)func_80001A00);
+            if (g_wave_uty_buffer[i] != g_wave_uty_buffer[i + 0x100]) {
+                is_debug_write_jump((unsigned int *)osSyncPrintf,
+                                    (unsigned int)is_debug_sync_printf);
+                is_debug_write_jump((unsigned int *)rmonPrintf, (unsigned int)is_debug_rmon_printf);
                 return;
             }
         }
     }
 }
 
-void func_80001928(unsigned int *func, unsigned int jump)
+void is_debug_write_jump(unsigned int *func, unsigned int jump)
 {
     func[0] = 0x3C190000 + (unsigned short)(jump >> 16);
     func[1] = 0x27390000 + (unsigned short)jump;
@@ -58,34 +55,34 @@ void func_80001928(unsigned int *func, unsigned int jump)
     osWritebackDCache(func, 16);
 }
 
-void func_80001980(const char *fmt, ...)
+void is_debug_printf(const char *fmt, ...)
 {
     va_list args;
 
     va_start(args, fmt);
-    _Printf(func_80001A40, 0, fmt, args);
+    _Printf(is_debug_prout, 0, fmt, args);
     va_end(args);
 }
 
-void func_800019C0(const char *fmt, ...)
+void is_debug_sync_printf(const char *fmt, ...)
 {
     va_list args;
 
     va_start(args, fmt);
-    _Printf(func_80001A40, 0, fmt, args);
+    _Printf(is_debug_prout, 0, fmt, args);
     va_end(args);
 }
 
-void func_80001A00(const char *fmt, ...)
+void is_debug_rmon_printf(const char *fmt, ...)
 {
     va_list args;
 
     va_start(args, fmt);
-    _Printf(func_80001A40, 0, fmt, args);
+    _Printf(is_debug_prout, 0, fmt, args);
     va_end(args);
 }
 
-char *func_80001A40(char *arg, const char *str, int count)
+char *is_debug_prout(char *arg, const char *str, int count)
 {
     unsigned long data;
     int pos;
@@ -94,21 +91,22 @@ char *func_80001A40(char *arg, const char *str, int count)
     unsigned int addr;
     int shift;
 
-    osPiReadIo((unsigned int)&IS_DEBUG_BUFFER->magic, &data);
+    osPiReadIo((unsigned int)&IS_DEBUG_BUF->magic, &data);
 
     if (data != IS_DEBUG_MAGIC) {
         return (char *)1;
     }
 
-    osPiReadIo((unsigned int)&IS_DEBUG_BUFFER->get, &data);
+    osPiReadIo((unsigned int)&IS_DEBUG_BUF->get, &data);
     pos = data;
 
-    osPiReadIo((unsigned int)&IS_DEBUG_BUFFER->put, &data);
+    osPiReadIo((unsigned int)&IS_DEBUG_BUF->put, &data);
     start = data;
     end = start + count;
 
-    if (end >= IS_DEBUG_BUFFER_SIZE) {
-        end -= IS_DEBUG_BUFFER_SIZE;
+    if (end >= IS_DEBUG_BUF_SIZE) {
+        end -= IS_DEBUG_BUF_SIZE;
+
         if (pos < end || start < pos) {
             return (char *)1;
         }
@@ -119,7 +117,7 @@ char *func_80001A40(char *arg, const char *str, int count)
     }
 
     while (count) {
-        addr = (unsigned int)&IS_DEBUG_BUFFER->data + (start & 0x0FFFFFFC);
+        addr = (unsigned int)&IS_DEBUG_BUF->data + (start & 0x0FFFFFFC);
         shift = (3 - (start & 3)) * 8;
 
         if (*str) {
@@ -127,8 +125,8 @@ char *func_80001A40(char *arg, const char *str, int count)
             osPiWriteIo(addr, (*str << shift) | (data & ~(0xFF << shift)));
             start++;
 
-            if (start >= IS_DEBUG_BUFFER_SIZE) {
-                start -= IS_DEBUG_BUFFER_SIZE;
+            if (start >= IS_DEBUG_BUF_SIZE) {
+                start -= IS_DEBUG_BUF_SIZE;
             }
         }
 
@@ -136,7 +134,7 @@ char *func_80001A40(char *arg, const char *str, int count)
         str++;
     }
 
-    osPiWriteIo((unsigned int)&IS_DEBUG_BUFFER->put, start);
+    osPiWriteIo((unsigned int)&IS_DEBUG_BUF->put, start);
 
     return (char *)1;
 }

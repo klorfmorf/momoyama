@@ -1,0 +1,2 @@
+// Wave 479 (0x1DF)
+g_skipping_tex_1 = 0x08000B30; // type:tex pic:skipping01_Ntex

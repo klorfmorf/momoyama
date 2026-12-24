@@ -1,0 +1,2 @@
+// Wave 489 (0x1E9)
+g_udon_tex_1 = 0x08000B50; // type:tex pic:udon01_Ntex

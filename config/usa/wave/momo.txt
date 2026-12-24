@@ -1,0 +1,17 @@
+// Wave 1205 (0x4B5)
+g_momo_tex_1 = 0x0801C7B0; // type:tex pic:momo01_Btex
+g_momo_tex_2 = 0x0801D7B0; // type:tex pic:momo02_Btex
+g_momo_tex_3 = 0x0801E7B0; // type:tex pic:momo03_Btex
+g_momo_tex_4 = 0x0801F7B0; // type:tex pic:momo04_Btex
+g_momo_tex_5 = 0x080207B0; // type:tex pic:momo05_Btex
+g_momo_tex_6 = 0x080217B0; // type:tex pic:momo06_Btex
+g_momo_tex_7 = 0x080227B0; // type:tex pic:momo07_Btex
+g_momo_tex_8 = 0x080237B0; // type:tex pic:momo08_Btex
+g_momo_tex_9 = 0x080247B0; // type:tex pic:momo09_Btex
+g_momo_tex_10 = 0x080257B0; // type:tex pic:momo10_Btex
+g_momo_tex_11 = 0x080267B0; // type:tex pic:momo11_Btex
+g_momo_tex_12 = 0x080277B0; // type:tex pic:I8_momo12_Btex
+g_momo_tex_13 = 0x08027FB0; // type:tex pic:momo13_Btex
+g_momo_tex_14 = 0x08028FB0; // type:tex pic:momo14_Btex
+g_momo_tex_15 = 0x08029FB0; // type:tex pic:momo15_Btex
+g_momo_tex_16 = 0x0802AFB0; // type:tex pic:momo16_Btex

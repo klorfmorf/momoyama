@@ -1,0 +1,5 @@
+// Wave 428 (0x1AC)
+g_log_asiba_tex_1 = 0x08000A20; // type:tex pic:logasiba01_Ntex
+g_log_asiba_tex_2 = 0x08001A20; // type:tex pic:logasiba02_Ntex
+g_log_asiba_tex_3 = 0x08002A20; // type:tex pic:logasiba03_Ntex
+g_log_asiba_tex_4 = 0x08003A20; // type:tex pic:logasiba04_Ntex

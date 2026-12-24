@@ -1,21 +1,21 @@
+/*
+ * Author: Makoto Yamaguchi (possible)
+ */
+
 #include "sys/obj_sort.h"
+#include "math_types.h"
 #include "sys/atan2.h"
 #include "sys/sys.h"
-#include "sys/task.h"
-#include "unk.h"
-
-unsigned char func_8000AFA8(ObjSolid *solid, AnimeCamera *cam, float dir_x, float dir_y,
-                            float dir_z, float scale, float radius);
-void func_8000AD08(ObjSolid *solid, AnimeCamera *cam);
+#include "sys/tsk.h"
 
 // clang-format off
 
 // <<<<< bss >>>>>
-unsigned short D_80167A80[224];
+static unsigned short sort_keys[224];
 
 // clang-format on
 
-void func_8000A680(Obj **objects, unsigned short *keys, int count)
+void obj_sort_insertion(Obj **objects, unsigned short *keys, int count)
 {
     int i;
     int j;
@@ -25,16 +25,18 @@ void func_8000A680(Obj **objects, unsigned short *keys, int count)
     for (i = 1; i < count; i++) {
         key = keys[i];
         obj = objects[i];
+
         for (j = i - 1; j >= 0 && key < keys[j]; j--) {
             keys[j + 1] = keys[j];
             objects[j + 1] = objects[j];
         }
+
         keys[j + 1] = key;
         objects[j + 1] = obj;
     }
 }
 
-void func_8000A74C(Obj **objects, unsigned short *keys, int count)
+void obj_sort_quick(Obj **objects, unsigned short *keys, int count)
 {
     int lo = 0, hi = count - 1;
     int i;
@@ -47,18 +49,22 @@ void func_8000A74C(Obj **objects, unsigned short *keys, int count)
     Obj *obj;
 
     sp = 0;
+
     for (;;) {
         if (hi - lo <= 10) {
             if (sp == 0) {
                 break;
             }
+
             sp--;
             lo = lo_stack[sp];
             hi = hi_stack[sp];
         }
+
         pivot = keys[(lo + hi) / 2];
         i = lo;
         j = hi;
+
         for (;;) {
             while (keys[i] < pivot) {
                 i++;
@@ -66,9 +72,11 @@ void func_8000A74C(Obj **objects, unsigned short *keys, int count)
             while (pivot < keys[j]) {
                 j--;
             }
+
             if (i >= j) {
                 break;
             }
+
             key = keys[i];
             keys[i] = keys[j];
             keys[j] = key;
@@ -78,12 +86,14 @@ void func_8000A74C(Obj **objects, unsigned short *keys, int count)
             i++;
             j--;
         }
+
         if (hi - j < i - lo) {
             if (i - lo > 10) {
                 lo_stack[sp] = lo;
                 hi_stack[sp] = i - 1;
                 sp++;
             }
+
             lo = j + 1;
         } else {
             if (hi - j > 10) {
@@ -91,13 +101,15 @@ void func_8000A74C(Obj **objects, unsigned short *keys, int count)
                 hi_stack[sp] = hi;
                 sp++;
             }
+
             hi = i - 1;
         }
     }
-    func_8000A680(objects, keys, count);
+
+    obj_sort_insertion(objects, keys, count);
 }
 
-int func_8000A918(ObjLayer *layer, unsigned short *keys)
+int obj_sort_make_keys(ObjLayer *layer, unsigned short *keys)
 {
     short i;
     Obj *obj;
@@ -112,113 +124,116 @@ int func_8000A918(ObjLayer *layer, unsigned short *keys)
             } else {
                 *keys = obj->s_pri;
             }
+
             size = count = layer->size;
         }
     }
+
     return count;
 }
 
-void func_8000A99C(ObjLayer *layer)
+void obj_sort_layer(ObjLayer *layer)
 {
     short count;
 
     if (layer->sort_flags & LAYER_SORT_ENABLE) {
-        if ((count = func_8000A918(layer, D_80167A80)) >= 2) {
-            func_8000A74C(layer->objects, D_80167A80, count);
+        if ((count = obj_sort_make_keys(layer, sort_keys)) >= 2) {
+            obj_sort_quick(layer->objects, sort_keys, count);
         }
     }
 }
 
-#ifdef NON_MATCHING
-void func_8000AA00(ObjLayer *layer)
+void obj_sort_collect_objs(ObjLayer *layer)
 {
     Task *prev;
     Obj *obj;
     ObjLayer *dst;
 
     prev = NULL;
-    for (D_8016DAB4 = g_task_list.head; D_8016DAB4 != NULL; D_8016DAB4 = D_8016DAB4->next) {
-        if (prev != NULL) {
-            if (prev->priority < D_8016DAB4->priority) {
-                continue;
-            } else {
+    g_tsk = g_tsk_list.head;
+    if (g_tsk != NULL) {
+        do {
+            if (prev != NULL) {
+                if (prev->level < g_tsk->level) {
+                    continue;
+                }
+
                 prev = NULL;
             }
-        }
-        if (D_8016DAB4->status & g_sys_real.task_disabled_status & TASK_STATUS_DRAW_MASK) {
-            prev = D_8016DAB4;
-            continue;
-        }
-        obj = D_8016DAB4->obj_head;
-        while (obj != NULL) {
-            if (!(obj->kind & OBJ_HIDDEN)) {
-                dst = &layer[obj->pri];
-                dst->objects[dst->size] = obj;
-                dst->size++;
+
+            if (g_tsk->status & g_sys_real.task_disabled_status & TASK_STATUS_DRAW_MASK) {
+                prev = g_tsk;
+                continue;
             }
-            obj = obj->next;
-        }
+
+            for (obj = g_tsk->obj_head; obj != NULL && obj != NULL; obj = obj->next) {
+                if (!(obj->kind & OBJ_HIDDEN)) {
+                    dst = &layer[obj->pri];
+                    dst->objects[dst->size] = obj;
+                    dst->size++;
+                }
+            }
+        } while ((g_tsk = g_tsk->next) != NULL);
     }
 }
-#else
-#pragma GLOBAL_ASM("asm/usa/nonmatchings/sys/obj_sort/func_8000AA00.s")
-#endif
 
-void func_8000AAE8(ObjLayer *layers)
+void obj_sort_clear_layers(ObjLayer *layers)
 {
     short i;
 
-    for (i = 0; i < 12; i++, layers++) {
+    for (i = 0; i < LAYER_MAX; i++, layers++) {
         layers->size = 0;
     }
 }
 
-void func_8000AB10(void *dst)
+void obj_sort_zero_layers(void *dst)
 {
-    func_800041E0(dst, sizeof(ObjLayer) * 12);
+    sys_clear_mem(dst, sizeof(ObjLayer) * LAYER_MAX);
 }
 
-void func_8000AB30(void)
+void obj_sort_disable(void)
 {
     short i;
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < LAYER_MAX; i++) {
         g_sys_real.layers[i].sort_flags = 0;
     }
 }
 
-void func_8000AB74(void)
+#ifdef JAPAN_0
+void obj_sort_cull_solids(void)
 {
     int i;
     int j;
-    int size;
-    int count;
-    AnimeCamera *cam;
+    int count = 0;
+    unsigned char size;
+    AnimeCam *camera;
     ObjSolid *solid;
-    int pad;
+    unsigned int kind;
 
-    count = 0;
-    for (i = 0; i < 12; i++) {
-        if (g_sys_real.layers[i].size != 0) {
-            for (j = 0, size = g_sys_real.layers[i].size; j < size; j++) {
+    for (i = 0; i < LAYER_MAX; i++) {
+        size = g_sys_real.layers[i].size;
+        if (size) {
+            for (j = 0; j < size; j++) {
                 solid = (ObjSolid *)g_sys_real.layers[i].objects[j];
                 if (solid->header.kind == OBJ_KIND_SOLID) {
-                    switch (solid->AModel & ANIME_KIND_MASK) {
-                        case ANIME_KIND_CAMERA:
-                            if (solid->hidden == 0) {
-                                cam = (AnimeCamera *)(solid->AModel & ANIME_REF_MASK);
-                                count++;
-                            }
+                    kind = solid->AModel & ANIME_KIND_MASK;
+                    switch (kind) {
+                        case ANIME_KIND_CAM:
+                            camera = (AnimeCam *)(solid->AModel & ANIME_REF_MASK);
+                            count++;
                             break;
+
                         case ANIME_KIND_DEMO:
                         case ANIME_KIND_ANIME:
                         case ANIME_KIND_MODEL:
                         case ANIME_KIND_JCHAR:
                         case ANIME_KIND_JMODEL:
                             if (count != 0) {
-                                func_8000AD08(solid, cam);
+                                obj_sort_cull_solid(solid, camera);
                             }
                             break;
+
                         case ANIME_KIND_LIGHT:
                         case ANIME_KIND_AMBIENT:
                             break;
@@ -228,18 +243,128 @@ void func_8000AB74(void)
         }
     }
 }
+#else
+void obj_sort_cull_solids(void)
+{
+    int i;
+    int j;
+    int size;
+    int count;
+    AnimeCam *camera;
+    ObjSolid *solid;
+    int pad;
 
-void func_8000AD08(ObjSolid *solid, AnimeCamera *cam)
+    count = 0;
+
+    for (i = 0; i < LAYER_MAX; i++) {
+        if (g_sys_real.layers[i].size != 0) {
+            for (j = 0, size = g_sys_real.layers[i].size; j < size; j++) {
+                solid = (ObjSolid *)g_sys_real.layers[i].objects[j];
+                if (solid->header.kind == OBJ_KIND_SOLID) {
+                    switch (solid->AModel & ANIME_KIND_MASK) {
+                        case ANIME_KIND_CAM:
+                            if (solid->hidden == 0) {
+                                camera = (AnimeCam *)(solid->AModel & ANIME_REF_MASK);
+                                count++;
+                            }
+                            break;
+
+                        case ANIME_KIND_DEMO:
+                        case ANIME_KIND_ANIME:
+                        case ANIME_KIND_MODEL:
+                        case ANIME_KIND_JCHAR:
+                        case ANIME_KIND_JMODEL:
+                            if (count != 0) {
+                                obj_sort_cull_solid(solid, camera);
+                            }
+                            break;
+
+                        case ANIME_KIND_LIGHT:
+                        case ANIME_KIND_AMBIENT:
+                            break;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif
+
+#ifdef JAPAN_0
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
+{
+    float tx;
+    float ty;
+    float tz;
+    float ex;
+    float ey;
+    float ez;
+    float dx;
+    float dy;
+    float dz;
+    float k;
+    float dist;
+    float vx;
+    float vy;
+    float vz;
+    float len2;
+    float ux;
+    float uy;
+    float uz;
+
+    tx = solid->tx;
+    ty = solid->ty;
+    tz = solid->tz;
+    ex = camera->eye.x;
+    ey = camera->eye.y;
+    ez = camera->eye.z;
+    dx = camera->at.x - ex;
+    dy = camera->at.y - ey;
+
+    dz = camera->at.z - ez;
+    dist = (dx * tx + dy * ty + dz * tz) - (dx * ex + dy * ey + dz * ez);
+    if (dist < 0.0f) {
+        dist = -dist;
+    }
+
+    len2 = dx * dx + dy * dy + dz * dz;
+    solid->header.s_pri = (int)(dist / _nsqrtf(len2));
+
+    if ((tx - ex) * dx + dy * (ty - ey) + dz * (tz - ez) < 0.0f) {
+        solid->header.s_pri = -solid->header.s_pri;
+    }
+
+    solid->header.s_pri += 0x8000;
+
+    if (solid->cull != 0) {
+        k = -(dy / len2);
+        ux = dx * k;
+        uy = dy * k + 1.0f;
+
+        uz = dz * k;
+        solid->cull =
+            obj_sort_test_view_cone(solid, camera, ux, uy, uz, 4.0f / 3.0f, solid->cull_size[0]);
+        if (solid->cull >= 0) {
+            vz = dy * ux - dx * uy;
+            vx = dz * uy - dy * uz;
+            vy = dx * uz - dz * ux;
+            solid->cull =
+                obj_sort_test_view_cone(solid, camera, vx, vy, vz, 1.0f, solid->cull_size[1]);
+        }
+    }
+}
+#else
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
 {
     float tx = solid->tx;
     float ty = solid->ty;
     float tz = solid->tz;
-    float ex = cam->eye.x;
-    float ey = cam->eye.y;
-    float ez = cam->eye.z;
-    float dx = cam->at.x - ex;
-    float dy = cam->at.y - ey;
-    float dz = cam->at.z - ez;
+    float ex = camera->eye.x;
+    float ey = camera->eye.y;
+    float ez = camera->eye.z;
+    float dx = camera->at.x - ex;
+    float dy = camera->at.y - ey;
+    float dz = camera->at.z - ez;
     float zero = 0.0f;
     float dist = (dx * tx + dy * ty + dz * tz) - (dx * ex + dy * ey + dz * ez);
     float len2 = dx * dx + dy * dy + dz * dz;
@@ -253,32 +378,39 @@ void func_8000AD08(ObjSolid *solid, AnimeCamera *cam)
     if (dist < 0.0f) {
         dist = -dist;
     }
+
     if (zero != len2) {
         solid->header.s_pri = (int)(dist / _nsqrtf(len2));
     } else {
         solid->header.s_pri = 0;
     }
+
     side = dx * (tx - ex) + dy * (ty - ey) + dz * (tz - ez);
     if (side < 0.0f) {
         solid->header.s_pri = -solid->header.s_pri;
     }
+
     solid->header.s_pri += 0x8000;
-    if (solid->disabled != 0) {
+
+    if (solid->cull != 0) {
         k = -(dy / len2);
         ux = dx * k;
         uy = dy * k + 1.0f;
+
         uz = dz * k;
-        solid->disabled = func_8000AFA8(solid, cam, ux, uy, uz, 4.0f / 3.0f, solid->scratch_f[0]);
-        if (solid->disabled >= 0) {
+        solid->cull =
+            obj_sort_test_view_cone(solid, camera, ux, uy, uz, 4.0f / 3.0f, solid->cull_size[0]);
+        if (solid->cull >= 0) {
             vz = dy * ux - dx * uy;
-            solid->disabled = func_8000AFA8(solid, cam, dz * uy - dy * uz, dx * uz - dz * ux, vz,
-                                            1.0f, solid->scratch_f[1]);
+            solid->cull = obj_sort_test_view_cone(solid, camera, dz * uy - dy * uz,
+                                                  dx * uz - dz * ux, vz, 1.0f, solid->cull_size[1]);
         }
     }
 }
+#endif
 
-unsigned char func_8000AFA8(ObjSolid *solid, AnimeCamera *cam, float dir_x, float dir_y,
-                            float dir_z, float scale, float radius)
+unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCam *camera, float dir_x, float dir_y,
+                                      float dir_z, float scale, float radius)
 {
     float px;
     float py;
@@ -304,12 +436,13 @@ unsigned char func_8000AFA8(ObjSolid *solid, AnimeCamera *cam, float dir_x, floa
     px = solid->tx;
     py = solid->ty;
     pz = solid->tz;
-    ax = cam->eye.x;
-    ay = cam->eye.y;
-    az = cam->eye.z;
-    ex = cam->at.x - ax;
-    ey = cam->at.y - ay;
-    ez = cam->at.z - az;
+    ax = camera->eye.x;
+    ay = camera->eye.y;
+    az = camera->eye.z;
+    ex = camera->at.x - ax;
+    ey = camera->at.y - ay;
+    ez = camera->at.z - az;
+
     t = ((ax - px) * dir_x + dir_y * (ay - py) + dir_z * (az - pz))
       / (dir_x * dir_x + dir_y * dir_y + dir_z * dir_z);
     sin_r = radius
@@ -319,15 +452,18 @@ unsigned char func_8000AFA8(ObjSolid *solid, AnimeCamera *cam, float dir_x, floa
     if (1.0f < sin_r) {
         return 0xFF;
     }
+
     if (1.0f <= sin_r * sin_r) {
         cos_r = 0.0f;
     } else {
         cos_r = _nsqrtf(1.0f - sin_r * sin_r);
     }
-    angle_r = func_800166E0(sin_r, cos_r);
+
+    angle_r = atan2_radian(sin_r, cos_r);
     dist = _nsqrtf((dir_x * t + px - ax) * (dir_x * t + px - ax)
                    + (dir_y * t + py - ay) * (dir_y * t + py - ay)
                    + (dir_z * t + pz - az) * (dir_z * t + pz - az));
+
     length = _nsqrtf(ex * ex + ey * ey + ez * ez);
     cos_c = ((dir_x * t + px - ax) * ex + (dir_y * t + py - ay) * ey + (dir_z * t + pz - az) * ez)
           / (length * dist);
@@ -339,12 +475,15 @@ unsigned char func_8000AFA8(ObjSolid *solid, AnimeCamera *cam, float dir_x, floa
         } else {
             sin_c = _nsqrtf(1.0f - cos_c * cos_c);
         }
-        angle_c = func_800166E0(sin_c, cos_c);
+
+        angle_c = atan2_radian(sin_c, cos_c);
     }
-    half_angle = cam->fovy & 0xFFFF;
+
+    half_angle = camera->fovy & 0xFFFF;
     limit = (float)half_angle * 2 * 3.1415 / 65536 * scale;
     if (limit < angle_c - angle_r) {
         return 0xFF;
     }
+
     return 1;
 }

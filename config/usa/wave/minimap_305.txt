@@ -1,0 +1,2 @@
+// Wave 723 (0x2D3)
+g_minimap_305_tex_1 = 0x08000000; // type:tex pic:C4_minimap305_01_Ntex

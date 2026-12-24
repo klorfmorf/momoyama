@@ -1,105 +1,97 @@
+/*
+ * Author: Makoto Yamaguchi (likely)
+ */
+
 #include "sys/main.h"
-#include "sys/sd_main.h"
+#include "memory_map.h"
+#include "sys/anime.h"
+#include "sys/file_queue.h"
+#include "sys/game_step.h"
+#include "sys/gfx_data.h"
+#include "sys/gfx_stack.h"
 #include "sys/joypad.h"
-#include "sys/window.h"
-#include "sys/controller_pak.h"
+#include "sys/obj.h"
 #include "sys/obj_sort.h"
-#include "sys/vibration_pak.h"
+#include "sys/pak.h"
+#include "sys/profiler.h"
+#include "sys/rom_file.h"
 #include "sys/scenario.h"
 #include "sys/sched.h"
-#include "structs.h"
-#include "sys/sys.h"
-#include "sys/anime.h"
-#include "sys/rom_trans.h"
-#include "sys/rom_queue.h"
-#include "sys/step.h"
-#include "sys/obj.h"
+#include "sys/sd_main.h"
 #include "sys/string.h"
-#include "sys/gfx_data.h"
-#include "sys/gfxstack.h"
-#include "unk.h"
-
-void func_800004AC(void *arg);
-void func_80000580(void *arg);
-void func_8000098C(void);
-void func_80000AD8(void *arg);
-void func_80000D00(void);
-void func_800011A0(void);
-void func_800012FC(void);
-void func_80001328(void);
-void func_80001498(void);
-void func_80001614(void);
-void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode,
-                   unsigned long long *ucode_data, int done);
+#include "sys/sys.h"
+#include "sys/vpak.h"
+#include "sys/window.h"
+#include "data/files/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-OSMesg D_800548D0 = NULL;
+static OSMesg step_msg = NULL;
 
-int D_800548D4 = 0;
+static int step_retraces = 0;
 
-int D_800548D8 = 0;
+int g_gfx_busy = 0;
 
-int D_800548DC = 0;
+int g_retraces_since_frame = 0;
 
-int D_800548E0 = 0;
+static int building_frame = 0;
 
-int D_800548E4 = 0;
+static int frames_ready = 0;
 
-int D_800548E8 = 0;
+static int stepping = 0;
 
-unsigned short D_800548EC = 0;
+static unsigned short resetting = 0;
 
-unsigned short D_800548F0 = 0;
+static unsigned short reset_retraces = 0;
 
-unsigned short D_800548F4 = 0;
+static unsigned short reset_frames = 0;
 
 // <<<<< bss >>>>>
-unsigned long long  D_8007E020[0x2000 / sizeof(unsigned long long)];
-OSThread            D_80080020;
-unsigned long long  D_800801D0[0x4000 / sizeof(unsigned long long)];
-OSThread            D_800841D0;
-unsigned long long  D_80084380[0x4000 / sizeof(unsigned long long)];
-OSThread            D_80088380;
-unsigned long long  D_80088530[0x2000 / sizeof(unsigned long long)];
-OSMesgQueue         D_8008A530;
-OSMesg              D_8008A548[0xC8];
-OSMesgQueue         D_8008A868;
-OSMesg              D_8008A880[1];
-OSMesgQueue         D_8008A888;
-OSMesg              D_8008A8A0[8];
-OSMesgQueue         D_8008A8C0;
-OSMesg              D_8008A8D8[1];
-OSScMsg             D_8008A8E0[2];
-OSScTask            D_8008A920[2];
-OSSched             D_8008A9F0;
-unsigned long long  D_8008ACB0[0x2000 / sizeof(unsigned long long)];
-OSMesgQueue        *D_8008CCB0;
+unsigned long long        g_boot_stack[0x2000 / sizeof(unsigned long long)];
+OSThread                  g_idle_thread;
+static unsigned long long idle_stack[0x4000 / sizeof(unsigned long long)];
+static OSThread           event_thread;
+static unsigned long long event_stack[0x4000 / sizeof(unsigned long long)];
+static OSThread           game_thread;
+static unsigned long long game_stack[0x2000 / sizeof(unsigned long long)];
+static OSMesgQueue        pi_queue;
+static OSMesg             pi_msgs[0xC8];
+static OSMesgQueue        dma_queue;
+static OSMesg             dma_msgs[1];
+static OSMesgQueue        sched_queue;
+static OSMesg             sched_msgs[8];
+static OSMesgQueue        step_queue;
+static OSMesg             step_msgs[1];
+static OSScMsg            gfx_done_msgs[2];
+static OSScTask           gfx_tasks[2];
+OSSched                   g_sched;
+static unsigned long long sched_stack[0x2000 / sizeof(unsigned long long)];
+OSMesgQueue              *g_sched_cmd_queue;
 
 // clang-format on
 
-void func_80000450(void)
+void main_boot(void)
 {
     osInitialize();
-    osCreateThread(&D_80080020, 1, func_800004AC, NULL, &D_800841D0, 9);
-    osStartThread(&D_80080020);
+    osCreateThread(&g_idle_thread, 1, main_idle_thread, NULL, &event_thread, 9);
+    osStartThread(&g_idle_thread);
 }
 
-void func_800004AC(void *arg)
+void main_idle_thread(void *arg)
 {
-    osCreatePiManager(OS_PRIORITY_PIMGR, &D_8008A530, D_8008A548, 0xC8);
-    osCreateThread(&D_800841D0, 3, func_80000580, arg, &D_80088380, 0xA);
-    osStartThread(&D_800841D0);
-    osCreateThread(&D_80088380, 4, func_80000AD8, arg, &D_8008A530, 9);
-    osStartThread(&D_80088380);
+    osCreatePiManager(OS_PRIORITY_PIMGR, &pi_queue, pi_msgs, 0xC8);
+    osCreateThread(&event_thread, 3, main_event_thread, arg, &game_thread, 0xA);
+    osStartThread(&event_thread);
+    osCreateThread(&game_thread, 4, main_game_thread, arg, &pi_queue, 9);
+    osStartThread(&game_thread);
     osSetThreadPri(NULL, 0);
 
     while (1) {
     }
 }
 
-void func_80000580(void *arg)
+void main_event_thread(void *arg)
 {
     OSScClient client;
     OSScMsg *msg = NULL;
@@ -108,63 +100,77 @@ void func_80000580(void *arg)
     unsigned char *p;
     int retraces;
 
-    func_80004170();
+    sys_init();
     PRINTF(("SYSDW = %0x\n", g_sys));
 
-    func_80001FE8();
+#ifndef JAPAN_0
+    rom_file_unmap_all();
 
-    func_800016E4(D_8008A920, D_8008A8E0, D_80052680, D_8007D560, 0x8000);
+#endif
 
-    osCreateMesgQueue(&D_8008A868, D_8008A880, 1);
-    osCreateMesgQueue(&D_8008A888, D_8008A8A0, 8);
-    osCreateMesgQueue(&D_8008A8C0, D_8008A8D8, 1);
+    main_init_gfx_tasks(gfx_tasks, gfx_done_msgs, (u64 *)gspF3DEX_fifoTextStart,
+                        (u64 *)gspF3DEX_fifoDataStart, 0x8000);
 
-    func_80001C00(FILE_8, g_frame_buffers);
-    func_80001C00(FILE_10, D_80304000);
-    PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_buffers, D_80304000));
+    osCreateMesgQueue(&dma_queue, dma_msgs, 1);
+    osCreateMesgQueue(&sched_queue, sched_msgs, 8);
+    osCreateMesgQueue(&step_queue, step_msgs, 1);
 
+    rom_file_load(FILE_8, g_frame_buffers);
+    rom_file_load(FILE_10, g_wave_uty_buffer);
+    PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_buffers, g_wave_uty_buffer));
+
+#ifdef PROFILER
+    profiler_reset();
+#endif
+
+#ifdef JAPAN_0
+    osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
+                      OS_VI_NTSC_LAF1, 1);
+#else
     if (osTvType == OS_TV_MPAL) {
-        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13,
+        osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
                           OS_VI_MPAL_LAN1, 1);
     } else {
-        osCreateScheduler(&D_8008A9F0, D_8008ACB0 + 0x2000 / sizeof(unsigned long long), 13,
+        osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
                           OS_VI_NTSC_LAN1, 1);
     }
+#endif
 
-    g_sys->clear_depth_buffer = 1;
+    g_sys->clear_depth_buf = 1;
     g_sys->retraces_per_game_step = 2;
-    g_sys->current_graphics_pool = 0;
+    g_sys->cur_graphics_pool = 0;
     g_sys->frames_elapsed = 0;
-    g_sys->current_frame_buffer = 1;
+    g_sys->cur_frame_buf = 1;
     g_sys->disable_graphics_tasks = 0;
 
-    osScAddClient(&D_8008A9F0, &client, &D_8008A888);
-    D_8008CCB0 = osScGetCmdQ(&D_8008A9F0);
+    osScAddClient(&g_sched, &client, &sched_queue);
+    g_sched_cmd_queue = osScGetCmdQ(&g_sched);
 
     osViSetSpecialFeatures(OS_VI_GAMMA_OFF | OS_VI_GAMMA_DITHER_OFF | OS_VI_DIVOT_ON
                            | OS_VI_DITHER_FILTER_ON);
 
-    func_800049D0();
+    joypad_init();
 
     PRINTF(("SOUND 1\n"));
 
     while (--delay != 0) {
     }
 
-    func_800386E0();
+    SdSysInit();
 
     delay = 0x2FFFFF;
 wait:
+
     if (--delay != 0) {
         goto wait;
     }
 
     PRINTF(("SOUND 2\n"));
 
-    g_sys_real.is_controller_pak_connected = func_800231E0();
-    if (g_sys_real.is_controller_pak_connected != 0 || func_800232EC() != 0 || func_80023410() != 0
-        || func_80023480() != 0 || func_80023560(D_8015CC18) != 0) {
-        p = D_8015CC18;
+    g_sys_real.pak_status = pak_start();
+    if (g_sys_real.pak_status != 0 || pak_recheck() != 0 || pak_find_file() != 0
+        || pak_read_file_state() != 0 || pak_read_header(g_pak_header) != 0) {
+        p = g_pak_header;
         i = 0;
         while (i < (int)sizeof(ContPakHeader)) {
             *p++ = 0;
@@ -173,7 +179,7 @@ wait:
     }
 
     while (1) {
-        osRecvMesg(&D_8008A888, (OSMesg *)&msg, OS_MESG_BLOCK);
+        osRecvMesg(&sched_queue, (OSMesg *)&msg, OS_MESG_BLOCK);
 
         switch (msg->type) {
             case 0:
@@ -182,248 +188,279 @@ wait:
             case OS_SC_RETRACE_MSG:
                 g_sys_real.retrace_count++;
 
-                retraces = D_800548DC;
-                D_800548DC = retraces + 1;
+                retraces = g_retraces_since_frame;
+                g_retraces_since_frame = retraces + 1;
 
-                if (D_800548EC == 0) {
-                    D_800548D4++;
-                    if (D_800548D4 >= g_sys->retraces_per_game_step && D_800548E8 == 0) {
-                        osSendMesg(&D_8008A8C0, &D_800548D0, OS_MESG_NOBLOCK);
-                        D_800548D4 = 0;
+                if (resetting == 0) {
+                    step_retraces++;
+                    if (step_retraces >= g_sys->retraces_per_game_step && stepping == 0) {
+                        osSendMesg(&step_queue, &step_msg, OS_MESG_NOBLOCK);
+                        step_retraces = 0;
                     }
                 } else {
-                    func_80000D00();
+                    main_draw_reset_wipe();
                 }
                 break;
 
             case OS_SC_DONE_MSG:
-                D_800548D8 = 0;
-                if (D_800548EC == 0 && D_800548E0 == 0) {
-                    func_8000098C();
+                g_gfx_busy = 0;
+
+                if (resetting == 0 && building_frame == 0) {
+                    main_submit_gfx_task();
                 }
                 break;
 
             case OS_SC_PRE_NMI_MSG:
-                func_80038BC8(0xA);
-                D_800548E4 = 0;
-                D_800548EC = 1;
+                SdSet2(SD_FADE_OUT_SLOW_2);
+                frames_ready = 0;
+                resetting = 1;
                 break;
         }
     }
 }
 
-void func_8000098C(void)
+void main_submit_gfx_task(void)
 {
     OSScTask *task;
 
-    if (g_sys->disable_graphics_tasks == 0 && D_800548E4 != 0) {
-        task = &D_8008A920[g_sys->current_graphics_pool];
-        task->frame_buffer = g_frame_buffers[g_sys->current_frame_buffer];
-        D_800548D8 = 1;
-        D_800548E4 = 0;
-        D_800548DC = 0;
-        g_sys->current_graphics_pool ^= 1;
+    if (g_sys->disable_graphics_tasks == 0 && frames_ready != 0) {
+        task = &gfx_tasks[g_sys->cur_graphics_pool];
+        task->frame_buf = g_frame_buffers[g_sys->cur_frame_buf];
+        g_gfx_busy = 1;
+        frames_ready = 0;
+        g_retraces_since_frame = 0;
+        g_sys->cur_graphics_pool ^= 1;
         g_sys->frames_elapsed++;
-        g_sys->current_frame_buffer++;
-        if (g_sys->current_frame_buffer >= 3) {
-            g_sys->current_frame_buffer = 0;
+
+        g_sys->cur_frame_buf++;
+        if (g_sys->cur_frame_buf >= 3) {
+            g_sys->cur_frame_buf = 0;
         }
-        osSendMesg(osScGetInterruptQ(&D_8008A9F0), task, OS_MESG_BLOCK);
+
+        osSendMesg(osScGetInterruptQ(&g_sched), task, OS_MESG_BLOCK);
     }
 }
 
-void func_80000AD8(void *arg)
+void main_game_thread(void *arg)
 {
     short i;
 
     while (1) {
-        osRecvMesg(&D_8008A8C0, &D_800548D0, OS_MESG_BLOCK);
-        D_800548E8 = 1;
-        D_800548E0 = 1;
-        osContStartReadData(&D_80167170);
-        g_sys_glistp = (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
-        func_800011A0();
-        func_800012FC();
-        if (g_sys->clear_depth_buffer != 0) {
-            func_80001614();
+        osRecvMesg(&step_queue, &step_msg, OS_MESG_BLOCK);
+        stepping = 1;
+        building_frame = 1;
+        PROFILER_MARK(PROFILER_CPU_START);
+        osContStartReadData(&g_si_queue);
+        g_glistp = (Gfx *)&g_sys->graphics_buf[g_sys->cur_graphics_pool];
+        main_set_segments();
+        main_init_render_state();
+
+        if (g_sys->clear_depth_buf != 0) {
+            main_clear_depth_buf();
         }
-        func_80001498();
-        func_80004AF8();
-        func_80002040();
+
+        main_clear_frame_buf();
+        joypad_update();
+        game_step_main();
+
         if (g_sys->dont_process_draw_lists == 0) {
-            func_8000AAE8(g_sys->layers);
-            func_8000AA00(g_sys->layers);
+            obj_sort_clear_layers(g_sys->layers);
+            obj_sort_collect_objs(g_sys->layers);
             anime_init_frame();
+
             if (g_sys_real.culling_disabled == 0) {
-                func_8000AB74();
+                obj_sort_cull_solids();
             }
-            for (i = 0; i < 12; i++) {
-                func_8000A99C(&g_sys->layers[i]);
-                func_800087C4(&g_sys->layers[i]);
+
+            for (i = 0; i < LAYER_MAX; i++) {
+                obj_sort_layer(&g_sys->layers[i]);
+                obj_draw_layer(&g_sys->layers[i]);
             }
-            func_800012FC();
-            func_8000433C();
-            func_8000B8B0();
-            func_8003EFB0();
-            func_800379D0();
+
+            main_init_render_state();
+            string_draw_all();
+            window_draw_all();
+            scenario_draw();
+            vpak_update();
         }
-        func_80001328();
-        D_800548E0 = 0;
-        D_8015C5D4 = 1;
-        func_80005A64();
-        D_8015C5D4 = 0;
+
+#ifdef PROFILER
+        main_init_render_state();
+        profiler_draw(&g_glistp);
+        profiler_mark(PROFILER_CPU_END);
+#endif
+
+        main_end_frame();
+        building_frame = 0;
+        g_rom_busy = 1;
+        file_queue_run();
+        g_rom_busy = 0;
         g_sys->game_loops_count++;
-        D_800548E8 = 0;
+        stepping = 0;
     }
 }
 
-void func_80000D00(void)
+void main_draw_reset_wipe(void)
 {
     unsigned short x;
 
-    if (D_800548F0 < 18) {
-        D_800548F0++;
-        if ((D_800548D8 | D_800548E8) == 0) {
-            if (D_800548F4 == 0) {
-                switch (g_sys->current_frame_buffer) {
+    if (reset_retraces < 18) {
+        reset_retraces++;
+
+        if ((g_gfx_busy | stepping) == 0) {
+            if (reset_frames == 0) {
+                switch (g_sys->cur_frame_buf) {
                     case 0:
-                        func_80004208(g_frame_buffers[0], g_frame_buffers[1],
-                                      sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[0], g_frame_buffers[2],
-                                      sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[0], g_frame_buffers[1],
+                                     sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[0], g_frame_buffers[2],
+                                     sizeof(g_frame_buffers[0]));
                         break;
+
                     case 1:
-                        func_80004208(g_frame_buffers[1], g_frame_buffers[0],
-                                      sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[1], g_frame_buffers[2],
-                                      sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[1], g_frame_buffers[0],
+                                     sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[1], g_frame_buffers[2],
+                                     sizeof(g_frame_buffers[0]));
                         break;
+
                     case 2:
-                        func_80004208(g_frame_buffers[2], g_frame_buffers[0],
-                                      sizeof(g_frame_buffers[0]));
-                        func_80004208(g_frame_buffers[2], g_frame_buffers[1],
-                                      sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[2], g_frame_buffers[0],
+                                     sizeof(g_frame_buffers[0]));
+                        sys_copy_mem(g_frame_buffers[2], g_frame_buffers[1],
+                                     sizeof(g_frame_buffers[0]));
                         break;
                 }
             }
-            D_800548F4++;
-            g_sys_glistp = (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
-            func_800011A0();
-            func_800012FC();
-            gDPSetScissor(g_sys_glistp++, G_SC_NON_INTERLACE, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-            gDPPipeSync(g_sys_glistp++);
-            gDPSetCycleType(g_sys_glistp++, G_CYC_FILL);
-            gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel,
+
+            reset_frames++;
+            g_glistp = (Gfx *)&g_sys->graphics_buf[g_sys->cur_graphics_pool];
+            main_set_segments();
+            main_init_render_state();
+
+            gDPSetScissor(g_glistp++, G_SC_NON_INTERLACE, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+            gDPPipeSync(g_glistp++);
+            gDPSetCycleType(g_glistp++, G_CYC_FILL);
+            gDPSetColorImage(g_glistp++, G_IM_FMT_RGBA, g_sys->frame_buf_bits_per_pixel,
                              SCREEN_WIDTH,
-                             OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
-            gDPSetFillColor(g_sys_glistp++,
+                             OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
+            gDPSetFillColor(g_glistp++,
                             GPACK_RGBA5551(0, 0, 0, 1) << 16 | GPACK_RGBA5551(0, 0, 0, 1));
-            x = D_800548F4 * 10;
+
+            x = reset_frames * 10;
             if (x >= SCREEN_WIDTH / 2) {
                 x = SCREEN_WIDTH / 2;
             }
-            gDPFillRectangle(g_sys_glistp++, 0, 0, x, SCREEN_HEIGHT - 1);
-            x = SCREEN_WIDTH - D_800548F4 * 10;
+
+            gDPFillRectangle(g_glistp++, 0, 0, x, SCREEN_HEIGHT - 1);
+            x = SCREEN_WIDTH - reset_frames * 10;
             if (x >= SCREEN_WIDTH) {
                 x = SCREEN_WIDTH - 1;
             }
             if (x < SCREEN_WIDTH / 2 + 1) {
                 x = SCREEN_WIDTH / 2;
             }
-            gDPFillRectangle(g_sys_glistp++, x, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
-            x = D_800548F4 * 10;
+
+            gDPFillRectangle(g_glistp++, x, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
+            x = reset_frames * 10;
             if (x >= 118) {
                 x = 118;
             }
-            gDPFillRectangle(g_sys_glistp++, 0, 0, SCREEN_WIDTH - 1, x);
-            x = SCREEN_HEIGHT - D_800548F4 * 10;
+
+            gDPFillRectangle(g_glistp++, 0, 0, SCREEN_WIDTH - 1, x);
+            x = SCREEN_HEIGHT - reset_frames * 10;
             if (x >= SCREEN_HEIGHT) {
                 x = SCREEN_HEIGHT - 1;
             }
             if (x < 123) {
                 x = 122;
             }
-            gDPFillRectangle(g_sys_glistp++, 0, x, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
-            gDPPipeSync(g_sys_glistp++);
-            func_80001328();
-            func_8000098C();
-            D_800548D8 = 0;
+
+            gDPFillRectangle(g_glistp++, 0, x, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
+            gDPPipeSync(g_glistp++);
+            main_end_frame();
+            main_submit_gfx_task();
+            g_gfx_busy = 0;
         }
-        if (D_800548F4 == 17) {
+
+        if (reset_frames == 17) {
             osViSetYScale(1.0f);
-            func_80038BC8(1);
+            SdSet2(SD_ALL_OFF);
             g_sys->fill_color_red = 0;
             g_sys->fill_color_green = 0;
             g_sys->fill_color_blue = 0;
-            if (func_80037B10(0) == 0) {
-                func_80037C20(0, 2, 0);
+
+#ifndef JAPAN_0
+            if (vpak_init(0) == 0) {
+                vpak_action(0, VPAK_STOP, 0);
             }
+#endif
         }
     }
 }
 
-void func_800011A0(void)
+void main_set_segments(void)
 {
-    gSPSegment(g_sys_glistp++, 0, 0);
-    gSPSegment(g_sys_glistp++, 1, D_2D1800);
-    gSPSegment(g_sys_glistp++, 2, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
-    gSPSegment(g_sys_glistp++, 4,
-               OS_K0_TO_PHYSICAL(&g_sys->graphics_buffer[g_sys->current_graphics_pool]));
-    gSPSegment(g_sys_glistp++, 5, D_301000);
-    gSPSegment(g_sys_glistp++, 6, 0x325800);
-    gSPSegment(g_sys_glistp++, 9, 0x325800);
+    gSPSegment(g_glistp++, 0, 0);
+    gSPSegment(g_glistp++, 1, g_depth_buffer_phys);
+    gSPSegment(g_glistp++, 2, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
+    gSPSegment(g_glistp++, 4, OS_K0_TO_PHYSICAL(&g_sys->graphics_buf[g_sys->cur_graphics_pool]));
+    gSPSegment(g_glistp++, 5, g_ascii_buffer_phys);
+    gSPSegment(g_glistp++, 6, 0x325800);
+    gSPSegment(g_glistp++, 9, 0x325800);
 }
 
-void func_800012FC(void)
+void main_init_render_state(void)
 {
-    gSPDisplayList(g_sys_glistp++, D_8006D4E0);
+    gSPDisplayList(g_glistp++, g_screen_init_dl);
 }
 
-void func_80001328(void)
+void main_end_frame(void)
 {
     OSScTask *task;
 
-    gDPFullSync(g_sys_glistp++);
-    gSPEndDisplayList(g_sys_glistp++);
-    osWritebackDCache(&g_sys->graphics_buffer[g_sys->current_graphics_pool], sizeof(Dynamic));
-    task = &D_8008A920[g_sys->current_graphics_pool];
-    task->list.t.data_ptr =
-        (unsigned long long *)&g_sys->graphics_buffer[g_sys->current_graphics_pool];
+    gDPFullSync(g_glistp++);
+    gSPEndDisplayList(g_glistp++);
+    osWritebackDCache(&g_sys->graphics_buf[g_sys->cur_graphics_pool], sizeof(Dynamic));
+
+    task = &gfx_tasks[g_sys->cur_graphics_pool];
+    task->list.t.data_ptr = (unsigned long long *)&g_sys->graphics_buf[g_sys->cur_graphics_pool];
     task->list.t.data_size =
-        (g_sys_glistp - (Gfx *)&g_sys->graphics_buffer[g_sys->current_graphics_pool]) * sizeof(Gfx);
-    task->list.t.ucode_boot_size = (unsigned int)D_80052680 - (unsigned int)D_800525B0;
-    task->list.t.output_buff = D_8015DDF0;
-    task->list.t.output_buff_size = (unsigned long long *)((unsigned int)D_8015DDF0 + 0x2380);
+        (g_glistp - (Gfx *)&g_sys->graphics_buf[g_sys->cur_graphics_pool]) * sizeof(Gfx);
+    task->list.t.ucode_boot_size = (unsigned int)rspbootTextEnd - (unsigned int)rspbootTextStart;
+    task->list.t.output_buff = g_rsp_output;
+    task->list.t.output_buff_size = (unsigned long long *)((unsigned int)g_rsp_output + 0x2380);
     task->flags = OS_SC_NEEDS_RDP | OS_SC_NEEDS_RSP | OS_SC_LAST_TASK | OS_SC_SWAPBUFFER;
-    D_800548E4++;
-    if (D_800548D8 == 0) {
-        func_8000098C();
+    frames_ready++;
+
+    if (g_gfx_busy == 0) {
+        main_submit_gfx_task();
     }
 }
 
-void func_80001498(void)
+void main_clear_frame_buf(void)
 {
-    gDPPipeSync(g_sys_glistp++);
-    gDPSetCycleType(g_sys_glistp++, G_CYC_FILL);
-    gDPSetColorImage(g_sys_glistp++, G_IM_FMT_RGBA, g_sys->frame_buffer_bits_per_pixel,
-                     SCREEN_WIDTH, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->current_frame_buffer]));
-    gDPSetFillColor(g_sys_glistp++,
+    gDPPipeSync(g_glistp++);
+    gDPSetCycleType(g_glistp++, G_CYC_FILL);
+    gDPSetColorImage(g_glistp++, G_IM_FMT_RGBA, g_sys->frame_buf_bits_per_pixel, SCREEN_WIDTH,
+                     OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
+    gDPSetFillColor(g_glistp++,
                     GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green,
                                    g_sys->fill_color_blue, g_sys->fill_color_alpha)
                             << 16
                         | GPACK_RGBA5551(g_sys->fill_color_red, g_sys->fill_color_green,
                                          g_sys->fill_color_blue, g_sys->fill_color_alpha));
-    gDPFillRectangle(g_sys_glistp++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
-    gDPPipeSync(g_sys_glistp++);
-    gDPSetCycleType(g_sys_glistp++, G_CYC_1CYCLE);
+    gDPFillRectangle(g_glistp++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
+    gDPPipeSync(g_glistp++);
+    gDPSetCycleType(g_glistp++, G_CYC_1CYCLE);
 }
 
-void func_80001614(void)
+void main_clear_depth_buf(void)
 {
-    gSPDisplayList(g_sys_glistp++, D_8006E030);
+    gSPDisplayList(g_glistp++, g_clear_depth_dl);
 }
 
-void func_80001640(unsigned int rom, void *dst, int size)
+void main_read_rom(unsigned int rom, void *dst, int size)
 {
     unsigned short i = 0x1000;
     OSIoMesg io;
@@ -431,42 +468,43 @@ void func_80001640(unsigned int rom, void *dst, int size)
 
     osInvalDCache(dst, size);
     osInvalICache(dst, size);
-    osPiStartDma(&io, 0, 0, rom, dst, size, &D_8008A868);
-    osRecvMesg(&D_8008A868, &msg, OS_MESG_BLOCK);
+    osPiStartDma(&io, 0, 0, rom, dst, size, &dma_queue);
+    osRecvMesg(&dma_queue, &msg, OS_MESG_BLOCK);
     while (i--) {
     }
 }
 
-void func_800016E4(OSScTask *task, OSScMsg *msg, unsigned long long *ucode,
-                   unsigned long long *ucode_data, int done)
+void main_init_gfx_tasks(OSScTask *task, OSScMsg *msg, unsigned long long *ucode,
+                         unsigned long long *ucode_data, int done)
 {
     int i;
 
     for (i = 0; i != 2; i++) {
-        task->frame_buffer = g_frame_buffers[i];
+        task->frame_buf = g_frame_buffers[i];
         task->next = NULL;
         task->state = 0;
         task->flags = 0;
         task->list.t.type = M_GFXTASK;
         task->list.t.flags = OS_TASK_DP_WAIT;
-        task->list.t.ucode_boot = D_800525B0;
+        task->list.t.ucode_boot = (u64 *)rspbootTextStart;
         task->list.t.ucode_boot_size = 0;
         task->list.t.ucode = ucode;
         task->list.t.ucode_size = SP_UCODE_SIZE;
         task->list.t.ucode_data = ucode_data;
         task->list.t.ucode_data_size = SP_UCODE_DATA_SIZE;
-        task->list.t.dram_stack = D_80167450;
+        task->list.t.dram_stack = g_rsp_dram_stack;
         task->list.t.dram_stack_size = SP_DRAM_STACK_SIZE8;
-        task->list.t.output_buff = D_8015DDF0;
+        task->list.t.output_buff = g_rsp_output;
         task->list.t.output_buff_size = NULL;
         task->list.t.data_ptr = NULL;
         task->list.t.data_size = 0;
-        task->list.t.yield_data_ptr = D_8015CDF0;
+        task->list.t.yield_data_ptr = g_rsp_yield_data;
         task->list.t.yield_data_size = OS_YIELD_DATA_SIZE;
-        task->msgQ = &D_8008A888;
+        task->msgQ = &sched_queue;
         task->msg = &msg[i];
         task++;
     }
+
     if (done) {
         msg[0].type = OS_SC_DONE_MSG;
         msg[1].type = OS_SC_DONE_MSG;

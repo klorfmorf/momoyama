@@ -1,39 +1,29 @@
+/*
+ * Author: Koichi Yagi
+ */
+
 #include "sys/solid_atari.h"
-#include "common.h"
-#include "sys/math.h"
-
-#pragma intrinsic(sqrtf)
-
-unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b,
-                            int c);
-int func_800334EC(Task *self, Task *task);
-void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst);
-void func_80033404(ObjSolid *node, Task *self, Task *task);
-void func_80033590(ColShape *shape);
-int func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out,
-                  ObjSolid *solid);
-void func_80033D40(float width, float height, float x, float y, float z, float *out,
-                   ObjSolid *solid);
-unsigned short func_80033F24(unsigned short track);
-short func_800340FC(unsigned short track);
-unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *out_a, int frame_b);
+#include "math_types.h"
+#include "sys/anime.h"
+#include "sys/obj.h"
+#include "sys/trig.h"
 
 // clang-format off
 
 // <<<<< bss >>>>>
-unsigned int  D_80168F70;
-unsigned char *D_80168F74;
-float         D_80168F78;
-float         D_80168F7C;
-float         D_80168F80;
-float         D_80168F84;
-float         D_80168F88;
-float         D_80168F8C;
-unsigned char D_80168F90[32];
+static unsigned int   cur_ref;
+static unsigned char *tracks;
+static float          frame_count;
+static float          time;
+static float          cur_x;
+static float          cur_y;
+static float          cur_z;
+static float          cur_radius;
+static unsigned char  shape_id[32];
 
 // clang-format on
 
-int func_80032B20(Task *task, unsigned char *out, float a, float b, int c)
+int solid_atari_check_se(Task *task, unsigned char *out, float a, float b, int c)
 {
     unsigned int *data;
     ObjSolid *solid;
@@ -42,7 +32,7 @@ int func_80032B20(Task *task, unsigned char *out, float a, float b, int c)
     unsigned int header;
     int i;
 
-    data = (unsigned int *)task->anim_events;
+    data = (unsigned int *)task->anim_se;
     if (data == NULL) {
         return 0;
     }
@@ -55,35 +45,37 @@ int func_80032B20(Task *task, unsigned char *out, float a, float b, int c)
         return 0;
     }
 
-    D_80168F70 = (unsigned int)data & ANIME_REF_MASK;
-    data = (unsigned int *)SOLID_SEG_ADDR(solid, D_80168F70);
+    cur_ref = (unsigned int)data & ANIME_REF_MASK;
+    data = (unsigned int *)SOLID_FILE_ADDR(solid, cur_ref);
     header = *data;
     if (header != 0) {
         count = ANIME_HDR_ROOTS(header);
-        D_80168F78 = ANIME_HDR_FRAMES(header);
-        D_80168F7C = solid->time;
+        frame_count = ANIME_HDR_FRAMES(header);
+        time = solid->time;
         data++;
-        D_80168F70 = *data;
-        D_80168F74 = (unsigned char *)SOLID_SEG_ADDR(solid, D_80168F70);
+        cur_ref = *data;
+        tracks = (unsigned char *)SOLID_FILE_ADDR(solid, cur_ref);
         data++;
-        D_80168F70 = *data;
-        keys = (unsigned short *)SOLID_SEG_ADDR(solid, D_80168F70);
+        cur_ref = *data;
+        keys = (unsigned short *)SOLID_FILE_ADDR(solid, cur_ref);
+
         for (i = 0; i < count; i++) {
             if (!(*keys & ANIME_TRACK_FIXED)) {
-                if ((unsigned int)func_80032DC4(*keys, task, out, a, b, c) < 0) {
+                if ((unsigned int)solid_atari_check_se_track(*keys, task, out, a, b, c) < 0) {
                     PRINTF_DEAD(("TMM WORK CLEAR!!\n"));
                 }
             } else {
                 *out = 0;
             }
+
             keys++;
             out++;
         }
     }
 }
 
-unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out, float a, float b,
-                            int c)
+unsigned char solid_atari_check_se_track(unsigned short track, Task *task, unsigned char *out,
+                                         float a, float b, int c)
 {
     ObjSolid *solid = (ObjSolid *)task->obj_head;
     float from_frame = (int)(solid->time - a - b);
@@ -97,14 +89,15 @@ unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out
 #else
     if (ABS(solid->time - a - b) < 1e-7 || solid->time - a <= b) {
 #endif
-        value = func_80034268(track, -1, NULL, 0);
+
+        value = solid_atari_decode_key(track, -1, NULL, 0);
     } else if (now_frame == from_frame) {
         *out = 0;
         return 0;
-    } else if (D_80168F78 <= now_frame && !c) {
-        value = func_80034268(track, -1, NULL, D_80168F78 - 1.0f);
+    } else if (frame_count <= now_frame && !c) {
+        value = solid_atari_decode_key(track, -1, NULL, frame_count - 1.0f);
     } else if (now_frame - from_frame == 1.0f) {
-        value = func_80034268(track, -1, NULL, now_frame);
+        value = solid_atari_decode_key(track, -1, NULL, now_frame);
     } else {
         if (ABS(from_frame - (solid->time - a - b)) < 1e-5) {
             i = from_frame;
@@ -112,7 +105,7 @@ unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out
             i = (int)from_frame + 1;
         }
         for (; i <= (int)now_frame; i++) {
-            v = func_80034268(track, -1, NULL, i);
+            v = solid_atari_decode_key(track, -1, NULL, i);
             if (v >= value) {
                 value = v;
             }
@@ -123,10 +116,11 @@ unsigned char func_80032DC4(unsigned short track, Task *task, unsigned char *out
     } else {
         *out = 0;
     }
+
     return *out;
 }
 
-void func_80033024(Task *list, Task *other)
+void solid_atari_check_hits(Task *list, Task *other)
 {
     int pad[3];
     unsigned short key;
@@ -137,83 +131,88 @@ void func_80033024(Task *list, Task *other)
     int count;
     unsigned short i;
 
-    key = list->priority;
+    key = list->level;
 
     while (list != NULL) {
         solid = (ObjSolid *)list->obj_head;
         if (solid != NULL && solid->header.kind == OBJ_KIND_SOLID && (ref = list->hit_ref) != 0) {
             if (ref == -1) {
-                if (list->hit_by == NULL && (list->hit_flags & 2)) {
-                    D_80168F8C = (unsigned int)list->attack_radius;
-                    D_80168F80 = 0.0f;
-                    D_80168F84 = list->attack_offset_y;
-                    D_80168F88 = list->attack_offset_z;
-                    D_80168F90[0] = 1;
-                    func_80033404(solid, list, other);
+                if (list->hit_by == NULL && (list->hit_flags & HIT_FLAG_ATK)) {
+                    cur_radius = (unsigned int)list->atk_radius;
+                    cur_x = 0.0f;
+                    cur_y = list->atk_offset_y;
+                    cur_z = list->atk_offset_z;
+                    shape_id[0] = 1;
+                    solid_atari_check_targets(solid, list, other);
                 }
             } else {
-                D_80168F70 = ref & ANIME_REF_MASK;
-                ref = SOLID_SEG_ADDR(solid, D_80168F70);
-                if (ref < WAVE_SEGMENT_ADDR) {
+                cur_ref = ref & ANIME_REF_MASK;
+                ref = SOLID_FILE_ADDR(solid, cur_ref);
+                if (ref < FILE_SEGMENT_ADDR) {
                     PRINTF(("**** WARNING in solid_atari.c : solid_init error ****\n"));
                     list = list->next;
-                    if (list == NULL || key >= list->priority) {
+                    if (list == NULL || key >= list->level) {
                         return;
                     }
                     continue;
                 }
 
-                if (list->hit_by == NULL && (list->hit_flags & 2)) {
+                if (list->hit_by == NULL && (list->hit_flags & HIT_FLAG_ATK)) {
                     hdr = *(unsigned int *)ref;
                     if (hdr != 0) {
                         count = ANIME_HDR_ROOTS(hdr);
-                        D_80168F78 = ANIME_HDR_FRAMES(hdr);
-                        D_80168F7C = solid->time;
-                        D_80168F70 = *(unsigned int *)(ref += 4);
-                        D_80168F74 = (unsigned char *)SOLID_SEG_ADDR(solid, D_80168F70);
-                        D_80168F70 = *(unsigned int *)(ref += 4);
-                        shapes = SOLID_SEG_ADDR(solid, D_80168F70);
+                        frame_count = ANIME_HDR_FRAMES(hdr);
+                        time = solid->time;
+                        cur_ref = *(unsigned int *)(ref += 4);
+                        tracks = (unsigned char *)SOLID_FILE_ADDR(solid, cur_ref);
+                        cur_ref = *(unsigned int *)(ref += 4);
+                        shapes = SOLID_FILE_ADDR(solid, cur_ref);
+
                         for (i = 0; i < count; i++) {
-                            func_80033590((ColShape *)shapes);
-                            D_80168F90[0] = i + 1;
-                            func_80033404(solid, list, other);
+                            solid_atari_load_shape((ColShape *)shapes);
+                            shape_id[0] = i + 1;
+                            solid_atari_check_targets(solid, list, other);
                             shapes += 8;
                         }
                     }
                 }
             }
         }
+
         list = list->next;
-        if (list == NULL || key >= list->priority) {
+        if (list == NULL || key >= list->level) {
             break;
         }
     }
 }
 
-void func_80033404(ObjSolid *node, Task *self, Task *task)
+void solid_atari_check_targets(ObjSolid *node, Task *self, Task *task)
 {
-    unsigned short depth = task->priority;
+    unsigned short depth = task->level;
     ObjSolid *other;
 
     while (task != NULL) {
         if (self->hit != 0) {
             return;
         }
+
         other = (ObjSolid *)task->obj_head;
-        if (other != NULL && func_800334EC(self, task) != 0 && other != node
+        if (other != NULL && solid_atari_can_hit(self, task) != 0 && other != node
             && other->header.kind == OBJ_KIND_SOLID && task->hit_by == 0 && task->width != 0) {
-            func_80033688(node, other, self, task);
+            solid_atari_check_hit(node, other, self, task);
         }
-        if (task->next == NULL || task->next->priority <= depth) {
+
+        if (task->next == NULL || task->next->level <= depth) {
             return;
         }
+
         task = task->next;
     }
 }
 
-int func_800334EC(Task *self, Task *task)
+int solid_atari_can_hit(Task *self, Task *task)
 {
-    int kinds[4] = { 7, 8, 9, -1 };
+    int kinds[4] = { HIT_KIND_PICKUP, HIT_KIND_TREASURE, HIT_KIND_FATAL, -1 };
     int found = 0;
     int i = 0;
 
@@ -223,32 +222,34 @@ int func_800334EC(Task *self, Task *task)
             break;
         }
     }
-    if (task->hit_flags & 4) {
+
+    if (task->hit_flags & HIT_FLAG_ITEMS) {
         return found;
     }
-    if (task->hit_flags & 1) {
+    if (task->hit_flags & HIT_FLAG_HITTABLE) {
         return 1;
     }
+
     return 0;
 }
 
-void func_80033590(ColShape *shape)
+void solid_atari_load_shape(ColShape *shape)
 {
-    D_80168F8C = (float)(unsigned int)func_80033F24(shape->size) * 0.00390625;
-    D_80168F80 = (float)func_800340FC(shape->x) * 0.03125;
-    D_80168F84 = (float)func_800340FC(shape->y) * 0.03125;
-    D_80168F88 = (float)func_800340FC(shape->z) * 0.03125;
+    cur_radius = (float)(unsigned int)solid_atari_get_key_u16(shape->size) / 256.0;
+    cur_x = (float)solid_atari_get_key_s16(shape->x) / 32.0;
+    cur_y = (float)solid_atari_get_key_s16(shape->y) / 32.0;
+    cur_z = (float)solid_atari_get_key_s16(shape->z) / 32.0;
 }
 
-void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst)
+void solid_atari_check_hit(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst)
 {
     float x, y, z;
 
-    x = src_solid->sx * D_80168F80;
-    y = src_solid->sy * D_80168F84;
-    z = src_solid->sz * D_80168F88;
-    func_80033898(src_solid->rx & ANGLE_MASK, src_solid->ry & ANGLE_MASK,
-                  src_solid->rz & ANGLE_MASK, &x, &y, &z);
+    x = src_solid->sx * cur_x;
+    y = src_solid->sy * cur_y;
+    z = src_solid->sz * cur_z;
+    solid_atari_rotate(src_solid->rx & ANGLE_MASK, src_solid->ry & ANGLE_MASK,
+                       src_solid->rz & ANGLE_MASK, &x, &y, &z);
 
     x += src_solid->tx;
     y += src_solid->ty;
@@ -257,23 +258,23 @@ void func_80033688(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *ds
     x -= dst_solid->tx;
     y -= dst_solid->ty;
     z -= dst_solid->tz;
-    func_80033A3C(dst_solid->rx & ANGLE_MASK, dst_solid->ry & ANGLE_MASK,
-                  dst_solid->rz & ANGLE_MASK, &x, &y, &z);
+    solid_atari_rotate_inverse(dst_solid->rx & ANGLE_MASK, dst_solid->ry & ANGLE_MASK,
+                               dst_solid->rz & ANGLE_MASK, &x, &y, &z);
 
     y -= dst->offset_y * dst_solid->sy;
     z -= dst->offset_z * dst_solid->sz;
 
-    if (func_80033BDC((float)(unsigned int)dst->width * dst_solid->sx,
-                      (float)(unsigned int)dst->height * dst_solid->sy, x, y, z,
-                      src_solid->sx * D_80168F8C, src->contact, dst_solid)) {
+    if (solid_atari_test_cylinder((float)(unsigned int)dst->width * dst_solid->sx,
+                                  (float)(unsigned int)dst->height * dst_solid->sy, x, y, z,
+                                  src_solid->sx * cur_radius, src->contact, dst_solid)) {
         src->hit = dst;
         dst->hit_by = src;
-        dst->hit_index = D_80168F90[0];
+        dst->hit_idx = shape_id[0];
     }
 }
 
-void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
-                   float *y, float *z)
+void solid_atari_rotate(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
+                        float *y, float *z)
 {
     float sin_x;
     float cos_x;
@@ -287,9 +288,9 @@ void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     float new_y;
     float new_z;
 
-    sin_x = func_80003F30(rot_x, &cos_x);
-    sin_y = func_80003F30(rot_y, &cos_y);
-    sin_z = func_80003F30(rot_z, &cos_z);
+    sin_x = trig_sincos(rot_x, &cos_x);
+    sin_y = trig_sincos(rot_y, &cos_y);
+    sin_z = trig_sincos(rot_z, &cos_z);
     sin_xsin_y = sin_x * sin_y;
     cos_xsin_y = cos_x * sin_y;
     new_x = cos_y * cos_z * *x + (sin_xsin_y * cos_z - cos_x * sin_z) * *y
@@ -302,8 +303,8 @@ void func_80033898(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     *z = new_z;
 }
 
-void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z, float *x,
-                   float *y, float *z)
+void solid_atari_rotate_inverse(unsigned short rot_x, unsigned short rot_y, unsigned short rot_z,
+                                float *x, float *y, float *z)
 {
     float sin_x;
     float cos_x;
@@ -317,9 +318,9 @@ void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     float new_y;
     float new_z;
 
-    sin_x = func_80003F30(rot_x, &cos_x);
-    sin_y = func_80003F30(rot_y, &cos_y);
-    sin_z = func_80003F30(rot_z, &cos_z);
+    sin_x = trig_sincos(rot_x, &cos_x);
+    sin_y = trig_sincos(rot_y, &cos_y);
+    sin_z = trig_sincos(rot_z, &cos_z);
     sin_xsin_y = sin_x * sin_y;
     cos_xsin_y = cos_x * sin_y;
     new_x = cos_y * cos_z * *x + cos_y * sin_z * *y + *z * -sin_y;
@@ -332,8 +333,8 @@ void func_80033A3C(unsigned short rot_x, unsigned short rot_y, unsigned short ro
     *z = new_z;
 }
 
-int func_80033BDC(float width, float height, float x, float y, float z, float radius, float *out,
-                  ObjSolid *solid)
+int solid_atari_test_cylinder(float width, float height, float x, float y, float z, float radius,
+                              float *out, ObjSolid *solid)
 {
     float zero = 0.0f;
 
@@ -341,7 +342,8 @@ int func_80033BDC(float width, float height, float x, float y, float z, float ra
         if ((width + radius) * (width + radius) < x * x + y * y + z * z) {
             return 0;
         }
-        func_80033D40(width, height, x, y, z, out, solid);
+
+        solid_atari_set_contact(width, height, x, y, z, out, solid);
         return 1;
     }
 
@@ -351,11 +353,12 @@ int func_80033BDC(float width, float height, float x, float y, float z, float ra
     if (height < y - radius || y + radius < zero) {
         return 0;
     }
-    func_80033D40(width, height, x, y, z, out, solid);
+
+    solid_atari_set_contact(width, height, x, y, z, out, solid);
     return 1;
 }
 
-void func_80033D10(Task *task)
+void solid_atari_clear_contact(Task *task)
 {
     float *p;
     int i;
@@ -368,8 +371,8 @@ void func_80033D10(Task *task)
     }
 }
 
-void func_80033D40(float width, float height, float x, float y, float z, float *out,
-                   ObjSolid *solid)
+void solid_atari_set_contact(float width, float height, float x, float y, float z, float *out,
+                             ObjSolid *solid)
 {
     float px;
     float py;
@@ -398,16 +401,18 @@ void func_80033D40(float width, float height, float x, float y, float z, float *
                 px = t * (0.0 - x) + x;
                 py = lim;
             }
-            func_80033898(solid->rx & ANGLE_MASK, solid->ry & ANGLE_MASK, solid->rz & ANGLE_MASK,
-                          &px, &py, &pz);
+
+            solid_atari_rotate(solid->rx & ANGLE_MASK, solid->ry & ANGLE_MASK,
+                               solid->rz & ANGLE_MASK, &px, &py, &pz);
         }
+
         *point++ = solid->tx + px;
         *point++ = solid->ty + py;
         *point = solid->tz + pz;
     }
 }
 
-unsigned short func_80033F24(unsigned short track)
+unsigned short solid_atari_get_key_u16(unsigned short track)
 {
     unsigned short cur;
     unsigned short next;
@@ -422,28 +427,28 @@ unsigned short func_80033F24(unsigned short track)
     }
 
     if (track & ANIME_TRACK_FIXED) {
-        track = track & ANIME_TRACK_INDEX_MASK;
+        track = track & ANIME_TRACK_IDX_MASK;
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = D_80168F7C;
-        frac = D_80168F7C - frame;
+        frame = time;
+        frac = time - frame;
     }
 
     if (frac == 0.0f) {
-        return func_80034268(track, -1, NULL, frame);
+        return solid_atari_decode_key(track, -1, NULL, frame);
     }
 
-    if (D_80168F78 - 1.0f <= frame) {
-        cur = func_80034268(track, 0, (short *)&next, frame);
+    if (frame_count - 1.0f <= frame) {
+        cur = solid_atari_decode_key(track, 0, (short *)&next, frame);
     } else {
-        next = func_80034268(track, frame, (short *)&cur, frame + 1);
+        next = solid_atari_decode_key(track, frame, (short *)&cur, frame + 1);
     }
 
     return cur + (unsigned short)((next - cur) * frac);
 }
 
-short func_800340FC(unsigned short track)
+short solid_atari_get_key_s16(unsigned short track)
 {
     short cur;
     short next;
@@ -458,28 +463,29 @@ short func_800340FC(unsigned short track)
     }
 
     if (track & ANIME_TRACK_FIXED) {
-        track = track & ANIME_TRACK_INDEX_MASK;
+        track = track & ANIME_TRACK_IDX_MASK;
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = D_80168F7C;
-        frac = D_80168F7C - frame;
+        frame = time;
+        frac = time - frame;
     }
 
     if (frac == 0.0f) {
-        return func_80034268(track, -1, NULL, frame);
+        return solid_atari_decode_key(track, -1, NULL, frame);
     }
 
-    if (D_80168F78 - 1.0f <= frame) {
-        cur = func_80034268(track, 0, &next, frame);
+    if (frame_count - 1.0f <= frame) {
+        cur = solid_atari_decode_key(track, 0, &next, frame);
     } else {
-        next = func_80034268(track, frame, &cur, frame + 1);
+        next = solid_atari_decode_key(track, frame, &cur, frame + 1);
     }
 
     return cur + (short)((next - cur) * frac);
 }
 
-unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *value_a, int frame_b)
+unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned short *value_a,
+                                      int frame_b)
 {
     unsigned char op;
     unsigned char hi;
@@ -487,79 +493,92 @@ unsigned short func_80034268(unsigned short pos, int frame_a, unsigned short *va
     unsigned short rep;
 
     hi = 0;
+
     while (1) {
-        op = D_80168F74[pos];
+        op = tracks[pos];
         pos++;
+
         if (op < 0x78) {
             if (op >= 0x60) {
-                hi = D_80168F74[pos++];
+                hi = tracks[pos++];
             } else if (op >= 0x40) {
                 hi++;
             } else if (op >= 0x20) {
                 hi--;
             }
+
             n = op & 0x1F;
+
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = D_80168F74[pos + frame_a] + (hi << 8);
+                    *value_a = tracks[pos + frame_a] + (hi << 8);
                     frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
             }
+
             if (!n || frame_b < n) {
-                return D_80168F74[pos + frame_b] + (hi << 8);
+                return tracks[pos + frame_b] + (hi << 8);
             }
+
             frame_b -= n;
             pos += n;
         } else if (op < 0xF0) {
             rep = op - 0x78;
+
             if (op >= 0xD8) {
-                hi = D_80168F74[pos++];
+                hi = tracks[pos++];
             } else if (op >= 0xB8) {
                 hi++;
             } else if (op >= 0x98) {
                 hi--;
             }
+
             n = rep & 0x1F;
             if (n != 0) {
                 n += 2;
             }
+
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = D_80168F74[pos] + (hi << 8);
+                    *value_a = tracks[pos] + (hi << 8);
                     frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
             }
+
             if (!n || frame_b < n) {
-                return D_80168F74[pos] + (hi << 8);
+                return tracks[pos] + (hi << 8);
             }
+
             frame_b -= n;
             pos++;
         } else {
             n = op & 0xF;
+
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a =
-                        (D_80168F74[pos + frame_a * 2] << 8) + D_80168F74[pos + frame_a * 2 + 1];
+                    *value_a = (tracks[pos + frame_a * 2] << 8) + tracks[pos + frame_a * 2 + 1];
                     frame_a = -1;
                 } else {
                     frame_a -= n;
                 }
             }
+
             if (!n || frame_b < n) {
-                return (D_80168F74[pos + frame_b * 2] << 8) + D_80168F74[pos + frame_b * 2 + 1];
+                return (tracks[pos + frame_b * 2] << 8) + tracks[pos + frame_b * 2 + 1];
             }
+
             frame_b -= n;
-            hi = D_80168F74[pos + n * 2 - 2];
+            hi = tracks[pos + n * 2 - 2];
             pos += n * 2;
         }
     }
 }
 
-int func_8003454C(Task *task, int index, short delta, short limit)
+int Adm_morph(Task *task, int index, short delta, short limit)
 {
     unsigned short *u = NULL;
     short *s = NULL;
@@ -583,18 +602,19 @@ int func_8003454C(Task *task, int index, short delta, short limit)
             s = &task->offset_z;
             break;
         case 4:
-            u = &task->attack_radius;
+            u = &task->atk_radius;
             break;
         case 5:
-            s = &task->attack_offset_y;
+            s = &task->atk_offset_y;
             break;
         case 6:
-            s = &task->attack_offset_z;
+            s = &task->atk_offset_z;
             break;
     }
 
     if (u != NULL) {
         *u += delta;
+
         if (delta > 0) {
             if (*u > limit) {
                 *u = limit;
@@ -606,6 +626,7 @@ int func_8003454C(Task *task, int index, short delta, short limit)
         }
     } else {
         *s += delta;
+
         if (delta > 0) {
             if (*s > limit) {
                 *s = limit;

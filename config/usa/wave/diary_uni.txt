@@ -1,0 +1,12 @@
+// Wave 1229 (0x4CD)
+g_diary_uni_cube_dl = 0x08000180; // type:dl
+g_diary_uni_panel_1_dl = 0x080002F0; // type:dl
+g_diary_uni_panel_2_dl = 0x08000450; // type:dl
+g_diary_uni_panel_3_dl = 0x080005B0; // type:dl
+g_diary_uni_panel_4_dl = 0x08000710; // type:dl
+g_diary_uni_arrow_dl = 0x08000890; // type:dl
+g_diary_uni_panel_5_dl = 0x080009F0; // type:dl
+g_diary_uni_panel_6_dl = 0x08000B50; // type:dl
+g_diary_uni_panel_7_dl = 0x08000CB0; // type:dl
+g_diary_uni_tex_1 = 0x08000D10; // type:tex pic:diaryuni01_Atex
+g_diary_uni_tex_2 = 0x08001D10; // type:tex pic:diaryuni02_Atex

@@ -1,0 +1,3 @@
+// Wave 381 (0x17D)
+g_camera_tex_1 = 0x09000000; // type:tex pic:camera01_Ntex
+g_camera_tex_2 = 0x09001000; // type:tex pic:camera02_Ntex

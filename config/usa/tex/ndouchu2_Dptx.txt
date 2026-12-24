@@ -1,0 +1,2 @@
+douchu6_02_Dtex = 0x0;
+douchu22_01_Dtex = 0x580;

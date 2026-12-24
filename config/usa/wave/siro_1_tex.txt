@@ -1,0 +1,2 @@
+// Wave 132 (0x84)
+g_siro_1_tex_1 = 0x0A000000; // type:tex pic:siro_1_uni01_Ctex

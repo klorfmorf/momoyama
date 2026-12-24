@@ -1,0 +1,4 @@
+// Wave 631 (0x277)
+g_townsfolk_brown_man_tex_1 = 0x08001D40; // type:tex pic:townsfolkbrownman01_Ntex
+g_townsfolk_brown_man_tex_2 = 0x08002D40; // type:tex pic:townsfolkbrownman02_Ntex
+g_townsfolk_brown_man_tex_3 = 0x08003D40; // type:tex pic:townsfolkbrownman03_Ntex

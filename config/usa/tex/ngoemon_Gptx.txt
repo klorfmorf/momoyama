@@ -1,0 +1,12 @@
+goemon01_Gtex = 0x0;
+goemon02_Gtex = 0x160;
+goemon03_Gtex = 0x450;
+goemon04_Gtex = 0x590;
+goemon05_Gtex = 0x5B0;
+goemon06_Gtex = 0x670;
+goemon07_Gtex = 0x7E0;
+goemon08_Gtex = 0x9E0;
+goemon09_Gtex = 0xDE0;
+goemon10_Gtex = 0x11A0;
+goemon11_Gtex = 0x1570;
+I8_goemon12_Gtex = 0x1F30;

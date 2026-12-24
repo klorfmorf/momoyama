@@ -1,0 +1,7 @@
+// Wave 1222 (0x4C6)
+g_bomber_big2_torii_rock_dl = 0x08000780; // type:dl
+g_bomber_big2_meoto_rocks_dl = 0x08001360; // type:dl
+g_bomber_big2_tex_1 = 0x08001630; // type:tex pic:bomberbig2_01_Rtex
+g_bomber_big2_tex_2 = 0x08002630; // type:tex pic:bomberbig2_02_Rtex
+g_bomber_big2_tex_3 = 0x08003630; // type:tex pic:bomberbig2_03_Rtex
+g_bomber_big2_tex_4 = 0x08004630; // type:tex pic:bomberbig2_04_Rtex

@@ -1,48 +1,45 @@
-#include "douchu/pl_init.h"
-#include "common.h"
-#include "douchu/pl_move.h"
-#include "douchu/pl_action.h"
-#include "douchu/pl_change.h"
-#include "douchu/pl_state.h"
-#include "douchu/pl_interact.h"
-#include "douchu/pl_yae.h"
-#include "douchu/pl_main.h"
-#include "sys/gfx_util.h"
-#include "sys/sys.h"
-#include "sys/task.h"
-#include "sys/wave_uty.h"
-#include "unk.h"
+/*
+ * Author: Koichi Yagi
+ */
 
-void pl_init_respawn(Task *task);
-void pl_init_clear_task_work(Task *task);
+#include "douchu/pl_init.h"
+#include "douchu/pl_act.h"
+#include "douchu/pl_change.h"
+#include "douchu/pl_input.h"
+#include "douchu/pl_interact.h"
+#include "douchu/pl_main.h"
+#include "douchu/pl_move.h"
+#include "douchu/pl_state.h"
+#include "douchu/pl_yae.h"
+#include "sys/anime.h"
+#include "sys/math.h"
+#include "sys/sys.h"
+#include "sys/tsk.h"
+#include "sys/wave_uty.h"
+#include "data/files/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-Task     *g_pl_init_task_view[1] = { NULL };
+Task     *g_pl_tasks[1] = { NULL };
 
-Task     *g_pl_init_player    = NULL;
-Task     *g_pl_init_player_2    = NULL;
-ObjSolid *g_pl_init_player_head    = NULL;
-ObjSolid *g_pl_init_player_head_2    = NULL;
-ObjSolid *g_pl_init_player_follow_object    = NULL;
-ObjSolid *s_pl_init_player_follow_object_2    = NULL;
-ObjSolid *g_pl_init_player_alpha_object    = NULL;
-ObjSolid *s_pl_init_player_alpha_object_2    = NULL;
-Task     *g_pl_init_camera_task    = NULL;
-ObjSolid *g_pl_init_camera_object    = NULL;
-ObjSolid *g_pl_init_light_objects[2] = { NULL, NULL };
-ObjSolid *g_pl_init_joy_cam_model    = NULL;
-Task     *g_pl_init_attack_holder    = NULL;
-Task     *s_pl_init_attack_holder_2    = NULL;
-float     g_pl_init_hit_vector[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+Task     *g_pl[2] = { NULL, NULL };
+ObjSolid *g_pl_sld[2] = { NULL, NULL };
+ObjSolid *g_pl_follow_objs[2] = { NULL, NULL };
+ObjSolid *g_pl_shadow_objs[2] = { NULL, NULL };
+Task     *g_cam_task    = NULL;
+ObjSolid *g_cam_obj    = NULL;
+ObjSolid *g_head_cam_objs[2] = { NULL, NULL };
+ObjSolid *g_joy_cam_model    = NULL;
+Task     *g_atk_holders[2] = { NULL, NULL };
+float     g_hit_vector[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
-unsigned short s_pl_init_collision_radii[4] = { 50, 65, 40, 40 };
-unsigned short g_pl_init_collision_heights[4] = { 200, 160, 140, 180 };
-short          g_pl_init_slide_heights[4] = { 120, 120, 100, 100 };
-unsigned short g_pl_init_height_steps[4] = { 80, 40, 40, 80 };
+static unsigned short col_radii[4] = { 50, 65, 40, 40 };
+unsigned short g_col_heights[4] = { 200, 160, 140, 180 };
+short          g_slide_heights[4] = { 120, 120, 100, 100 };
+unsigned short g_height_steps[4] = { 80, 40, 40, 80 };
 
-Gfx s_pl_init_render_dl[] = {
+static Gfx render_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -67,7 +64,7 @@ Gfx s_pl_init_render_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx s_pl_init_render_xlu_dl[] = {
+static Gfx render_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -95,85 +92,86 @@ Gfx s_pl_init_render_xlu_dl[] = {
 
 void pl_init_rebind_files(void)
 {
-    Task *task = g_pl_init_player;
+    Task *task = g_pl_1;
     ObjSolid *solid;
 
     if (task != NULL) {
-        task->wave.data = func_800141C4(task->wave.wave_no);
+        task->file.data = wave_uty_get_addr(task->file.file_id);
         solid = task->obj_head;
 
-        solid->SegWave[2].wave_no = g_sys->common_wave_no;
-        solid->SegWave[1].wave_no = g_pl_change_model_file_ids[task->Pcharacter];
-        solid->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
-        pl_change_load_character_model(task, task->Pcharacter);
-        pl_change_load_model_resources(task, 0, g_pl_state_res_load_entry);
+        solid->SegWave[2].file_id = g_sys->common_file_id;
+        solid->SegWave[1].file_id = g_model_file_ids[task->Pcharacter];
+        solid->SegWave[1].data = g_model_file_addrs[task->Pjoypad];
+        pl_change_load_chr_model(task, task->Pcharacter);
+        pl_change_load_model_resources(task, 0, g_res_load_entry);
     } else {
         PRINTF(("**** pl1D is NULL!! ****\n"));
     }
 }
 
-void pl_init_load_wave_list(void)
+void pl_init_load_file_list(void)
 {
-    unsigned short list[] = { FILE_COMMON_EFFECT, 0 };
+    unsigned short list[] = { FILE_EFFECT_UNI, 0 };
 
-    func_80013AC4(list);
+    wave_uty_load_list(list);
 }
 
 void pl_init_clear_globals(void)
 {
-    g_pl_init_task_view[0] = NULL;
-    (&g_pl_init_player)[1] = NULL;
-    g_pl_init_player = NULL;
-    (&g_pl_init_player_head)[1] = NULL;
-    g_pl_init_player_head = NULL;
-    (&g_pl_init_player_follow_object)[1] = NULL;
-    g_pl_init_player_follow_object = NULL;
-    (&g_pl_init_player_alpha_object)[1] = NULL;
-    g_pl_init_player_alpha_object = NULL;
-    g_pl_init_camera_task = NULL;
-    g_pl_init_camera_object = 0;
+    g_pl_tasks[0] = NULL;
+    g_pl_2 = NULL;
+    g_pl_1 = NULL;
+    g_pl_2_sld = NULL;
+    g_pl_1_sld = NULL;
+    g_pl_follow_obj_2 = NULL;
+    g_pl_follow_obj = NULL;
+    g_pl_shadow_obj_2 = NULL;
+    g_pl_shadow_obj = NULL;
+    g_cam_task = NULL;
+    g_cam_obj = 0;
     pl_change_clear_file_bufs();
 }
 
 void pl_init_reset_to_entry(void)
 {
-    Task *task = g_pl_init_player;
+    Task *task = g_pl_1;
 
     if (task != NULL) {
         pl_change_clear_file_bufs();
         PRINTF(("PL_DEBUG1\n"));
         pl_interact_clear_pad(task);
+
         PRINTF(("PL_DEBUG2\n"));
-        g_pl_init_player_head->tx = g_sys->next_entry.x;
-        g_pl_init_player_head->ty = g_sys->next_entry.y - 2;
-        g_pl_init_player_head->tz = g_sys->next_entry.z;
+        g_pl_1_sld->tx = g_sys->next_pos.x;
+        g_pl_1_sld->ty = g_sys->next_pos.y - 2;
+        g_pl_1_sld->tz = g_sys->next_pos.z;
+
         PRINTF(("PL_DEBUG3\n"));
-        task->Pangle = g_sys->next_entry.facing;
+        task->Pangle = g_sys->next_pos.direction;
         task->Pcontrol->swim_yaw = task->Pangle << 6;
         PRINTF(("PL_DEBUG4\n"));
-        if (task->Pcharacter != CHARACTER_EBISUMARU
-            || task->Pcontrol->jyutu_time != JYUTU_UNTIMED) {
-            g_pl_init_player_head->sz = 0.1f;
-            g_pl_init_player_head->sx = g_pl_init_player_head->sy = g_pl_init_player_head->sz;
+
+        if (task->Pcharacter != CHR_EBI || task->Pcontrol->jyutu_time != PL_MAGIC_UNTIMED) {
+            g_pl_1_sld->sz = 0.1f;
+            g_pl_1_sld->sx = g_pl_1_sld->sy = g_pl_1_sld->sz;
         }
+
         PRINTF(("PL_DEBUG5\n"));
         pl_init_respawn(task);
         PRINTF(("PL_DEBUG6\n"));
-        g_pl_init_player_head->hidden = 0;
+        g_pl_1_sld->hidden = 0;
+
         PRINTF(("PL_DEBUG7\n"));
-        g_pl_init_player_follow_object->tx = g_pl_init_player_alpha_object->tx =
-            g_pl_init_player_head->tx;
-        g_pl_init_player_follow_object->ty = g_pl_init_player_alpha_object->ty =
-            g_pl_init_player_head->ty;
-        g_pl_init_player_follow_object->tz = g_pl_init_player_alpha_object->tz =
-            g_pl_init_player_head->tz;
+        g_pl_follow_obj->tx = g_pl_shadow_obj->tx = g_pl_1_sld->tx;
+        g_pl_follow_obj->ty = g_pl_shadow_obj->ty = g_pl_1_sld->ty;
+        g_pl_follow_obj->tz = g_pl_shadow_obj->tz = g_pl_1_sld->tz;
         PRINTF(("PL_DEBUG8\n"));
     }
 }
 
 void pl_init_respawn(Task *task)
 {
-    pl_init_clear_task_work(task);
+    pl_tsk_buf_init(task);
     PRINTF(("COMDEBUG1\n"));
     pl_init_set_body_height(task);
     PRINTF(("COMDEBUG2\n"));
@@ -181,21 +179,35 @@ void pl_init_respawn(Task *task)
     PRINTF(("COMDEBUG3\n"));
     pl_move_apply(task);
     PRINTF(("COMDEBUG4\n"));
-    if (pl_interact_in_mermaid_or_faint_state(task) != 0) {
+
+#ifdef JAPAN_0
+    if (pl_interact_is_ebi_magic_on(task)) {
         pl_yae_mermaid_enter(task);
-        pl_action_set(task, PLAYER_STATE_MERMAID_IDLE);
+        pl_act_set(task, PL_STATE_MERMAID_IDLE);
+    } else if (task->Pcontrol->jyutu_time == 0) {
+        pl_act_set(task, PL_STATE_IDLE);
+    }
+#else
+    if (pl_interact_is_in_mermaid_or_faint_state(task) != 0) {
+        pl_yae_mermaid_enter(task);
+        pl_act_set(task, PL_STATE_MERMAID_IDLE);
         return;
     }
+
     PRINTF(("COMDEBUG5\n"));
-    if (task->Pcharacter == CHARACTER_GOEMON) {
+
+    if (task->Pcharacter == CHR_GOE) {
         if (task->Pcontrol->jyutu_time == 0) {
             task->Pcontrol->model_swap = 2;
         }
     }
+
     PRINTF(("COMDEBUG6\n"));
-    if (pl_interact_ebisumaru_magic_on(task) != 0 || task->Pcontrol->jyutu_time == 0) {
-        pl_action_set(task, PLAYER_STATE_IDLE);
+
+    if (pl_interact_is_ebi_magic_on(task) != 0 || task->Pcontrol->jyutu_time == 0) {
+        pl_act_set(task, PL_STATE_IDLE);
     }
+#endif
 }
 
 void pl_init_set_body_height(Task *task)
@@ -205,27 +217,27 @@ void pl_init_set_body_height(Task *task)
     task->Pcontrol->body_height = heights[task->Pcharacter];
 }
 
-void pl_init_clear_task_work(Task *task)
+void pl_tsk_buf_init(Task *task)
 {
     PRINTF(("**** pl_tsk_buf_init ****\n"));
     task->Pmermaid = 0;
     task->Ppushed = 0;
-    task->Pkill_request = 0;
-    task->Pcamera = g_pl_init_camera_task;
-    task->Paction_timer = 0;
+    task->Pkill_req = 0;
+    task->Pcamera = g_cam_task;
+    task->Pact_timer = 0;
     task->Punk_26 = 0;
     task->Pjoypad = 0;
     task->Pwall_group = 0;
-    task->Pjimen = 1;
-    task->Pceiling_hit = 0;
+    task->Pground_kind = 1;
+    task->Pledge_kind = 0;
     task->Pwall_solid = 0;
     task->Pfloor_solid = 0;
     task->Ptalk_fg = 0;
     task->Pfacing_override = 0;
     task->Pinvincible_frames = 0;
     task->Pinteract_task = 0;
-    task->Pweapon_switch_locked = 0;
-    task->Pjoy_cam_request = 0;
+    task->Pwpn_switch_locked = 0;
+    task->Pjoy_cam_req = 0;
     task->Pidle_frames = 0;
     task->Paccel_z = 0.0f;
     task->Paccel_y = 0.0f;
@@ -236,8 +248,8 @@ void pl_init_clear_task_work(Task *task)
     task->Pground_normal.z = 0.0f;
     task->Pground_normal.x = 0.0f;
     task->Pvertical_speed = 0.0f;
-    task->Pwall_normal_z = 0.0f;
-    task->Pwall_normal_x = 0.0f;
+    task->Pwall_normal.z = 0.0f;
+    task->Pwall_normal.x = 0.0f;
     task->Pfloor_normal.z = 0.0f;
     task->Pfloor_normal.x = 0.0f;
     task->Ppush_z = 0.0f;
@@ -246,7 +258,7 @@ void pl_init_clear_task_work(Task *task)
     task->Pmove_accel = 0.0f;
     task->Pmax_speed = 0.0f;
     task->Pground_normal.y = 1.0f;
-    task->Pwall_normal_y = 1.0f;
+    task->Pwall_normal.y = 1.0f;
     task->Pfloor_normal.y = 1.0f;
     task->Pcontrol->forced_move = 0;
     task->Pcontrol->forced_angle = 0;
@@ -254,11 +266,11 @@ void pl_init_clear_task_work(Task *task)
     task->Pcontrol->input_angle = 0;
     task->Pcontrol->raw_vel_x = task->Pcontrol->raw_vel_y = task->Pcontrol->raw_vel_z = 0.0f;
     task->Pcontrol->slide_flags = 0;
-    task->Pcontrol->unk_19 = 0;
+    task->Pcontrol->wall_push_flags = 0;
     task->Pcontrol->angle = 0;
     task->Pcontrol->speed = task->Pcontrol->speed_prev = task->Pcontrol->speed_prev2 = 0.0f;
     task->Pcontrol->state_step = task->Pcontrol->input_frames = task->Pcontrol->jump_cut = 0;
-    task->Pcontrol->up_mode = 0;
+    task->Pcontrol->up_mode = PL_UP_STRAIGHT;
     task->Pcontrol->state_timer = 0;
     task->Pcontrol->jump_start_y = 0;
     task->Pcontrol->aim_angle = 0;
@@ -266,20 +278,22 @@ void pl_init_clear_task_work(Task *task)
     task->Pcontrol->interact_solid = 0;
     task->Pcontrol->up.x = task->Pcontrol->up.z = 0.0f;
     task->Pcontrol->up.y = 1.0f;
-    task->Pcontrol->gravity = -PLAYER_GRAVITY;
+    task->Pcontrol->gravity = -PL_GRAVITY;
     task->Pcontrol->water_task = 0;
-    if (pl_interact_in_mermaid_or_faint_state(task) != 0) {
-        task->Pcontrol->buoyancy = PLAYER_GRAVITY;
+
+    if (pl_interact_is_in_mermaid_or_faint_state(task) != 0) {
+        task->Pcontrol->buoyancy = PL_GRAVITY;
     } else {
-        task->Pcontrol->buoyancy = 0.86666656f;
+        task->Pcontrol->buoyancy = 1.3f * PL_GRAVITY;
     }
+
     task->Pcontrol->water_height = 0.0f;
     task->Pcontrol->body_height = 0;
     task->Pcontrol->water_kind = 0;
     task->Pcontrol->contact_x = task->Pcontrol->contact_z = 0.0f;
     task->Pcontrol->contact_y = 1;
     task->Pcontrol->charge_level = 0;
-    task->Pcontrol->changing_character = 0;
+    task->Pcontrol->changing_chr = 0;
     task->Pcontrol->held_stick_angle = 0;
     task->Pcontrol->held_dir.x = 0.0f;
     task->Pcontrol->held_dir.x = task->Pcontrol->held_dir.y = task->Pcontrol->held_dir.z = 0.0f;
@@ -294,40 +308,62 @@ void pl_init_clear_task_work(Task *task)
     task->Pcontrol->effect_tasks[0] = task->Pcontrol->effect_tasks[1] =
         task->Pcontrol->effect_tasks[2] = 0;
     task->Pcontrol->swim_pitch = task->Pcontrol->swim_turn = 0;
-    task->Pcontrol->water_result = 0;
-    task->Pcontrol->swim_speed = task->Pcontrol->velocity_length = 0;
-    task->Pcontrol->afterline = NULL;
-    pl_init_set_collision(task);
+    task->Pcontrol->water_hit = 0;
+    task->Pcontrol->swim_speed = task->Pcontrol->vel_len = 0;
+    task->Pcontrol->wpn_trail = NULL;
+    pl_init_set_col(task);
 }
 
 void pl_init_setup_task(Task *task)
 {
     ObjSolid *solid = task->obj_head;
 
-    pl_init_set_collision(task);
-    solid->init_glist = (unsigned int)s_pl_init_render_dl | ANIME_GLIST_RELOAD;
+    pl_init_set_col(task);
+
+#ifdef JAPAN_0
+    solid->init_glist = render_dl;
+#else
+    solid->init_glist = (Gfx *)((unsigned int)render_dl | ANIME_GLIST_RELOAD);
+#endif
+
     solid->header.pri = 2;
     task->Pprobe_height = 185;
     task->Pbox_probe_height = 180;
     task->Pcontrol->contact_x = solid->tx;
     task->Pcontrol->contact_y = solid->ty;
     task->Pcontrol->contact_z = solid->tz;
+
+#ifdef JAPAN_0
+    task->Pfloor_normal.x = task->Pground_normal.x = 0.0f;
+    task->Pfloor_normal.z = task->Pground_normal.z = 0.0f;
+    task->Pfloor_normal.y = task->Pground_normal.y = 1.0f;
+#else
     task->Pfloor_normal.y = 1.0f;
     task->Pground_normal.y = 1.0f;
     task->Pfloor_normal.x = 0.0f;
     task->Pground_normal.x = 0.0f;
     task->Pfloor_normal.z = 0.0f;
     task->Pground_normal.z = 0.0f;
-    task->Pcontrol->gravity = -PLAYER_GRAVITY;
-    func_8001D394(&task->Pfloor_normal);
-    func_80035214(task, pl_main_update_first);
-    func_80035244(task, pl_main_task_to_last);
-    task->Pstate = PLAYER_STATE_TIPTOE;
-    if (g_sys_real.player_event_mode == 1) {
-        pl_action_set(task, PLAYER_STATE_DEMO_IDLE);
+#endif
+
+    task->Pcontrol->gravity = -PL_GRAVITY;
+    math_normalize(&task->Pfloor_normal);
+    tsk_chg_before_for(task, pl_main_before);
+    tsk_chg_after_for(task, pl_main_to_after);
+    task->Pstate = PL_STATE_TIPTOE;
+
+    if (g_sys_real.pl_event_mode == 1) {
+#ifdef JAPAN_0
+        pl_act_set(task, PL_STATE_DEMO_IDLE);
+    } else {
+        pl_act_set(task, PL_STATE_IDLE);
+    }
+#else
+        pl_act_set(task, PL_STATE_DEMO_IDLE);
         return;
     }
-    pl_action_set(task, PLAYER_STATE_IDLE);
+    pl_act_set(task, PL_STATE_IDLE);
+#endif
 }
 
 void pl_init_clear_controls(Task *task)
@@ -338,24 +374,24 @@ void pl_init_clear_controls(Task *task)
     task->Pcontrol->forced_angle = 0;
     task->Pcontrol->forced_speed = 0.0f;
     task->Pcontrol->aim_angle = 0;
-    task->Pweapon_switch_locked = 0;
+    task->Pwpn_switch_locked = 0;
 }
 
-void pl_init_set_collision(Task *task)
+void pl_init_set_col(Task *task)
 {
-    task->hit_flags = 3;
+    task->hit_flags = HIT_FLAG_HITTABLE | HIT_FLAG_ATK;
     task->hit_by = 0;
     task->hit = 0;
-    task->width = s_pl_init_collision_radii[task->Pcharacter];
-    task->height = g_pl_init_collision_heights[task->Pcharacter];
-    task->attack_offset_z = 0;
+    task->width = col_radii[task->Pcharacter];
+    task->height = g_col_heights[task->Pcharacter];
+    task->atk_offset_z = 0;
     task->offset_y = 0;
     task->offset_z = 0;
-    task->hit_index = 0;
+    task->hit_idx = 0;
     task->hit_ref = 0;
-    task->hit_kind = 0x14;
+    task->hit_kind = HIT_KIND_PL_NONE;
     task->contact = 0;
-    task->anim_events = 0;
-    task->attack_offset_y = task->attack_offset_z;
-    task->attack_radius = task->attack_offset_z;
+    task->anim_se = 0;
+    task->atk_offset_y = task->atk_offset_z;
+    task->atk_radius = task->atk_offset_z;
 }

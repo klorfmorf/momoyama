@@ -1,0 +1,3 @@
+// Wave 476 (0x1DC)
+g_cyoutin_tex_1 = 0x08001980; // type:tex pic:C4_cyoutin01_Ntex
+g_cyoutin_tex_2 = 0x080021A0; // type:tex pic:cyoutin02_Ntex

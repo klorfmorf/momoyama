@@ -2,3 +2,10 @@
 g_stage_douchu_1_dl = 0x08005D80; // type:dl
 g_stage_douchu_1_planes = 0x08007A00; // type:planes
 g_stage_douchu_1_tree = 0x0800D3B0; // type:tree
+
+g_stage_douchu_1_tex_1 = 0x080120B0; // type:tex pic:douchu1_01_Dtex
+g_stage_douchu_1_tex_2 = 0x080130B0; // type:tex pic:douchu1_02_Dtex
+g_stage_douchu_1_tex_3 = 0x080140B0; // type:tex pic:douchu1_03_Dtex
+g_stage_douchu_1_tex_4 = 0x080150B0; // type:tex pic:douchu1_04_Dtex
+g_stage_douchu_1_tex_5 = 0x080160B0; // type:tex pic:douchu1_05_Dtex
+g_stage_douchu_1_tex_6 = 0x080170B0; // type:tex pic:douchu1_06_Dtex

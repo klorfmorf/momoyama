@@ -1,0 +1,2 @@
+// Wave 448 (0x1C0)
+g_daruma_san_tex_1 = 0x08001D40; // type:tex pic:darumasan01_Ntex

@@ -1,0 +1,17 @@
+// Wave 1193 (0x4A9)
+g_bspark_tex_1 = 0x080000E0; // type:tex pic:bspark01_Btex
+g_bspark_tex_2 = 0x080010E0; // type:tex pic:bspark02_Btex
+g_bspark_tex_3 = 0x080020E0; // type:tex pic:bspark03_Btex
+g_bspark_tex_4 = 0x080030E0; // type:tex pic:bspark04_Btex
+g_bspark_tex_5 = 0x080040E0; // type:tex pic:bspark05_Btex
+g_bspark_tex_6 = 0x080050E0; // type:tex pic:bspark06_Btex
+g_bspark_tex_7 = 0x080060E0; // type:tex pic:bspark07_Btex
+g_bspark_tex_8 = 0x080070E0; // type:tex pic:bspark08_Btex
+g_bspark_tex_9 = 0x080080E0; // type:tex pic:bspark09_Btex
+g_bspark_tex_10 = 0x080090E0; // type:tex pic:bspark10_Btex
+g_bspark_tex_11 = 0x0800A0E0; // type:tex pic:bspark11_Btex
+g_bspark_tex_12 = 0x0800B0E0; // type:tex pic:bspark12_Btex
+g_bspark_tex_13 = 0x0800C0E0; // type:tex pic:bspark13_Btex
+g_bspark_tex_14 = 0x0800D0E0; // type:tex pic:bspark14_Btex
+g_bspark_tex_15 = 0x0800E0E0; // type:tex pic:bspark15_Btex
+g_bspark_tex_16 = 0x0800F0E0; // type:tex pic:bspark16_Btex

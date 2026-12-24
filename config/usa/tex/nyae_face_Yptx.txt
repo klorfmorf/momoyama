@@ -1,0 +1,13 @@
+yae_face01_Ytex = 0x0; // raw:32x64
+yae_face02_Ytex = 0x1000; // raw:32x64
+yae_face03_Ytex = 0x2000; // raw:32x64
+yae_face04_Ytex = 0x3000; // raw:32x64
+yae_face05_Ytex = 0x4000; // raw:32x64
+yae_face06_Ytex = 0x5000; // raw:32x64
+yae_face07_Ytex = 0x6000; // raw:32x64
+yae_face08_Ytex = 0x7000; // raw:32x64
+yae_face09_Ytex = 0x8000; // raw:32x64
+yae_face10_Ytex = 0x9000; // raw:32x64
+yae_face11_Ytex = 0xA000; // raw:32x64
+yae_face12_Ytex = 0xB000; // raw:32x64
+yae_face13_Ytex = 0xC000; // raw:32x64

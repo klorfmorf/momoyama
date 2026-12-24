@@ -1,0 +1,2 @@
+// Wave 792 (0x318)
+g_meat_hammer_tex_1 = 0x08000750; // type:tex pic:meathammer01_Ntex

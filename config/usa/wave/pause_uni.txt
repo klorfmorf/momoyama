@@ -1,0 +1,6 @@
+// Wave 1234 (0x4D2)
+g_pause_uni_yajirushi_dl = 0x08013110; // type:dl
+g_pause_uni_tex_1 = 0x080131B0; // type:tex pic:pauseuni01_Ptex
+g_pause_uni_tex_2 = 0x080305B0; // type:tex pic:pauseuni02_Ptex
+g_pause_uni_tex_3 = 0x080315B0; // type:tex pic:pauseuni03_Ptex
+g_pause_uni_tex_4 = 0x080325B0; // type:tex pic:pauseuni04_Ptex

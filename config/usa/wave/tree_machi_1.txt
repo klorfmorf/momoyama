@@ -1,0 +1,2 @@
+// Wave 326 (0x146)
+g_tree_machi_1_anim = 0x0800001C; // type:anim

@@ -1,0 +1,2 @@
+// Wave 362 (0x16A)
+g_file_362_tex_1 = 0x09000000; // type:tex pic:file362_01_Ntex

@@ -1,0 +1,11 @@
+// Wave 1227 (0x4CB)
+g_bomber_big3_kiuso_dl = 0x08000650; // type:dl
+g_bomber_big3_laser_emitters_dl = 0x08000C00; // type:dl
+g_bomber_big3_laser_dl = 0x08000DC0; // type:dl
+g_bomber_big3_steel_wall_dl = 0x08000E90; // type:dl
+g_bomber_big3_tex_1 = 0x08000F30; // type:tex pic:bomberbig3_01_Rtex
+g_bomber_big3_tex_2 = 0x08001F30; // type:tex pic:bomberbig3_02_Rtex
+g_bomber_big3_tex_3 = 0x08002F30; // type:tex pic:bomberbig3_03_Rtex
+g_bomber_big3_tex_4 = 0x08003F30; // type:tex pic:bomberbig3_04_Rtex
+g_bomber_big3_tex_5 = 0x08004F30; // type:tex pic:I8_bomberbig3_05_Rtex
+g_bomber_big3_tex_6 = 0x08005730; // type:tex pic:bomberbig3_06_Rtex

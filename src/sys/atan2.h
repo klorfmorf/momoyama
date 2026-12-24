@@ -1,9 +1,8 @@
-#ifndef ATAN2_H
-#define ATAN2_H
+#ifndef SYS_ATAN2_H
+#define SYS_ATAN2_H
 
 #include "common.h"
-#include "structs.h"
 
-float func_800166E0(float y, float x);
+float atan2_radian(float y, float x);
 
-#endif  // ATAN2_H
+#endif  // SYS_ATAN2_H

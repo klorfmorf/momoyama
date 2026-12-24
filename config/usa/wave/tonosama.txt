@@ -1,0 +1,4 @@
+// Wave 643 (0x283)
+g_tonosama_tex_1 = 0x08002EC0; // type:tex pic:tonosama01_Ntex
+g_tonosama_tex_2 = 0x08003EC0; // type:tex pic:tonosama02_Ntex
+g_tonosama_tex_3 = 0x08004EC0; // type:tex pic:tonosama03_Ntex

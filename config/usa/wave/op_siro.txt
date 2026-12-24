@@ -1,0 +1,9 @@
+// Wave 1246 (0x4DE)
+g_op_siro_tex_1 = 0x08004E60; // type:tex pic:C4_opsiro01_Otex
+g_op_siro_tex_2 = 0x08005680; // type:tex pic:opsiro02_Otex
+g_op_siro_tex_3 = 0x08006680; // type:tex pic:opsiro03_Otex
+g_op_siro_tex_4 = 0x08007680; // type:tex pic:opsiro04_Otex
+g_op_siro_tex_5 = 0x08008680; // type:tex pic:C4_opsiro05_Otex
+g_op_siro_tex_6 = 0x08008EA0; // type:tex pic:opsiro06_Otex
+g_op_siro_tex_7 = 0x08009EA0; // type:tex pic:opsiro07_Otex
+g_op_siro_tex_8 = 0x0800AEA0; // type:tex pic:opsiro08_Otex

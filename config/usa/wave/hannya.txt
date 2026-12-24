@@ -1,0 +1,4 @@
+// Wave 460 (0x1CC)
+g_hannya_tex_1 = 0x08005CB0; // type:tex pic:hannya01_Ntex
+g_hannya_tex_2 = 0x08006CB0; // type:tex pic:hannya02_Ntex
+g_hannya_tex_3 = 0x08007CB0; // type:tex pic:hannya03_Ntex

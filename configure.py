@@ -1,38 +1,49 @@
 #!/usr/bin/env python3
-"""Generate build.ninja and objdiff.json for building the ROM.
-
-On a clean tree before splat has generated the linker script, this writes a
-bootstrap build.ninja that decompresses and splits the baserom, then re-runs
-configure.py automatically.
-"""
-
 import argparse
 import io
-import json
 import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 
 import ninja_syntax
 import yaml
 
-from tools import download_tool
+from tools.assets import build_rules, file_tables
+from tools.assets.bgm import tables as bgm_tables
+from tools.assets.build_rules import AssetRules
+from tools.assets.command_line import errors_to_exit
+from tools.assets.generated import recorded_files
+from tools.assets.paths import shown
+from tools.assets.scenario import names as scenario_names
+from tools.assets.se import header as se_header
+from tools.assets.sound import room as sound_room
+from tools.assets.sound.banks import FOLDER as SAMPLES
+from tools.assets.sound.banks import sound_list
+from tools.assets.texture import sizes
+from tools.download_tool import load_tool
+from tools.python_deps import python_deps
 
 ROOT = Path(__file__).resolve().parent
-BASENAME = "mnsg"
-
-ULTRALIB_DIR = "lib/ultralib"
+ULTRALIB = "lib/ultralib"
+TEXTURE_SIZES = str(sizes.OUTPUT.relative_to(ROOT))
+SE_HEADER = str(se_header.OUTPUT.relative_to(ROOT))
+BGM_TABLES = [str(path.relative_to(ROOT)) for path in bgm_tables.OUTPUTS]
+SOUND_ROOM = str(sound_room.OUTPUT.relative_to(ROOT))
+ASSET_HEADERS = {
+    "data/gfx/": [TEXTURE_SIZES],
+    "data/se/": [SE_HEADER],
+    "src/sys/": [SE_HEADER, *BGM_TABLES, SOUND_ROOM],
+}
 
 INCLUDES = [
     "-Iinclude",
-    f"-I{ULTRALIB_DIR}/include",
-    f"-I{ULTRALIB_DIR}/include/PR",
-    f"-I{ULTRALIB_DIR}/include/compiler/ido",
+    f"-I{ULTRALIB}/include",
+    f"-I{ULTRALIB}/include/PR",
+    f"-I{ULTRALIB}/include/compiler/ido",
     "-Isrc",
     "-I.",
 ]
@@ -44,36 +55,35 @@ DEFINES = [
     "-DNDEBUG",
     "-DBUILD_VERSION=VERSION_I",
     '-DBUILD_VERSION_STRING="2.0I"',
+    "-DUSA_0",
 ]
 CFLAGS = [
-    "-G",
-    "0",
+    *("-G", "0"),
     "-non_shared",
     "-Xfullwarn",
     "-Xcpluscomm",
     *INCLUDES,
     "-Wab,-r4300_mul",
-    "-woff",
-    "649,838,712",
+    *("-woff", "649,838,712"),
     *DEFINES,
 ]
-VERSION_DEFINES = {
-    "japan_0": "JAPAN_0",
-    "japan_1": "JAPAN_1",
-    "usa": "USA_0",
-    "europe_0": "EUROPE_0",
-}
-OPTFLAGS = ["-O2"]
-MIPSISA = ["-mips2"]
+MIPSISA = "-mips2"
+OPTFLAGS = "-O2"
 OPTFLAGS_OVERRIDES = {
-    "src/sys/audiomgr.c": ["-O2", "-g3"],
-    "src/sys/bit.c": ["-O2", "-g3"],
-    "src/sys/spline.c": ["-O2", "-g3"],
-    "src/sys/is_debug.c": ["-O2", "-g3"],
-    "src/sys/sd_main.c": ["-O2", "-g3"],
-    "src/sys/sd_sub1.c": ["-O2", "-g3"],
-    "src/sys/sd_sub2.c": ["-O2", "-g3"],
-    "src/showtitle/69DA20.c": ["-O2", "-g3"],
+    "src/sys/audiomgr.c": "-O2 -g3",
+    "src/sys/bit_reader.c": "-O2 -g3",
+    "src/sys/spline.c": "-O2 -g3",
+    "src/sys/is_debug.c": "-O2 -g3",
+    "src/sys/sd_main.c": "-O2 -g3",
+    "src/sys/sd_sub1.c": "-O2 -g3",
+    "src/sys/sd_sub2.c": "-O2 -g3",
+    "src/showtitle/showtitle_stamp.c": "-O2 -g3",
+}
+ENCODING = "Shift_JIS"
+ENCODING_OVERRIDES = {
+    "src/actor/enemies_4.c": "EUC-JP",
+    "src/actor/platforms.c": "EUC-JP",
+    "src/actor/townsfolk.c": "EUC-JP",
 }
 CHECK_FLAGS = [
     "-m32",
@@ -81,7 +91,6 @@ CHECK_FLAGS = [
     "-fsyntax-only",
     "-fsigned-char",
     "-std=gnu90",
-    *DEFINES,
     "-Wall",
     "-Wextra",
     "-Wno-format-security",
@@ -93,569 +102,501 @@ CHECK_FLAGS = [
     "-Wno-unterminated-string-initialization",
     "-Wno-unused-value",
     *INCLUDES,
+    *DEFINES,
 ]
 ASFLAGS = ["-EB", "-mtune=vr4300", "-march=vr4300", "-mabi=32", "-Iinclude", "-I."]
 
-ULTRALIB_ARCHIVE = f"{ULTRALIB_DIR}/build/I/libultra_rom/libultra_rom.a"
-LIBULTRA_ARCHIVE = "build/usa/lib/libultra_rom.a"
-
-ENCODING = "Shift_JIS"
-ENCODING_OVERRIDES = {
-    "usa": {
-        "asm/usa/data/file_32.rodata.s": "EUC-JP",
-        "asm/usa/data/file_44.rodata.s": "EUC-JP",
-        "asm/usa/data/file_59.rodata.s": "EUC-JP",
-    },
-}
+VADPCM_SOURCES = ["vencode.c", "vpredictor.c", "quant.c", "util.c"]
+TABLEDESIGN_SOURCES = ["tabledesign.c", "codebook.c", "estimate.c", "print.c"]
+VADPCM_UNDO_SOURCE = "tools/assets/sound/vadpcm_undo.c"
+SOUND_INCLUDE = "tools/assets/sound/include"
+HOST_CFLAGS = ["-O2", "-w", "-ffp-contract=off"]
 
 CROSS_PREFIXES = ("mips-linux-gnu-", "mips64-linux-gnu-", "mips64-elf-")
-PREFERRED_LD_EMULATIONS = ("elf32btsmip", "elf32ebmip")
+LD_EMULATIONS = ("elf32btsmip", "elf32ebmip")
+ROM_SIZE = 0x2000000
+
+CONFIG = Path("config/usa")
+BASEROM = CONFIG / "baserom.z64"
+DECOMPRESSED = CONFIG / "baserom.decompressed.z64"
+CHECKSUMS = CONFIG / "mnsg.sha1"
+SPLAT_YAML = CONFIG / "splat.yaml"
+FILE_LISTS = ["config/files.txt", str(CONFIG / "rom_files.txt")]
+UNDEFINED_SYMS = CONFIG / "reloc_addrs/undefined_syms.txt"
+
+SPLIT = Path(".splat/usa")
+FULL_SPLAT_YAML = SPLIT / "splat.yaml"
+SPLIT_LD_SCRIPT = SPLIT / "split.ld"
+LD_SCRIPT = SPLIT / "mnsg.ld"
+AUTO_LD_SCRIPTS = [SPLIT / "undefined_syms_auto.ld", SPLIT / "undefined_funcs_auto.ld"]
+
+BUILD = Path("build/usa")
+SOUND_NAMES = SPLIT / "sound_names.txt"
+SCENARIO_NAMES = SPLIT / "scenario_names.txt"
+SPLIT_STAMP = BUILD / "split.stamp"
+RESTORE_STAMP = BUILD / "restore.stamp"
+OVERLAYS_STAMP = BUILD / "overlays.ok"
+ELF = BUILD / "mnsg.elf"
+MAP = BUILD / "mnsg.map"
+ROM = BUILD / "mnsg.z64"
+BOOT_ROM = BUILD / "mnsg.boot.z64"
+COMPRESSED_ROM = BUILD / "mnsg.compressed.z64"
+ULTRALIB_ARCHIVE = f"{ULTRALIB}/build/I/libultra_rom/libultra_rom.a"
+LIBULTRA = BUILD / "lib/libultra_rom.a"
+
+WRONG_ROM = "The build needs the US version of the game, in big-endian order (.z64)."
 
 
-@dataclass(frozen=True)
-class BuildPaths:
-    """Resolved input and output paths for a specific ROM version."""
-
-    version: str
-    config_dir: Path
-    build_dir: str
-    yaml: Path
-    ld_script: Path
-    undefined_lds: list[Path]
-    baserom: Path
-    decompressed: Path
-    manifest: Path
-    split_stamp: str
-
-    @classmethod
-    def for_version(cls, version):
-        """Construct the build path layout for the given game version."""
-        config_dir = Path("config") / version
-        splat_dir = Path(".splat") / version
-        build_dir = f"build/{version}"
-        return cls(
-            version=version,
-            config_dir=config_dir,
-            build_dir=build_dir,
-            yaml=config_dir / "splat.yaml",
-            ld_script=splat_dir / f"{BASENAME}.ld",
-            undefined_lds=[
-                splat_dir / "undefined_syms_auto.ld",
-                splat_dir / "undefined_funcs_auto.ld",
-            ],
-            baserom=config_dir / "baserom.z64",
-            decompressed=config_dir / "baserom.decompressed.z64",
-            manifest=config_dir / "rommy.yaml",
-            split_stamp=f"{build_dir}/split.stamp",
-        )
-
-
-def parse_args():
-    """Parse command-line options for configuring the build."""
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description="Write build.ninja, the build file for ninja.", formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--version",
-        default="usa",
-        help="Game version to configure (default: usa).",
-    )
-    parser.add_argument(
-        "--compressed",
+        "--profiler",
         action="store_true",
-        help="Build the compressed ROM image.",
+        help="show the developers' CPU and RCP load bars in the game (src/sys/profiler.c); builds mnsg.boot.z64",
     )
     parser.add_argument(
-        "--cross",
-        help=(
-            "MIPS binutils prefix "
-            f"(default: first available of {', '.join(CROSS_PREFIXES)})."
-        ),
-    )
-    parser.add_argument(
-        "--ld-emulation",
-        help="Override the GNU ld -m emulation mode (pass '' to omit -m).",
-    )
-    parser.add_argument(
-        "--tool",
-        action="append",
-        default=[],
-        metavar="NAME=PATH",
-        help="Override a tool executable from tools/tools.toml (repeatable).",
+        "--cross", help=f"prefix of the MIPS binutils (default: the first of {', '.join(CROSS_PREFIXES)})"
     )
     parser.add_argument(
         "--host-cc",
-        default=os.environ.get("HOST_CC") or "gcc",
-        help="Host C compiler for syntax checks (default: $HOST_CC or gcc).",
+        default=os.environ.get("HOST_CC", "gcc"),
+        help="C compiler for this computer (default: $HOST_CC or gcc)",
     )
     parser.add_argument(
         "--no-check",
         action="store_true",
-        help="Skip host C syntax checks before invoking IDO.",
+        help="do not check the syntax with the host compiler; ninja then does not notice changes to headers",
     )
+    parser.add_argument("--ido", type=Path, help="cc of an IDO 5.3 to use in place of the one that is downloaded")
     return parser.parse_args()
 
 
-def parse_tool_overrides(entries, tools):
-    """Parse and validate '--tool NAME=PATH' overrides against tools.toml."""
-    overrides = {}
-    for entry in entries:
-        if "=" not in entry:
-            sys.exit(
-                f"configure: Invalid --tool argument {entry!r}; expected NAME=PATH."
-            )
-        name, value = entry.split("=", 1)
-        if name not in tools:
-            sys.exit(
-                f"configure: Unknown tool {name!r} passed to --tool. "
-                f"Available tools: {', '.join(tools)}."
-            )
-        if not value:
-            sys.exit(f"configure: Empty path provided for --tool {name}=.")
-        overrides[name] = value
-    return overrides
-
-
-def find_cross(prefix):
-    """Locate a MIPS cross-binutils prefix on PATH."""
-    candidates = (prefix,) if prefix is not None else CROSS_PREFIXES
+def find_cross(prefix: str | None) -> str:
+    candidates = CROSS_PREFIXES if prefix is None else (prefix,)
     for candidate in candidates:
         if shutil.which(f"{candidate}ld"):
             return candidate
-    if prefix is not None:
-        sys.exit(f"configure: Cross-compiler '{prefix}ld' was not found in PATH.")
-    sys.exit(
-        "configure: No MIPS binutils were found in PATH "
-        f"(tried {', '.join(CROSS_PREFIXES)}). Install a toolchain or pass --cross."
-    )
+    sys.exit(f"configure: there is no {' or '.join(f'{candidate}ld' for candidate in candidates)}; see README.md")
 
 
-def detect_ld_emulation(cross):
-    """Probe GNU ld for a supported 32-bit big-endian MIPS emulation."""
-    # GNU ld lists supported emulations in `ld -V`; prefer o32 big-endian
-    # regardless of whether the toolchain defaults to 64-bit or n32.
-    result = subprocess.run(
-        [f"{cross}ld", "-V"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    tokens = set((result.stdout + "\n" + result.stderr).split())
-    for emu in PREFERRED_LD_EMULATIONS:
-        if emu in tokens:
-            return emu
-    return None
+def find_ld_emulation(cross: str) -> str:
+    supported = subprocess.run([f"{cross}ld", "-V"], capture_output=True, text=True, check=True).stdout.split()
+    for emulation in LD_EMULATIONS:
+        if emulation in supported:
+            return emulation
+    sys.exit(f"configure: {cross}ld has none of {', '.join(LD_EMULATIONS)}")
 
 
-def linker_objects(ld_script, build_dir):
-    """Extract unique object-to-source pairs from the linker script in order."""
-    # Splat references each .o once per section (.text, .data, ...); keep unique
-    # entries in link order.
-    pattern = re.compile(rf"\b({re.escape(build_dir)}/(\S+?)\.o)\(")
-    objects = {}
-    for match in pattern.finditer(ld_script.read_text()):
-        obj, src = match.groups()
-        if ":" in src:
-            # A member of an archive (splat's lib segments); linked from the archive instead.
-            continue
-        objects.setdefault(obj, src)
+def linked_objects() -> dict[str, str]:
+    pattern = rf"\b({re.escape(str(BUILD))}/([^\s:]+?)\.o)\("
+    objects = dict(re.findall(pattern, LD_SCRIPT.read_text(encoding="utf-8")))
+    if not objects:
+        sys.exit(f"configure: {LD_SCRIPT} has no objects")
     return objects
 
 
-def splat_deps(yaml_path):
-    """Return the symbol and relocation files and the segment types splat.yaml uses."""
-    if not yaml_path.exists():
-        sys.exit(f"configure: Splat configuration file not found: {yaml_path}.")
-    opts = yaml.safe_load(yaml_path.read_text()).get("options") or {}
-    deps = []
-    for key in ("symbol_addrs_path", "reloc_addrs_path"):
-        value = opts.get(key) or []
-        if isinstance(value, str):
-            value = [value]
-        deps.extend(Path(path) for path in value)
-    if opts.get("extensions_path"):
-        deps.extend(sorted(Path(opts["extensions_path"]).glob("*.py")))
-        deps.extend(sorted((yaml_path.parent / "wave").glob("*.txt")))
-    return deps
-
-
-def emit_bootstrap(ninja, paths, tools, overrides):
-    """Emit tool download, ROM decompression, splat split, and reconfigure rules."""
-    # generator=True stops `ninja -t clean` from removing downloaded tools and
-    # split ROM assets.
-    ninja.rule(
-        "download",
-        "$python tools/download_tool.py $name --stamp $out",
-        description="DOWNLOAD $name",
-        generator=True,
-    )
-    tool_stamps = {}
-    for name, tool in tools.items():
-        if name in overrides:
-            continue
-        stamp = f"build/tools/{name}-{tool.version}-{tool.cache_key()}.stamp"
-        ninja.build(
-            stamp, "download", implicit=["tools/tools.toml"], variables={"name": name}
-        )
-        tool_stamps[name] = stamp
-    ninja.build("tools", "phony", list(tool_stamps.values()))
-    ninja.newline()
-
-    ninja.rule(
-        "decompress",
-        "$python tools/rommy.py decompress --input $in --output $out"
-        " --manifest $manifest --pad",
-        description="DECOMPRESS $in",
-        generator=True,
-    )
-    ninja.build(
-        str(paths.decompressed),
-        "decompress",
-        str(paths.baserom),
-        implicit=["tools/rommy.py"],
-        implicit_outputs=[str(paths.manifest)],
-        variables={"manifest": str(paths.manifest)},
-    )
-    ninja.rule(
-        "split",
-        "$python -m splat split $in && touch $out",
-        description="SPLIT $in",
-        generator=True,
-        # Skip rebuilding untouched .s/.bin files when splat re-runs.
-        restat=True,
-        pool="console",
-    )
-    ninja.build(
-        paths.split_stamp,
-        "split",
-        str(paths.yaml),
-        implicit=[*(str(p) for p in splat_deps(paths.yaml)), str(paths.decompressed)],
-        implicit_outputs=[str(paths.ld_script), *(str(p) for p in paths.undefined_lds)],
-    )
-    ninja.newline()
-
-    configure_args = shlex.join(sys.argv[1:])
-    ninja.rule(
-        "configure",
-        f"$python configure.py {configure_args}".rstrip(),
-        description="CONFIGURE",
-        generator=True,
-    )
-    ninja.build(
-        "build.ninja",
-        "configure",
-        implicit=[
-            "configure.py",
-            "tools/tools.toml",
-            "tools/download_tool.py",
-            paths.split_stamp,
-        ],
-    )
-    ninja.newline()
-    return tool_stamps
-
-
-def emit_build(
-    ninja,
-    paths,
-    overrides,
-    tool_stamps,
-    cross,
-    ld_flags,
-    *,
-    host_cc,
-    no_check,
-    compressed,
-):
-    """Emit compilation, assembly, linking, ROM generation, and checksum rules."""
-    ido = download_tool.tool_exe("ido", override=overrides.get("ido"))
-    asm_processor = download_tool.tool_exe(
-        "asm-processor", override=overrides.get("asm-processor")
-    )
-    # Only ido and asm-processor are needed to compile; other tools are fetched
-    # on demand via `ninja tools`.
-    compile_tools = [
-        stamp
-        for name, stamp in tool_stamps.items()
-        if name in ("ido", "asm-processor")
+def split_deps() -> list[str]:
+    options = yaml.safe_load(SPLAT_YAML.read_text(encoding="utf-8"))["options"]
+    extensions = Path(options["extensions_path"])
+    modules = [".".join(path.with_suffix("").parts) for path in sorted(extensions.glob("*.py"))]
+    return [
+        *options["symbol_addrs_path"],
+        *options["reloc_addrs_path"],
+        *python_deps(*modules),
+        *name_files(),
+        str(CONFIG / "ocs.txt"),
+        "config/objects.txt",
+        str(SCENARIO_NAMES),
     ]
-    as_cmd = shlex.join([f"{cross}as", *ASFLAGS])
-    ld_cmd = shlex.join([f"{cross}ld", *ld_flags])
-    objcopy_cmd = shlex.quote(f"{cross}objcopy")
 
-    if paths.version not in VERSION_DEFINES:
-        sys.exit(f"configure: Unknown version {paths.version!r}.")
-    version_define = f"-D{VERSION_DEFINES[paths.version]}"
 
-    check_arg = ""
-    if not no_check:
-        host_cc_parts = shlex.split(host_cc)
-        if not host_cc_parts:
-            sys.exit("configure: --host-cc must not be empty.")
-        check_cmd = shlex.join([*host_cc_parts, *CHECK_FLAGS, version_define])
-        check_arg = f" --check {shlex.quote(check_cmd)}"
+def name_files() -> list[str]:
+    return [str(path) for folder in ("wave", "tex") for path in sorted((CONFIG / folder).glob("*.txt"))]
 
-    ninja.rule(
-        "cc",
-        f"$python tools/build/cc.py $in $out"
-        f" --ido {shlex.quote(str(ido))}"
-        f" --asm-processor {shlex.quote(str(asm_processor))}"
-        f" --as {shlex.quote(as_cmd)}"
-        f"{check_arg}"
-        f" --encoding $encoding"
-        f" -- {shlex.join([*CFLAGS, version_define])} $optflags $isaflags",
-        description="CC $in",
-        depfile="$out.d",
-        deps="gcc",
-    )
-    ninja.rule(
-        "as",
-        f"{as_cmd} --MD $out.d -o $out $in",
-        description="AS $in",
-        depfile="$out.d",
-        deps="gcc",
-    )
-    ninja.rule(
-        "as_encoded",
-        f"$python tools/build/as.py $in $out --encoding $encoding"
-        f" -- {as_cmd} --MD $out.d",
-        description="AS $in",
-        depfile="$out.d",
-        deps="gcc",
-    )
-    ninja.rule(
-        "bin",
-        f"{ld_cmd} -r -b binary -o $out $in",
-        description="BIN $in",
-    )
-    ninja.newline()
 
-    objects = linker_objects(paths.ld_script, paths.build_dir)
-    if not objects:
-        sys.exit(f"configure: No objects were found in linker script {paths.ld_script}.")
+def tool_scripts() -> list[str]:
+    patterns = ("*.py", "assets/**/*.py", "build/*.py", "splat_ext/*.py")
+    return [str(path) for pattern in patterns for path in sorted(Path("tools").glob(pattern))]
 
-    encoding_overrides = ENCODING_OVERRIDES.get(paths.version, {})
-    c_units = []
-    for obj, src in objects.items():
-        if src.endswith(".c"):
-            opt = OPTFLAGS_OVERRIDES.get(src, OPTFLAGS)
-            isa = MIPSISA
-            ninja.build(
-                obj,
-                "cc",
-                src,
-                implicit=["tools/build/cc.py"],
-                # order_only ensures tools exist without forcing full rebuilds.
-                order_only=compile_tools,
+
+class Build:
+    def __init__(self, args: argparse.Namespace) -> None:
+        self.args = args
+        self.cross = find_cross(args.cross)
+        self.text = io.StringIO()
+        self.ninja = ninja_syntax.Writer(self.text, width=120)
+        if args.ido:
+            self.ido = args.ido.expanduser().absolute()
+            self.ido_deps = []
+        else:
+            self.ido = load_tool("ido").path
+            self.ido_deps = [str(self.ido)]
+
+    def write(self) -> None:
+        self.ninja.comment("Written by configure.py")
+        self.ninja.variable("ninja_required_version", "1.10")
+        self.ninja.variable("python", sys.executable)
+        self.write_downloads()
+        self.write_split()
+        self.write_configure()
+        if LD_SCRIPT.exists():
+            objects = linked_objects()
+            self.write_objects(objects)
+            self.write_ultralib()
+            self.write_elf(list(objects))
+            self.write_roms()
+            message = f"wrote build.ninja with {len(objects)} objects"
+        else:
+            self.ninja.default("build.ninja")
+            message = "wrote build.ninja; ninja splits the ROM first"
+        Path("build.ninja").write_text(self.text.getvalue(), encoding="utf-8")
+        print(f"configure: {message}")
+
+    def write_downloads(self) -> None:
+        self.ninja.rule(
+            "download", "$python -m tools.download_tool $name", description="DOWNLOAD $name", generator=True
+        )
+        names = ["sdk-tools", "asm-differ"] if self.args.ido else ["ido", "sdk-tools", "asm-differ"]
+        for name in names:
+            self.ninja.build(
+                str(load_tool(name).path),
+                "download",
+                implicit=["tools/tools.toml", *python_deps("tools.download_tool")],
+                variables={"name": name},
+            )
+        self.ninja.build("asm-differ", "phony", str(load_tool("asm-differ").path))
+
+        main = load_tool("sdk-tools").path
+        sources = [str(main.parent / name) for name in VADPCM_SOURCES]
+        design = main.parents[1] / "tabledesign"
+        host_cc = shlex.join([*shlex.split(self.args.host_cc), *HOST_CFLAGS])
+        self.ninja.rule(
+            "host_cc", f"{host_cc} $includes -o $out $sources -lm", description="HOST CC $out", generator=True
+        )
+        for tool, tool_sources, folders, deps in (
+            (build_rules.VADPCM_ENC, [str(main), *sources], [main.parent], []),
+            (build_rules.VADPCM_UNDO, [VADPCM_UNDO_SOURCE, *sources], [main.parent], [VADPCM_UNDO_SOURCE]),
+            (
+                build_rules.TABLEDESIGN,
+                [str(design / name) for name in TABLEDESIGN_SOURCES],
+                [design, SOUND_INCLUDE],
+                [f"{SOUND_INCLUDE}/audiofile.h"],
+            ),
+        ):
+            self.ninja.build(
+                tool,
+                "host_cc",
+                implicit=[str(main), *deps],
                 variables={
-                    "optflags": shlex.join(opt),
-                    "isaflags": shlex.join(isa),
-                    "encoding": encoding_overrides.get(src, ENCODING),
+                    "sources": shlex.join(tool_sources),
+                    "includes": shlex.join(f"-I{folder}" for folder in folders),
                 },
             )
-            c_units.append(src)
-        elif src.endswith(".s"):
-            src_path = ROOT / src
-            data = src_path.read_bytes() if src_path.exists() else b""
-            if data.isascii():
-                ninja.build(obj, "as", src)
-            else:
-                # GNU as rejects raw Shift-JIS/EUC-JP bytes; transcode first.
-                ninja.build(
-                    obj,
-                    "as_encoded",
-                    src,
-                    implicit=["tools/build/as.py"],
-                    variables={"encoding": encoding_overrides.get(src, ENCODING)},
-                )
-        elif src.endswith(".bin"):
-            ninja.build(obj, "bin", src)
-        else:
-            sys.exit(
-                f"configure: No build rule is defined for {src} (linked as {obj})."
-            )
-    ninja.newline()
 
-    elf = f"{paths.build_dir}/{BASENAME}.elf"
-    rom = f"{paths.build_dir}/{BASENAME}.z64"
-    # Hand-written definitions for the symbols splat refers to but does not define.
-    manual_syms = paths.config_dir / "reloc_addrs" / "undefined_syms.txt"
-    manual_lds = [manual_syms] if manual_syms.exists() else []
-    ld_scripts = " ".join(
-        f"-T {shlex.quote(str(p))}"
-        for p in [paths.ld_script, *paths.undefined_lds, *manual_lds]
-    )
-    ultralib_inputs = sorted(
-        str(path)
-        for root in ("src", "include")
-        for path in (ROOT / ULTRALIB_DIR / root).rglob("*")
-        if path.is_file()
-    )
-    ninja.rule(
-        "ultralib",
-        f"ln -sfn {shlex.quote(str(Path(ido).parent))} {ULTRALIB_DIR}/tools/ido"
-        f" && make -C {ULTRALIB_DIR} VERSION=I TARGET=libultra_rom COMPARE=0"
-        f" CROSS={shlex.quote(cross)} -j$$(nproc) > /dev/null",
-        description="MAKE ultralib",
-        restat=True,
-    )
-    ninja.build(
-        ULTRALIB_ARCHIVE,
-        "ultralib",
-        ultralib_inputs,
-        order_only=compile_tools,
-    )
-    ninja.rule(
-        "lib_archive",
-        f"$python tools/build/lib_archive.py $in $out --ld-script {shlex.quote(str(paths.ld_script))}"
-        f" --ar {shlex.quote(f'{cross}ar')} --objcopy {shlex.quote(f'{cross}objcopy')}",
-        description="AR $out",
-    )
-    ninja.build(
-        LIBULTRA_ARCHIVE,
-        "lib_archive",
-        ULTRALIB_ARCHIVE,
-        implicit=["tools/build/lib_archive.py", str(paths.ld_script)],
-    )
-    ninja.rule(
-        "ld",
-        f"{ld_cmd} {ld_scripts} -Map $map --no-check-sections --emit-relocs -o $out"
-        f" $in --whole-archive {LIBULTRA_ARCHIVE} --no-whole-archive",
-        description="LD $out",
-    )
-    ninja.build(
-        elf,
-        "ld",
-        list(objects),
-        implicit=[
-            str(paths.ld_script),
-            *(str(p) for p in paths.undefined_lds),
-            *(str(p) for p in manual_lds),
-            LIBULTRA_ARCHIVE,
-        ],
-        implicit_outputs=[f"{paths.build_dir}/{BASENAME}.map"],
-        variables={"map": f"{paths.build_dir}/{BASENAME}.map"},
-    )
-    ninja.rule(
-        "objcopy",
-        f"{objcopy_cmd} -O binary --pad-to=0x2000000 --gap-fill=0x00 $in $out",
-        description="OBJCOPY $out",
-    )
-    ninja.rule(
-        "sha1check",
-        "$python tools/build/sha1check.py $in $out",
-        description="SHA1 $in",
-    )
-
-    if compressed:
-        uncompressed = f"{paths.build_dir}/{BASENAME}.uncompressed.z64"
-        ninja.build(uncompressed, "objcopy", elf)
-        ninja.rule(
-            "compress",
-            "$python tools/rommy.py compress --input $in --output $out"
-            " --manifest $manifest --pad",
-            description="COMPRESS $out",
+    def write_split(self) -> None:
+        self.ninja.rule(
+            "sha1check", "$python tools/build/sha1check.py $in $out $flags", description="SHA1 $in", generator=True
         )
-        ninja.build(
-            rom,
-            "compress",
-            uncompressed,
-            implicit=["tools/rommy.py", str(paths.manifest)],
-            variables={"manifest": str(paths.manifest)},
+        checked = f"{BUILD}/baserom.ok"
+        self.ninja.build(
+            checked,
+            "sha1check",
+            [str(BASEROM), str(CHECKSUMS)],
+            implicit="tools/build/sha1check.py",
+            variables={"flags": f"--hint {shlex.quote(WRONG_ROM)}"},
         )
-        sha1 = paths.config_dir / f"{BASENAME}.sha1"
-    else:
-        ninja.build(rom, "objcopy", elf)
-        sha1 = paths.config_dir / f"{BASENAME}.uncompressed.sha1"
-
-    ok = f"{paths.build_dir}/{BASENAME}.ok"
-    # rom is implicit; sha1check.py reads the ROM path from the .sha1 file.
-    ninja.build(ok, "sha1check", str(sha1), implicit=[rom, "tools/build/sha1check.py"])
-    ninja.default(ok)
-    return objects, c_units
-
-
-def write_objdiff(c_units, build_dir):
-    """Write objdiff.json for all compiled C translation units if changed."""
-    units = []
-    for src in sorted(c_units):
-        name = src.removeprefix("src/").removesuffix(".c")
-        units.append(
-            {
-                "name": name,
-                "target_path": f"expected/targets/{name}.o",
-                "base_path": f"{build_dir}/{src}.o",
-                "metadata": {"source_path": src},
-            }
+        self.ninja.rule("decompress", "$python -m tools.build.rom decompress $in $out", generator=True)
+        self.ninja.build(
+            str(DECOMPRESSED), "decompress", str(BASEROM), implicit=[checked, *python_deps("tools.build.rom")]
         )
-    config = {
-        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
-        "custom_make": "ninja",
-        "build_target": False,
-        "build_base": True,
-        "watch_patterns": ["src/**/*.c", "src/**/*.h", "include/**/*.h"],
-        "units": units,
-    }
-    text = json.dumps(config, indent=2) + "\n"
-    out = ROOT / "objdiff.json"
-    if not out.exists() or out.read_text() != text:
-        out.write_text(text)
+
+        names = [str(CONFIG / folder) for folder in ("wave", "tex")] + name_files()
+        for path in [*name_files(), str(CONFIG / "ocs.txt"), *tool_scripts()]:
+            self.ninja.build(path, "phony")
+
+        tables = [str((file_tables.FOLDER / name).relative_to(ROOT)) for name in file_tables.TABLES]
+        self.ninja.rule(
+            "file_tables", "$python -m tools.assets.file_tables", description="FILE TABLES", generator=True, restat=True
+        )
+        self.ninja.build(
+            tables,
+            "file_tables",
+            implicit=[*python_deps("tools.assets.file_tables"), "config/files.txt", build_rules.SOUND_LIST, *names],
+        )
+        self.ninja.rule(
+            "splat_config",
+            "$python -m tools.build.splat_config $in $out $sound_names",
+            generator=True,
+            restat=True,
+        )
+        self.ninja.build(
+            str(FULL_SPLAT_YAML),
+            "splat_config",
+            [str(SPLAT_YAML), str(DECOMPRESSED)],
+            implicit=[*python_deps("tools.build.splat_config"), *FILE_LISTS, build_rules.SOUND_LIST, *names],
+            implicit_outputs=str(SOUND_NAMES),
+            variables={"sound_names": str(SOUND_NAMES)},
+        )
+
+        self.ninja.rule(
+            "scenario_names",
+            "$python -m tools.assets.scenario.names $out",
+            description="SCENARIO NAMES",
+            generator=True,
+            restat=True,
+        )
+        self.ninja.build(
+            str(SCENARIO_NAMES),
+            "scenario_names",
+            implicit=[
+                *python_deps("tools.assets.scenario.names"),
+                *(str(path.relative_to(ROOT)) for path in scenario_names.headers()),
+            ],
+        )
+
+        self.ninja.rule(
+            "split",
+            "$python -m splat split $in && touch $out",
+            description="SPLIT $in",
+            generator=True,
+            restat=True,
+            pool="console",
+        )
+        self.ninja.build(
+            str(SPLIT_STAMP),
+            "split",
+            str(FULL_SPLAT_YAML),
+            implicit=[*split_deps(), str(DECOMPRESSED), str(SOUND_NAMES), build_rules.VADPCM_UNDO],
+            order_only=tables,
+            implicit_outputs=[str(SPLIT_LD_SCRIPT), *map(str, AUTO_LD_SCRIPTS)],
+        )
+        recorded = [str(shown(path)) for path in recorded_files()]
+        for path in recorded:
+            self.ninja.build(path, "phony")
+        self.ninja.rule(
+            "restore",
+            "$python -m tools.build.restore $in $out",
+            description="CHECK data",
+            generator=True,
+            pool="console",
+        )
+        self.ninja.build(
+            str(RESTORE_STAMP),
+            "restore",
+            str(FULL_SPLAT_YAML),
+            implicit=[str(SPLIT_STAMP), *python_deps("tools.build.restore"), *recorded],
+        )
+        self.ninja.rule(
+            "link_script",
+            "$python -m tools.build.link_script $in $out",
+            description="LINK SCRIPT",
+            generator=True,
+            restat=True,
+        )
+        self.ninja.build(
+            str(LD_SCRIPT),
+            "link_script",
+            str(SPLIT_LD_SCRIPT),
+            implicit=[*python_deps("tools.build.link_script"), *FILE_LISTS],
+        )
+
+    def write_configure(self) -> None:
+        folders = [str((SAMPLES / bank).relative_to(ROOT)) for bank in sound_list().banks if (SAMPLES / bank).is_dir()]
+        for folder in folders:
+            self.ninja.build(folder, "phony")
+        command = shlex.join(["configure.py", *sys.argv[1:]])
+        self.ninja.rule("configure", f"$python {command}", description="CONFIGURE", generator=True)
+        self.ninja.build(
+            "build.ninja",
+            "configure",
+            implicit=[
+                "tools/tools.toml",
+                build_rules.SOUND_LIST,
+                "configure.py",
+                *tool_scripts(),
+                *folders,
+                str(SPLIT_STAMP),
+                str(LD_SCRIPT),
+            ],
+            order_only=str(RESTORE_STAMP),
+        )
+
+    def write_objects(self, objects: dict[str, str]) -> None:
+        ld = shlex.join(self.ld_command())
+        self.write_cc_rule()
+        self.ninja.rule(
+            "as",
+            f"{shlex.join([f'{self.cross}as', *ASFLAGS])} --MD $out.d -o $out $in",
+            description="AS $in",
+            depfile="$out.d",
+            deps="gcc",
+        )
+        self.ninja.rule("bin", f"{ld} -r -b binary -o $out $in", description="BIN $in")
+        assets = AssetRules(self.ninja, str(BUILD))
+        assets.write_rules(ld_cmd=ld, objcopy_cmd=f"{self.cross}objcopy")
+
+        self.ninja.rule(
+            "texture_sizes", "$python -m tools.assets.texture.sizes", description="TEXTURE SIZES", restat=True
+        )
+        self.ninja.build(
+            TEXTURE_SIZES,
+            "texture_sizes",
+            [str(path.relative_to(ROOT)) for path in sizes.texture_pngs().values()],
+            implicit=[*python_deps("tools.assets.texture.sizes"), "config/files.txt"],
+        )
+
+        self.ninja.rule(
+            "se_header", "$python -m tools.assets.se.header $in", description="SOUND EFFECT NUMBERS", restat=True
+        )
+        self.ninja.build(
+            SE_HEADER,
+            "se_header",
+            [src for src in objects.values() if src.startswith("data/se/")],
+            implicit=[*python_deps("tools.assets.se.header"), build_rules.SOUND_LIST],
+        )
+        self.ninja.rule("bgm_tables", "$python -m tools.assets.bgm.tables $in", description="BGM TABLES", restat=True)
+        self.ninja.build(
+            BGM_TABLES,
+            "bgm_tables",
+            [src for src in objects.values() if src.startswith("data/bgm/")],
+            implicit=[*python_deps("tools.assets.bgm.tables"), build_rules.SOUND_LIST],
+        )
+        self.ninja.rule("sound_room", "$python -m tools.assets.sound.room $in", description="SOUND ROOM", restat=True)
+        self.ninja.build(
+            SOUND_ROOM,
+            "sound_room",
+            [f"{BUILD}/{src}" for src in objects.values() if src.startswith("data/sound/") and src.endswith(".ctl")],
+            implicit=python_deps("tools.assets.sound.room"),
+        )
+
+        for obj, src in objects.items():
+            if src.endswith(".c"):
+                self.compile_c(obj, src)
+            elif src.endswith(".s"):
+                self.ninja.build(obj, "as", src)
+            elif src.endswith(".bin"):
+                self.ninja.build(obj, "bin", src)
+            elif source := assets.script_to_c(src):
+                self.compile_c(obj, source)
+            elif not assets.emit(obj, src):
+                sys.exit(f"configure: there is no rule for {src}, which {LD_SCRIPT} has")
+
+    def ld_command(self) -> list[str]:
+        return [f"{self.cross}ld", "-m", find_ld_emulation(self.cross)]
+
+    def write_cc_rule(self) -> None:
+        profiler = ["-DPROFILER"] if self.args.profiler else []
+        command = ["tools/build/cc.py", "--ido", str(self.ido)]
+        if not self.args.no_check:
+            check = [*shlex.split(self.args.host_cc), *CHECK_FLAGS, *profiler]
+            command += ["--check", shlex.join(check)]
+        self.ninja.rule(
+            "cc",
+            f"$python {shlex.join(command)} --encoding $encoding $flags $in $out"
+            f" -- {shlex.join([*CFLAGS, *profiler])} $optflags {MIPSISA}",
+            description="CC $in",
+            depfile="$out.d",
+            deps="gcc",
+        )
+
+    def compile_c(self, obj: str, source: str) -> None:
+        folder = f"{Path(source.removeprefix(f'{BUILD}/')).parent}/"
+        headers = [header for start, some in ASSET_HEADERS.items() if folder.startswith(start) for header in some]
+        self.ninja.build(
+            obj,
+            "cc",
+            source,
+            implicit="tools/build/cc.py",
+            order_only=[*self.ido_deps, *headers],
+            variables={
+                "optflags": OPTFLAGS_OVERRIDES.get(source, OPTFLAGS),
+                "encoding": ENCODING_OVERRIDES.get(source, ENCODING),
+                "flags": "" if source.startswith("src/") else "--generated",
+            },
+        )
+
+    def write_ultralib(self) -> None:
+        sources = [
+            str(path)
+            for folder in ("src", "include")
+            for path in sorted(Path(ULTRALIB, folder).rglob("*"))
+            if path.is_file()
+        ]
+        if not sources:
+            sys.exit(f"configure: {ULTRALIB} is empty; run git submodule update --init")
+        self.ninja.rule(
+            "ultralib",
+            f"ln -sfn {shlex.quote(str(self.ido.parent.absolute()))} {ULTRALIB}/tools/ido"
+            f" && make -C {ULTRALIB} VERSION=I TARGET=libultra_rom COMPARE=0"
+            f" CROSS={shlex.quote(self.cross)} -j{os.cpu_count()} > /dev/null",
+            description="MAKE ultralib",
+            restat=True,
+        )
+        self.ninja.build(ULTRALIB_ARCHIVE, "ultralib", sources, order_only=self.ido_deps)
+        self.ninja.rule(
+            "lib_archive",
+            f"$python tools/build/lib_archive.py $in $out --ld-script {LD_SCRIPT}"
+            f" --ar {shlex.quote(f'{self.cross}ar')} --objcopy {shlex.quote(f'{self.cross}objcopy')}",
+            description="AR $out",
+        )
+        self.ninja.build(
+            str(LIBULTRA), "lib_archive", ULTRALIB_ARCHIVE, implicit=["tools/build/lib_archive.py", str(LD_SCRIPT)]
+        )
+
+    def write_elf(self, objects: list[str]) -> None:
+        scripts = [str(path) for path in (LD_SCRIPT, *AUTO_LD_SCRIPTS, UNDEFINED_SYMS)]
+        flags = [flag for script in scripts for flag in ("-T", script)]
+        self.ninja.rule(
+            "ld",
+            f"{shlex.join([*self.ld_command(), *flags])} -Map {MAP} --no-check-sections --emit-relocs -o $out"
+            f" @$out.rsp --whole-archive {LIBULTRA} --no-whole-archive",
+            description="LD $out",
+            rspfile="$out.rsp",
+            rspfile_content="$in",
+        )
+        self.ninja.build(str(ELF), "ld", objects, implicit=[*scripts, str(LIBULTRA)], implicit_outputs=str(MAP))
+        self.ninja.rule(
+            "overlay_check", "$python -m tools.build.overlay_check $in $out", description="CHECK the overlays"
+        )
+        self.ninja.build(
+            str(OVERLAYS_STAMP),
+            "overlay_check",
+            str(ELF),
+            implicit=[*python_deps("tools.build.overlay_check"), "config/files.txt"],
+        )
+        self.ninja.build("overlaycheck", "phony", str(OVERLAYS_STAMP))
+
+    def write_roms(self) -> None:
+        self.ninja.rule(
+            "objcopy",
+            f"{self.cross}objcopy -O binary --pad-to=0x{ROM_SIZE:X} --gap-fill=0 $in $out",
+            description="OBJCOPY $out",
+        )
+        self.ninja.build(str(ROM), "objcopy", str(ELF))
+        self.ninja.rule("checksum", "$python tools/build/checksum.py $in $out", description="CHECKSUM $out")
+        self.ninja.build(str(BOOT_ROM), "checksum", str(ROM), implicit="tools/build/checksum.py")
+        self.ninja.build("boot", "phony", [str(BOOT_ROM), str(OVERLAYS_STAMP)])
+        self.ninja.rule("compress", "$python -m tools.build.rom compress $in $out", description="COMPRESS $out")
+        self.ninja.build(
+            str(COMPRESSED_ROM), "compress", str(ROM), implicit=[*python_deps("tools.build.rom"), "config/files.txt"]
+        )
+        self.ninja.build("compressed", "phony", self.check_rom(COMPRESSED_ROM))
+        verified = self.check_rom(ROM)
+        self.ninja.default([str(BOOT_ROM) if self.args.profiler else verified, str(OVERLAYS_STAMP)])
+
+    def check_rom(self, rom: Path) -> str:
+        stamp = str(rom.with_suffix(".ok"))
+        self.ninja.build(stamp, "sha1check", [str(rom), str(CHECKSUMS)], implicit="tools/build/sha1check.py")
+        return stamp
 
 
-def main():
-    """Generate build.ninja and objdiff.json for the selected ROM configuration."""
+def main() -> None:
     args = parse_args()
     os.chdir(ROOT)
-
-    paths = BuildPaths.for_version(args.version)
-    cross = find_cross(args.cross)
-    emu = (
-        args.ld_emulation
-        if args.ld_emulation is not None
-        else detect_ld_emulation(cross)
-    )
-    ld_flags = ["-m", emu] if emu else []
-
-    tools = download_tool.load_tools()
-    overrides = parse_tool_overrides(args.tool, tools)
-
-    buf = io.StringIO()
-    ninja = ninja_syntax.Writer(buf, width=120)
-    ninja.comment("Generated by configure.py; edit that instead.")
-    ninja.variable("ninja_required_version", "1.10")
-    ninja.variable("python", sys.executable)
-    ninja.newline()
-
-    tool_stamps = emit_bootstrap(ninja, paths, tools, overrides)
-
-    if not paths.ld_script.exists():
-        # Set default so pre-split `ninja` / `ninja -n` only rebuilds build.ninja.
-        ninja.default("build.ninja")
-        (ROOT / "build.ninja").write_text(buf.getvalue())
-        print(
-            f"configure: Wrote build.ninja. Run 'ninja' to split the ROM first "
-            f"({paths.ld_script} does not exist yet)."
-        )
-        return
-
-    objects, c_units = emit_build(
-        ninja,
-        paths,
-        overrides,
-        tool_stamps,
-        cross,
-        ld_flags,
-        host_cc=args.host_cc,
-        no_check=args.no_check,
-        compressed=args.compressed,
-    )
-
-    (ROOT / "build.ninja").write_text(buf.getvalue())
-    write_objdiff(c_units, paths.build_dir)
-    count = len(objects)
-    noun = "object" if count == 1 else "objects"
-    print(f"configure: Wrote build.ninja ({count} {noun}) and objdiff.json.")
+    with errors_to_exit():
+        Build(args).write()
 
 
 if __name__ == "__main__":

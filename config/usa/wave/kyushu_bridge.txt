@@ -1,0 +1,4 @@
+// Wave 512 (0x200)
+g_kyushu_bridge_tex_1 = 0x08006840; // type:tex pic:kyushubridge01_Ntex
+g_kyushu_bridge_tex_2 = 0x08007840; // type:tex pic:kyushubridge02_Ntex
+g_kyushu_bridge_tex_3 = 0x08008840; // type:tex pic:kyushubridge03_Ntex

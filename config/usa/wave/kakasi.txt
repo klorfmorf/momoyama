@@ -1,0 +1,4 @@
+// Wave 440 (0x1B8)
+g_kakasi_tex_1 = 0x080029F0; // type:tex pic:kakasi01_Ntex
+g_kakasi_tex_2 = 0x080039F0; // type:tex pic:kakasi02_Ntex
+g_kakasi_tex_3 = 0x080049F0; // type:tex pic:kakasi03_Ntex

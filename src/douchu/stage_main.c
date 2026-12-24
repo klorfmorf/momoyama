@@ -1,170 +1,150 @@
+/*
+ * Author: Makoto Yamaguchi
+ */
+
 #include "douchu/stage_main.h"
-#include "common.h"
-#include "douchu/pl_init.h"
-#include "douchu/cam_main.h"
-#include "douchu/pl_change.h"
-#include "douchu/pl_se.h"
-#include "douchu/pl_interact.h"
+#include "math_types.h"
+#include "memory_map.h"
 #include "douchu/atk_main.h"
-#include "douchu/stage_sub.h"
-#include "douchu/hud.h"
+#include "douchu/cam_main.h"
+#include "douchu/gauge.h"
+#include "douchu/pl_change.h"
+#include "douchu/pl_init.h"
+#include "douchu/pl_interact.h"
 #include "douchu/pl_main.h"
+#include "douchu/pl_se.h"
+#include "douchu/stage_setup.h"
+#include "enemy/ene_common.h"
+#include "enemy/ene_main.h"
+#include "enemy/ene_stage_misc.h"
+#include "enemy/ene_util.h"
 #include "sys/amem.h"
 #include "sys/anime.h"
 #include "sys/demo.h"
-#include "sys/douchu.h"
 #include "sys/fade.h"
+#include "sys/game_step.h"
 #include "sys/gfx_data.h"
-#include "sys/gfx_util.h"
 #include "sys/joypad.h"
 #include "sys/main.h"
+#include "sys/math.h"
 #include "sys/obj_alloc.h"
+#include "sys/play.h"
 #include "sys/scenario.h"
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/stage.h"
-#include "sys/step.h"
 #include "sys/string.h"
 #include "sys/sys.h"
-#include "sys/task.h"
-#include "sys/vibration_pak.h"
+#include "sys/tsk.h"
+#include "sys/vpak.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "data/stages.h"
-#include "unk.h"
-
-void stage_main_init_step_2(Task *, Obj *);
-void stage_main_init_step_3(Task *task, Obj *obj);
-void stage_main_start_stage(Task *, Obj *);
-void stage_main_wait_start(Task *, Obj *);
-void stage_main_walk_in(Task *, Obj *);
-void stage_main_run(Task *, Obj *);
-void stage_main_kirikae_start(Task *task, Obj *obj);
-void stage_main_kirikae_fade(Task *, Obj *);
-void stage_main_kirikae_clear(Task *, Obj *);
-void stage_main_kirikae_stage(Task *, Obj *);
-void stage_main_kirikae_files(Task *, Obj *);
-void stage_main_kirikae_load(Task *, Obj *);
-void stage_main_kirikae_wait(Task *, Obj *);
-void stage_main_kirikae_end(Task *, Obj *);
-void stage_main_exit_to_mode_12(Task *, Obj *);
-void stage_main_model_task(Task *, ObjSolid *);
-void stage_main_nop_task(Task *, Obj *);
-void stage_main_backdrop_step(Task *, ObjGbg *);
-void stage_main_clear_flags(void);
-void stage_main_clear_tasks(void);
-void stage_main_set_current_group(void);
-void stage_main_pause_root(void);
-void stage_main_push_place(void);
-void stage_main_init_camera(unsigned char);
-void stage_main_clear_camera(void);
-void stage_main_update_camera_region(void);
-void stage_main_entry_sounds(void);
-void stage_main_play_bgm(unsigned short, unsigned short);
-void stage_main_set_bgm(void);
-unsigned short stage_main_song(unsigned short);
-unsigned short stage_main_next_song(void);
-void stage_main_clear_frames(void);
+#include "data/files/enums.h"
+#include "data/gfx/backdrop_1/backdrop_1.h"
+#include "data/gfx/backdrop_2/backdrop_2.h"
+#include "data/gfx/backdrop_3/backdrop_3.h"
+#include "data/gfx/backdrop_4/backdrop_4.h"
+#include "data/gfx/stages.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 
-StageModel s_stage_main_siro_0_1_models[90] = {
-    { ANIME_MODEL(g_stage_siro_0_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_0_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_2_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_3_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_4_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_5_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_6_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_7_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_8_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_9_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_10_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_11_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_12_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_13_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_14_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_15_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_16_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_17_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_18_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_18_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_20_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_21_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_26_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), D_8006D9F0, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_47_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_48_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_49_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_50_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_51_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_52_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_53_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_57_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_58_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_59_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_60_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_61_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_61_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_63_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_64_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_65_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_66_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_67_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_68_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_69_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), D_8006D9F0, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_7_dl), D_8006D9F0, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_47_dl), D_8006D9F0, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_12_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_13_dl), D_8006D9F0, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_54_dl), D_8006D9F0, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_69_dl), D_8006D9F0, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+static StageModel castle_0_1_models[90] = {
+    { ANIME_MODEL(g_stage_siro_0_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_0_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_2_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_3_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_4_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_5_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_6_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_7_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_8_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_9_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_10_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_11_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_12_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_13_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_14_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_15_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_16_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_17_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_18_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_18_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_20_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_21_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_26_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_47_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_48_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_49_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_50_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_51_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_52_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_53_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_57_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_58_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_59_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_60_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_61_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_61_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_63_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_64_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_65_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_66_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_67_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_68_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_69_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_7_dl), g_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_47_dl), g_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_12_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_13_dl), g_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_69_dl), g_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
 };
 
-unsigned short s_stage_main_siro_0_1_files[90][4] = {
+static unsigned short castle_0_1_files[90][4] = {
     { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
     { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
     { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
@@ -257,7 +237,7 @@ unsigned short s_stage_main_siro_0_1_files[90][4] = {
     { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
 };
 
-unsigned short s_stage_main_siro_0_1_backdrops[90] = {
+static unsigned short castle_0_1_backdrops[90] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -266,7 +246,7 @@ unsigned short s_stage_main_siro_0_1_backdrops[90] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-StageExtraModel s_stage_main_siro_0_1_extra_models[90] = {
+static StageExtraModel castle_0_1_extra_models[90] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -292,59 +272,59 @@ StageExtraModel s_stage_main_siro_0_1_extra_models[90] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
 };
 
-StageModel s_stage_main_douchu_models[49] = {
-    { ANIME_MODEL(g_stage_douchu_0_dl), D_8006DB30, FILE_STAGE_DOUCHU_0, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_douchu_1_dl), D_8006DB30, FILE_STAGE_DOUCHU_1, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_2_dl), D_8006D9F0, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_3_dl), D_8006D9F0, FILE_STAGE_DOUCHU_3, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_4_dl), D_8006DB30, FILE_STAGE_DOUCHU_4, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_5_dl), D_8006DBB0, FILE_STAGE_DOUCHU_5, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_6_dl), D_8006DB50, FILE_STAGE_DOUCHU_6, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_7_dl), D_8006DB50, FILE_STAGE_DOUCHU_7, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_8_dl), D_8006D9F0, FILE_STAGE_DOUCHU_8, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_4 },
-    { ANIME_MODEL(g_stage_douchu_9_dl), D_8006DB50, FILE_STAGE_DOUCHU_9, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_10_dl), D_8006DB50, FILE_STAGE_DOUCHU_10, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_11_dl), D_8006DB50, FILE_STAGE_DOUCHU_11, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_12_dl), D_8006DB50, FILE_STAGE_DOUCHU_12, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_13_dl), D_8006DB50, FILE_STAGE_DOUCHU_13, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_14_dl), D_8006DB50, FILE_STAGE_DOUCHU_14, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_15_dl), D_8006DB50, FILE_STAGE_DOUCHU_15, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_16_dl), D_8006DB50, FILE_STAGE_DOUCHU_16, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_17_dl), D_8006DB50, FILE_STAGE_DOUCHU_17, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_18_dl), D_8006DB50, FILE_STAGE_DOUCHU_18, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_19_dl), D_8006DB50, FILE_STAGE_DOUCHU_19, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_20_dl), D_8006DB50, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_21_dl), D_8006DB50, FILE_STAGE_DOUCHU_21, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_22_dl), D_8006DB50, FILE_STAGE_DOUCHU_22, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_23_dl), D_8006DB10, FILE_STAGE_DOUCHU_23, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_24_dl), D_8006DB10, FILE_STAGE_DOUCHU_24, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_25_dl), D_8006DB10, FILE_STAGE_DOUCHU_25, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_26_dl), D_8006DB10, FILE_STAGE_DOUCHU_26, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_27_dl), D_8006DBB0, FILE_STAGE_DOUCHU_27, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_9 },
-    { ANIME_MODEL(g_stage_douchu_28_dl), D_8006DB10, FILE_STAGE_DOUCHU_28, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_29_dl), D_8006DB10, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_30_dl), D_8006DB10, FILE_STAGE_DOUCHU_30, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_31_dl), D_8006DBB0, FILE_STAGE_DOUCHU_31, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_32_dl), D_8006DBB0, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_33_dl), D_8006DBB0, FILE_STAGE_DOUCHU_33, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_34_dl), D_8006DB90, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_35_dl), D_8006D9F0, FILE_STAGE_DOUCHU_35, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_36_dl), D_8006D9F0, FILE_STAGE_DOUCHU_36, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_37_dl), D_8006DBB0, FILE_STAGE_DOUCHU_37, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_38_dl), D_8006D9F0, FILE_STAGE_DOUCHU_38, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_39_dl), D_8006DB10, FILE_STAGE_DOUCHU_39, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_40_dl), D_8006DB10, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+static StageModel road_models[49] = {
+    { ANIME_MODEL(g_stage_douchu_0_dl), g_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_0, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_douchu_1_dl), g_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_1, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_2_dl), g_stage_dl, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_3_dl), g_stage_dl, FILE_STAGE_DOUCHU_3, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_4_dl), g_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_4, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_5_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_5, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_6_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_6, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_7_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_7, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_8_dl), g_stage_dl, FILE_STAGE_DOUCHU_8, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_4 },
+    { ANIME_MODEL(g_stage_douchu_9_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_9, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_10_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_10, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_11_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_11, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_12_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_12, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_13_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_13, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_14_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_14, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_15_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_15, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_16_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_16, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_17_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_17, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_18_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_18, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_19_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_19, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_20_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_21_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_21, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_22_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_22, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_23_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_23, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_24_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_24, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_25_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_25, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_26_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_26, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_27_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_27, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_9 },
+    { ANIME_MODEL(g_stage_douchu_28_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_28, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_29_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_30_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_30, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_31_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_31, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_32_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_33_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_33, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_34_dl), g_stage_fog_blue_dl, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_35_dl), g_stage_dl, FILE_STAGE_DOUCHU_35, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_36_dl), g_stage_dl, FILE_STAGE_DOUCHU_36, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_37_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_37, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_38_dl), g_stage_dl, FILE_STAGE_DOUCHU_38, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_39_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_39, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_40_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
     { ANIME_MODEL(NULL), NULL, 0, 0, 0 },
     { ANIME_MODEL(NULL), NULL, 0, 0, 0 },
-    { ANIME_MODEL(g_stage_douchu_40_dl), D_8006DB10, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_32_dl), D_8006DBB0, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_2_dl), D_8006D9F0, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_20_dl), D_8006DB50, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_29_dl), D_8006DB10, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_34_dl), D_8006DB90, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_40_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_32_dl), g_stage_fog_night_dl, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_2_dl), g_stage_dl, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_20_dl), g_stage_fog_orange_dl, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_29_dl), g_stage_fog_sky_dl, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_34_dl), g_stage_fog_blue_dl, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
 };
 
-unsigned short s_stage_main_douchu_files[49][4] = {
+static unsigned short road_files[49][4] = {
     { FILE_STAGE_DOUCHU_0, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_0, FILE_BACKDROP_2 },
     { FILE_STAGE_DOUCHU_1, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
     { FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
@@ -396,21 +376,21 @@ unsigned short s_stage_main_douchu_files[49][4] = {
     { FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
 };
 
-unsigned short s_stage_main_douchu_backdrops[49] = {
+static unsigned short road_backdrops[49] = {
     2, 2, 2, 2, 2, 0, 3, 3, 0, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 4,
     4, 4, 4, 0, 0, 4, 0, 1, 1, 1, 1, 1, 4, 2, 3, 1,
     4,
 };
 
-StageExtraModel s_stage_main_douchu_extra_models[49] = {
+static StageExtraModel road_extra_models[49] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
-    { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(g_stage_douchu_6_extra_dl), D_8006DC70 },
+    { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(g_stage_douchu_6_extra_dl), g_xlu_tex_dl },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
-    { ANIME_MODEL(g_stage_douchu_10_extra_dl), D_8006DC70 }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
+    { ANIME_MODEL(g_stage_douchu_10_extra_dl), g_xlu_tex_dl }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
-    { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(g_stage_douchu_22_extra_dl), D_8006DC70 }, { ANIME_MODEL(NULL), NULL },
+    { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(g_stage_douchu_22_extra_dl), g_xlu_tex_dl }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -420,50 +400,50 @@ StageExtraModel s_stage_main_douchu_extra_models[49] = {
     { ANIME_MODEL(NULL), NULL },
 };
 
-StageModel s_stage_main_machi_models[40] = {
-    { ANIME_MODEL(g_stage_machi_0_dl), D_8006D9F0, FILE_STAGE_MACHI_0, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_1_dl), D_8006D9F0, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_2_dl), D_8006D9F0, FILE_STAGE_MACHI_2, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_3_dl), D_8006D9F0, FILE_STAGE_MACHI_3, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_4_dl), D_8006D9F0, FILE_STAGE_MACHI_4, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_5_dl), D_8006D9F0, FILE_STAGE_MACHI_5, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_6_dl), D_8006D9F0, FILE_STAGE_MACHI_6, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_7_dl), D_8006D9F0, FILE_STAGE_MACHI_7, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_8_dl), D_8006D9F0, FILE_STAGE_MACHI_8, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_9_dl), D_8006D9F0, FILE_STAGE_MACHI_9, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_10_dl), D_8006D9F0, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_11_dl), D_8006D9F0, FILE_STAGE_MACHI_11, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_12_dl), D_8006D9F0, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_13_dl), D_8006D9F0, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_14_dl), D_8006D9F0, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_15_dl), D_8006D9F0, FILE_STAGE_MACHI_15, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_16_dl), D_8006D9F0, FILE_STAGE_MACHI_16, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_17_dl), D_8006D9F0, FILE_STAGE_MACHI_17, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_18_dl), D_8006D9F0, FILE_STAGE_MACHI_18, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_19_dl), D_8006D9F0, FILE_STAGE_MACHI_19, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_20_dl), D_8006D9F0, FILE_STAGE_MACHI_20, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_21_dl), D_8006D9F0, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_21_dl), D_8006D9F0, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_23_dl), D_8006D9F0, FILE_STAGE_MACHI_23, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_24_dl), D_8006D9F0, FILE_STAGE_MACHI_24, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_25_dl), D_8006D9F0, FILE_STAGE_MACHI_25, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_26_dl), D_8006D9F0, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_27_dl), D_8006D9F0, FILE_STAGE_MACHI_27, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_28_dl), D_8006D9F0, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_29_dl), D_8006D9F0, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_30_dl), D_8006D9F0, FILE_STAGE_MACHI_30, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_31_dl), D_8006D9F0, FILE_STAGE_MACHI_31, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_10_dl), D_8006D9F0, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_26_dl), D_8006D9F0, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_13_dl), D_8006D9F0, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_29_dl), D_8006D9F0, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_12_dl), D_8006D9F0, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_14_dl), D_8006D9F0, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_28_dl), D_8006D9F0, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_1_dl), D_8006D9F0, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+static StageModel town_models[40] = {
+    { ANIME_MODEL(g_stage_machi_0_dl), g_stage_dl, FILE_STAGE_MACHI_0, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_1_dl), g_stage_dl, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_2_dl), g_stage_dl, FILE_STAGE_MACHI_2, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_3_dl), g_stage_dl, FILE_STAGE_MACHI_3, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_4_dl), g_stage_dl, FILE_STAGE_MACHI_4, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_5_dl), g_stage_dl, FILE_STAGE_MACHI_5, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_6_dl), g_stage_dl, FILE_STAGE_MACHI_6, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_7_dl), g_stage_dl, FILE_STAGE_MACHI_7, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_8_dl), g_stage_dl, FILE_STAGE_MACHI_8, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_9_dl), g_stage_dl, FILE_STAGE_MACHI_9, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_10_dl), g_stage_dl, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_11_dl), g_stage_dl, FILE_STAGE_MACHI_11, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_12_dl), g_stage_dl, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_13_dl), g_stage_dl, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_14_dl), g_stage_dl, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_15_dl), g_stage_dl, FILE_STAGE_MACHI_15, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_16_dl), g_stage_dl, FILE_STAGE_MACHI_16, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_17_dl), g_stage_dl, FILE_STAGE_MACHI_17, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_18_dl), g_stage_dl, FILE_STAGE_MACHI_18, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_19_dl), g_stage_dl, FILE_STAGE_MACHI_19, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_20_dl), g_stage_dl, FILE_STAGE_MACHI_20, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_21_dl), g_stage_dl, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_21_dl), g_stage_dl, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_23_dl), g_stage_dl, FILE_STAGE_MACHI_23, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_24_dl), g_stage_dl, FILE_STAGE_MACHI_24, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_25_dl), g_stage_dl, FILE_STAGE_MACHI_25, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_26_dl), g_stage_dl, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_27_dl), g_stage_dl, FILE_STAGE_MACHI_27, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_28_dl), g_stage_dl, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_29_dl), g_stage_dl, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_30_dl), g_stage_dl, FILE_STAGE_MACHI_30, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_31_dl), g_stage_dl, FILE_STAGE_MACHI_31, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_10_dl), g_stage_dl, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_26_dl), g_stage_dl, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_13_dl), g_stage_dl, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_29_dl), g_stage_dl, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_12_dl), g_stage_dl, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_14_dl), g_stage_dl, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_28_dl), g_stage_dl, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_1_dl), g_stage_dl, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
 };
 
-unsigned short s_stage_main_machi_files[40][4] = {
+static unsigned short town_files[40][4] = {
     { FILE_STAGE_MACHI_0, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
     { FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_2 },
     { FILE_STAGE_MACHI_2, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
@@ -506,13 +486,13 @@ unsigned short s_stage_main_machi_files[40][4] = {
     { FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_2 },
 };
 
-unsigned short s_stage_main_machi_backdrops[40] = {
+static unsigned short town_backdrops[40] = {
     1, 2, 1, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 4, 4, 4, 4, 4,
     3, 1, 3, 4, 3, 3, 4, 2,
 };
 
-StageExtraModel s_stage_main_machi_extra_models[40] = {
+static StageExtraModel town_extra_models[40] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -525,94 +505,94 @@ StageExtraModel s_stage_main_machi_extra_models[40] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
 };
 
-StageModel s_stage_main_shop_models[84] = {
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), D_8006D9F0, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), D_8006D9F0, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), D_8006D9F0, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), D_8006D9F0, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), D_8006D9F0, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), D_8006D9F0, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), D_8006D9F0, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), D_8006D9F0, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), D_8006D9F0, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_40_dl), D_8006D9F0, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_40_dl), D_8006D9F0, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), D_8006D9F0, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), D_8006D9F0, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), D_8006D9F0, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_65_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_66_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_67_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_68_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_66_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), D_8006D9F0, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_74_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_75_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), D_8006D9F0, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_80_dl), D_8006D9F0, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_81_dl), D_8006D9F0, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_82_dl), D_8006D9F0, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_65_dl), D_8006D9F0, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+static StageModel shop_models[84] = {
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_40_dl), g_stage_dl, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_40_dl), g_stage_dl, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_65_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_66_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_67_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_68_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_66_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_74_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_75_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_80_dl), g_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_81_dl), g_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_82_dl), g_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_65_dl), g_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
 };
 
-unsigned short s_stage_main_shop_files[84][4] = {
+static unsigned short shop_files[84][4] = {
     { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
     { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
     { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
@@ -699,7 +679,7 @@ unsigned short s_stage_main_shop_files[84][4] = {
     { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
 };
 
-StageExtraModel s_stage_main_shop_extra_models[84] = {
+static StageExtraModel shop_extra_models[84] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -723,48 +703,48 @@ StageExtraModel s_stage_main_shop_extra_models[84] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
 };
 
-StageModel s_stage_main_siro_2_models[38] = {
-    { ANIME_MODEL(g_stage_siro_90_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_91_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_92_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_93_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_94_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_95_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_96_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_97_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_98_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_99_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_100_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_101_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_102_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_103_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_104_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_105_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_106_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_107_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_108_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_109_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_110_dl), D_8006D9F0, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_111_dl), D_8006D9F0, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_112_dl), D_8006D9F0, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), D_8006D9F0, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_92_dl), D_8006D9F0, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_98_dl), D_8006D9F0, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+static StageModel castle_2_models[38] = {
+    { ANIME_MODEL(g_stage_siro_90_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_91_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_92_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_93_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_94_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_95_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_96_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_97_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_98_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_99_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_100_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_101_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_102_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_103_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_104_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_105_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_106_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_107_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_108_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_109_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_110_dl), g_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_111_dl), g_stage_dl, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_112_dl), g_stage_dl, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_92_dl), g_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_98_dl), g_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
 };
 
-unsigned short s_stage_main_siro_2_files[38][4] = {
+static unsigned short castle_2_files[38][4] = {
     { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
     { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
     { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
@@ -805,13 +785,13 @@ unsigned short s_stage_main_siro_2_files[38][4] = {
     { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
 };
 
-unsigned short s_stage_main_siro_2_backdrops[38] = {
+static unsigned short castle_2_backdrops[38] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0,
 };
 
-StageExtraModel s_stage_main_siro_2_extra_models[38] = {
+static StageExtraModel castle_2_extra_models[38] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -824,80 +804,80 @@ StageExtraModel s_stage_main_siro_2_extra_models[38] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
 };
 
-StageModel s_stage_main_siro_3_4_models[70] = {
-    { ANIME_MODEL(g_stage_siro_128_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_128_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_130_dl), D_8006DBD0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_131_dl), D_8006DBF0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_131_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_133_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_134_dl), D_8006DBF0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_135_dl), D_8006DC10, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_135_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_137_dl), D_8006DC30, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_138_dl), D_8006DC50, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_139_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_140_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_141_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_142_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_142_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_144_dl), D_8006DC30, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_145_dl), D_8006DC50, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_145_dl), D_8006D9F0, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_145_dl), D_8006D9F0, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_148_dl), D_8006DBF0, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_149_dl), D_8006D9F0, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_150_dl), D_8006DC30, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_151_dl), D_8006DC50, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_152_dl), D_8006DC10, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_153_dl), D_8006D9F0, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_153_dl), D_8006D9F0, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_151_dl), D_8006D9F0, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), D_8006D9F0, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_168_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_169_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_170_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_171_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_172_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_173_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_174_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_175_dl), D_8006D9F0, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_176_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_177_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_178_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_179_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_180_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_181_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_182_dl), D_8006D9F0, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_183_dl), D_8006D9F0, FILE_STAGE_SIRO_183, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_184_dl), D_8006D9F0, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_185_dl), D_8006D9F0, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_186_dl), D_8006D9F0, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_187_dl), D_8006D9F0, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_188_dl), D_8006D9F0, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_189_dl), D_8006D9F0, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_190_dl), D_8006D9F0, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_191_dl), D_8006D9F0, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_192_dl), D_8006D9F0, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_193_dl), D_8006D9F0, FILE_STAGE_SIRO_193, FILE_SIRO_193_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_130_dl), D_8006D9F0, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_142_dl), D_8006D9F0, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_184_dl), D_8006D9F0, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_192_dl), D_8006D9F0, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+static StageModel castle_3_4_models[70] = {
+    { ANIME_MODEL(g_stage_siro_128_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_128_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_130_dl), g_stage_fog_castle_yellow_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_131_dl), g_stage_fog_castle_blue_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_131_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_133_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_134_dl), g_stage_fog_castle_blue_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_135_dl), g_stage_fog_castle_red_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_135_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_137_dl), g_stage_fog_castle_teal_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_138_dl), g_stage_fog_castle_white_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_139_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_140_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_141_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_144_dl), g_stage_fog_castle_teal_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_stage_fog_castle_white_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_stage_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_stage_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_148_dl), g_stage_fog_castle_blue_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_149_dl), g_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_150_dl), g_stage_fog_castle_teal_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_151_dl), g_stage_fog_castle_white_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_152_dl), g_stage_fog_castle_red_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_153_dl), g_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_153_dl), g_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_151_dl), g_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_168_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_169_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_170_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_171_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_172_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_173_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_174_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_175_dl), g_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_176_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_177_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_178_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_179_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_180_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_181_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_182_dl), g_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_183_dl), g_stage_dl, FILE_STAGE_SIRO_183, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_184_dl), g_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_185_dl), g_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_186_dl), g_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_187_dl), g_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_188_dl), g_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_189_dl), g_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_190_dl), g_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_191_dl), g_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_192_dl), g_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_193_dl), g_stage_dl, FILE_STAGE_SIRO_193, FILE_SIRO_193_TEX, FILE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_130_dl), g_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_184_dl), g_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_192_dl), g_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
 };
 
-unsigned short s_stage_main_siro_3_4_files[70][4] = {
+static unsigned short castle_3_4_files[70][4] = {
     { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
     { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
     { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
@@ -970,7 +950,7 @@ unsigned short s_stage_main_siro_3_4_files[70][4] = {
     { FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
 };
 
-unsigned short s_stage_main_siro_3_4_backdrops[70] = {
+static unsigned short castle_3_4_backdrops[70] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -978,7 +958,7 @@ unsigned short s_stage_main_siro_3_4_backdrops[70] = {
     0, 0, 0, 0, 0, 0,
 };
 
-StageExtraModel s_stage_main_siro_3_4_extra_models[70] = {
+static StageExtraModel castle_3_4_extra_models[70] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
@@ -999,7 +979,7 @@ StageExtraModel s_stage_main_siro_3_4_extra_models[70] = {
     { ANIME_MODEL(NULL), NULL }, { ANIME_MODEL(NULL), NULL },
 };
 
-ColPlane *s_stage_main_siro_0_1_planes[90] = {
+static ColPlane *castle_0_1_planes[90] = {
     g_stage_siro_0_planes, g_stage_siro_0_planes, g_stage_siro_2_planes, g_stage_siro_3_planes, g_stage_siro_4_planes,
     g_stage_siro_5_planes, g_stage_siro_6_planes, g_stage_siro_7_planes, g_stage_siro_8_planes, g_stage_siro_9_planes,
     g_stage_siro_10_planes, g_stage_siro_11_planes, g_stage_siro_12_planes, g_stage_siro_13_planes,
@@ -1024,7 +1004,7 @@ ColPlane *s_stage_main_siro_0_1_planes[90] = {
     g_stage_siro_12_planes, g_stage_siro_13_planes, g_stage_siro_54_planes, g_stage_siro_69_planes,
 };
 
-ColNode *s_stage_main_siro_0_1_trees[90] = {
+static ColNode *castle_0_1_trees[90] = {
     g_stage_siro_0_tree, g_stage_siro_0_tree, g_stage_siro_2_tree, g_stage_siro_3_tree, g_stage_siro_4_tree,
     g_stage_siro_5_tree, g_stage_siro_6_tree, g_stage_siro_7_tree, g_stage_siro_8_tree, g_stage_siro_9_tree,
     g_stage_siro_10_tree, g_stage_siro_11_tree, g_stage_siro_12_tree, g_stage_siro_13_tree, g_stage_siro_14_tree,
@@ -1045,7 +1025,7 @@ ColNode *s_stage_main_siro_0_1_trees[90] = {
     g_stage_siro_47_tree, g_stage_siro_12_tree, g_stage_siro_13_tree, g_stage_siro_54_tree, g_stage_siro_69_tree,
 };
 
-ColPlane *s_stage_main_douchu_planes[49] = {
+static ColPlane *road_planes[49] = {
     g_stage_douchu_0_planes, g_stage_douchu_1_planes, g_stage_douchu_2_planes, g_stage_douchu_3_planes,
     g_stage_douchu_4_planes, g_stage_douchu_5_planes, g_stage_douchu_6_planes, g_stage_douchu_7_planes,
     g_stage_douchu_8_planes, g_stage_douchu_9_planes, g_stage_douchu_10_planes, g_stage_douchu_11_planes,
@@ -1060,7 +1040,7 @@ ColPlane *s_stage_main_douchu_planes[49] = {
     g_stage_douchu_20_planes, g_stage_douchu_29_planes, g_stage_douchu_34_planes,
 };
 
-ColNode *s_stage_main_douchu_trees[49] = {
+static ColNode *road_trees[49] = {
     g_stage_douchu_0_tree, g_stage_douchu_1_tree, g_stage_douchu_2_tree, g_stage_douchu_3_tree, g_stage_douchu_4_tree,
     g_stage_douchu_5_tree, g_stage_douchu_6_tree, g_stage_douchu_7_tree, g_stage_douchu_8_tree, g_stage_douchu_9_tree,
     g_stage_douchu_10_tree, g_stage_douchu_11_tree, g_stage_douchu_12_tree, g_stage_douchu_13_tree,
@@ -1075,7 +1055,7 @@ ColNode *s_stage_main_douchu_trees[49] = {
     g_stage_douchu_34_tree,
 };
 
-ColPlane *s_stage_main_machi_planes[40] = {
+static ColPlane *town_planes[40] = {
     g_stage_machi_0_planes, g_stage_machi_1_planes, g_stage_machi_2_planes, g_stage_machi_3_planes,
     g_stage_machi_4_planes, g_stage_machi_5_planes, g_stage_machi_6_planes, g_stage_machi_7_planes,
     g_stage_machi_8_planes, g_stage_machi_9_planes, g_stage_machi_10_planes, g_stage_machi_11_planes,
@@ -1088,7 +1068,7 @@ ColPlane *s_stage_main_machi_planes[40] = {
     g_stage_machi_12_planes, g_stage_machi_14_planes, g_stage_machi_28_planes, g_stage_machi_1_planes,
 };
 
-ColNode *s_stage_main_machi_trees[40] = {
+static ColNode *town_trees[40] = {
     g_stage_machi_0_tree, g_stage_machi_1_tree, g_stage_machi_2_tree, g_stage_machi_3_tree, g_stage_machi_4_tree,
     g_stage_machi_5_tree, g_stage_machi_6_tree, g_stage_machi_7_tree, g_stage_machi_8_tree, g_stage_machi_9_tree,
     g_stage_machi_10_tree, g_stage_machi_11_tree, g_stage_machi_12_tree, g_stage_machi_13_tree, g_stage_machi_14_tree,
@@ -1099,7 +1079,7 @@ ColNode *s_stage_main_machi_trees[40] = {
     g_stage_machi_29_tree, g_stage_machi_12_tree, g_stage_machi_14_tree, g_stage_machi_28_tree, g_stage_machi_1_tree,
 };
 
-ColPlane *s_stage_main_shop_planes[84] = {
+static ColPlane *shop_planes[84] = {
     g_stage_shop_0_planes, g_stage_shop_0_planes, g_stage_shop_0_planes, g_stage_shop_0_planes, g_stage_shop_0_planes,
     g_stage_shop_0_planes, g_stage_shop_6_planes, g_stage_shop_6_planes, g_stage_shop_6_planes, g_stage_shop_6_planes,
     g_stage_shop_6_planes, g_stage_shop_6_planes, g_stage_shop_6_planes, g_stage_shop_6_planes, g_stage_shop_6_planes,
@@ -1121,7 +1101,7 @@ ColPlane *s_stage_main_shop_planes[84] = {
     g_stage_shop_81_planes, g_stage_shop_82_planes, g_stage_shop_65_planes,
 };
 
-ColNode *s_stage_main_shop_trees[84] = {
+static ColNode *shop_trees[84] = {
     g_stage_shop_0_tree, g_stage_shop_0_tree, g_stage_shop_0_tree, g_stage_shop_0_tree, g_stage_shop_0_tree,
     g_stage_shop_0_tree, g_stage_shop_6_tree, g_stage_shop_6_tree, g_stage_shop_6_tree, g_stage_shop_6_tree,
     g_stage_shop_6_tree, g_stage_shop_6_tree, g_stage_shop_6_tree, g_stage_shop_6_tree, g_stage_shop_6_tree,
@@ -1140,7 +1120,7 @@ ColNode *s_stage_main_shop_trees[84] = {
     NULL, NULL, g_stage_shop_80_tree, g_stage_shop_81_tree, g_stage_shop_82_tree, g_stage_shop_65_tree,
 };
 
-ColPlane *s_stage_main_siro_2_planes[38] = {
+static ColPlane *castle_2_planes[38] = {
     g_stage_siro_90_planes, g_stage_siro_91_planes, g_stage_siro_92_planes, g_stage_siro_93_planes,
     g_stage_siro_94_planes, g_stage_siro_95_planes, g_stage_siro_96_planes, g_stage_siro_97_planes,
     g_stage_siro_98_planes, g_stage_siro_99_planes, g_stage_siro_100_planes, g_stage_siro_101_planes,
@@ -1153,7 +1133,7 @@ ColPlane *s_stage_main_siro_2_planes[38] = {
     g_stage_siro_92_planes, g_stage_siro_98_planes,
 };
 
-ColNode *s_stage_main_siro_2_trees[38] = {
+static ColNode *castle_2_trees[38] = {
     g_stage_siro_90_tree, g_stage_siro_91_tree, g_stage_siro_92_tree, g_stage_siro_93_tree, g_stage_siro_94_tree,
     g_stage_siro_95_tree, g_stage_siro_96_tree, g_stage_siro_97_tree, g_stage_siro_98_tree, g_stage_siro_99_tree,
     g_stage_siro_100_tree, g_stage_siro_101_tree, g_stage_siro_102_tree, g_stage_siro_103_tree, g_stage_siro_104_tree,
@@ -1164,7 +1144,7 @@ ColNode *s_stage_main_siro_2_trees[38] = {
     g_stage_siro_113_tree, g_stage_siro_92_tree, g_stage_siro_98_tree,
 };
 
-ColPlane *s_stage_main_siro_3_4_planes[70] = {
+static ColPlane *castle_3_4_planes[70] = {
     g_stage_siro_128_planes, g_stage_siro_128_planes, g_stage_siro_130_planes, g_stage_siro_131_planes,
     g_stage_siro_131_planes, g_stage_siro_133_planes, g_stage_siro_134_planes, g_stage_siro_135_planes,
     g_stage_siro_135_planes, g_stage_siro_137_planes, g_stage_siro_138_planes, g_stage_siro_139_planes,
@@ -1185,7 +1165,7 @@ ColPlane *s_stage_main_siro_3_4_planes[70] = {
     g_stage_siro_184_planes, g_stage_siro_192_planes,
 };
 
-ColNode *s_stage_main_siro_3_4_trees[70] = {
+static ColNode *castle_3_4_trees[70] = {
     g_stage_siro_128_tree, g_stage_siro_128_tree, g_stage_siro_130_tree, g_stage_siro_131_tree, g_stage_siro_131_tree,
     g_stage_siro_133_tree, g_stage_siro_134_tree, g_stage_siro_135_tree, g_stage_siro_135_tree, g_stage_siro_137_tree,
     g_stage_siro_138_tree, g_stage_siro_139_tree, g_stage_siro_140_tree, g_stage_siro_141_tree, g_stage_siro_142_tree,
@@ -1202,7 +1182,7 @@ ColNode *s_stage_main_siro_3_4_trees[70] = {
     g_stage_siro_193_tree, g_stage_siro_130_tree, g_stage_siro_142_tree, g_stage_siro_184_tree, g_stage_siro_192_tree,
 };
 
-unsigned short s_stage_main_siro_0_1_songs[90] = {
+static unsigned short castle_0_1_bgms[90] = {
     0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1A, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B,
     0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x1B, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
     0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x4000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x40,
@@ -1211,20 +1191,20 @@ unsigned short s_stage_main_siro_0_1_songs[90] = {
     0x42, 0x42, 0x42, 0x42, 0x1A, 0x40, 0x1B, 0x1B, 0x40, 0x41,
 };
 
-unsigned short s_stage_main_douchu_songs[49] = {
+static unsigned short road_bgms[49] = {
     0x16, 0x16, 0x16, 0x16, 0x62, 0x8000, 0x17, 0x68, 0x48, 0x68, 0x56, 0x56, 0x61, 0x61, 0x4F, 0x4F,
     0x30, 0x30, 0x30, 0x30, 0x31, 0x4F, 0x4F, 0x5E, 0x5E, 0x5E, 0x5E, 0x8019, 0x5E, 0x2A, 0x26, 0x49,
     0x51, 0x49, 0x5F, 0x806E, 0x806E, 0x3C, 0x8000, 0x61, 0x0, 0x32, 0x16, 0x0, 0x51, 0x16, 0x31, 0x2A,
     0x5F,
 };
 
-unsigned short s_stage_main_machi_songs[40] = {
+static unsigned short town_bgms[40] = {
     0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x48, 0x48, 0x0, 0x6B, 0x6B, 0x6B, 0x6B, 0x6B, 0x6B,
     0x6B, 0x6B, 0x6B, 0x6B, 0x6B, 0x6B, 0x6B, 0x1E, 0x1E, 0x1E, 0x1E, 0x67, 0x67, 0x67, 0x67, 0x67,
     0x6B, 0x1E, 0x6B, 0x67, 0x6B, 0x6B, 0x67, 0x23,
 };
 
-unsigned short s_stage_main_shop_songs[84] = {
+static unsigned short shop_bgms[84] = {
     0x24, 0x6B, 0x1E, 0x67, 0x23, 0x23, 0x24, 0x24, 0x6B, 0x6B, 0x1E, 0x1E, 0x67, 0x67, 0x23, 0x3F,
     0x23, 0x24, 0x6B, 0x1E, 0x67, 0x23, 0x23, 0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x24, 0x6B, 0x23,
     0x3F, 0x23, 0x23, 0x23, 0x23, 0x23, 0x23, 0x23, 0x5D, 0x5D, 0x5D, 0x24, 0x24, 0x24, 0x6B, 0x23,
@@ -1233,13 +1213,13 @@ unsigned short s_stage_main_shop_songs[84] = {
     0x64, 0x12, 0x64, 0x23,
 };
 
-unsigned short s_stage_main_siro_2_songs[38] = {
+static unsigned short castle_2_bgms[38] = {
     0x59, 0x59, 0x5A, 0x5A, 0x5A, 0x59, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5A, 0x5A, 0x5B,
     0x5A, 0x5A, 0x5A, 0x5A, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B, 0x5B,
     0x5B, 0x5B, 0x5B, 0x5B, 0x59, 0x5A,
 };
 
-unsigned short s_stage_main_siro_3_4_songs[70] = {
+static unsigned short castle_3_4_bgms[70] = {
     0x54, 0x54, 0x54, 0x54, 0x54, 0x54, 0x54, 0x54, 0x54, 0x54, 0x55, 0x55, 0x55, 0x55, 0x55, 0x55,
     0x55, 0x54, 0x54, 0x54, 0x53, 0x53, 0x53, 0x53, 0x54, 0x53, 0x54, 0x54, 0x0, 0x0, 0x0, 0x0,
     0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B,
@@ -1247,78 +1227,80 @@ unsigned short s_stage_main_siro_3_4_songs[70] = {
     0x3B, 0x4000, 0x53, 0x54, 0x3B, 0x3B,
 };
 
-unsigned int s_stage_main_backdrop_texels[4] = {
-    0x0A000000, 0x0A000000, 0x0A000000, 0x0A000000,
+static unsigned int backdrop_texels[4] = {
+    (unsigned int)g_backdrop_1_tex_1, (unsigned int)g_backdrop_2_tex_1,
+    (unsigned int)g_backdrop_3_tex_1, (unsigned int)g_backdrop_4_tex_1,
 };
 
-unsigned int s_stage_main_backdrop_palettes[4] = {
-    0x0A025800, 0x0A025800, 0x0A025800, 0x0A025800,
+static unsigned int backdrop_palettes[4] = {
+    (unsigned int)(g_backdrop_1_tex_1 + 640 * 240), (unsigned int)(g_backdrop_2_tex_1 + 640 * 240),
+    (unsigned int)(g_backdrop_3_tex_1 + 640 * 240), (unsigned int)(g_backdrop_4_tex_1 + 640 * 240),
 };
 
-StageModel *s_stage_main_models[6] = {
-    s_stage_main_siro_0_1_models,
-    s_stage_main_douchu_models,
-    s_stage_main_machi_models,
-    s_stage_main_shop_models,
-    s_stage_main_siro_2_models,
-    s_stage_main_siro_3_4_models,
+static StageModel *models[6] = {
+    castle_0_1_models,
+    road_models,
+    town_models,
+    shop_models,
+    castle_2_models,
+    castle_3_4_models,
 };
 
-StageExtraModel *s_stage_main_extra_models[6] = {
-    s_stage_main_siro_0_1_extra_models,
-    s_stage_main_douchu_extra_models,
-    s_stage_main_machi_extra_models,
-    s_stage_main_shop_extra_models,
-    s_stage_main_siro_2_extra_models,
-    s_stage_main_siro_3_4_extra_models,
+static StageExtraModel *extra_models[6] = {
+    castle_0_1_extra_models,
+    road_extra_models,
+    town_extra_models,
+    shop_extra_models,
+    castle_2_extra_models,
+    castle_3_4_extra_models,
 };
 
-unsigned short (*s_stage_main_files[6])[4] = {
-    s_stage_main_siro_0_1_files,
-    s_stage_main_douchu_files,
-    s_stage_main_machi_files,
-    s_stage_main_shop_files,
-    s_stage_main_siro_2_files,
-    s_stage_main_siro_3_4_files,
+static unsigned short (*files[6])[4] = {
+    castle_0_1_files,
+    road_files,
+    town_files,
+    shop_files,
+    castle_2_files,
+    castle_3_4_files,
 };
 
-ColPlane **s_stage_main_planes[6] = {
-    s_stage_main_siro_0_1_planes,
-    s_stage_main_douchu_planes,
-    s_stage_main_machi_planes,
-    s_stage_main_shop_planes,
-    s_stage_main_siro_2_planes,
-    s_stage_main_siro_3_4_planes,
+static ColPlane **planes[6] = {
+    castle_0_1_planes,
+    road_planes,
+    town_planes,
+    shop_planes,
+    castle_2_planes,
+    castle_3_4_planes,
 };
 
-ColNode **s_stage_main_trees[6] = {
-    s_stage_main_siro_0_1_trees,
-    s_stage_main_douchu_trees,
-    s_stage_main_machi_trees,
-    s_stage_main_shop_trees,
-    s_stage_main_siro_2_trees,
-    s_stage_main_siro_3_4_trees,
+static ColNode **trees[6] = {
+    castle_0_1_trees,
+    road_trees,
+    town_trees,
+    shop_trees,
+    castle_2_trees,
+    castle_3_4_trees,
 };
 
-unsigned short *s_stage_main_songs[6] = {
-    s_stage_main_siro_0_1_songs,
-    s_stage_main_douchu_songs,
-    s_stage_main_machi_songs,
-    s_stage_main_shop_songs,
-    s_stage_main_siro_2_songs,
-    s_stage_main_siro_3_4_songs,
+static unsigned short *bgms[6] = {
+    castle_0_1_bgms,
+    road_bgms,
+    town_bgms,
+    shop_bgms,
+    castle_2_bgms,
+    castle_3_4_bgms,
 };
 
-StageBackdrops g_stage_main_backdrops[6] = {
-    { s_stage_main_siro_0_1_backdrops },
-    { s_stage_main_douchu_backdrops },
-    { s_stage_main_machi_backdrops },
-    { s_stage_main_siro_0_1_backdrops },
-    { s_stage_main_siro_2_backdrops },
-    { s_stage_main_siro_3_4_backdrops },
+unsigned short *g_backdrops[6] = {
+    castle_0_1_backdrops,
+    road_backdrops,
+    town_backdrops,
+    castle_0_1_backdrops,
+    castle_2_backdrops,
+    castle_3_4_backdrops,
 };
 
-AnimeCamera g_stage_main_camera = {
+AnimeCam g_stage_main_cam = {
     { 650.0f, 15.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -1331,12 +1313,12 @@ AnimeCamera g_stage_main_camera = {
     0,
 };
 
-AnimeLight s_stage_main_unused_light = { { 0x50, 0x0, 0x50 }, { 0xFF, 0xFF, 0xFF } };
+static AnimeLight unused_light = { { 0x50, 0x0, 0x50 }, { 0xFF, 0xFF, 0xFF } };
 
 AnimeLight g_stage_main_light = { { 0x50, 0x0, 0x50 }, { 0xFF, 0xFF, 0xFF } };
 
 // <<<<< bss >>>>>
-Controller s_stage_main_start_pad;
+static Controller start_pad;
 
 // clang-format on
 
@@ -1345,132 +1327,151 @@ void stage_main_init_step_1(Task *task, Obj *obj)
     g_sys_real.disable_graphics_tasks = 1;
     g_sys_real.pause_disabled = 1;
     g_sys_real.retraces_per_game_step = 1;
-    g_sys_real.intended_stage_id = g_sys_real.next_stage_id;
+    g_sys_real.stage_no = g_sys_real.next_stage_no;
+
     stage_main_clear_tasks();
     g_sys_real.stage_change_flags = 0;
     g_sys_real.trigger_id = 0;
     g_sys_real.task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
     g_sys_real.paused = 0;
-    g_sys_real.player_input_locked = 0;
+    g_sys_real.pl_input_locked = 0;
     g_sys_real.load_files_function = NULL;
     g_sys_real.prev_bgm = 0;
+
     stage_main_set_stage();
-    func_80038BC8(1);
+    SdSet2(SD_ALL_OFF);
     stage_main_set_bgm();
+
     PRINTF(("BGM_DATA   %d\n", g_sys_real.bgm));
-    func_80034AB8(task, NULL, 70);
-    func_8003521C(stage_main_init_step_2);
+    tsk_create_net_solid(task, NULL, 70);
+    tsk_chg(stage_main_init_step_2);
 }
 
 void stage_main_init_step_2(Task *task, Obj *obj)
 {
-    func_80004240();
+    string_clear_all();
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     pl_change_init_memory();
+
 #ifdef JAPAN_0
     anime_set_default_ambient(0, 0, 0);
 #else
     anime_set_default_ambient(0x30, 0x30, 0x30);
 #endif
-    stage_main_pause_root();
-    g_sys_real.script_task = func_80034DD8(func_8003D01C, 0);
-    stage_main_clear_camera();
-    s_stage_main_start_pad = g_sys_real.controller[0];
-    g_sys_real.prev_stage_group = STAGE_GROUP_SIRO;
-    g_sys_real.prev_stage_id = 0;
-    g_sys_real.prev_stage_group_index = 0;
-    g_sys_real.unk_3ae00 = 0;
+
+    stage_main_create_menu_root();
+    g_sys_real.script_task = tsk_create_last(scenario_task_init, 0);
+    stage_main_clear_cam_areas();
+    start_pad = g_sys_real.controller[0];
+
+    g_sys_real.prev_stage_group = STAGE_GROUP_CASTLE;
+    g_sys_real.prev_stage_no = 0;
+    g_sys_real.prev_stage_nai_no = 0;
+    g_sys_real.exit_trigger = 0;
+
     pl_init_clear_globals();
-    pl_init_load_wave_list();
-    stage_main_files_in_use();
+    pl_init_load_file_list();
+    stage_main_find_file_base();
     stage_main_load_files(0);
-    func_8020D6BC_5C8B8C();
+    ene_main_load_files();
     g_sys_real.unk_3b054 = 0x80;
-    g_sys_real.stage_lighting_task =
-        func_80035854(stage_sub_light_init, (unsigned int)&g_stage_main_light + ANIME_KIND_LIGHT,
-                      D_8006D920, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
-    if (s_stage_main_files[g_sys_real.current_stage_group]
-                               [g_sys_real.current_stage_group_index][3]) {
-        g_sys_real.skybox_manager_task = func_80034DD8(stage_main_backdrop_init, 0);
+    g_sys_real.stage_lighting_task = tsk_create_model_last(
+        stage_setup_light_init, (unsigned int)&g_stage_main_light + ANIME_KIND_LIGHT,
+        g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+
+    if (files[g_sys_real.table_stage_group][g_sys_real.table_stage_nai_no][3]) {
+        g_sys_real.skybox_mgr_task = tsk_create_last(stage_main_backdrop_init, 0);
     }
-    stage_main_set_mesh();
-    g_sys_real.stage_graphics_task = func_80034E68(stage_main_model_task, 0);
-    g_sys_real.hud_graphics_task = func_80034DD8(hud_create, 0);
-    func_80218E04_5D42D4();
-    g_sys_real.dummy_task = D_8015CC30.collision_root = func_80034DD8(func_80213C50_5CF120, 0);
-    g_pl_init_task_view[0] = func_80034DD8(pl_main_starter_init, 0);
-    g_sys_real.player_manager_task = g_pl_init_task_view[0];
-    g_sys_real.player_exists = 1;
+
+    stage_main_set_vram();
+    g_sys_real.stage_graphics_task = tsk_create_solid_last(stage_main_model_init, 0);
+    g_sys_real.gauge_task = tsk_create_last(gauge_init, 0);
+    ene_util_clear_mgr();
+    g_sys_real.dummy_task = g_ene_mgr.col_root = tsk_create_last(ene_common_parent_idle, 0);
+    g_pl_tasks[0] = tsk_create_last(pl_main_starter_init, 0);
+    g_sys_real.pl_mgr_task = g_pl_tasks[0];
+    g_sys_real.pl_exists = 1;
     PRINTF(("v_Test_3d_init: req Enemy_Main_tsk a\n"));
-    g_sys_real.actor_manager_task = func_80034DD8(func_8020D724_5C8BF4, 0);
-    func_800369B4(task);
+    g_sys_real.actor_mgr_task = tsk_create_last(Enemy_main, 0);
+
+    fade_create_black(task);
     osViBlack(1);
     g_sys_real.task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
-    func_8003521C(stage_main_init_step_3);
+    tsk_chg(stage_main_init_step_3);
 }
 
 void stage_main_init_step_3(Task *task, Obj *obj)
 {
-    stage_sub_clear_pad();
+    stage_setup_clear_pad();
     PRINTF(("DOUCHU INIT 3 \n"));
-    if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.demo_mode != 0) {
+
+    if (g_sys_real.demo_file != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
         stage_main_clear_frames();
-        func_80006298();
+        demo_load_keys();
     }
-    if ((g_sys_real.controller[1].button_held_down & A_BUTTON) || g_sys_real.demo_wave == 0xFFFF) {
-        func_80004910();
-        D_801671BC = 1;
+
+    if ((g_sys_real.controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_file == 0xFFFF) {
+        joypad_clear_demo_keys();
+        g_demo_rec = 1;
         stage_main_clear_frames();
     }
-    func_8003521C(stage_main_start_stage);
+
+    tsk_chg(stage_main_start_stage);
 }
 
 void stage_main_start_stage(Task *task, Obj *obj)
 {
-    stage_sub_clear_pad();
-    if (g_sys_real.intended_stage_group == STAGE_GROUP_SHOP) {
-        g_pl_init_camera_object->hidden &= ~1;
+    stage_setup_clear_pad();
+
+    if (g_sys_real.stage_group == STAGE_GROUP_SHOP) {
+        g_cam_obj->hidden &= ~1;
     }
-    stage_main_push_place();
-    stage_main_init_camera(0);
+
+    stage_main_place_pl();
+    DOUCHU_CAMERA_INIT(0);
     stage_main_play_bgm(g_sys_real.bgm, g_sys->prev_bgm);
     stage_main_clear_flags();
     g_sys_real.no_enter_walk = 0;
+
     if (g_sys_real.enter_voice_pending) {
-        pl_se_play_voice(g_pl_init_player, 12);
+        pl_se_play_voice(g_pl_1, 12);
     }
+
     g_sys_real.enter_voice_pending = 0;
-    func_8003521C(stage_main_wait_start);
+    tsk_chg(stage_main_wait_start);
 }
 
 void stage_main_wait_start(Task *task, Obj *obj)
 {
-    stage_sub_clear_pad();
-    func_8003524C(stage_main_run);
+    stage_setup_clear_pad();
+    tsk_call(stage_main_run);
+
     g_sys_real.wait_frames--;
     if (g_sys_real.wait_frames == 0) {
-        g_sys_real.unk_cf8b0 = pl_interact_in_mermaid_or_faint_state(g_pl_init_player);
-        func_8003521C(stage_main_walk_in);
+        g_sys_real.started_mermaid_or_faint = pl_interact_is_in_mermaid_or_faint_state(g_pl_1);
+        tsk_chg(stage_main_walk_in);
     }
 }
 
 void stage_main_walk_in(Task *task, Obj *obj)
 {
-    if (g_sys_real.no_enter_walk == 0 && !pl_interact_in_mermaid_or_faint_state(g_pl_init_player)) {
-        g_pl_init_player->Pcontrol->forced_move = 1;
-        g_pl_init_player->Pcontrol->forced_angle = g_pl_init_player->Pangle;
-        g_pl_init_player->Pcontrol->swim_yaw = g_pl_init_player->Pangle << 6;
-        g_sys_real.player_controller[0].stick_magnitude = 0.5f;
-        g_pl_init_player->Pcontrol->forced_speed = 0.5f;
+    if (g_sys_real.no_enter_walk == 0 && !pl_interact_is_in_mermaid_or_faint_state(g_pl_1)) {
+        g_pl_1->Pcontrol->forced_move = 1;
+        g_pl_1->Pcontrol->forced_angle = g_pl_1->Pangle;
+        g_pl_1->Pcontrol->swim_yaw = g_pl_1->Pangle << 6;
+        g_sys_real.pl_controller[0].stick_magnitude = 0.5f;
+        g_pl_1->Pcontrol->forced_speed = 0.5f;
     } else {
-        stage_sub_clear_pad();
+        stage_setup_clear_pad();
     }
-    func_8003524C(stage_main_run);
-    if (!func_80036860(task, 0x20)) {
-        g_pl_init_player->Pcontrol->forced_move = 0;
+
+    tsk_call(stage_main_run);
+
+    if (!fade_in_by(task, 0x20)) {
+        g_pl_1->Pcontrol->forced_move = 0;
         g_sys_real.no_enter_walk = 0;
         g_sys_real.pause_disabled = 0;
-        func_8003521C(stage_main_run);
+        tsk_chg(stage_main_run);
     }
 }
 
@@ -1478,314 +1479,345 @@ void stage_main_run(Task *task, Obj *obj)
 {
     Task *camera;
     ObjSolid *cam_obj;
-    AnimeCamera *key;
+    AnimeCam *key;
 
-    stage_main_update_camera_region();
+    stage_main_update_cam_area();
     g_sys->trigger_id = 0;
+
     if (g_sys->paused != 0) {
         return;
     }
-    func_8021A4DC_5D59AC();
-    if (g_pl_init_task_view[0] != NULL) {
-        func_80033024(D_8015CC30.parents[8], D_8015CC30.parents[4]);
-        func_80033024(D_8015CC30.parents[8], g_pl_init_task_view[0]);
-        func_80033024(D_8015CC30.parents[8], D_8015CC30.parents[2]);
-        func_80033024(D_8015CC30.parents[8], D_8015CC30.parents[6]);
-        func_80033024(D_8015CC30.parents[8], D_8015CC30.parents[8]);
-        func_80033024(D_8015CC30.parents[5], g_pl_init_task_view[0]);
-        func_80033024(D_8015CC30.parents[7], g_pl_init_task_view[0]);
-        func_80033024(g_pl_init_task_view[0], D_8015CC30.parents[4]);
-        func_80033024(g_pl_init_task_view[0], D_8015CC30.parents[6]);
-        func_80033024(g_pl_init_task_view[0], D_8015CC30.parents[2]);
-        func_80033024(g_pl_init_task_view[0], D_8015CC30.parents[8]);
+
+    ene_util_nop_5();
+
+    if (g_pl_tasks[0] != NULL) {
+        solid_atari_check_hits(g_ene_mgr.attack_root, g_ene_mgr.target_root);
+        solid_atari_check_hits(g_ene_mgr.attack_root, g_pl_tasks[0]);
+        solid_atari_check_hits(g_ene_mgr.attack_root, g_ene_mgr.breakable_root);
+        solid_atari_check_hits(g_ene_mgr.attack_root, g_ene_mgr.enemy_root);
+        solid_atari_check_hits(g_ene_mgr.attack_root, g_ene_mgr.attack_root);
+        solid_atari_check_hits(g_ene_mgr.touch_root, g_pl_tasks[0]);
+        solid_atari_check_hits(g_ene_mgr.ride_root, g_pl_tasks[0]);
+        solid_atari_check_hits(g_pl_tasks[0], g_ene_mgr.target_root);
+        solid_atari_check_hits(g_pl_tasks[0], g_ene_mgr.enemy_root);
+        solid_atari_check_hits(g_pl_tasks[0], g_ene_mgr.breakable_root);
+        solid_atari_check_hits(g_pl_tasks[0], g_ene_mgr.attack_root);
     }
-    if (g_sys_real.camera_type != CAMERA_MODE_KOTEI
-        && g_pl_init_player_head->ty < g_sys_real.kill_plane_y + 200) {
-        camera = cam_main_get_camera(g_pl_init_player);
+
+    if (g_sys_real.cam_type != CAM_MODE_FIXED && g_pl_1_sld->ty < g_sys_real.kill_plane_y + 200) {
+        camera = cam_main_get_cam(g_pl_1);
         cam_obj = (ObjSolid *)camera->obj_head;
-        key = (AnimeCamera *)(cam_obj->AModel & ANIME_REF_MASK);
-        g_sys_real.camera_type = CAMERA_MODE_KOTEI;
-        g_sys_real.camera_rail_x = key->eye.x;
-        g_sys_real.camera_rail_y = key->eye.y;
-        g_sys_real.camera_rail_z = key->eye.z;
-        PRINTF(("CAMERA DEF   %d,%d,%d \n", g_sys_real.camera_rail_x, g_sys_real.camera_rail_y,
-                g_sys_real.camera_rail_z));
+        key = (AnimeCam *)(cam_obj->AModel & ANIME_REF_MASK);
+
+        g_sys_real.cam_type = CAM_MODE_FIXED;
+        g_sys_real.cam_rail_x = key->eye.x;
+        g_sys_real.cam_rail_y = key->eye.y;
+        g_sys_real.cam_rail_z = key->eye.z;
+        PRINTF(("CAMERA DEF   %d,%d,%d \n", g_sys_real.cam_rail_x, g_sys_real.cam_rail_y,
+                g_sys_real.cam_rail_z));
         PRINTF(("CAMERA AREA1 %d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d \n"));
         PRINTF(("DOUCHU_CAMERA_IN %d,%d,%d,%d,%04x\n"));
     }
-    if (g_pl_init_player_head->ty < g_sys_real.kill_plane_y) {
-        pl_se_play_voice(g_pl_init_player, 0x18);
-        stage_sub_request_exit();
+
+    if (g_pl_1_sld->ty < g_sys_real.kill_plane_y) {
+        pl_se_play_voice(g_pl_1, 0x18);
+        stage_setup_hurt_pl();
     }
-    if (g_sys_real.player_dead) {
-        stage_sub_lock_input();
+
+    if (g_sys_real.pl_dead) {
+        stage_setup_lock_input();
         g_sys->prev_bgm = 0;
         g_sys->bgm = 0;
-        func_8003521C(stage_main_kirikae_start);
+        tsk_chg(stage_main_change_start);
     }
-    stage_sub_find_siro_place();
+
+    stage_setup_update_floor();
+
 #ifdef JAPAN_0
-    if (g_sys->stage_change_flags && !g_sys->player_dead) {
+    if (g_sys->stage_change_flags && !g_sys->pl_dead) {
 #else
-    if (g_sys_real.stage_change_flags && !g_sys_real.player_dead) {
+    if (g_sys_real.stage_change_flags && !g_sys_real.pl_dead) {
 #endif
-        stage_sub_lock_input();
-        D_8015CC30.flags |= 1;
-        func_8003521C(stage_main_kirikae_start);
+
+        stage_setup_lock_input();
+        g_ene_mgr.flags |= ENE_MGR_STOPPED;
+        tsk_chg(stage_main_change_start);
     }
 }
 
-void stage_main_kirikae_start(Task *task, Obj *obj)
+void stage_main_change_start(Task *task, Obj *obj)
 {
     unsigned short stage;
 
     g_sys_real.pause_disabled = 1;
-    func_800369F0(task);
-    stage = g_sys->next_stage_id;
+    fade_create_clear(task);
+
+    stage = g_sys->next_stage_no;
     if (stage < 0x23A || stage >= 0x23C) {
-        stage_main_entry_sounds();
+        stage_main_fade_out_sounds();
     }
-    func_8003521C(stage_main_kirikae_fade);
+
+    tsk_chg(stage_main_change_fade);
 }
 
-void stage_main_kirikae_fade(Task *task, Obj *obj)
+void stage_main_change_fade(Task *task, Obj *obj)
 {
-    if (!func_80036928(task, 0x20)) {
+    if (!fade_out_by(task, 0x20)) {
         g_sys->task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW
-                                    | TASK_STATUS_FIELD_UPDATE | TASK_STATUS_FIELD_DRAW;
+                                    | TASK_STATUS_GAME_UPDATE | TASK_STATUS_GAME_DRAW;
         g_sys->wait_frames = 4;
         g_sys_real.disable_graphics_tasks = 1;
+
         if (g_sys->stage_change_flags & STAGE_CHANGE_WARP) {
-            g_sys_real.next_entry.x = g_pl_init_player_head->tx;
-            g_sys_real.next_entry.y = g_pl_init_player_head->ty;
-            g_sys_real.next_entry.z = g_pl_init_player_head->tz;
-            g_sys_real.next_entry.facing = g_pl_init_player->Pangle;
-            func_8003521C(stage_main_exit_to_mode_12);
+            g_sys_real.next_pos.x = g_pl_1_sld->tx;
+            g_sys_real.next_pos.y = g_pl_1_sld->ty;
+            g_sys_real.next_pos.z = g_pl_1_sld->tz;
+            g_sys_real.next_pos.direction = g_pl_1->Pangle;
+            tsk_chg(stage_main_exit_to_start_next);
         } else {
             g_sys_real.retraces_per_game_step = 1;
-            func_8003521C(stage_main_kirikae_clear);
+            tsk_chg(stage_main_change_clear);
         }
     }
 }
 
-void stage_main_kirikae_clear(Task *task, Obj *obj)
+void stage_main_change_clear(Task *task, Obj *obj)
 {
-    if (D_800548D8) {
+    if (g_gfx_busy) {
         return;
     }
-    func_8003D428();
-    atk_main_end_all(g_pl_init_player, 0);
-    func_800148C0(g_sys->memory_blocks, D_802F7000, 0xA000);
-    func_80034EF8(g_sys->stage_graphics_task);
-    if (g_sys->skybox_manager_task != NULL) {
-        func_80034EF8(g_sys->skybox_manager_task);
+
+    scenario_stop();
+    atk_main_end_all(g_pl_1, 0);
+    amem_init(g_sys->memory_blocks, g_amem_heap, 0xA000);
+    tsk_kill_with_children(g_sys->stage_graphics_task);
+
+    if (g_sys->skybox_mgr_task != NULL) {
+        tsk_kill_with_children(g_sys->skybox_mgr_task);
     }
-    func_80034EF8(g_sys->dummy_task);
-    func_80034EF8(g_sys->actor_manager_task);
-    func_80034EF8(g_sys->script_task);
-    func_80004240();
-    func_8000B880();
-    func_8000B8A4(D_800627F0);
-    if (g_sys_real.player_dead) {
-        switch (func_8000B4DC()) {
+
+    tsk_kill_with_children(g_sys->dummy_task);
+    tsk_kill_with_children(g_sys->actor_mgr_task);
+    tsk_kill_with_children(g_sys->script_task);
+    string_clear_all();
+    window_init();
+    window_set_styles(g_window_styles);
+
+    if (g_sys_real.pl_dead) {
+        switch (stage_pl_died()) {
             case 0:
                 PRINTF(("REST_NAI\n"));
-                func_80003728(GAME_STEP_GAME_OVER);
+                game_step_set(GAME_STEP_GAME_OVER);
                 break;
+
             case 1:
             case 2:
-                g_sys->next_stage_id = g_sys->intended_stage_id;
-                g_sys->next_entry.camera_yaw_step = g_sys->entry.camera_yaw_step;
-                g_sys->next_entry.x = g_sys->entry.x;
-                g_sys->next_entry.y = g_sys->entry.y;
-                g_sys->next_entry.z = g_sys->entry.z;
-                g_sys->next_entry.facing = g_sys->entry.facing;
-                PRINTF(("CONT POS %d,%d,%d,%04x \n", g_sys->next_entry.x, g_sys->next_entry.y,
-                        g_sys->next_entry.z, g_sys->next_entry.facing));
-                func_8003521C(stage_main_kirikae_stage);
+                g_sys->next_stage_no = g_sys->stage_no;
+                g_sys->next_pos.cam_yaw_step = g_sys->cont_pos.cam_yaw_step;
+                g_sys->next_pos.x = g_sys->cont_pos.x;
+                g_sys->next_pos.y = g_sys->cont_pos.y;
+                g_sys->next_pos.z = g_sys->cont_pos.z;
+                g_sys->next_pos.direction = g_sys->cont_pos.direction;
+                PRINTF(("CONT POS %d,%d,%d,%04x \n", g_sys->next_pos.x, g_sys->next_pos.y,
+                        g_sys->next_pos.z, g_sys->next_pos.direction));
+                tsk_chg(stage_main_change_stage);
                 break;
         }
     } else {
-        func_8003521C(stage_main_kirikae_stage);
+        tsk_chg(stage_main_change_stage);
     }
 }
 
-void stage_main_kirikae_stage(Task *task, Obj *obj)
+void stage_main_change_stage(Task *task, Obj *obj)
 {
-    func_800369B4(task);
-    g_sys->prev_stage_group = g_sys->intended_stage_group;
-    g_sys->prev_stage_id = g_sys->intended_stage_id;
-    g_sys->prev_stage_group_index = g_sys->intended_stage_group_index;
-    stage_main_clear_camera();
-    g_sys->intended_stage_id = g_sys->next_stage_id;
+    fade_create_black(task);
+    g_sys->prev_stage_group = g_sys->stage_group;
+    g_sys->prev_stage_no = g_sys->stage_no;
+    g_sys->prev_stage_nai_no = g_sys->stage_nai_no;
+    stage_main_clear_cam_areas();
+    g_sys->stage_no = g_sys->next_stage_no;
     stage_main_set_stage();
-    if (g_sys->stage_exit_sound_count && !g_sys_real.demo_mode) {
+
+    if (g_sys->stage_exit_sd_count && !g_sys_real.demo_mode) {
         stage_main_load_files(0);
-        func_8003521C(stage_main_kirikae_load);
+        tsk_chg(stage_main_change_load);
     } else if (stage_main_load_files(1)) {
-        func_8003521C(stage_main_kirikae_load);
+        tsk_chg(stage_main_change_load);
     } else {
-        func_8003521C(stage_main_kirikae_files);
+        tsk_chg(KIRIKAE4);
     }
 }
 
-void stage_main_kirikae_files(Task *task, Obj *obj)
+void KIRIKAE4(Task *task, Obj *obj)
 {
-    if (func_80013C70(g_sys->stage_wave_list)) {
+    if (wave_uty_load_step(g_sys->stage_file_list)) {
         PRINTF(("KIRIKAE4_end\n"));
-        func_8003521C(stage_main_kirikae_load);
+        tsk_chg(stage_main_change_load);
         PRINTF(("KIRIKAE5\n"));
     }
 }
 
-void stage_main_kirikae_load(Task *task, Obj *obj)
+void stage_main_change_load(Task *task, Obj *obj)
 {
-    if (g_sys->player_dead || func_8020D670_5C8B40()) {
+    if (g_sys->pl_dead || ene_main_files_changed()) {
         PRINTF(("ENEMY_WAVE_TRANS_CHK \n"));
-        func_800139A4(g_sys->stage_wave_end);
+        wave_uty_clear_from(g_sys->stage_file_end);
         PRINTF(("ENEMY_WAVE_TRANS \n"));
-        func_8020D6BC_5C8B8C();
+        ene_main_load_files();
     }
-    g_sys->skybox_manager_task = NULL;
-    if (s_stage_main_files[g_sys->current_stage_group][g_sys->current_stage_group_index][3]) {
-        g_sys->skybox_manager_task = func_80034DD8(stage_main_backdrop_init, 0);
+
+    g_sys->skybox_mgr_task = NULL;
+
+    if (files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3]) {
+        g_sys->skybox_mgr_task = tsk_create_last(stage_main_backdrop_init, 0);
     }
-    stage_main_set_mesh();
-    func_80218E04_5D42D4();
-    g_sys->dummy_task = D_8015CC30.collision_root = func_80034B24(func_80213C50_5CF120, 0);
-    g_sys->stage_graphics_task = func_80034C84(stage_main_model_task, 0);
+
+    stage_main_set_vram();
+    ene_util_clear_mgr();
+    g_sys->dummy_task = g_ene_mgr.col_root = tsk_create(ene_common_parent_idle, 0);
+    g_sys->stage_graphics_task = tsk_create_solid(stage_main_model_init, 0);
     PRINTF(("v_Test_3d_init: req Enemy_Main_tsk a\n"));
-    g_sys->actor_manager_task = func_80034DD8(func_8020D724_5C8BF4, 0);
-    g_sys->script_task = func_80034B24(func_8003D01C, 0);
+    g_sys->actor_mgr_task = tsk_create_last(Enemy_main, 0);
+    g_sys->script_task = tsk_create(scenario_task_init, 0);
     g_sys->stage_lighting_task->status &= ~TASK_STATUS_SUSPEND_UPDATE;
     g_sys->stage_lighting_task->status &= ~TASK_STATUS_SUSPEND_DRAW;
-    if (g_sys->intended_stage_group == STAGE_GROUP_SHOP) {
-        g_sys->stage_change_flags |= STAGE_CHANGE_HIDE_CAMERA;
+
+    if (g_sys->stage_group == STAGE_GROUP_SHOP) {
+        g_sys->stage_change_flags |= STAGE_CHANGE_HIDE_CAM;
     }
-    g_pl_init_task_view[0]->status &= ~(TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW);
-    g_pl_init_camera_object->hidden &= ~1;
-    if (g_sys->stage_change_flags & STAGE_CHANGE_SUSPEND_PLAYER) {
-        g_pl_init_task_view[0]->status |= TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
+
+    g_pl_tasks[0]->status &= ~(TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW);
+    g_cam_obj->hidden &= ~1;
+
+    if (g_sys->stage_change_flags & STAGE_CHANGE_SUSPEND_PL) {
+        g_pl_tasks[0]->status |= TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
     }
-    if (g_sys->stage_change_flags & STAGE_CHANGE_HIDE_CAMERA) {
-        g_pl_init_camera_object->hidden |= 1;
+    if (g_sys->stage_change_flags & STAGE_CHANGE_HIDE_CAM) {
+        g_cam_obj->hidden |= 1;
     }
-    if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.demo_mode != 0) {
+
+    if (g_sys_real.demo_file != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
         stage_main_clear_frames();
-        func_80006298();
+        demo_load_keys();
     }
-    if ((g_sys->controller[1].button_held_down & A_BUTTON) || g_sys_real.demo_wave == 0xFFFF) {
+
+    if ((g_sys->controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_file == 0xFFFF) {
         stage_main_clear_frames();
-        func_80004910();
-        D_801671BC = 1;
+        joypad_clear_demo_keys();
+        g_demo_rec = 1;
     }
+
     g_sys_real.wait_frames = 4;
-    func_8003521C(stage_main_kirikae_wait);
+    tsk_chg(stage_main_change_wait);
 }
 
-void stage_main_kirikae_wait(Task *task, Obj *obj)
+void stage_main_change_wait(Task *task, Obj *obj)
 {
     g_sys->wait_frames--;
     if (g_sys->wait_frames == 0) {
-        func_8003521C(stage_main_kirikae_end);
+        tsk_chg(stage_main_change_end);
     }
 }
 
-void stage_main_kirikae_end(Task *task, Obj *obj)
+void stage_main_change_end(Task *task, Obj *obj)
 {
-    stage_main_push_place();
-    PRINTF(("POS  C  %d \n", g_sys->entry.camera_yaw_step));
-    PRINTF(("POS  X  %d \n", g_sys->entry.x));
-    PRINTF(("POS  Y  %d \n", g_sys->entry.y));
-    PRINTF(("POS  Z  %d \n", g_sys->entry.z));
-    PRINTF(("POS  RY %08x \n", g_sys->entry.facing));
-    PRINTF(("POS1 X %d \n", g_sys->prev_entry.x));
-    PRINTF(("POS1 Y %d \n", g_sys->prev_entry.y));
-    PRINTF(("POS1 Z %d \n", g_sys->prev_entry.z));
-    if (g_sys_real.player_dead && g_sys_real.enter_voice_pending) {
-        pl_interact_magic_start(g_pl_init_player);
+    stage_main_place_pl();
+    PRINTF(("POS  C  %d \n", g_sys->cont_pos.cam_yaw_step));
+    PRINTF(("POS  X  %d \n", g_sys->cont_pos.x));
+    PRINTF(("POS  Y  %d \n", g_sys->cont_pos.y));
+    PRINTF(("POS  Z  %d \n", g_sys->cont_pos.z));
+    PRINTF(("POS  RY %08x \n", g_sys->cont_pos.direction));
+    PRINTF(("POS1 X %d \n", g_sys->prev_pos.x));
+    PRINTF(("POS1 Y %d \n", g_sys->prev_pos.y));
+    PRINTF(("POS1 Z %d \n", g_sys->prev_pos.z));
+
+    if (g_sys_real.pl_dead && g_sys_real.enter_voice_pending) {
+        pl_interact_magic_start(g_pl_1);
     }
-    stage_main_init_camera(0);
-    stage_sub_clear_pad();
-    g_sys_real.player_input_locked = 0;
+
+    DOUCHU_CAMERA_INIT(0);
+    stage_setup_clear_pad();
+    g_sys_real.pl_input_locked = 0;
     g_sys_real.task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
     stage_main_set_bgm();
     PRINTF(("BGM_DATA_K %d,%d\n", g_sys_real.bgm, g_sys_real.prev_bgm));
-    if (g_sys_real.player_dead) {
+
+    if (g_sys_real.pl_dead) {
         PRINTF(("SD ALL OFF \n"));
-        func_80038BC8(1);
+        SdSet2(SD_ALL_OFF);
         PRINTF(("BBBBBBBBBBBB BGM ON \n"));
         stage_main_play_bgm(g_sys_real.bgm, g_sys_real.prev_bgm);
     } else if (g_sys->prev_bgm != g_sys->bgm) {
         stage_main_play_bgm(g_sys_real.bgm, g_sys_real.prev_bgm);
     }
-    if (g_sys_real.player_dead) {
-        pl_se_play_voice(g_pl_init_player, 12);
+
+    if (g_sys_real.pl_dead) {
+        pl_se_play_voice(g_pl_1, 12);
     }
+
     stage_main_clear_flags();
-    func_80037B10(0);
-    func_8003521C(stage_main_wait_start);
+    vpak_init(0);
+    tsk_chg(stage_main_wait_start);
 }
 
-void stage_main_exit_to_mode_12(Task *task, Obj *obj)
+void stage_main_exit_to_start_next(Task *task, Obj *obj)
 {
     g_sys_real.pause_disabled = 1;
-    func_80003728(GAME_STEP_WARP_NEXT);
+    game_step_set(GAME_STEP_START_NEXT);
 }
 
-void stage_main_model_task(Task *task, ObjSolid *obj)
+void stage_main_model_init(Task *task, ObjSolid *obj)
 {
-    stage_main_model(task, obj);
-    func_8003521C(stage_main_nop_task);
+    stage_main_set_model(task, obj);
+    tsk_chg(stage_main_model_idle);
 }
 
-void stage_main_nop_task(Task *task, Obj *obj) {}
+void stage_main_model_idle(Task *task, Obj *obj) {}
 
 void stage_main_backdrop_init(Task *task, Obj *obj)
 {
     unsigned short backdrop;
     unsigned int texels_offset;
-    unsigned int palette_offset;
+    unsigned int pal_offset;
     unsigned int texels;
     unsigned int palette;
     ObjGbg *image;
 
-    backdrop =
-        g_stage_main_backdrops[g_sys->current_stage_group].ids[g_sys->current_stage_group_index];
+    backdrop = g_backdrops[g_sys->table_stage_group][g_sys->table_stage_nai_no];
     backdrop--;
-    texels_offset = s_stage_main_backdrop_texels[backdrop];
-    palette_offset = s_stage_main_backdrop_palettes[backdrop];
+    texels_offset = backdrop_texels[backdrop];
+    pal_offset = backdrop_palettes[backdrop];
 
-    texels = func_800141C4(s_stage_main_files[g_sys->current_stage_group]
-                                                  [g_sys->current_stage_group_index][3])
-           + texels_offset - 0x0A000000;
-    palette = func_800141C4(s_stage_main_files[g_sys->current_stage_group]
-                                                   [g_sys->current_stage_group_index][3])
-            + palette_offset - 0x0A000000;
-    if (func_80035DFC(task, 5, 1) == NULL) {
-        func_80035044(task);
+    texels = wave_uty_get_addr(files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
+           + texels_offset - FILE_SEGMENT_INDEX_ADDR(2);
+    palette = wave_uty_get_addr(files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
+            + pal_offset - FILE_SEGMENT_INDEX_ADDR(2);
+
+    if (obj_alloc_front(task, 5, 1) == NULL) {
+        tsk_kill(task);
         return;
     }
+
     image = (ObjGbg *)task->obj_head;
-    image->texture_data = (unsigned char *)texels;
-    image->palette_data = (unsigned char *)palette;
+    image->tex_data = (unsigned char *)texels;
+    image->pal_data = (unsigned char *)palette;
     image->w = 319.0f;
     image->min_x = 0;
     image->min_y = 16;
     image->max_x = 319;
     image->max_y = 224;
-    image->texture_width = 640;
-    image->texture_height = 240;
+    image->tex_width = 640;
+    image->tex_height = 240;
     image->flags = 0x2000 | 0x8 | 0x1;
     image->header.pri = 0;
     image->header.s_pri = 8;
     image->u = 0.0f;
     image->v = 0.0f;
     image->h = 239.0f;
-    func_8003521C(stage_main_backdrop_step);
+    tsk_chg(stage_main_backdrop_main);
 }
 
-void stage_main_backdrop_step(Task *task, ObjGbg *image)
+void stage_main_backdrop_main(Task *task, ObjGbg *image)
 {
     stage_main_backdrop_scroll(image, 640, 136);
 }
@@ -1796,33 +1828,35 @@ void stage_main_backdrop_scroll(ObjGbg *image, unsigned short width, unsigned sh
     float src[2];
     Vec3f dir;
     ObjSolid *obj;
-    AnimeCamera *key;
+    AnimeCam *key;
 
-    if (g_sys->player_exists == 1 && g_pl_init_player != NULL) {
-        camera = cam_main_get_camera(g_pl_init_player);
+    if (g_sys->pl_exists == 1 && g_pl_1 != NULL) {
+        camera = cam_main_get_cam(g_pl_1);
         obj = (ObjSolid *)camera->obj_head;
-        key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
+        key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
     } else {
         key = g_sys_real.skybox_fallback_view;
     }
+
     if (key != NULL) {
         dir.x = key->eye.x - key->at.x;
         dir.y = key->eye.y - key->at.y;
         dir.z = key->eye.z - key->at.z;
-        stage_sub_panorama_part(src, &dir, width, height);
+        stage_setup_get_backdrop_pos(src, &dir, width, height);
         image->u = src[0];
         image->v = src[1];
     }
 }
 
-void stage_main_files_in_use(void)
+void stage_main_find_file_base(void)
 {
     unsigned short i;
 
-    g_sys->stage_wave_base = 0;
+    g_sys->stage_file_base = 0;
+
     for (i = WAVE_DECODE_MAX - 1; i >= 0; i--) {
-        if (D_80167FC0[i].wave_no != 0) {
-            g_sys->stage_wave_base = i + 1;
+        if (WaveMem[i].file_id != 0) {
+            g_sys->stage_file_base = i + 1;
             return;
         }
     }
@@ -1839,128 +1873,127 @@ int stage_main_load_files(unsigned char poll)
     ids[2] = 0;
     ids[3] = 0;
     ids[4] = 0;
-    ids[0] = FILE_HUD_PIC;
+    ids[0] = FILE_HUD_UNI_TEX;
+
     n = 0;
     first = 10;
     count = 1;
-    if (s_stage_main_files[g_sys->current_stage_group][g_sys->current_stage_group_index][1]
-        != 0) {
-        ids[count++] = s_stage_main_files[g_sys->current_stage_group]
-                                              [g_sys->current_stage_group_index][1];
+
+    if (files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1] != 0) {
+        ids[count++] = files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
     }
-    if (s_stage_main_files[g_sys->current_stage_group][g_sys->current_stage_group_index][2]
-        != 0) {
-        ids[count++] = s_stage_main_files[g_sys->current_stage_group]
-                                              [g_sys->current_stage_group_index][2];
+    if (files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2] != 0) {
+        ids[count++] = files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
     }
-    if (s_stage_main_files[g_sys->current_stage_group][g_sys->current_stage_group_index][0]
-        != 0) {
-        ids[count++] = s_stage_main_files[g_sys->current_stage_group]
-                                              [g_sys->current_stage_group_index][0];
+    if (files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0] != 0) {
+        ids[count++] = files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
     }
-    if (s_stage_main_files[g_sys->current_stage_group][g_sys->current_stage_group_index][3]
-        != 0) {
-        ids[count++] = s_stage_main_files[g_sys->current_stage_group]
-                                              [g_sys->current_stage_group_index][3];
+    if (files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3] != 0) {
+        ids[count++] = files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
     }
-    if (ids[4] && D_80167FC0[g_sys->stage_wave_base + 4].wave_no != ids[4]) {
+    if (ids[4] && WaveMem[g_sys->stage_file_base + 4].file_id != ids[4]) {
         first = 4;
     }
-    if (ids[3] && D_80167FC0[g_sys->stage_wave_base + 3].wave_no != ids[3]) {
+    if (ids[3] && WaveMem[g_sys->stage_file_base + 3].file_id != ids[3]) {
         first = 3;
     }
-    if (D_80167FC0[g_sys->stage_wave_base + 2].wave_no != ids[2]) {
+    if (WaveMem[g_sys->stage_file_base + 2].file_id != ids[2]) {
         first = 2;
     }
-    if (D_80167FC0[g_sys->stage_wave_base + 1].wave_no != ids[1]) {
+    if (WaveMem[g_sys->stage_file_base + 1].file_id != ids[1]) {
         first = 1;
     }
-    if (D_80167FC0[g_sys->stage_wave_base + 0].wave_no != ids[0]) {
+    if (WaveMem[g_sys->stage_file_base + 0].file_id != ids[0]) {
         first = 0;
     }
     if (first != 10) {
-        func_800139A4(g_sys->stage_wave_base + first);
+        wave_uty_clear_from(g_sys->stage_file_base + first);
     }
+
     PRINTF(("TENNKAI %d %d\n", first, count));
+
     switch (first) {
         case 0:
-            g_sys->stage_wave_list[0] = FILE_HUD_PIC;
+            g_sys->stage_file_list[0] = FILE_HUD_UNI_TEX;
             n = 1;
+
         case 1:
-            g_sys->stage_wave_list[n] =
-                s_stage_main_files[g_sys->current_stage_group]
-                                       [g_sys->current_stage_group_index][1];
-            if (g_sys->stage_wave_list[n] != 0) {
+            g_sys->stage_file_list[n] =
+                files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
+            if (g_sys->stage_file_list[n] != 0) {
                 n++;
             }
+
         case 2:
-            g_sys->stage_wave_list[n] =
-                s_stage_main_files[g_sys->current_stage_group]
-                                       [g_sys->current_stage_group_index][2];
-            if (g_sys->stage_wave_list[n] != 0) {
+            g_sys->stage_file_list[n] =
+                files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
+            if (g_sys->stage_file_list[n] != 0) {
                 n++;
             }
+
         case 3:
-            g_sys->stage_wave_list[n] =
-                s_stage_main_files[g_sys->current_stage_group]
-                                       [g_sys->current_stage_group_index][0];
-            if (g_sys->stage_wave_list[n] != 0) {
+            g_sys->stage_file_list[n] =
+                files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
+            if (g_sys->stage_file_list[n] != 0) {
                 n++;
             }
+
         case 4:
-            g_sys->stage_wave_list[n] =
-                s_stage_main_files[g_sys->current_stage_group]
-                                       [g_sys->current_stage_group_index][3];
-            if (g_sys->stage_wave_list[n] != 0) {
+            g_sys->stage_file_list[n] =
+                files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
+            if (g_sys->stage_file_list[n] != 0) {
                 n++;
             }
-            g_sys->stage_wave_list[n] = 0;
-            g_sys->stage_wave_end = g_sys->stage_wave_base + count;
-            if (g_sys->stage_wave_list[0] == 0) {
+
+            g_sys->stage_file_list[n] = 0;
+            g_sys->stage_file_end = g_sys->stage_file_base + count;
+
+            if (g_sys->stage_file_list[0] == 0) {
                 return 1;
             }
+
             if (!poll) {
-                func_80013AC4(g_sys->stage_wave_list);
+                wave_uty_load_list(g_sys->stage_file_list);
                 return 1;
             }
-            return func_80013C70(g_sys->stage_wave_list);
+
+            return wave_uty_load_step(g_sys->stage_file_list);
     }
+
     return 1;
 }
 
-void stage_main_set_mesh(void)
+void stage_main_set_vram(void)
 {
     PRINTF(("vram tenkai go !! \n"));
-    D_80168F60 = NULL;
-    D_80168F64 = NULL;
-    if (s_stage_main_planes[g_sys->current_stage_group][g_sys->current_stage_group_index]
-        != NULL) {
+    g_vram_planes = NULL;
+    g_vram_nodes = NULL;
+
+    if (planes[g_sys->table_stage_group][g_sys->table_stage_nai_no] != NULL) {
         PRINTF(("vram tenkai ikkatu !! \n"));
-        D_80168F60 =
-            s_stage_main_planes[g_sys->current_stage_group][g_sys->current_stage_group_index];
-        D_80168F60 =
-            (ColPlane *)(func_800141C4(s_stage_main_models[g_sys->current_stage_group]
-                                                          [g_sys->current_stage_group_index]
-                                                              .stage_file)
-                         + (unsigned int)D_80168F60 - WAVE_SEGMENT_ADDR);
+        g_vram_planes = planes[g_sys->table_stage_group][g_sys->table_stage_nai_no];
+        g_vram_planes =
+            (ColPlane *)(wave_uty_get_addr(
+                             models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file)
+                         + (unsigned int)g_vram_planes - FILE_SEGMENT_ADDR);
+
         PRINTF(("vram tenkai bunkatu !! \n"));
-        D_80168F64 =
-            s_stage_main_trees[g_sys->current_stage_group][g_sys->current_stage_group_index];
-        D_80168F64 = (ColNode *)(func_800141C4(s_stage_main_models[g_sys->current_stage_group]
-                                                                  [g_sys->current_stage_group_index]
-                                                                      .stage_file)
-                                 + (unsigned int)D_80168F64 - WAVE_SEGMENT_ADDR);
+        g_vram_nodes = trees[g_sys->table_stage_group][g_sys->table_stage_nai_no];
+        g_vram_nodes =
+            (ColNode *)(wave_uty_get_addr(
+                            models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file)
+                        + (unsigned int)g_vram_nodes - FILE_SEGMENT_ADDR);
     }
 }
 
 void stage_main_clear_flags(void)
 {
-    g_sys_real.player_dead = 0;
+    g_sys_real.pl_dead = 0;
     g_sys_real.stage_change_flags = 0;
     g_sys_real.trigger_id = 0;
-    g_sys_real.unk_cf894 = 0;
-    g_sys_real.player_input_locked = 0;
-    g_sys_real.player_event_mode = 0;
+    g_sys_real.stage_exit_pl = 0;
+    g_sys_real.pl_input_locked = 0;
+    g_sys_real.pl_event_mode = 0;
     g_sys_real.wait_frames = 7;
     g_sys_real.retraces_per_game_step = 2;
     g_sys_real.disable_graphics_tasks = 0;
@@ -1968,12 +2001,12 @@ void stage_main_clear_flags(void)
 
 void stage_main_clear_tasks(void)
 {
-    g_sys->player_manager_task = 0;
+    g_sys->pl_mgr_task = 0;
     g_sys->dummy_task = 0;
-    g_sys->actor_manager_task = 0;
-    g_sys->skybox_manager_task = NULL;
+    g_sys->actor_mgr_task = 0;
+    g_sys->skybox_mgr_task = NULL;
     g_sys->stage_lighting_task = NULL;
-    g_sys->hud_graphics_task = NULL;
+    g_sys->gauge_task = NULL;
     g_sys->stage_graphics_task = 0;
     g_sys->unk_cf900 = 0;
     g_sys->unk_cf904 = 0;
@@ -1982,38 +2015,38 @@ void stage_main_clear_tasks(void)
 void stage_main_clear_subtasks(void)
 {
     g_sys->dummy_task = 0;
-    g_sys->actor_manager_task = 0;
-    g_sys->skybox_manager_task = NULL;
-    g_sys->hud_graphics_task = 0;
+    g_sys->actor_mgr_task = 0;
+    g_sys->skybox_mgr_task = NULL;
+    g_sys->gauge_task = 0;
     g_sys->stage_graphics_task = 0;
 }
 
 void stage_main_set_stage(void)
 {
-    func_8000B3E4();
-    stage_main_set_current_group();
-    stage_sub_find_siro_area();
+    stage_set_group();
+    stage_main_set_table();
+    stage_setup_set_area();
 }
 
-void stage_main_set_current_group(void)
+void stage_main_set_table(void)
 {
-    if (g_sys->intended_stage_group == STAGE_GROUP_SIRO && g_sys->intended_stage_id >= 90) {
-        if (g_sys->intended_stage_id < 128) {
-            g_sys->current_stage_group = STAGE_TABLE_SIRO_2;
-            g_sys->current_stage_group_index = g_sys->intended_stage_group_index - 90;
+    if (g_sys->stage_group == STAGE_GROUP_CASTLE && g_sys->stage_no >= 90) {
+        if (g_sys->stage_no < 128) {
+            g_sys->table_stage_group = STAGE_TABLE_CASTLE_2;
+            g_sys->table_stage_nai_no = g_sys->stage_nai_no - 90;
         } else {
-            g_sys->current_stage_group = STAGE_TABLE_SIRO_3_4;
-            g_sys->current_stage_group_index = g_sys->intended_stage_group_index - 128;
+            g_sys->table_stage_group = STAGE_TABLE_CASTLE_3_4;
+            g_sys->table_stage_nai_no = g_sys->stage_nai_no - 128;
         }
     } else {
-        g_sys->current_stage_group = g_sys->intended_stage_group;
-        g_sys->current_stage_group_index = g_sys->intended_stage_group_index;
+        g_sys->table_stage_group = g_sys->stage_group;
+        g_sys->table_stage_nai_no = g_sys->stage_nai_no;
     }
 }
 
-void stage_main_place_camera(void)
+void stage_main_place_cam(void)
 {
-    AnimeCamera *key;
+    AnimeCam *key;
     Task *camera;
     ObjSolid *obj;
     float x;
@@ -2023,29 +2056,32 @@ void stage_main_place_camera(void)
     x = 0.0f;
     y = 0.0f;
     z = 0.0f;
-    camera = cam_main_get_camera(g_pl_init_player);
+    camera = cam_main_get_cam(g_pl_1);
     obj = (ObjSolid *)camera->obj_head;
-    key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
-    if (g_sys_real.stage_change_cam_distance != 0) {
-        z = g_sys_real.stage_change_cam_distance;
-        func_80033898(0, g_sys_real.stage_change_cam_yaw_step, 0, &x, &y, &z);
+    key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+
+    if (g_sys_real.stage_change_cam_dist != 0) {
+        z = g_sys_real.stage_change_cam_dist;
+        solid_atari_rotate(0, g_sys_real.stage_change_cam_yaw_step, 0, &x, &y, &z);
     } else if (g_sys->prev_stage_group == STAGE_GROUP_SHOP) {
         y = 0.0f;
         z = 100.0f;
         x = -100.0f;
     } else {
-        switch (g_sys->intended_stage_group) {
-            case STAGE_GROUP_DOUCHU:
+        switch (g_sys->stage_group) {
+            case STAGE_GROUP_ROAD:
                 y = 0.0f;
                 x = 100.0f;
                 z = 150.0f;
                 break;
-            case STAGE_GROUP_MACHI:
+
+            case STAGE_GROUP_TOWN:
                 y = 0.0f;
                 x = 100.0f;
                 z = 100.0f;
                 break;
-            case STAGE_GROUP_SIRO:
+
+            case STAGE_GROUP_CASTLE:
             default:
                 x = 0.0f;
                 y = 0.0f;
@@ -2053,329 +2089,345 @@ void stage_main_place_camera(void)
                 break;
         }
     }
-    key->at.x = g_pl_init_player_head->tx;
-    key->at.y = g_pl_init_player_head->ty + 20.0f;
-    key->at.z = g_pl_init_player_head->tz;
-    key->eye.y = g_pl_init_player_head->ty + 21.0f;
-    func_80033898(0, g_pl_init_player->Pangle, 0, &x, &y, &z);
-    key->eye.x = g_pl_init_player_head->tx + x;
-    key->eye.z = g_pl_init_player_head->tz + z;
+
+    key->at.x = g_pl_1_sld->tx;
+    key->at.y = g_pl_1_sld->ty + 20.0f;
+    key->at.z = g_pl_1_sld->tz;
+    key->eye.y = g_pl_1_sld->ty + 21.0f;
+
+    solid_atari_rotate(0, g_pl_1->Pangle, 0, &x, &y, &z);
+    key->eye.x = g_pl_1_sld->tx + x;
+    key->eye.z = g_pl_1_sld->tz + z;
     PRINTF(("KIRIKAE PLAYER %f,%f \n", x, z));
 }
 
-void stage_main_pause_root(void)
+void stage_main_create_menu_root(void)
 {
-    D_8006D324[0] = TASK_STATUS_MENU_UPDATE | TASK_STATUS_MENU_DRAW;
-    g_sys_real.menu_tasks[0] = func_80034DD8(func_80020724, 0);
-    stage_main_pause_tasks();
+    g_tsk_default_status[0] = TASK_STATUS_MENU_UPDATE | TASK_STATUS_MENU_DRAW;
+    g_sys_real.menu_tasks[0] = tsk_create_last(play_task_nop, 0);
+    stage_main_create_menu_tasks();
 }
 
-void stage_main_pause_tasks(void)
+void stage_main_create_menu_tasks(void)
 {
     unsigned char i = 26;
 
-    D_8006D324[0] = TASK_STATUS_MENU_UPDATE | TASK_STATUS_MENU_DRAW;
-    g_sys_real.menu_tasks[1] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    g_sys_real.menu_tasks[2] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
+    g_tsk_default_status[0] = TASK_STATUS_MENU_UPDATE | TASK_STATUS_MENU_DRAW;
+    g_sys_real.menu_tasks[1] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_sys_real.menu_tasks[2] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+
     while (i--) {
-        func_80035EEC(g_sys_real.menu_tasks[2], OBJ_KIND_SOLID, 1);
+        obj_alloc_back(g_sys_real.menu_tasks[2], OBJ_KIND_SOLID, 1);
         g_sys_real.menu_tasks[2]->obj_tail->kind |= 0x80;
     }
-    g_sys_real.menu_tasks[3] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    g_sys_real.menu_tasks[4] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    g_sys_real.menu_tasks[5] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    g_sys_real.menu_tasks[6] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    g_sys_real.menu_tasks[7] = func_80034E08(g_sys_real.menu_tasks[0], func_80020724, 0);
-    D_8006D324[0] = TASK_STATUS_FIELD_UPDATE | TASK_STATUS_FIELD_DRAW;
+
+    g_sys_real.menu_tasks[3] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_sys_real.menu_tasks[4] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_sys_real.menu_tasks[5] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_sys_real.menu_tasks[6] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_sys_real.menu_tasks[7] = tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
+    g_tsk_default_status[0] = TASK_STATUS_GAME_UPDATE | TASK_STATUS_GAME_DRAW;
 }
 
-void stage_main_push_place(void)
+void stage_main_place_pl(void)
 {
-    g_sys->prev_entry.camera_yaw_step = g_sys->entry.camera_yaw_step;
-    g_sys->prev_entry.x = g_sys->entry.x;
-    g_sys->prev_entry.y = g_sys->entry.y;
-    g_sys->prev_entry.z = g_sys->entry.z;
-    g_sys->prev_entry.facing = g_sys->entry.facing;
-    g_sys->entry.camera_yaw_step = g_sys->next_entry.camera_yaw_step;
-    g_sys->entry.x = g_sys->next_entry.x;
-    g_sys->entry.y = g_sys->next_entry.y;
-    g_sys->entry.z = g_sys->next_entry.z;
-    g_sys->entry.facing = g_sys->next_entry.facing;
-    PRINTF(("PLAYER POS SET1 %d,%d,%d,%x\n", g_sys->entry.x, g_sys->entry.y, g_sys->entry.z,
-            g_sys->entry.facing));
+    g_sys->prev_pos.cam_yaw_step = g_sys->cont_pos.cam_yaw_step;
+    g_sys->prev_pos.x = g_sys->cont_pos.x;
+    g_sys->prev_pos.y = g_sys->cont_pos.y;
+    g_sys->prev_pos.z = g_sys->cont_pos.z;
+    g_sys->prev_pos.direction = g_sys->cont_pos.direction;
+    g_sys->cont_pos.cam_yaw_step = g_sys->next_pos.cam_yaw_step;
+    g_sys->cont_pos.x = g_sys->next_pos.x;
+    g_sys->cont_pos.y = g_sys->next_pos.y;
+    g_sys->cont_pos.z = g_sys->next_pos.z;
+    g_sys->cont_pos.direction = g_sys->next_pos.direction;
+    PRINTF(("PLAYER POS SET1 %d,%d,%d,%x\n", g_sys->cont_pos.x, g_sys->cont_pos.y,
+            g_sys->cont_pos.z, g_sys->cont_pos.direction));
     pl_init_reset_to_entry();
 }
 
-void stage_main_init_camera(unsigned char mode)
+void DOUCHU_CAMERA_INIT(unsigned char mode)
 {
-    stage_main_update_camera_region();
-    PRINTF(("DOUCHU_CAMERA_INIT %d,%d\n", g_sys_real.intended_stage_group, mode));
-    switch (g_sys_real.intended_stage_group) {
-        case STAGE_GROUP_SIRO:
-            if (g_pl_init_camera_task->Centry_param == 0x10) {
-                g_pl_init_camera_task->Ctarget_distance = 35.0f;
+    stage_main_update_cam_area();
+    PRINTF(("DOUCHU_CAMERA_INIT %d,%d\n", g_sys_real.stage_group, mode));
+
+    switch (g_sys_real.stage_group) {
+        case STAGE_GROUP_CASTLE:
+            if (g_cam_task->Centry_param == 0x10) {
+                g_cam_task->Ctarget_dist = 35.0f;
             } else {
-                g_pl_init_camera_task->Ctarget_distance = 80.0f;
+                g_cam_task->Ctarget_dist = 80.0f;
             }
             break;
-        case STAGE_GROUP_DOUCHU:
-            if (g_pl_init_camera_task->Centry_param == 0x10) {
-                g_pl_init_camera_task->Ctarget_distance = 45.0f;
+
+        case STAGE_GROUP_ROAD:
+            if (g_cam_task->Centry_param == 0x10) {
+                g_cam_task->Ctarget_dist = 45.0f;
             } else {
-                g_pl_init_camera_task->Ctarget_distance = 90.0f;
+                g_cam_task->Ctarget_dist = 90.0f;
             }
             break;
-        case STAGE_GROUP_MACHI:
+
+        case STAGE_GROUP_TOWN:
         default:
-            if (g_pl_init_camera_task->Centry_param == 0x10) {
-                g_pl_init_camera_task->Ctarget_distance = 32.0f;
+            if (g_cam_task->Centry_param == 0x10) {
+                g_cam_task->Ctarget_dist = 32.0f;
             } else {
-                g_pl_init_camera_task->Ctarget_distance = 90.0f;
+                g_cam_task->Ctarget_dist = 90.0f;
             }
             break;
     }
+
     cam_main_reset_to_stage(mode);
-    if (g_sys->stage_change_flags & STAGE_CHANGE_SET_CAMERA) {
-        g_pl_init_camera_task->Ctarget_distance = g_sys_real.stage_change_cam_distance;
-        g_pl_init_camera_task->Centry_param = g_sys_real.stage_change_cam_yaw_step;
+
+    if (g_sys->stage_change_flags & STAGE_CHANGE_SET_CAM) {
+        g_cam_task->Ctarget_dist = g_sys_real.stage_change_cam_dist;
+        g_cam_task->Centry_param = g_sys_real.stage_change_cam_yaw_step;
     }
 }
 
-void stage_main_model(Task *task, ObjSolid *obj)
+void stage_main_set_model(Task *task, ObjSolid *obj)
 {
-    func_80035A5C(
-        task, s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index].id,
-        (Gfx *)((unsigned int)s_stage_main_models[g_sys->current_stage_group]
-                                                 [g_sys->current_stage_group_index]
-                                                     .list
+    tsk_set_model_files(
+        task, models[g_sys->table_stage_group][g_sys->table_stage_nai_no].id,
+        (Gfx *)((unsigned int)models[g_sys->table_stage_group][g_sys->table_stage_nai_no].list
                 | ANIME_GLIST_RELOAD),
         0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-        s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-            .stage_file,
-        s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index].tex_file,
-        s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-            .area_tex_file);
+        models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file,
+        models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_file,
+        models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_file);
     obj->header.pri = 1;
-    obj->disabled = 0;
-    if (s_stage_main_extra_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-            .id
-        != 0) {
-        if (func_80035EEC(task, 2, 1) == NULL) {
-            func_80035044(task);
+    obj->cull = 0;
+
+    if (extra_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].id != 0) {
+        if (obj_alloc_back(task, 2, 1) == NULL) {
+            tsk_kill(task);
             return;
         }
+
         obj = (ObjSolid *)task->obj_tail;
-        func_80035A5C(
-            task,
-            s_stage_main_extra_models[g_sys->current_stage_group]
-                                          [g_sys->current_stage_group_index]
-                                              .id,
-            (Gfx *)s_stage_main_extra_models[g_sys->current_stage_group]
-                                                 [g_sys->current_stage_group_index]
-                                                     .list,
-            0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-            s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-                .stage_file,
-            s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-                .tex_file,
-            s_stage_main_models[g_sys->current_stage_group][g_sys->current_stage_group_index]
-                .area_tex_file);
+        tsk_set_model_files(
+            task, extra_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].id,
+            extra_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].list, 0.0f, 0.0f,
+            0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
+            models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file,
+            models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_file,
+            models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_file);
         obj->header.pri = 1;
-        obj->disabled = 0;
+        obj->cull = 0;
     }
+
     obj->header.s_pri = 1;
 }
 
-void stage_main_clear_camera(void)
+void stage_main_clear_cam_areas(void)
 {
     unsigned short i;
 
-    g_sys_real.camera_type = CAMERA_MODE_SIRO;
-    g_sys_real.camera_rail_x = 0;
-    g_sys_real.camera_rail_y = 0;
-    g_sys_real.camera_rail_z = 0;
+    g_sys_real.cam_type = CAM_MODE_CASTLE;
+    g_sys_real.cam_rail_x = 0;
+    g_sys_real.cam_rail_y = 0;
+    g_sys_real.cam_rail_z = 0;
+
     for (i = 0; i < 10; i++) {
-        g_sys_real.camera_regions[i].type = 0;
-        g_sys_real.camera_regions[i].max_x = 0;
-        g_sys_real.camera_regions[i].max_y = 0;
-        g_sys_real.camera_regions[i].max_z = 0;
-        g_sys_real.camera_regions[i].min_x = 0;
-        g_sys_real.camera_regions[i].min_y = 0;
-        g_sys_real.camera_regions[i].min_z = 0;
-        g_sys_real.camera_regions[i].rail_x = 0;
-        g_sys_real.camera_regions[i].rail_y = 0;
-        g_sys_real.camera_regions[i].rail_z = 0;
+        g_sys_real.cam_areas[i].type = 0;
+        g_sys_real.cam_areas[i].max_x = 0;
+        g_sys_real.cam_areas[i].max_y = 0;
+        g_sys_real.cam_areas[i].max_z = 0;
+        g_sys_real.cam_areas[i].min_x = 0;
+        g_sys_real.cam_areas[i].min_y = 0;
+        g_sys_real.cam_areas[i].min_z = 0;
+        g_sys_real.cam_areas[i].rail_x = 0;
+        g_sys_real.cam_areas[i].rail_y = 0;
+        g_sys_real.cam_areas[i].rail_z = 0;
     }
 }
 
 void stage_main_run_obj_tasks(void)
 {
-    Task *task = g_sys->actor_manager_task;
-    unsigned short priority;
+    Task *task = g_sys->actor_mgr_task;
+    unsigned short level;
 
     task->exec[1](task, task->obj_head);
     PRINTF(("ENEMY LOOP OK1 \n"));
-    priority = task->priority;
-    for (task = task->next; task != NULL && priority < task->priority; task = task->next) {
-        if ((unsigned int)task->exec[1] == (unsigned int)func_8020D848_5C8D18) {
+
+    level = task->level;
+    for (task = task->next; task != NULL && level < task->level; task = task->next) {
+        if ((unsigned int)task->exec[1] == (unsigned int)ene_main_setup_stage) {
             task->exec[1](task, task->obj_head);
         }
     }
+
     PRINTF(("ENEMY LOOP OK2 \n"));
-    task = D_8015CC30.parents[5];
+    task = g_ene_mgr.touch_root;
     PRINTF(("ENEMY LOOP OK3 \n"));
-    priority = task->priority;
-    for (task = task->next; task != NULL && priority < task->priority; task = task->next) {
-        if ((unsigned int)task->exec[1] == (unsigned int)func_80215A74_5D0F44
-            || (unsigned int)task->exec[1] == (unsigned int)func_80215B8C_5D105C) {
+
+    level = task->level;
+    for (task = task->next; task != NULL && level < task->level; task = task->next) {
+        if ((unsigned int)task->exec[1] == (unsigned int)ene_stage_misc_set_defaults
+            || (unsigned int)task->exec[1] == (unsigned int)ene_stage_misc_add_cam_area) {
             task->exec[1](task, task->obj_head);
         }
     }
+
     PRINTF(("ENEMY LOOP OK4 \n"));
 }
 
-void stage_main_update_camera_region(void)
+void stage_main_update_cam_area(void)
 {
     unsigned short i;
 
-    g_pl_init_camera_task->Cmode = g_sys_real.camera_type;
-    g_pl_init_camera_task->Cpoint_x = g_sys_real.camera_rail_x;
-    g_pl_init_camera_task->Cpoint_y = g_sys_real.camera_rail_y;
-    g_pl_init_camera_task->Cpoint_z = g_sys_real.camera_rail_z;
-    g_pl_init_camera_task->Centry_param = g_sys_real.next_entry.camera_yaw_step;
-    for (i = 0; i < 10 && g_sys_real.camera_regions[i].type != 0; i++) {
+    g_cam_task->Cmode = g_sys_real.cam_type;
+    g_cam_task->Cpoint_x = g_sys_real.cam_rail_x;
+    g_cam_task->Cpoint_y = g_sys_real.cam_rail_y;
+    g_cam_task->Cpoint_z = g_sys_real.cam_rail_z;
+    g_cam_task->Centry_param = g_sys_real.next_pos.cam_yaw_step;
+
+    for (i = 0; i < 10 && g_sys_real.cam_areas[i].type != 0; i++) {
         PRINTF(("SET DATA LOOP \n"));
-        if (g_pl_init_player_head->tx < g_sys_real.camera_regions[i].max_x
-            && g_sys_real.camera_regions[i].min_x < g_pl_init_player_head->tx
-            && g_pl_init_player_head->ty < g_sys_real.camera_regions[i].max_y
-            && g_sys_real.camera_regions[i].min_y < g_pl_init_player_head->ty
-            && g_pl_init_player_head->tz < g_sys_real.camera_regions[i].max_z
-            && g_sys_real.camera_regions[i].min_z < g_pl_init_player_head->tz) {
-            g_pl_init_camera_task->Cmode = g_sys_real.camera_regions[i].type & 0x7F;
-            g_pl_init_camera_task->Cpoint_x = g_sys_real.camera_regions[i].rail_x;
-            g_pl_init_camera_task->Cpoint_y = g_sys_real.camera_regions[i].rail_y;
-            g_pl_init_camera_task->Cpoint_z = g_sys_real.camera_regions[i].rail_z;
+
+        if (g_pl_1_sld->tx < g_sys_real.cam_areas[i].max_x
+            && g_sys_real.cam_areas[i].min_x < g_pl_1_sld->tx
+            && g_pl_1_sld->ty < g_sys_real.cam_areas[i].max_y
+            && g_sys_real.cam_areas[i].min_y < g_pl_1_sld->ty
+            && g_pl_1_sld->tz < g_sys_real.cam_areas[i].max_z
+            && g_sys_real.cam_areas[i].min_z < g_pl_1_sld->tz) {
+            g_cam_task->Cmode = g_sys_real.cam_areas[i].type & 0x7F;
+            g_cam_task->Cpoint_x = g_sys_real.cam_areas[i].rail_x;
+            g_cam_task->Cpoint_y = g_sys_real.cam_areas[i].rail_y;
+            g_cam_task->Cpoint_z = g_sys_real.cam_areas[i].rail_z;
             PRINTF(("SET DATA SET \n"));
+
             return;
         }
     }
 }
 
-void stage_main_entry_sounds(void)
+void stage_main_fade_out_sounds(void)
 {
-    g_sys->stage_exit_sound_count = 0;
-    if (g_sys->next_stage_id >= 0x21D || g_sys->player_dead != 0) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(7);
+    g_sys->stage_exit_sd_count = 0;
+
+    if (g_sys->next_stage_no >= STAGE_FIRST_BOMBER + 1 || g_sys->pl_dead != 0) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(SD_FADE_OUT_FAST);
         return;
     }
-    if (((g_sys->intended_stage_id >= 300 || g_sys->next_stage_id >= 300)
-         && stage_main_next_song() != g_sys->bgm)
-        || (stage_main_next_song() & g_sys_real.bgm & 0x4000)) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(7);
+
+    if (((g_sys->stage_no >= 300 || g_sys->next_stage_no >= 300)
+         && stage_main_get_next_bgm() != g_sys->bgm)
+        || (stage_main_get_next_bgm() & g_sys_real.bgm & 0x4000)) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(SD_FADE_OUT_FAST);
     }
-    if (g_sys->intended_stage_id == 0x154 || g_sys->intended_stage_id == 0x172
-        || g_sys->intended_stage_id == 0x6F) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(0x827D);
+
+    if (g_sys->stage_no == 0x154 || g_sys->stage_no == 0x172 || g_sys->stage_no == 0x6F) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(0x27D | SD_SE_FADE_OUT);
     }
-    if (g_sys->intended_stage_id == 300) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(0x827E);
+
+    if (g_sys->stage_no == 300) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(0x27E | SD_SE_FADE_OUT);
     }
-    if (g_sys->intended_stage_id == 0x172) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(0x8160);
+
+    if (g_sys->stage_no == 0x172) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(0x160 | SD_SE_FADE_OUT);
     }
-    if (g_sys->intended_stage_id == 0x152) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(0x8161);
+
+    if (g_sys->stage_no == 0x152) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(0x161 | SD_SE_FADE_OUT);
     }
-    if (g_sys->intended_stage_id == 0x31 || g_sys->intended_stage_id == 0x85
-        || g_sys->intended_stage_id == 0xBA || g_sys->intended_stage_id == 0xBD) {
-        g_sys->stage_exit_sound_count++;
-        func_80038BC8(0x82AD);
+
+    if (g_sys->stage_no == 0x31 || g_sys->stage_no == 0x85 || g_sys->stage_no == 0xBA
+        || g_sys->stage_no == 0xBD) {
+        g_sys->stage_exit_sd_count++;
+        SdSet2(0x2AD | SD_SE_FADE_OUT);
     }
 }
 
-void stage_main_play_bgm(unsigned short sound, unsigned short other)
+void stage_main_play_bgm(unsigned short bgm, unsigned short prev_bgm)
 {
-    if (sound & 0x8000) {
+    if (bgm & 0x8000) {
         PRINTF(("ECHO SET -----------------------------------------------\n"));
-        func_80038D14();
-    } else if (other & 0x8000) {
-        func_80038D3C();
+        sd_main_enable_echo();
+    } else if (prev_bgm & 0x8000) {
+        sd_main_disable_echo();
     }
-    if (sound & 0xFF) {
-        func_80038BC8(sound & 0xFF);
+
+    if (bgm & 0xFF) {
+        SdSet2(bgm & 0xFF);
     }
 }
 
 void stage_main_set_bgm(void)
 {
     g_sys->prev_bgm = g_sys->bgm;
-    g_sys->bgm = stage_main_song(g_sys_real.prev_bgm);
+    g_sys->bgm = stage_main_get_bgm(g_sys_real.prev_bgm);
 }
 
-unsigned short stage_main_song(unsigned short last)
+unsigned short stage_main_get_bgm(unsigned short last)
 {
-    unsigned short song =
-        s_stage_main_songs[g_sys->current_stage_group][g_sys->current_stage_group_index];
+    unsigned short bgm = bgms[g_sys->table_stage_group][g_sys->table_stage_nai_no];
 
-    if (g_sys_real.map_area_index == 0 && song == 0x24 && D_8015C608.has_weapon_2[0] != 0) {
-        song = 0x23;
+    if (g_sys_real.area == 0 && bgm == 0x24 && g_save.has_wpn_2[0] != 0) {
+        bgm = 0x23;
     }
-    if (g_sys_real.intended_stage_id == 0x1D1 && g_sys_real.prev_stage_group_index == 0) {
-        song = 0x24;
+    if (g_sys_real.stage_no == 0x1D1 && g_sys_real.prev_stage_nai_no == 0) {
+        bgm = 0x24;
     }
-    if (g_sys_real.prev_stage_id == 0x1D2 && D_8015C608.has_weapon_2[0] != 0) {
-        song = 0x18;
+    if (g_sys_real.prev_stage_no == 0x1D2 && g_save.has_wpn_2[0] != 0) {
+        bgm = 0x18;
     }
-    if (last == 0x18 && song == 0x16) {
-        song = 0x18;
+    if (last == 0x18 && bgm == 0x16) {
+        bgm = 0x18;
     }
-    if (song == 0x1E && D_8015C608.unk_218 != 0) {
-        song = 0x1F;
+    if (bgm == 0x1E && g_save.seen_great_stage_plan_scene != 0) {
+        bgm = 0x1F;
     }
-    if (g_sys_real.intended_stage_id == 0x167 && D_8015C608.character_joined[3] != 0) {
-        song = 0x6B;
+    if (g_sys_real.stage_no == 0x167 && g_save.chr_joined[3] != 0) {
+        bgm = 0x6B;
     }
-    if (g_sys_real.prev_stage_id == 0x14E) {
-        song = 0x53;
+    if (g_sys_real.prev_stage_no == 0x14E) {
+        bgm = 0x53;
     }
-    if ((g_sys_real.intended_stage_id == 0x1A || g_sys_real.intended_stage_id == 0x16)
-        && D_8015C608.has_menu_item[1] != 0) {
-        song = 0x1B;
+
+    if ((g_sys_real.stage_no == 0x1A || g_sys_real.stage_no == 0x16)
+        && g_save.has_miracle_item[1] != 0) {
+        bgm = 0x1B;
     }
-    return song;
+
+    return bgm;
 }
 
-unsigned short stage_main_next_song(void)
+unsigned short stage_main_get_next_bgm(void)
 {
-    unsigned char stage_kind = g_sys->intended_stage_group;
-    unsigned char kind_f6 = g_sys->current_stage_group;
-    unsigned short stage_no = g_sys->intended_stage_id;
-    unsigned short stage_nai_no = g_sys->intended_stage_group_index;
-    unsigned short song;
-    unsigned short nai_no_f8 = g_sys->current_stage_group_index;
+    unsigned char stage_group = g_sys->stage_group;
+    unsigned char table_group = g_sys->table_stage_group;
+    unsigned short stage_no = g_sys->stage_no;
+    unsigned short stage_nai_no = g_sys->stage_nai_no;
+    unsigned short bgm;
+    unsigned short table_nai_no = g_sys->table_stage_nai_no;
 
-    g_sys->intended_stage_id = g_sys->next_stage_id;
-    func_8000B3E4();
-    stage_main_set_current_group();
-    song = stage_main_song(g_sys_real.bgm);
-    g_sys->intended_stage_group = stage_kind;
-    g_sys->current_stage_group = kind_f6;
-    g_sys->intended_stage_id = stage_no;
-    g_sys->intended_stage_group_index = stage_nai_no;
-    g_sys->current_stage_group_index = nai_no_f8;
-    return song;
+    g_sys->stage_no = g_sys->next_stage_no;
+    stage_set_group();
+    stage_main_set_table();
+    bgm = stage_main_get_bgm(g_sys_real.bgm);
+
+    g_sys->stage_group = stage_group;
+    g_sys->table_stage_group = table_group;
+    g_sys->stage_no = stage_no;
+    g_sys->stage_nai_no = stage_nai_no;
+    g_sys->table_stage_nai_no = table_nai_no;
+
+    return bgm;
 }
 
 void stage_main_clear_frames(void)
 {
     g_sys_real.game_loops_count = 0;
     g_sys_real.mode_frame_count = 0;
-    D_801689F8 = 0;
-    D_8015CC30.random_state = 0;
+    g_math_rand_state = 0;
+    g_ene_mgr.rand_state = 0;
 }

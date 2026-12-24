@@ -1,0 +1,2 @@
+// Wave 690 (0x2B2)
+g_debris_tex_1 = 0x08002DC0; // type:tex pic:debris01_Ntex

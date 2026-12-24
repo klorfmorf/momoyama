@@ -1,0 +1,3 @@
+// Wave 480 (0x1E0)
+g_toge_chain_tex_1 = 0x08001670; // type:tex pic:togechain01_Ntex
+g_toge_chain_tex_2 = 0x08002670; // type:tex pic:togechain02_Ntex

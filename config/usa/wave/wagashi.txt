@@ -1,0 +1,5 @@
+// Wave 445 (0x1BD)
+g_wagashi_tex_1 = 0x080094E0; // type:tex pic:wagashi01_Ntex
+g_wagashi_tex_2 = 0x0800A4E0; // type:tex pic:wagashi02_Ntex
+g_wagashi_tex_3 = 0x0800B4E0; // type:tex pic:wagashi03_Ntex
+g_wagashi_tex_4 = 0x0800C4E0; // type:tex pic:wagashi04_Ntex

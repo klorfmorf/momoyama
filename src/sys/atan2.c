@@ -1,10 +1,14 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/atan2.h"
-#include "unk.h"
+#include "math_types.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-float D_8006ADE0[513] = {
+static float table[513] = {
     0.0f, 0.001953f, 0.003906f, 0.005859f, 0.007812f, 0.009765f,
     0.011718f, 0.013671f, 0.015624f, 0.017576f, 0.019529f, 0.021481f,
     0.023433f, 0.025385f, 0.027337f, 0.029288f, 0.03124f, 0.033191f,
@@ -95,7 +99,7 @@ float D_8006ADE0[513] = {
 
 // clang-format on
 
-float func_800166E0(float y, float x)
+float atan2_radian(float y, float x)
 {
     float pad;
     float ax;
@@ -109,48 +113,58 @@ float func_800166E0(float y, float x)
     } else {
         ax = x;
     }
+
     if (y < 0.0f) {
         ay = -y;
     } else {
         ay = y;
     }
+
     ang = _nsqrtf(ax * ax + ay * ay);
     if (ang < 0.0f) {
         len = -ang;
     } else {
         len = ang;
     }
+
     if (!(len < 1e-6)) {
         ax /= ang;
         ay /= ang;
     }
+
     if (ay < ax) {
         if (x == 0.0f) {
             return 0.0f;
         }
+
         idx = (ay * 512.0) / ax;
         if ((unsigned int)idx > 0x200) {
             idx = 0x200;
         }
-        ang = D_8006ADE0[idx];
+
+        ang = table[idx];
     } else if (ax < ay) {
         if (y == 0.0f) {
             return 0.0f;
         }
+
         idx = (ax * 512.0) / ay;
         if ((unsigned int)idx > 0x200) {
             idx = 0x200;
         }
-        ang = 1.5707963267948966 - D_8006ADE0[idx];
+
+        ang = 1.5707963267948966 - table[idx];
     } else if (ax == ay) {
         ang = 0.7853982f;
     }
+
     if (x < 0.0f && y >= 0.0f) {
-        ang = 3.141592653589793 - ang;
+        ang = M_PI - ang;
     } else if (x < 0.0f && y < 0.0f) {
-        ang += 3.141592653589793;
+        ang += M_PI;
     } else if (x >= 0.0f && y < 0.0f) {
-        ang = 6.283185307179586 - ang;
+        ang = 2 * M_PI - ang;
     }
+
     return ang;
 }

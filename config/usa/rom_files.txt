@@ -1,0 +1,1313 @@
+// name refs:a,b
+
+ascii
+pakfiler_tex
+sprite
+file_4
+file_5
+file_6
+rail_data
+file_8
+file_9
+file_10
+douchu_obj
+enemy_obj
+boss3d_obj
+bomber_obj
+diary_obj
+gameover_obj
+pause_obj
+opening_obj
+title_obj
+glogo_obj
+showtitle_obj
+konami_obj
+pakfiler_obj
+trap_tlb
+ripple_sample_tlb
+pickups_tlb
+shop_tlb
+pot_tlb
+congo_tsurami_tlb
+gimmicks_1_tlb
+daruma_tlb
+enemies_4_tlb
+hanataba_otukitai_tlb
+rolling_objects_tlb
+enemies_1_tlb
+enemies_2_tlb
+enemies_3_tlb
+power_otukitai_tlb
+enemies_5_tlb
+gimmicks_2_tlb
+sensha_tlb
+shugyo2_tlb
+door_tlb
+platforms_tlb
+monoshiri_house_demo_tlb
+ene_wact31_tlb
+shugyo3_tlb
+shugyo1_tlb
+benkei_tlb
+switches_tlb
+edo_tobira_tlb
+demo_test_tlb
+kyushu_demo_tlb
+tonosama_demo_tlb
+yaesannyuu_demo_tlb
+stage_effects_tlb
+ushiwaka_tlb
+ryu_demo_tlb
+townsfolk_tlb
+staff_roll_tlb
+inn_and_house_tlb
+kihachi_demo_tlb
+koban_atari_tlb
+kyoseki_tlb
+kameisi_tlb
+sasuke_join_demo_tlb
+dogu_demo_tlb
+fish_tlb
+shugyo4_tlb
+comeback_demo_tlb
+miracle_flower_demo_tlb
+ryu_ochi_demo_tlb
+miracle_star_demo_tlb
+song_demo_tlb
+demo_wact6_tlb
+gauge_restore_tlb
+demo_wact7_tlb
+itako_demo_tlb
+wpn_upgrade_tlb
+steam_tlb
+sc_temp_tlb
+sc_kai_tlb
+sc_fuji_tlb
+sc_musashi_tlb
+sc_kazura_tlb
+sc_iyo2_tlb
+sc_aki_tlb
+sc_akiyoshi_tlb
+sc_inaba_tlb
+sc_osore_tlb
+sc_kaigan_tlb
+sc_kurashiki_tlb
+sc_kyotu_tlb
+sc_agito_tlb
+sc_ajito2_tlb
+sc_hagure_tlb
+sc_zazen_tlb
+sc_syugyo_tlb
+sc_omatu_tlb
+sc_eraya_tlb
+sc_iga_tlb
+sc_doutyu_tlb
+sc_impact_tlb
+sc_dragon_tlb
+sc_sogen_tlb
+sc_tyamise_tlb
+sc_mise00_tlb
+sc_mise01_tlb
+sc_mise02_tlb
+sc_mise03_tlb
+sc_mise04_tlb
+sc_uranai_tlb
+sc_oping_tlb
+sc_bossname_tlb
+sc_kunimei_tlb
+sc_kanmon_tlb
+sc_eding_tlb
+sc_mizuki_tlb
+sc_kageyama_tlb
+sc_danshin_tlb
+sc_gojyo_tlb
+sc_meoto_tlb
+backdrop_1
+backdrop_2
+backdrop_3
+backdrop_4
+hud_UNI_TEX
+effect_uni
+nuni_Uptx
+file_130
+siro_0_tex
+siro_1_tex
+siro_0_area_tex
+siro_1_area_tex_0
+siro_1_area_tex_1
+siro_1_area_tex_2
+nsiro_Cptx
+stage_siro_0 refs:siro_0_area_tex,siro_0_tex
+stage_siro_10 refs:siro_0_area_tex,siro_0_tex
+stage_siro_22 refs:siro_0_area_tex,siro_0_tex
+stage_siro_47 refs:siro_1_area_tex_0,siro_1_tex
+stage_siro_52 refs:siro_1_area_tex_0,siro_1_tex
+stage_siro_61 refs:siro_1_area_tex_1
+stage_siro_73 refs:siro_1_area_tex_2
+douchu_tex
+file_146
+douchu_area_tex_0
+douchu_area_tex_1
+douchu_area_tex_2
+douchu_area_tex_3
+douchu_area_tex_4
+douchu_area_tex_5
+douchu_area_tex_6
+douchu_area_tex_7
+douchu_area_tex_8
+douchu_area_tex_9
+douchu_area_tex_10
+douchu_area_tex_11
+file_159
+ndouchu_Dptx
+ndouchu2_Dptx
+stage_douchu_0 refs:douchu_area_tex_0,douchu_tex
+stage_douchu_1 refs:douchu_area_tex_1,douchu_tex
+stage_douchu_2 refs:douchu_area_tex_1
+stage_douchu_3 refs:douchu_area_tex_1,douchu_tex
+stage_douchu_4 refs:douchu_area_tex_2,douchu_tex
+stage_douchu_5 refs:douchu_area_tex_2,douchu_tex
+stage_douchu_6 refs:douchu_area_tex_2,douchu_tex
+stage_douchu_7 refs:douchu_area_tex_3,douchu_tex
+stage_douchu_8 refs:douchu_area_tex_4,douchu_tex
+stage_douchu_9 refs:douchu_area_tex_3
+stage_douchu_10 refs:douchu_area_tex_3,douchu_tex
+stage_douchu_11 refs:douchu_area_tex_3,douchu_tex
+stage_douchu_12 refs:douchu_area_tex_3,douchu_tex
+stage_douchu_13 refs:douchu_area_tex_3,douchu_tex
+stage_douchu_14 refs:douchu_area_tex_6,douchu_tex
+stage_douchu_15 refs:douchu_area_tex_6,douchu_tex
+stage_douchu_16 refs:douchu_area_tex_5,douchu_tex
+stage_douchu_17 refs:douchu_area_tex_5,douchu_tex
+stage_douchu_18 refs:douchu_area_tex_5,douchu_tex
+stage_douchu_19 refs:douchu_area_tex_5,douchu_tex
+stage_douchu_20 refs:douchu_area_tex_5,douchu_tex
+stage_douchu_21 refs:douchu_area_tex_6,douchu_tex
+stage_douchu_22 refs:douchu_area_tex_6,douchu_tex
+stage_douchu_23 refs:douchu_area_tex_7,douchu_tex
+stage_douchu_24 refs:douchu_area_tex_8,douchu_tex
+stage_douchu_25 refs:douchu_area_tex_7,douchu_tex
+stage_douchu_26 refs:douchu_area_tex_8,douchu_tex
+stage_douchu_27 refs:douchu_area_tex_9
+stage_douchu_28 refs:douchu_area_tex_8,douchu_tex
+stage_douchu_29 refs:douchu_area_tex_8,douchu_tex
+stage_douchu_30 refs:douchu_area_tex_7,douchu_tex
+stage_douchu_31 refs:douchu_area_tex_10,douchu_tex
+stage_douchu_32 refs:douchu_area_tex_10,douchu_tex
+stage_douchu_33 refs:douchu_area_tex_10,douchu_tex
+stage_douchu_34 refs:douchu_area_tex_10
+stage_douchu_35 refs:douchu_area_tex_11
+stage_douchu_36 refs:douchu_area_tex_11
+stage_douchu_37 refs:douchu_area_tex_11,douchu_tex
+stage_douchu_38 refs:douchu_area_tex_11,douchu_tex
+stage_douchu_39 refs:douchu_area_tex_8,douchu_tex
+stage_douchu_40 refs:douchu_area_tex_11,douchu_tex
+machi_tex
+machi_area_tex_0
+machi_area_tex_1
+machi_area_tex_2
+machi_area_tex_3
+nmachi_Mptx
+stage_machi_0 refs:machi_tex
+stage_machi_1 refs:machi_area_tex_0,machi_tex
+stage_machi_2 refs:machi_area_tex_0,machi_tex
+stage_machi_3 refs:machi_area_tex_0,machi_tex
+stage_machi_4 refs:machi_tex
+stage_machi_5 refs:machi_tex
+stage_machi_6 refs:machi_tex
+stage_machi_7 refs:machi_tex
+stage_machi_8 refs:machi_tex
+stage_machi_9 refs:machi_area_tex_1,machi_tex
+stage_machi_10 refs:machi_area_tex_1,machi_tex
+stage_machi_11 refs:machi_area_tex_1,machi_tex
+stage_machi_12 refs:machi_area_tex_1,machi_tex
+stage_machi_13 refs:machi_area_tex_1,machi_tex
+stage_machi_14 refs:machi_area_tex_1,machi_tex
+stage_machi_15 refs:machi_area_tex_1,machi_tex
+stage_machi_16 refs:machi_area_tex_1,machi_tex
+stage_machi_17 refs:machi_area_tex_1,machi_tex
+stage_machi_18 refs:machi_area_tex_1,machi_tex
+stage_machi_19 refs:machi_area_tex_1,machi_tex
+stage_machi_20 refs:machi_area_tex_1,machi_tex
+stage_machi_21 refs:machi_area_tex_1,machi_tex
+stage_machi_23 refs:machi_area_tex_2,machi_tex
+stage_machi_24 refs:machi_area_tex_2,machi_tex
+stage_machi_25 refs:machi_area_tex_2,machi_tex
+stage_machi_26 refs:machi_area_tex_2,machi_tex
+stage_machi_27 refs:machi_area_tex_3,machi_tex
+stage_machi_28 refs:machi_area_tex_3,machi_tex
+stage_machi_29 refs:machi_area_tex_3,machi_tex
+stage_machi_30 refs:machi_area_tex_3,machi_tex
+stage_machi_31 refs:machi_area_tex_3,machi_tex
+shop_tex
+shop_area_tex
+nshop_Hptx
+stage_shop_0 refs:shop_area_tex,shop_tex
+stage_shop_6 refs:shop_tex
+stage_shop_17 refs:shop_tex
+stage_shop_23 refs:shop_tex
+stage_shop_29 refs:shop_tex
+stage_shop_32 refs:shop_area_tex,shop_tex
+stage_shop_40 refs:shop_tex
+stage_shop_43 refs:shop_area_tex,shop_tex
+stage_shop_49 refs:shop_area_tex,shop_tex
+stage_shop_63 refs:shop_area_tex,shop_tex
+stage_shop_65 refs:shop_area_tex,shop_tex
+stage_shop_74 refs:shop_area_tex,shop_tex
+stage_shop_80
+siro_2_tex
+siro_2_area_tex_0
+siro_2_area_tex_1
+siro_2_area_tex_2
+nsiro2_Cptx
+stage_siro_90 refs:siro_2_area_tex_0,siro_2_tex
+stage_siro_96 refs:siro_2_area_tex_1,siro_2_tex
+stage_siro_104 refs:siro_2_area_tex_2,siro_2_tex
+stage_siro_111 refs:siro_2_area_tex_0,siro_2_tex
+stage_siro_113 refs:siro_2_area_tex_2,siro_2_tex
+siro_3_tex
+siro_4_tex
+siro_193_tex
+siro_3_area_tex_0
+siro_3_area_tex_1
+siro_3_area_tex_2
+siro_3_area_tex_3
+siro_4_area_tex_0
+siro_4_area_tex_1
+nsiro3_Cptx
+stage_siro_128 refs:siro_3_area_tex_0,siro_3_tex
+stage_siro_138 refs:siro_3_area_tex_1,siro_3_tex
+stage_siro_145 refs:siro_3_area_tex_3,siro_3_tex
+stage_siro_148 refs:siro_3_area_tex_1,siro_3_tex
+stage_siro_156 refs:siro_3_area_tex_2,siro_3_tex
+stage_siro_168 refs:siro_4_area_tex_0,siro_4_tex
+stage_siro_176 refs:siro_4_area_tex_0,siro_4_tex
+stage_siro_183 refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_184 refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_187 refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_190 refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_193 refs:siro_4_area_tex_0,siro_193_tex
+goemon
+ngoemon_face_Gptx
+ngoemon_Gptx
+goemon_motion refs:goemon
+ebisumaru
+nebisumaru_face_Eptx
+nebisumaru_Eptx
+ebisumaru_motion refs:ebisumaru
+sasuke
+nsasuke_face_Sptx
+nsasuke_Sptx
+sasuke_motion refs:sasuke
+yae
+nyae_face_Yptx
+nyae_Yptx
+yae_motion refs:yae
+tree_douchu_0 refs:tree
+tree_douchu_6 refs:tree
+tree_douchu_7 refs:tree
+tree_douchu_12 refs:tree
+tree_douchu_16 refs:tree
+tree_douchu_17 refs:tree
+tree_douchu_18 refs:tree
+tree_douchu_19 refs:tree
+tree_douchu_20 refs:tree
+tree_douchu_14 refs:tree
+tree_douchu_15 refs:tree
+tree_douchu_21 refs:tree
+tree_douchu_22 refs:tree
+tree_douchu_23 refs:tree
+tree_douchu_28 refs:tree
+tree_douchu_25 refs:tree
+tree_douchu_37 refs:tree
+tree_douchu_32 refs:tree
+tree_douchu_33 refs:tree
+tree_douchu_31 refs:tree
+tree_douchu_10 refs:tree
+tree_douchu_11 refs:tree
+tree_machi_1 refs:tree
+tree_machi_2 refs:tree
+tree_machi_3 refs:tree
+tree_machi_4 refs:tree
+tree_machi_5 refs:tree
+tree_machi_10 refs:tree
+tree_machi_15 refs:tree
+tree_machi_19 refs:tree
+tree_machi_21 refs:tree
+tree_machi_27 refs:tree
+tree_machi_28 refs:tree
+tree_machi_30 refs:tree
+item_effect
+husuma_tex
+kabutogani_uni_tex
+tatami_uni_tex
+box_tex
+niou_tex
+guard_tex
+otukitai_uni_tex
+toge_uni_tex
+susi_tex
+tobira5_uni_tex
+asiba5_uni_tex
+water_st2_tex
+magma5_tex
+st3_tex
+water_tex
+water_machi_tex
+waterfall_tex
+water_st1_tex
+water_st1_2_tex
+file_358
+water_st3_tex
+taimatu_uni_tex
+ufo_tex
+file_362
+sakura_uni_tex
+tonosama_uni_tex
+danshin_ranko_tex
+snow_uni_tex
+door_dotyu_uni_tex
+water_ring_uni_tex
+baron_tex
+chara_uni_tex
+oyakata_uni_tex
+water_st2_2_tex
+lift_uni_tex
+butai_light_tex
+rotating_room_uni_tex
+water_st4_tex
+file_377
+soup_tex
+water_ef_tex
+kunai_tex
+camera_tex
+shop_chara_tex
+wave_tex
+metal_tex
+tree
+nitem_effect_Iptx
+nenemy_uni_Nptx
+ntree_Tptx
+nenemy_Nptx
+nenemy2_Nptx
+nenemy3_Nptx
+nenemy4_Nptx
+nenemy5_Nptx
+nenemy6_Nptx
+nenemy7_Nptx
+nenemy8_Nptx
+nenemy9_Nptx
+nenemy10_Nptx
+d_uni
+tegata
+bakuhatu refs:item_effect
+dango2 refs:item_effect
+korezou refs:item_effect
+yajirushi refs:item_effect
+signboard
+ooiri
+otukitai refs:otukitai_uni_tex,item_effect
+otukitai_present refs:otukitai_uni_tex,item_effect
+hanataba_otukitai refs:item_effect
+otukitai_jump refs:otukitai_uni_tex,item_effect
+d_kte_b_bomb
+d_kte_c_shadow
+kubideko
+sisigasira
+sikaodori refs:item_effect
+tatami refs:tatami_uni_tex
+rolling_rock
+tubo refs:item_effect
+kagi refs:item_effect
+zyoumae refs:item_effect
+taimatu refs:taimatu_uni_tex
+manji_block
+hanging_ceiling refs:toge_uni_tex
+toge refs:toge_uni_tex
+bomb refs:item_effect
+wood_asiba
+kabutogani refs:kabutogani_uni_tex
+log_asiba
+switch
+niou refs:niou_tex
+signboard_two_legs
+stone_pillar
+dogu
+mmimic refs:chara_uni_tex
+daibutu_hand refs:niou_tex
+yuurei refs:tonosama_uni_tex,item_effect
+daruma
+syansyan
+syaku
+kakasi
+danser_legs
+burikin
+hikeshi
+kadomatu
+wagashi
+tatunootosigo
+hanafuda
+daruma_san
+oba
+sansyoku_dango
+hadou_ninja_uni_tex
+syouyu_uo
+jtoro refs:susi_tex
+jgyoku refs:susi_tex
+jebi refs:susi_tex
+sensha
+kani
+yoroi
+musical
+hannya
+kabukimono
+tenjou_ninja
+oyakata refs:oyakata_uni_tex
+bamboo_mask refs:item_effect
+takosanba
+sumotako
+turu_bomber refs:item_effect
+take_hebi
+wave5 refs:asiba5_uni_tex
+blade
+sensu refs:asiba5_uni_tex
+zabuton refs:asiba5_uni_tex
+drum refs:asiba5_uni_tex
+mirror
+belcon5
+cyoutin refs:st3_tex
+kitune_omen refs:st3_tex
+fall_bomb refs:st3_tex
+skipping
+toge_chain
+oyakata_bomb
+oyakata_manjuu
+oyakata_door
+monoshiri
+ryu
+mizuya_shadow
+shugyo3_asiba
+ufo_game refs:ufo_tex
+udon refs:taimatu_uni_tex
+turner
+hina refs:st3_tex
+ufo_power refs:ufo_tex
+ufo_panel refs:ufo_tex
+egoe_angry
+birriyard_ball
+benkei refs:chara_uni_tex
+ufo_seed refs:ufo_tex
+koro
+st3_asiba refs:st3_tex
+asiba5 refs:asiba5_uni_tex
+lift refs:lift_uni_tex
+syougi refs:taimatu_uni_tex
+husuma refs:husuma_tex
+normal_tobira refs:kabutogani_uni_tex
+tobira5 refs:tobira5_uni_tex
+edo_tobira refs:door_dotyu_uni_tex
+door_dotyu refs:door_dotyu_uni_tex
+carry_box refs:box_tex
+iron_box
+file_510
+ooedo_tobira refs:door_dotyu_uni_tex
+kyushu_bridge
+vram_stone
+vram_telepo
+tennai_tobira
+water_300
+water_300_2
+water_304
+water_304_2
+water_307
+water_309
+water_312
+water_314
+water_315
+water_323
+water_unused
+water_329
+water_330
+water_333
+water_335
+water_338
+water_338_2
+water_338_3
+water_339
+water_350
+water_353
+water_354
+water_356
+water_360
+water_322
+water_363
+water_51
+water_52
+water_54
+water_57
+water_59
+water_62
+water_58
+water_48
+water_63
+water_182
+water_170
+water_179
+water_12
+water_145
+water_131
+water_134
+water_148
+water_145_2
+soup_152
+water_153
+soup_145
+soup_136
+soup_135
+water_unused_2
+water_67
+water_70
+water_137
+water_313
+water_334
+water_73 refs:water_st2_2_tex
+kaidan
+butai_light_1
+butai_light_2
+butai
+danshin_ranko refs:danshin_ranko_tex
+water_ef_51 refs:water_ef_tex
+water_ef_52 refs:water_ef_tex
+water_ef_54 refs:water_ef_tex
+water_ef_57 refs:water_ef_tex
+water_ef_59 refs:water_ef_tex
+water_ef_62 refs:water_ef_tex
+water_ef_unused refs:water_ef_tex
+water_ef_67 refs:water_ef_tex
+water_ef_70 refs:water_ef_tex
+water_ef_48 refs:water_ef_tex
+water_ef_58 refs:water_ef_tex
+water_ef_63 refs:water_ef_tex
+sasuke_battery
+suimon
+yari
+sisiodosi
+st5_bomb_door refs:asiba5_uni_tex
+bridge_asiba
+st4_asiba
+koryuuta_flute
+water_ef_73 refs:water_ef_tex
+water_365
+water_366
+water_369
+water_370
+water_371
+waterfall_340
+water_340
+water_9
+water_9_2
+water_338_4
+water_97
+water_98
+water_105
+water_112
+water_111
+water_111_2
+water_378
+water_381
+water_ring refs:water_ring_uni_tex
+sakura refs:sakura_uni_tex
+snow refs:snow_uni_tex
+water_341
+ushiwaka refs:chara_uni_tex
+water_95
+water_95_2
+water_100
+water_110
+water_110_2
+dog
+townsfolk_old_man
+townsfolk_boy
+townsfolk_purple_woman
+townsfolk_girl
+townsfolk_brown_man
+suri
+townsfolk_hiker
+townsfolk_middle_aged_man
+townsfolk_blue_man
+townsfolk_red_woman
+townsfolk_running_man
+townsfolk_farmer
+townsfolk_ronin
+townsfolk_guard refs:guard_tex
+townsfolk_lantern_guard refs:guard_tex
+townsfolk_young_woman
+tonosama refs:tonosama_uni_tex
+yukihime
+yae_demo
+ebisumaru_demo refs:camera_tex
+goemon_demo refs:metal_tex
+dango_plate
+dango_glow
+shop_yorozuya_table
+shop_part_oyaji
+shop_restaurant_table
+title_town
+impact_demo
+title_kashiwagi
+title_field
+title_back_tex
+title_house
+yusou_asiba
+inn_sleep
+shop_uranai_dancer refs:shop_chara_tex
+shop_restaurant refs:shop_chara_tex
+shop_tourism_woman refs:shop_chara_tex
+shop_drunk refs:shop_chara_tex
+shop_sleeping_woman refs:shop_chara_tex
+shop_kneeling_woman refs:shop_chara_tex
+shop_fan_woman refs:shop_chara_tex
+shop_yorozuya refs:shop_chara_tex
+shop_old_woman refs:shop_chara_tex
+tensouki_receptionist refs:shop_chara_tex
+shop_blue_kimono_man refs:shop_chara_tex
+shop_priest refs:shop_chara_tex
+shop_hostess refs:shop_chara_tex
+yadoya_oyaji refs:shop_chara_tex
+shop_idle refs:shop_chara_tex
+shop_guard refs:shop_chara_tex
+shop_mokubei refs:shop_chara_tex
+shop_uranai refs:shop_chara_tex
+shop_gym_trainer refs:shop_chara_tex
+tensouki
+shop_part_6
+tensouki_block
+shop_signboard
+danshin refs:danshin_ranko_tex
+ranko refs:danshin_ranko_tex
+edo_tobira_wall
+show_atari
+shop_basket refs:metal_tex
+kihachi refs:chara_uni_tex
+debris
+soyakata refs:oyakata_uni_tex
+kyushu_signboard
+shop_witch refs:shop_chara_tex
+shop_eboshi_priest refs:shop_chara_tex
+miracle_item
+baron refs:baron_tex
+sc_face_player
+omitchan
+st3_door
+koi
+st2_door
+ladder refs:door_dotyu_uni_tex
+glass5
+tofu
+sasuke_demo refs:kunai_tex
+st4_door
+entrance_sign
+propeller
+belcon4
+appear_asiba
+st4_susi
+fish
+ladder_mid refs:door_dotyu_uni_tex
+ladder_long refs:door_dotyu_uni_tex
+pillar5
+colon
+shalon
+polon
+koryuuta refs:chara_uni_tex
+rotating_room refs:rotating_room_uni_tex
+minimap_300
+minimap_304
+minimap_305
+minimap_306
+minimap_307
+minimap_310
+minimap_311
+minimap_312
+minimap_313
+minimap_314
+minimap_315
+minimap_316
+minimap_317
+minimap_318
+minimap_319
+minimap_320
+minimap_321
+minimap_322
+minimap_323
+minimap_324
+minimap_325
+minimap_326
+minimap_327
+minimap_328
+minimap_329
+minimap_330
+minimap_331
+minimap_332
+minimap_333
+minimap_334
+minimap_335
+minimap_336
+minimap_337
+minimap_338
+minimap_339
+minimap_340
+minimap_350
+minimap_351
+minimap_352
+minimap_353
+minimap_354
+minimap_355
+minimap_356
+minimap_357
+minimap_358
+minimap_359
+minimap_360
+minimap_361
+minimap_362
+minimap_363
+minimap_364
+minimap_365
+minimap_366
+minimap_367
+minimap_368
+minimap_369
+minimap_370
+minimap_371
+minimap_373
+minimap_374
+minimap_375
+minimap_376
+minimap_377
+minimap_378
+minimap_379
+minimap_380
+minimap_381
+uso_asiba
+minimap_301
+minimap_302
+minimap_303
+meat_hammer
+ebisu_camera refs:camera_tex
+ice_kunai refs:kunai_tex
+yae_bazooka
+wave_174
+wave_175
+wave_177
+wave_181
+magma_173
+st4_shade
+minimap_308
+minimap_309
+sc_face_shalon
+sc_face_baron
+sc_face_colon
+sc_face_danshin
+sc_face_polon
+sc_face_impact
+sc_face_korezou
+sc_face_koryuta
+sc_face_monoshiri
+sc_face_omitsu
+sc_face_ranko
+shop_glass
+wave_181_2
+wave_181_3
+metal_kiseru refs:metal_tex
+metal_kozuchi refs:metal_tex
+metal_kunai refs:metal_tex
+metal_katana refs:metal_tex
+enemy_0
+enemy_1
+enemy_2
+enemy_3
+enemy_4
+enemy_5
+enemy_6
+enemy_7
+enemy_8
+enemy_9
+enemy_10
+enemy_11
+enemy_12
+enemy_13
+enemy_14
+enemy_15
+enemy_16
+enemy_17
+enemy_18
+enemy_19
+enemy_20
+enemy_21
+enemy_22
+enemy_23
+enemy_24
+enemy_25
+enemy_26
+enemy_27
+enemy_28
+enemy_29
+enemy_30
+enemy_31
+enemy_32
+enemy_33
+enemy_34
+enemy_35
+enemy_36
+enemy_37
+enemy_38
+enemy_39
+enemy_84
+enemy_86
+enemy_40
+enemy_41
+enemy_47
+enemy_48
+enemy_49
+enemy_50
+enemy_51
+enemy_52
+enemy_53
+enemy_54
+enemy_55
+enemy_56
+enemy_57
+enemy_58
+enemy_59
+enemy_60
+enemy_61
+enemy_62
+enemy_63
+enemy_64
+enemy_65
+enemy_66
+enemy_67
+enemy_68
+enemy_69
+enemy_70
+enemy_71
+enemy_72
+enemy_73
+enemy_85
+enemy_89
+enemy_90
+enemy_91
+enemy_92
+enemy_93
+enemy_94
+enemy_95
+enemy_96
+enemy_97
+enemy_98
+enemy_99
+enemy_100
+enemy_101
+enemy_102
+enemy_103
+enemy_104
+enemy_105
+enemy_106
+enemy_107
+enemy_108
+enemy_109
+enemy_110
+enemy_111
+enemy_112
+enemy_113
+enemy_114
+enemy_115
+enemy_116
+enemy_117
+enemy_118
+enemy_119
+enemy_120
+enemy_128
+enemy_129
+enemy_130
+enemy_131
+enemy_132
+enemy_133
+enemy_134
+enemy_135
+enemy_136
+enemy_137
+enemy_138
+enemy_139
+enemy_140
+enemy_141
+enemy_142
+enemy_143
+enemy_144
+enemy_145
+enemy_146
+enemy_147
+enemy_148
+enemy_149
+enemy_150
+enemy_151
+enemy_152
+enemy_153
+enemy_154
+enemy_155
+enemy_156
+enemy_157
+enemy_168
+enemy_169
+enemy_170
+enemy_171
+enemy_172
+enemy_173
+enemy_174
+enemy_175
+enemy_176
+enemy_177
+enemy_178
+enemy_179
+enemy_180
+enemy_181
+enemy_182
+enemy_183
+enemy_184
+enemy_185
+enemy_186
+enemy_187
+enemy_188
+enemy_189
+enemy_190
+enemy_191
+enemy_192
+enemy_193
+enemy_197
+enemy_300
+enemy_301
+enemy_302
+enemy_303
+enemy_304
+enemy_305
+enemy_306
+enemy_307
+enemy_308
+enemy_309
+enemy_310
+enemy_311
+enemy_312
+enemy_313
+enemy_314
+enemy_315
+enemy_316
+enemy_317
+enemy_318
+enemy_319
+enemy_320
+enemy_321
+enemy_322
+enemy_323
+enemy_324
+enemy_345
+enemy_346
+enemy_347
+enemy_325
+enemy_326
+enemy_327
+enemy_328
+enemy_329
+enemy_330
+enemy_331
+enemy_332
+enemy_333
+enemy_334
+enemy_335
+enemy_336
+enemy_337
+enemy_338
+enemy_339
+enemy_340
+enemy_341
+enemy_342
+enemy_343
+enemy_344
+enemy_348
+enemy_350
+enemy_351
+enemy_352
+enemy_353
+enemy_354
+enemy_355
+enemy_356
+enemy_357
+enemy_358
+enemy_359
+enemy_360
+enemy_361
+enemy_362
+enemy_363
+enemy_382
+enemy_384
+enemy_386
+enemy_389
+enemy_364
+enemy_365
+enemy_366
+enemy_367
+enemy_368
+enemy_369
+enemy_370
+enemy_371
+enemy_372
+enemy_373
+enemy_374
+enemy_375
+enemy_376
+enemy_377
+enemy_378
+enemy_379
+enemy_380
+enemy_381
+enemy_383
+enemy_385
+enemy_387
+enemy_388
+enemy_400
+enemy_401
+enemy_402
+enemy_403
+enemy_404
+enemy_405
+enemy_406
+enemy_407
+enemy_408
+enemy_409
+enemy_410
+enemy_411
+enemy_412
+enemy_413
+enemy_414
+enemy_415
+enemy_416
+enemy_417
+enemy_418
+enemy_419
+enemy_420
+enemy_421
+enemy_422
+enemy_423
+enemy_424
+enemy_425
+enemy_426
+enemy_427
+enemy_428
+enemy_429
+enemy_430
+enemy_431
+enemy_432
+enemy_433
+enemy_434
+enemy_435
+enemy_436
+enemy_437
+enemy_438
+enemy_439
+enemy_440
+enemy_441
+enemy_442
+enemy_443
+enemy_444
+enemy_445
+enemy_446
+enemy_447
+enemy_448
+enemy_449
+enemy_450
+enemy_451
+enemy_452
+enemy_453
+enemy_454
+enemy_455
+enemy_456
+enemy_457
+enemy_458
+enemy_459
+enemy_460
+enemy_461
+enemy_462
+enemy_463
+enemy_464
+enemy_465
+enemy_466
+enemy_467
+enemy_468
+enemy_469
+enemy_470
+enemy_471
+enemy_472
+enemy_473
+enemy_474
+enemy_475
+enemy_476
+enemy_477
+enemy_478
+enemy_480
+enemy_481
+enemy_482
+enemy_483
+ocs_0
+ocs_1
+ocs_2
+ocs_3
+ocs_4
+ocs_5
+ocs_6
+ocs_7
+ocs_8
+ocs_9
+ocs_empty
+ocs_10
+ocs_11
+ocs_12
+ocs_13
+ocs_14
+ocs_15
+ocs_16
+ocs_17
+ocs_18
+ocs_19
+ocs_20
+ocs_21
+ocs_22
+ocs_23
+ocs_24
+ocs_25
+ocs_26
+ocs_27
+ocs_28
+ocs_29
+ocs_30
+ocs_31
+ocs_32
+ocs_33
+ocs_34
+nboss3d_Bptx
+boss3d_uni
+bspark
+burst
+ksmoke
+spray
+impact_bust
+kirakira
+ryo
+kashiwagi
+stage_road
+taisanba
+marble
+stage_sea
+momo
+momo_ef
+impact_glow
+haikei_congratulations
+haikei_sunset
+haikei_space
+nbomber_Rptx
+impact
+bomber_hud
+rock
+bomber_hill
+bomber_enemy
+bomber_prop
+bomber_big
+bomber_water
+bomber_enemy2
+bomber_prop2
+bomber_big2
+haikei_sky
+haikei_hangar
+bomber_enemy3
+bomber_prop3
+bomber_big3
+ndiary_Aptx
+diary_uni
+gnote
+npause_Pptx
+atlas
+atlas_face
+pause_uni
+status
+shugyo_UNI_TEX
+ngameover_Vptx
+gameover
+nopening_Optx
+tombi
+op_ebisumaru
+lball
+op_lord_princess
+op_danshin_ranko
+senkan
+op_siro
+goemon_wink
+geton_beam
+geton_machinery
+ending_space
+ending_yama
+ending_mati
+ending_photo
+staff_0
+staff_1
+staff_2
+staff_3
+staff_4
+staff_5
+staff_6
+staff_7
+staff_8
+staff_9
+staff_10
+staff_11
+staff_12
+staff_13
+staff_14
+staff_15
+staff_16
+staff_17
+staff_18
+staff_19
+staff_20
+staff_21
+staff_22
+staff_23
+staff_24
+staff_25
+staff_26
+staff_27
+staff_28
+staff_29
+staff_30
+staff_31
+staff_32
+showtitle_tex
+ntitle_Lptx
+logo
+start_option
+glogo
+demo_keys_unused_1
+demo_keys_325
+demo_keys_312
+demo_keys_9
+demo_keys_unused_2
+demo_keys_345
+demo_keys_84
+demo_keys_unused_3
+demo_keys_389
+demo_keys_89
+demo_keys_unused_4
+demo_keys_unused_5
+demo_keys_344
+demo_keys_85
+demo_keys_unused_6
+demo_keys_383
+demo_keys_197
+demo_keys_387
+demo_keys_483
+demo_keys_unused_7

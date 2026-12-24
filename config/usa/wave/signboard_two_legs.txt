@@ -1,0 +1,2 @@
+// Wave 431 (0x1AF)
+g_signboard_two_legs_tex_1 = 0x08000800; // type:tex pic:signboardtwolegs01_Ntex

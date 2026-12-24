@@ -1,0 +1,2 @@
+// Wave 474 (0x1DA)
+g_mirror_tex_1 = 0x080003D0; // type:tex pic:mirror01_Ntex

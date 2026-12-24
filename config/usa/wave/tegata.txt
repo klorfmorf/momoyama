@@ -1,0 +1,2 @@
+// Wave 400 (0x190)
+g_tegata_tex_1 = 0x080002F0; // type:tex pic:tegata01_Ntex

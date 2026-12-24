@@ -1,173 +1,204 @@
-#include "sys/sd_main.h"
+/*
+ * Author: unknown
+ */
+
 #include "common.h"
-#include "sys/sd_sub1.h"
-#include "sys/se_tbl1.h"
-#include "sys/se_tbl2.h"
-#include "sys/se_tbl3.h"
-#include "sys/sys.h"
-#include "sys/rom_decode.h"
+#include "sd_work.h"
+#include "segments.h"
 #include "sys/audiomgr.h"
 #include "sys/bgm_tbl.h"
+#include "sys/decode.h"
 #include "sys/demo.h"
 #include "sys/main.h"
+#include "sys/sd_sub1.h"
+#include "sys/sys.h"
+#include "data/files/bgm.h"
+#include "data/files/se_tbl.h"
+#include "data/files/sound.h"
+#include "data/files/sound_room.h"
 
-#include "prevent_bss_reordering.h"
+void SsAllOff(void);
+void SsBgmOff(void);
+void sd_main_volume_down(void);
+void sd_main_volume_up(void);
+void SsStereo(void);
+void SsMono(void);
+void SsFadeOut(void);
+void SsTempoUpSet(void);
+void SsTempoUpClr(void);
+void SsVolDownSet(void);
+void SsVolDownClr(void);
 
-ALMicroTime func_80038938(void *node);
-void func_80038A20(void);
-void func_8003889C(ALPlayer *player);
-unsigned char func_80039440(unsigned char kind);
-void func_80038E20(void);
-void func_80038F68(void);
-void func_800396DC(void);
-void func_8003996C(unsigned char arg0, unsigned short arg1, unsigned char arg2);
-void func_80039A70(void);
-void func_80039E9C(int arg0);
-void func_80039F3C(void);
-void func_80039F60(void);
-void func_80039F84(void);
-void func_8003A060(void);
-void func_8003A138(void);
-void func_8003A1C4(void);
-void func_8003A1E8(void);
-void func_8003A204(void);
-void func_8003A228(void);
-void func_8003987C(void);
-void func_800397B8(unsigned short, unsigned char);
-void func_80039554(void);
-void func_800390D8(void);
-void func_8003A24C(void);
+#define HEAP_SIZE (SD_BANKS_SIZE + 0x35860)
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned int D_8006E240[8] = {
-    0x0007EC20, 0x00086B10, 0x0008B400, 0x00096E70, 0x00096F80, 0x00097090, 0x000971A0, 0x000972B0,
+static unsigned int bank_rom_starts[SD_BANK_COUNT] = {
+#include "data/files/sd_main_bank_rom_starts.inc"
 };
 
-unsigned int D_8006E260[8] = {
-    0x00086B10, 0x0008B400, 0x00096E70, 0x00096F80, 0x00097090, 0x000971A0, 0x000972B0, 0x000973C0,
+static unsigned int bank_rom_ends[SD_BANK_COUNT] = {
+#include "data/files/sd_main_bank_rom_ends.inc"
 };
 
-unsigned char *D_8006E280[8] = {
-    (unsigned char *) 0x000973C0, (unsigned char *) 0x001AB460, (unsigned char *) 0x002537E0,
-    (unsigned char *) 0x00550330, (unsigned char *) 0x005508D0, (unsigned char *) 0x00550E70,
-    (unsigned char *) 0x00551410, (unsigned char *) 0x005519B0,
+static unsigned char *wave_rom_starts[SD_BANK_COUNT] = {
+#include "data/files/sd_main_wave_rom_starts.inc"
 };
 
-SoundData *D_8006E2A0[3] = {
-    D_80073038, D_8007477C, D_80075BD0,
+static SdData *se_tables[3] = {
+    g_se_tbl_1_sounds, g_se_tbl_2_sounds, g_se_tbl_3_sounds,
 };
 
-unsigned char D_8006E2AC = 0;
+static unsigned char bgm_group = 0;
 
-s32 D_8006E2B0[10] = {
+s32 g_fx_params[10] = {
     1, 12000,
     0, 7160, 12000, 0, 32767, 0, 0, 0,
 };
 
-unsigned int D_8006E2D8[95] = {
-    0x00551F50, 0x00552670, 0x005538F0, 0x005539F0, 0x00553BA0, 0x00553D40, 0x00554800, 0x00555450,
-    0x00555EC0, 0x00556920, 0x00556AE0, 0x00557510, 0x00558060, 0x005594A0, 0x00559950, 0x00559E40,
-    0x0055A3A0, 0x0055B4A0, 0x0055B8F0, 0x0055BAC0, 0x0055C2A0, 0x0055CC50, 0x0055D7A0, 0x0055DB00,
-    0x0055E290, 0x0055E930, 0x0055EA40, 0x0055F1B0, 0x0055FB40, 0x00560230, 0x005605F0, 0x00560FA0,
-    0x00561080, 0x00561790, 0x005618B0, 0x005619F0, 0x00561B20, 0x00562210, 0x00562D90, 0x00563820,
-    0x005641F0, 0x00564930, 0x00564A50, 0x00565C70, 0x005668E0, 0x00566A30, 0x00567210, 0x00567660,
-    0x00567AB0, 0x00567D40, 0x00568280, 0x005688E0, 0x00568DE0, 0x00569C40, 0x0056AC00, 0x0056ADE0,
-    0x0056B8A0, 0x0056BB90, 0x0056C250, 0x0056C320, 0x0056C3C0, 0x0056C470, 0x0056C4B0, 0x0056CB60,
-    0x0056D490, 0x0056E900, 0x0056ECB0, 0x0056F280, 0x0056F600, 0x0056FC10, 0x00570420, 0x005708C0,
-    0x00570D50, 0x00570F60, 0x005717B0, 0x00571F90, 0x00572B10, 0x00572EC0, 0x00573160, 0x00573AE0,
-    0x00573D10, 0x00573DA0, 0x00573EE0, 0x00573F90, 0x00574570, 0x00574770, 0x005747C0, 0x00574C00,
-    0x005751C0, 0x005756E0, 0x00575AB0, 0x005765C0, 0x00576C70, 0x00576D10, 0x00576D40,
+static unsigned int bgm_rom_starts[95] = {
+    FILE_ROM_START(bgm_10), FILE_ROM_START(bgm_11), FILE_ROM_START(bgm_12),
+    FILE_ROM_START(bgm_13), FILE_ROM_START(bgm_14), FILE_ROM_START(bgm_15),
+    FILE_ROM_START(bgm_16), FILE_ROM_START(bgm_17), FILE_ROM_START(bgm_18),
+    FILE_ROM_START(bgm_19), FILE_ROM_START(bgm_1a), FILE_ROM_START(bgm_1b),
+    FILE_ROM_START(bgm_1c), FILE_ROM_START(bgm_1d), FILE_ROM_START(bgm_1e),
+    FILE_ROM_START(bgm_1f), FILE_ROM_START(bgm_20), FILE_ROM_START(bgm_21),
+    FILE_ROM_START(bgm_22), FILE_ROM_START(bgm_23), FILE_ROM_START(bgm_24),
+    FILE_ROM_START(bgm_25), FILE_ROM_START(bgm_26), FILE_ROM_START(bgm_27),
+    FILE_ROM_START(bgm_28), FILE_ROM_START(bgm_29), FILE_ROM_START(bgm_2a),
+    FILE_ROM_START(bgm_2b), FILE_ROM_START(bgm_2c), FILE_ROM_START(bgm_2d),
+    FILE_ROM_START(bgm_2e), FILE_ROM_START(bgm_2f), FILE_ROM_START(bgm_30),
+    FILE_ROM_START(bgm_31), FILE_ROM_START(bgm_32), FILE_ROM_START(bgm_33),
+    FILE_ROM_START(bgm_34), FILE_ROM_START(bgm_35), FILE_ROM_START(bgm_36),
+    FILE_ROM_START(bgm_37), FILE_ROM_START(bgm_38), FILE_ROM_START(bgm_39),
+    FILE_ROM_START(bgm_3a), FILE_ROM_START(bgm_3b), FILE_ROM_START(bgm_3c),
+    FILE_ROM_START(bgm_3d), FILE_ROM_START(bgm_3e), FILE_ROM_START(bgm_3f),
+    FILE_ROM_START(bgm_40), FILE_ROM_START(bgm_41), FILE_ROM_START(bgm_42),
+    FILE_ROM_START(bgm_43), FILE_ROM_START(bgm_44), FILE_ROM_START(bgm_45),
+    FILE_ROM_START(bgm_46), FILE_ROM_START(bgm_47), FILE_ROM_START(bgm_48),
+    FILE_ROM_START(bgm_49), FILE_ROM_START(bgm_4a), FILE_ROM_START(bgm_4b),
+    FILE_ROM_START(bgm_4c), FILE_ROM_START(bgm_4d), FILE_ROM_START(bgm_4e),
+    FILE_ROM_START(bgm_4f), FILE_ROM_START(bgm_50), FILE_ROM_START(bgm_51),
+    FILE_ROM_START(bgm_52), FILE_ROM_START(bgm_53), FILE_ROM_START(bgm_54),
+    FILE_ROM_START(bgm_55), FILE_ROM_START(bgm_56), FILE_ROM_START(bgm_57),
+    FILE_ROM_START(bgm_58), FILE_ROM_START(bgm_59), FILE_ROM_START(bgm_5a),
+    FILE_ROM_START(bgm_5b), FILE_ROM_START(bgm_5c), FILE_ROM_START(bgm_5d),
+    FILE_ROM_START(bgm_5e), FILE_ROM_START(bgm_5f), FILE_ROM_START(bgm_60),
+    FILE_ROM_START(bgm_61), FILE_ROM_START(bgm_62), FILE_ROM_START(bgm_63),
+    FILE_ROM_START(bgm_64), FILE_ROM_START(bgm_65), FILE_ROM_START(bgm_66),
+    FILE_ROM_START(bgm_67), FILE_ROM_START(bgm_68), FILE_ROM_START(bgm_69),
+    FILE_ROM_START(bgm_6a), FILE_ROM_START(bgm_6b), FILE_ROM_START(bgm_6c),
+    FILE_ROM_START(bgm_6d), FILE_ROM_START(bgm_6e),
 };
 
-unsigned int D_8006E454[95] = {
-    0x00552670, 0x005538F0, 0x005539F0, 0x00553BA0, 0x00553D40, 0x00554800, 0x00555450, 0x00555EC0,
-    0x00556920, 0x00556AE0, 0x00557510, 0x00558060, 0x005594A0, 0x00559950, 0x00559E40, 0x0055A3A0,
-    0x0055B4A0, 0x0055B8F0, 0x0055BAC0, 0x0055C2A0, 0x0055CC50, 0x0055D7A0, 0x0055DB00, 0x0055E290,
-    0x0055E930, 0x0055EA40, 0x0055F1B0, 0x0055FB40, 0x00560230, 0x005605F0, 0x00560FA0, 0x00561080,
-    0x00561790, 0x005618B0, 0x005619F0, 0x00561B20, 0x00562210, 0x00562D90, 0x00563820, 0x005641F0,
-    0x00564930, 0x00564A50, 0x00565C70, 0x005668E0, 0x00566A30, 0x00567210, 0x00567660, 0x00567AB0,
-    0x00567D40, 0x00568280, 0x005688E0, 0x00568DE0, 0x00569C40, 0x0056AC00, 0x0056ADE0, 0x0056B8A0,
-    0x0056BB90, 0x0056C250, 0x0056C320, 0x0056C3C0, 0x0056C470, 0x0056C4B0, 0x0056CB60, 0x0056D490,
-    0x0056E900, 0x0056ECB0, 0x0056F280, 0x0056F600, 0x0056FC10, 0x00570420, 0x005708C0, 0x00570D50,
-    0x00570F60, 0x005717B0, 0x00571F90, 0x00572B10, 0x00572EC0, 0x00573160, 0x00573AE0, 0x00573D10,
-    0x00573DA0, 0x00573EE0, 0x00573F90, 0x00574570, 0x00574770, 0x005747C0, 0x00574C00, 0x005751C0,
-    0x005756E0, 0x00575AB0, 0x005765C0, 0x00576C70, 0x00576D10, 0x00576D40, 0x00576E00,
+static unsigned int bgm_rom_ends[95] = {
+    FILE_ROM_END(bgm_10), FILE_ROM_END(bgm_11), FILE_ROM_END(bgm_12),
+    FILE_ROM_END(bgm_13), FILE_ROM_END(bgm_14), FILE_ROM_END(bgm_15),
+    FILE_ROM_END(bgm_16), FILE_ROM_END(bgm_17), FILE_ROM_END(bgm_18),
+    FILE_ROM_END(bgm_19), FILE_ROM_END(bgm_1a), FILE_ROM_END(bgm_1b),
+    FILE_ROM_END(bgm_1c), FILE_ROM_END(bgm_1d), FILE_ROM_END(bgm_1e),
+    FILE_ROM_END(bgm_1f), FILE_ROM_END(bgm_20), FILE_ROM_END(bgm_21),
+    FILE_ROM_END(bgm_22), FILE_ROM_END(bgm_23), FILE_ROM_END(bgm_24),
+    FILE_ROM_END(bgm_25), FILE_ROM_END(bgm_26), FILE_ROM_END(bgm_27),
+    FILE_ROM_END(bgm_28), FILE_ROM_END(bgm_29), FILE_ROM_END(bgm_2a),
+    FILE_ROM_END(bgm_2b), FILE_ROM_END(bgm_2c), FILE_ROM_END(bgm_2d),
+    FILE_ROM_END(bgm_2e), FILE_ROM_END(bgm_2f), FILE_ROM_END(bgm_30),
+    FILE_ROM_END(bgm_31), FILE_ROM_END(bgm_32), FILE_ROM_END(bgm_33),
+    FILE_ROM_END(bgm_34), FILE_ROM_END(bgm_35), FILE_ROM_END(bgm_36),
+    FILE_ROM_END(bgm_37), FILE_ROM_END(bgm_38), FILE_ROM_END(bgm_39),
+    FILE_ROM_END(bgm_3a), FILE_ROM_END(bgm_3b), FILE_ROM_END(bgm_3c),
+    FILE_ROM_END(bgm_3d), FILE_ROM_END(bgm_3e), FILE_ROM_END(bgm_3f),
+    FILE_ROM_END(bgm_40), FILE_ROM_END(bgm_41), FILE_ROM_END(bgm_42),
+    FILE_ROM_END(bgm_43), FILE_ROM_END(bgm_44), FILE_ROM_END(bgm_45),
+    FILE_ROM_END(bgm_46), FILE_ROM_END(bgm_47), FILE_ROM_END(bgm_48),
+    FILE_ROM_END(bgm_49), FILE_ROM_END(bgm_4a), FILE_ROM_END(bgm_4b),
+    FILE_ROM_END(bgm_4c), FILE_ROM_END(bgm_4d), FILE_ROM_END(bgm_4e),
+    FILE_ROM_END(bgm_4f), FILE_ROM_END(bgm_50), FILE_ROM_END(bgm_51),
+    FILE_ROM_END(bgm_52), FILE_ROM_END(bgm_53), FILE_ROM_END(bgm_54),
+    FILE_ROM_END(bgm_55), FILE_ROM_END(bgm_56), FILE_ROM_END(bgm_57),
+    FILE_ROM_END(bgm_58), FILE_ROM_END(bgm_59), FILE_ROM_END(bgm_5a),
+    FILE_ROM_END(bgm_5b), FILE_ROM_END(bgm_5c), FILE_ROM_END(bgm_5d),
+    FILE_ROM_END(bgm_5e), FILE_ROM_END(bgm_5f), FILE_ROM_END(bgm_60),
+    FILE_ROM_END(bgm_61), FILE_ROM_END(bgm_62), FILE_ROM_END(bgm_63),
+    FILE_ROM_END(bgm_64), FILE_ROM_END(bgm_65), FILE_ROM_END(bgm_66),
+    FILE_ROM_END(bgm_67), FILE_ROM_END(bgm_68), FILE_ROM_END(bgm_69),
+    FILE_ROM_END(bgm_6a), FILE_ROM_END(bgm_6b), FILE_ROM_END(bgm_6c),
+    FILE_ROM_END(bgm_6d), FILE_ROM_END(bgm_6e),
 };
 
-void (*D_8006E5D0[14])(void) = {
-    func_80039D60,
-    func_80039DE4,
-    func_80039F3C,
-    func_80039F60,
-    func_80039F84,
-    func_8003A060,
-    func_8003A138,
-    func_8003A138,
-    func_8003A138,
-    func_8003A138,
-    func_8003A1C4,
-    func_8003A1E8,
-    func_8003A204,
-    func_8003A228,
+static void (*cmds[14])(void) = {
+    SsAllOff,
+    SsBgmOff,
+    sd_main_volume_down,
+    sd_main_volume_up,
+    SsStereo,
+    SsMono,
+    SsFadeOut,
+    SsFadeOut,
+    SsFadeOut,
+    SsFadeOut,
+    SsTempoUpSet,
+    SsTempoUpClr,
+    SsVolDownSet,
+    SsVolDownClr,
 };
 
-unsigned char D_8006E608[4] = {
+static unsigned char fade_speeds[4] = {
     1, 2, 8, 8,
 };
 
 // <<<<< bss >>>>>
-unsigned char  D_80172970;
-unsigned char  D_80172971;
-unsigned char  D_80172972[2];
-unsigned short D_80172974;
-unsigned short D_80172976;
-unsigned short D_80172978;
-ALPlayer       D_80172980;
-ALHeap          D_80172998;
-ALBankFile    *D_801729A8[8];
-unsigned char  D_801729C8[0x4E000];
-unsigned char  D_801C09C8;
-unsigned char  D_801C09C9;
-unsigned short D_801C09CA;
-unsigned char  D_801C09CC;
-unsigned char  D_801C09CD;
-signed char    D_801C09CE;
-unsigned char  D_801C09CF;
-unsigned char  D_801C09D0;
-unsigned char  D_801C09D1;
-unsigned char  D_801C09D2;
-unsigned char  D_801C09D3;
-unsigned char  D_801C09D4;
-unsigned char  D_801C09D5;
-unsigned char  D_801C09D6[2];
-unsigned short D_801C09D8;
-unsigned char  D_801C09DA;
-signed char    D_801C09DB;
-unsigned char  D_801C09DC[4];
-unsigned char  D_801C09E0[8];
-unsigned short D_801C09E8[4];
-SoundSet      D_801C09F0;
-unsigned char  D_801C09FC;
-unsigned char  D_801C09FD;
-unsigned int   D_801C0A00[8];
-unsigned int   D_801C0A20;
-unsigned short D_801C0A24;
-unsigned char  D_801C0A26[2];
-unsigned char *D_801C0A28[16];
-ALVoice        D_801C0A68[16];
-SoundWork      D_801C0C28[16];
-SoundWork     *sptr;
-unsigned char *mptr;
-unsigned char  D_801C1730[0x6000];
-void          *D_801C7730[4];
+unsigned char         g_group_bgm_id;
+unsigned char         g_group_bgm_restart;
+unsigned char         g_echo_on[2];
+static unsigned short adjust_code;
+static unsigned short adjust_vol;
+static unsigned short adjust_pan;
+static ALPlayer       pl;
+static ALHeap         heap;
+ALBankFile           *g_sd_banks[SD_BANK_COUNT];
+static unsigned char  heap_buf[HEAP_SIZE];
+static unsigned char  start_delay;
+static unsigned char  req_lock;
+unsigned short        g_sd_tick_count;
+unsigned char         g_voice_id;
+unsigned char         g_bgm_paused;
+signed char           g_sd_volume_step;
+unsigned char         g_sd_volume;
+unsigned char         g_sd_mono;
+unsigned char         g_bgm_fade_speed;
+unsigned char         g_bgm_fade_timer;
+unsigned char         g_bgm_fade_volume;
+unsigned char         g_sd_fade_speed;
+unsigned char         g_sd_fade_timer;
+unsigned char         g_sd_fade_volume[2];
+unsigned short        g_tempo_add;
+unsigned char         g_tempo_up_timer;
+signed char           g_bgm_volume_step;
+unsigned char         g_bgm_volume[4];
+unsigned char         g_se_fade_volumes[8];
+unsigned short        g_se_fade_codes[4];
+static SdStartSet     start_set;
+static unsigned char  bgm_id;
+static unsigned char  req_count;
+static unsigned int   reqs[8];
+static unsigned int   code;
+static unsigned short next_bgm_id;
+static unsigned char  load_delay[2];
+static unsigned char *track_addrs[16];
+ALVoice               g_voices[16];
+SdWork                g_sd_works[16];
+SdWork               *g_sd;
+unsigned char        *g_sd_cmd;
+static unsigned char  bgm_buf[BGM_BUFFER_SIZE];
+void                 *g_fx_refs[4];
 
 // clang-format on
 
-#include "unk.h"
+#include "sys/sd_main.h"
 
-void func_800386E0(void)
+void SdSysInit(void)
 {
     ALSynConfig config;
     amConfig am_config;
@@ -176,75 +207,85 @@ void func_800386E0(void)
     unsigned int size;
     unsigned char *ptr;
 
-    alHeapInit(&D_80172998, D_801729C8, 0x4E000);
-    for (i = 0; i < 8; i++) {
-        size = D_8006E260[i] - D_8006E240[i];
-        D_801729A8[i] = alHeapDBAlloc(0, 0, &D_80172998, 1, size);
-        ptr = (unsigned char *)D_801729A8[i];
+    alHeapInit(&heap, heap_buf, HEAP_SIZE);
+
+    for (i = 0; i < SD_BANK_COUNT; i++) {
+        size = bank_rom_ends[i] - bank_rom_starts[i];
+        g_sd_banks[i] = alHeapDBAlloc(0, 0, &heap, 1, size);
+        ptr = (unsigned char *)g_sd_banks[i];
 
         // clang-format off
         for (j = 0; j < size; j++) { *ptr++ = 0; }
         // clang-format on
 
-        func_80001640(D_8006E240[i], D_801729A8[i], size);
+        main_read_rom(bank_rom_starts[i], g_sd_banks[i], size);
     }
-    for (i = 0; i < 8; i++) {
-        alBnkfNew(D_801729A8[i], D_8006E280[i]);
+
+    for (i = 0; i < SD_BANK_COUNT; i++) {
+        alBnkfNew(g_sd_banks[i], wave_rom_starts[i]);
     }
+
     config.maxVVoices = 16;
     config.maxPVoices = 16;
     config.maxUpdates = 160;
     config.dmaproc = NULL;
     config.outputRate = 0;
-    config.heap = &D_80172998;
+    config.heap = &heap;
     config.fxType = AL_FX_CUSTOM;
-    config.params = D_8006E2B0;
+    config.params = g_fx_params;
+
     am_config.outputRate = 44100;
     am_config.framesPerField = 1;
     am_config.maxACMDSize = 4096;
+
     amCreateAudioMgr(&config, 12, &am_config);
-    func_8003889C(&D_80172980);
+    SdWorkInit(&pl);
 }
 
-void func_8003889C(ALPlayer *player)
+void SdWorkInit(ALPlayer *player)
 {
-    D_801C09C8 = 6;
-    D_801C09CA = D_801C09FD = D_801C09CD = D_801C09D0 = D_801C09FC = 0;
-    D_801C09CF = D_801C09CE = 0;
+    start_delay = 6;
+    g_sd_tick_count = req_count = g_bgm_paused = g_sd_mono = bgm_id = 0;
+    g_sd_volume = g_sd_volume_step = 0;
+
     player->next = NULL;
-    player->handler = func_80038938;
+    player->handler = sd_main_handler;
     player->clientData = player;
-    alSynAddPlayer(D_8007A230, player);
+    alSynAddPlayer(&alGlobals->drvr, player);
 }
 
-ALMicroTime func_80038938(void *node)
+ALMicroTime sd_main_handler(void *node)
 {
-    if (D_801C09C8 != 0) {
-        if (D_801C09C8 == 6) {
-            func_80038A20();
+    if (start_delay != 0) {
+        if (start_delay == 6) {
+            sd_main_init_voices();
         }
-        D_801C09C8--;
+
+        start_delay--;
     } else {
-        if (D_801C0A24 != 0) {
-            func_800396DC();
+        if (next_bgm_id != 0) {
+            sd_main_load_bgm();
         }
-        if (D_80172974 != 0) {
-            func_80038E20();
+        if (adjust_code != 0) {
+            SdParamChangeSet();
         }
-        if (D_801C09C9 == 0) {
-            func_80038F68();
+        if (req_lock == 0) {
+            SoundSet();
         }
-        func_8003A370();
-        D_801C09CA++;
-        if (D_80172971 != 0) {
-            D_80172971 = 0;
-            func_8003996C(1, D_80172970, 0);
+
+        SdSeqInt();
+        g_sd_tick_count++;
+
+        if (g_group_bgm_restart != 0) {
+            g_group_bgm_restart = 0;
+            sd_main_play_group_bgm(1, g_group_bgm_id, 0);
         }
     }
+
     return 5000;
 }
 
-void func_80038A20(void)
+void sd_main_init_voices(void)
 {
     ALVoiceConfig config;
     int i;
@@ -254,199 +295,219 @@ void func_80038A20(void)
     ALVoice *voice;
 
     for (i = 0; i < 16; i++) {
-        voice = &D_801C0A68[i];
+        voice = &g_voices[i];
         config.priority = 10;
         config.fxBus = 0;
         config.unityPitch = 0;
-        alSynAllocVoice(D_8007A230, voice, &config);
-        sptr = &D_801C0C28[i];
-        sptr->bank = sptr->snos = 0;
-        bank = D_801729A8[sptr->bank]->bankArray[0];
-        instrument = bank->instArray[sptr->snos];
+
+        alSynAllocVoice(&alGlobals->drvr, voice, &config);
+        g_sd = &g_sd_works[i];
+        g_sd->bank = g_sd->snos = 0;
+        bank = g_sd_banks[g_sd->bank]->bankArray[0];
+        instrument = bank->instArray[g_sd->snos];
         sound = instrument->soundArray[0];
-        sptr->wavetable = sound->wavetable;
-        sptr->pitch = 0.0f;
-        sptr->last_vol[0] = 0;
-        sptr->last_vol[1] = 0;
-        sptr->voice_on = 1;
-        alSynStartVoiceParams(D_8007A230, voice, sptr->wavetable, 0.0f, 0, 0x40, 0, 0);
+        g_sd->wavetable = sound->wavetable;
+        g_sd->pitch = 0.0f;
+        g_sd->last_volume[0] = 0;
+        g_sd->last_volume[1] = 0;
+        g_sd->voice_on = 1;
+        alSynStartVoiceParams(&alGlobals->drvr, voice, g_sd->wavetable, 0.0f, 0, 0x40, 0, 0);
     }
-    func_80039D60();
-    D_801C7730[0] = alSynGetFXRef(D_8007A230, 0, 0);
+
+    SsAllOff();
+    g_fx_refs[0] = alSynGetFXRef(&alGlobals->drvr, 0, 0);
 }
 
-void func_80038B98(unsigned short arg0)
+void SdSet(unsigned short id)
 {
-    func_80038C30(arg0, 0, 0);
+    SdSetPosVol(id, 0, 0);
 }
 
-void func_80038BC8(unsigned short arg0)
+void SdSet2(unsigned short id)
 {
-    func_80038C30(arg0, 0, 0);
+    SdSetPosVol(id, 0, 0);
 }
 
-void func_80038BF8(unsigned short arg0, unsigned char arg1)
+void SdSetPos(unsigned short id, unsigned char pan)
 {
-    func_80038C30(arg0, arg1, 0);
+    SdSetPosVol(id, pan, 0);
 }
 
-void func_80038C30(unsigned short a, unsigned char b, unsigned char c)
+void SdSetPosVol(unsigned short id, unsigned char pan, unsigned char vol)
 {
     unsigned int cmd;
     int i;
 
-    if (!a) {
+    if (!id) {
         return;
     }
-    D_801C09C9 = 0xFF;
-    if (!b || b >= 0x80) {
-        cmd = a;
+
+    req_lock = 0xFF;
+
+    if (!pan || pan >= 0x80) {
+        cmd = id;
     } else {
-        cmd = a + (b << 16);
+        cmd = id + (pan << 16);
     }
-    if (c) {
-        cmd |= c << 24;
+
+    if (vol) {
+        cmd |= vol << 24;
     }
-    if (D_801C09FD < 8) {
-        if (D_801C09FD != 0) {
-            for (i = 0; i < D_801C09FD; i++) {
-                if (a == (D_801C0A00[i] & 0xFFFF)) {
-                    D_801C09C9 = 0;
+
+    if (req_count < 8) {
+        if (req_count != 0) {
+            for (i = 0; i < req_count; i++) {
+                if (id == (reqs[i] & 0xFFFF)) {
+                    req_lock = 0;
                     return;
                 }
             }
         }
-        D_801C0A00[D_801C09FD++] = cmd;
+
+        reqs[req_count++] = cmd;
     }
-    D_801C09C9 = 0;
+
+    req_lock = 0;
 }
 
-void func_80038D14(void)
+void sd_main_enable_echo(void)
 {
-    func_80038C30(0xF0, 0, 0);
+    SdSetPosVol(SD_ECHO_ON, 0, 0);
 }
 
-void func_80038D3C(void)
+void sd_main_disable_echo(void)
 {
-    func_80038C30(0xF1, 0, 0);
+    SdSetPosVol(SD_ECHO_OFF, 0, 0);
 }
 
-void func_80038D64(void)
+void sd_main_set_echo(void)
 {
-    if (D_801C0A20 == 0xF0) {
-        D_80172972[0] = 1;
+    if (code == SD_ECHO_ON) {
+        g_echo_on[0] = 1;
     } else {
-        D_80172972[0] = 0;
+        g_echo_on[0] = 0;
     }
 }
 
-void func_80038D94(unsigned short a0, unsigned short a1, unsigned char a2)
+void SdParamChange(unsigned short id, unsigned short vol, unsigned char pan)
 {
-    if (!a1) {
-        a1++;
-    } else if (a1 > 0x100) {
-        a1 = 0x100;
+    if (!vol) {
+        vol++;
+    } else if (vol > 0x100) {
+        vol = 0x100;
     }
-    if (a2 < 0) {
-        a2 = 0;
-    } else if (a2 > 0x7F) {
-        a2 = 0x7F;
+
+    if (pan < 0) {
+        pan = 0;
+    } else if (pan > 0x7F) {
+        pan = 0x7F;
     }
-    D_80172974 = a0;
-    D_80172976 = a1;
-    D_80172978 = a2 << 8;
+
+    adjust_code = id;
+    adjust_vol = vol;
+    adjust_pan = pan << 8;
 }
 
-void func_80038E20(void)
+void SdParamChangeSet(void)
 {
     int i;
 
     for (i = 0; i < 16; i++) {
-        sptr = &D_801C0C28[i];
-        if ((sptr->code & 0x7FFF) == D_80172974) {
-            if (sptr->vol_scale != D_80172976) {
-                sptr->flags |= 0x01;
-                sptr->vol_scale = D_80172976;
+        g_sd = &g_sd_works[i];
+        if ((g_sd->code & 0x7FFF) == adjust_code) {
+            if (g_sd->volume_scale != adjust_vol) {
+                g_sd->flags |= SD_VOLUME_CHANGED;
+                g_sd->volume_scale = adjust_vol;
             }
-            if (D_80172978 != ((*sptr).pand & 0x7F00)) {
-                sptr->flags |= 0x01;
-                sptr->pand = D_80172978 | 0x8000;
-                alSynSetPan(D_8007A230, &D_801C0A68[i], D_80172978 >> 8);
+
+            if ((g_sd->pand & 0x7F00) != adjust_pan) {
+                g_sd->flags |= SD_VOLUME_CHANGED;
+                g_sd->pand = adjust_pan | 0x8000;
+                alSynSetPan(&alGlobals->drvr, &g_voices[i], adjust_pan >> 8);
             }
         }
     }
-    D_80172974 = 0;
+
+    adjust_code = 0;
 }
 
-void func_80038F68(void)
+void SoundSet(void)
 {
     unsigned int *cmd;
     unsigned short id;
     int run;
 
-    cmd = D_801C0A00;
-    while (D_801C09FD != 0) {
-        D_801C0A20 = *cmd++;
-        id = D_801C0A20 & 0xFFFF;
-        D_801C09FD--;
+    cmd = reqs;
+
+    while (req_count != 0) {
+        code = *cmd++;
+        id = code & 0xFFFF;
+        req_count--;
         run = 1;
-        if ((D_801C0C28[0].code & 0x7FFF) == 0x50 && func_8000631C() != 0) {
+
+        if ((g_sd_works[0].code & 0x7FFF) == 0x50 && demo_is_staff_roll() != 0) {
             run = 0;
+
             if (id == 0xC0) {
-                D_801C0A20 = 10;
-                func_8003A138();
+                code = SD_FADE_OUT_SLOW_2;
+                SsFadeOut();
             }
         }
+
         if (run) {
             if (id < 0x100) {
                 if (id < 0x10) {
-                    D_8006E5D0[id - 1]();
+                    cmds[id - 1]();
                 } else if (id < 0xF0) {
-                    func_80039554();
+                    sd_main_start_bgm();
                 } else {
-                    func_80038D64();
+                    sd_main_set_echo();
                 }
-            } else if (id < 0x8000) {
-                func_800390D8();
+            } else if (id < SD_SE_FADE_OUT) {
+                SeSet();
             } else {
-                func_8003A24C();
+                SsFadeOutX();
             }
         }
     }
 }
 
-void func_800390D8(void)
+void SeSet(void)
 {
-    unsigned short id = D_801C0A20 & 0x7FFF;
-    SoundData *tbl;
+    unsigned short id = code & 0x7FFF;
+    SdData *tbl;
     unsigned char reuse;
     unsigned char voice;
     int i;
 
     if (id >= 0x200) {
-        if (id >= 0x3AE) {
+        if (id >= SE_TBL_3_END) {
             return;
         }
-        tbl = D_8006E2A0[(id >> 8) - 1];
-        D_801C09F0.pri = tbl[id & 0xFF].pri;
-        reuse = D_801C09F0.pri & 0x80;
-        D_801C09F0.pri &= 0x1F;
+
+        tbl = se_tables[(id >> 8) - 1];
+        start_set.priority = tbl[id & 0xFF].priority;
+        reuse = start_set.priority & 0x80;
+        start_set.priority &= 0x1F;
         voice = tbl[id & 0xFF].voice_bank;
-        D_801C09F0.bank = voice & 0xF;
+        start_set.bank = voice & 0xF;
         voice = voice >> 4;
+
         if (id >= 0x35B) {
             for (i = 10; i < 16; i++) {
-                if ((D_801C0C28[i].code & 0x7FFF) >= 0x35B) {
-                    if (D_801C0C28[i].pri < D_801C09F0.pri) {
+                if ((g_sd_works[i].code & 0x7FFF) >= 0x35B) {
+                    if (g_sd_works[i].priority < start_set.priority) {
                         voice = i;
                         break;
                     }
+
                     return;
                 }
             }
+
             if (i == 16) {
-                voice = func_80039440(1);
-                if (D_801C09F0.pri < D_801C0C28[voice].pri) {
+                voice = SsChFind(1);
+                if (start_set.priority < g_sd_works[voice].priority) {
                     return;
                 }
             }
@@ -454,69 +515,78 @@ void func_800390D8(void)
             if (voice == 0) {
                 for (i = 10; i < 16; i++) {
                     if (reuse) {
-                        if (D_801C0A20 == D_801C0C28[i].code) {
+                        if (code == g_sd_works[i].code) {
                             voice = i;
                             break;
                         }
-                    } else if (id == (D_801C0C28[i].code & 0x7FFF)) {
+                    } else if (id == (g_sd_works[i].code & 0x7FFF)) {
                         voice = i;
                         break;
                     }
                 }
+
                 if (voice == 0) {
-                    voice = func_80039440(1);
+                    voice = SsChFind(1);
                 }
             }
-            if (D_801C09F0.pri < D_801C0C28[voice].pri) {
+
+            if (start_set.priority < g_sd_works[voice].priority) {
                 return;
             }
         }
-        D_801C09F0.voice = voice;
-        D_801C09F0.tracks = 1;
-        D_801C09F0.addr = D_801C0A28;
-        D_801C0A28[0] = tbl[id & 0xFF].addr;
-    } else {
-        SoundData *music_tbl;
 
-        if (id >= 0x182) {
+        start_set.voice = voice;
+        start_set.tracks = 1;
+        start_set.addr = track_addrs;
+        track_addrs[0] = tbl[id & 0xFF].addr;
+    } else {
+        SdData *multi_tbl;
+
+        if (id >= SE_TBL_1_END) {
             return;
         }
-        music_tbl = D_8006E2A0[(id >> 8) - 1];
-        voice = music_tbl[id & 0xFF].pri;
-        D_801C09F0.pri = voice & 0x1F;
-        D_801C09F0.tracks = (voice >> 5) + 1;
-        voice = music_tbl[id & 0xFF].voice_bank;
-        D_801C09F0.bank = voice & 0xF;
+
+        multi_tbl = se_tables[(id >> 8) - 1];
+        voice = multi_tbl[id & 0xFF].priority;
+        start_set.priority = voice & 0x1F;
+        start_set.tracks = (voice >> 5) + 1;
+        voice = multi_tbl[id & 0xFF].voice_bank;
+        start_set.bank = voice & 0xF;
         voice = voice >> 4;
-        if (D_801C09F0.tracks == 2) {
+
+        if (start_set.tracks == 2) {
             if (voice == 0) {
                 for (i = 14; i > 8; i -= 2) {
-                    if (id == (D_801C0C28[i].code & 0x7FFF)) {
+                    if (id == (g_sd_works[i].code & 0x7FFF)) {
                         voice = i;
                         break;
                     }
                 }
+
                 if (voice == 0) {
-                    voice = func_80039440(2);
+                    voice = SsChFind(2);
                 }
             }
-            if (D_801C09F0.pri < D_801C0C28[voice].pri) {
+
+            if (start_set.priority < g_sd_works[voice].priority) {
                 return;
             }
-            if (D_801C09F0.pri < D_801C0C28[voice + 1].pri) {
+            if (start_set.priority < g_sd_works[voice + 1].priority) {
                 return;
             }
         }
-        D_801C09F0.voice = voice;
-        D_801C09F0.addr = music_tbl[id & 0xFF].addr_tbl;
+
+        start_set.voice = voice;
+        start_set.addr = (unsigned char **)multi_tbl[id & 0xFF].addr;
     }
-    D_801C09F0.delay = 6;
-    func_80039A70();
+
+    start_set.delay = 6;
+    ss_work_init();
 }
 
-void func_80039438(void) {}
+void sd_main_nop(void) {}
 
-unsigned char func_80039440(unsigned char kind)
+unsigned char SsChFind(unsigned char kind)
 {
     unsigned char i;
     unsigned char j;
@@ -524,119 +594,131 @@ unsigned char func_80039440(unsigned char kind)
     unsigned char min;
 
     best = 14;
+
     if (kind == 1) {
         best = 10;
-        min = D_801C0C28[best].pri;
+        min = g_sd_works[best].priority;
+
         for (i = 11; i < 16; i++) {
-            if (D_801C0C28[i].pri <= min) {
+            if (g_sd_works[i].priority <= min) {
                 best = i;
-                min = D_801C0C28[i].pri;
+                min = g_sd_works[i].priority;
             }
         }
     } else {
         min = 0xFF;
+
         for (i = 14; i >= 10; i -= 2) {
             j = i;
-            if (D_801C0C28[i].pri < D_801C0C28[i + 1].pri) {
+
+            if (g_sd_works[i].priority < g_sd_works[i + 1].priority) {
                 j++;
             }
-            if (D_801C0C28[j].pri <= min) {
+
+            if (g_sd_works[j].priority <= min) {
                 best = i;
-                min = D_801C0C28[j].pri;
+                min = g_sd_works[j].priority;
             }
         }
     }
+
     return best;
 }
 
-void func_80039554(void)
+void sd_main_start_bgm(void)
 {
     unsigned short id;
     unsigned char group;
 
-    id = D_801C0A20 & 0x7FFF;
-    if ((group = D_8006F14C[id - 0x10].group) == 0 || group != D_8006E2AC) {
-        if (D_801C09D6[0] != 0) {
-            func_80039D60();
+    id = code & 0x7FFF;
+    if ((group = g_bgm_tbl_entries[id - 0x10].group) == 0 || group != bgm_group) {
+        if (g_sd_fade_volume[0] != 0) {
+            SsAllOff();
         } else {
-            func_80039DE4();
+            SsBgmOff();
         }
     }
+
     if (id < 0xC0) {
         if (id < 0x6F) {
-            if (D_8006F14C[id - 0x10].group != 0) {
-                if (D_8006F14C[id - 0x10].group != D_8006E2AC) {
-                    D_801C0A24 = id;
-                    D_801C0A26[0] = 4;
+            if (g_bgm_tbl_entries[id - 0x10].group != 0) {
+                if (g_bgm_tbl_entries[id - 0x10].group != bgm_group) {
+                    next_bgm_id = id;
+                    load_delay[0] = 4;
                 } else {
-                    func_8003996C(0, id, 5);
+                    sd_main_play_group_bgm(0, id, 5);
                 }
             } else {
-                if (id != D_801C09FC) {
-                    D_801C0A24 = id;
-                    D_801C0A26[0] = 4;
+                if (id != bgm_id) {
+                    next_bgm_id = id;
+                    load_delay[0] = 4;
                 } else {
-                    func_800397B8(id, 6);
+                    sd_main_play_bgm(id, 6);
                 }
             }
         }
     } else if (id < 0xC1) {
         id -= 0xC0;
-        D_801C09F0.tracks = D_8006F2C8[id].tracks;
-        D_801C09F0.bank = D_8006F2C8[id].bank;
-        D_801C09F0.addr = D_8006F2C8[id].addr;
-        D_801C09F0.voice = 0;
-        D_801C09F0.pri = 30;
-        D_801C09F0.delay = 6;
-        func_80039A70();
+        start_set.tracks = g_staff_roll_bgm[id].tracks;
+        start_set.bank = g_staff_roll_bgm[id].bank;
+        start_set.addr = g_staff_roll_bgm[id].addr;
+        start_set.voice = 0;
+        start_set.priority = 30;
+        start_set.delay = 6;
+        ss_work_init();
     }
 }
 
-void func_800396DC(void)
+void sd_main_load_bgm(void)
 {
     unsigned short index;
 
-    D_801C0A26[0]--;
-    if (D_801C0A26[0] == 0) {
-        if (D_8015C5D4 != 0) {
-            D_801C0A26[0] = 1;
+    load_delay[0]--;
+
+    if (load_delay[0] == 0) {
+        if (g_rom_busy != 0) {
+            load_delay[0] = 1;
             return;
         }
-        index = D_801C0A24 - 0x10;
-        D_801C09FC = D_801C0A24;
-        D_8006E2AC = D_8006F14C[index].group;
-        if (D_8006E2AC != 0) {
-            func_8003987C();
+
+        index = next_bgm_id - 0x10;
+        bgm_id = next_bgm_id;
+
+        bgm_group = g_bgm_tbl_entries[index].group;
+        if (bgm_group != 0) {
+            sd_main_load_bgm_group();
         } else {
-            func_80005394(D_8006E2D8[index], D_801C1730, D_8006E454[index] - D_8006E2D8[index]);
-            func_800397B8(D_801C0A24, 5);
-            D_801C0A24 = 0;
+            decode(bgm_rom_starts[index], bgm_buf, bgm_rom_ends[index] - bgm_rom_starts[index]);
+            sd_main_play_bgm(next_bgm_id, 5);
+            next_bgm_id = 0;
         }
     }
 }
 
-void func_800397B8(unsigned short id, unsigned char delay)
+void sd_main_play_bgm(unsigned short id, unsigned char delay)
 {
-    SoundEntry *entry;
+    SdEntry *entry;
     unsigned short *offsets;
     int i;
 
-    entry = &D_8006F14C[(unsigned short)((unsigned int)id - 0x10)];
-    D_801C09F0.tracks = entry->tracks;
-    D_801C09F0.bank = entry->bank;
-    D_801C09F0.addr = D_801C0A28;
-    offsets = (unsigned short *)D_801C1730;
-    for (i = 0; i < D_801C09F0.tracks; i++) {
-        D_801C0A28[i] = (unsigned char *)((unsigned int)D_801C1730 + offsets[i]);
+    entry = &g_bgm_tbl_entries[(unsigned short)((unsigned int)id - 0x10)];
+    start_set.tracks = entry->tracks;
+    start_set.bank = entry->bank;
+    start_set.addr = track_addrs;
+    offsets = (unsigned short *)bgm_buf;
+
+    for (i = 0; i < start_set.tracks; i++) {
+        track_addrs[i] = (unsigned char *)((unsigned int)bgm_buf + offsets[i]);
     }
-    D_801C0A20 = id;
-    D_801C09F0.voice = 0;
-    D_801C09F0.pri = 30;
-    D_801C09F0.delay = delay;
-    func_80039A70();
+
+    code = id;
+    start_set.voice = 0;
+    start_set.priority = 30;
+    start_set.delay = delay;
+    ss_work_init();
 }
 
-void func_8003987C(void)
+void sd_main_load_bgm_group(void)
 {
     int i;
     unsigned char *dest;
@@ -644,69 +726,79 @@ void func_8003987C(void)
     int group;
     int size;
 
-    group = D_8006E2AC - 1;
-    dest = D_801C1730;
-    for (i = 0; i < D_8006F130[group]; i++) {
-        index = D_8006F138[group][i] - 0x10;
-        size = D_8006E454[index] - D_8006E2D8[index];
-        func_80005394(D_8006E2D8[index], dest, size);
-        dest += 6144;
+    group = bgm_group - 1;
+    dest = bgm_buf;
+
+    for (i = 0; i < g_bgm_tbl_group_counts[group]; i++) {
+        index = g_bgm_tbl_groups[group][i] - 0x10;
+        size = bgm_rom_ends[index] - bgm_rom_starts[index];
+        decode(bgm_rom_starts[index], dest, size);
+        dest += BGM_SLOT_SIZE;
     }
-    func_8003996C(0, D_801C0A24, 5);
-    D_801C0A24 = 0;
+
+    sd_main_play_group_bgm(0, next_bgm_id, 5);
+    next_bgm_id = 0;
 }
 
-void func_8003996C(unsigned char force, unsigned short id, unsigned char delay)
+void sd_main_play_group_bgm(unsigned char force, unsigned short id, unsigned char delay)
 {
     unsigned char *file;
-    SoundEntry *entry;
+    SdEntry *entry;
     int i;
 
-    D_80172970 = id;
-    if (force == 0 && D_801C0C28[0].code != 0) {
+    g_group_bgm_id = id;
+
+    if (force == 0 && g_sd_works[0].code != 0) {
         return;
     }
-    entry = &D_8006F14C[(unsigned short)((unsigned int)id - 0x10)];
-    D_801C09F0.tracks = entry->tracks;
-    D_801C09F0.bank = entry->bank;
-    D_801C09F0.addr = D_801C0A28;
-    file = &D_801C1730[entry->slot * 6144];
-    for (i = 0; i < D_801C09F0.tracks; i++) {
-        D_801C0A28[i] = file + ((unsigned short *)file)[i];
+
+    entry = &g_bgm_tbl_entries[(unsigned short)((unsigned int)id - 0x10)];
+    start_set.tracks = entry->tracks;
+    start_set.bank = entry->bank;
+    start_set.addr = track_addrs;
+    file = &bgm_buf[entry->slot * BGM_SLOT_SIZE];
+
+    for (i = 0; i < start_set.tracks; i++) {
+        track_addrs[i] = file + ((unsigned short *)file)[i];
     }
-    D_801C0A20 = id;
-    D_801C09F0.voice = 0;
-    D_801C09F0.pri = 30;
-    D_801C09F0.delay = delay;
-    func_80039A70();
+
+    code = id;
+    start_set.voice = 0;
+    start_set.priority = 30;
+    start_set.delay = delay;
+    ss_work_init();
 }
 
-void func_80039A70(void)
+void ss_work_init(void)
 {
-    SoundWork *voice;
+    SdWork *voice;
     int i;
     unsigned char **scripts;
 
-    scripts = D_801C09F0.addr;
-    for (i = 0; i < D_801C09F0.tracks; i++) {
-        voice = &D_801C0C28[D_801C09F0.voice + i];
-        if ((D_801C0A20 & 0x7FFF) >= 0x100) {
-            if (D_80172972[0] != 0) {
+    scripts = start_set.addr;
+
+    for (i = 0; i < start_set.tracks; i++) {
+        voice = &g_sd_works[start_set.voice + i];
+
+        if ((code & 0x7FFF) >= 0x100) {
+            if (g_echo_on[0] != 0) {
                 voice->fx_mix = 10;
-                alSynSetFXMix(D_8007A230, &D_801C0A68[D_801C09F0.voice + i], 10);
+                alSynSetFXMix(&alGlobals->drvr, &g_voices[start_set.voice + i], 10);
             } else if (voice->fx_mix != 0) {
                 voice->fx_mix = 0;
-                alSynSetFXMix(D_8007A230, &D_801C0A68[D_801C09F0.voice + i], 0);
+                alSynSetFXMix(&alGlobals->drvr, &g_voices[start_set.voice + i], 0);
             }
+
             if (voice->voice_on != 0) {
-                alSynSetVol(D_8007A230, &D_801C0A68[D_801C09F0.voice + i], 0, 5000);
-                voice->stop_cnt = 2;
+                alSynSetVol(&alGlobals->drvr, &g_voices[start_set.voice + i], 0, 5000);
+                voice->stop_count = 2;
             }
         }
-        voice->delay = D_801C09F0.delay;
-        voice->code = D_801C0A20;
-        voice->pri = D_801C09F0.pri;
-        voice->bank = D_801C09F0.bank;
+
+        voice->delay = start_set.delay;
+        voice->code = code;
+        voice->priority = start_set.priority;
+        voice->bank = start_set.bank;
         voice->mpointer = scripts[i];
         voice->tmp = 0x8000;
         voice->tmpd = 0x80;
@@ -715,179 +807,196 @@ void func_80039A70(void)
         voice->lp1_freq = voice->lp2_freq = 0;
         voice->lp1_vol = voice->lp2_vol = 0;
         voice->swpc = voice->swss = 0;
-        voice->rdms = voice->rdm_data = 0;
+        voice->rdms = voice->rand_offset = 0;
         voice->vibdm = voice->vibcs = 0;
         voice->tmpc = 0;
         voice->pvoc = 0;
         voice->panc = 0;
         voice->pand = 0;
         voice->mute = 0;
-        voice->vol_scale = 0;
+        voice->volume_scale = 0;
     }
+
     for (i = 0; i < 4; i++) {
-        if ((D_801C0A20 & 0x7FFF) == D_801C09E8[i]) {
-            D_801C09E8[i] = 0;
-            D_801C09E0[i] = 0;
+        if ((code & 0x7FFF) == g_se_fade_codes[i]) {
+            g_se_fade_codes[i] = 0;
+            g_se_fade_volumes[i] = 0;
         }
     }
 }
 
-void func_80039D60(void)
+void SsAllOff(void)
 {
     int i;
     int j;
 
-    D_801C09D6[0] = 0;
+    g_sd_fade_volume[0] = 0;
+
     for (i = 0; i < 16; i++) {
-        D_801C0C28[i].code = 0x10;
+        g_sd_works[i].code = 0x10;
     }
-    func_80039DE4();
+
+    SsBgmOff();
+
     for (i = 0; i < 4; i++) {
-        D_801C09E8[i] = 0;
+        g_se_fade_codes[i] = 0;
     }
+
     j = 0;
     while (j < 4) {
-        D_801C09E0[j++] = 0;
+        g_se_fade_volumes[j++] = 0;
     }
-    D_80172972[0] = 0;
-    D_80172974 = 0;
+
+    g_echo_on[0] = 0;
+    adjust_code = 0;
 }
 
-void func_80039DE4(void)
+void SsBgmOff(void)
 {
     int i;
     unsigned int id;
 
-    D_80172971 = 0;
-    D_801C0A24 = 0;
-    D_801C0A26[0] = 0;
-    D_801C09D3 = D_801C09DA = D_801C09D8 = 0;
-    D_801C09DB = D_801C09DC[0] = 0;
+    g_group_bgm_restart = 0;
+    next_bgm_id = 0;
+    load_delay[0] = 0;
+    g_bgm_fade_volume = g_tempo_up_timer = g_tempo_add = 0;
+    g_bgm_volume_step = g_bgm_volume[0] = 0;
+
     for (i = 0; i < 16; i++) {
-        id = D_801C0C28[i].code & 0x7FFF;
+        id = g_sd_works[i].code & 0x7FFF;
         if (id >= 0x10 && id < 0x100) {
-            func_80039E9C(i);
+            SsChOff(i);
         }
     }
 }
 
-void func_80039E9C(int arg0)
+void SsChOff(int voice_id)
 {
-    sptr = &D_801C0C28[arg0];
-    sptr->code = 0;
-    sptr->pri = 0;
-    if (sptr->voice_on != 0) {
-        sptr->stop_cnt = 2;
-        alSynSetVol(D_8007A230, &D_801C0A68[arg0], 0, 0x1388);
+    g_sd = &g_sd_works[voice_id];
+    g_sd->code = 0;
+    g_sd->priority = 0;
+
+    if (g_sd->voice_on != 0) {
+        g_sd->stop_count = 2;
+        alSynSetVol(&alGlobals->drvr, &g_voices[voice_id], 0, 0x1388);
     }
 }
 
-void func_80039F3C(void)
+void sd_main_volume_down(void)
 {
-    if (D_801C09CF != 0xA0) {
-        D_801C09CE = -1;
+    if (g_sd_volume != 0xA0) {
+        g_sd_volume_step = -1;
     }
 }
 
-void func_80039F60(void)
+void sd_main_volume_up(void)
 {
-    if (D_801C09CF != 0) {
-        D_801C09CE = 1;
+    if (g_sd_volume != 0) {
+        g_sd_volume_step = 1;
     }
 }
 
-void func_80039F84(void)
+void SsStereo(void)
 {
     int i;
-    SoundWork *p;
-    SoundWork *q;
+    SdWork *p;
+    SdWork *q;
 
-    if (D_801C09D0 != 0) {
-        D_801C09D0 = 0;
-        for (i = 0, p = D_801C0C28; i < 16; i++, p++) {
-            q = sptr = p;
+    if (g_sd_mono != 0) {
+        g_sd_mono = 0;
+
+        for (i = 0, p = g_sd_works; i < 16; i++, p++) {
+            q = g_sd = p;
+
             if (p->code != 0) {
-                q->flags |= 1;
-                alSynSetPan(D_8007A230, &D_801C0A68[i], (sptr->pand >> 8) & 0x7F);
+                q->flags |= SD_VOLUME_CHANGED;
+                alSynSetPan(&alGlobals->drvr, &g_voices[i], (g_sd->pand >> 8) & 0x7F);
             }
         }
     }
 }
 
-void func_8003A060(void)
+void SsMono(void)
 {
     int i;
 
-    if (D_801C09D0 == 0) {
-        D_801C09D0 = 1;
+    if (g_sd_mono == 0) {
+        g_sd_mono = 1;
+
         for (i = 0; i < 16; i++) {
-            sptr = &D_801C0C28[i];
-            if (sptr->code != 0) {
-                sptr->flags |= 0x01;
-                alSynSetPan(D_8007A230, &D_801C0A68[i], 0x40);
+            g_sd = &g_sd_works[i];
+            if (g_sd->code != 0) {
+                g_sd->flags |= SD_VOLUME_CHANGED;
+                alSynSetPan(&alGlobals->drvr, &g_voices[i], 0x40);
             }
         }
     }
 }
 
-void func_8003A138(void)
+void SsFadeOut(void)
 {
-    if (D_801C0A20 != 10) {
-        if (D_801C09D3 == 0) {
-            D_801C09D3 = 0xFF;
+    if (code != SD_FADE_OUT_SLOW_2) {
+        if (g_bgm_fade_volume == 0) {
+            g_bgm_fade_volume = 0xFF;
         }
-        D_801C09D2 = D_801C09D1 = D_8006E608[D_801C0A20 - 7];
+
+        g_bgm_fade_timer = g_bgm_fade_speed = fade_speeds[code - SD_FADE_OUT_FAST];
         return;
     }
-    if (D_801C09D6[0] == 0) {
-        D_801C09D6[0] = 0xFF;
+
+    if (g_sd_fade_volume[0] == 0) {
+        g_sd_fade_volume[0] = 0xFF;
     }
-    D_801C09D5 = D_801C09D4 = D_8006E608[D_801C0A20 - 7];
+
+    g_sd_fade_timer = g_sd_fade_speed = fade_speeds[code - SD_FADE_OUT_FAST];
 }
 
-void func_8003A1C4(void)
+void SsTempoUpSet(void)
 {
-    if (D_801C09D8 < 0x100) {
-        D_801C09DA = 0xC;
-    }
-}
-
-void func_8003A1E8(void)
-{
-    D_801C09DA = D_801C09D8 = 0;
-}
-
-void func_8003A204(void)
-{
-    if (D_801C09DC[0] == 0) {
-        D_801C09DB = -1;
+    if (g_tempo_add < 0x100) {
+        g_tempo_up_timer = 0xC;
     }
 }
 
-void func_8003A228(void)
+void SsTempoUpClr(void)
 {
-    if (D_801C09DC[0] != 0) {
-        D_801C09DB = 1;
+    g_tempo_up_timer = g_tempo_add = 0;
+}
+
+void SsVolDownSet(void)
+{
+    if (g_bgm_volume[0] == 0) {
+        g_bgm_volume_step = -1;
     }
 }
 
-void func_8003A24C(void)
+void SsVolDownClr(void)
 {
-    unsigned short *p = D_801C09E8;
+    if (g_bgm_volume[0] != 0) {
+        g_bgm_volume_step = 1;
+    }
+}
+
+void SsFadeOutX(void)
+{
+    unsigned short *p = g_se_fade_codes;
     int i;
 
-    D_801C0A20 &= 0x7FFF;
+    code &= 0x7FFF;
+
     for (i = 0; i < 4; i++) {
-        if (D_801C0A20 == p[i]) {
+        if (code == p[i]) {
             return;
         }
     }
+
     for (i = 0; 1;) {
         if (p[i] == 0) {
-            p[i] = D_801C0A20;
-            D_801C09E0[i] = 0xFF;
+            p[i] = code;
+            g_se_fade_volumes[i] = 0xFF;
             return;
         }
+
         i++;
         if (i >= 4) {
             break;
@@ -895,14 +1004,15 @@ void func_8003A24C(void)
     }
 }
 
-void func_8003A2D0(unsigned short index)
+void FoxClear(unsigned short index)
 {
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (D_801C09E8[index] == D_801C0C28[i].code) {
-            func_80039E9C(i);
+        if (g_se_fade_codes[index] == g_sd_works[i].code) {
+            SsChOff(i);
         }
     }
-    D_801C09E8[index] = D_801C09E0[index] = 0;
+
+    g_se_fade_codes[index] = g_se_fade_volumes[index] = 0;
 }

@@ -2,3 +2,6 @@
 g_stage_shop_17_dl = 0x08001FF0; // type:dl
 g_stage_shop_17_planes = 0x08002D10; // type:planes
 g_stage_shop_17_tree = 0x080033F0; // type:tree
+
+g_stage_shop_17_tex_1 = 0x08003D00; // type:tex pic:shop17_01_Htex
+g_stage_shop_17_tex_2 = 0x08004D00; // type:tex pic:shop17_02_Htex

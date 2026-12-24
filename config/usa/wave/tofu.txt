@@ -1,0 +1,5 @@
+// Wave 704 (0x2C0)
+g_tofu_tex_1 = 0x08004CD0; // type:tex pic:tofu01_Ntex
+g_tofu_tex_2 = 0x08005CD0; // type:tex pic:tofu02_Ntex
+g_tofu_tex_3 = 0x08006CD0; // type:tex pic:tofu03_Ntex
+g_tofu_tex_4 = 0x08007CD0; // type:tex pic:tofu04_Ntex

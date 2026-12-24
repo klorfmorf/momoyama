@@ -1,0 +1,6 @@
+// Wave 513 (0x201)
+g_vram_stone_tex_1 = 0x08003540; // type:tex pic:vramstone01_Ntex
+g_vram_stone_tex_2 = 0x08004540; // type:tex pic:vramstone02_Ntex
+g_vram_stone_tex_3 = 0x08005540; // type:tex pic:vramstone03_Ntex
+g_vram_stone_tex_4 = 0x08006540; // type:tex pic:vramstone04_Ntex
+g_vram_stone_tex_5 = 0x08007540; // type:tex pic:vramstone05_Ntex

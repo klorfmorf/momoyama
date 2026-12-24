@@ -1,0 +1,7 @@
+// Wave 436 (0x1B4)
+g_yuurei_tex_1 = 0x08009180; // type:tex pic:yuurei01_Ntex
+g_yuurei_tex_2 = 0x0800A180; // type:tex pic:yuurei02_Ntex
+g_yuurei_tex_3 = 0x0800B180; // type:tex pic:yuurei03_Ntex
+g_yuurei_tex_4 = 0x0800C180; // type:tex pic:yuurei04_Ntex
+g_yuurei_tex_5 = 0x0800D180; // type:tex pic:yuurei05_Ntex
+g_yuurei_tex_6 = 0x0800E180; // type:tex pic:I8_yuurei06_Ntex

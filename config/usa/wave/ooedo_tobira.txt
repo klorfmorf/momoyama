@@ -1,0 +1,6 @@
+// Wave 511 (0x1FF)
+g_ooedo_tobira_tex_1 = 0x080018E0; // type:tex pic:ooedotobira01_Ntex
+g_ooedo_tobira_tex_2 = 0x080028E0; // type:tex pic:ooedotobira02_Ntex
+g_ooedo_tobira_tex_3 = 0x080038E0; // type:tex pic:ooedotobira03_Ntex
+g_ooedo_tobira_tex_4 = 0x080048E0; // type:tex pic:ooedotobira04_Ntex
+g_ooedo_tobira_tex_5 = 0x080058E0; // type:tex pic:C4_ooedotobira05_Ntex

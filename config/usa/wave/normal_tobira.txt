@@ -1,0 +1,2 @@
+// Wave 504 (0x1F8)
+g_normal_tobira_tex_1 = 0x080017B0; // type:tex pic:normaltobira01_Ntex

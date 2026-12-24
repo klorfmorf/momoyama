@@ -1,0 +1,8 @@
+// Wave 589 (0x24D)
+g_sasuke_battery_tex_1 = 0x080034A0; // type:tex pic:sasukebattery01_Ntex
+g_sasuke_battery_tex_2 = 0x080044A0; // type:tex pic:sasukebattery02_Ntex
+g_sasuke_battery_tex_3 = 0x080054A0; // type:tex pic:sasukebattery03_Ntex
+g_sasuke_battery_tex_4 = 0x080064A0; // type:tex pic:sasukebattery04_Ntex
+g_sasuke_battery_tex_5 = 0x080074A0; // type:tex pic:sasukebattery05_Ntex
+g_sasuke_battery_tex_6 = 0x080084A0; // type:tex pic:sasukebattery06_Ntex
+g_sasuke_battery_tex_7 = 0x080094A0; // type:tex pic:sasukebattery07_Ntex

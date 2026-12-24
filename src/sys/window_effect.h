@@ -1,15 +1,27 @@
-#ifndef WINDOW_EFFECT_H
-#define WINDOW_EFFECT_H
+#ifndef SYS_WINDOW_EFFECT_H
+#define SYS_WINDOW_EFFECT_H
 
 #include "common.h"
-#include "structs.h"
+#include "sys/window.h"
 
-void func_8000D400(Window *w);
-void func_8000D4E0(Window *w);
-void func_8000D66C(Window *w);
-void func_8000D6D0(Window *w);
-void func_8000D79C(Window *w);
-void func_8000DA94(Window *w);
-void func_8000DBC0(WindowEntry *entry, float scale);
+typedef enum WindowEffect {
+    WINDOW_EFFECT_WIPE = 1,
+    WINDOW_EFFECT_ZOOM = 2,
+    WINDOW_EFFECT_ZOOM_FAST = 3
+} WindowEffect;
 
-#endif  // WINDOW_EFFECT_H
+void window_effect_start_open(Window *w);
+void window_effect_update_open(Window *w);
+void window_effect_finish_open(Window *w);
+void window_effect_start_close(Window *w);
+void window_effect_update_close(Window *w);
+void window_effect_move(Window *w);
+void window_effect_center(Window *w);
+void window_effect_update_pulse(Window *w);
+void window_effect_start_pulse(int id);
+void window_effect_stop_pulse(int id);
+void window_effect_update_entry(WindowEntry *entry, float scale);
+void window_effect_nop(int arg0, int arg1);
+void window_effect_nop_2(int arg0, int arg1);
+
+#endif  // SYS_WINDOW_EFFECT_H

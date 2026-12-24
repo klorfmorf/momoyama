@@ -1,0 +1,4 @@
+// Wave 716 (0x2CC)
+g_colon_tex_1 = 0x08003CD0; // type:tex pic:colon01_Ntex
+g_colon_tex_2 = 0x08004CD0; // type:tex pic:colon02_Ntex
+g_colon_tex_3 = 0x08005CD0; // type:tex pic:colon03_Ntex

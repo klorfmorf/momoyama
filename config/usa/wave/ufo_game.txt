@@ -1,0 +1,5 @@
+// Wave 488 (0x1E8)
+g_ufo_game_tex_1 = 0x08002360; // type:tex pic:ufogame01_Ntex
+g_ufo_game_tex_2 = 0x08003360; // type:tex pic:ufogame02_Ntex
+g_ufo_game_tex_3 = 0x08004360; // type:tex pic:ufogame03_Ntex
+g_ufo_game_tex_4 = 0x08005360; // type:tex pic:ufogame04_Ntex

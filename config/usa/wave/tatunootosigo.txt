@@ -1,0 +1,4 @@
+// Wave 446 (0x1BE)
+g_tatunootosigo_tex_1 = 0x08001B50; // type:tex pic:tatunootosigo01_Ntex
+g_tatunootosigo_tex_2 = 0x08002B50; // type:tex pic:tatunootosigo02_Ntex
+g_tatunootosigo_tex_3 = 0x08003B50; // type:tex pic:tatunootosigo03_Ntex

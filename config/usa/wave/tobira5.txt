@@ -1,0 +1,2 @@
+// Wave 505 (0x1F9)
+g_tobira5_tex_1 = 0x08004200; // type:tex pic:st5door01_Ntex

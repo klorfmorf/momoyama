@@ -1,0 +1,11 @@
+// Wave 1200 (0x4B0)
+g_kashiwagi_tex_1 = 0x08010BB0; // type:tex pic:kashiwagi01_Btex
+g_kashiwagi_tex_2 = 0x08011BB0; // type:tex pic:kashiwagi02_Btex
+g_kashiwagi_tex_3 = 0x08012BB0; // type:tex pic:kashiwagi03_Btex
+g_kashiwagi_tex_4 = 0x08013BB0; // type:tex pic:kashiwagi04_Btex
+g_kashiwagi_tex_5 = 0x08014BB0; // type:tex pic:C4_kashiwagi05_Btex
+g_kashiwagi_tex_6 = 0x080153D0; // type:tex pic:I8_kashiwagi06_Btex
+g_kashiwagi_tex_7 = 0x08015BD0; // type:tex pic:kashiwagi07_Btex
+g_kashiwagi_tex_8 = 0x08016BD0; // type:tex pic:kashiwagi08_Btex
+g_kashiwagi_tex_9 = 0x08017BD0; // type:tex pic:kashiwagi09_Btex
+g_kashiwagi_tex_10 = 0x08018BD0; // type:tex pic:kashiwagi10_Btex

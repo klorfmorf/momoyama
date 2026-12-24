@@ -1,0 +1,13 @@
+// Wave 648 (0x288)
+g_dango_plate_tex_1 = 0x08009530; // type:tex pic:dangoplate01_Ntex
+g_dango_plate_tex_2 = 0x0800A530; // type:tex pic:dangoplate02_Ntex
+g_dango_plate_tex_3 = 0x0800B530; // type:tex pic:C4_dangoplate03_Ntex
+g_dango_plate_tex_4 = 0x0800BD50; // type:tex pic:dangoplate04_Ntex
+g_dango_plate_tex_5 = 0x0800CD50; // type:tex pic:dangoplate05_Ntex
+g_dango_plate_tex_6 = 0x0800DD50; // type:tex pic:dangoplate06_Ntex
+g_dango_plate_tex_7 = 0x0800ED50; // type:tex pic:dangoplate07_Ntex
+g_dango_plate_tex_8 = 0x0800FD50; // type:tex pic:dangoplate08_Ntex
+g_dango_plate_tex_9 = 0x08010D50; // type:tex pic:dangoplate09_Ntex
+g_dango_plate_tex_10 = 0x08011D50; // type:tex pic:dangoplate10_Ntex
+g_dango_plate_tex_11 = 0x08012D50; // type:tex pic:dangoplate11_Ntex
+g_dango_plate_tex_12 = 0x08013D50; // type:tex pic:dangoplate12_Ntex

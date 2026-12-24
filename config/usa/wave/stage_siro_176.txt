@@ -20,3 +20,7 @@ g_stage_siro_181_planes = 0x0801C7C0; // type:planes
 g_stage_siro_181_tree = 0x0801D5E4; // type:tree
 g_stage_siro_182_planes = 0x0801EAE0; // type:planes
 g_stage_siro_182_tree = 0x0801FA08; // type:tree
+
+g_stage_siro_176_tex_1 = 0x08021060; // type:tex pic:siro176_01_Ctex
+g_stage_siro_176_tex_2 = 0x08022060; // type:tex pic:siro176_02_Ctex
+g_stage_siro_176_tex_3 = 0x08023060; // type:tex pic:siro176_03_Ctex

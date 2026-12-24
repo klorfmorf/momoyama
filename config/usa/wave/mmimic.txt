@@ -1,0 +1,3 @@
+// Wave 434 (0x1B2)
+g_mmimic_tex_1 = 0x08003810; // type:tex pic:mmimic01_Ntex
+g_mmimic_tex_2 = 0x08004810; // type:tex pic:mmimic02_Ntex

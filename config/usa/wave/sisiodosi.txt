@@ -1,0 +1,2 @@
+// Wave 592 (0x250)
+g_sisiodosi_tex_1 = 0x08000360; // type:tex pic:sisiodosi01_Ntex

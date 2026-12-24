@@ -2,3 +2,10 @@
 g_stage_siro_193_dl = 0x08002080; // type:dl
 g_stage_siro_193_planes = 0x08002CB0; // type:planes
 g_stage_siro_193_tree = 0x08003ED0; // type:tree
+
+g_stage_siro_193_tex_1 = 0x08005A00; // type:tex pic:siro193_01_Ctex
+g_stage_siro_193_tex_2 = 0x08006A00; // type:tex pic:siro193_02_Ctex
+g_stage_siro_193_tex_3 = 0x08007A00; // type:tex pic:siro193_03_Ctex
+g_stage_siro_193_tex_4 = 0x08008A00; // type:tex pic:siro193_04_Ctex
+g_stage_siro_193_tex_5 = 0x08009A00; // type:tex pic:siro193_05_Ctex
+g_stage_siro_193_tex_6 = 0x0800AA00; // type:tex pic:siro193_06_Ctex

@@ -1,0 +1,5 @@
+// Wave 459 (0x1CB)
+g_musical_tex_1 = 0x08004AC0; // type:tex pic:musical01_Ntex
+g_musical_tex_2 = 0x08005AC0; // type:tex pic:musical02_Ntex
+g_musical_tex_3 = 0x08006AC0; // type:tex pic:musical03_Ntex
+g_musical_tex_4 = 0x08007AC0; // type:tex pic:musical04_Ntex

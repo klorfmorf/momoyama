@@ -1,0 +1,2 @@
+// Wave 482 (0x1E2)
+g_oyakata_manjuu_tex_1 = 0x080000E0; // type:tex pic:oyakatamanjuu01_Ntex

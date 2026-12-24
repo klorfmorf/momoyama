@@ -1,0 +1,2 @@
+// Wave 429 (0x1AD)
+g_switch_tex_1 = 0x08001070; // type:tex pic:switch01_Ntex

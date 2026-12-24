@@ -1,0 +1,4 @@
+// Wave 439 (0x1B7)
+g_syaku_tex_1 = 0x080027C0; // type:tex pic:syaku01_Ntex
+g_syaku_tex_2 = 0x080037C0; // type:tex pic:syaku02_Ntex
+g_syaku_tex_3 = 0x080047C0; // type:tex pic:syaku03_Ntex

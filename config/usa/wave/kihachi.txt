@@ -1,0 +1,4 @@
+// Wave 689 (0x2B1)
+g_kihachi_tex_1 = 0x08003960; // type:tex pic:kihachi01_Ntex
+g_kihachi_tex_2 = 0x08004960; // type:tex pic:kihachi02_Ntex
+g_kihachi_tex_3 = 0x08005960; // type:tex pic:kihachi03_Ntex

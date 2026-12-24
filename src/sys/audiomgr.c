@@ -1,9 +1,10 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/audiomgr.h"
-#include "structs.h"
 #include "sys/main.h"
 #include "sys/sched.h"
-
-#include "prevent_bss_reordering.h"
 
 static void __amMain(void *arg);
 static int __amDMA(int addr, int len, void *state);
@@ -15,30 +16,28 @@ static void __clearAudioDMA(void);
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned int audFrameCt = 0;
+static unsigned int audFrameCt = 0;
 
-unsigned int nextDMA = 0;
+static unsigned int nextDMA = 0;
 
-unsigned int curAcmdList = 0;
+static unsigned int curAcmdList = 0;
 
 // <<<<< bss >>>>>
-AMAudioMgr    __am;
+static AMAudioMgr         __am;
 static unsigned long long audioStack[AUDIO_STACKSIZE / sizeof(unsigned long long)];
-AMDMAState    dmaState;
-AMDMABuffer   dmaBuffs[32];
-unsigned int  minFrameSize;
-unsigned int  frameSize;
-unsigned int  maxFrameSize;
-unsigned int  maxRSPCmds;
-OSIoMesg      audDMAIOMesgBuf[64];
-OSMesgQueue   audDMAMessageQ;
-OSMesg        audDMAMessageBuf[64];
+static AMDMAState         dmaState;
+static AMDMABuffer        dmaBuffs[AUDIO_DMA_BUF_COUNT];
+static unsigned int       minFrameSize;
+static unsigned int       frameSize;
+static unsigned int       maxFrameSize;
+static unsigned int       maxRSPCmds;
+static OSIoMesg           audDMAIOMesgBuf[64];
+static OSMesgQueue        audDMAMessageQ;
+static OSMesg             audDMAMessageBuf[64];
 
 // clang-format on
 
-#include "unk.h"
-
-void amCreateAudioMgr(ALSynConfig *c, int pri, amConfig *amc)
+void amCreateAudioMgr(ALSynConfig *c, int priority, amConfig *amc)
 {
     unsigned int i;
     float fsize;
@@ -57,6 +56,7 @@ void amCreateAudioMgr(ALSynConfig *c, int pri, amConfig *amc)
     if (frameSize & 0xF) {
         frameSize = (frameSize & ~0xF) + 0x10;
     }
+
     minFrameSize = frameSize - 16;
     maxFrameSize = frameSize + 0x100;
 
@@ -64,11 +64,13 @@ void amCreateAudioMgr(ALSynConfig *c, int pri, amConfig *amc)
 
     dmaBuffs[0].prev = 0;
     dmaBuffs[0].next = 0;
-    for (i = 0; i < 31; i++) {
+
+    for (i = 0; i < AUDIO_DMA_BUF_COUNT - 1; i++) {
         alLink((ALLink *)&dmaBuffs[i + 1], (ALLink *)&dmaBuffs[i]);
-        dmaBuffs[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, 0xC00);
+        dmaBuffs[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, AUDIO_DMA_BUF_SIZE);
     }
-    dmaBuffs[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, 0xC00);
+
+    dmaBuffs[i].ptr = alHeapDBAlloc(0, 0, c->heap, 1, AUDIO_DMA_BUF_SIZE);
 
     for (i = 0; i < 2; i++) {
         __am.ACMDList[i] = alHeapDBAlloc(0, 0, c->heap, 1, amc->maxACMDSize * 8);
@@ -88,7 +90,7 @@ void amCreateAudioMgr(ALSynConfig *c, int pri, amConfig *amc)
     osCreateMesgQueue(&audDMAMessageQ, audDMAMessageBuf, 64);
 
     osCreateThread(&__am.thread, 3, __amMain, NULL,
-                   (void *)(audioStack + AUDIO_STACKSIZE / sizeof(unsigned long long)), pri);
+                   (void *)(audioStack + AUDIO_STACKSIZE / sizeof(unsigned long long)), priority);
     osStartThread(&__am.thread);
 }
 
@@ -102,24 +104,29 @@ static void __amMain(void *arg)
 
     done = 0;
     prev = NULL;
-    osScAddClient(&D_8008A9F0, &client, &__am.audioFrameMsgQ);
+    osScAddClient(&g_sched, &client, &__am.audioFrameMsgQ);
+
     while (!done) {
         osRecvMesg(&__am.audioFrameMsgQ, (OSMesg *)&msg, 1);
+
         switch (msg->gen.type) {
-            case 4:
+            case OS_SC_PRE_NMI_MSG:
                 break;
-            case 1:
+
+            case OS_SC_RETRACE_MSG:
                 if (__amHandleFrameMsg(__am.audioInfo[audFrameCt % 3], prev) != 0) {
                     osRecvMesg(&__am.audioReplyMsgQ, (OSMesg *)&msg, 1);
                     __amHandleDoneMsg(msg->done.info);
                     prev = msg->done.info;
                 }
                 break;
-            case 32:
+
+            case QUIT_MSG:
                 done = 1;
                 break;
         }
     }
+
     alClose(&__am.g);
 }
 
@@ -133,17 +140,22 @@ static int __amHandleFrameMsg(AudioInfo *info, AudioInfo *next)
 
     __clearAudioDMA();
     buf = (short *)osVirtualToPhysical(info->data);
+
     if (next != NULL) {
         osAiSetNextBuffer(next->data, next->frameSamples * 4);
     }
+
     info->frameSamples = (frameSize - (osAiGetLength() >> 2) + 0x100) & 0xFFF0;
     if (info->frameSamples < minFrameSize) {
         info->frameSamples = minFrameSize;
     }
+
     cmds = alAudioFrame(__am.ACMDList[curAcmdList], &cmdLen, buf, info->frameSamples);
+
     if (cmdLen == 0) {
         return 0;
     }
+
     info->task.next = NULL;
     info->task.msgQ = &__am.audioReplyMsgQ;
     info->task.msg = &info->msg;
@@ -151,15 +163,17 @@ static int __amHandleFrameMsg(AudioInfo *info, AudioInfo *next)
     info->task.list.t.data_ptr = (unsigned long long *)__am.ACMDList[curAcmdList];
     info->task.list.t.data_size = (cmds - __am.ACMDList[curAcmdList]) * sizeof(Acmd);
     info->task.list.t.type = 2;
-    info->task.list.t.ucode_boot = D_800525B0;
-    info->task.list.t.ucode_boot_size = (unsigned int)D_80052680 - (unsigned int)D_800525B0;
+    info->task.list.t.ucode_boot = (u64 *)rspbootTextStart;
+    info->task.list.t.ucode_boot_size =
+        (unsigned int)rspbootTextEnd - (unsigned int)rspbootTextStart;
     info->task.list.t.flags = 0;
-    info->task.list.t.ucode = D_80053AB0;
-    info->task.list.t.ucode_data = D_8007DD60;
+    info->task.list.t.ucode = (u64 *)aspMainTextStart;
+    info->task.list.t.ucode_data = (u64 *)aspMainDataStart;
     info->task.list.t.ucode_data_size = SP_UCODE_DATA_SIZE;
     info->task.list.t.yield_data_ptr = NULL;
     info->task.list.t.yield_data_size = 0;
-    osSendMesg(D_8008CCB0, &info->task, 1);
+
+    osSendMesg(g_sched_cmd_queue, &info->task, 1);
     curAcmdList ^= 1;
     return 1;
 }
@@ -187,8 +201,10 @@ static int __amDMA(int addr, int len, void *state)
     lastDmaPtr = NULL;
     dmaPtr = dmaState.firstUsed;
     addrEnd = addr + len;
+
     while (dmaPtr != NULL) {
-        buffEnd = dmaPtr->startAddr + 0xC00;
+        buffEnd = dmaPtr->startAddr + AUDIO_DMA_BUF_SIZE;
+
         if (addr < dmaPtr->startAddr) {
             break;
         } else if (addrEnd <= buffEnd) {
@@ -196,12 +212,15 @@ static int __amDMA(int addr, int len, void *state)
             foundBuffer = dmaPtr->ptr + addr - dmaPtr->startAddr;
             return osVirtualToPhysical(foundBuffer);
         }
+
         lastDmaPtr = dmaPtr;
         dmaPtr = dmaPtr->next;
     }
+
     dmaPtr = dmaState.firstFree;
     dmaState.firstFree = dmaPtr->next;
     alUnlink((ALLink *)dmaPtr);
+
     if (lastDmaPtr != NULL) {
         alLink((ALLink *)dmaPtr, (ALLink *)lastDmaPtr);
     } else if (dmaState.firstUsed != NULL) {
@@ -215,12 +234,15 @@ static int __amDMA(int addr, int len, void *state)
         dmaPtr->next = NULL;
         dmaPtr->prev = NULL;
     }
+
     foundBuffer = dmaPtr->ptr;
     delta = addr & 1;
     addr -= delta;
     dmaPtr->startAddr = addr;
     dmaPtr->lastFrame = audFrameCt;
-    osPiStartDma(&audDMAIOMesgBuf[nextDMA++], 0, 0, addr, foundBuffer, 0xC00, &audDMAMessageQ);
+    osPiStartDma(&audDMAIOMesgBuf[nextDMA++], 0, 0, addr, foundBuffer, AUDIO_DMA_BUF_SIZE,
+                 &audDMAMessageQ);
+
     return osVirtualToPhysical(foundBuffer) + delta;
 }
 
@@ -231,6 +253,7 @@ static ALDMAproc __amDmaNew(AMDMAState **state)
         dmaState.firstFree = &dmaBuffs[0];
         dmaState.initialized = 1;
     }
+
     *state = &dmaState;
     return __amDMA;
 }
@@ -243,19 +266,24 @@ static void __clearAudioDMA(void)
     AMDMABuffer *next;
 
     i = 0;
+
     if (nextDMA != 0) {
         do {
             osRecvMesg(&audDMAMessageQ, &msg, 0);
             i++;
         } while (i < nextDMA);
     }
+
     for (buf = dmaState.firstUsed; buf != NULL; buf = next) {
         next = buf->next;
+
         if (buf->lastFrame + 1 < audFrameCt) {
             if (buf == dmaState.firstUsed) {
                 dmaState.firstUsed = buf->next;
             }
+
             alUnlink((ALLink *)buf);
+
             if (dmaState.firstFree != NULL) {
                 alLink((ALLink *)buf, (ALLink *)dmaState.firstFree);
             } else {
@@ -265,6 +293,7 @@ static void __clearAudioDMA(void)
             }
         }
     }
+
     nextDMA = 0;
     audFrameCt++;
 }

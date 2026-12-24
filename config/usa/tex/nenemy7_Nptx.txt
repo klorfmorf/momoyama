@@ -1,0 +1,3 @@
+water341_01_Ntex = 0x0;
+ushiwaka01_Ntex = 0x6B0;
+ushiwaka02_Ntex = 0x9F0;

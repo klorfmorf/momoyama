@@ -4,10 +4,19 @@ __pycache__/
 .venv/
 .vscode/
 asm/
+data/demo_keys/
+data/enemy/
+data/files/
+data/gfx/
+data/se/
+data/ocs/
+data/bgm/
+data/sound/
+data/tex/
+data/txt/
 bin/
 /build/
 expected/
-nonmatchings/
 keep/
 
 # Files
@@ -16,13 +25,8 @@ keep/
 *.ld
 *auto.txt
 .splat_cache
-context.c
 
 # Written by configure.py
 build.ninja
 .ninja_deps
 .ninja_log
-objdiff.json
-
-# Manifest files
-rommy.yaml 

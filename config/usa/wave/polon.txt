@@ -1,0 +1,4 @@
+// Wave 718 (0x2CE)
+g_polon_tex_1 = 0x08004F50; // type:tex pic:polon01_Ntex
+g_polon_tex_2 = 0x08005F50; // type:tex pic:polon02_Ntex
+g_polon_tex_3 = 0x08006F50; // type:tex pic:polon03_Ntex

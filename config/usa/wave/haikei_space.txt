@@ -1,0 +1,2 @@
+// Wave 1210 (0x4BA)
+g_haikei_space_tex_1 = 0x08000000; // type:tex pic:C8_haikeispace01_Btex

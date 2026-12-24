@@ -1,0 +1,2 @@
+// Wave 130 (0x82)
+g_file_130_tex_1 = 0x08000240; // type:tex pic:file130_01_Utex

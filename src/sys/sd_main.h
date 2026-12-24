@@ -1,21 +1,94 @@
-#ifndef SD_MAIN_H
-#define SD_MAIN_H
+#ifndef SYS_SD_MAIN_H
+#define SYS_SD_MAIN_H
 
 #include "common.h"
-#include "structs.h"
+#include "sd_work.h"
+#include "data/files/sound.h"
 
-void func_800386E0(void);
-void func_80038B98(unsigned short arg0);
-void func_80038BC8(unsigned short arg0);
-void func_80038BF8(unsigned short arg0, unsigned char arg1);
-void func_80038C30(unsigned short a, unsigned char b, unsigned char c);
-void func_80038D14(void);
-void func_80038D3C(void);
-void func_80038D94(unsigned short a0, unsigned short a1, unsigned char a2);
-void func_80039D60(void);
-void func_80039DE4(void);
-void func_8003A2D0(unsigned short arg0);
+#define SD_ALL_OFF         1
+#define SD_BGM_OFF         2
+#define SD_VOLUME_DOWN     3
+#define SD_VOLUME_UP       4
+#define SD_STEREO          5
+#define SD_MONO            6
+#define SD_FADE_OUT_FAST   7
+#define SD_FADE_OUT        8
+#define SD_FADE_OUT_SLOW   9
+#define SD_FADE_OUT_SLOW_2 10
+#define SD_TEMPO_UP        11
+#define SD_TEMPO_NORMAL    12
+#define SD_BGM_VOLUME_DOWN 13
+#define SD_BGM_VOLUME_UP   14
+#define SD_ECHO_ON         0xF0
+#define SD_ECHO_OFF        0xF1
 
-extern s32 D_8006E2B0[10];
+#define SD_SE_FADE_OUT     0x8000
 
-#endif  // SD_MAIN_H
+void SdSysInit(void);
+void SdWorkInit(ALPlayer *player);
+ALMicroTime sd_main_handler(void *node);
+void sd_main_init_voices(void);
+void SdSet(unsigned short id);
+void SdSet2(unsigned short id);
+void SdSetPos(unsigned short id, unsigned char pan);
+void SdSetPosVol(unsigned short id, unsigned char pan, unsigned char vol);
+void sd_main_enable_echo(void);
+void sd_main_disable_echo(void);
+void sd_main_set_echo(void);
+void SdParamChange(unsigned short id, unsigned short vol, unsigned char pan);
+void SdParamChangeSet(void);
+void SoundSet(void);
+void SeSet(void);
+void sd_main_nop(void);
+unsigned char SsChFind(unsigned char kind);
+void sd_main_start_bgm(void);
+void sd_main_load_bgm(void);
+void sd_main_play_bgm(unsigned short id, unsigned char delay);
+void sd_main_load_bgm_group(void);
+void sd_main_play_group_bgm(unsigned char force, unsigned short id, unsigned char delay);
+void ss_work_init(void);
+void SsAllOff(void);
+void SsBgmOff(void);
+void SsChOff(int voice_id);
+void sd_main_volume_down(void);
+void sd_main_volume_up(void);
+void SsStereo(void);
+void SsMono(void);
+void SsFadeOut(void);
+void SsTempoUpSet(void);
+void SsTempoUpClr(void);
+void SsVolDownSet(void);
+void SsVolDownClr(void);
+void SsFadeOutX(void);
+void FoxClear(unsigned short index);
+
+extern s32 g_fx_params[10];
+extern unsigned char g_group_bgm_id;
+extern unsigned char g_group_bgm_restart;
+extern unsigned char g_echo_on[2];
+extern ALBankFile *g_sd_banks[SD_BANK_COUNT];
+extern unsigned short g_sd_tick_count;
+extern unsigned char g_voice_id;
+extern unsigned char g_bgm_paused;
+extern signed char g_sd_volume_step;
+extern unsigned char g_sd_volume;
+extern unsigned char g_sd_mono;
+extern unsigned char g_bgm_fade_speed;
+extern unsigned char g_bgm_fade_timer;
+extern unsigned char g_bgm_fade_volume;
+extern unsigned char g_sd_fade_speed;
+extern unsigned char g_sd_fade_timer;
+extern unsigned char g_sd_fade_volume[2];
+extern unsigned short g_tempo_add;
+extern unsigned char g_tempo_up_timer;
+extern signed char g_bgm_volume_step;
+extern unsigned char g_bgm_volume[4];
+extern unsigned char g_se_fade_volumes[8];
+extern unsigned short g_se_fade_codes[4];
+extern ALVoice g_voices[16];
+extern SdWork g_sd_works[16];
+extern SdWork *g_sd;
+extern unsigned char *g_sd_cmd;
+extern void *g_fx_refs[4];
+
+#endif  // SYS_SD_MAIN_H

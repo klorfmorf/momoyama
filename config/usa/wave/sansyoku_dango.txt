@@ -1,0 +1,4 @@
+// Wave 450 (0x1C2)
+g_sansyoku_dango_tex_1 = 0x08002010; // type:tex pic:sansyokudango01_Ntex
+g_sansyoku_dango_tex_2 = 0x08003010; // type:tex pic:sansyokudango02_Ntex
+g_sansyoku_dango_tex_3 = 0x08004010; // type:tex pic:sansyokudango03_Ntex

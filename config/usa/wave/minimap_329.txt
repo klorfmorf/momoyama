@@ -1,0 +1,2 @@
+// Wave 745 (0x2E9)
+g_minimap_329_tex_1 = 0x08000000; // type:tex pic:C4_minimap329_01_Ntex

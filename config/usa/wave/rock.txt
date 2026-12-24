@@ -1,0 +1,2 @@
+// Wave 1214 (0x4BE)
+g_rock_tex_1 = 0x080001B0; // type:tex pic:rock01_Rtex

@@ -1,8 +1,56 @@
-#ifndef YAMAMOTO_H
-#define YAMAMOTO_H
+#ifndef SYS_YAMAMOTO_H
+#define SYS_YAMAMOTO_H
 
 #include "common.h"
-#include "structs.h"
+#include "task.h"
+#include "sys/anime.h"
+#include "sys/obj.h"
+
+typedef struct SpriteList {
+    /* 0x00 */ short in_use;
+    /* 0x02 */ short count;
+    /* 0x04 */ short max;
+    /* 0x06 */ short unk_06;
+    /* 0x08 */ ObjSpritePart *parts;
+} SpriteList;  // size = 0xC
+
+typedef struct Link2DWork {
+    /* 0x00 */ struct Link2DWork *parent;
+    /* 0x04 */ void (*destroy)(Task *);
+    /* 0x08 */ int offset_x;
+    /* 0x0C */ int offset_y;
+    /* 0x10 */ int x;
+    /* 0x14 */ int y;
+    /* 0x18 */ TaskFunc exec;
+} Link2DWork;  // size = 0x1C
+
+#define LINK2D_WORK(task) ((Link2DWork *)(task)->work.words)
+
+typedef struct Link3DWork {
+    /* 0x00 */ struct Link3DWork *parent;
+    /* 0x04 */ void (*destroy)(Task *);
+    /* 0x08 */ float offset_x;
+    /* 0x0C */ float offset_y;
+    /* 0x10 */ float offset_z;
+    /* 0x14 */ unsigned short offset_rx;
+    /* 0x16 */ unsigned short offset_ry;
+    /* 0x18 */ unsigned short offset_rz;
+    /* 0x1A */ unsigned char pad_1a[2];
+    /* 0x1C */ float x;
+    /* 0x20 */ float y;
+    /* 0x24 */ float z;
+    /* 0x28 */ unsigned short rx;
+    /* 0x2A */ unsigned short ry;
+    /* 0x2C */ unsigned short rz;
+} Link3DWork;  // size = 0x30
+
+#define LINK3D_WORK(task) ((Link3DWork *)(task)->work.words)
+
+#ifdef JAPAN_0
+typedef unsigned short FontChar;
+#else
+typedef char FontChar;
+#endif
 
 typedef struct Link2DSolidWork {
     /* 0x0 */ int x;
@@ -11,47 +59,62 @@ typedef struct Link2DSolidWork {
 
 #define LINK2D_SOLID_WORK(obj) ((Link2DSolidWork *)((ObjSolid *)(obj))->work)
 
-void func_800101AC(void);
-int func_80010230(unsigned short a, unsigned short b, unsigned char c, unsigned char d, void *e,
-                  unsigned short f);
-void func_800102E0(int index);
-void func_80010358(int list);
-void func_80010374(int list);
-int func_800103DC(Task *owner, unsigned int max, int pri);
-void func_800105AC(int index);
-int func_800106F0(int list, int x, int y, int w, int h, int tex, int s, int t);
-int func_80010784(int list, int index, int x, int y, int w, int h, int tex, int s, int t);
-int func_8001080C(int list, int index);
-int func_80010864(int list, int index);
-Gfx *func_800108BC(Gfx *gfx);
-Gfx *func_800108E4(Gfx *gdl, int x, int y, int w, int h, int r, int g, int b, int a);
-void func_80010980(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int a3);
-Gfx *func_800109A4(Gfx *gdl, int idx);
-Gfx *func_80010B60(Gfx *gdl);
-Gfx *func_80010C6C(Gfx *gfx, int x, int y, int code);
-Gfx *func_80010E9C(Gfx *gfx, int x, int y, unsigned char *text);
-Gfx *func_8001110C(Gfx *gfx, int x, int y, int value, int place);
-int func_8001136C(Task *task);
-AnimeCamera *func_800114B8(Task *task, int count, int draw_list);
-void func_800115B8(Task *task, int dx, int dy);
-void func_800115E0(ObjSolid *obj, int x, int y);
-void func_800115F8(Task *task, int x, int y);
-void func_80011610(Task *task, Task *parent);
-Task *func_800116AC(Task *task);
-void func_80011734(Task *task, TaskFunc next);
-int func_80011760(Task *task);
-void func_80011908(Task *task, float x, float y, float z);
-void func_80011968(Task *task, Task *parent);
+void yamamoto_nop(int a, int b);
+void yamamoto_print_sp_screens(int a);
+void init_sp_screen(void);
+int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned char fmt,
+                       unsigned char palette, void *data, unsigned short file);
+void yamamoto_free_tex(int index);
+void yamamoto_free_all_tex(void);
+void yamamoto_clear_sp_screen(int list);
+void yamamoto_free_sp_screen(int list);
+int yamamoto_create_sp_screen(Task *owner, unsigned int max, int priority);
+void yamamoto_finish_sp_screen(int index);
+void yamamoto_finish_all_sp_screens(void);
+int write_sprite(int list, int x, int y, int w, int h, int tex, int s, int t);
+int yamamoto_rewrite_sprite(int list, int index, int x, int y, int w, int h, int tex, int s, int t);
+int yamamoto_hide_sprite(int list, int index);
+int yamamoto_show_sprite(int list, int index);
+Gfx *yamamoto_begin_fill(Gfx *gfx);
+Gfx *yamamoto_fill_rect(Gfx *gdl, int x, int y, int w, int h, int r, int g, int b, int a);
+void yamamoto_set_font_size(unsigned int width, unsigned int height, unsigned int space_x,
+                            unsigned int space_y);
+Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx);
+Gfx *yamamoto_begin_text(Gfx *gdl);
+#ifdef JAPAN_0
+Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, int code);
+Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned short *text);
+#else
+Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, unsigned char code);
+Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned char *text);
+#endif
+Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place);
+int link2D_update(Task *task);
+AnimeCam *link2D_create_camera(Task *task, int count, int priority);
+void link2D_move(Task *task, int dx, int dy);
+void link2D_set_solid_pos(ObjSolid *obj, int x, int y);
+void link2D_set_pos(Task *task, int x, int y);
+void link2D_set_parent(Task *task, Task *parent);
+void link2D_destroy_tasks(Task *task, unsigned short level);
+Task *link2D_destroy(Task *task);
+void link2D_wait_release(Task *task, Obj *obj);
+void link2D_exec_after_release(Task *task, TaskFunc next);
+int link3D_update(Task *task);
+void link3D_set_pos(Task *task, float x, float y, float z);
+void link3D_set_rotation(Task *task, unsigned short rx, unsigned short ry, unsigned short rz);
+void link3D_set_parent(Task *task, Task *parent);
 void connect_magicfix(void);
-ObjSolid *func_800119D4(void *arg0, int pri);
-ObjSolid *func_80011A38(void *arg0, int pri);
-void func_80011A9C(void);
+ObjSolid *yamamoto_alloc_solid_front(void *task, int priority);
+ObjSolid *yamamoto_alloc_solid_back(void *task, int priority);
+void dbprint(void);
+void yamamoto_print_solid(ObjSolid *obj);
 
-extern AnimeCamera D_80063740;
-extern unsigned int D_8006391C;
-extern unsigned int D_80063924;
-extern Gfx D_80063930[];
-extern short D_80167C70;
-extern ObjSpriteTex D_80167C78[40];
+extern AnimeCam g_link2D_cam;
+extern int g_yamamoto_font_width;
+extern int g_yamamoto_font_space_x;
+extern Gfx g_fill_dl[];
+extern Gfx g_empty_dl[];
+extern short g_dispname_id;
+extern ObjSpriteTex g_tex_table[40];
 
-#endif  // YAMAMOTO_H
+#endif  // SYS_YAMAMOTO_H

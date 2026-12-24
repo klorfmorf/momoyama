@@ -1,0 +1,6 @@
+// Wave 1224 (0x4C8)
+g_haikei_hangar_tex_1 = 0x08002250; // type:tex pic:haikeihangar01_Rtex
+g_haikei_hangar_tex_2 = 0x08003250; // type:tex pic:haikeihangar02_Rtex
+g_haikei_hangar_tex_3 = 0x08004250; // type:tex pic:haikeihangar03_Rtex
+g_haikei_hangar_tex_4 = 0x08005250; // type:tex pic:haikeihangar04_Rtex
+g_haikei_hangar_tex_5 = 0x08006250; // type:tex pic:haikeihangar05_Rtex

@@ -1,0 +1,7 @@
+// Wave 575 (0x23F)
+g_butai_tex_1 = 0x08000F50; // type:tex pic:I8_butai01_Ntex
+g_butai_tex_2 = 0x08001750; // type:tex pic:butai02_Ntex
+g_butai_tex_3 = 0x08002750; // type:tex pic:butai03_Ntex
+g_butai_tex_4 = 0x08003750; // type:tex pic:butai04_Ntex
+g_butai_tex_5 = 0x08004750; // type:tex pic:butai05_Ntex
+g_butai_tex_6 = 0x08005750; // type:tex pic:butai06_Ntex

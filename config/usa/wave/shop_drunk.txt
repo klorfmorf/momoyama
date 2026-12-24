@@ -1,0 +1,9 @@
+// Wave 664 (0x298)
+g_shop_drunk_dl_1 = 0x08000E80; // type:dl
+g_shop_drunk_dl_2 = 0x08001008; // type:dl
+g_shop_drunk_dl_3 = 0x08001210; // type:dl
+g_shop_drunk_dl_4 = 0x08001328; // type:dl
+g_shop_drunk_dl_5 = 0x080014D0; // type:dl
+g_shop_drunk_dl_6 = 0x080015F8; // type:dl
+g_shop_drunk_dl_7 = 0x08001800; // type:dl
+g_shop_drunk_anim = 0x080001A8; // type:anim

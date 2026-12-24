@@ -1,0 +1,4 @@
+// Wave 628 (0x274)
+g_townsfolk_boy_tex_1 = 0x08001DB0; // type:tex pic:townsfolkboy01_Ntex
+g_townsfolk_boy_tex_2 = 0x08002DB0; // type:tex pic:townsfolkboy02_Ntex
+g_townsfolk_boy_tex_3 = 0x08003DB0; // type:tex pic:townsfolkboy03_Ntex

@@ -1,21 +1,21 @@
-"""Segment type for the buffers at the end of a wave.
-
-- { start: 0xE2AE80, type: wavebss, name: wave/goemon_model, vram: 0x900B950 }
-"""
-
-import sys
 from pathlib import Path
 
 from splat.segtypes.common.bss import CommonSegBss
-from splat.util import options
+from splat.util import log
 
-sys.path.append(str(Path(__file__).parent))
-import wave_symbols
+from tools.assets.errors import AssetError
+from tools.assets.wave.extract import BUFFER_SOURCE, write_buffers
+from tools.assets.wave.headers import FOLDER
+from tools.splat_ext import wave_layouts
 
 
 class N64SegWavebss(CommonSegBss):
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.wave = self.name.rpartition("/")[2]
+
     def out_path(self) -> Path:
-        return options.opts.data_path / self.dir / f"{self.name}.bss.s"
+        return FOLDER / self.wave / BUFFER_SOURCE
 
     def should_scan(self) -> bool:
         return False
@@ -24,17 +24,9 @@ class N64SegWavebss(CommonSegBss):
         return self.extract
 
     def split(self, rom_bytes: bytes) -> None:
-        start = self.vram_start
-        end = start + self.parent.bss_size
-        names = {
-            addr: symbol.name
-            for addr, symbol in wave_symbols.load_for(self).items()
-            if start <= addr < end
-        }
-
-        # Other overlays may refer to the start by splat's generated name.
-        lines = [f"dlabel D_{start:08X}_{self.rom_start:X}"]
-        for addr, next_addr in wave_symbols.spans({start, *names}, end):
-            space = f"    /* {addr:08X} */ .space 0x{next_addr - addr:X}"
-            lines += wave_symbols.label(names.get(addr), [space])
-        wave_symbols.write_asm(self, lines)
+        try:
+            has_layout = wave_layouts.has_layout(self.wave)
+            unnamed = wave_layouts.load(self.wave, rom_bytes).unnamed_symbols() if has_layout else {}
+            write_buffers(self.wave, unnamed)
+        except AssetError as error:
+            log.error(f"{self.name}: {error}")

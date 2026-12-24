@@ -1,0 +1,26 @@
+// Wave 1249 (0x4E1)
+g_geton_machinery_foot_anim = 0x0800093C; // type:anim
+g_geton_machinery_arm_2_anim = 0x08000BDC; // type:anim
+g_geton_machinery_arm_1_anim = 0x080010C4; // type:anim
+g_geton_machinery_head_anim = 0x080015D0; // type:anim
+g_geton_machinery_body_anim = 0x08001F90; // type:anim
+g_geton_machinery_tube_dl = 0x080146D0; // type:dl
+g_geton_machinery_foot_dl = 0x08015B10; // type:dl
+g_geton_machinery_arm_dl = 0x08016970; // type:dl
+g_geton_machinery_seat_dl = 0x08016D80; // type:dl
+g_geton_machinery_rising_sun_dl = 0x080175A0; // type:dl
+g_geton_machinery_tex_1 = 0x080178D0; // type:tex pic:getonmachinery01_Otex
+g_geton_machinery_tex_2 = 0x080188D0; // type:tex pic:getonmachinery02_Otex
+g_geton_machinery_tex_3 = 0x080198D0; // type:tex pic:getonmachinery03_Otex
+g_geton_machinery_tex_4 = 0x0801A8D0; // type:tex pic:getonmachinery04_Otex
+g_geton_machinery_tex_5 = 0x0801B8D0; // type:tex pic:getonmachinery05_Otex
+g_geton_machinery_tex_6 = 0x0801C8D0; // type:tex pic:getonmachinery06_Otex
+g_geton_machinery_tex_7 = 0x0801D8D0; // type:tex pic:getonmachinery07_Otex
+g_geton_machinery_tex_8 = 0x0801E8D0; // type:tex pic:getonmachinery08_Otex
+g_geton_machinery_tex_9 = 0x0801F8D0; // type:tex pic:getonmachinery09_Otex
+g_geton_machinery_tex_10 = 0x080208D0; // type:tex pic:getonmachinery10_Otex
+g_geton_machinery_tex_11 = 0x080218D0; // type:tex pic:getonmachinery11_Otex
+g_geton_machinery_tex_12 = 0x080228D0; // type:tex pic:getonmachinery12_Otex
+g_geton_machinery_tex_13 = 0x080238D0; // type:tex pic:getonmachinery13_Otex
+g_geton_machinery_tex_14 = 0x080248D0; // type:tex pic:getonmachinery14_Otex
+g_geton_machinery_tex_15 = 0x080258D0; // type:tex pic:getonmachinery15_Otex

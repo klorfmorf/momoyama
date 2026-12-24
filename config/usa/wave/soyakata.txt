@@ -1,0 +1,2 @@
+// Wave 691 (0x2B3)
+g_soyakata_tex_1 = 0x08001F20; // type:tex pic:miniebisu01_Ntex

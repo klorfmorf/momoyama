@@ -1,0 +1,2 @@
+// Wave 783 (0x30F)
+g_minimap_377_tex_1 = 0x08000000; // type:tex pic:C4_minimap377_01_Ntex

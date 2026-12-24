@@ -1,0 +1,2 @@
+// Wave 1207 (0x4B7)
+g_impact_glow_tex_1 = 0x08003210; // type:tex pic:I8_impactglow01_Btex

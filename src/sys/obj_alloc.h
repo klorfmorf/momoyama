@@ -1,21 +1,31 @@
-#ifndef OBJ_ALLOC_H
-#define OBJ_ALLOC_H
+#ifndef SYS_OBJ_ALLOC_H
+#define SYS_OBJ_ALLOC_H
 
 #include "common.h"
-#include "structs.h"
+#include "task.h"
 
-void func_80035B50(void);
-void *func_80035DFC(Task *task, short kind, unsigned char count);
-void *func_80035EEC(Task *task, short kind, unsigned char count);
-Obj *func_80036158(Task *task, Obj *node, unsigned char count);
-int func_80036260(Task *task);
-Obj *func_800362DC(Task *task);
-int func_80036388(ObjSolid *solid, ObjSolid *node);
-int func_800363F4(ObjSolid *solid, ObjSolid *node);
-ObjSolid *func_80036448(ObjSolid *solid);
-int func_800364FC(ObjSolid *solid);
-int func_8003674C(ObjSolid *solid);
-int func_80036798(ObjSolid *solid);
-void func_800367E4(ObjSolid *solid);
+void obj_alloc_init(void);
+void obj_alloc_init_sprites(void);
+void obj_alloc_init_solids(void);
+void obj_alloc_init_mojis(void);
+void obj_alloc_init_gbgs(void);
+void obj_alloc_nop(void);
+Obj *obj_alloc_pop_free(short kind);
+void *obj_alloc_front(Task *task, short kind, unsigned char count);
+void *obj_alloc_back(Task *task, short kind, unsigned char count);
+Obj *obj_alloc_push_free(Obj *obj);
+Obj *obj_alloc_free_front(Task *task, unsigned char count);
+Obj *obj_alloc_free_from(Task *task, Obj *node, unsigned char count);
+int obj_alloc_free_all(Task *task);
+Obj *obj_alloc_hide_all(Task *task);
+void obj_alloc_reset(Obj *obj);
+int obj_alloc_move_child_front(ObjSolid *solid, ObjSolid *node);
+int obj_alloc_move_sibling_front(ObjSolid *solid, ObjSolid *node);
+ObjSolid *Net_sld_req(ObjSolid *solid);
+int obj_alloc_free_below(ObjSolid *obj);
+void obj_alloc_free_solid(ObjSolid *solid);
+int obj_alloc_free_child(ObjSolid *solid);
+int obj_alloc_free_sibling(ObjSolid *solid);
+void obj_alloc_free_net_solid(ObjSolid *solid);
 
-#endif  // OBJ_ALLOC_H
+#endif  // SYS_OBJ_ALLOC_H

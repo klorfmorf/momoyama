@@ -1,0 +1,14 @@
+// Wave 1217 (0x4C1)
+g_bomber_prop_house_dl = 0x08000360; // type:dl
+g_bomber_prop_long_house_dl = 0x08000930; // type:dl
+g_bomber_prop_tall_house_dl = 0x08001260; // type:dl
+g_bomber_prop_tree_dl = 0x08001590; // type:dl
+g_bomber_prop_tex_1 = 0x08001630; // type:tex pic:bomberprop01_Rtex
+g_bomber_prop_tex_2 = 0x08002630; // type:tex pic:bomberprop02_Rtex
+g_bomber_prop_tex_3 = 0x08003630; // type:tex pic:bomberprop03_Rtex
+g_bomber_prop_tex_4 = 0x08004630; // type:tex pic:bomberprop04_Rtex
+g_bomber_prop_tex_5 = 0x08005630; // type:tex pic:bomberprop05_Rtex
+g_bomber_prop_tex_6 = 0x08006630; // type:tex pic:bomberprop06_Rtex
+g_bomber_prop_tex_7 = 0x08007630; // type:tex pic:bomberprop07_Rtex
+g_bomber_prop_tex_8 = 0x08008630; // type:tex pic:bomberprop08_Rtex
+g_bomber_prop_tex_9 = 0x08009630; // type:tex pic:bomberprop09_Rtex

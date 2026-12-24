@@ -1,0 +1,2 @@
+// Wave 125 (0x7D)
+g_backdrop_3_tex_1 = 0x0A000000; // type:tex pic:C8_backdrop03_Utex

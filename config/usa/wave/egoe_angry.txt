@@ -1,0 +1,8 @@
+// Wave 494 (0x1EE)
+g_egoe_angry_tex_1 = 0x08001740; // type:tex pic:egoeangry01_Ntex
+g_egoe_angry_tex_2 = 0x08002740; // type:tex pic:egoeangry02_Ntex
+g_egoe_angry_tex_3 = 0x08003740; // type:tex pic:egoeangry03_Ntex
+g_egoe_angry_tex_4 = 0x08004740; // type:tex pic:egoeangry04_Ntex
+g_egoe_angry_tex_5 = 0x08005740; // type:tex pic:egoeangry05_Ntex
+g_egoe_angry_tex_6 = 0x08006740; // type:tex pic:egoeangry06_Ntex
+g_egoe_angry_tex_7 = 0x08007740; // type:tex pic:egoeangry07_Ntex

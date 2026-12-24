@@ -1,0 +1,2 @@
+// Wave 502 (0x1F6)
+g_syougi_tex_1 = 0x08000B50; // type:tex pic:syougi01_Ntex

@@ -1,0 +1,6 @@
+// Wave 421 (0x1A5)
+g_taimatu_dl = 0x080011A0; // type:dl
+g_taimatu_planes = 0x08001700; // type:planes
+g_taimatu_tree = 0x0800182C; // type:tree
+g_taimatu_tex_1 = 0x08001990; // type:tex pic:taimatu01_Ntex
+g_taimatu_tex_2 = 0x08002990; // type:tex pic:taimatu02_Ntex

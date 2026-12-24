@@ -1,0 +1,3 @@
+// Wave 453 (0x1C5)
+g_jtoro_tex_1 = 0x080020B0; // type:tex pic:jtoro01_Ntex
+g_jtoro_tex_2 = 0x080030B0; // type:tex pic:jtoro02_Ntex

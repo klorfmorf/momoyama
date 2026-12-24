@@ -1,0 +1,5 @@
+diaryuni01_Atex = 0x0;
+diaryuni02_Atex = 0xC0;
+gnote01_Atex = 0x100;
+gnote02_Atex = 0x3680;
+gnote03_Atex = 0x6910;

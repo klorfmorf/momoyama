@@ -1,0 +1,2 @@
+// Wave 375 (0x177)
+g_rotating_room_uni_tex_1 = 0x09000000; // type:tex pic:rotatingroomuni01_Ntex

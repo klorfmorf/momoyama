@@ -1,0 +1,2 @@
+// Wave 268 (0x10C)
+g_siro_193_tex_1 = 0x0A000000; // type:tex pic:siro_193_uni01_Ctex

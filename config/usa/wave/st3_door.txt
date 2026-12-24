@@ -1,0 +1,2 @@
+// Wave 699 (0x2BB)
+g_st3_door_tex_1 = 0x080016B0; // type:tex pic:st3door01_Ntex

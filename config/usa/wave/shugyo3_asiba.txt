@@ -1,0 +1,2 @@
+// Wave 487 (0x1E7)
+g_shugyo3_asiba_tex_1 = 0x08000B30; // type:tex pic:shugyo3asiba01_Ntex

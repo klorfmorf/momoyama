@@ -1,0 +1,3 @@
+// Wave 452 (0x1C4)
+g_syouyu_uo_tex_1 = 0x08000EB0; // type:tex pic:syouyuuo01_Ntex
+g_syouyu_uo_tex_2 = 0x08001EB0; // type:tex pic:syouyuuo02_Ntex

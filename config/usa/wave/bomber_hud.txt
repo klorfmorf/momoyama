@@ -1,0 +1,6 @@
+// Wave 1213 (0x4BD)
+g_bomber_hud_shot_dl = 0x08000180; // type:dl
+g_bomber_hud_tex_1 = 0x08000220; // type:tex pic:bomberhud01_Rtex
+g_bomber_hud_tex_2 = 0x08001220; // type:tex pic:bomberhud02_Rtex
+g_bomber_hud_tex_3 = 0x08001A20; // type:tex pic:bomberhud03_Rtex
+g_bomber_hud_tex_4 = 0x08002A20; // type:tex pic:bomberhud04_Rtex

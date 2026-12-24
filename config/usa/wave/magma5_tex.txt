@@ -1,0 +1,2 @@
+// Wave 351 (0x15F)
+g_magma5_tex_1 = 0x09000000; // type:tex pic:magma5_01_Ntex

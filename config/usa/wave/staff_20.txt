@@ -1,0 +1,2 @@
+// Wave 1274 (0x4FA)
+g_staff_20_tex_1 = 0x08000000; // type:tex pic:C4_staff20_01_Otex

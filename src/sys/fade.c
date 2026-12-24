@@ -1,16 +1,18 @@
-#include "sys/fade.h"
-#include "common.h"
-#include "sys/sys.h"
-#include "sys/obj_alloc.h"
-#include "sys/task.h"
-#include "sys/sprite.h"
+/*
+ * Author: Noriyuki Gonda (likely)
+ */
 
-void func_80036E34(Task *task, Obj *obj);
+#include "sys/fade.h"
+#include "sys/obj.h"
+#include "sys/obj_alloc.h"
+#include "sys/sprite.h"
+#include "sys/sys.h"
+#include "sys/tsk.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short D_8006D360[64] = {
+static unsigned short tex[64] = {
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
@@ -21,21 +23,21 @@ unsigned short D_8006D360[64] = {
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
 };
 
-ObjSpritePart D_8006D3E0 = { SPRITE_PART_END | SPRITE_PART_TEXTURE | 1, 8, 8, 0, 0, 0, 0 };
+static ObjSpritePart parts = { SPRITE_PART_END | SPRITE_PART_TEX | 1, 8, 8, 0, 0, 0, 0 };
 
-ObjSpriteTex D_8006D3EC[2] = {
-    { 8, 8, 16, 0, 0, D_8006D360, 0, 0 },
-    { 8, 8, 16, 0, 0, D_8006D360, 0, 0 },
+static ObjSpriteTex textures[2] = {
+    { 8, 8, 16, 0, 0, tex, 0, 0 },
+    { 8, 8, 16, 0, 0, tex, 0, 0 },
 };
 
 // clang-format on
 
-int func_80036840(void *arg0)
+int fade_in(void *task)
 {
-    return func_80036860(arg0, 0x10);
+    return fade_in_by(task, 0x10);
 }
 
-int func_80036860(Task *task, unsigned char step)
+int fade_in_by(Task *task, unsigned char step)
 {
     ObjSprite *fade;
 
@@ -50,19 +52,20 @@ int func_80036860(Task *task, unsigned char step)
         fade->a -= step;
         return 1;
     }
+
     fade->a = 0;
 
-    func_80036158(task, &g_sys->fade->header, 1);
-    
+    obj_alloc_free_from(task, &g_sys->fade->header, 1);
+
     return 0;
 }
 
-int func_80036908(void *arg0)
+int fade_out(void *task)
 {
-    return func_80036928(arg0, 0x10);
+    return fade_out_by(task, 0x10);
 }
 
-int func_80036928(Task *task, unsigned char step)
+int fade_out_by(Task *task, unsigned char step)
 {
     if (g_sys->fade != NULL) {
         if (g_sys->fade->a != 0xFF) {
@@ -72,40 +75,45 @@ int func_80036928(Task *task, unsigned char step)
                 g_sys->fade->a = 0xFF;
                 osViBlack(1);
             }
+
             return 1;
         }
+
         osViBlack(1);
         return 0;
     }
 }
 
-void func_800369B4(void *task)
+void fade_create_black(void *task)
 {
-    func_80036A28(task);
+    fade_create(task);
     g_sys->fade->a = 0xFF;
 }
 
-void func_800369F0(void *task)
+void fade_create_clear(void *task)
 {
-    func_80036A28(task);
+    fade_create(task);
     g_sys->fade->a = 0;
 }
 
-void func_80036A28(Task *task)
+void fade_create(Task *task)
 {
     ObjSprite *fade;
 
     if (g_sys->fade != NULL) {
-        func_80036158(task, &g_sys->fade->header, 1);
+        obj_alloc_free_from(task, &g_sys->fade->header, 1);
     }
-    if (func_80035EEC(task, OBJ_KIND_2D, 1) == NULL) {
-        func_80035044(task);
+
+    if (obj_alloc_back(task, OBJ_KIND_2D, 1) == NULL) {
+        tsk_kill(task);
         return;
     }
+
     g_sys->fade = (ObjSprite *)task->obj_tail;
     fade = (ObjSprite *)task->obj_tail;
-    g_sys->sprite_tex_table = D_8006D3EC;
-    func_800086D8(fade, &D_8006D3E0);
+    g_sys->sprite_tex_table = textures;
+    sprite_set_parts(fade, &parts);
+
     fade->header.kind = OBJ_KIND_2D;
     fade->flags.scaled = 1;
     fade->flags.mode = 3;
@@ -117,28 +125,31 @@ void func_80036A28(Task *task)
     fade->g = 0;
     fade->b = 0;
     fade->a = 0x80;
-    fade->palette_slot = 0;
+    fade->pal_slot = 0;
     fade->flags.tex_width_shift = 6;
     fade->flags.tex_height_shift = 5;
     fade->scale_x = 40.0f;
     fade->scale_y = 30.0f;
 }
 
-void func_80036B7C(Task *task)
+void fade_create_color(Task *task)
 {
     ObjSprite *fade;
 
     if (g_sys_real.color_fade != NULL) {
-        func_80036158(task, &g_sys_real.color_fade->header, 1);
+        obj_alloc_free_from(task, &g_sys_real.color_fade->header, 1);
     }
-    if (func_80035EEC(task, OBJ_KIND_2D, 1) == NULL) {
-        func_80035044(task);
+
+    if (obj_alloc_back(task, OBJ_KIND_2D, 1) == NULL) {
+        tsk_kill(task);
         return;
     }
+
     g_sys_real.color_fade = (ObjSprite *)task->obj_tail;
     fade = (ObjSprite *)task->obj_tail;
-    g_sys->sprite_tex_table = D_8006D3EC;
-    func_800086D8(fade, &D_8006D3E0);
+    g_sys->sprite_tex_table = textures;
+    sprite_set_parts(fade, &parts);
+
     fade->header.kind = OBJ_KIND_2D;
     fade->flags.scaled = 1;
     fade->flags.mode = 3;
@@ -150,105 +161,114 @@ void func_80036B7C(Task *task)
     fade->g = 0;
     fade->b = 0;
     fade->a = 0x80;
-    fade->palette_slot = 0;
+    fade->pal_slot = 0;
     fade->flags.tex_width_shift = 6;
     fade->flags.tex_height_shift = 5;
     fade->scale_x = 40.0f;
     fade->scale_y = 30.0f;
 }
 
-Task *func_80036CB4(Task *task, int r, int g, int b, int frames)
+Task *fade_start_color(Task *task, int r, int g, int b, int frames)
 {
     if (frames >= 0) {
-        return func_80036D2C(task, r, g, b, frames, -1, 0);
+        return fade_start_color_timed(task, r, g, b, frames, -1, 0);
     } else {
-        return func_80036D2C(task, r, g, b, 0, 0, -frames);
+        return fade_start_color_timed(task, r, g, b, 0, 0, -frames);
     }
 }
 
-void func_80036D0C(void *arg0)
+void fade_check_color(void *task)
 {
-    func_80036E2C(arg0);
+    fade_is_color_active(task);
 }
 
-Task *func_80036D2C(Task *parent, int r, int g, int b, int rise_frames, int hold_frames,
-                    int fall_frames)
+Task *fade_start_color_timed(Task *parent, int r, int g, int b, int rise_frames, int hold_frames,
+                             int fall_frames)
 {
-    Task *task = (*func_80034E08)(parent, func_80036E34, 0);
-    FadeWork *work;
+    Task *task = (*tsk_create_last_from)(parent, fade_color_main, 0);
+    FadeWork *L;
 
     if (task == NULL) {
         return NULL;
     }
-    (*func_80036B7C)(task);
+
+    (*fade_create_color)(task);
     g_sys_real.color_fade->r = r;
     g_sys_real.color_fade->g = g;
     g_sys_real.color_fade->b = b;
     g_sys_real.color_fade->a = 0xFF;
-    work = FADE_WORK(task);
-    work->rise_frames = rise_frames;
-    work->hold_frames = hold_frames;
-    work->fall_frames = fall_frames;
+
+    L = FADE_WORK(task);
+    L->rise_frames = rise_frames;
+    L->hold_frames = hold_frames;
+    L->fall_frames = fall_frames;
+
     if (rise_frames != 0) {
-        work->alpha_step = 256.0f / rise_frames;
+        L->dalpha = 256.0f / rise_frames;
     } else {
-        work->alpha_step = 256.0f;
+        L->dalpha = 256.0f;
     }
-    PRINTF(("L->dalpha: %.1f\n", work->alpha_step));
-    work->active = 1;
+
+    PRINTF(("L->dalpha: %.1f\n", L->dalpha));
+    L->active = 1;
     return task;
 }
 
-int func_80036E2C(Task *task)
+int fade_is_color_active(Task *task)
 {
-    FadeWork *work = FADE_WORK(task);
+    FadeWork *L = FADE_WORK(task);
 
-    return work->active;
+    return L->active;
 }
 
-void func_80036E34(Task *task, Obj *obj)
+void fade_color_main(Task *task, Obj *obj)
 {
-    FadeWork *work = FADE_WORK(task);
+    FadeWork *L = FADE_WORK(task);
 
-    switch (work->step) {
+    switch (L->step) {
         case 0:
-            work->alpha += work->alpha_step;
-            PRINTF(("INC: %.1f (%.1f)\n", work->alpha, work->alpha_step));
-            if (work->alpha >= 255.0f) {
-                work->alpha = 255.0f;
-                work->hold_timer = work->hold_frames;
-                work->step++;
+            L->alpha += L->dalpha;
+            PRINTF(("INC: %.1f (%.1f)\n", L->alpha, L->dalpha));
+
+            if (L->alpha >= 255.0f) {
+                L->alpha = 255.0f;
+                L->hold_timer = L->hold_frames;
+                L->step++;
             } else {
                 break;
             }
 
         case 1:
-            work->alpha = 255.0f;
+            L->alpha = 255.0f;
             PRINTF(("HOLD\n"));
-            if (work->hold_timer-- == 0) {
-                work->step++;
-                if (work->fall_frames != 0) {
-                    work->alpha_step = 256.0f / work->fall_frames;
+
+            if (L->hold_timer-- == 0) {
+                L->step++;
+
+                if (L->fall_frames != 0) {
+                    L->dalpha = 256.0f / L->fall_frames;
                 } else {
-                    work->alpha_step = 256.0f;
+                    L->dalpha = 256.0f;
                 }
             } else {
                 break;
             }
 
         case 2:
-            work->alpha -= work->alpha_step;
-            PRINTF(("DEC: %.1f\n", work->alpha));
-            if (work->alpha <= 0.0f) {
-                work->alpha = 0.0f;
-                work->step++;
+            L->alpha -= L->dalpha;
+            PRINTF(("DEC: %.1f\n", L->alpha));
+
+            if (L->alpha <= 0.0f) {
+                L->alpha = 0.0f;
+                L->step++;
             } else {
                 break;
             }
 
         case 3:
-            work->active = 0;
+            L->active = 0;
             break;
     }
-    g_sys->color_fade->a = work->alpha;
+
+    g_sys->color_fade->a = L->alpha;
 }

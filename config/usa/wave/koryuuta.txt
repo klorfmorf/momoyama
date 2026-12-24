@@ -1,0 +1,3 @@
+// Wave 719 (0x2CF)
+g_koryuuta_tex_1 = 0x080046F0; // type:tex pic:koryuuta01_Ntex
+g_koryuuta_tex_2 = 0x080056F0; // type:tex pic:koryuuta02_Ntex

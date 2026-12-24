@@ -1,0 +1,3 @@
+// Wave 620 (0x26C)
+g_ushiwaka_tex_1 = 0x08003510; // type:tex pic:ushiwaka01_Ntex
+g_ushiwaka_tex_2 = 0x08004510; // type:tex pic:ushiwaka02_Ntex

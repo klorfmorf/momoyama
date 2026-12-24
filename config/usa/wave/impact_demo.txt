@@ -1,0 +1,11 @@
+// Wave 654 (0x28E)
+g_impact_demo_tex_1 = 0x08009610; // type:tex pic:impactdemo01_Ntex
+g_impact_demo_tex_2 = 0x0800A610; // type:tex pic:impactdemo02_Ntex
+g_impact_demo_tex_3 = 0x0800B610; // type:tex pic:impactdemo03_Ntex
+g_impact_demo_tex_4 = 0x0800C610; // type:tex pic:impactdemo04_Ntex
+g_impact_demo_tex_5 = 0x0800D610; // type:tex pic:impactdemo05_Ntex
+g_impact_demo_tex_6 = 0x0800E610; // type:tex pic:impactdemo06_Ntex
+g_impact_demo_tex_7 = 0x0800F610; // type:tex pic:C4_impactdemo07_Ntex
+g_impact_demo_tex_8 = 0x0800FE30; // type:tex pic:impactdemo08_Ntex
+g_impact_demo_tex_9 = 0x08010E30; // type:tex pic:impactdemo09_Ntex
+g_impact_demo_tex_10 = 0x08011E30; // type:tex pic:C4_impactdemo10_Ntex

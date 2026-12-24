@@ -1,0 +1,2 @@
+// Wave 1194 (0x4AA)
+g_burst_tex_1 = 0x08000930; // type:tex pic:burst01_Btex

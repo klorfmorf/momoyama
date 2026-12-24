@@ -363,13 +363,13 @@ g_system = 0x800924B0; // type:System size:0xCF908
 g_system_ptr = 0x80161DB8;
 g_display_list_head_ptr = 0x80161DBC;
 
-func_8021F24C_5DA7DC = 0x8021F24C; // type:func segment:file_12
+func_8021F24C_5DA7DC = 0x8021F24C; // type:func segment:enemy_obj
 
-func_801E493C_60F3BC = 0x801E493C; // type:func size:0x1E8 segment:file_13
-func_801D1640_663B90 = 0x801D1640; // type:func size:0x9C segment:file_15
+func_801E493C_60F3BC = 0x801E493C; // type:func size:0x1E8 segment:boss3d_obj
+func_801D1640_663B90 = 0x801D1640; // type:func size:0x9C segment:diary_obj
 
-func_80214604_5CFB94 = 0x80214604; // type:func segment:file_12 rom:0x5CFB94
-func_80214670_5CFC00 = 0x80214670; // type:func segment:file_12 rom:0x5CFC00
+func_80214604_5CFB94 = 0x80214604; // type:func segment:enemy_obj rom:0x5CFB94
+func_80214670_5CFC00 = 0x80214670; // type:func segment:enemy_obj rom:0x5CFC00
 
-somefunc_80214604_5CFB94 = 0x80214604; // type:func segment:file_13 rom:0x5CFB94
-somefunc_80214670_5CFC00 = 0x80214670; // type:func segment:file_13 rom:0x5CFC00
+somefunc_80214604_5CFB94 = 0x80214604; // type:func segment:boss3d_obj rom:0x5CFB94
+somefunc_80214670_5CFC00 = 0x80214670; // type:func segment:boss3d_obj rom:0x5CFC00

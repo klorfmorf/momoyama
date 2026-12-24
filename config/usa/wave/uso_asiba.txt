@@ -1,0 +1,2 @@
+// Wave 788 (0x314)
+g_uso_asiba_tex_1 = 0x08000F40; // type:tex pic:usoasiba01_Ntex

@@ -2,3 +2,5 @@
 g_stage_machi_26_dl = 0x08003D08; // type:dl
 g_stage_machi_26_planes = 0x08004E30; // type:planes
 g_stage_machi_26_tree = 0x08006320; // type:tree
+
+g_stage_machi_26_tex_1 = 0x08007E20; // type:tex pic:machi26_01_Mtex

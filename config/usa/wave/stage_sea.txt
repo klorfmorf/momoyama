@@ -1,0 +1,7 @@
+// Wave 1204 (0x4B4)
+g_stage_sea_tex_1 = 0x08004720; // type:tex pic:stagesea01_Btex
+g_stage_sea_tex_2 = 0x08005720; // type:tex pic:stagesea02_Btex
+g_stage_sea_tex_3 = 0x08006720; // type:tex pic:stagesea03_Btex
+g_stage_sea_tex_4 = 0x08007720; // type:tex pic:stagesea04_Btex
+g_stage_sea_tex_5 = 0x08008720; // type:tex pic:stagesea05_Btex
+g_stage_sea_tex_6 = 0x08009720; // type:tex pic:stagesea06_Btex

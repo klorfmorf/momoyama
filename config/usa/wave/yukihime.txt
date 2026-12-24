@@ -1,0 +1,4 @@
+// Wave 644 (0x284)
+g_yukihime_tex_1 = 0x08002BA0; // type:tex pic:yukihime01_Ntex
+g_yukihime_tex_2 = 0x08003BA0; // type:tex pic:yukihime02_Ntex
+g_yukihime_tex_3 = 0x08004BA0; // type:tex pic:yukihime03_Ntex

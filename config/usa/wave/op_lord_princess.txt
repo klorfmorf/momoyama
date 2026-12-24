@@ -1,0 +1,17 @@
+// Wave 1243 (0x4DB)
+g_op_lord_princess_princess_1_anim = 0x08000270; // type:anim
+g_op_lord_princess_princess_2_anim = 0x08000550; // type:anim
+g_op_lord_princess_lord_anim = 0x08000780; // type:anim
+g_op_lord_princess_kurobei_anim = 0x08000D5C; // type:anim
+g_op_lord_princess_tex_1 = 0x08008110; // type:tex pic:oplordprincess01_Otex
+g_op_lord_princess_tex_2 = 0x08009110; // type:tex pic:oplordprincess02_Otex
+g_op_lord_princess_tex_3 = 0x0800A110; // type:tex pic:oplordprincess03_Otex
+g_op_lord_princess_tex_4 = 0x0800B110; // type:tex pic:oplordprincess04_Otex
+g_op_lord_princess_tex_5 = 0x0800C110; // type:tex pic:oplordprincess05_Otex
+g_op_lord_princess_tex_6 = 0x0800D110; // type:tex pic:oplordprincess06_Otex
+g_op_lord_princess_tex_7 = 0x0800E110; // type:tex pic:oplordprincess07_Otex
+g_op_lord_princess_tex_8 = 0x0800F110; // type:tex pic:oplordprincess08_Otex
+g_op_lord_princess_tex_9 = 0x08010110; // type:tex pic:oplordprincess09_Otex
+g_op_lord_princess_tex_10 = 0x08011110; // type:tex pic:oplordprincess10_Otex
+g_op_lord_princess_tex_11 = 0x08012110; // type:tex pic:oplordprincess11_Otex
+g_op_lord_princess_tex_12 = 0x08013110; // type:tex pic:oplordprincess12_Otex

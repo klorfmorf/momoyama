@@ -1,0 +1,2 @@
+// Wave 594 (0x252)
+g_bridge_asiba_tex_1 = 0x08000460; // type:tex pic:bridgeasiba01_Ntex

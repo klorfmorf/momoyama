@@ -1,110 +1,133 @@
+/*
+ * Author: Makoto Yamaguchi (likely)
+ */
+
 #include "sys/stage.h"
-#include "common.h"
-#include "sys/sys.h"
-#include "sys/stage_select.h"
-#include "sys/vibration_pak.h"
+#include "task.h"
 #include "douchu/pl_init.h"
 #include "douchu/pl_input.h"
-#include "unk.h"
-
-void func_8000B5BC(void);
-int func_8000B51C(void);
-void func_8000B4A0(void);
+#include "douchu/stage_setup.h"
+#include "sys/stage_select.h"
+#include "sys/sys.h"
+#include "sys/vpak.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short D_8005BA10[16] = {
-    0x0000, 0x012C, 0x015E, 0x0190, 0x021C, 0x0220, 0x0225, 0x0231, 0x024C, 0x025F, 0x0265, 0x026A,
-    0x026B, 0x026C, 0x0000, 0x0000,
+static unsigned short group_starts[16] = {
+    STAGE_FIRST_CASTLE,
+    STAGE_FIRST_ROAD,
+    STAGE_FIRST_TOWN,
+    STAGE_FIRST_SHOP,
+    STAGE_FIRST_BOMBER,
+    STAGE_FIRST_BOSS3D,
+    STAGE_FIRST_WORLD_MAP,
+    STAGE_FIRST_OP,
+    STAGE_FIRST_GAME_OP,
+    STAGE_FIRST_BOSS3D_OP,
+    STAGE_FIRST_DIARY,
+    STAGE_FIRST_GOE_TEAM_LOGO,
+    STAGE_FIRST_GAMEOVER,
+    STAGE_COUNT,
+    0,
+    0,
 };
 
 // clang-format on
 
-void func_8000B2A0(void)
+void stage_init_from_save(void)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    g_sys->next_stage_id = D_8015C608.stage_id;
-    g_sys_real.intended_stage_id = g_sys->next_stage_id;
-    g_sys_real.next_entry.camera_yaw_step = D_8015C608.camera_yaw;
-    g_sys_real.next_entry.x = D_8015C608.x;
-    g_sys_real.next_entry.y = D_8015C608.y;
-    g_sys_real.next_entry.z = D_8015C608.z;
-    g_sys_real.next_entry.facing = D_8015C608.player_yaw;
-    PRINTF(("STAGE_NO & GAME_KIND %d,%d \n", g_sys->next_stage_id, g_sys->mode));
-    func_8000B3E4();
+    g_sys->next_stage_no = g_save.stage_no;
+    g_sys_real.stage_no = g_sys->next_stage_no;
+    g_sys_real.next_pos.cam_yaw_step = g_save.cam_yaw;
+    g_sys_real.next_pos.x = g_save.x;
+    g_sys_real.next_pos.y = g_save.y;
+    g_sys_real.next_pos.z = g_save.z;
+    g_sys_real.next_pos.direction = g_save.pl_yaw;
+
+    PRINTF(("STAGE_NO & GAME_KIND %d,%d \n", g_sys->next_stage_no, g_sys->mode));
+    stage_set_group();
     g_sys->task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
-    func_8000B4A0();
+    stage_unlock_input();
     PRINTF(("GAME_INIT2_SYORI \n"));
     g_sys_real.pause_disabled = 1;
-    func_80037B10(0);
+    vpak_init(0);
 }
 
-void func_8000B364(void)
+void stage_init_next(void)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    g_sys_real.prev_stage_id = g_sys_real.intended_stage_id;
-    g_sys_real.intended_stage_id = g_sys_real.next_stage_id;
-    func_8000B3E4();
+    g_sys_real.prev_stage_no = g_sys_real.stage_no;
+    g_sys_real.stage_no = g_sys_real.next_stage_no;
+
+    stage_set_group();
     g_sys_real.task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
     g_sys_real.enter_voice_pending = 0;
-    func_800214E4();
-    func_8000B4A0();
+    stage_select_set_save_pos();
+    stage_unlock_input();
     g_sys_real.pause_disabled = 1;
-    func_80037B10(0);
+    vpak_init(0);
 }
 
-void func_8000B3E4(void)
+void stage_set_group(void)
 {
     unsigned short i;
 
-    g_sys->intended_stage_group = 0;
-    g_sys->intended_stage_group_index = 0;
+    g_sys->stage_group = STAGE_GROUP_CASTLE;
+    g_sys->stage_nai_no = 0;
+
     for (i = 1; i < 14; i++) {
-        if (g_sys->intended_stage_id < D_8005BA10[i]) {
-            g_sys->intended_stage_group = i - 1;
-            g_sys->intended_stage_group_index =
-                g_sys->intended_stage_id - D_8005BA10[g_sys->intended_stage_group];
+        if (g_sys->stage_no < group_starts[i]) {
+            g_sys->stage_group = i - 1;
+            g_sys->stage_nai_no = g_sys->stage_no - group_starts[g_sys->stage_group];
             return;
         }
     }
 }
 
-void func_8000B4A0(void)
+void stage_unlock_input(void)
 {
-    g_sys->player_input_locked = 0;
+    g_sys->pl_input_locked = 0;
     g_sys->event_input_locked = 0;
-    g_sys->player_event_mode = 0;
+    g_sys->pl_event_mode = 0;
 }
 
-int func_8000B4DC(void)
+int stage_pl_died(void)
 {
-    if (g_sys_real.player_dead == 0x80) {
-        return func_8000B51C();
+    if (g_sys_real.pl_dead == PL_DEAD_HEALTH) {
+        return stage_lose_health();
     }
-    return func_8000B578();
+
+    return stage_lose_life();
 }
 
-int func_8000B51C(void)
+int stage_lose_health(void)
 {
-    if (D_8015C5D8.health == 0 || --D_8015C5D8.health == 0) {
-        if (pl_input_use_heal_item(g_pl_init_player) == 0) {
-            return func_8000B578();
+    if (g_stats.health == 0 || --g_stats.health == 0) {
+#ifdef JAPAN_0
+        return stage_lose_life();
+#else
+        if (pl_input_use_heal_item(g_pl_1) == 0) {
+            return stage_lose_life();
         }
+#endif
     }
+
     return 2;
 }
 
-int func_8000B578(void)
+int stage_lose_life(void)
 {
-    if (--D_8015C5D8.lives != 0) {
-        func_8000B5BC();
+    if (--g_stats.lives != 0) {
+        stage_refill_health();
         return 1;
     }
+
     return 0;
 }
 
-void func_8000B5BC(void)
+void stage_refill_health(void)
 {
-    D_8015C5D8.health = D_8015C5D8.max_health;
+    g_stats.health = g_stats.max_health;
 }

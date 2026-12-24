@@ -1,0 +1,2 @@
+// Wave 707 (0x2C3)
+g_entrance_sign_tex_1 = 0x080002C0; // type:tex pic:C4_entrancesign01_Ntex

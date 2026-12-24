@@ -1,0 +1,8 @@
+// Wave 349 (0x15D)
+g_asiba5_uni_tex_1 = 0x09000000; // type:tex pic:asiba5uni01_Ntex
+g_asiba5_uni_tex_2 = 0x09001000; // type:tex pic:asiba5uni02_Ntex
+g_asiba5_uni_tex_3 = 0x09002000; // type:tex pic:asiba5uni03_Ntex
+g_asiba5_uni_tex_4 = 0x09003000; // type:tex pic:asiba5uni04_Ntex
+g_asiba5_uni_tex_5 = 0x09004000; // type:tex pic:asiba5uni05_Ntex
+g_asiba5_uni_tex_6 = 0x09005000; // type:tex pic:asiba5uni06_Ntex
+g_asiba5_uni_tex_7 = 0x09006000; // type:tex pic:asiba5uni07_Ntex

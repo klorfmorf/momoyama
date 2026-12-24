@@ -8,3 +8,5 @@ g_stage_siro_188_planes = 0x08008350; // type:planes
 g_stage_siro_188_tree = 0x08008EB8; // type:tree
 g_stage_siro_189_planes = 0x08009FF0; // type:planes
 g_stage_siro_189_tree = 0x0800A93C; // type:tree
+
+g_stage_siro_187_tex_1 = 0x0800B6E0; // type:tex pic:siro187_01_Ctex

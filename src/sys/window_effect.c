@@ -1,144 +1,164 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/window_effect.h"
-#include "common.h"
-#include "sys/window.h"
 #include "sys/sd_main.h"
+#include "sys/window.h"
 
-void func_8000D918(Window *w);
-
-void func_8000D400(Window *w)
+void window_effect_start_open(Window *w)
 {
     switch (w->effect) {
-        case 1:
-            w->state = 2;
+        case WINDOW_EFFECT_WIPE:
+            w->state = WINDOW_OPENING;
             w->clip_x0 = w->width / 2;
             w->clip_x1 = w->width / 2;
             w->clip_y0 = (w->strip_height * w->strip_count) / 2;
             w->clip_y1 = (w->strip_height * w->strip_count) / 2;
             break;
-        case 2:
-            w->state = 2;
+
+        case WINDOW_EFFECT_ZOOM:
+            w->state = WINDOW_OPENING;
             w->scale = w->rest_scale = 0.1f;
-            func_8000D918(w);
+            window_effect_move(w);
             break;
-        case 3:
-            w->state = 2;
+
+        case WINDOW_EFFECT_ZOOM_FAST:
+            w->state = WINDOW_OPENING;
             w->scale = w->rest_scale = 0.1f;
-            func_8000D918(w);
+            window_effect_move(w);
             break;
+
         default:
-            func_8000D66C(w);
+            window_effect_finish_open(w);
             break;
     }
 }
 
-void func_8000D4E0(Window *w)
+void window_effect_update_open(Window *w)
 {
     switch (w->effect) {
-        case 1:
+        case WINDOW_EFFECT_WIPE:
             w->clip_x0 -= 20;
             w->clip_y0 -= 10;
             w->clip_x1 += 20;
             w->clip_y1 += 10;
+
             if (w->clip_x0 < 0 && w->clip_y0 < 0) {
-                func_8000D66C(w);
+                window_effect_finish_open(w);
             }
             break;
-        case 2:
+
+        case WINDOW_EFFECT_ZOOM:
             w->scale += 0.1;
-            func_8000D918(w);
+            window_effect_move(w);
+
             if (w->scale >= 1.0) {
                 w->scale = w->rest_scale = 1.0f;
                 w->x = w->target_x;
                 w->y = w->target_y;
-                func_8000D66C(w);
+                window_effect_finish_open(w);
             }
             break;
-        case 3:
+
+        case WINDOW_EFFECT_ZOOM_FAST:
             w->scale += 0.2;
-            func_8000D918(w);
+            window_effect_move(w);
+
             if (w->scale >= 1.0) {
                 w->scale = w->rest_scale = 1.0f;
                 w->x = w->target_x;
                 w->y = w->target_y;
-                func_8000D66C(w);
+                window_effect_finish_open(w);
             }
             break;
+
         default:
-            func_8000D66C(w);
+            window_effect_finish_open(w);
             break;
     }
 }
 
-void func_8000D66C(Window *w)
+void window_effect_finish_open(Window *w)
 {
     if (!(w->style & 1)) {
-        func_80038BC8(0x249);
+        SdSet2(0x249);
     }
-    w->state = 4;
-    w->flags &= ~0x1;
+
+    w->state = WINDOW_OPEN;
+    w->flags &= ~WINDOW_CLIP;
 }
 
-void func_8000D6D0(Window *w)
+void window_effect_start_close(Window *w)
 {
     switch (w->effect) {
-        case 1:
+        case WINDOW_EFFECT_WIPE:
             w->clip_x0 = 0;
             w->clip_y0 = 0;
             w->clip_x1 = w->width;
             w->clip_y1 = w->strip_height * w->strip_count;
-            w->state = 6;
+            w->state = WINDOW_CLOSING;
             break;
-        case 2:
-            w->state = 6;
+
+        case WINDOW_EFFECT_ZOOM:
+            w->state = WINDOW_CLOSING;
             w->target_x = w->x;
             w->target_y = w->y;
             break;
-        case 3:
-            w->state = 6;
+
+        case WINDOW_EFFECT_ZOOM_FAST:
+            w->state = WINDOW_CLOSING;
             w->target_x = w->x;
             w->target_y = w->y;
             break;
+
         default:
-            func_8000C878(w->id);
+            window_clear(w->id);
             w->x = w->target_x;
             w->y = w->target_y;
             break;
     }
 }
 
-void func_8000D79C(Window *w)
+void window_effect_update_close(Window *w)
 {
     switch (w->effect) {
-        case 1:
+        case WINDOW_EFFECT_WIPE:
             w->clip_x0 += 20;
             w->clip_y0 += 10;
             w->clip_x1 -= 20;
             w->clip_y1 -= 10;
+
             if (w->width / 2 < w->clip_x0 && w->strip_height / 2 < w->clip_y0) {
-                func_8000C878(w->id);
+                window_clear(w->id);
             }
             break;
-        case 2:
+
+        case WINDOW_EFFECT_ZOOM:
             w->scale -= 0.1;
-            func_8000D918(w);
+            window_effect_move(w);
+
             if (w->scale <= 0.0f) {
-                func_8000C878(w->id);
+                window_clear(w->id);
             }
             break;
-        case 3:
+
+        case WINDOW_EFFECT_ZOOM_FAST:
             w->scale -= 0.2;
-            func_8000D918(w);
+            window_effect_move(w);
+
             if (w->scale <= 0.0f) {
-                func_8000C878(w->id);
+                window_clear(w->id);
             }
             break;
+
         default:
-            func_8000C878(w->id);
+            window_clear(w->id);
             break;
     }
 }
 
-void func_8000D918(Window *w)
+void window_effect_move(Window *w)
 {
     int half_w = w->width / 2;
     float center_x = w->target_x + half_w;
@@ -151,7 +171,7 @@ void func_8000D918(Window *w)
     w->y = pos_y - half_h * w->scale;
 }
 
-void func_8000D9F4(Window *w)
+void window_effect_center(Window *w)
 {
     int half_w = w->width / 2;
     float center_x = w->target_x + half_w;
@@ -162,42 +182,43 @@ void func_8000D9F4(Window *w)
     w->y = center_y - half_h * w->scale;
 }
 
-void func_8000DA94(Window *w)
+void window_effect_update_pulse(Window *w)
 {
-    if (w->flags & 0x2) {
+    if (w->flags & WINDOW_PULSE) {
         if (w->scale < w->rest_scale - 0.07) {
             w->scale_speed = 0.01f;
         }
         if (w->rest_scale + 0.07 < w->scale) {
             w->scale_speed = -0.01f;
         }
+
         w->scale += w->scale_speed;
-        func_8000D9F4(w);
+        window_effect_center(w);
     }
 }
 
-void func_8000DB38(int id)
+void window_effect_start_pulse(int id)
 {
-    Window *w = D_80167C48[id];
+    Window *w = g_windows[id];
 
     if (w != NULL) {
-        w->flags |= 0x2;
+        w->flags |= WINDOW_PULSE;
         w->scale_speed = 0.01f;
     }
 }
 
-void func_8000DB78(int id)
+void window_effect_stop_pulse(int id)
 {
-    Window *w = D_80167C48[id];
+    Window *w = g_windows[id];
 
     if (w != NULL) {
-        w->flags &= ~0x2;
+        w->flags &= ~WINDOW_PULSE;
         w->scale_speed = 0.0f;
     }
 }
 
-void func_8000DBC0(WindowEntry *entry, float scale) {}
+void window_effect_update_entry(WindowEntry *entry, float scale) {}
 
-void func_8000DBCC(int arg0, int arg1) {}
+void window_effect_nop(int arg0, int arg1) {}
 
-void func_8000DBD8(int arg0, int arg1) {}
+void window_effect_nop_2(int arg0, int arg1) {}

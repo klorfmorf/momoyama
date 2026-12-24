@@ -1,0 +1,4 @@
+// Wave 711 (0x2C7)
+g_st4_susi_tex_1 = 0x080017E0; // type:tex pic:st4susi01_Ntex
+g_st4_susi_tex_2 = 0x080027E0; // type:tex pic:st4susi02_Ntex
+g_st4_susi_tex_3 = 0x080037E0; // type:tex pic:st4susi03_Ntex

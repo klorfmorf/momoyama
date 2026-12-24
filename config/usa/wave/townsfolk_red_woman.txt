@@ -1,0 +1,4 @@
+// Wave 636 (0x27C)
+g_townsfolk_red_woman_tex_1 = 0x080019A0; // type:tex pic:townsfolkredwoman01_Ntex
+g_townsfolk_red_woman_tex_2 = 0x080029A0; // type:tex pic:townsfolkredwoman02_Ntex
+g_townsfolk_red_woman_tex_3 = 0x080039A0; // type:tex pic:townsfolkredwoman03_Ntex

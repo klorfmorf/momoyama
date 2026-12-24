@@ -1,0 +1,2 @@
+// Wave 442 (0x1BA)
+g_burikin_tex_1 = 0x08000EF0; // type:tex pic:burikin01_Ntex

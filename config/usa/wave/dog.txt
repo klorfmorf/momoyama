@@ -1,0 +1,3 @@
+// Wave 626 (0x272)
+g_dog_tex_1 = 0x08002A50; // type:tex pic:dog01_Ntex
+g_dog_tex_2 = 0x08003A50; // type:tex pic:dog02_Ntex

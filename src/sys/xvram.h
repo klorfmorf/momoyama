@@ -1,14 +1,35 @@
-#ifndef XVRAM_H
-#define XVRAM_H
+#ifndef SYS_XVRAM_H
+#define SYS_XVRAM_H
 
 #include "common.h"
-#include "structs.h"
+#include "math_types.h"
+#include "sys/vram.h"
 
-ColHit func_8002AA00(float x, float y, float z, float dir_x, float dir_y, float dir_z,
-                     float length);
-ColHit func_8002C9D4(float x, float y, float z, float move_x, float move_y, float move_z,
-                     float length);
-void func_8002CC94(float x, float y, float z, float move_x, float move_y, float move_z, float scale,
-                   void *arg7, ColHead *head, ColHit *hit, float arg10);
+#define XVRAM_STEP(step, move, dir, t, minimum)     \
+    move = ABS(step = (dir) * (t));                 \
+    if (move < 0.001 && (dir) != 0.0) {             \
+        step = (step >= 0.0) ? 0.001f : -(minimum); \
+    }
 
-#endif  // XVRAM_H
+ColHit xvram_cast_stage(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                        float length);
+ColHit xvram_cast_stage_vertical(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                                 float length);
+ColHit xvram_cast_stage_horizontal(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                                   float length);
+ColHit xvram_cast_stage_ray(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                            float length);
+ColHit xvram_cast(float x, float y, float z, float dir_x, float dir_y, float dir_z, float length);
+void xvram_cast_model(float x, float y, float z, float dir_x, float dir_y, float dir_z, float scale,
+                      void *planes, ColHead *obj, ColHit *ray, float length);
+void xvram_cast_model_ray(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                          float scale, ColPlane *mesh_planes, ColHead *mesh_nodes, ColHit *ray,
+                          float length);
+void xvram_cast_model_horizontal(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                                 float scale, ColPlane *mesh_planes, ColHead *mesh_nodes,
+                                 ColHit *ray, float length);
+void xvram_cast_model_vertical(float x, float y, float z, float dir_x, float dir_y, float dir_z,
+                               float scale, ColPlane *mesh_planes, ColHead *mesh_nodes, ColHit *ray,
+                               float length);
+
+#endif  // SYS_XVRAM_H

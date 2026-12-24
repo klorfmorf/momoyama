@@ -2,3 +2,6 @@
 g_stage_douchu_8_dl = 0x08002390; // type:dl
 g_stage_douchu_8_planes = 0x08002F00; // type:planes
 g_stage_douchu_8_tree = 0x08003D4C; // type:tree
+
+g_stage_douchu_8_tex_1 = 0x08005090; // type:tex pic:douchu8_01_Dtex
+g_stage_douchu_8_tex_2 = 0x08006090; // type:tex pic:douchu8_02_Dtex

@@ -1,0 +1,4 @@
+// Wave 457 (0x1C9)
+g_kani_tex_1 = 0x08007540; // type:tex pic:kani01_Ntex
+g_kani_tex_2 = 0x08008540; // type:tex pic:kani02_Ntex
+g_kani_tex_3 = 0x08009540; // type:tex pic:kani03_Ntex

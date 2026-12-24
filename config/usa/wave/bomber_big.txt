@@ -1,0 +1,10 @@
+// Wave 1218 (0x4C2)
+g_bomber_big_pagoda_dl = 0x080004F0; // type:dl
+g_bomber_big_bridge_dl = 0x080011B0; // type:dl
+g_bomber_big_tex_1 = 0x08001480; // type:tex pic:bomberbig01_Rtex
+g_bomber_big_tex_2 = 0x08002480; // type:tex pic:bomberbig02_Rtex
+g_bomber_big_tex_3 = 0x08003480; // type:tex pic:bomberbig03_Rtex
+g_bomber_big_tex_4 = 0x08004480; // type:tex pic:bomberbig04_Rtex
+g_bomber_big_tex_5 = 0x08005480; // type:tex pic:bomberbig05_Rtex
+g_bomber_big_tex_6 = 0x08006480; // type:tex pic:bomberbig06_Rtex
+g_bomber_big_tex_7 = 0x08007480; // type:tex pic:bomberbig07_Rtex

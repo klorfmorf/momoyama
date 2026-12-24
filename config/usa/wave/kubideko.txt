@@ -1,0 +1,4 @@
+// Wave 413 (0x19D)
+g_kubideko_tex_1 = 0x08001020; // type:tex pic:kubideko01_Ntex
+g_kubideko_tex_2 = 0x08002020; // type:tex pic:kubideko02_Ntex
+g_kubideko_tex_3 = 0x08003020; // type:tex pic:kubideko03_Ntex

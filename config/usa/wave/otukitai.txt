@@ -1,0 +1,4 @@
+// Wave 407 (0x197)
+g_otukitai_tex_1 = 0x08003B10; // type:tex pic:otukitai01_Ntex
+g_otukitai_tex_2 = 0x08004B10; // type:tex pic:otukitai02_Ntex
+g_otukitai_tex_3 = 0x08005B10; // type:tex pic:otukitai03_Ntex

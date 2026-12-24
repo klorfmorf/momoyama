@@ -1,0 +1,9 @@
+// Wave 495 (0x1EF)
+g_birriyard_ball_tex_1 = 0x08000690; // type:tex pic:birriyardball01_Ntex
+g_birriyard_ball_tex_2 = 0x08001690; // type:tex pic:birriyardball02_Ntex
+g_birriyard_ball_tex_3 = 0x08002690; // type:tex pic:birriyardball03_Ntex
+g_birriyard_ball_tex_4 = 0x08003690; // type:tex pic:birriyardball04_Ntex
+g_birriyard_ball_tex_5 = 0x08004690; // type:tex pic:birriyardball05_Ntex
+g_birriyard_ball_tex_6 = 0x08005690; // type:tex pic:birriyardball06_Ntex
+g_birriyard_ball_tex_7 = 0x08006690; // type:tex pic:birriyardball07_Ntex
+g_birriyard_ball_tex_8 = 0x08007690; // type:tex pic:birriyardball08_Ntex

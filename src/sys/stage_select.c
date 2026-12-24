@@ -1,22 +1,18 @@
+/*
+ * Author: Makoto Yamaguchi
+ */
+
 #include "sys/stage_select.h"
-#include "common.h"
-#include "sys/step.h"
+#include "sys/game_step.h"
+#include "sys/save.h"
+#include "sys/stage.h"
 #include "sys/string.h"
 #include "sys/sys.h"
-#include "sys/save_file.h"
-
-void func_800207AC();
-void func_80020804();
-void func_80020964();
-void func_800209B4();
-void func_80020C78();
-void func_80020F10();
-void func_80021444(void);
 
 // clang-format off
 
 // <<<<< data >>>>>
-StageSelectEntry D_8006B780[620] = {
+static StageSelectEntry start_pos[620] = {
     { 130, -75, 300, 768, 16 },
     { -150, -80, -130, 0, 16 },
     { -165, -75, 0, 256, 16 },
@@ -639,72 +635,78 @@ StageSelectEntry D_8006B780[620] = {
     { 0, 0, 0, 0, 0 },
 };
 
-unsigned int D_8006CFB8 = 0;
+static unsigned int pl = 0;
 
-unsigned int D_8006CFBC = 0;
+static unsigned int group_cursor = 0;
 
-unsigned int unk_8006CFC0[2] = {
+static unsigned int unused[2] = {
     0x00000000, 0x00000000,
 };
 
 // clang-format on
 
-void func_80020730(void)
+void stage_select_main(void)
 {
-    void (*steps[6])(void) = { func_800207AC, func_80020804, func_80020964,
-                               func_800209B4, func_80020C78, func_80020F10 };
+    void (*steps[6])(void) = { stage_select_init_pl,    stage_select_choose_pl,
+                               stage_select_init_group, stage_select_choose_group,
+                               stage_select_choose_no,  stage_select_choose_nai_no };
 
     steps[g_sys->step_sub]();
 }
 
-void func_800207AC(void)
+void stage_select_init_pl(void)
 {
     osViBlack(0);
-    func_80004240();
-    D_8006CFB8 = D_8015C5D8.character;
-    func_800042AC(0, "PLAYER SELECT", 112, 48);
-    func_80003678();
+    string_clear_all();
+    pl = g_stats.character;
+    string_set_text(0, "PLAYER SELECT", 112, 48);
+    game_step_next_sub();
 }
 
-void func_80020804(void)
+void stage_select_choose_pl(void)
 {
     char *names[5] = { "GOEMON   ", "EBISUMARU", "SASKE    ", "YAE      ", NULL };
 
-    if (g_sys->controller[0].button_pressed & U_JPAD) {
-        if (D_8006CFB8 == 0) {
-            D_8006CFB8 = 4;
+    if (g_sys->controller[0].btn_pressed & U_JPAD) {
+        if (pl == 0) {
+            pl = 4;
         }
 
-        if (D_8006CFB8 == 0) {
-            D_8006CFB8 = 4;
+        if (pl == 0) {
+            pl = 4;
         }
-        D_8006CFB8--;
+
+        pl--;
     }
-    if (g_sys->controller[0].button_pressed & D_JPAD) {
-        D_8006CFB8++;
+
+    if (g_sys->controller[0].btn_pressed & D_JPAD) {
+        pl++;
     }
-    if (D_8006CFB8 >= 4) {
-        D_8006CFB8 = 0;
+    if (pl >= 4) {
+        pl = 0;
     }
-    func_800042AC(3, names[D_8006CFB8], 136, 96);
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+
+    string_set_text(3, names[pl], 136, 96);
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
-        func_80003678();
+        game_step_next_sub();
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & B_BUTTON) {
-        func_80003728(GAME_STEP_DIARY);
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & B_BUTTON) {
+        game_step_set(GAME_STEP_DIARY);
     }
 }
 
-void func_80020964(void)
+void stage_select_init_group(void)
 {
-    func_80004240();
-    D_8006CFBC = g_sys->intended_stage_group + 1;
+    string_clear_all();
+    group_cursor = g_sys->stage_group + 1;
     g_sys->mode_frame_count = 0;
-    func_80003678();
+    game_step_next_sub();
 }
 
-void func_800209B4(void)
+void stage_select_choose_group(void)
 {
     int i = 0;
     char *modes[15] = {
@@ -712,61 +714,69 @@ void func_800209B4(void)
         "OPENING", "GOPENING", "BOSS3D_OP", "DIARY", "GOETEAM", "GAMEOVER", NULL,
     };
 
-    func_800042AC(1, "0", 128, D_8006CFBC * 15 + 24);
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & U_JPAD) {
-        if (D_8006CFBC == 0) {
-            D_8006CFBC = 13;
+    string_set_text(1, "0", 128, group_cursor * 15 + 24);
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & U_JPAD) {
+        if (group_cursor == 0) {
+            group_cursor = 13;
         } else {
-            D_8006CFBC--;
+            group_cursor--;
         }
     }
-    if ((g_sys->controller[1].button_pressed | g_sys->controller[0].button_pressed) & D_JPAD) {
-        D_8006CFBC++;
-        if (modes[D_8006CFBC] == NULL) {
-            D_8006CFBC = 0;
+
+    if ((g_sys->controller[1].btn_pressed | g_sys->controller[0].btn_pressed) & D_JPAD) {
+        group_cursor++;
+        if (modes[group_cursor] == NULL) {
+            group_cursor = 0;
         }
     }
+
     while (modes[i] != NULL) {
-        func_800042AC(i + 2, modes[i], (i == D_8006CFBC) ? 136 : 144, i * 15 + 24);
+        string_set_text(i + 2, modes[i], (i == group_cursor) ? 136 : 144, i * 15 + 24);
         i++;
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & B_BUTTON) {
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & B_BUTTON) {
         g_sys->step_sub = 0;
     }
-    if ((g_sys->controller[1].button_pressed | g_sys->controller[0].button_pressed)
+
+    if ((g_sys->controller[1].btn_pressed | g_sys->controller[0].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
-        if (D_8006CFBC == 0) {
-            D_8006CFBC = 0xFF;
-            func_80021444();
+        if (group_cursor == 0) {
+            group_cursor = 0xFF;
+            stage_select_start();
             return;
         }
-        g_sys->intended_stage_group = D_8006CFBC - 1;
-        PRINTF(("COMAND_STAGE %d\n", g_sys->intended_stage_group));
-        switch (g_sys->intended_stage_group) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
+
+        g_sys->stage_group = group_cursor - 1;
+        PRINTF(("COMAND_STAGE %d\n", g_sys->stage_group));
+
+        switch (g_sys->stage_group) {
+            case STAGE_GROUP_CASTLE:
+            case STAGE_GROUP_ROAD:
+            case STAGE_GROUP_TOWN:
+            case STAGE_GROUP_SHOP:
+            case STAGE_GROUP_BOMBER:
+            case STAGE_GROUP_BOSS3D:
+            case STAGE_GROUP_WORLD_MAP:
+            case STAGE_GROUP_OP:
+            case STAGE_GROUP_GAME_OP:
+            case STAGE_GROUP_BOSS3D_OP:
+            case STAGE_GROUP_DIARY:
                 g_sys->step_sub++;
                 g_sys->step_sub++;
                 g_sys->stage_select_digit = 0;
-                func_80004240();
+                string_clear_all();
                 break;
+
             default:
-                func_80021444();
+                stage_select_start();
                 break;
         }
     }
 }
 
-void func_80020C78(void)
+void stage_select_choose_no(void)
 {
     int tens;
     int stage;
@@ -774,39 +784,43 @@ void func_80020C78(void)
     char *ones[11] = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" };
     char *tens_digits[11] = { " ", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" };
 
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & U_JPAD) {
-        g_sys->intended_stage_id--;
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & U_JPAD) {
+        g_sys->stage_no--;
     }
 
-    if ((unsigned int)g_sys->intended_stage_id < 0.0) {
-        g_sys->intended_stage_id = 99;
+    if ((unsigned int)g_sys->stage_no < 0.0) {
+        g_sys->stage_no = 99;
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & D_JPAD) {
-        g_sys->intended_stage_id++;
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & D_JPAD) {
+        g_sys->stage_no++;
     }
-    if (g_sys->intended_stage_id >= 100) {
-        g_sys->intended_stage_id = 0;
+    if (g_sys->stage_no >= 100) {
+        g_sys->stage_no = 0;
     }
-    func_800042AC(1, "STAGE_NO", 80, 80);
-    stage = g_sys->intended_stage_id;
+
+    string_set_text(1, "STAGE_NO", 80, 80);
+    stage = g_sys->stage_no;
+
     for (tens = 0; tens < 10; tens++) {
         one = stage - tens * 10;
         if (one < 10) {
-            func_800042AC(3, ones[one], 160, 80);
-            func_800042AC(4, tens_digits[tens], 149, 80);
+            string_set_text(3, ones[one], 160, 80);
+            string_set_text(4, tens_digits[tens], 149, 80);
             break;
         }
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & B_BUTTON) {
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & B_BUTTON) {
         g_sys->step_sub = 2;
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
-        func_80021444();
+        stage_select_start();
     }
 }
 
-void func_80020F10(void)
+void stage_select_choose_nai_no(void)
 {
     int stage;
     int hundreds;
@@ -816,19 +830,25 @@ void func_80020F10(void)
     short step;
     char *digits[11] = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " " };
 
-    unsigned short first_stage[12] = { 0, 300, 350, 400, 540, 544, 549, 561, 588, 607, 613, 619 };
+    unsigned short first_stage[12] = {
+        STAGE_FIRST_CASTLE,  STAGE_FIRST_ROAD,      STAGE_FIRST_TOWN,      STAGE_FIRST_SHOP,
+        STAGE_FIRST_BOMBER,  STAGE_FIRST_BOSS3D,    STAGE_FIRST_WORLD_MAP, STAGE_FIRST_OP,
+        STAGE_FIRST_GAME_OP, STAGE_FIRST_BOSS3D_OP, STAGE_FIRST_DIARY,     STAGE_FIRST_GAMEOVER
+    };
     unsigned short stage_count[12] = { 300, 50, 50, 140, 4, 5, 12, 27, 19, 6, 5, 1 };
 
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & R_JPAD) {
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & R_JPAD) {
         if (g_sys->stage_select_digit != 0) {
             g_sys->stage_select_digit--;
         }
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & L_JPAD) {
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & L_JPAD) {
         if (g_sys->stage_select_digit < 2) {
             g_sys->stage_select_digit++;
         }
     }
+
     switch (g_sys->stage_select_digit) {
         case 0:
             step = 1;
@@ -840,90 +860,105 @@ void func_80020F10(void)
             step = 100;
             break;
     }
-    number = g_sys->intended_stage_group_index;
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & U_JPAD) {
+
+    number = g_sys->stage_nai_no;
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & U_JPAD) {
         number -= step;
+
         if (number < 0) {
-            number = stage_count[g_sys->intended_stage_group];
+            number = stage_count[g_sys->stage_group];
         }
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & D_JPAD) {
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & D_JPAD) {
         number += step;
-        if (number >= stage_count[g_sys->intended_stage_group]) {
+
+        if (number >= stage_count[g_sys->stage_group]) {
             number = 0;
         }
     }
-    func_800042AC(1, "STAGENAI_NO", 48, 80);
-    g_sys->intended_stage_group_index = number;
-    g_sys->intended_stage_id = first_stage[g_sys->intended_stage_group] + number;
+
+    string_set_text(1, "STAGENAI_NO", 48, 80);
+    g_sys->stage_nai_no = number;
+    g_sys->stage_no = first_stage[g_sys->stage_group] + number;
 
     hundreds = number / 100;
     tens = (number - hundreds * 100) / 10;
     ones = (number - hundreds * 100) - tens * 10;
-    func_800042AC(2, digits[ones], 168, 80);
+    string_set_text(2, digits[ones], 168, 80);
+
     if (hundreds == 0 && tens == 0) {
         tens = 10;
     }
-    func_800042AC(3, digits[tens], 160, 80);
+
+    string_set_text(3, digits[tens], 160, 80);
+
     if (hundreds == 0) {
         hundreds = 10;
     }
-    func_800042AC(4, digits[hundreds], 152, 80);
 
-    hundreds = g_sys->intended_stage_id / 100;
-    tens = (g_sys->intended_stage_id - hundreds * 100) / 10;
-    ones = (g_sys->intended_stage_id - hundreds * 100) - tens * 10;
-    func_800042AC(5, "STAGE_NO", 64, 128);
-    func_800042AC(6, digits[ones], 160, 128);
+    string_set_text(4, digits[hundreds], 152, 80);
+
+    hundreds = g_sys->stage_no / 100;
+    tens = (g_sys->stage_no - hundreds * 100) / 10;
+    ones = (g_sys->stage_no - hundreds * 100) - tens * 10;
+    string_set_text(5, "STAGE_NO", 64, 128);
+    string_set_text(6, digits[ones], 160, 128);
+
     if (hundreds == 0 && tens == 0) {
         tens = 10;
     }
-    func_800042AC(7, digits[tens], 152, 128);
+
+    string_set_text(7, digits[tens], 152, 128);
+
     if (hundreds == 0) {
         hundreds = 10;
     }
-    func_800042AC(8, digits[hundreds], 144, 128);
 
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed) & B_BUTTON) {
+    string_set_text(8, digits[hundreds], 144, 128);
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & B_BUTTON) {
         g_sys->step_sub = 2;
     }
-    if ((g_sys->controller[0].button_pressed | g_sys->controller[1].button_pressed)
+
+    if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
-        stage = g_sys->intended_stage_id;
-        PRINTF(("COMAND IN %d,%d\n", g_sys->intended_stage_group, stage));
-        func_80021444();
+        stage = g_sys->stage_no;
+        PRINTF(("COMAND IN %d,%d\n", g_sys->stage_group, stage));
+        stage_select_start();
     }
 }
 
-void func_80021444(void)
+void stage_select_start(void)
 {
-    if (D_8006CFBC != 0xFF) {
+    if (group_cursor != 0xFF) {
         g_sys->used_stage_select = 1;
-        D_8015C608.stage_id = g_sys->intended_stage_id;
-        D_8015C608.stage_group = g_sys->intended_stage_group;
-        D_8015C5D8.character = D_8006CFB8;
-        func_800214E4();
-        func_8000B864();
-        func_80003728(GAME_STEP_WARP_SAVE);
+        g_save.stage_no = g_sys->stage_no;
+        g_save.stage_group = g_sys->stage_group;
+        g_stats.character = pl;
+        stage_select_set_save_pos();
+        save_init_impact();
+        game_step_set(GAME_STEP_START_SAVED);
     } else {
-        func_80003728(GAME_STEP_WARP_SAVE);
+        game_step_set(GAME_STEP_START_SAVED);
     }
 }
 
-void func_800214E4(void)
+void stage_select_set_save_pos(void)
 {
-    if (D_8006B780[g_sys->intended_stage_id].x != 0 || D_8006B780[g_sys->intended_stage_id].y != 0
-        || D_8006B780[g_sys->intended_stage_id].z != 0) {
-        D_8015C608.x = D_8006B780[g_sys->intended_stage_id].x;
-        D_8015C608.y = D_8006B780[g_sys->intended_stage_id].y;
-        D_8015C608.z = D_8006B780[g_sys->intended_stage_id].z;
-        D_8015C608.player_yaw = D_8006B780[g_sys->intended_stage_id].player_yaw;
-        D_8015C608.camera_yaw = D_8006B780[g_sys->intended_stage_id].camera_yaw;
+    if (start_pos[g_sys->stage_no].x != 0 || start_pos[g_sys->stage_no].y != 0
+        || start_pos[g_sys->stage_no].z != 0) {
+        g_save.x = start_pos[g_sys->stage_no].x;
+        g_save.y = start_pos[g_sys->stage_no].y;
+        g_save.z = start_pos[g_sys->stage_no].z;
+        g_save.pl_yaw = start_pos[g_sys->stage_no].pl_yaw;
+        g_save.cam_yaw = start_pos[g_sys->stage_no].cam_yaw;
     } else {
-        D_8015C608.x = 0;
-        D_8015C608.y = 0;
-        D_8015C608.z = 0;
-        D_8015C608.player_yaw = 0;
-        D_8015C608.camera_yaw = 0;
+        g_save.x = 0;
+        g_save.y = 0;
+        g_save.z = 0;
+        g_save.pl_yaw = 0;
+        g_save.cam_yaw = 0;
     }
 }

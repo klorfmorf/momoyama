@@ -1,0 +1,2 @@
+// Wave 342 (0x156)
+g_box_tex_1 = 0x09000000; // type:tex pic:box01_Ntex

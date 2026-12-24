@@ -1,0 +1,2 @@
+// Wave 720 (0x2D0)
+g_rotating_room_tex_1 = 0x080035C0; // type:tex pic:rotatingroom01_Ntex

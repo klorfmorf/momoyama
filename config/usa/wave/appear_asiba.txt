@@ -1,0 +1,2 @@
+// Wave 710 (0x2C6)
+g_appear_asiba_tex_1 = 0x08002DA0; // type:tex pic:appearasiba01_Ntex

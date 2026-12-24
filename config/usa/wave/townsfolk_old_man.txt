@@ -1,0 +1,4 @@
+// Wave 627 (0x273)
+g_townsfolk_old_man_tex_1 = 0x080025B0; // type:tex pic:townsfolkoldman01_Ntex
+g_townsfolk_old_man_tex_2 = 0x080035B0; // type:tex pic:townsfolkoldman02_Ntex
+g_townsfolk_old_man_tex_3 = 0x080045B0; // type:tex pic:townsfolkoldman03_Ntex

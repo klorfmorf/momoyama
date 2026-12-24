@@ -1,0 +1,2 @@
+// Wave 1196 (0x4AC)
+g_spray_tex_1 = 0x08000190; // type:tex pic:I8_spray01_Btex

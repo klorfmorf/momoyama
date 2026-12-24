@@ -1,0 +1,3 @@
+// Wave 659 (0x293)
+g_yusou_asiba_tex_1 = 0x08001580; // type:tex pic:yusouasiba01_Ntex
+g_yusou_asiba_tex_2 = 0x08002580; // type:tex pic:yusouasiba02_Ntex

@@ -1,0 +1,2 @@
+// Wave 619 (0x26B)
+g_water_341_tex_1 = 0x08000060; // type:tex pic:water341_01_Ntex

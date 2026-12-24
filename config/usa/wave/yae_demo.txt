@@ -1,0 +1,8 @@
+// Wave 645 (0x285)
+g_yae_demo_tex_1 = 0x0800E390; // type:tex pic:yaedemo01_Ntex
+g_yae_demo_tex_2 = 0x0800F390; // type:tex pic:yaedemo02_Ntex
+g_yae_demo_tex_3 = 0x08010390; // type:tex pic:yaedemo03_Ntex
+g_yae_demo_tex_4 = 0x08011390; // type:tex pic:yaedemo04_Ntex
+g_yae_demo_tex_5 = 0x08012390; // type:tex pic:yaedemo05_Ntex
+g_yae_demo_tex_6 = 0x08013390; // type:tex pic:yaedemo06_Ntex
+g_yae_demo_tex_7 = 0x08014390; // type:tex pic:yaedemo07_Ntex

@@ -1,12 +1,22 @@
-#ifndef OBJ_SORT_H
-#define OBJ_SORT_H
+#ifndef SYS_OBJ_SORT_H
+#define SYS_OBJ_SORT_H
 
 #include "common.h"
-#include "structs.h"
+#include "task.h"
+#include "sys/anime.h"
+#include "sys/obj.h"
 
-void func_8000A99C(ObjLayer *layer);
-void func_8000AA00(ObjLayer *layer);
-void func_8000AAE8(ObjLayer *layer);
-void func_8000AB74(void);
+void obj_sort_insertion(Obj **objects, unsigned short *keys, int count);
+void obj_sort_quick(Obj **objects, unsigned short *keys, int count);
+int obj_sort_make_keys(ObjLayer *layer, unsigned short *keys);
+void obj_sort_layer(ObjLayer *layer);
+void obj_sort_collect_objs(ObjLayer *layer);
+void obj_sort_clear_layers(ObjLayer *layers);
+void obj_sort_zero_layers(void *dst);
+void obj_sort_disable(void);
+void obj_sort_cull_solids(void);
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera);
+unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCam *camera, float dir_x, float dir_y,
+                                      float dir_z, float scale, float radius);
 
-#endif  // OBJ_SORT_H
+#endif  // SYS_OBJ_SORT_H

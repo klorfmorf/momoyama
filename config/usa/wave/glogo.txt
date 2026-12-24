@@ -1,0 +1,5 @@
+// Wave 1291 (0x50B)
+g_glogo_tex_1 = 0x08003CD0; // type:tex pic:I8_glogo01_Ltex
+g_glogo_tex_2 = 0x080168D0; // type:tex pic:I8_glogo02_Ltex
+g_glogo_tex_3 = 0x08017FD0; // type:tex pic:glogo03_Ltex
+g_glogo_tex_4 = 0x08018FD0; // type:tex pic:glogo04_Ltex

@@ -1,0 +1,5 @@
+// Wave 639 (0x27F)
+g_townsfolk_ronin_tex_1 = 0x08003B10; // type:tex pic:townsfolkronin01_Ntex
+g_townsfolk_ronin_tex_2 = 0x08004B10; // type:tex pic:townsfolkronin02_Ntex
+g_townsfolk_ronin_tex_3 = 0x08005B10; // type:tex pic:townsfolkronin03_Ntex
+g_townsfolk_ronin_tex_4 = 0x08006B10; // type:tex pic:townsfolkronin04_Ntex

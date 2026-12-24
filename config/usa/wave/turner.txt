@@ -1,0 +1,2 @@
+// Wave 490 (0x1EA)
+g_turner_tex_1 = 0x08000730; // type:tex pic:taketonbo01_Ntex

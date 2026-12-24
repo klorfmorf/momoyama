@@ -1,0 +1,2 @@
+// Wave 422 (0x1A6)
+g_manji_block_tex_1 = 0x080003B0; // type:tex pic:manjiblock01_Ntex

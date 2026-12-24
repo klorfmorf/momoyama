@@ -1,0 +1,4 @@
+// Wave 629 (0x275)
+g_townsfolk_purple_woman_tex_1 = 0x08001B10; // type:tex pic:townsfolkpurplewoman01_Ntex
+g_townsfolk_purple_woman_tex_2 = 0x08002B10; // type:tex pic:townsfolkpurplewoman02_Ntex
+g_townsfolk_purple_woman_tex_3 = 0x08003B10; // type:tex pic:townsfolkpurplewoman03_Ntex

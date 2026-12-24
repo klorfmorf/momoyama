@@ -1,0 +1,2 @@
+// Wave 1209 (0x4B9)
+g_haikei_sunset_tex_1 = 0x08000000; // type:tex pic:C8_haikeisunset01_Btex

@@ -1,0 +1,2 @@
+// Wave 417 (0x1A1)
+g_rolling_rock_tex_1 = 0x080008E0; // type:tex pic:rollingrock01_Ntex

@@ -1,0 +1,4 @@
+// Wave 484 (0x1E4)
+g_monoshiri_tex_1 = 0x08001EA0; // type:tex pic:castlemark01_Ntex
+g_monoshiri_tex_2 = 0x08002EA0; // type:tex pic:castlemark02_Ntex
+g_monoshiri_tex_3 = 0x08003EA0; // type:tex pic:castlemark03_Ntex

@@ -1,0 +1,5 @@
+// Wave 1203 (0x4B3)
+g_marble_tex_1 = 0x08000380; // type:tex pic:marble01_Btex
+g_marble_tex_2 = 0x08001380; // type:tex pic:marble02_Btex
+g_marble_tex_3 = 0x08002380; // type:tex pic:marble03_Btex
+g_marble_tex_4 = 0x08003380; // type:tex pic:marble04_Btex

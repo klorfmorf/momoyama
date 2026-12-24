@@ -1,0 +1,4 @@
+// Wave 633 (0x279)
+g_townsfolk_hiker_tex_1 = 0x08002090; // type:tex pic:townsfolkhiker01_Ntex
+g_townsfolk_hiker_tex_2 = 0x08003090; // type:tex pic:townsfolkhiker02_Ntex
+g_townsfolk_hiker_tex_3 = 0x08004090; // type:tex pic:townsfolkhiker03_Ntex

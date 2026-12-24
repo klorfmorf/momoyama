@@ -1,205 +1,212 @@
+/*
+ * Author: Makoto Yamaguchi (possible)
+ */
+
 #include "sys/demo.h"
-#include "common.h"
+#include "segments.h"
+#include "douchu/stage_setup.h"
 #include "sys/fade.h"
-#include "sys/gfx_util.h"
+#include "sys/game_step.h"
 #include "sys/joypad.h"
-#include "sys/rom_trans.h"
-#include "sys/save_file.h"
+#include "sys/math.h"
+#include "sys/rom_file.h"
+#include "sys/save.h"
 #include "sys/sd_main.h"
 #include "sys/stage.h"
-#include "sys/step.h"
 #include "sys/string.h"
 #include "sys/sys.h"
-#include "sys/task.h"
+#include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "segments.h"
-
-void func_80005EDC(void);
-void func_80005FDC(void);
-void func_80006274(unsigned short keys_file, int keys_addr);
-void func_8000607C(unsigned short stage, short x, short y, short z, unsigned short angle,
-                   unsigned short posi_extra, unsigned short keys_file, int keys_addr);
+#include "data/files/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-DemoStart D_8005B1E0[4] = {
-    {   325,         0, -560, -20, -790, 0x049,      570, FILE_1293, FILE_RAM_START(file_1293) },
-    {   312,         0, -197, 125, -471, 0x300,      960, FILE_1294, FILE_RAM_START(file_1294) },
-    {     9,         0, -420, 105,  -40, 0x000,     1600, FILE_1295, FILE_RAM_START(file_1295) },
+static DemoStart starts[4] = {
+    {   325,         0, -560, -20, -790, 0x049,      570, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
+    {   312,         0, -197, 125, -471, 0x300,      960, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
+    {     9,         0, -420, 105,  -40, 0x000,     1600, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
     {   545,         0,    0,   0,    0, 0x000,     3240, 0,         0                         },
 };
 
 // clang-format on
 
-void func_80005B90(void)
+void demo_main(void)
 {
     switch (g_sys_real.demo_state) {
         case 0:
-            if (g_sys_real.demo_no >= 4) {
-                g_sys_real.demo_no = 0;
+            if (g_sys_real.demo_id >= 4) {
+                g_sys_real.demo_id = 0;
             }
-            func_80005EDC();
-            if (g_sys->controller[1].button_held_down & A_BUTTON) {
-                g_sys_real.demo_wave = 0xFFFF;
+
+            demo_start();
+
+            if (g_sys->controller[1].btn_held_down & A_BUTTON) {
+                g_sys_real.demo_file = 0xFFFF;
             }
-            g_sys_real.attrack_demo_frames_elapsed = 0;
+
+            g_sys_real.demo_frame_count = 0;
             g_sys_real.demo_state++;
             break;
+
         case 1:
-            func_80005FDC();
-            if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.disable_graphics_tasks == 0) {
-                if ((D_801671B8 & (A_BUTTON | B_BUTTON | START_BUTTON))
-                    || D_8005B1E0[g_sys_real.demo_no].end_frame
-                           < g_sys_real.attrack_demo_frames_elapsed) {
-                    func_80038BC8(7);
-                    func_800369F0(g_task_list.head);
+            demo_play();
+
+            if (g_sys_real.demo_file != 0xFFFF && g_sys_real.disable_graphics_tasks == 0) {
+                if ((g_btns_1p & (A_BUTTON | B_BUTTON | START_BUTTON))
+                    || starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
+                    SdSet2(SD_FADE_OUT_FAST);
+                    fade_create_clear(g_tsk_list.head);
                     g_sys_real.demo_state++;
-                    if (D_8005B1E0[g_sys_real.demo_no].end_frame
-                        < g_sys_real.attrack_demo_frames_elapsed) {
-                        g_sys->attrack_demo_frames_elapsed = 0xF000;
+
+                    if (starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
+                        g_sys->demo_frame_count = 0xF000;
                     }
                 }
             }
-            g_sys->attrack_demo_frames_elapsed = g_sys->attrack_demo_frames_elapsed + 1;
+
+            g_sys->demo_frame_count = g_sys->demo_frame_count + 1;
             break;
+
         case 2:
-            if (func_80036908(g_task_list.head) == 0) {
-                func_80004910();
-                D_801671BC = 0;
+            if (fade_out(g_tsk_list.head) == 0) {
+                joypad_clear_demo_keys();
+                g_demo_rec = 0;
                 g_sys->wait_frames = 4;
-                func_80003880();
+                game_step_reset_scene();
                 g_sys_real.demo_state++;
             }
             break;
+
         case 3:
             g_sys->wait_frames = g_sys->wait_frames - 1;
             if (g_sys->wait_frames == 0) {
-                func_8000383C();
-                g_sys_real.demo_no++;
-                if (g_sys_real.demo_no >= 4 && g_sys->attrack_demo_frames_elapsed > 0xE000) {
-                    g_sys_real.demo_no = 0;
-                    g_sys_real.demo_mode = 0;
-                    func_80003728(GAME_STEP_KONAMI_LOGO);
+                game_step_reset_all();
+                g_sys_real.demo_id++;
+                if (g_sys_real.demo_id >= 4 && g_sys->demo_frame_count > 0xE000) {
+                    g_sys_real.demo_id = 0;
+                    g_sys_real.demo_mode = DEMO_MODE_OFF;
+                    game_step_set(GAME_STEP_KONAMI_LOGO);
                     break;
                 }
-                if (g_sys_real.demo_no >= 4) {
-                    g_sys_real.demo_no = 0;
+
+                if (g_sys_real.demo_id >= 4) {
+                    g_sys_real.demo_id = 0;
                 }
-                func_80004910();
-                g_sys_real.demo_no |= 0x8000;
-                g_sys_real.demo_mode = 0;
-                func_80003728(GAME_STEP_TITLE);
+
+                joypad_clear_demo_keys();
+                g_sys_real.demo_id |= DEMO_ID_MOVIE_NEXT;
+                g_sys_real.demo_mode = DEMO_MODE_OFF;
+                game_step_set(GAME_STEP_TITLE);
             }
             break;
     }
 }
 
-void func_80005EDC(void)
+void demo_start(void)
 {
-    unsigned char stepw = g_sys_real.stepw;
-    unsigned char stepw_sub = g_sys_real.step_sub;
+    unsigned char game_step = g_sys_real.stepw;
+    unsigned char step_sub_saved = g_sys_real.step_sub;
 
     g_sys_real.game_loops_count = 0;
     g_sys_real.mode_frame_count = 0;
-    D_801689F8 = 0;
-    D_8015CC30.random_state = 0;
-    D_8015CC30.frame = 0;
-    func_8000B640();
-    func_8000B5D0();
-    func_8000607C(D_8005B1E0[g_sys_real.demo_no].stage, D_8005B1E0[g_sys_real.demo_no].x,
-                  D_8005B1E0[g_sys_real.demo_no].y, D_8005B1E0[g_sys_real.demo_no].z,
-                  D_8005B1E0[g_sys_real.demo_no].angle, D_8005B1E0[g_sys_real.demo_no].posi_extra,
-                  D_8005B1E0[g_sys_real.demo_no].keys_file,
-                  D_8005B1E0[g_sys_real.demo_no].keys_addr);
-    g_sys_real.demo_mode = 1;
-    func_80004240();
-    func_8000B364();
-    func_8000383C();
-    g_sys_real.stepw = stepw;
-    g_sys_real.step_sub = stepw_sub;
-    func_80003728(GAME_STEP_DEMO);
+    g_math_rand_state = 0;
+    g_ene_mgr.rand_state = 0;
+    g_ene_mgr.frame = 0;
+    save_init();
+    save_start_game();
+    demo_set_start(starts[g_sys_real.demo_id].stage_no, starts[g_sys_real.demo_id].x,
+                   starts[g_sys_real.demo_id].y, starts[g_sys_real.demo_id].z,
+                   starts[g_sys_real.demo_id].angle, starts[g_sys_real.demo_id].cam_yaw_step,
+                   starts[g_sys_real.demo_id].keys_file, starts[g_sys_real.demo_id].keys_addr);
+    g_sys_real.demo_mode = DEMO_MODE_PLAY;
+    string_clear_all();
+    stage_init_next();
+    game_step_reset_all();
+    g_sys_real.stepw = game_step;
+    g_sys_real.step_sub = step_sub_saved;
+    game_step_set(GAME_STEP_DEMO);
 }
 
-void func_80005FDC(void)
+void demo_play(void)
 {
-    func_80002EFC();
+    game_step_play();
 }
 
-void func_80005FFC(unsigned short stage, short x, short y, short z, unsigned short angle,
-                   unsigned short posi_extra, unsigned short keys_file, int keys_addr)
+void demo_start_staff_roll(unsigned short stage, short x, short y, short z, unsigned short angle,
+                           unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
 {
-    func_8000607C(stage, x, y, z, angle, posi_extra, keys_file, keys_addr);
-    g_sys_real.demo_mode = 2;
-    func_80003728(GAME_STEP_STAFF_ROLL_START);
+    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_file, keys_addr);
+    g_sys_real.demo_mode = DEMO_MODE_STAFF_ROLL;
+    game_step_set(GAME_STEP_STAFF_ROLL_START);
 }
 
-void func_8000607C(unsigned short stage, short x, short y, short z, unsigned short angle,
-                   unsigned short posi_extra, unsigned short keys_file, int keys_addr)
+void demo_set_start(unsigned short stage, short x, short y, short z, unsigned short angle,
+                    unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
 {
-    g_sys_real.next_stage_id = stage;
-    g_sys_real.next_entry.camera_yaw_step = posi_extra;
-    g_sys_real.next_entry.x = x;
-    g_sys_real.next_entry.y = y;
-    g_sys_real.next_entry.z = z;
-    g_sys_real.next_entry.facing = angle;
-    g_sys_real.demo_wave = keys_file;
+    g_sys_real.next_stage_no = stage;
+    g_sys_real.next_pos.cam_yaw_step = cam_yaw_step;
+    g_sys_real.next_pos.x = x;
+    g_sys_real.next_pos.y = y;
+    g_sys_real.next_pos.z = z;
+    g_sys_real.next_pos.direction = angle;
+    g_sys_real.demo_file = keys_file;
     g_sys_real.demo_offset = keys_addr;
-    g_sys_real.stage_change_flags = 1;
+    g_sys_real.stage_change_flags = STAGE_CHANGE_START;
 }
 
-void func_800060D4(unsigned short stage, short x, short y, short z, unsigned short angle,
-                   unsigned short posi_extra, unsigned short keys_file, int keys_addr)
+void demo_change_stage(unsigned short stage, short x, short y, short z, unsigned short angle,
+                       unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
 {
-    func_8000607C(stage, x, y, z, angle, posi_extra, keys_file, keys_addr);
+    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_file, keys_addr);
 }
 
-void func_80006140(unsigned char index, unsigned short keys_file, int keys_addr)
-{
-    g_sys_real.disable_graphics_tasks = 1;
-    func_80006274(keys_file, keys_addr);
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = index + 0x21C;
-}
-
-void func_800061B0(unsigned char index, unsigned short keys_file, int keys_addr)
+void demo_warp_to_bomber(unsigned char index, unsigned short keys_file, int keys_addr)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    func_80006274(keys_file, keys_addr);
-    g_sys->stage_change_flags = 0x80;
-    g_sys->next_stage_id = index + 0x220;
+    demo_set_keys(keys_file, keys_addr);
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = index + STAGE_FIRST_BOMBER;
 }
 
-void func_80006220(unsigned char index, unsigned short keys_file, int keys_addr)
-{
-    func_80006274(keys_file, keys_addr);
-    g_sys->next_stage_id = index + 0x220;
-    func_80003728(GAME_STEP_WARP_NEXT);
-}
-
-void func_80006274(unsigned short keys_file, int keys_addr)
+void demo_warp_to_boss3d(unsigned char index, unsigned short keys_file, int keys_addr)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    g_sys_real.demo_wave = keys_file;
+    demo_set_keys(keys_file, keys_addr);
+    g_sys->stage_change_flags = STAGE_CHANGE_WARP;
+    g_sys->next_stage_no = index + STAGE_FIRST_BOSS3D;
+}
+
+void demo_start_boss3d(unsigned char index, unsigned short keys_file, int keys_addr)
+{
+    demo_set_keys(keys_file, keys_addr);
+    g_sys->next_stage_no = index + STAGE_FIRST_BOSS3D;
+    game_step_set(GAME_STEP_START_NEXT);
+}
+
+void demo_set_keys(unsigned short keys_file, int keys_addr)
+{
+    g_sys_real.disable_graphics_tasks = 1;
+    g_sys_real.demo_file = keys_file;
     g_sys_real.demo_offset = keys_addr;
 }
 
-void func_80006298(void)
+void demo_load_keys(void)
 {
     int bank;
     int offset;
 
-    if (g_sys_real.demo_wave != 0 && g_sys_real.demo_offset != 0) {
-        func_80013B14(g_sys_real.demo_wave);
-        bank = func_80001E50(g_sys_real.demo_wave);
-        offset = func_800141C4(g_sys_real.demo_wave);
-        func_80004964(0, (DemoKey *)(g_sys_real.demo_offset + offset - (bank << 24)));
+    if (g_sys_real.demo_file != 0 && g_sys_real.demo_offset != 0) {
+        wave_uty_load(g_sys_real.demo_file);
+        bank = rom_file_get_segment(g_sys_real.demo_file);
+        offset = wave_uty_get_addr(g_sys_real.demo_file);
+        joypad_set_demo_keys(0, (DemoKey *)(g_sys_real.demo_offset + offset - (bank << 24)));
     }
 }
 
-int func_8000631C(void)
+int demo_is_staff_roll(void)
 {
-    if (g_sys_real.demo_mode == 2) {
+    if (g_sys_real.demo_mode == DEMO_MODE_STAFF_ROLL) {
         return 1;
     }
 

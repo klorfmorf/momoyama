@@ -1,0 +1,4 @@
+// Wave 427 (0x1AB)
+g_kabutogani_dl = 0x080007D0; // type:dl
+g_kabutogani_planes = 0x08000AE0; // type:planes
+g_kabutogani_tree = 0x0800124C; // type:tree

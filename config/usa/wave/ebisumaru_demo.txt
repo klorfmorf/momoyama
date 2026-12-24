@@ -1,0 +1,9 @@
+// Wave 646 (0x286)
+g_ebisumaru_demo_tex_1 = 0x0800C330; // type:tex pic:ebisumarudemo01_Ntex
+g_ebisumaru_demo_tex_2 = 0x0800D330; // type:tex pic:ebisumarudemo02_Ntex
+g_ebisumaru_demo_tex_3 = 0x0800E330; // type:tex pic:ebisumarudemo03_Ntex
+g_ebisumaru_demo_tex_4 = 0x0800F330; // type:tex pic:ebisumarudemo04_Ntex
+g_ebisumaru_demo_tex_5 = 0x08010330; // type:tex pic:ebisumarudemo05_Ntex
+g_ebisumaru_demo_tex_6 = 0x08011330; // type:tex pic:ebisumarudemo06_Ntex
+g_ebisumaru_demo_tex_7 = 0x08012330; // type:tex pic:ebisumarudemo07_Ntex
+g_ebisumaru_demo_tex_8 = 0x08013330; // type:tex pic:ebisumarudemo08_Ntex

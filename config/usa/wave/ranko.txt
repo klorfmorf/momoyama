@@ -1,0 +1,2 @@
+// Wave 685 (0x2AD)
+g_ranko_tex_1 = 0x08007F50; // type:tex pic:ranko01_Ntex

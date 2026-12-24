@@ -1,0 +1,2 @@
+// Wave 765 (0x2FD)
+g_minimap_358_tex_1 = 0x08000000; // type:tex pic:C4_minimap358_01_Ntex

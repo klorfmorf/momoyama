@@ -1,0 +1,2 @@
+// Wave 411 (0x19B)
+g_d_kte_b_bomb_tex_1 = 0x080002D0; // type:tex pic:I8_dktebbomb01_Ntex

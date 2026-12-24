@@ -1,10 +1,24 @@
-#ifndef STAGE_SELECT_H
-#define STAGE_SELECT_H
+#ifndef SYS_STAGE_SELECT_H
+#define SYS_STAGE_SELECT_H
 
 #include "common.h"
-#include "structs.h"
 
-void func_80020730(void);
-void func_800214E4(void);
+typedef struct StageSelectEntry {
+    /* 0x00 */ short x;
+    /* 0x02 */ short y;
+    /* 0x04 */ short z;
+    /* 0x06 */ unsigned short pl_yaw;
+    /* 0x08 */ unsigned short cam_yaw;
+} StageSelectEntry;  // size = 0xA
 
-#endif  // STAGE_SELECT_H
+void stage_select_main(void);
+void stage_select_init_pl(void);
+void stage_select_choose_pl(void);
+void stage_select_init_group(void);
+void stage_select_choose_group(void);
+void stage_select_choose_no(void);
+void stage_select_choose_nai_no(void);
+void stage_select_start(void);
+void stage_select_set_save_pos(void);
+
+#endif  // SYS_STAGE_SELECT_H

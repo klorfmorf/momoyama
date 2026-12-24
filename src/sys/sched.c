@@ -1,5 +1,9 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/sched.h"
-#include "unk.h"
+#include "sys/profiler.h"
 
 #define assert(cond)  ((void)0)
 
@@ -27,15 +31,10 @@ static void __scHandleRSP(OSSched *s);
 static void __scHandleRDP(OSSched *s);
 
 static void __scAppendList(OSSched *s, OSScTask *t);
-OSScTask *__scTaskReady(OSScTask *t);
 static s32 __scTaskComplete(OSSched *s, OSScTask *t);
 static void __scExec(OSSched *sc, OSScTask *sp, OSScTask *dp);
 static void __scYield(OSSched *s);
 static s32 __scSchedule(OSSched *sc, OSScTask **sp, OSScTask **dp, s32 availRCP);
-
-/*
-#define SC_LOGGING 1
-*/
 
 #ifdef SC_LOGGING
 #define SC_LOG_LEN 32 * 1024
@@ -53,7 +52,7 @@ static int dpCount = 0;
 static int firsttime = 1;
 
 // <<<<< bss >>>>>
-int              D_80167850;
+static int       unused;
 static OSScTask *currentGfxTask;
 static u8        runningNonGfxTask;
 
@@ -80,8 +79,9 @@ void osCreateScheduler(OSSched *sc, void *stack, OSPri priority, u8 mode, u8 num
     osCreateMesgQueue(&sc->unknownQ, sc->unknownBuf, OS_SC_MAX_MESGS);
 
     osCreateViManager(OS_PRIORITY_VIMGR);
-    osViSetMode(&D_80079500[mode]);
+    osViSetMode(&osViModeTable[mode]);
     osViBlack(TRUE);
+
     osSetEventMesg(OS_EVENT_SP, &sc->interruptQ, (OSMesg)RSP_DONE_MSG);
     osSetEventMesg(OS_EVENT_DP, &sc->interruptQ, (OSMesg)RDP_DONE_MSG);
     osSetEventMesg(OS_EVENT_PRENMI, &sc->interruptQ, (OSMesg)PRE_NMI_MSG);
@@ -125,6 +125,7 @@ void osScRemoveClient(OSSched *sc, OSScClient *c)
                 sc->clientList = c->next;
             break;
         }
+
         prev = client;
         client = client->next;
     }
@@ -154,7 +155,7 @@ static void __scMain(void *arg)
     OSScClient *client;
 
     while (1) {
-        osRecvMesg(&sc->interruptQ, (OSMesg *)&msg, OS_MESG_BLOCK);
+        osRecvMesg(&sc->interruptQ, &msg, OS_MESG_BLOCK);
 
 #ifdef SC_LOGGING
         if (++count % 1024 == 0)
@@ -220,6 +221,7 @@ void __scHandleRetrace(OSSched *sc)
     OSScTask *dp = 0;
 
     sc->frameCount++;
+    PROFILER_MARK(PROFILER_RETRACE);
 
 #ifdef SC_LOGGING
     osLogEvent(l, 500, 4, sc->frameCount, sc->curRSPTask, sc->curRDPTask);
@@ -254,6 +256,10 @@ void __scHandleRSP(OSSched *sc)
 
 #ifdef SC_LOGGING
     osLogEvent(l, 510, 3, t, t->state, t->flags);
+#endif
+
+#ifdef PROFILER
+    profiler_mark(t->list.t.type == M_GFXTASK ? PROFILER_RSP_END : PROFILER_AUDIO_RSP_END);
 #endif
 
     if (t->list.t.type != M_GFXTASK) {
@@ -299,6 +305,12 @@ void __scHandleRDP(OSSched *sc)
     osLogEvent(l, 515, 3, t, t->state, t->flags);
 #endif
 
+#ifdef PROFILER
+    if (sc->curRSPTask != t) {
+        profiler_mark(PROFILER_RDP_END);
+    }
+#endif
+
     t->state &= ~OS_SC_NEEDS_RDP;
 
     __scTaskComplete(sc, t);
@@ -319,6 +331,7 @@ OSScTask *__scTaskReady(OSScTask *t)
 #ifdef SC_LOGGING
             osLogEvent(l, 513, 2, a, b);
 #endif
+
             return 0;
         }
 
@@ -340,18 +353,20 @@ s32 __scTaskComplete(OSSched *sc, OSScTask *t)
 #ifdef SC_LOGGING
         osLogEvent(l, 504, 1, t);
 #endif
+
         rv = osSendMesg(t->msgQ, t->msg, OS_MESG_BLOCK);
         (void)rv;
 
         if (t->list.t.type == M_GFXTASK) {
+            PROFILER_MARK(PROFILER_TASK_DONE);
             if ((t->flags & OS_SC_SWAPBUFFER) && (t->flags & OS_SC_LAST_TASK)) {
                 if (firsttime) {
                     osViBlack(FALSE);
                     firsttime = 0;
                 }
-                osViSwapBuffer(t->frame_buffer);
+                osViSwapBuffer(t->frame_buf);
 #ifdef SC_LOGGING
-                osLogEvent(l, 525, 1, t->frame_buffer);
+                osLogEvent(l, 525, 1, t->frame_buf);
 #endif
             }
         }
@@ -375,6 +390,7 @@ void __scAppendList(OSSched *sc, OSScTask *t)
 
         sc->audioListTail = t;
         sc->doAudio = 1;
+
 #ifdef SC_LOGGING
         osLogEvent(l, 506, 1, t);
 #endif
@@ -385,6 +401,7 @@ void __scAppendList(OSSched *sc, OSScTask *t)
             sc->gfxListHead = t;
 
         sc->gfxListTail = t;
+
 #ifdef SC_LOGGING
         osLogEvent(l, 507, 1, t);
 #endif
@@ -409,6 +426,16 @@ void __scExec(OSSched *sc, OSScTask *sp, OSScTask *dp)
             osWritebackDCacheAll();
         }
 
+#ifdef PROFILER
+        if (sp->list.t.type != M_GFXTASK) {
+            profiler_mark(PROFILER_AUDIO_RSP_START);
+        } else if (sp->state & OS_SC_YIELDED) {
+            profiler_mark(PROFILER_RSP_RESUME);
+        } else {
+            profiler_mark(PROFILER_RSP_START);
+        }
+#endif
+
         sp->state &= ~(OS_SC_YIELD | OS_SC_YIELDED);
         sp->startTime = osGetTime();
         if (sp->list.t.type != M_GFXTASK) {
@@ -428,6 +455,7 @@ void __scExec(OSSched *sc, OSScTask *sp, OSScTask *dp)
 #ifdef SC_LOGGING
         osLogEvent(l, 523, 3, dp, dp->list.t.output_buff, (u32)*dp->list.t.output_buff_size);
 #endif
+
         rv = osDpSetNextBuffer(dp->list.t.output_buff, *dp->list.t.output_buff_size);
         (void)rv;
 
@@ -447,8 +475,6 @@ static void __scYield(OSSched *sc)
 #endif
 
     if (sc->curRSPTask->list.t.type == M_GFXTASK) {
-        /*      assert(sc->curRSPTask->state & OS_SC_YIELD);*/
-
         sc->curRSPTask->state |= OS_SC_YIELD;
 
         osSpTaskYield();
@@ -485,17 +511,18 @@ s32 __scSchedule(OSSched *sc, OSScTask **sp, OSScTask **dp, s32 availRCP)
 #ifdef SC_LOGGING
         osLogEvent(l, 520, 1, gfx);
 #endif
+
         if (gfx) {
 #ifdef SC_LOGGING
             osLogEvent(l, 522, 3, gfx, gfx->state, gfx->flags);
 #endif
+
             switch (gfx->flags & OS_SC_TYPE_MASK) {
                 case (OS_SC_XBUS):
                     if (gfx->state & OS_SC_YIELDED) {
 #ifdef SC_LOGGING
                         osLogEvent(l, 518, 0);
 #endif
-                        /* assert(gfx->state & OS_SC_DP); */
 
                         if (avail & OS_SC_SP) {
 #ifdef SC_LOGGING

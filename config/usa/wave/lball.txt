@@ -1,0 +1,3 @@
+// Wave 1242 (0x4DA)
+g_lball_tex_1 = 0x080001C0; // type:tex pic:I8_lball01_Otex
+g_lball_tex_2 = 0x080009C0; // type:tex pic:I8_lball02_Otex

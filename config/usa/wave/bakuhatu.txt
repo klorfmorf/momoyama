@@ -1,0 +1,11 @@
+// Wave 401 (0x191)
+g_bakuhatu_tex_1 = 0x08001010; // type:tex pic:bakuhatu01_Ntex
+g_bakuhatu_tex_2 = 0x08002010; // type:tex pic:bakuhatu02_Ntex
+g_bakuhatu_tex_3 = 0x08003010; // type:tex pic:bakuhatu03_Ntex
+g_bakuhatu_tex_4 = 0x08004010; // type:tex pic:bakuhatu04_Ntex
+g_bakuhatu_tex_5 = 0x08005010; // type:tex pic:bakuhatu05_Ntex
+g_bakuhatu_tex_6 = 0x08006010; // type:tex pic:bakuhatu06_Ntex
+g_bakuhatu_tex_7 = 0x08007010; // type:tex pic:bakuhatu07_Ntex
+g_bakuhatu_tex_8 = 0x08008010; // type:tex pic:bakuhatu08_Ntex
+g_bakuhatu_tex_9 = 0x08009010; // type:tex pic:bakuhatu09_Ntex
+g_bakuhatu_tex_10 = 0x0800A010; // type:tex pic:bakuhatu10_Ntex

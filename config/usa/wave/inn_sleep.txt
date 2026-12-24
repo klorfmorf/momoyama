@@ -1,0 +1,22 @@
+// Wave 660 (0x294)
+g_inn_sleep_tex_1 = 0x08021920; // type:tex pic:innsleep01_Ntex
+g_inn_sleep_tex_2 = 0x08022920; // type:tex pic:innsleep02_Ntex
+g_inn_sleep_tex_3 = 0x08023920; // type:tex pic:innsleep03_Ntex
+g_inn_sleep_tex_4 = 0x08024920; // type:tex pic:innsleep04_Ntex
+g_inn_sleep_tex_5 = 0x08025920; // type:tex pic:innsleep05_Ntex
+g_inn_sleep_tex_6 = 0x08026920; // type:tex pic:innsleep06_Ntex
+g_inn_sleep_tex_7 = 0x08027920; // type:tex pic:innsleep07_Ntex
+g_inn_sleep_tex_8 = 0x08028920; // type:tex pic:innsleep08_Ntex
+g_inn_sleep_tex_9 = 0x08029920; // type:tex pic:innsleep09_Ntex
+g_inn_sleep_tex_10 = 0x0802A920; // type:tex pic:innsleep10_Ntex
+g_inn_sleep_tex_11 = 0x0802B920; // type:tex pic:innsleep11_Ntex
+g_inn_sleep_tex_12 = 0x0802C920; // type:tex pic:innsleep12_Ntex
+g_inn_sleep_tex_13 = 0x0802D920; // type:tex pic:innsleep13_Ntex
+g_inn_sleep_tex_14 = 0x0802E920; // type:tex pic:innsleep14_Ntex
+g_inn_sleep_tex_15 = 0x0802F920; // type:tex pic:innsleep15_Ntex
+g_inn_sleep_tex_16 = 0x08030920; // type:tex pic:innsleep16_Ntex
+g_inn_sleep_tex_17 = 0x08031920; // type:tex pic:innsleep17_Ntex
+g_inn_sleep_tex_18 = 0x08032920; // type:tex pic:innsleep18_Ntex
+g_inn_sleep_tex_19 = 0x08033920; // type:tex pic:innsleep19_Ntex
+g_inn_sleep_tex_20 = 0x08034920; // type:tex pic:innsleep20_Ntex
+g_inn_sleep_tex_21 = 0x08035920; // type:tex pic:innsleep21_Ntex

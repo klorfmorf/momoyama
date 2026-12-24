@@ -1,12 +1,20 @@
-#ifndef SPRITE_H
-#define SPRITE_H
+#ifndef SYS_SPRITE_H
+#define SYS_SPRITE_H
 
 #include "common.h"
-#include "structs.h"
+#include "sys/obj.h"
 
-void func_800086C4(ObjSprite *sprite, ObjSpritePart *frame, ObjSpriteTex *textures);
-void func_800086D8(ObjSprite *sprite, ObjSpritePart *data);
+typedef struct ObjSpriteFrame {
+    /* 0x00 */ int unk_00;
+    /* 0x04 */ ObjSpritePart *parts;
+} ObjSpriteFrame;  // size = 0x8
 
-extern ObjSpriteTex D_8005B730[];
+void sprite_init_textures(void);
+void sprite_set_unk_c5f7c(int value);
+void sprite_set_frame(ObjSprite *sprite, unsigned short index, ObjSpriteFrame *table);
+void sprite_set_parts_and_textures(ObjSprite *sprite, ObjSpritePart *frame, ObjSpriteTex *textures);
+void sprite_set_parts(ObjSprite *sprite, ObjSpritePart *data);
 
-#endif  // SPRITE_H
+extern ObjSpriteTex g_status_textures[];
+
+#endif  // SYS_SPRITE_H

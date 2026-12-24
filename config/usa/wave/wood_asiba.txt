@@ -1,0 +1,2 @@
+// Wave 426 (0x1AA)
+g_wood_asiba_tex_1 = 0x08000510; // type:tex pic:woodasiba01_Ntex

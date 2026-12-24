@@ -1,0 +1,6 @@
+// Wave 409 (0x199)
+g_hanataba_otukitai_tex_1 = 0x08004B10; // type:tex pic:hanatabaotukitai01_Ntex
+g_hanataba_otukitai_tex_2 = 0x08005B10; // type:tex pic:hanatabaotukitai02_Ntex
+g_hanataba_otukitai_tex_3 = 0x08006B10; // type:tex pic:hanatabaotukitai03_Ntex
+g_hanataba_otukitai_tex_4 = 0x08007B10; // type:tex pic:hanatabaotukitai04_Ntex
+g_hanataba_otukitai_tex_5 = 0x08008B10; // type:tex pic:hanatabaotukitai05_Ntex

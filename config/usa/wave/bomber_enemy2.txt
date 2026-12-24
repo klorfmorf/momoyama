@@ -1,0 +1,13 @@
+// Wave 1220 (0x4C4)
+g_bomber_enemy2_bamboo_boat_dl = 0x08000890; // type:dl
+g_bomber_enemy2_daruma_dl = 0x08000DC0; // type:dl
+g_bomber_enemy2_warship_dl = 0x08002670; // type:dl
+g_bomber_enemy2_cargo_ship_dl = 0x080039B0; // type:dl
+g_bomber_enemy2_tex_1 = 0x08003C30; // type:tex pic:bomberenemy2_01_Rtex
+g_bomber_enemy2_tex_2 = 0x08004C30; // type:tex pic:bomberenemy2_02_Rtex
+g_bomber_enemy2_tex_3 = 0x08005C30; // type:tex pic:bomberenemy2_03_Rtex
+g_bomber_enemy2_tex_4 = 0x08006C30; // type:tex pic:bomberenemy2_04_Rtex
+g_bomber_enemy2_tex_5 = 0x08007C30; // type:tex pic:bomberenemy2_05_Rtex
+g_bomber_enemy2_tex_6 = 0x08008C30; // type:tex pic:bomberenemy2_06_Rtex
+g_bomber_enemy2_tex_7 = 0x08009C30; // type:tex pic:bomberenemy2_07_Rtex
+g_bomber_enemy2_tex_8 = 0x0800AC30; // type:tex pic:bomberenemy2_08_Rtex

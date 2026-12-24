@@ -1,0 +1,2 @@
+// Wave 782 (0x30E)
+g_minimap_376_tex_1 = 0x08000000; // type:tex pic:C4_minimap376_01_Ntex

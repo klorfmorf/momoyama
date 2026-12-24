@@ -1,0 +1,4 @@
+// Wave 458 (0x1CA)
+g_yoroi_tex_1 = 0x08009460; // type:tex pic:yoroi01_Ntex
+g_yoroi_tex_2 = 0x0800A460; // type:tex pic:yoroi02_Ntex
+g_yoroi_tex_3 = 0x0800B460; // type:tex pic:yoroi03_Ntex

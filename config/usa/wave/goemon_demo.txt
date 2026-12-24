@@ -1,0 +1,11 @@
+// Wave 647 (0x287)
+g_goemon_demo_tex_1 = 0x08009EA0; // type:tex pic:goemondemo01_Ntex
+g_goemon_demo_tex_2 = 0x0800AEA0; // type:tex pic:goemondemo02_Ntex
+g_goemon_demo_tex_3 = 0x0800BEA0; // type:tex pic:goemondemo03_Ntex
+g_goemon_demo_tex_4 = 0x0800CEA0; // type:tex pic:goemondemo04_Ntex
+g_goemon_demo_tex_5 = 0x0800DEA0; // type:tex pic:goemondemo05_Ntex
+g_goemon_demo_tex_6 = 0x0800EEA0; // type:tex pic:goemondemo06_Ntex
+g_goemon_demo_tex_7 = 0x0800FEA0; // type:tex pic:goemondemo07_Ntex
+g_goemon_demo_tex_8 = 0x08010EA0; // type:tex pic:goemondemo08_Ntex
+g_goemon_demo_tex_9 = 0x08011EA0; // type:tex pic:goemondemo09_Ntex
+g_goemon_demo_tex_10 = 0x08012EA0; // type:tex pic:goemondemo10_Ntex

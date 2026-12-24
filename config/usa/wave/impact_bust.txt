@@ -1,0 +1,6 @@
+// Wave 1197 (0x4AD)
+g_impact_bust_tex_1 = 0x08004150; // type:tex pic:C4_impactbust01_Btex
+g_impact_bust_tex_2 = 0x08004970; // type:tex pic:impactbust02_Btex
+g_impact_bust_tex_3 = 0x08005970; // type:tex pic:impactbust03_Btex
+g_impact_bust_tex_4 = 0x08006970; // type:tex pic:impactbust04_Btex
+g_impact_bust_tex_5 = 0x08007970; // type:tex pic:C4_impactbust05_Btex

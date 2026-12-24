@@ -1,88 +1,77 @@
+/*
+ * Author: unknown
+ */
+
 #include "sys/sd_sub1.h"
-#include "common.h"
+#include "sd_work.h"
 #include "sys/sd_main.h"
-#include "sys/sd_vars.h"
 #include "sys/sd_sub2.h"
-#include "unk.h"
-
-#include "prevent_bss_reordering.h"
-
-void func_8003A71C(void);
-void func_8003A838(void);
-void func_8003AC0C(void);
-void func_8003AE04(void);
-void func_8003AEB0(void);
-void func_8003B1BC(void);
-void func_8003B248(void);
-void func_8003B2B4(void);
-void func_8003B304(void);
-void func_8003B348(void);
 
 // clang-format off
 
 // <<<<< data >>>>>
-void *D_8006E610[48] = {
-    func_8003B410,
-    func_8003B450,
-    func_8003B564,
-    func_8003B7E4,
-    func_8003B80C,
-    func_8003B83C,
-    func_8003B89C,
-    func_8003B9B8,
-    func_8003BA40,
-    func_8003BB00,
-    func_8003BB70,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003BCAC,
-    func_8003BD68,
-    func_8003BED4,
-    func_8003BF08,
-    func_8003BF3C,
-    func_8003C2B4,
-    func_8003C328,
-    func_8003C47C,
-    func_8003C720,
-    func_8003C820,
-    func_8003C934,
-    func_8003C970,
-    func_8003CA30,
-    func_8003CA6C,
-    func_8003CB2C,
-    func_8003CB48,
-    func_8003CB64,
-    func_8003CB8C,
-    func_8003CC18,
-    func_8003CCCC,
-    func_8003CCFC,
-    func_8003CD84,
-    func_8003CE2C,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
-    func_8003CF24,
+static void *cmds[48] = {
+    tps_set,
+    tpm_set,
+    sno_set,
+    svl_set,
+    svp_set,
+    vol_set,
+    vom_set,
+    ads_set,
+    srs_set,
+    rrs_set,
+    echo_param_set,
+    end_set,
+    end_set,
+    pan_set,
+    pam_set,
+    trn_set,
+    dts_set,
+    vib_set,
+    vch_set,
+    rdm_set,
+    swp_set,
+    sws_set,
+    por_set,
+    l1s_set,
+    l1e_set,
+    l2s_set,
+    l2e_set,
+    l3s_set,
+    l3e_set,
+    kks_set,
+    kke_set,
+    eto_set,
+    bank_set,
+    use_set,
+    kyu_set,
+    tie_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
+    end_set,
 };
 
-float D_8006E6D0[76] = {
-    0.03125f, 0.03310822f, 0.03507694f, 0.037162717f, 0.03937253f, 0.04171372f,
-    0.044194154f, 0.046822064f, 0.04960625f, 0.052555967f, 0.055681124f, 0.058992095f,
-    0.0625f, 0.06621644f, 0.07015388f, 0.074325435f, 0.07874506f, 0.08342744f,
-    0.08838831f, 0.09364413f, 0.0992125f, 0.105111934f, 0.11136225f, 0.11798419f,
-    0.125f, 0.13243288f, 0.14030775f, 0.14865087f, 0.15749012f, 0.16685487f,
-    0.17677662f, 0.18728825f, 0.198425f, 0.21022387f, 0.2227245f, 0.23596838f,
-    0.25f, 0.26486576f, 0.2806155f, 0.29730174f, 0.31498024f, 0.33370975f,
-    0.35355324f, 0.3745765f, 0.39685f, 0.42044774f, 0.445449f, 0.47193676f,
-    0.5f, 0.5297315f, 0.561231f, 0.5946035f, 0.6299605f, 0.6674195f,
-    0.7071065f, 0.749153f, 0.7937f, 0.8408955f, 0.890898f, 0.9438735f,
+static float pitch_table[76] = {
+    1.0f / 32, 1.059463f / 32, 1.122462f / 32, 1.189207f / 32, 1.259921f / 32, 1.334839f / 32,
+    1.414213f / 32, 1.498306f / 32, 1.5874f / 32, 1.681791f / 32, 1.781796f / 32, 1.887747f / 32,
+    1.0f / 16, 1.059463f / 16, 1.122462f / 16, 1.189207f / 16, 1.259921f / 16, 1.334839f / 16,
+    1.414213f / 16, 1.498306f / 16, 1.5874f / 16, 1.681791f / 16, 1.781796f / 16, 1.887747f / 16,
+    1.0f / 8, 1.059463f / 8, 1.122462f / 8, 1.189207f / 8, 1.259921f / 8, 1.334839f / 8,
+    1.414213f / 8, 1.498306f / 8, 1.5874f / 8, 1.681791f / 8, 1.781796f / 8, 1.887747f / 8,
+    1.0f / 4, 1.059463f / 4, 1.122462f / 4, 1.189207f / 4, 1.259921f / 4, 1.334839f / 4,
+    1.414213f / 4, 1.498306f / 4, 1.5874f / 4, 1.681791f / 4, 1.781796f / 4, 1.887747f / 4,
+    1.0f / 2, 1.059463f / 2, 1.122462f / 2, 1.189207f / 2, 1.259921f / 2, 1.334839f / 2,
+    1.414213f / 2, 1.498306f / 2, 1.5874f / 2, 1.681791f / 2, 1.781796f / 2, 1.887747f / 2,
     1.0f, 1.059463f, 1.122462f, 1.189207f, 1.259921f, 1.334839f,
     1.414213f, 1.498306f, 1.5874f, 1.681791f, 1.781796f, 1.887747f,
     2.0f, 2.0f, 0.0f, 0.0f,
@@ -90,317 +79,362 @@ float D_8006E6D0[76] = {
 
 // clang-format on
 
-void func_8003A370(void)
+void SdSeqInt(void)
 {
     int i;
 
-    if (D_801C09CE != 0 && !(D_801C09CA & 1)) {
-        D_801C09CF += D_801C09CE;
-        if (D_801C09CF == 0xA0 || D_801C09CF == 0) {
-            D_801C09CE = 0;
+    if (g_sd_volume_step != 0 && !(g_sd_tick_count & 1)) {
+        g_sd_volume += g_sd_volume_step;
+
+        if (g_sd_volume == 0xA0 || g_sd_volume == 0) {
+            g_sd_volume_step = 0;
         }
     }
-    if (D_801C09D6[0] != 0 && D_801C09CD == 0 && !(D_801C09CA & 3)) {
-        D_801C09D5--;
-        if (D_801C09D5 == 0) {
-            D_801C09D5 = D_801C09D4;
-            D_801C09D6[0] -= 4;
-            if (D_801C09D6[0] < 0x10) {
-                func_80039D60();
+
+    if (g_sd_fade_volume[0] != 0 && g_bgm_paused == 0 && !(g_sd_tick_count & 3)) {
+        g_sd_fade_timer--;
+        if (g_sd_fade_timer == 0) {
+            g_sd_fade_timer = g_sd_fade_speed;
+            g_sd_fade_volume[0] -= 4;
+
+            if (g_sd_fade_volume[0] < 0x10) {
+                SsAllOff();
             }
         }
     }
-    if (D_801C09D3 != 0 && D_801C09CD == 0 && !(D_801C09CA & 3)) {
-        D_801C09D2--;
-        if (D_801C09D2 == 0) {
-            D_801C09D2 = D_801C09D1;
-            D_801C09D3 -= 4;
-            if (D_801C09D3 < 0x10) {
-                func_80039DE4();
+
+    if (g_bgm_fade_volume != 0 && g_bgm_paused == 0 && !(g_sd_tick_count & 3)) {
+        g_bgm_fade_timer--;
+        if (g_bgm_fade_timer == 0) {
+            g_bgm_fade_timer = g_bgm_fade_speed;
+            g_bgm_fade_volume -= 4;
+
+            if (g_bgm_fade_volume < 0x10) {
+                SsBgmOff();
             }
         }
     }
-    if (D_801C09CD == 0 && !(D_801C09CA & 1)) {
+
+    if (g_bgm_paused == 0 && !(g_sd_tick_count & 1)) {
         for (i = 0; i < 4; i++) {
-            if (D_801C09E8[i] != 0) {
-                D_801C09E0[i] -= 3;
-                if (D_801C09E0[i] < 0x10) {
-                    func_8003A2D0(i);
+            if (g_se_fade_codes[i] != 0) {
+                g_se_fade_volumes[i] -= 3;
+
+                if (g_se_fade_volumes[i] < 0x10) {
+                    FoxClear(i);
                 }
             }
         }
     }
-    if (D_801C09DA != 0 && D_801C09CD == 0 && !(D_801C09CA & 7)) {
-        D_801C09DA--;
-        D_801C09D8++;
+
+    if (g_tempo_up_timer != 0 && g_bgm_paused == 0 && !(g_sd_tick_count & 7)) {
+        g_tempo_up_timer--;
+        g_tempo_add++;
     }
-    if (D_801C09DB != 0 && !(D_801C09CA & 1)) {
-        D_801C09DC[0] += D_801C09DB;
-        if (D_801C09DC[0] == 0xD0 || D_801C09DC[0] == 0) {
-            D_801C09DB = 0;
+
+    if (g_bgm_volume_step != 0 && !(g_sd_tick_count & 1)) {
+        g_bgm_volume[0] += g_bgm_volume_step;
+
+        if (g_bgm_volume[0] == 0xD0 || g_bgm_volume[0] == 0) {
+            g_bgm_volume_step = 0;
         }
     }
-    for (D_801C09CC = 0; D_801C09CC < 0x10; D_801C09CC++) {
-        sptr = D_801C0C28 + D_801C09CC;
-        if (sptr->stop_cnt != 0) {
-            sptr->stop_cnt--;
-            if (sptr->stop_cnt == 0 && sptr->voice_on != 0) {
-                sptr->voice_on = 0;
-                alSynStopVoice(D_8007A230, &D_801C0A68[D_801C09CC]);
+
+    for (g_voice_id = 0; g_voice_id < 0x10; g_voice_id++) {
+        g_sd = g_sd_works + g_voice_id;
+        if (g_sd->stop_count != 0) {
+            g_sd->stop_count--;
+            if (g_sd->stop_count == 0 && g_sd->voice_on != 0) {
+                g_sd->voice_on = 0;
+                alSynStopVoice(&alGlobals->drvr, &g_voices[g_voice_id]);
             }
         }
-        if (sptr->code != 0) {
-            if (sptr->delay != 0) {
-                sptr->delay--;
-            } else if ((sptr->code & 0x7FFF) < 0x100) {
-                if (D_801C09CD == 0) {
-                    sptr->tmpd += D_801C09D8;
-                    func_8003A71C();
+
+        if (g_sd->code != 0) {
+            if (g_sd->delay != 0) {
+                g_sd->delay--;
+            } else if ((g_sd->code & 0x7FFF) < 0x100) {
+                if (g_bgm_paused == 0) {
+                    g_sd->tmpd += g_tempo_add;
+                    sound_sub();
                 }
             } else {
-                func_8003A71C();
+                sound_sub();
             }
         }
     }
 }
 
-void func_8003A71C(void)
+void sound_sub(void)
 {
-    sptr->tmpd += sptr->tmp >> 8;
-    if (sptr->tmpd >= 0x100) {
-        sptr->tmpd &= 0xFF;
-        sptr->ngc--;
-        if (sptr->ngc == 0) {
-            func_8003A838();
-            func_8003C540();
+    g_sd->tmpd += g_sd->tmp >> 8;
+
+    if (g_sd->tmpd >= 0x100) {
+        g_sd->tmpd &= 0xFF;
+        g_sd->ngc--;
+        if (g_sd->ngc == 0) {
+            data_read();
+            bendch();
         } else {
-            func_8003AC0C();
+            keych();
         }
-        if (sptr->tmpc != 0) {
-            func_8003B4EC();
+
+        if (g_sd->tmpc != 0) {
+            tempo_ch();
         }
-        if (sptr->pvoc != 0) {
-            func_8003B938();
+        if (g_sd->pvoc != 0) {
+            vol_compute();
         }
-        if (sptr->panc != 0) {
-            func_8003BE24();
+        if (g_sd->panc != 0) {
+            pan_generate();
         }
     } else {
-        func_8003AE04();
+        note_cntl();
     }
-    if (sptr->rdms != 0) {
-        func_8003C3C0();
+
+    if (g_sd->rdms != 0) {
+        random();
     }
 }
 
-void func_8003A838(void)
+void data_read(void)
 {
     unsigned char cmd;
     unsigned char tie;
 
     tie = 0;
-    if (sptr->ngg == 0) {
+
+    if (g_sd->ngg == 0) {
         tie = 1;
-    } else if (sptr->voice_on != 0) {
-        sptr->stop_cnt = 0;
-        sptr->voice_on = 0;
-        alSynStopVoice(D_8007A230, &D_801C0A68[D_801C09CC]);
+    } else if (g_sd->voice_on != 0) {
+        g_sd->stop_count = 0;
+        g_sd->voice_on = 0;
+        alSynStopVoice(&alGlobals->drvr, &g_voices[g_voice_id]);
     }
-    mptr = sptr->mpointer;
-    cmd = *mptr++;
+
+    g_sd_cmd = g_sd->mpointer;
+    cmd = *g_sd_cmd++;
     while (cmd >= 0xD0) {
-        ((void (*)())D_8006E610[cmd - 0xD0])();
+        ((void (*)())cmds[cmd - 0xD0])();
+
         if (cmd >= 0xF2) {
             return;
         }
-        cmd = *mptr++;
+
+        cmd = *g_sd_cmd++;
     }
-    sptr->swpad = sptr->swpd;
+
+    g_sd->swpad = g_sd->swpd;
+
     if (cmd < 0x68) {
-        sptr->note = cmd;
+        g_sd->note = cmd;
     } else {
-        sptr->note = cmd - 0x68;
+        g_sd->note = cmd - 0x68;
     }
-    if (sptr->note >= 0x48) {
-        if (sptr->note == 0x67) {
-            sptr->note = *mptr;
-            mptr++;
+
+    if (g_sd->note >= 0x48) {
+        if (g_sd->note == 0x67) {
+            g_sd->note = *g_sd_cmd;
+            g_sd_cmd++;
         }
-        sptr->flags |= 4;
-        func_8003B79C();
-        sptr->note = 0x3C;
+
+        g_sd->flags |= SD_DRUM;
+        drum_set();
+        g_sd->note = 0x3C;
     } else {
-        sptr->flags &= 0xFB;
+        g_sd->flags &= 0xFB;
     }
-    sptr->swpd = sptr->note << 8;
-    sptr->swpd += sptr->tone_tune;
-    sptr->swpd += sptr->ptps;
-    sptr->swpd += sptr->tund;
-    sptr->swpd += sptr->lp1_freq;
-    sptr->swpd += sptr->lp2_freq;
+
+    g_sd->swpd = g_sd->note << 8;
+    g_sd->swpd += g_sd->inst_tune;
+    g_sd->swpd += g_sd->ptps;
+    g_sd->swpd += g_sd->tund;
+    g_sd->swpd += g_sd->lp1_freq;
+    g_sd->swpd += g_sd->lp2_freq;
+
     if (cmd < 0x68) {
-        sptr->ngs = *mptr;
-        mptr++;
+        g_sd->ngs = *g_sd_cmd;
+        g_sd_cmd++;
     }
-    sptr->ngc = sptr->ngs;
-    cmd = *mptr++;
+
+    g_sd->ngc = g_sd->ngs;
+    cmd = *g_sd_cmd++;
     if (cmd < 0x80) {
-        sptr->last_ngg = cmd;
-        cmd = *mptr++;
+        g_sd->last_gate = cmd;
+        cmd = *g_sd_cmd++;
     }
-    sptr->ngg = sptr->last_ngg;
-    if (sptr->ngg == 0) {
-        sptr->ngo = 0;
+
+    g_sd->ngg = g_sd->last_gate;
+    if (g_sd->ngg == 0) {
+        g_sd->ngo = 0;
     } else {
-        sptr->ngo = (sptr->ngc * sptr->ngg) >> 7;
-        if (sptr->ngo == 0) {
-            sptr->ngo = 1;
+        g_sd->ngo = (g_sd->ngc * g_sd->ngg) >> 7;
+        if (g_sd->ngo == 0) {
+            g_sd->ngo = 1;
         }
     }
-    sptr->vol = cmd & 0x7F;
-    sptr->mpointer = mptr;
-    if (sptr->swss == 0) {
-        sptr->swpc = 0;
+
+    g_sd->vol = cmd & 0x7F;
+    g_sd->mpointer = g_sd_cmd;
+
+    if (g_sd->swss == 0) {
+        g_sd->swpc = 0;
     } else {
-        func_8003C790();
+        note_compute();
     }
-    sptr->vib_data = 0;
-    if (sptr->vibdm != 0) {
-        func_8003C0AC();
+
+    g_sd->vibrato_offset = 0;
+
+    if (g_sd->vibdm != 0) {
+        sd_sub2_start_vibrato();
     }
-    if (sptr->mute == 0) {
-        func_8003AEB0();
+
+    if (g_sd->mute == 0) {
+        freq_set();
+
         if (tie == 0) {
-            sptr->last_vol[1] = 0xFFFF;
-            func_8003B1BC();
-            sptr->voice_on = 1;
-            alSynStartVoice(D_8007A230, &D_801C0A68[D_801C09CC], sptr->wavetable);
-        } else if (sptr->env_time != 0) {
-            func_8003B394();
-            if (sptr->env_time != 0) {
-                func_8003AFB0();
+            g_sd->last_volume[1] = 0xFFFF;
+            sd_sub1_env_atk();
+            g_sd->voice_on = 1;
+            alSynStartVoice(&alGlobals->drvr, &g_voices[g_voice_id], g_sd->wavetable);
+        } else if (g_sd->env_time != 0) {
+            sd_sub1_update_env();
+
+            if (g_sd->env_time != 0) {
+                volxset();
             }
         } else {
-            func_8003AFB0();
+            volxset();
         }
     }
 }
 
-void func_8003AC0C(void)
+void keych(void)
 {
     unsigned char ticks;
 
-    if (sptr->swpc != 0) {
-        func_8003C620();
+    if (g_sd->swpc != 0) {
+        sd_sub2_update_sweep();
     }
-    if (sptr->vibdm != 0) {
-        func_8003C108();
+    if (g_sd->vibdm != 0) {
+        sd_sub2_update_vibrato();
     }
-    if (sptr->flags & 2) {
-        func_8003AEB0();
+    if (g_sd->flags & SD_PITCH_CHANGED) {
+        freq_set();
     }
-    if (sptr->ngg != 0 && sptr->ngc == 1) {
-        func_8003B348();
+
+    if (g_sd->ngg != 0 && g_sd->ngc == 1) {
+        key_cut_off();
         return;
     }
-    ticks = sptr->ngo;
+
+    ticks = g_sd->ngo;
     if (ticks != 0) {
-        sptr->ngo = ticks - 1;
-        if (sptr->ngo == 0) {
-            func_8003B304();
+        g_sd->ngo = ticks - 1;
+        if (g_sd->ngo == 0) {
+            keyoff();
             return;
         }
     }
-    if (sptr->env_time != 0) {
-        func_8003B394();
+
+    if (g_sd->env_time != 0) {
+        sd_sub1_update_env();
     }
-    if (sptr->flags & 1) {
-        func_8003AFB0();
+
+    if (g_sd->flags & SD_VOLUME_CHANGED) {
+        volxset();
         return;
     }
-    func_8003AD28();
+
+    sd_sub1_update_fade();
 }
 
-void func_8003AD28(void)
+void sd_sub1_update_fade(void)
 {
     unsigned int id;
     int i;
 
-    if (D_801C09CE != 0) {
-        func_8003AFB0();
+    if (g_sd_volume_step != 0) {
+        volxset();
         return;
     }
-    if (D_801C09D6[0] != 0) {
-        func_8003AFB0();
+
+    if (g_sd_fade_volume[0] != 0) {
+        volxset();
         return;
     }
-    id = sptr->code & 0x7FFF;
-    if (id < 0x100 && (D_801C09D3 != 0 || D_801C09DB != 0)) {
-        func_8003AFB0();
+
+    id = g_sd->code & 0x7FFF;
+    if (id < 0x100 && (g_bgm_fade_volume != 0 || g_bgm_volume_step != 0)) {
+        volxset();
         return;
     }
+
     for (i = 0; i < 4; i++) {
-        if (id == D_801C09E8[i]) {
-            func_8003AFB0();
+        if (id == g_se_fade_codes[i]) {
+            volxset();
             return;
         }
     }
 }
 
-void func_8003AE04(void)
+void note_cntl(void)
 {
-    if (sptr->swpc != 0) {
-        func_8003C6B8();
+    if (g_sd->swpc != 0) {
+        sd_sub2_update_sweep_between_ticks();
     }
-    if (sptr->vibdm != 0) {
-        func_8003C184();
+    if (g_sd->vibdm != 0) {
+        vib_compute();
     }
-    if (sptr->flags & 2) {
-        func_8003AEB0();
+    if (g_sd->flags & SD_PITCH_CHANGED) {
+        freq_set();
     }
-    if (sptr->env_time != 0) {
-        func_8003B394();
+    if (g_sd->env_time != 0) {
+        sd_sub1_update_env();
     }
-    if (sptr->flags & 1) {
-        func_8003AFB0();
+    if (g_sd->flags & SD_VOLUME_CHANGED) {
+        volxset();
     }
 }
 
-void func_8003AEB0(void)
+void freq_set(void)
 {
     int note;
     unsigned short frac;
     float pitch;
 
-    sptr->flags &= 0xFD;
-    note = sptr->swpd + sptr->rdm_data + sptr->vib_data;
+    g_sd->flags &= 0xFD;
+    note = g_sd->swpd + g_sd->rand_offset + g_sd->vibrato_offset;
     if (note < 0) {
         note = 0;
     } else if (note > 0x4800) {
         note = 0x4800;
     }
+
     frac = note & 0xFF;
     note >>= 8;
-    pitch = D_8006E6D0[note + 1] - D_8006E6D0[note];
+    pitch = pitch_table[note + 1] - pitch_table[note];
     pitch = frac * pitch / 256;
-    pitch += D_8006E6D0[note];
-    if (pitch != sptr->pitch) {
-        sptr->pitch = pitch;
-        alSynSetPitch(D_8007A230, D_801C0A68 + D_801C09CC, pitch);
+    pitch += pitch_table[note];
+
+    if (pitch != g_sd->pitch) {
+        g_sd->pitch = pitch;
+        alSynSetPitch(&alGlobals->drvr, g_voices + g_voice_id, pitch);
     }
 }
 
-void func_8003AFB0(void)
+void volxset(void)
 {
     int vol;
     unsigned int id;
     int i;
     unsigned short *slot;
 
-    slot = D_801C09E8;
-    sptr->flags &= 0xFE;
-    vol = sptr->vol + sptr->lp1_vol + sptr->lp2_vol;
-    vol *= sptr->pvod;
+    slot = g_se_fade_codes;
+    g_sd->flags &= 0xFE;
+
+    vol = g_sd->vol + g_sd->lp1_vol + g_sd->lp2_vol;
+    vol *= g_sd->pvod;
     if (vol >= 0x800000) {
         vol = 0x7FFF;
     } else if (vol < 0) {
@@ -408,105 +442,115 @@ void func_8003AFB0(void)
     } else {
         vol >>= 8;
     }
-    vol = (sptr->env_vol * vol) >> 8;
-    if (sptr->vol_scale != 0) {
-        vol = (sptr->vol_scale * vol) >> 8;
+
+    vol = (g_sd->env_volume * vol) >> 8;
+
+    if (g_sd->volume_scale != 0) {
+        vol = (g_sd->volume_scale * vol) >> 8;
     }
-    if (D_801C09D6[0] != 0) {
-        vol = (D_801C09D6[0] * vol) >> 8;
+    if (g_sd_fade_volume[0] != 0) {
+        vol = (g_sd_fade_volume[0] * vol) >> 8;
     }
-    id = sptr->code & 0x7FFF;
+
+    id = g_sd->code & 0x7FFF;
     if (id < 0x100) {
-        if (D_801C09D3 != 0) {
-            vol = (D_801C09D3 * vol) >> 8;
+        if (g_bgm_fade_volume != 0) {
+            vol = (g_bgm_fade_volume * vol) >> 8;
         }
-        if (D_801C09DC[0] != 0) {
-            vol = (D_801C09DC[0] * vol) >> 8;
+        if (g_bgm_volume[0] != 0) {
+            vol = (g_bgm_volume[0] * vol) >> 8;
         }
     }
-    if (D_801C09CF != 0) {
-        vol = (D_801C09CF * vol) >> 8;
+
+    if (g_sd_volume != 0) {
+        vol = (g_sd_volume * vol) >> 8;
     }
+
     for (i = 0; i < 4; i++) {
         if (id == slot[i]) {
-            vol = (D_801C09E0[i] * vol) >> 8;
+            vol = (g_se_fade_volumes[i] * vol) >> 8;
             break;
         }
     }
-    if ((short)sptr->last_vol[0] != vol || sptr->last_vol[1] != sptr->env_time) {
-        sptr->last_vol[0] = vol;
-        sptr->last_vol[1] = sptr->env_time;
-        alSynSetVol(D_8007A230, &D_801C0A68[D_801C09CC], (unsigned short)vol,
-                    sptr->env_time * 5000);
+
+    if ((short)g_sd->last_volume[0] != vol || g_sd->last_volume[1] != g_sd->env_time) {
+        g_sd->last_volume[0] = vol;
+        g_sd->last_volume[1] = g_sd->env_time;
+        alSynSetVol(&alGlobals->drvr, &g_voices[g_voice_id], (unsigned short)vol,
+                    g_sd->env_time * 5000);
     }
 }
 
-void func_8003B1BC(void)
+void sd_sub1_env_atk(void)
 {
-    sptr->env_time = 0;
-    if (sptr->ar != 0) {
-        sptr->env_vol = 0x20;
-        func_8003AFB0();
-        sptr->env_step = 0;
-        sptr->env_vol = 0x100;
-        sptr->env_time = sptr->ar;
-        func_8003AFB0();
+    g_sd->env_time = 0;
+
+    if (g_sd->atk_time != 0) {
+        g_sd->env_volume = 0x20;
+        volxset();
+        g_sd->env_step = SD_ENV_ATTACK;
+        g_sd->env_volume = 0x100;
+        g_sd->env_time = g_sd->atk_time;
+        volxset();
+
         return;
     }
-    sptr->env_vol = 0x100;
-    func_8003AFB0();
-    func_8003B248();
+
+    g_sd->env_volume = 0x100;
+    volxset();
+    sd_sub1_env_decay();
 }
 
-void func_8003B248(void)
+void sd_sub1_env_decay(void)
 {
-    if (sptr->sl != 0) {
-        sptr->env_step = 1;
-        sptr->env_vol -= sptr->sl;
-        sptr->env_time = sptr->dr;
-        func_8003AFB0();
+    if (g_sd->decay_step != 0) {
+        g_sd->env_step = SD_ENV_DECAY;
+        g_sd->env_volume -= g_sd->decay_step;
+        g_sd->env_time = g_sd->decay_time;
+        volxset();
     } else {
-        func_8003B2B4();
+        sd_sub1_env_sustain();
     }
 }
 
-void func_8003B2B4(void)
+void sd_sub1_env_sustain(void)
 {
-    sptr->env_step = 2;
-    if (sptr->sr != 0) {
-        sptr->env_vol = 0;
-        sptr->env_time = sptr->sr;
-        func_8003AFB0();
+    g_sd->env_step = SD_ENV_SUSTAIN;
+
+    if (g_sd->sustain_time != 0) {
+        g_sd->env_volume = 0;
+        g_sd->env_time = g_sd->sustain_time;
+        volxset();
     }
 }
 
-void func_8003B304(void)
+void keyoff(void)
 {
-    sptr->env_step = 3;
-    sptr->env_vol = 0;
-    sptr->env_time = sptr->rr;
-    func_8003AFB0();
+    g_sd->env_step = SD_ENV_RELEASE;
+    g_sd->env_volume = 0;
+    g_sd->env_time = g_sd->release_time;
+    volxset();
 }
 
-void func_8003B348(void)
+void key_cut_off(void)
 {
-    sptr->stop_cnt = 1;
-    sptr->env_step = 3;
-    sptr->env_vol = 0;
-    sptr->env_time = 1;
-    func_8003AFB0();
+    g_sd->stop_count = 1;
+    g_sd->env_step = SD_ENV_RELEASE;
+    g_sd->env_volume = 0;
+    g_sd->env_time = 1;
+    volxset();
 }
 
-void func_8003B394(void)
+void sd_sub1_update_env(void)
 {
-    sptr->env_time--;
-    if (sptr->env_time == 0) {
-        switch (sptr->env_step) {
-            case 0:
-                func_8003B248();
+    g_sd->env_time--;
+    if (g_sd->env_time == 0) {
+        switch (g_sd->env_step) {
+            case SD_ENV_ATTACK:
+                sd_sub1_env_decay();
                 break;
-            case 1:
-                func_8003B2B4();
+            case SD_ENV_DECAY:
+                sd_sub1_env_sustain();
                 break;
         }
     }

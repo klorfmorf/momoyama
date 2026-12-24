@@ -1,0 +1,5 @@
+// Wave 496 (0x1F0)
+g_benkei_tex_1 = 0x08004D40; // type:tex pic:benkei01_Ntex
+g_benkei_tex_2 = 0x08005D40; // type:tex pic:benkei02_Ntex
+g_benkei_tex_3 = 0x08006D40; // type:tex pic:benkei03_Ntex
+g_benkei_tex_4 = 0x08007D40; // type:tex pic:benkei04_Ntex

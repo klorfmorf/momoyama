@@ -1,0 +1,2 @@
+// Wave 306 (0x132)
+g_tree_douchu_7_anim = 0x0800022C; // type:anim

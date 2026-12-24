@@ -1,9 +1,19 @@
-#ifndef SPLINE_H
-#define SPLINE_H
+#ifndef SYS_SPLINE_H
+#define SYS_SPLINE_H
 
 #include "common.h"
-#include "structs.h"
+#include "math_types.h"
 
-void func_800377F4(Vec3f *out, SplinePath *path, float t);
+typedef enum SplineType { SPLINE_LINEAR = 0, SPLINE_CARDINAL = 1 } SplineType;
 
-#endif  // SPLINE_H
+typedef struct SplinePath {
+    /* 0x00 */ unsigned char type;
+    /* 0x02 */ short count;
+    /* 0x04 */ float tension;
+    /* 0x08 */ Vec3f *points;
+} SplinePath;  // size = 0xC
+
+void spline_eval_cardinal(Vec3f *out, Vec3f *points, float tension, float t);
+void spline_get_pos(Vec3f *out, SplinePath *path, float t);
+
+#endif  // SYS_SPLINE_H

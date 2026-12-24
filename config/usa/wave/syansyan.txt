@@ -1,0 +1,4 @@
+// Wave 438 (0x1B6)
+g_syansyan_tex_1 = 0x08000F80; // type:tex pic:syansyan01_Ntex
+g_syansyan_tex_2 = 0x08001F80; // type:tex pic:syansyan02_Ntex
+g_syansyan_tex_3 = 0x08002F80; // type:tex pic:syansyan03_Ntex

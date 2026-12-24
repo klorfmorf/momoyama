@@ -1,0 +1,2 @@
+// Wave 1262 (0x4EE)
+g_staff_8_tex_1 = 0x08000000; // type:tex pic:C4_staff8_01_Otex

@@ -1,0 +1,12 @@
+// Wave 485 (0x1E5)
+g_ryu_tex_1 = 0x08011DB0; // type:tex pic:ryu01_Ntex
+g_ryu_tex_2 = 0x08012DB0; // type:tex pic:ryu02_Ntex
+g_ryu_tex_3 = 0x08013DB0; // type:tex pic:ryu03_Ntex
+g_ryu_tex_4 = 0x08014DB0; // type:tex pic:ryu04_Ntex
+g_ryu_tex_5 = 0x08015DB0; // type:tex pic:ryu05_Ntex
+g_ryu_tex_6 = 0x08016DB0; // type:tex pic:I8_ryu06_Ntex
+g_ryu_tex_7 = 0x08017DB0; // type:tex pic:ryu07_Ntex
+g_ryu_tex_8 = 0x08018DB0; // type:tex pic:ryu08_Ntex
+g_ryu_tex_9 = 0x08019DB0; // type:tex pic:ryu09_Ntex
+g_ryu_tex_10 = 0x0801ADB0; // type:tex pic:ryu10_Ntex
+g_ryu_tex_11 = 0x0801BDB0; // type:tex pic:ryu11_Ntex

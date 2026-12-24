@@ -1,0 +1,4 @@
+// Wave 642 (0x282)
+g_townsfolk_young_woman_tex_1 = 0x080021F0; // type:tex pic:townsfolkyoungwoman01_Ntex
+g_townsfolk_young_woman_tex_2 = 0x080031F0; // type:tex pic:townsfolkyoungwoman02_Ntex
+g_townsfolk_young_woman_tex_3 = 0x080041F0; // type:tex pic:townsfolkyoungwoman03_Ntex

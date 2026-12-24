@@ -1,0 +1,8 @@
+// Wave 1251 (0x4E3)
+g_ending_yama_tex_1 = 0x08005820; // type:tex pic:endingyama01_Otex
+g_ending_yama_tex_2 = 0x08006820; // type:tex pic:endingyama02_Otex
+g_ending_yama_tex_3 = 0x08007820; // type:tex pic:endingyama03_Otex
+g_ending_yama_tex_4 = 0x08008820; // type:tex pic:endingyama04_Otex
+g_ending_yama_tex_5 = 0x08009820; // type:tex pic:endingyama05_Otex
+g_ending_yama_tex_6 = 0x0800A820; // type:tex pic:endingyama06_Otex
+g_ending_yama_tex_7 = 0x0800B820; // type:tex pic:endingyama07_Otex

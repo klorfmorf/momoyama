@@ -8,3 +8,15 @@ g_stage_shop_81_planes = 0x0800BAB0; // type:planes
 g_stage_shop_81_tree = 0x0800D108; // type:tree
 g_stage_shop_82_planes = 0x0800ECA0; // type:planes
 g_stage_shop_82_tree = 0x08010848; // type:tree
+
+g_stage_shop_80_tex_1 = 0x08012360; // type:tex pic:shop80_01_Htex
+g_stage_shop_80_tex_2 = 0x08013360; // type:tex pic:shop80_02_Htex
+g_stage_shop_80_tex_3 = 0x08014360; // type:tex pic:shop80_03_Htex
+g_stage_shop_80_tex_4 = 0x08015360; // type:tex pic:shop80_04_Htex
+g_stage_shop_80_tex_5 = 0x08016360; // type:tex pic:shop80_05_Htex
+g_stage_shop_80_tex_6 = 0x08017360; // type:tex pic:shop80_06_Htex
+g_stage_shop_80_tex_7 = 0x08018360; // type:tex pic:shop80_07_Htex
+g_stage_shop_80_tex_8 = 0x08019360; // type:tex pic:shop80_08_Htex
+g_stage_shop_80_tex_9 = 0x0801A360; // type:tex pic:shop80_09_Htex
+g_stage_shop_80_tex_10 = 0x0801B360; // type:tex pic:shop80_10_Htex
+g_stage_shop_80_tex_11 = 0x0801C360; // type:tex pic:shop80_11_Htex

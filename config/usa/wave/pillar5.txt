@@ -1,0 +1,4 @@
+// Wave 715 (0x2CB)
+g_pillar5_tex_1 = 0x08000EC0; // type:tex pic:pillar5_01_Ntex
+g_pillar5_tex_2 = 0x08001EC0; // type:tex pic:pillar5_02_Ntex
+g_pillar5_tex_3 = 0x08002EC0; // type:tex pic:pillar5_03_Ntex

@@ -1,0 +1,5 @@
+// Wave 456 (0x1C8)
+g_sensha_tex_1 = 0x080039E0; // type:tex pic:sensha01_Ntex
+g_sensha_tex_2 = 0x080049E0; // type:tex pic:sensha02_Ntex
+g_sensha_tex_3 = 0x080059E0; // type:tex pic:sensha03_Ntex
+g_sensha_tex_4 = 0x080069E0; // type:tex pic:sensha04_Ntex

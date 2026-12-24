@@ -1,0 +1,3 @@
+// Wave 700 (0x2BC)
+g_koi_tex_1 = 0x08000CB0; // type:tex pic:C4_koi01_Ntex
+g_koi_tex_2 = 0x080014D0; // type:tex pic:koi02_Ntex

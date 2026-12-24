@@ -1,0 +1,4 @@
+// Wave 695 (0x2B7)
+g_miracle_item_tex_1 = 0x08002230; // type:tex pic:miracleitem01_Ntex
+g_miracle_item_tex_2 = 0x08003230; // type:tex pic:miracleitem02_Ntex
+g_miracle_item_tex_3 = 0x08004230; // type:tex pic:miracleitem03_Ntex

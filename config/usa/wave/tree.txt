@@ -1,0 +1,19 @@
+// Wave 385 (0x181)
+g_tree_sakura_1_dl = 0x09000058; // type:dl
+g_tree_pine_1_dl = 0x09000188; // type:dl
+g_tree_pine_2_dl = 0x09000288; // type:dl
+g_tree_spire_dl = 0x09000388; // type:dl
+g_tree_pine_3_dl = 0x09000488; // type:dl
+g_tree_pine_4_dl = 0x09000588; // type:dl
+g_tree_snowpine_1_dl = 0x09000688; // type:dl
+g_tree_snowpine_2_dl = 0x09000788; // type:dl
+g_tree_bamboo_1_dl = 0x09000888; // type:dl
+g_tree_bamboo_2_dl = 0x09000988; // type:dl
+g_tree_sakura_2_dl = 0x09000A88; // type:dl
+g_tree_pine_5_dl = 0x09000BB8; // type:dl
+g_tree_snowpine_3_dl = 0x09000CC8; // type:dl
+g_tree_tex_sakura = 0x09000D70; // type:tex pic:C4_sakura01_Ttex
+g_tree_tex_pine = 0x09001590; // type:tex pic:pine01_Ttex
+g_tree_tex_spire = 0x09002590; // type:tex pic:spire01_Ttex
+g_tree_tex_snowpine = 0x09003590; // type:tex pic:snowpine01_Ttex
+g_tree_tex_bamboo = 0x09004590; // type:tex pic:bamboo01_Ttex

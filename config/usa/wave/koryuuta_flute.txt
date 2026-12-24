@@ -1,0 +1,2 @@
+// Wave 596 (0x254)
+g_koryuuta_flute_tex_1 = 0x080002E0; // type:tex pic:koryuutaflute01_Ntex

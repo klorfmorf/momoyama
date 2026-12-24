@@ -1,0 +1,4 @@
+// Wave 638 (0x27E)
+g_townsfolk_farmer_tex_1 = 0x08001E00; // type:tex pic:townsfolkfarmer01_Ntex
+g_townsfolk_farmer_tex_2 = 0x08002E00; // type:tex pic:townsfolkfarmer02_Ntex
+g_townsfolk_farmer_tex_3 = 0x08003E00; // type:tex pic:townsfolkfarmer03_Ntex

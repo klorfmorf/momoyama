@@ -1,0 +1,2 @@
+// Wave 468 (0x1D4)
+g_take_hebi_tex_1 = 0x08001810; // type:tex pic:takehebi01_Ntex

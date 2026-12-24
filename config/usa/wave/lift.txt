@@ -1,0 +1,4 @@
+// Wave 501 (0x1F5)
+g_lift_tex_1 = 0x08004820; // type:tex pic:lift01_Ntex
+g_lift_tex_2 = 0x08005820; // type:tex pic:lift02_Ntex
+g_lift_tex_3 = 0x08006820; // type:tex pic:lift03_Ntex

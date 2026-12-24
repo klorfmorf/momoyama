@@ -1,0 +1,8 @@
+// Wave 688 (0x2B0)
+g_shop_basket_tex_1 = 0x08006970; // type:tex pic:shopbasket01_Ntex
+g_shop_basket_tex_2 = 0x08007970; // type:tex pic:shopbasket02_Ntex
+g_shop_basket_tex_3 = 0x08008970; // type:tex pic:shopbasket03_Ntex
+g_shop_basket_tex_4 = 0x08009970; // type:tex pic:shopbasket04_Ntex
+g_shop_basket_tex_5 = 0x0800A970; // type:tex pic:shopbasket05_Ntex
+g_shop_basket_tex_6 = 0x0800B970; // type:tex pic:shopbasket06_Ntex
+g_shop_basket_tex_7 = 0x0800C970; // type:tex pic:shopbasket07_Ntex

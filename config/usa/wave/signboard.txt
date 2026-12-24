@@ -1,0 +1,2 @@
+// Wave 405 (0x195)
+g_signboard_tex_1 = 0x080007E0; // type:tex pic:C4_signboard01_Ntex

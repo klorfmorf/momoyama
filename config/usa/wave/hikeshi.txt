@@ -1,0 +1,3 @@
+// Wave 443 (0x1BB)
+g_hikeshi_tex_1 = 0x08006950; // type:tex pic:hikeshi01_Ntex
+g_hikeshi_tex_2 = 0x08007950; // type:tex pic:hikeshi02_Ntex

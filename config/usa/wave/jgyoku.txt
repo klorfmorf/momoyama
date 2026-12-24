@@ -1,0 +1,3 @@
+// Wave 454 (0x1C6)
+g_jgyoku_tex_1 = 0x080028F0; // type:tex pic:jgyoku01_Ntex
+g_jgyoku_tex_2 = 0x080038F0; // type:tex pic:jgyoku02_Ntex

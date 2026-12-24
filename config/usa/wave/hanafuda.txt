@@ -1,0 +1,3 @@
+// Wave 447 (0x1BF)
+g_hanafuda_tex_1 = 0x080014F0; // type:tex pic:hanafuda01_Ntex
+g_hanafuda_tex_2 = 0x080024F0; // type:tex pic:hanafuda02_Ntex

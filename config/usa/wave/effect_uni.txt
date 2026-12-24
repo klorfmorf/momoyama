@@ -1,0 +1,23 @@
+// Wave 128 (0x80)
+g_effect_uni_tamekira_1 = 0x0900012C; // type:anim
+g_effect_uni_tamekira_2 = 0x0900025C; // type:anim
+g_effect_uni_tamekira_3 = 0x0900037C; // type:anim
+g_effect_uni_unused_anim = 0x090003E0; // type:anim
+g_effect_uni_jyutu_kira_1 = 0x09000544; // type:anim
+g_effect_uni_jyutu_kira_2 = 0x090006A4; // type:anim
+g_effect_uni_jyutu_kira_3 = 0x090008A0; // type:anim
+g_effect_uni_jyutu_kira_4 = 0x090008E4; // type:anim
+g_effect_uni_shadow_dl = 0x09002410; // type:dl
+g_effect_uni_flash_dl = 0x090024F0; // type:dl
+g_effect_uni_koban_puff_dl = 0x090025D0; // type:dl
+g_effect_uni_smoke_dl = 0x090026B0; // type:dl
+g_effect_uni_explosion_dl = 0x09002790; // type:dl
+g_effect_uni_water_crown_dl = 0x09002BD0; // type:dl
+g_effect_uni_tex_glow = 0x09002CF0; // type:tex pic:I8_glow_Utex
+g_effect_uni_tex_weapon_silver = 0x090034F0; // type:tex pic:weapon_silver_Utex
+g_effect_uni_tex_weapon_gold = 0x090044F0; // type:tex pic:weapon_gold_Utex
+g_effect_uni_tex_shadow = 0x090054F0; // type:tex pic:shadow_Utex
+g_effect_uni_tex_smoke = 0x090064F0; // type:tex pic:I8_smoke_Utex
+g_effect_uni_tex_ring = 0x09006CF0; // type:tex pic:I8_ring_Utex
+g_effect_uni_tex_star = 0x090074F0; // type:tex pic:I8_star_Utex
+g_effect_uni_tex_glow_dim = 0x09007CF0; // type:tex pic:I8_glow_dim_Utex

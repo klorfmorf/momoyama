@@ -1,0 +1,24 @@
+// Wave 701 (0x2BD)
+g_st2_door_dl_1 = 0x08000178; // type:dl
+g_st2_door_dl_2 = 0x08000328; // type:dl
+g_st2_door_dl_3 = 0x08000C00; // type:dl
+g_st2_door_dl_4 = 0x08001038; // type:dl
+g_st2_door_dl_5 = 0x080013C8; // type:dl
+g_st2_door_dl_6 = 0x08001788; // type:dl
+g_st2_door_1_planes = 0x08001910; // type:planes
+g_st2_door_1_tree = 0x08001A28; // type:tree
+g_st2_door_2_planes = 0x08001B30; // type:planes
+g_st2_door_2_tree = 0x08002094; // type:tree
+g_st2_door_3_planes = 0x08002530; // type:planes
+g_st2_door_3_tree = 0x08002738; // type:tree
+g_st2_door_4_planes = 0x08002890; // type:planes
+g_st2_door_4_tree = 0x080029A8; // type:tree
+g_st2_door_5_planes = 0x08002AB0; // type:planes
+g_st2_door_5_tree = 0x08003294; // type:tree
+g_st2_door_6_planes = 0x08003A60; // type:planes
+g_st2_door_6_tree = 0x08003CB8; // type:tree
+g_st2_door_tex_1 = 0x08003F60; // type:tex pic:st2door01_Ntex
+g_st2_door_tex_2 = 0x08004F60; // type:tex pic:st2door02_Ntex
+g_st2_door_tex_3 = 0x08005F60; // type:tex pic:st2door03_Ntex
+g_st2_door_tex_4 = 0x08006F60; // type:tex pic:st2door04_Ntex
+g_st2_door_tex_5 = 0x08007F60; // type:tex pic:st2door05_Ntex

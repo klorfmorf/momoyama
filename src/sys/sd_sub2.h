@@ -1,55 +1,73 @@
-#ifndef SD_SUB2_H
-#define SD_SUB2_H
+#ifndef SYS_SD_SUB2_H
+#define SYS_SD_SUB2_H
 
 #include "common.h"
-#include "structs.h"
 
-void func_8003B410(void);
-void func_8003B450(void);
-void func_8003B4EC(void);
-void func_8003B564(void);
-void func_8003B79C(void);
-void func_8003B7E4(void);
-void func_8003B80C(void);
-void func_8003B83C(void);
-void func_8003B89C(void);
-void func_8003B938(void);
-void func_8003B9B8(void);
-void func_8003BA40(void);
-void func_8003BB00(void);
-void func_8003BB70(void);
-void func_8003BCAC(void);
-void func_8003BD68(void);
-void func_8003BE24(void);
-void func_8003BED4(void);
-void func_8003BF08(void);
-void func_8003BF3C(void);
-void func_8003C0AC(void);
-void func_8003C108(void);
-void func_8003C184(void);
-void func_8003C2B4(void);
-void func_8003C328(void);
-void func_8003C3C0(void);
-void func_8003C47C(void);
-void func_8003C540(void);
-void func_8003C620(void);
-void func_8003C6B8(void);
-void func_8003C720(void);
-void func_8003C790(void);
-void func_8003C820(void);
-void func_8003C934(void);
-void func_8003C970(void);
-void func_8003CA30(void);
-void func_8003CA6C(void);
-void func_8003CB2C(void);
-void func_8003CB48(void);
-void func_8003CB64(void);
-void func_8003CB8C(void);
-void func_8003CC18(void);
-void func_8003CCCC(void);
-void func_8003CCFC(void);
-void func_8003CD84(void);
-void func_8003CE2C(void);
-void func_8003CF24(void);
+typedef struct InstParam {
+    /* 0x00 */ signed char transpose;
+    /* 0x01 */ signed char detune;
+    /* 0x02 */ unsigned char attack;
+    /* 0x03 */ unsigned char decay;
+    /* 0x04 */ unsigned char sustain;
+    /* 0x05 */ unsigned char release;
+    /* 0x06 */ unsigned char pan;
+} InstParam;  // size = 0x7
 
-#endif  // SD_SUB2_H
+typedef struct DrumInstParam {
+    /* 0x00 */ unsigned char id;
+    /* 0x01 */ InstParam param;
+} DrumInstParam;  // size = 0x8
+
+void tps_set(void);
+void tpm_set(void);
+void tempo_ch(void);
+void sno_set(void);
+void tone_set(signed char *params);
+void drum_set(void);
+void svl_set(void);
+void svp_set(void);
+void vol_set(void);
+void vom_set(void);
+void vol_compute(void);
+void ads_set(void);
+void srs_set(void);
+void rrs_set(void);
+void echo_param_set(void);
+void pan_set(void);
+void pan_set2(void);
+void pam_set(void);
+void pan_generate(void);
+void trn_set(void);
+void dts_set(void);
+void vib_set(void);
+void sd_sub2_start_vibrato(void);
+void sd_sub2_update_vibrato(void);
+void vib_compute(void);
+void vch_set(void);
+void rdm_set(void);
+void random(void);
+void swp_set(void);
+void swpadset(void);
+void bendch(void);
+void sd_sub2_update_sweep(void);
+void sd_sub2_update_sweep_between_ticks(void);
+void sws_set(void);
+void note_compute(void);
+void por_set(void);
+void por_compute(void);
+void l1s_set(void);
+void l1e_set(void);
+void l2s_set(void);
+void l2e_set(void);
+void l3s_set(void);
+void l3e_set(void);
+void kks_set(void);
+void kke_set(void);
+void eto_set(void);
+void bank_set(void);
+void use_set(void);
+void kyu_set(void);
+void tie_set(void);
+void end_set(void);
+
+#endif  // SYS_SD_SUB2_H

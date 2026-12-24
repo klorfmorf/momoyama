@@ -1,12 +1,21 @@
-#ifndef SD_SUB1_H
-#define SD_SUB1_H
+#ifndef SYS_SD_SUB1_H
+#define SYS_SD_SUB1_H
 
 #include "common.h"
-#include "structs.h"
 
-void func_8003A370(void);
-void func_8003AD28(void);
-void func_8003AFB0(void);
-void func_8003B394(void);
+void SdSeqInt(void);
+void sound_sub(void);
+void data_read(void);
+void keych(void);
+void sd_sub1_update_fade(void);
+void note_cntl(void);
+void freq_set(void);
+void volxset(void);
+void sd_sub1_env_atk(void);
+void sd_sub1_env_decay(void);
+void sd_sub1_env_sustain(void);
+void keyoff(void);
+void key_cut_off(void);
+void sd_sub1_update_env(void);
 
-#endif  // SD_SUB1_H
+#endif  // SYS_SD_SUB1_H
