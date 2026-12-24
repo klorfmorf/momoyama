@@ -63,9 +63,7 @@ def compress(rom: bytes) -> bytearray:
             data = lzkn64.compress(data)
             data += b"\0" * (len(data) % 2)
         contents.append(data)
-    out = rebuild(rom, table, contents, flags)
-    fix_checksum(out)
-    return out
+    return rebuild(rom, table, contents, flags)
 
 
 def main() -> None:
@@ -77,7 +75,9 @@ def main() -> None:
     parser.add_argument("output", type=Path, help="ROM to write")
     args = parser.parse_args()
     action = decompress if args.action == "decompress" else compress
-    args.output.write_bytes(action(args.input.read_bytes()))
+    out = action(args.input.read_bytes())
+    fix_checksum(out)
+    args.output.write_bytes(out)
 
 
 if __name__ == "__main__":

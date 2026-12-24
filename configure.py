@@ -139,12 +139,12 @@ OVERLAYS_STAMP = BUILD / "overlays.ok"
 ELF = BUILD / "mnsg.elf"
 MAP = BUILD / "mnsg.map"
 ROM = BUILD / "mnsg.z64"
-BOOT_ROM = BUILD / "mnsg.boot.z64"
 COMPRESSED_ROM = BUILD / "mnsg.compressed.z64"
 ULTRALIB_ARCHIVE = f"{ULTRALIB}/build/I/libultra_rom/libultra_rom.a"
 LIBULTRA = BUILD / "lib/libultra_rom.a"
 
 WRONG_ROM = "The build needs the US version of the game, in big-endian order (.z64)."
+CHANGED_ROM = "This is normal if you changed the game. You can still run the ROM."
 
 
 def parse_args() -> argparse.Namespace:
@@ -159,7 +159,7 @@ def parse_args() -> argparse.Namespace:
     options.add_argument(
         "--profiler",
         action="store_true",
-        help="Show how busy the CPU and RCP are while you play. The ROM to run is mnsg.boot.z64.",
+        help="Show how busy the CPU and RCP are while you play.",
     )
     options.add_argument(
         "--no-check",
@@ -582,24 +582,29 @@ class Build:
     def write_roms(self) -> None:
         self.ninja.rule(
             "objcopy",
-            f"{self.cross}objcopy -O binary --pad-to=0x{ROM_SIZE:X} --gap-fill=0 $in $out",
+            f"{self.cross}objcopy -O binary --pad-to=0x{ROM_SIZE:X} --gap-fill=0 $in $out"
+            " && $python tools/build/checksum.py $out $out",
             description="OBJCOPY $out",
         )
-        self.ninja.build(str(ROM), "objcopy", str(ELF))
-        self.ninja.rule("checksum", "$python tools/build/checksum.py $in $out", description="CHECKSUM $out")
-        self.ninja.build(str(BOOT_ROM), "checksum", str(ROM), implicit="tools/build/checksum.py")
-        self.ninja.build("boot", "phony", [str(BOOT_ROM), str(OVERLAYS_STAMP)])
+        self.ninja.build(str(ROM), "objcopy", str(ELF), implicit="tools/build/checksum.py")
         self.ninja.rule("compress", "$python -m tools.build.rom compress $in $out", description="COMPRESS $out")
         self.ninja.build(
             str(COMPRESSED_ROM), "compress", str(ROM), implicit=[*python_deps("tools.build.rom"), "config/files.txt"]
         )
         self.ninja.build("compressed", "phony", self.check_rom(COMPRESSED_ROM))
         verified = self.check_rom(ROM)
-        self.ninja.default([str(BOOT_ROM) if self.args.profiler else verified, str(OVERLAYS_STAMP)])
+        self.ninja.default([str(ROM) if self.args.profiler else verified, str(OVERLAYS_STAMP)])
 
     def check_rom(self, rom: Path) -> str:
         stamp = str(rom.with_suffix(".ok"))
-        self.ninja.build(stamp, "sha1check", [str(rom), str(CHECKSUMS)], implicit="tools/build/sha1check.py")
+        self.ninja.build(
+            stamp,
+            "sha1check",
+            [str(rom), str(CHECKSUMS)],
+            implicit="tools/build/sha1check.py",
+            order_only=str(OVERLAYS_STAMP),
+            variables={"flags": f"--hint {shlex.quote(CHANGED_ROM)}"},
+        )
         return stamp
 
 

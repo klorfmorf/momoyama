@@ -59,11 +59,10 @@ sudo pacman -S base-devel
 
 | Command | Description |
 | --- | --- |
-| `uv run ninja` | Build the ROM and verify its SHA-1 checksum. |
+| `uv run ninja` | Build the ROM and verify its SHA-1 checksum. If you changed the game, the check fails, but you can still run `build/usa/mnsg.z64`. |
 | `uv run ninja compressed` | Also compress it to `build/usa/mnsg.compressed.z64`, which is identical to the retail ROM. |
-| `uv run ninja boot` | Write `build/usa/mnsg.boot.z64` with a header checksum that matches its contents. Use it to run a modified ROM. |
 | `uv run ninja build/usa/src/sys/anime.c.o` | Build a single object file. |
-| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. `uv run ninja` and `uv run ninja boot` do it too. |
+| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. `uv run ninja` does it too. |
 | `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools and split files as well). |
 
 The files in `data/` can be edited: scripts, textures, models, animations, music and the objects of the stages. A split keeps those that were changed. To get the original of a file back, delete it and run `uv run ninja`.
