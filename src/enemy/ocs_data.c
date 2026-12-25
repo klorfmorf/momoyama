@@ -5,7 +5,7 @@
 #include "enemy/ocs_data.h"
 #include "enemy/ene_ctrl.h"
 #include "data/files/enums.h"
-#include "data/ocs/ocs.h"
+#include "data/files/ocs.h"
 
 // clang-format off
 

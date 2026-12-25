@@ -17,7 +17,7 @@
 #include "sys/trig.h"
 #include "sys/wave_uty.h"
 #include "data/files/enums.h"
-#include "data/ocs/ocs.h"
+#include "data/files/ocs.h"
 
 // clang-format off
 

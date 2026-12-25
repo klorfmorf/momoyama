@@ -15,7 +15,8 @@ from tools.assets.enemy.compile import compile_objects
 from tools.assets.enemy.grid import CAMERA, Grid, GridItem
 from tools.assets.errors import AssetError, SourceError
 from tools.assets.file_list import File
-from tools.assets.ocs.extract import Symbol, extract_ocs
+from tools.assets.ocs.extract import Symbol, extract_ocs, load_symbols
+from tools.assets.ocs.header import declarations
 from tools.assets.scenario.compile import Compiler
 from tools.assets.scenario.extract import Script
 from tools.assets.scenario.flags import flags
@@ -427,7 +428,7 @@ def test_ocs(monkeypatch: pytest.MonkeyPatch) -> None:
     data += struct.pack(">3hH3hH", 1, -2, 3, 40, 1, 2, 3, 0x8000 + 40)
     data += struct.pack(">4H8x", 0x8100, 20, 0, 0)
     assert extract_ocs("ocs_1", data) == [
-        '#include "data/ocs/ocs.h"',
+        '#include "data/files/ocs.h"',
         "",
         "short g_ocs_program_3[] = {",
         "    EC_ANIM, 0, 5,",
@@ -451,6 +452,47 @@ def test_ocs_unknown_command(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("tools.assets.ocs.extract.load_symbols", lambda: (Symbol("3", 0, "ocs_1", "program"),))
     with pytest.raises(AssetError, match="no command 2"):
         extract_ocs("ocs_1", struct.pack(">8h", 2, 0, 0, 0, 0, 0, 0, 0))
+
+
+def test_ocs_names_are_for_the_original_rom(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("tools.assets.ocs.extract.CONFIG", tmp_path)
+    line = "g_ocs_program_163 = 0x08000000; // file:ocs_new type:program"
+    (tmp_path / "ocs.txt").write_text(f"\n{line}\n", encoding="utf-8")
+    load_symbols.cache_clear()
+    with pytest.raises(SourceError, match=r"ocs\.txt:2: error: ocs_new is no file of the original ROM"):
+        load_symbols()
+
+
+def test_ocs_declarations(source: Source) -> None:
+    path = source(
+        """\
+#include "data/files/ocs.h"
+
+static short helper[] = { EC_END, 1 };
+extern short g_elsewhere[];
+
+short g_ocs_program_163[] = {
+    EC_END, 1,
+};
+
+OCS_W g_villager_steps[2] = {
+    { 0, 0, 0, 40 + OCS_END },
+};
+
+OCS_BUTTON_W g_villager_buttons[]
+    = { { 0, 0 } };
+"""
+    )
+    assert declarations(path) == [
+        "extern short g_ocs_program_163[];",
+        "extern OCS_W g_villager_steps[];",
+        "extern OCS_BUTTON_W g_villager_buttons[];",
+    ]
+
+
+def test_ocs_without_programs(source: Source) -> None:
+    with pytest.raises(AssetError, match="there is no array"):
+        declarations(source("static short program[] = { EC_END, 1 };"))
 
 
 def test_objects_share_definitions(source: Source) -> None:

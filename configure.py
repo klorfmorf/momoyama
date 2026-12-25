@@ -17,6 +17,7 @@ from tools.assets.bgm import tables as bgm_tables
 from tools.assets.build_rules import AssetRules
 from tools.assets.command_line import errors_to_exit
 from tools.assets.generated import recorded_files
+from tools.assets.ocs import header as ocs_header
 from tools.assets.paths import shown
 from tools.assets.scenario import names as scenario_names
 from tools.assets.se import header as se_header
@@ -31,11 +32,14 @@ ROOT = Path(__file__).resolve().parent
 ULTRALIB = "lib/ultralib"
 TEXTURE_SIZES = str(sizes.OUTPUT.relative_to(ROOT))
 SE_HEADER = str(se_header.OUTPUT.relative_to(ROOT))
+OCS_HEADER = str(ocs_header.OUTPUT.relative_to(ROOT))
 BGM_TABLES = [str(path.relative_to(ROOT)) for path in bgm_tables.OUTPUTS]
 SOUND_ROOM = str(sound_room.OUTPUT.relative_to(ROOT))
 ASSET_HEADERS = {
     "data/gfx/": [TEXTURE_SIZES],
+    "data/ocs/": [OCS_HEADER],
     "data/se/": [SE_HEADER],
+    "src/enemy/": [OCS_HEADER],
     "src/sys/": [SE_HEADER, *BGM_TABLES, SOUND_ROOM],
 }
 
@@ -466,6 +470,13 @@ class Build:
             "se_header",
             [src for src in objects.values() if src.startswith("data/se/")],
             implicit=[*python_deps("tools.assets.se.header"), build_rules.SOUND_LIST],
+        )
+        self.ninja.rule("ocs_header", "$python -m tools.assets.ocs.header $in", description="OCS HEADER", restat=True)
+        self.ninja.build(
+            OCS_HEADER,
+            "ocs_header",
+            [src for src in objects.values() if src.startswith("data/ocs/")],
+            implicit=python_deps("tools.assets.ocs.header"),
         )
         self.ninja.rule("bgm_tables", "$python -m tools.assets.bgm.tables $in", description="BGM TABLES", restat=True)
         self.ninja.build(

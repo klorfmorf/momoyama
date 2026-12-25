@@ -2,14 +2,13 @@ import re
 import struct
 from collections.abc import Callable
 from functools import cache
-from itertools import groupby
 from typing import NamedTuple
 
 from tools.assets.buttons import buttons_c
 from tools.assets.errors import AssetError, SourceError
-from tools.assets.generated import header, write_files
 from tools.assets.ocs.commands import COMMANDS, GOTO
-from tools.assets.paths import CONFIG, DATA
+from tools.assets.paths import CONFIG
+from tools.assets.rom_files import rom_files
 from tools.assets.symbol_files import parse_lines
 
 SYMBOL_RE = re.compile(r"g_ocs_([a-z]+)_(\d+) = (0x[0-9A-Fa-f]+); // file:(\w+) type:(\w+)")
@@ -39,6 +38,8 @@ def load_symbols() -> tuple[Symbol, ...]:
         prefix, number, address, file, kind = match.groups()
         if kind not in C_TYPES or prefix != kind:
             raise SourceError(f"the type has to be {', '.join(C_TYPES)}, and in the name", path=path, line=line)
+        if file not in rom_files():
+            raise SourceError(f"{file} is no file of the original ROM, so its C is enough", path=path, line=line)
         symbols.append(Symbol(number, int(address, 16) & ADDRESS_MASK, file, kind))
     return tuple(symbols)
 
@@ -47,7 +48,7 @@ def extract_ocs(file: str, data: bytes) -> list[str]:
     symbols = sorted((symbol for symbol in load_symbols() if symbol.file == file), key=lambda symbol: symbol.address)
     if not symbols or symbols[0].address:
         raise AssetError("the first name has to be at 0x08000000")
-    lines = ['#include "data/ocs/ocs.h"']
+    lines = ['#include "data/files/ocs.h"']
     ends = [*(symbol.address for symbol in symbols[1:]), len(data)]
     for symbol, end in zip(symbols, ends, strict=True):
         align = 4 if end < len(data) else FILE_ALIGN
@@ -101,11 +102,3 @@ def buttons(data: bytes, align: int) -> list[str]:
 
 
 FORMATS: dict[str, Callable[[bytes, int], list[str]]] = {"program": program, "steps": steps, "buttons": buttons}
-
-
-@cache
-def write_header() -> None:
-    lines = ['#include "common.h"', '#include "enemy/ene_ctrl.h"', '#include "enemy/ocs_player.h"']
-    for file, group in groupby(load_symbols(), key=lambda symbol: symbol.file):
-        lines += ["", f"// {file}", *(f"extern {C_TYPES[symbol.kind]} {symbol.name}[];" for symbol in group)]
-    write_files(DATA / "ocs", "ocs/header", {"ocs.h": header("ocs", lines)})
