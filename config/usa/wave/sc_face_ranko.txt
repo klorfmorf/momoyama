@@ -1,2 +1,2 @@
 // Wave 814 (0x32E)
-g_sc_face_ranko_tex_1 = 0x08000000; // type:tex pic:scfaceranko01_Ntex
+g_sc_face_ranko_tex_1 = 0x08000000; // type:tex size:0x800 pic:scfaceranko01_Ntex

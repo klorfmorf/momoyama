@@ -1,0 +1,16 @@
+// Wave 171 (0xAB)
+g_stage_douchu_9_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model.c
+g_stage_douchu_9_vtx_80 = 0x08000080; // type:vtx size:0xA0 source:model.c
+g_stage_douchu_9_vtx_120 = 0x08000120; // type:vtx size:0xA0 source:model.c
+g_stage_douchu_9_vtx_1C0 = 0x080001C0; // type:vtx size:0x40 source:model.c
+g_stage_douchu_9_vtx_200 = 0x08000200; // type:vtx size:0x40 source:model.c
+g_stage_douchu_9_vtx_240 = 0x08000240; // type:vtx size:0x80 source:model.c
+g_stage_douchu_9_vtx_2C0 = 0x080002C0; // type:vtx size:0x80 source:model.c
+g_stage_douchu_9_vtx_340 = 0x08000340; // type:vtx size:0x80 source:model.c
+g_stage_douchu_9_lights_3C0 = 0x080003C0; // type:lights size:0x18 source:model.c
+g_stage_douchu_9_lights_3D8 = 0x080003D8; // type:lights size:0x18 source:model.c
+g_stage_douchu_9_lights_3F0 = 0x080003F0; // type:lights size:0x18 source:model.c
+g_stage_douchu_9_lights_408 = 0x08000408; // type:lights size:0x18 source:model.c
+g_stage_douchu_9_dl = 0x08000420; // type:dl size:0x288 source:model.c
+g_stage_douchu_9_planes = 0x080006B0; // type:planes size:0x578 source:collision.c
+g_stage_douchu_9_tree = 0x08000C28; // type:tree size:0x55E source:collision.c

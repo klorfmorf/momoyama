@@ -8,8 +8,8 @@
 #include "sys/anime.h"
 #include "sys/tsk.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_hud/bomber_hud.h"
+#include "files/enums.h"
+#include "gfx/bomber_hud/bomber_hud.h"
 
 // clang-format off
 

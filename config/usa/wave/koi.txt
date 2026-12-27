@@ -1,3 +1,11 @@
 // Wave 700 (0x2BC)
-g_koi_tex_1 = 0x08000CB0; // type:tex pic:C4_koi01_Ntex
-g_koi_tex_2 = 0x080014D0; // type:tex pic:koi02_Ntex
+g_koi_vtx_0 = 0x08000000; // type:vtx size:0xB0 source:model_0.c
+g_koi_vtx_B0 = 0x080000B0; // type:vtx size:0x80 source:model_0.c
+g_koi_vtx_130 = 0x08000130; // type:vtx size:0xC0 source:model_0.c
+g_koi_vtx_1F0 = 0x080001F0; // type:vtx size:0x120 source:model_0.c
+g_koi_vtx_310 = 0x08000310; // type:vtx size:0xB0 source:model_0.c
+g_koi_dl_3C0 = 0x080003C0; // type:dl size:0x218 source:model_0.c
+g_koi_planes_5E0 = 0x080005E0; // type:planes size:0x3C0 source:collision_5E0.c
+g_koi_tree_9A0 = 0x080009A0; // type:tree size:0x30C source:collision_5E0.c
+g_koi_tex_1 = 0x08000CB0; // type:tex size:0x820 pic:C4_koi01_Ntex
+g_koi_tex_2 = 0x080014D0; // type:tex size:0x1000 pic:koi02_Ntex

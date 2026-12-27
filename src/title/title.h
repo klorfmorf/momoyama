@@ -283,7 +283,7 @@ typedef struct TitleBgWork {
 typedef struct TitleDemoWork {
     /* 0x000 */ int state;
     /* 0x004 */ int timer;
-    /* 0x008 */ Task *actors[4];
+    /* 0x008 */ Task *charas[4];
     /* 0x018 */ Task *prop;
     /* 0x01C */ Task *impact;
     /* 0x020 */ Task *kashiwagi;

@@ -1,3 +1,8 @@
 // Wave 795 (0x31B)
-g_yae_bazooka_tex_1 = 0x080004E0; // type:tex pic:yaebazooka01_Ntex
-g_yae_bazooka_tex_2 = 0x080014E0; // type:tex pic:yaebazooka02_Ntex
+g_yae_bazooka_vtx_0 = 0x08000000; // type:vtx size:0x140 source:model_0.c
+g_yae_bazooka_vtx_140 = 0x08000140; // type:vtx size:0xC0 source:model_0.c
+g_yae_bazooka_vtx_200 = 0x08000200; // type:vtx size:0x140 source:model_0.c
+g_yae_bazooka_lights_340 = 0x08000340; // type:lights size:0x18 source:model_0.c
+g_yae_bazooka_dl_358 = 0x08000358; // type:dl size:0x188 source:model_0.c
+g_yae_bazooka_tex_1 = 0x080004E0; // type:tex size:0x1000 pic:yaebazooka01_Ntex
+g_yae_bazooka_tex_2 = 0x080014E0; // type:tex size:0x1000 pic:yaebazooka02_Ntex

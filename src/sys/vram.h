@@ -20,18 +20,6 @@ typedef struct ColPlane {
     /* 0x10 */ unsigned char type;
 } ColPlane;  // size = 0x14
 
-typedef struct ColTree {
-    /* 0x00 */ unsigned short next_tree;
-    /* 0x02 */ short type;
-    /* 0x04 */ short scale;
-    /* 0x06 */ short box_max_x;
-    /* 0x08 */ short box_max_y;
-    /* 0x0A */ short box_max_z;
-    /* 0x0C */ short box_min_x;
-    /* 0x0E */ short box_min_y;
-    /* 0x10 */ short box_min_z;
-} ColTree;  // size = 0x12
-
 typedef struct ColNode {
     /* 0x00 */ short x;
     /* 0x02 */ short y;
@@ -86,9 +74,9 @@ ColHit vram_cast_stage(float x, float y, float z, float move_x, float move_y, fl
 ColHit vram_cast_stage_ray(float x, float y, float z, float dir_x, float dir_y, float dir_z);
 ColHit vram_cast_stage_vertical(float x, float y, float z, float dir_y);
 unsigned short vram_is_inside(float x, float y, float z);
-unsigned short vram_is_inside_model(float origin_x, float origin_y, float origin_z, float scale,
-                                    void *mesh_planes, void *mesh_nodes);
-unsigned short vram_is_inside_stage(float origin_x, float origin_y, float origin_z);
+unsigned short vram_is_inside_model(float x, float y, float z, float scale, ColPlane *mesh_planes,
+                                    ColNode *mesh_nodes);
+unsigned short vram_is_inside_stage(float x, float y, float z);
 ColHit vram_cast(float x, float y, float z, float move_x, float move_y, float move_z);
 ColHit vram_find_ground(float x, float y, float z);
 ColHit vram_find_ground_within(float x, float y, float z, unsigned short length);

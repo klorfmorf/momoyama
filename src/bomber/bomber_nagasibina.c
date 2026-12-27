@@ -18,8 +18,8 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_enemy3/bomber_enemy3.h"
+#include "files/enums.h"
+#include "gfx/bomber_enemy3/bomber_enemy3.h"
 
 void bomber_nagasibina_init(Task *task, ObjSolid *obj)
 {

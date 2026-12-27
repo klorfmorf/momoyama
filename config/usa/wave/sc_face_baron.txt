@@ -1,2 +1,2 @@
 // Wave 805 (0x325)
-g_sc_face_baron_tex_1 = 0x08000000; // type:tex pic:scfacebaron01_Ntex
+g_sc_face_baron_tex_1 = 0x08000000; // type:tex size:0x800 pic:scfacebaron01_Ntex

@@ -59,6 +59,10 @@ void mempack_move_where_cursor(Task *menu, int choice);
 void mempack_exit(Task *task, ObjSolid *obj);
 void mempack_fade_out(Task *menu, ObjSolid *obj);
 void mempack_start_fade_out(Task *menu, ObjSolid *obj);
+#if defined(JAPAN_0) || defined(JAPAN_1)
+void mempack_wait_not_found(Task *menu, ObjSolid *obj);
+void mempack_disp_not_found(Task *menu, ObjSolid *obj);
+#endif
 void mempack_wait_full(Task *menu, ObjSolid *obj);
 void mempack_disp_full(Task *menu, ObjSolid *obj);
 void mempack_wait_no_pages(Task *menu, ObjSolid *obj);

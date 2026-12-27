@@ -1,0 +1,20 @@
+// Wave 662 (0x296)
+g_shop_restaurant_anim_78_keys = 0x08000000; // type:keys size:0x16 source:anim_78.anim
+g_shop_restaurant_anim_78_joints = 0x08000018; // type:joints size:0x60 source:anim_78.anim
+g_shop_restaurant_anim_78 = 0x08000078; // type:anim size:0xC source:anim_78.anim
+g_shop_restaurant_vtx_90 = 0x08000090; // type:vtx size:0x30 source:model_90.c
+g_shop_restaurant_vtx_C0 = 0x080000C0; // type:vtx size:0xA0 source:model_90.c
+g_shop_restaurant_vtx_160 = 0x08000160; // type:vtx size:0xE0 source:model_90.c
+g_shop_restaurant_vtx_240 = 0x08000240; // type:vtx size:0x70 source:model_90.c
+g_shop_restaurant_vtx_2B0 = 0x080002B0; // type:vtx size:0x70 source:model_90.c
+g_shop_restaurant_vtx_320 = 0x08000320; // type:vtx size:0xF0 source:model_90.c
+g_shop_restaurant_vtx_410 = 0x08000410; // type:vtx size:0x100 source:model_90.c
+g_shop_restaurant_lights_510 = 0x08000510; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_lights_528 = 0x08000528; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_lights_540 = 0x08000540; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_dl_558 = 0x08000558; // type:dl size:0x1B8 source:model_90.c
+g_shop_restaurant_lights_710 = 0x08000710; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_lights_728 = 0x08000728; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_dl_740 = 0x08000740; // type:dl size:0xC8 source:model_90.c
+g_shop_restaurant_lights_808 = 0x08000808; // type:lights size:0x18 source:model_90.c
+g_shop_restaurant_dl_820 = 0x08000820; // type:dl size:0x110 source:model_90.c

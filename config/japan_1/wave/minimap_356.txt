@@ -1,0 +1,2 @@
+// Wave 763 (0x2FB)
+g_minimap_356_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap356_01_Ntex

@@ -1,2 +1,9 @@
 // Wave 474 (0x1DA)
-g_mirror_tex_1 = 0x080003D0; // type:tex pic:mirror01_Ntex
+g_mirror_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_mirror_vtx_80 = 0x08000080; // type:vtx size:0x40 source:model_0.c
+g_mirror_lights_C0 = 0x080000C0; // type:lights size:0x18 source:model_0.c
+g_mirror_lights_D8 = 0x080000D8; // type:lights size:0x18 source:model_0.c
+g_mirror_dl_F0 = 0x080000F0; // type:dl size:0x100 source:model_0.c
+g_mirror_planes_1F0 = 0x080001F0; // type:planes size:0xF0 source:collision_1F0.c
+g_mirror_tree_2E0 = 0x080002E0; // type:tree size:0xE4 source:collision_1F0.c
+g_mirror_tex_1 = 0x080003D0; // type:tex size:0x1000 pic:mirror01_Ntex

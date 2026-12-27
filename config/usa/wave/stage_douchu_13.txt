@@ -1,6 +1,26 @@
 // Wave 175 (0xAF)
-g_stage_douchu_13_dl = 0x08001540; // type:dl
-g_stage_douchu_13_planes = 0x08001BE0; // type:planes
-g_stage_douchu_13_tree = 0x080036D4; // type:tree
+g_stage_douchu_13_vtx_0 = 0x08000000; // type:vtx size:0x90 source:model.c
+g_stage_douchu_13_vtx_90 = 0x08000090; // type:vtx size:0x200 source:model.c
+g_stage_douchu_13_vtx_290 = 0x08000290; // type:vtx size:0x180 source:model.c
+g_stage_douchu_13_vtx_410 = 0x08000410; // type:vtx size:0x200 source:model.c
+g_stage_douchu_13_vtx_610 = 0x08000610; // type:vtx size:0x100 source:model.c
+g_stage_douchu_13_vtx_710 = 0x08000710; // type:vtx size:0x180 source:model.c
+g_stage_douchu_13_vtx_890 = 0x08000890; // type:vtx size:0x140 source:model.c
+g_stage_douchu_13_vtx_9D0 = 0x080009D0; // type:vtx size:0x1F0 source:model.c
+g_stage_douchu_13_vtx_BC0 = 0x08000BC0; // type:vtx size:0x200 source:model.c
+g_stage_douchu_13_vtx_DC0 = 0x08000DC0; // type:vtx size:0x60 source:model.c
+g_stage_douchu_13_vtx_E20 = 0x08000E20; // type:vtx size:0x1F0 source:model.c
+g_stage_douchu_13_vtx_1010 = 0x08001010; // type:vtx size:0x200 source:model.c
+g_stage_douchu_13_vtx_1210 = 0x08001210; // type:vtx size:0x110 source:model.c
+g_stage_douchu_13_vtx_1320 = 0x08001320; // type:vtx size:0x190 source:model.c
+g_stage_douchu_13_lights_14B0 = 0x080014B0; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_lights_14C8 = 0x080014C8; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_lights_14E0 = 0x080014E0; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_lights_14F8 = 0x080014F8; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_lights_1510 = 0x08001510; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_lights_1528 = 0x08001528; // type:lights size:0x18 source:model.c
+g_stage_douchu_13_dl = 0x08001540; // type:dl size:0x698 source:model.c
+g_stage_douchu_13_planes = 0x08001BE0; // type:planes size:0x1AF4 source:collision.c
+g_stage_douchu_13_tree = 0x080036D4; // type:tree size:0x1572 source:collision.c
 
-g_stage_douchu_13_tex_1 = 0x08004C50; // type:tex pic:douchu13_01_Dtex
+g_stage_douchu_13_tex_1 = 0x08004C50; // type:tex size:0x1000 pic:douchu13_01_Dtex

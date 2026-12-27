@@ -1,0 +1,212 @@
+// ocs_0
+g_ocs_program_0 = 0x08000000; // file:ocs_0 type:program size:0xE
+
+// ocs_1
+g_ocs_steps_0 = 0x08000000; // file:ocs_1 type:steps size:0x28
+g_ocs_buttons_0 = 0x08000028; // file:ocs_1 type:buttons size:0x5C
+
+// ocs_2
+g_ocs_steps_2 = 0x08000000; // file:ocs_2 type:steps size:0x30
+g_ocs_buttons_2 = 0x08000030; // file:ocs_2 type:buttons size:0x14
+
+// ocs_3
+g_ocs_program_36 = 0x08000000; // file:ocs_3 type:program size:0x24
+g_ocs_program_37 = 0x08000024; // file:ocs_3 type:program size:0x44
+g_ocs_program_38 = 0x08000068; // file:ocs_3 type:program size:0xE
+
+// ocs_4
+g_ocs_program_39 = 0x08000000; // file:ocs_4 type:program size:0x1C
+g_ocs_program_40 = 0x0800001C; // file:ocs_4 type:program size:0x1C
+g_ocs_program_41 = 0x08000038; // file:ocs_4 type:program size:0x28
+g_ocs_program_42 = 0x08000060; // file:ocs_4 type:program size:0x40
+g_ocs_program_43 = 0x080000A0; // file:ocs_4 type:program size:0x40
+g_ocs_program_44 = 0x080000E0; // file:ocs_4 type:program size:0x4
+
+// ocs_5
+g_ocs_program_45 = 0x08000000; // file:ocs_5 type:program size:0xE
+g_ocs_program_46 = 0x08000010; // file:ocs_5 type:program size:0x44
+g_ocs_program_47 = 0x08000054; // file:ocs_5 type:program size:0x24
+
+// ocs_6
+g_ocs_program_48 = 0x08000000; // file:ocs_6 type:program size:0xE
+g_ocs_program_49 = 0x08000010; // file:ocs_6 type:program size:0x64
+
+// ocs_7
+g_ocs_steps_3 = 0x08000000; // file:ocs_7 type:steps size:0x10
+g_ocs_buttons_3 = 0x08000010; // file:ocs_7 type:buttons size:0x4
+g_ocs_program_50 = 0x08000014; // file:ocs_7 type:program size:0x18
+g_ocs_program_51 = 0x0800002C; // file:ocs_7 type:program size:0xE
+g_ocs_program_52 = 0x0800003C; // file:ocs_7 type:program size:0x14
+g_ocs_program_53 = 0x08000050; // file:ocs_7 type:program size:0x34
+g_ocs_program_54 = 0x08000084; // file:ocs_7 type:program size:0x16
+
+// ocs_8
+g_ocs_program_56 = 0x08000000; // file:ocs_8 type:program size:0xCC
+g_ocs_steps_6 = 0x080000CC; // file:ocs_8 type:steps size:0x10
+g_ocs_buttons_6 = 0x080000DC; // file:ocs_8 type:buttons size:0x10
+g_ocs_steps_7 = 0x080000EC; // file:ocs_8 type:steps size:0x10
+g_ocs_buttons_7 = 0x080000FC; // file:ocs_8 type:buttons size:0x4
+g_ocs_steps_8 = 0x08000100; // file:ocs_8 type:steps size:0x10
+g_ocs_buttons_8 = 0x08000110; // file:ocs_8 type:buttons size:0x4
+g_ocs_steps_9 = 0x08000114; // file:ocs_8 type:steps size:0x10
+g_ocs_buttons_9 = 0x08000124; // file:ocs_8 type:buttons size:0x4
+g_ocs_steps_10 = 0x08000128; // file:ocs_8 type:steps size:0x10
+g_ocs_buttons_10 = 0x08000138; // file:ocs_8 type:buttons size:0x4
+
+// ocs_9
+g_ocs_steps_11 = 0x08000000; // file:ocs_9 type:steps size:0x10
+g_ocs_buttons_11 = 0x08000010; // file:ocs_9 type:buttons size:0x4
+
+// ocs_10
+g_ocs_steps_50 = 0x08000000; // file:ocs_10 type:steps size:0x10
+g_ocs_buttons_50 = 0x08000010; // file:ocs_10 type:buttons size:0xC
+
+// ocs_11
+g_ocs_steps_100 = 0x08000000; // file:ocs_11 type:steps size:0x28
+g_ocs_buttons_100 = 0x08000028; // file:ocs_11 type:buttons size:0x4
+g_ocs_steps_101 = 0x0800002C; // file:ocs_11 type:steps size:0x20
+g_ocs_buttons_101 = 0x0800004C; // file:ocs_11 type:buttons size:0x28
+
+// ocs_12
+g_ocs_program_64 = 0x08000000; // file:ocs_12 type:program size:0x14
+
+// ocs_13
+g_ocs_steps_102 = 0x08000000; // file:ocs_13 type:steps size:0x10
+g_ocs_buttons_102 = 0x08000010; // file:ocs_13 type:buttons size:0x4
+
+// ocs_14
+g_ocs_steps_103 = 0x08000000; // file:ocs_14 type:steps size:0x10
+g_ocs_buttons_103 = 0x08000010; // file:ocs_14 type:buttons size:0x4
+
+// ocs_15
+g_ocs_program_67 = 0x08000000; // file:ocs_15 type:program size:0x4A
+g_ocs_program_68 = 0x0800004C; // file:ocs_15 type:program size:0x4A
+
+// ocs_16
+g_ocs_program_69 = 0x08000000; // file:ocs_16 type:program size:0x16
+g_ocs_program_70 = 0x08000018; // file:ocs_16 type:program size:0x3C
+g_ocs_program_71 = 0x08000054; // file:ocs_16 type:program size:0x16
+g_ocs_program_72 = 0x0800006C; // file:ocs_16 type:program size:0x1E
+g_ocs_program_73 = 0x0800008C; // file:ocs_16 type:program size:0x36
+g_ocs_program_74 = 0x080000C4; // file:ocs_16 type:program size:0x32
+g_ocs_program_75 = 0x080000F8; // file:ocs_16 type:program size:0x1E
+g_ocs_program_76 = 0x08000118; // file:ocs_16 type:program size:0x66
+
+// ocs_17
+g_ocs_program_77 = 0x08000000; // file:ocs_17 type:program size:0x2A
+g_ocs_program_78 = 0x0800002C; // file:ocs_17 type:program size:0x4C
+g_ocs_program_79 = 0x08000078; // file:ocs_17 type:program size:0x74
+g_ocs_program_80 = 0x080000EC; // file:ocs_17 type:program size:0x14
+g_ocs_program_81 = 0x08000100; // file:ocs_17 type:program size:0x12C
+g_ocs_program_82 = 0x0800022C; // file:ocs_17 type:program size:0x56
+g_ocs_program_83 = 0x08000284; // file:ocs_17 type:program size:0x16
+
+// ocs_18
+g_ocs_program_84 = 0x08000000; // file:ocs_18 type:program size:0x16
+g_ocs_program_85 = 0x08000018; // file:ocs_18 type:program size:0x6E
+g_ocs_program_86 = 0x08000088; // file:ocs_18 type:program size:0x2A
+g_ocs_program_87 = 0x080000B4; // file:ocs_18 type:program size:0x1E
+
+// ocs_19
+g_ocs_program_88 = 0x08000000; // file:ocs_19 type:program size:0x2A
+g_ocs_program_89 = 0x0800002C; // file:ocs_19 type:program size:0x14
+
+// ocs_20
+g_ocs_program_90 = 0x08000000; // file:ocs_20 type:program size:0x16
+g_ocs_program_91 = 0x08000018; // file:ocs_20 type:program size:0x42
+g_ocs_program_92 = 0x0800005C; // file:ocs_20 type:program size:0x2A
+g_ocs_program_93 = 0x08000088; // file:ocs_20 type:program size:0x16
+
+// ocs_21
+g_ocs_program_95 = 0x08000000; // file:ocs_21 type:program size:0x2A
+g_ocs_program_96 = 0x0800002C; // file:ocs_21 type:program size:0x16
+g_ocs_program_97 = 0x08000044; // file:ocs_21 type:program size:0x16
+g_ocs_program_98 = 0x0800005C; // file:ocs_21 type:program size:0x16
+g_ocs_program_99 = 0x08000074; // file:ocs_21 type:program size:0x1E
+g_ocs_program_100 = 0x08000094; // file:ocs_21 type:program size:0x16
+g_ocs_program_101 = 0x080000AC; // file:ocs_21 type:program size:0x40
+
+// ocs_22
+g_ocs_program_102 = 0x08000000; // file:ocs_22 type:program size:0x44
+g_ocs_program_103 = 0x08000044; // file:ocs_22 type:program size:0x10
+g_ocs_program_104 = 0x08000054; // file:ocs_22 type:program size:0x10
+g_ocs_program_105 = 0x08000064; // file:ocs_22 type:program size:0x16
+g_ocs_program_106 = 0x0800007C; // file:ocs_22 type:program size:0x10
+g_ocs_program_107 = 0x0800008C; // file:ocs_22 type:program size:0x1C
+g_ocs_program_108 = 0x080000A8; // file:ocs_22 type:program size:0x10
+g_ocs_program_109 = 0x080000B8; // file:ocs_22 type:program size:0x10
+
+// ocs_23
+g_ocs_program_110 = 0x08000000; // file:ocs_23 type:program size:0x5C
+g_ocs_program_111 = 0x0800005C; // file:ocs_23 type:program size:0x14
+g_ocs_program_112 = 0x08000070; // file:ocs_23 type:program size:0x1E
+g_ocs_program_113 = 0x08000090; // file:ocs_23 type:program size:0x2C
+g_ocs_program_114 = 0x080000BC; // file:ocs_23 type:program size:0xCC
+
+// ocs_24
+g_ocs_program_115 = 0x08000000; // file:ocs_24 type:program size:0x16
+
+// ocs_25
+g_ocs_program_116 = 0x08000000; // file:ocs_25 type:program size:0x48
+
+// ocs_26
+g_ocs_program_117 = 0x08000000; // file:ocs_26 type:program size:0x2A
+
+// ocs_27
+g_ocs_program_120 = 0x08000000; // file:ocs_27 type:program size:0x14
+g_ocs_program_121 = 0x08000014; // file:ocs_27 type:program size:0x7C
+g_ocs_program_122 = 0x08000090; // file:ocs_27 type:program size:0x16
+g_ocs_program_123 = 0x080000A8; // file:ocs_27 type:program size:0x2A
+
+// ocs_28
+g_ocs_program_124 = 0x08000000; // file:ocs_28 type:program size:0x16
+g_ocs_program_125 = 0x08000018; // file:ocs_28 type:program size:0x1E
+g_ocs_program_126 = 0x08000038; // file:ocs_28 type:program size:0x16
+g_ocs_program_127 = 0x08000050; // file:ocs_28 type:program size:0x36
+g_ocs_program_128 = 0x08000088; // file:ocs_28 type:program size:0x3C
+g_ocs_program_129 = 0x080000C4; // file:ocs_28 type:program size:0x4C
+
+// ocs_29
+g_ocs_program_130 = 0x08000000; // file:ocs_29 type:program size:0x16
+g_ocs_program_131 = 0x08000018; // file:ocs_29 type:program size:0x2A
+g_ocs_program_132 = 0x08000044; // file:ocs_29 type:program size:0x1E
+g_ocs_program_133 = 0x08000064; // file:ocs_29 type:program size:0x16
+g_ocs_program_134 = 0x0800007C; // file:ocs_29 type:program size:0x50
+g_ocs_program_135 = 0x080000CC; // file:ocs_29 type:program size:0x50
+
+// ocs_30
+g_ocs_program_136 = 0x08000000; // file:ocs_30 type:program size:0x3C
+g_ocs_program_137 = 0x0800003C; // file:ocs_30 type:program size:0x7C
+
+// ocs_31
+g_ocs_program_138 = 0x08000000; // file:ocs_31 type:program size:0x6C
+g_ocs_program_139 = 0x0800006C; // file:ocs_31 type:program size:0x64
+g_ocs_program_140 = 0x080000D0; // file:ocs_31 type:program size:0x2A
+g_ocs_program_141 = 0x080000FC; // file:ocs_31 type:program size:0x1E
+g_ocs_program_142 = 0x0800011C; // file:ocs_31 type:program size:0x48
+
+// ocs_32
+g_ocs_program_143 = 0x08000000; // file:ocs_32 type:program size:0x3C
+g_ocs_program_144 = 0x0800003C; // file:ocs_32 type:program size:0x3C
+g_ocs_program_145 = 0x08000078; // file:ocs_32 type:program size:0x3C
+g_ocs_program_146 = 0x080000B4; // file:ocs_32 type:program size:0x3C
+g_ocs_program_147 = 0x080000F0; // file:ocs_32 type:program size:0x3C
+g_ocs_program_148 = 0x0800012C; // file:ocs_32 type:program size:0x3C
+g_ocs_program_149 = 0x08000168; // file:ocs_32 type:program size:0x16
+g_ocs_program_150 = 0x08000180; // file:ocs_32 type:program size:0x1E
+g_ocs_program_151 = 0x080001A0; // file:ocs_32 type:program size:0x16
+
+// ocs_33
+g_ocs_program_152 = 0x08000000; // file:ocs_33 type:program size:0x2E
+g_ocs_program_153 = 0x08000030; // file:ocs_33 type:program size:0x2A
+g_ocs_program_154 = 0x0800005C; // file:ocs_33 type:program size:0x42
+g_ocs_program_155 = 0x080000A0; // file:ocs_33 type:program size:0x42
+g_ocs_program_156 = 0x080000E4; // file:ocs_33 type:program size:0x16
+g_ocs_program_157 = 0x080000FC; // file:ocs_33 type:program size:0x16
+g_ocs_program_158 = 0x08000114; // file:ocs_33 type:program size:0x42
+
+// ocs_34
+g_ocs_program_159 = 0x08000000; // file:ocs_34 type:program size:0x2C
+g_ocs_program_160 = 0x0800002C; // file:ocs_34 type:program size:0x14
+g_ocs_program_161 = 0x08000040; // file:ocs_34 type:program size:0x2C
+g_ocs_program_162 = 0x0800006C; // file:ocs_34 type:program size:0x72

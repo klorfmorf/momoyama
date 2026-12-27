@@ -21,13 +21,13 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/item_effect/item_effect.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/yae/yae.h"
+#include "files/enums.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/item_effect/item_effect.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/yae/yae.h"
 
 // clang-format off
 
@@ -805,8 +805,13 @@ void atk_effect_charge_sparkle_main(Task *task, ObjSolid *obj)
 
             obj->sy = obj->sz = obj->sx;
             task->PAcount++;
+#ifdef EUROPE
+            if (task->PAcount % 25 == 0) {
+                if (task->PAcount / 25 & 1) {
+#else
             if (task->PAcount % 30 == 0) {
                 if (task->PAcount / 30 & 1) {
+#endif
                     SdSet2(0x24D);
                 } else {
                     SdSet2(0x24E);

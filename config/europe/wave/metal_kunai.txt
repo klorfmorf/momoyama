@@ -1,0 +1,7 @@
+// Wave 820 (0x334)
+g_metal_kunai_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_metal_kunai_vtx_200 = 0x08000200; // type:vtx size:0x1C0 source:model_0.c
+g_metal_kunai_dl_3C0 = 0x080003C0; // type:dl size:0x178 source:model_0.c
+g_metal_kunai_vtx_540 = 0x08000540; // type:vtx size:0x200 source:model_540.c
+g_metal_kunai_vtx_740 = 0x08000740; // type:vtx size:0x1C0 source:model_540.c
+g_metal_kunai_dl_900 = 0x08000900; // type:dl size:0x178 source:model_540.c

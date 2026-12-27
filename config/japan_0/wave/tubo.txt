@@ -1,0 +1,7 @@
+// Wave 418 (0x1A2)
+g_tubo_vtx_0 = 0x08000000; // type:vtx size:0x50 source:model_0.c
+g_tubo_vtx_50 = 0x08000050; // type:vtx size:0x110 source:model_0.c
+g_tubo_lights_160 = 0x08000160; // type:lights size:0x18 source:model_0.c
+g_tubo_dl_178 = 0x08000178; // type:dl size:0x130 source:model_0.c
+g_tubo_planes_2B0 = 0x080002B0; // type:planes size:0xC8 source:collision_2B0.c
+g_tubo_tree_378 = 0x08000378; // type:tree size:0xA8 source:collision_2B0.c

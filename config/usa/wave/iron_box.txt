@@ -1,2 +1,6 @@
 // Wave 509 (0x1FD)
-g_iron_box_tex_1 = 0x08000390; // type:tex pic:ironbox01_Ntex
+g_iron_box_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_iron_box_dl_180 = 0x08000180; // type:dl size:0xC8 source:model_0.c
+g_iron_box_planes_250 = 0x08000250; // type:planes size:0xB4 source:collision_250.c
+g_iron_box_tree_304 = 0x08000304; // type:tree size:0x8A source:collision_250.c
+g_iron_box_tex_1 = 0x08000390; // type:tex size:0x1000 pic:ironbox01_Ntex

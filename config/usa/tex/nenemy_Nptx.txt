@@ -1,2 +1,2 @@
-duni01_Ntex = 0x0;
-duni02_Ntex = 0x640;
+duni01_Ntex = 0x0; // size:0x63E
+duni02_Ntex = 0x640; // size:0x442

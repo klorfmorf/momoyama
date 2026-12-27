@@ -13,8 +13,8 @@
 #include "sys/anime.h"
 #include "sys/sd_main.h"
 #include "sys/sys.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/sasuke_motion/sasuke_motion.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/sasuke_motion/sasuke_motion.h"
 
 // clang-format off
 

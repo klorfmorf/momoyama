@@ -1,2 +1,4 @@
 // Wave 314 (0x13A)
-g_tree_douchu_15_anim = 0x0800007C; // type:anim
+g_tree_douchu_15_anim_keys = 0x08000000; // type:keys size:0x1 source:anim.anim
+g_tree_douchu_15_anim_joints = 0x08000004; // type:joints size:0x78 source:anim.anim
+g_tree_douchu_15_anim = 0x0800007C; // type:anim size:0x1C source:anim.anim

@@ -17,15 +17,25 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 static DemoStart starts[4] = {
+#ifdef EUROPE
+    {   325,         0, -560, -20, -790, 0x049,      750, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
+    {   312,         0, -197, 125, -471, 0x300,     1000, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
+    {     9,         0, -420, 105,  -40, 0x000,     1450, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+#else
     {   325,         0, -560, -20, -790, 0x049,      570, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
     {   312,         0, -197, 125, -471, 0x300,      960, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
+#if defined(JAPAN_0) || defined(JAPAN_1)
+    {     9,         0, -420, 105,  -40, 0x000,     1320, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+#else
     {     9,         0, -420, 105,  -40, 0x000,     1600, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+#endif
+#endif
     {   545,         0,    0,   0,    0, 0x000,     3240, 0,         0                         },
 };
 

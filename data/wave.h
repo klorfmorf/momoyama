@@ -12,9 +12,13 @@
 #define HIT_HEADER(items, frames)       ((items) << 8 | (frames))
 
 // clang-format off
-#define COL_BOX(next, group, range, max_x, max_y, max_z, min_x, min_y, min_z)      \
-    { { next }, { group }, { range } }, { { (max_x) & 0xFFFF }, { max_y }, { max_z } }, \
+#define TEXTURE_BUFFER(buffer, texture) extern unsigned char buffer[];
+
+#define COL_BOX(next, group, range, max_x, max_y, max_z, min_x, min_y, min_z) \
+    { { next }, { group }, { range } }, \
+    { { (max_x) & 0xFFFF }, { max_y }, { max_z } }, \
     { { (min_x) & 0xFFFF }, { min_y }, { min_z } }
+
 #define COL_NODE(plane, back, front) { { plane }, { back }, { front } }
 // clang-format on
 

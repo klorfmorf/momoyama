@@ -7,8 +7,8 @@
 #include "sys/file_queue.h"
 #include "sys/pic.h"
 #include "sys/sys.h"
-#include "data/files/enums.h"
-#include "data/gfx/hud_UNI_TEX/hud_UNI_TEX.h"
+#include "files/enums.h"
+#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
 
 // clang-format off
 

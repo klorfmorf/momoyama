@@ -13,11 +13,14 @@
 
 // <<<<< data >>>>>
 unsigned short g_rom_file_segments[] = {
-#include "data/files/rom_file_segments.inc"
+#define SEGMENT_END(number) SEGMENT_END_ID(__LINE__), number,
+#include "files.h"
+    0, 0x00,
 };
 
 static int vram_table[(LOAD_FILE_MAX - 1) * 2] = {
-#include "data/files/rom_file_ram.inc"
+#define ANY_FILE(name, id) FILE_RAM_START(name), FILE_RAM_END(name),
+#include "files.h"
 };
 
 static int unused = 0;
@@ -25,7 +28,9 @@ static int unused = 0;
 static LoadRomTable rom_table = {
     "Nisitenma-Ichigo",
     {
-#include "data/files/rom_file_rom.inc"
+#define ANY_FILE(name, id) FILE_ROM_START(name),
+#include "files.h"
+        FILE_ROM_START(ENDSIZE),
     },
 };
 

@@ -1,0 +1,12 @@
+// Wave 425 (0x1A9)
+g_bomb_anim_34_keys = 0x08000000; // type:keys size:0x1 source:anim_34.anim
+g_bomb_anim_34_joints = 0x08000004; // type:joints size:0x30 source:anim_34.anim
+g_bomb_anim_34 = 0x08000034; // type:anim size:0xC source:anim_34.anim
+g_bomb_vtx_40 = 0x08000040; // type:vtx size:0x200 source:model_40.c
+g_bomb_vtx_240 = 0x08000240; // type:vtx size:0x40 source:model_40.c
+g_bomb_lights_280 = 0x08000280; // type:lights size:0x18 source:model_40.c
+g_bomb_dl_298 = 0x08000298; // type:dl size:0xF8 source:model_40.c
+g_bomb_lights_390 = 0x08000390; // type:lights size:0x18 source:model_40.c
+g_bomb_dl_3A8 = 0x080003A8; // type:dl size:0xB0 source:model_40.c
+g_bomb_planes_460 = 0x08000460; // type:planes size:0x17C source:collision_460.c
+g_bomb_tree_5DC = 0x080005DC; // type:tree size:0x174 source:collision_460.c

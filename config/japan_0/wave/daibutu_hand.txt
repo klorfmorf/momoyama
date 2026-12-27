@@ -1,0 +1,15 @@
+// Wave 435 (0x1B3)
+g_daibutu_hand_vtx_0 = 0x08000000; // type:vtx size:0x60 source:model_0.c
+g_daibutu_hand_vtx_60 = 0x08000060; // type:vtx size:0x200 source:model_0.c
+g_daibutu_hand_vtx_260 = 0x08000260; // type:vtx size:0x1F0 source:model_0.c
+g_daibutu_hand_vtx_450 = 0x08000450; // type:vtx size:0x1F0 source:model_0.c
+g_daibutu_hand_vtx_640 = 0x08000640; // type:vtx size:0x1F0 source:model_0.c
+g_daibutu_hand_vtx_830 = 0x08000830; // type:vtx size:0x40 source:model_0.c
+g_daibutu_hand_vtx_870 = 0x08000870; // type:vtx size:0x1F0 source:model_0.c
+g_daibutu_hand_vtx_A60 = 0x08000A60; // type:vtx size:0x1F0 source:model_0.c
+g_daibutu_hand_vtx_C50 = 0x08000C50; // type:vtx size:0x1E0 source:model_0.c
+g_daibutu_hand_vtx_E30 = 0x08000E30; // type:vtx size:0x190 source:model_0.c
+g_daibutu_hand_lights_FC0 = 0x08000FC0; // type:lights size:0x18 source:model_0.c
+g_daibutu_hand_dl_FD8 = 0x08000FD8; // type:dl size:0x2C0 source:model_0.c
+g_daibutu_hand_planes_12A0 = 0x080012A0; // type:planes size:0xDC source:collision_12A0.c
+g_daibutu_hand_tree_137C = 0x0800137C; // type:tree size:0xEA source:collision_12A0.c

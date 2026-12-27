@@ -1,0 +1,4 @@
+# The Python tools use a line length of 100, which is shorter than in the rest of the repository
+extend = "../pyproject.toml"
+line-length = 100
+src = [".."]

@@ -21,7 +21,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 void ene_util_file_error(unsigned short kind, unsigned short file_id)
 {

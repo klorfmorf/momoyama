@@ -1,2 +1,8 @@
 // Wave 490 (0x1EA)
-g_turner_tex_1 = 0x08000730; // type:tex pic:taketonbo01_Ntex
+g_turner_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_turner_vtx_180 = 0x08000180; // type:vtx size:0xC0 source:model_0.c
+g_turner_lights_240 = 0x08000240; // type:lights size:0x18 source:model_0.c
+g_turner_dl_258 = 0x08000258; // type:dl size:0x110 source:model_0.c
+g_turner_planes_370 = 0x08000370; // type:planes size:0x230 source:collision_370.c
+g_turner_tree_5A0 = 0x080005A0; // type:tree size:0x186 source:collision_370.c
+g_turner_tex_1 = 0x08000730; // type:tex size:0x1000 pic:taketonbo01_Ntex

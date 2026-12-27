@@ -12,8 +12,8 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bspark/bspark.h"
+#include "files/enums.h"
+#include "gfx/bspark/bspark.h"
 
 // clang-format off
 

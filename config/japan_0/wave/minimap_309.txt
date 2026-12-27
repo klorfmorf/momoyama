@@ -1,0 +1,2 @@
+// Wave 803 (0x323)
+g_minimap_309_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap309_01_Ntex

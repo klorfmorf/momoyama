@@ -1,2 +1,2 @@
 // Wave 341 (0x155)
-g_tatami_uni_tex_1 = 0x09000000; // type:tex pic:tatamiuni01_Ntex
+g_tatami_uni_tex_1 = 0x09000000; // type:tex size:0x1000 pic:tatamiuni01_Ntex

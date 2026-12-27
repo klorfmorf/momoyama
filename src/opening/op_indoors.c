@@ -9,9 +9,9 @@
 #include "sys/okutani.h"
 #include "sys/trig.h"
 #include "sys/tsk.h"
-#include "data/files/enums.h"
-#include "data/gfx/op_danshin_ranko/op_danshin_ranko.h"
-#include "data/gfx/op_lord_princess/op_lord_princess.h"
+#include "files/enums.h"
+#include "gfx/op_danshin_ranko/op_danshin_ranko.h"
+#include "gfx/op_lord_princess/op_lord_princess.h"
 
 void op_indoors_dancin_main(Task *dancin, ObjSolid *obj)
 {

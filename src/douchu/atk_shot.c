@@ -20,12 +20,12 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/vram.h"
-#include "data/files/enums.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/item_effect/item_effect.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/yae/yae.h"
+#include "files/enums.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/item_effect/item_effect.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/yae/yae.h"
 
 // clang-format off
 

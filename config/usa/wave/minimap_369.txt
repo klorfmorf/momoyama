@@ -1,2 +1,2 @@
 // Wave 776 (0x308)
-g_minimap_369_tex_1 = 0x08000000; // type:tex pic:C4_minimap369_01_Ntex
+g_minimap_369_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap369_01_Ntex

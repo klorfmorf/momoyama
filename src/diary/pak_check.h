@@ -7,7 +7,7 @@
 
 #define PAK_CHECK_START         0
 #define PAK_CHECK_NO_CONTROLLER 1
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define PAK_CHECK_MENU      1
 #define PAK_CHECK_POWER_OFF 2
 #define PAK_CHECK_FAILED    3

@@ -42,26 +42,81 @@ sudo pacman -S base-devel
    cd mnsg
    ```
 
-2. Place a copy of your US retail ROM at `config/usa/baserom.z64`.
+2. Place a copy of your retail ROM in its corresponding directory:
 
-3. Configure and build the ROM:
+   | Version | ROM | `--version` |
+   | --- | --- | --- |
+   | USA | `config/usa/baserom.z64` | `usa` (default) |
+   | Europe | `config/europe/baserom.z64` | `europe` |
+   | Japan (Rev 0) | `config/japan_0/baserom.z64` | `japan_0` |
+   | Japan (Rev 1) | `config/japan_1/baserom.z64` | `japan_1` |
+
+3. Extract the game assets from your ROM. This only needs to be done once:
+
+   ```bash
+   uv run extract.py
+   ```
+
+   This generates `data/usa/`, containing everything excluded from the repository (scripts, textures, models, animations, music, and stage objects).
+
+4. Configure and build the game:
 
    ```bash
    uv run configure.py
    uv run ninja
    ```
 
-   This splits the ROM into `asm/`, `bin/` and `data/`, builds `build/usa/mnsg.z64` and compares its SHA-1 checksum. The built ROM has all its files decompressed. If you run `uv run ninja compressed` it will build a ROM identical to the retail release.
+   This builds `build/usa/mnsg.compressed.z64` from the source code and `data/usa/`, producing a ROM identical to the retail version. The build does not require the original ROM.
+
+To build a version other than USA, pass the `--version` flag to both commands (for example, `uv run extract.py --version europe` and `uv run configure.py --version europe`). Its files are placed in directories named after that version instead of `usa`.
 
 ### Commands
 
 | Command | Description |
 | --- | --- |
-| `uv run ninja` | Build the ROM and verify its SHA-1 checksum. If you changed the game, the check fails, but you can still run `build/usa/mnsg.z64`. |
-| `uv run ninja compressed` | Also compress it to `build/usa/mnsg.compressed.z64`, which is identical to the retail ROM. |
-| `uv run ninja overlaycheck` | Only check that no overlay uses something of another one that is not loaded with it. |
-| `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools and split files as well). |
+| `uv run extract.py` | Extract assets into `data/usa/`. Existing modified files are preserved (pass `--force` to delete `data/usa/` first). |
+| `uv run ninja` | Build `build/usa/mnsg.compressed.z64` and verify its SHA-1 checksum. If the game has been modified, a mismatch warning is emitted, though the ROM can still be run. `build/usa/mnsg.z64` is the uncompressed ROM. |
+| `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools as well). |
 
-The files in `data/` can be edited, it contains scripts, textures, models, animations, music and the objects of the stages. Splitting again does not overwrite your changes. To get the original file back, delete it and run `uv run ninja`.
+### Changing the Game
 
-To rename a file of the game everywhere, run `uv run python -m tools.rename_file OLD NEW`.
+Edit the files in `src/` and `data/usa/`, then run `uv run ninja`.
+
+| Task | Action |
+| --- | --- |
+| Add a texture | Place its `.png` in a subdirectory of `data/usa/tex/` and register it in that directory's `textures.h`. |
+| Apply a texture to a model | Add a buffer for the texture to `textures.h` in the model's subdirectory under `data/usa/gfx/`. |
+| Add a model or animation | Place its `.c` or `.anim` file in a subdirectory of `data/usa/gfx/` and add it to that directory's `.ld` file. |
+| Add a `.c` file | Place it in a subdirectory of `src/` and add it to that directory's `files.txt`. |
+| Add a file | Register it in `include/files.h` and place its contents in `data/usa/` or `src/`. |
+| Replace an audio sample | Replace its `.aiff` file in `data/usa/sound/` and delete the accompanying `.table` file. |
+| Add an instrument | Add it to `data/usa/sound/sound.txt` and place its `.aiff` file alongside the other samples in its bank. |
+
+### Tools
+
+Extraction and building are separate processes that share only the assets in `data/usa/` and the utilities in `tools/shared/`.
+
+| Directory | Used by | Purpose |
+| --- | --- | --- |
+| `tools/extract/` | `extract.py` | Converts ROM files into the assets in `data/usa/` |
+| `tools/configure/` | `configure.py` | Reads `spec` and `include/files.h` to generate the linker script |
+| `tools/compile/` | `ninja` | Compiles C source files and assets in `data/usa/` |
+| `tools/link/` | `ninja` | Combines each segment's code before the final link |
+| `tools/shared/` | Both | File formats, ROM compression, and checksums |
+
+### ROM Layout
+
+The `spec` file defines the ROM segments using the `makerom` format from the Nintendo 64 SDK:
+
+```
+beginseg
+    name    "douchu_obj"
+    flags   OBJECT
+    after   "main"
+    include "douchu_obj.o"
+endseg
+```
+
+This places the `douchu_obj` segment in memory immediately after `main`. `douchu_obj.o` is linked from the files listed in `src/douchu/files.txt`.
+
+`configure.py` reads `spec` to generate the linker script `build/usa/mnsg.ld`. It also generates the segment definitions for audio data and most entries in `include/files.h`, which `spec` includes from `build/usa/spec/`. The build fails if the file ordering in `spec` does not match `include/files.h`.

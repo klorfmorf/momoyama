@@ -1,2 +1,2 @@
 // Wave 1253 (0x4E5)
-g_ending_photo_tex_1 = 0x08000000; // type:tex pic:C4_endingphoto01_Otex
+g_ending_photo_tex_1 = 0x08000000; // type:tex size:0x9620 pic:C4_endingphoto01_Otex

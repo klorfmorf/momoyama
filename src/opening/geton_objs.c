@@ -17,25 +17,25 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/butai/butai.h"
-#include "data/gfx/debris/debris.h"
-#include "data/gfx/ebisumaru_demo/ebisumaru_demo.h"
-#include "data/gfx/geton_beam/geton_beam.h"
-#include "data/gfx/geton_machinery/geton_machinery.h"
-#include "data/gfx/goemon_demo/goemon_demo.h"
-#include "data/gfx/goemon_wink/goemon_wink.h"
-#include "data/gfx/haikei_hangar/haikei_hangar.h"
-#include "data/gfx/haikei_sky/haikei_sky.h"
-#include "data/gfx/haikei_sunset/haikei_sunset.h"
-#include "data/gfx/impact/impact.h"
-#include "data/gfx/impact_bust/impact_bust.h"
-#include "data/gfx/sakura/sakura.h"
-#include "data/gfx/sasuke_demo/sasuke_demo.h"
-#include "data/gfx/stage_douchu_6/stage_douchu_6.h"
-#include "data/gfx/stage_siro_156/stage_siro_156.h"
-#include "data/gfx/stage_siro_193/stage_siro_193.h"
-#include "data/gfx/yae_demo/yae_demo.h"
+#include "files/enums.h"
+#include "gfx/butai/butai.h"
+#include "gfx/debris/debris.h"
+#include "gfx/ebisumaru_demo/ebisumaru_demo.h"
+#include "gfx/geton_beam/geton_beam.h"
+#include "gfx/geton_machinery/geton_machinery.h"
+#include "gfx/goemon_demo/goemon_demo.h"
+#include "gfx/goemon_wink/goemon_wink.h"
+#include "gfx/haikei_hangar/haikei_hangar.h"
+#include "gfx/haikei_sky/haikei_sky.h"
+#include "gfx/haikei_sunset/haikei_sunset.h"
+#include "gfx/impact/impact.h"
+#include "gfx/impact_bust/impact_bust.h"
+#include "gfx/sakura/sakura.h"
+#include "gfx/sasuke_demo/sasuke_demo.h"
+#include "gfx/stage_douchu_6/stage_douchu_6.h"
+#include "gfx/stage_siro_156/stage_siro_156.h"
+#include "gfx/stage_siro_193/stage_siro_193.h"
+#include "gfx/yae_demo/yae_demo.h"
 
 // clang-format off
 
@@ -189,7 +189,7 @@ void geton_objs_impact_bust_main(Task *impact, ObjSolid *obj)
         }
     }
 
-    L->eyes->time += L->anim_speed;
+    L->eyes->time += OPENING_SPEED(L->anim_speed);
     last = anime_get_frame_count(L->eyes) - 1.0f;
     if (last < L->eyes->time) {
         if (L->loop == 1) {
@@ -533,7 +533,7 @@ void geton_objs_foot_machinery_main(Task *foot_machinery, ObjSolid *obj)
     L->model->tx = L->x;
     L->model->ty = L->y;
     L->model->tz = L->z;
-    L->model->time += L->anim_speed;
+    L->model->time += OPENING_SPEED(L->anim_speed);
 
     last = anime_get_frame_count(L->model) - 1.0f;
     if (last < L->model->time) {
@@ -737,7 +737,7 @@ void geton_objs_arm_machinery_main(Task *arm_machinery, ObjSolid *obj)
     L->anim_speed = 0.1f;
 
     for (i = 0; i < 5; i++) {
-        L->models[i]->time += L->anim_speed;
+        L->models[i]->time += OPENING_SPEED(L->anim_speed);
         last = anime_get_frame_count(L->models[i]) - 1.0f;
         if (last < L->models[i]->time) {
             if (L->loop == 1) {
@@ -898,7 +898,7 @@ void geton_objs_head_machinery_main(Task *head_machinery, ObjSolid *obj)
 
     L->loop = 1;
     L->anim_speed = 0.75f;
-    L->model->time += L->anim_speed;
+    L->model->time += OPENING_SPEED(L->anim_speed);
 
     last = anime_get_frame_count(L->model) - 1.0f;
     if (last < L->model->time) {
@@ -950,7 +950,7 @@ void geton_objs_body_machinery_main(Task *body_machinery, ObjSolid *obj)
 
     L->loop = 1;
     L->anim_speed = 0.1f;
-    L->model->time += L->anim_speed;
+    L->model->time += OPENING_SPEED(L->anim_speed);
 
     last = anime_get_frame_count(L->model) - 1.0f;
     if (last < L->model->time) {
@@ -1024,7 +1024,7 @@ void geton_objs_impact_main(Task *impact, ObjSolid *obj)
     GetonObjsImpactWork *L = GETON_OBJS_IMPACT_WORK(impact);
     float last;
 
-    L->models[0]->time += L->anim_speed;
+    L->models[0]->time += OPENING_SPEED(L->anim_speed);
     last = anime_get_frame_count(L->models[0]) - 1.0f;
     if (last < L->models[0]->time) {
         if (L->loop == 1) {
@@ -1200,7 +1200,7 @@ void geton_objs_petals_main(Task *petals, ObjSolid *obj)
 
     L->loop = 1;
     L->anim_speed = 0.2f;
-    obj->time += L->anim_speed;
+    obj->time += OPENING_SPEED(L->anim_speed);
 
     end = anime_get_frame_count(obj) - 1.0f;
     if (end < obj->time) {
@@ -1260,7 +1260,7 @@ void geton_objs_pl_main(Task *player, ObjSolid *obj)
     model->sx = model->sy = model->sz = L->scale;
 
     if (model->blend < 0.1) {
-        model->time += L->anim_speed * 2;
+        model->time += OPENING_SPEED(L->anim_speed * 2);
         count = anime_get_frame_count(model);
         last = count - 1.0f;
         if (last < model->time) {

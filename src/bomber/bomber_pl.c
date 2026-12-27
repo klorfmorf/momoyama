@@ -20,8 +20,8 @@
 #include "sys/solid_atari.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"
-#include "data/files/enums.h"
-#include "data/gfx/impact/impact.h"
+#include "files/enums.h"
+#include "gfx/impact/impact.h"
 
 // clang-format off
 

@@ -24,7 +24,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 

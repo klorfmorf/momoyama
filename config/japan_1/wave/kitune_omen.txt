@@ -1,0 +1,9 @@
+// Wave 477 (0x1DD)
+g_kitune_omen_vtx_0 = 0x08000000; // type:vtx size:0x60 source:model_0.c
+g_kitune_omen_vtx_60 = 0x08000060; // type:vtx size:0x90 source:model_0.c
+g_kitune_omen_vtx_F0 = 0x080000F0; // type:vtx size:0x60 source:model_0.c
+g_kitune_omen_vtx_150 = 0x08000150; // type:vtx size:0x80 source:model_0.c
+g_kitune_omen_lights_1D0 = 0x080001D0; // type:lights size:0x18 source:model_0.c
+g_kitune_omen_lights_1E8 = 0x080001E8; // type:lights size:0x18 source:model_0.c
+g_kitune_omen_lights_200 = 0x08000200; // type:lights size:0x18 source:model_0.c
+g_kitune_omen_dl_218 = 0x08000218; // type:dl size:0x1A0 source:model_0.c

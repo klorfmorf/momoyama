@@ -1,0 +1,3 @@
+// Wave 156 (0x9C)
+g_douchu_area_tex_9_1 = 0x09000000; // type:tex size:0x1000 pic:douchu_area9_01_Dtex
+g_douchu_area_tex_9_2 = 0x09001000; // type:tex size:0x1000 pic:douchu_area9_02_Dtex

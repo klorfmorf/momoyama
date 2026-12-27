@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define WINDOW_ENTRY_COUNT 60
 #else
 #define WINDOW_ENTRY_COUNT 120
@@ -51,7 +51,7 @@ typedef struct WindowEntry {
     /* 0x14 */ float scale_x;
     /* 0x18 */ float scale_y;
     /* 0x1C */ float unk_1c;
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     /* 0x20 */ float angle_step;
     /* 0x24 */ float angle;
     /* 0x28 */ short unk_20;
@@ -134,8 +134,8 @@ void window_disable_blink(int id);
 void window_enable_flash(int id);
 void window_disable_flash(int id);
 void window_set_pal(int id, int palette);
-void window_nop(int id, float value);
-void window_set_spin(int id, float value);
+void window_set_char_angle(int id, float angle);
+void window_set_spin(int id, float step);
 void window_enable_spin(int id);
 void window_disable_spin(int id);
 void window_set_char_scale(int id, float scale);
@@ -160,7 +160,7 @@ int window_get_open_mask(void);
 
 extern unsigned char g_char_widths[96];
 extern WindowStyle g_window_styles[12];
-extern unsigned char g_font[2432];
+extern unsigned char g_font[];
 extern unsigned int g_font_pal_white[];
 extern unsigned int g_font_pal_yellow[];
 extern unsigned int g_font_pal_red[];

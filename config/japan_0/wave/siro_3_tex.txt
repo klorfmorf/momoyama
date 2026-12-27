@@ -1,0 +1,21 @@
+// Wave 266 (0x10A)
+g_siro_3_tex_1 = 0x0A000000; // type:tex size:0x820 pic:C4_siro_3_uni01_Ctex
+g_siro_3_tex_2 = 0x0A000820; // type:tex size:0x1000 pic:siro_3_uni02_Ctex
+g_siro_3_tex_3 = 0x0A001820; // type:tex size:0x1000 pic:siro_3_uni03_Ctex
+g_siro_3_tex_4 = 0x0A002820; // type:tex size:0x1000 pic:siro_3_uni04_Ctex
+g_siro_3_tex_5 = 0x0A003820; // type:tex size:0x1000 pic:siro_3_uni05_Ctex
+g_siro_3_tex_6 = 0x0A004820; // type:tex size:0x1000 pic:siro_3_uni06_Ctex
+g_siro_3_tex_7 = 0x0A005820; // type:tex size:0x1000 pic:siro_3_uni07_Ctex
+g_siro_3_tex_8 = 0x0A006820; // type:tex size:0x1000 pic:siro_3_uni08_Ctex
+g_siro_3_tex_9 = 0x0A007820; // type:tex size:0x1000 pic:siro_3_uni09_Ctex
+g_siro_3_tex_10 = 0x0A008820; // type:tex size:0x1000 pic:siro_3_uni10_Ctex
+g_siro_3_tex_11 = 0x0A009820; // type:tex size:0x1000 pic:siro_3_uni11_Ctex
+g_siro_3_tex_12 = 0x0A00A820; // type:tex size:0x1000 pic:siro_3_uni12_Ctex
+g_siro_3_tex_13 = 0x0A00B820; // type:tex size:0x1000 pic:siro_3_uni13_Ctex
+g_siro_3_tex_14 = 0x0A00C820; // type:tex size:0x1000 pic:siro_3_uni14_Ctex
+g_siro_3_tex_15 = 0x0A00D820; // type:tex size:0x1000 pic:siro_3_uni15_Ctex
+g_siro_3_tex_16 = 0x0A00E820; // type:tex size:0x1000 pic:siro_3_uni16_Ctex
+g_siro_3_tex_17 = 0x0A00F820; // type:tex size:0x1000 pic:siro_3_uni17_Ctex
+g_siro_3_tex_18 = 0x0A010820; // type:tex size:0x1000 pic:siro_3_uni18_Ctex
+g_siro_3_tex_19 = 0x0A011820; // type:tex size:0x1000 pic:siro_3_uni19_Ctex
+g_siro_3_tex_20 = 0x0A012820; // type:tex size:0x1000 pic:siro_3_uni20_Ctex

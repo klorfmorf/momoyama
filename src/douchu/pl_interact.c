@@ -13,6 +13,7 @@
 #include "douchu/pl_state.h"
 #include "enemy/ene_main.h"
 #include "enemy/ene_spawn.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/math.h"
 #include "sys/ride_wall.h"
@@ -22,7 +23,7 @@
 #include "sys/vram.h"
 #include "sys/vram_wall.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -477,11 +478,11 @@ int pl_interact_ladder_grab(Task *task, unsigned short id)
         return 0;
     }
 
-    if (id == ACTOR_LADDER) {
+    if (id == OBJECT_hasigo) {
         height = 60.0f;
-    } else if (id == ACTOR_LADDER_MID) {
+    } else if (id == OBJECT_hasigo_middle) {
         height = 120.0f;
-    } else if (id == ACTOR_LADDER_LONG) {
+    } else if (id == OBJECT_hasigo_long) {
         height = 180.0f;
     }
 
@@ -562,11 +563,11 @@ int pl_interact_ladder_grab_top(Task *task, unsigned short kind)
     float height;
 
     if (g_sys_real.pl_controller[task->Pjoypad].btn_pressed & Z_TRIG) {
-        if (kind == ACTOR_LADDER) {
+        if (kind == OBJECT_hasigo) {
             height = 60.0f;
-        } else if (kind == ACTOR_LADDER_MID) {
+        } else if (kind == OBJECT_hasigo_middle) {
             height = 120.0f;
-        } else if (kind == ACTOR_LADDER_LONG) {
+        } else if (kind == OBJECT_hasigo_long) {
             height = 180.0f;
         }
 
@@ -688,7 +689,7 @@ void pl_interact_ladder_place(Task *player, Task *target, float z, float x)
         player->Pvel_z = 0.0f;
         player->Pmove_accel = 1.0f;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
         player->Pcontrol->charge_frames = 0;
 #endif
 
@@ -735,7 +736,7 @@ void pl_interact_ladder_place_copy(Task *player, Task *target, float z, float x)
         player->Pvel_z = 0.0f;
         player->Pmove_accel = 1.0f;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
         player->Pcontrol->charge_frames = 0;
 #endif
 
@@ -753,7 +754,7 @@ void pl_interact_ladder_restore_pos(Task *task)
     model->ty = dst->y = src->y;
     model->tz = dst->z = src->z;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     task->Pcontrol->charge_frames = 0;
 #endif
 
@@ -813,7 +814,7 @@ void pl_interact_ladder_climb_off(Task *task)
 
 void pl_interact_ladder_step(Task *task, int mode)
 {
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     PlCtrl *control = task->Pcontrol;
 
     control->forced_move = 1;
@@ -884,11 +885,11 @@ int pl_interact_ladder_read_input(Task *task)
     }
 
     if (g_sys_real.pl_controller[task->Pjoypad].stick_raw_y > 0) {
-        if (kind == ACTOR_LADDER) {
+        if (kind == OBJECT_hasigo) {
             height = 60.0f;
-        } else if (kind == ACTOR_LADDER_MID) {
+        } else if (kind == OBJECT_hasigo_middle) {
             height = 120.0f;
-        } else if (kind == ACTOR_LADDER_LONG) {
+        } else if (kind == OBJECT_hasigo_long) {
             height = 180.0f;
         }
 
@@ -966,7 +967,7 @@ void pl_interact_slide_enter(Task *task)
 {
     task->Pcontrol->up_mode = PL_UP_GROUND;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     task->Pcontrol->charge_frames = 0;
     task->Pcontrol->charge_level = 0;
 #endif
@@ -1371,7 +1372,7 @@ int pl_interact_check_drum(Task *task)
     Task *floor_task = task->Pcontrol->floor_task;
     unsigned short kind = (floor_task != NULL) ? floor_task->Etype : 0;
 
-    if (kind == ACTOR_DRUM) {
+    if (kind == OBJECT_drum) {
         PRINTF((">> taiko jump\n"));
         SdSet2(0x260);
         pl_input_high_jump_start(task);
@@ -1417,7 +1418,7 @@ int hang_space(float x, float y, float z)
     }
 
     ray = vram_wall_check(x, y + 6.0f, y + 18.5f, z, 7.0f);
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     if (ray.result == COL_HIT) {
         return ray.result == 0;
     }

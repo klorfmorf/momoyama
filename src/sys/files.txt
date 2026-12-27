@@ -1,0 +1,79 @@
+main.o
+is_debug.o
+rom_file.o
+game_step.o
+trig.o
+sys.o
+string.o
+joypad.o
+decode.o
+file_queue.o
+scenario_flags.o
+unused_data_1.o
+unused_data_2.o
+demo.o
+profiler.o
+string_font.o
+gfx_stack.o
+sched.o
+pal.o
+sprite.o
+obj.o
+obj_sort.o
+stage.o
+save.o
+window.o
+window_effect.o
+okutani.o
+sd_location.o
+yamamoto.o
+dracam.o
+wave_uty.o
+amem.o
+bit_reader.o
+pic.o
+atan2.o
+unused_data_3.o
+anime.o
+math.o
+play.o
+stage_select.o
+gbg.o
+pak.o
+flag.o
+ripple.o
+vram.o
+xvram.o
+vram_wall.o
+ride_wall.o
+ride.o
+water.o
+solid_atari.o
+tsk.o
+obj_alloc.o
+fade.o
+warp.o
+spline.o
+vpak.o
+gfx_data.o
+
+/* libultra functions called only by the overlays */
+-u guPosition
+-u guLookAt
+-u guLookAtReflect
+-u osContStartQuery
+-u osPfsInit
+#ifndef USA_0
+/* Unused, but present in the ROM */
+-u osPfsReSizeFile
+#endif
+
+audiomgr.o
+sd_main.o
+sd_sub1.o
+sd_sub2.o
+bgm_tbl.o
+se/se_tbl_1.o
+se/se_tbl_2.o
+se/se_tbl_3.o
+scenario.o

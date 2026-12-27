@@ -48,7 +48,11 @@ void amCreateAudioMgr(ALSynConfig *c, int priority, amConfig *amc)
     for (i = 16; i != 0; i--) {
     }
 
+#ifdef EUROPE
+    fsize = (float)amc->framesPerField * c->outputRate / 50.0f;
+#else
     fsize = (float)amc->framesPerField * c->outputRate / 60.0f;
+#endif
     frameSize = (int)fsize;
     if (frameSize < fsize) {
         frameSize++;

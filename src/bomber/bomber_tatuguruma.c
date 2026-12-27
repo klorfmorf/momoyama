@@ -22,8 +22,8 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_enemy/bomber_enemy.h"
+#include "files/enums.h"
+#include "gfx/bomber_enemy/bomber_enemy.h"
 
 // clang-format off
 

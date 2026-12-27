@@ -5,6 +5,7 @@
 #include "opening/op_chr.h"
 #include "math_types.h"
 #include "douchu/pl_init.h"
+#include "opening/opening.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/okutani.h"
@@ -13,15 +14,15 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/dango_plate/dango_plate.h"
-#include "data/gfx/op_ebisumaru/op_ebisumaru.h"
-#include "data/gfx/tombi/tombi.h"
-#include "data/gfx/townsfolk_blue_man/townsfolk_blue_man.h"
-#include "data/gfx/townsfolk_boy/townsfolk_boy.h"
-#include "data/gfx/townsfolk_brown_man/townsfolk_brown_man.h"
-#include "data/gfx/townsfolk_old_man/townsfolk_old_man.h"
-#include "data/gfx/townsfolk_red_woman/townsfolk_red_woman.h"
+#include "files/enums.h"
+#include "gfx/dango_plate/dango_plate.h"
+#include "gfx/op_ebisumaru/op_ebisumaru.h"
+#include "gfx/tombi/tombi.h"
+#include "gfx/townsfolk_blue_man/townsfolk_blue_man.h"
+#include "gfx/townsfolk_boy/townsfolk_boy.h"
+#include "gfx/townsfolk_brown_man/townsfolk_brown_man.h"
+#include "gfx/townsfolk_old_man/townsfolk_old_man.h"
+#include "gfx/townsfolk_red_woman/townsfolk_red_woman.h"
 
 // clang-format off
 
@@ -638,7 +639,12 @@ void op_chr_tombi_main(Task *tombi, ObjSolid *obj)
 {
     OpChrTombiWork *L = OP_CHR_TOMBI_WORK(tombi);
 
+#ifdef EUROPE
+    L->angle_sum += OPENING_SPEED(4);
+    L->angle = L->angle_sum;
+#else
     L->angle += 4;
+#endif
     L->angle &= ANGLE_MASK;
     L->model->ry = -L->angle & ANGLE_MASK;
     L->model->tx = trig_cos(L->angle) * L->radius + L->center_x;
@@ -647,7 +653,7 @@ void op_chr_tombi_main(Task *tombi, ObjSolid *obj)
 
     switch (L->state) {
         case 0:
-            L->model->time += 0.5;
+            L->model->time += OPENING_SPEED(0.5);
 
             if (anime_get_frame_count(L->model) - 1.0f < L->model->time) {
                 L->model->time = 0.0f;
@@ -661,7 +667,7 @@ void op_chr_tombi_main(Task *tombi, ObjSolid *obj)
             break;
 
         case 1:
-            L->model->time += 0.5;
+            L->model->time += OPENING_SPEED(0.5);
 
             if (anime_get_frame_count(L->model) - 1.0f < L->model->time) {
                 L->model->time = 19.0f;
@@ -697,6 +703,9 @@ Task *op_chr_tombi_create(Task *task, float x, float y, float z)
     L->center_z = z;
     L->angle = 0x20;
     L->radius = 80.0f;
+#ifdef EUROPE
+    L->angle_sum = L->angle;
+#endif
 
     return tombi;
 }

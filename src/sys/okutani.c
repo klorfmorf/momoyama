@@ -12,8 +12,8 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/kirakira/kirakira.h"
+#include "files/enums.h"
+#include "gfx/kirakira/kirakira.h"
 
 // clang-format off
 

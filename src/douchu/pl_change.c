@@ -19,8 +19,8 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/goemon/goemon.h"
+#include "files/enums.h"
+#include "gfx/goemon/goemon.h"
 
 // clang-format off
 
@@ -92,7 +92,7 @@ int pl_change_load_act_data(Task *task, unsigned char act)
     start = rom_file_get_start(files[character]);
 
     // clang-format off
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     if (action->data_end == 0) { end = rom_file_get_end(files[character]); size = end - rom_file_get_start(files[character]) + 0x07000000; } else { size = length; }
 #else
     if (action->data_end == 0) { end = rom_file_get_end(files[character]); size = end - rom_file_get_start(files[character]) - action->data_start + 0x07000000; } else { size = length; }
@@ -325,7 +325,7 @@ int pl_change_read_c_btns(Task *task)
 
 int pl_change_can_use_magic(Task *task)
 {
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     if (g_cam_task->Cjoy_cam_on != 0) {
         return 0;
     }
@@ -342,7 +342,12 @@ int pl_change_can_use_magic(Task *task)
                    task->Pstate == PL_STATE_SWIM_IDLE && task->hit_by == NULL;
 
         case CHR_EBI:
+#ifdef EUROPE
+            PRINTF(("======== CmenuNo_joy=[%d]Ckeepz_switch=[%d]\n", g_cam_task->Cjoy_cam_on,
+                    g_cam_task->Cjoy_cam_on));
+#else
             PRINTF(("jyutu_time[%x]\n", task->Pcontrol->jyutu_time));
+#endif
 
             if (g_save.has_ability[task->Pcharacter] != 0 && task->Pcontrol->jyutu_time == 0
                 && task->Pstate == PL_STATE_SWIM_IDLE && task->hit_by == NULL) {
@@ -433,7 +438,7 @@ int pl_change_switch_next_wpn(Task *task)
             return 0;
 
         case WPN_MAIN:
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif
@@ -450,7 +455,7 @@ int pl_change_switch_next_wpn(Task *task)
             break;
 
         case WPN_SUB_1:
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif
@@ -464,7 +469,7 @@ int pl_change_switch_next_wpn(Task *task)
             return 3;
 
         case WPN_SUB_2:
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif

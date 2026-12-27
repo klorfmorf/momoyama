@@ -1,0 +1,11 @@
+// Wave 788 (0x314)
+g_uso_asiba_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_200 = 0x08000200; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_400 = 0x08000400; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_600 = 0x08000600; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_800 = 0x08000800; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_A00 = 0x08000A00; // type:vtx size:0x200 source:model_0.c
+g_uso_asiba_vtx_C00 = 0x08000C00; // type:vtx size:0xC0 source:model_0.c
+g_uso_asiba_lights_CC0 = 0x08000CC0; // type:lights size:0x18 source:model_0.c
+g_uso_asiba_dl_CD8 = 0x08000CD8; // type:dl size:0x268 source:model_0.c
+g_uso_asiba_tex_1 = 0x08000F40; // type:tex size:0x1000 pic:usoasiba01_Ntex

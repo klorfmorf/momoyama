@@ -4,7 +4,7 @@
 
 #include "pause/status.h"
 #include "math_types.h"
-#include "actor/fish.h"
+#include "enemy_tlb/fish.h"
 #include "bomber/bomber.h"
 #include "sys/amem.h"
 #include "sys/anime.h"
@@ -16,32 +16,32 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/hud_UNI_TEX/hud_UNI_TEX.h"
-#include "data/gfx/pause_uni/pause_uni.h"
-#include "data/gfx/status/status.h"
+#include "files/enums.h"
+#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
+#include "gfx/pause_uni/pause_uni.h"
+#include "gfx/status/status.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 static unsigned short files[6] = { FILE_STATUS, FILE_HUD_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short goe_magic[] = { 0x0F, 0x3C, 0x19, 0x3F, 0x15, 0x1C, 0x15, 0x27, 0x1F, 0 };
 
 static unsigned short ebi_magic[] = { 0x02, 0x1E, 0x50, 0x61, 0xA0, 0x6A, 0x8B, 0 };
 
-static unsigned short sas_magic[] = { 0x23, 0x3B, 0x41, 0x3F, 0x2A, 0x3B, 0x43, 0 };
+static unsigned short yae_magic[] = { 0x23, 0x3B, 0x41, 0x3F, 0x2A, 0x3B, 0x43, 0 };
 
-static unsigned short yae_magic[] = { 0x03, 0x03, 0x28, 0x17, 0x10, 0 };
+static unsigned short sas_magic[] = { 0x03, 0x03, 0x28, 0x17, 0x10, 0 };
 #else
 static unsigned char goe_magic[] = { 3, 3, 3, 3, 3, 3, 3, 3, 3, 0 };
 
 static unsigned char ebi_magic[] = { 2, 3, 3, 3, 3, 3, 3, 0 };
 
-static unsigned char sas_magic[] = { 3, 3, 3, 3, 3, 3, 3, 0 };
+static unsigned char yae_magic[] = { 3, 3, 3, 3, 3, 3, 3, 0 };
 
-static unsigned char yae_magic[] = { 3, 3, 3, 3, 3, 0 };
+static unsigned char sas_magic[] = { 3, 3, 3, 3, 3, 0 };
 #endif
 
 // <<<<< bss >>>>>
@@ -760,7 +760,7 @@ void status_main(Task *status, ObjSolid *obj)
 
     L->text_obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_pal(gfx, 0);
     gfx = yamamoto_begin_text(gfx);
 
@@ -784,10 +784,10 @@ void status_main(Task *status, ObjSolid *obj)
     yamamoto_set_font_size(14, 8, 0, 4);
     mark_x = x + 41;
     mark_y = y + 66;
-    gfx = yamamoto_draw_text(gfx, mark_x, mark_y, (unsigned char *)0x110);
-    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y, (unsigned char *)0x110);
-    gfx = yamamoto_draw_text(gfx, mark_x, mark_y + 96, (unsigned char *)0x110);
-    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y + 96, (unsigned char *)0x110);
+    gfx = yamamoto_draw_char(gfx, mark_x, mark_y, 0x110);
+    gfx = yamamoto_draw_char(gfx, mark_x + 96, mark_y, 0x110);
+    gfx = yamamoto_draw_char(gfx, mark_x, mark_y + 96, 0x110);
+    gfx = yamamoto_draw_char(gfx, mark_x + 96, mark_y + 96, 0x110);
 #else
     gfx = yamamoto_set_font_pal(gfx, 0);
     gfx = yamamoto_begin_text(gfx);
@@ -919,7 +919,7 @@ Task *status_create(Task *task)
         return NULL;
     }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->gfx = amem_alloc(g_sys->memory_blocks, 4000);
 #else
     L->gfx = amem_alloc(g_sys->memory_blocks, 9600);

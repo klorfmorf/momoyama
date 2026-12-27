@@ -1,0 +1,11 @@
+// Wave 593 (0x251)
+g_st5_bomb_door_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_st5_bomb_door_vtx_40 = 0x08000040; // type:vtx size:0x200 source:model_0.c
+g_st5_bomb_door_vtx_240 = 0x08000240; // type:vtx size:0x180 source:model_0.c
+g_st5_bomb_door_lights_3C0 = 0x080003C0; // type:lights size:0x18 source:model_0.c
+g_st5_bomb_door_lights_3D8 = 0x080003D8; // type:lights size:0x18 source:model_0.c
+g_st5_bomb_door_dl_3F0 = 0x080003F0; // type:dl size:0x158 source:model_0.c
+g_st5_bomb_door_planes_550 = 0x08000550; // type:planes size:0xDC source:collision_550.c
+g_st5_bomb_door_tree_62C = 0x0800062C; // type:tree size:0xEA source:collision_550.c
+g_st5_bomb_door_planes_720 = 0x08000720; // type:planes size:0xDC source:collision_720.c
+g_st5_bomb_door_tree_7FC = 0x080007FC; // type:tree size:0xEA source:collision_720.c

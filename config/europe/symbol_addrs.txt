@@ -1,0 +1,44 @@
+// The microcode
+rspbootTextStart = 0x800530C0; // size:0xD0
+gspF3DEX_fifoTextStart = 0x80053190; // size:0x1430
+aspMainTextStart = 0x800545C0; // size:0xE20
+gspF3DEX_fifoDataStart = 0x8007E260; // size:0x800
+aspMainDataStart = 0x8007EA60; // size:0x2C0
+
+// The tables of the sound
+bank_rom_starts = 0x8006ED30;
+bgm_rom_starts = 0x8006EDC8;
+g_bgm_tbl_group_counts = 0x8006FC20;
+se_tbl_1 = 0x8006FDC0; // size:0x4180
+se_tbl_2 = 0x80073F40; // size:0x1B30
+se_tbl_3 = 0x80075A70; // size:0x11C0
+
+// What the scenarios use
+save_prepare = 0x8000B7E8; // type:func
+sc_wave_call = 0x8003F2AC; // type:func
+sc_wave_return = 0x8003F344; // type:func
+sc_wait = 0x8003F4D0; // type:func
+sc_chr_get_1p = 0x8003F604; // type:func
+sc_sd_play = 0x8003F678; // type:func
+sc_sd_stop = 0x8003F6D0; // type:func
+g_scenario_flags_inn_room = 0x8005BCB4;
+g_scenario_face_id = 0x8007829C;
+g_scenario_file_ids = 0x80078330;
+g_sys_real = 0x8008D9C0;
+g_stats = 0x8015D2D8;
+g_save = 0x8015D308;
+g_pak_header = 0x8015D918;
+g_scenario_status = 0x8015DAE4;
+g_scenario_arg_1 = 0x801C8440;
+g_scenario_result = 0x801C8450;
+g_scenario_window_id = 0x801C8454;
+g_scenario_window_x = 0x801C8458;
+g_scenario_window_y = 0x801C845C;
+g_scenario_window_style = 0x801C8468;
+g_scenario_no_cancel = 0x801C8470;
+g_scenario_char_wait = 0x801C8498;
+g_scenario_chars_per_frame = 0x801C84D8;
+sc_pak_save = 0x80215A68; // type:func
+sc_money_add = 0x80222D34; // type:func
+ene_talk_sc_money_get = 0x80222D94; // type:func
+ene_talk_sc_health_add = 0x80222EC8; // type:func

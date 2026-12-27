@@ -1,2 +1,2 @@
 // Wave 1208 (0x4B8)
-g_haikei_congratulations_tex_1 = 0x08000000; // type:tex pic:haikeicongratulations01_Btex
+g_haikei_congratulations_tex_1 = 0x08000000; // type:tex size:0x25800 pic:haikeicongratulations01_Btex

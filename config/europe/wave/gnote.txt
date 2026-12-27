@@ -1,0 +1,4 @@
+// Wave 1230 (0x4CE)
+g_gnote_tex_1 = 0x08000000; // type:tex size:0x12C00 pic:gnote01_Atex
+g_gnote_tex_2 = 0x08012C00; // type:tex size:0x12C00 pic:gnote02_Atex
+g_gnote_tex_3 = 0x08025800; // type:tex size:0x17700 pic:gnote03_Atex

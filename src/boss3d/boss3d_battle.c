@@ -35,11 +35,11 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/boss3d_uni/boss3d_uni.h"
-#include "data/gfx/impact_bust/impact_bust.h"
-#include "data/gfx/stage_road/stage_road.h"
-#include "data/gfx/stage_sea/stage_sea.h"
+#include "files/enums.h"
+#include "gfx/boss3d_uni/boss3d_uni.h"
+#include "gfx/impact_bust/impact_bust.h"
+#include "gfx/stage_road/stage_road.h"
+#include "gfx/stage_sea/stage_sea.h"
 
 // clang-format off
 
@@ -2436,7 +2436,7 @@ void boss3d_battle_win_demo_1(Task *task, ObjSolid *obj)
         if (task->BStimer == -200) {
             SdSet2(0x13);
 
-#ifdef JAPAN_0
+#ifndef USA_0
             boss3d_util_logo_create(task, 0.1f, 7, 0.0f, 80.0f, 0.0f, 14.0f, -4.0f);
 #else
             boss3d_util_logo_create(task, 0.1f, 7, 0.0f, 80.0f, 0.0f, 10.0f, -4.0f);

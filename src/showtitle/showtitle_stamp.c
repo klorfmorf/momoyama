@@ -31,7 +31,10 @@ static Gfx dl[] = {
     gsSPEndDisplayList(),
 };
 
-#include "showtitle/showtitle_stamp_tex.inc.c"
+static unsigned char stamp_tex[] = {
+#include "tex/showtitle_obj/I4_showtitle_stamp.inc.c"
+};
+
 #include "showtitle/showtitle_stamp_pal.inc.c"
 // clang-format on
 

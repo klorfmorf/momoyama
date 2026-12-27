@@ -7,7 +7,7 @@
 #include "sys/anime.h"
 #include "sys/yamamoto.h"
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define DIARY_LOCAL_DL_LENGTH 2448
 #else
 #define DIARY_LOCAL_DL_LENGTH 4000

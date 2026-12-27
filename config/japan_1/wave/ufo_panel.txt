@@ -1,0 +1,18 @@
+// Wave 493 (0x1ED)
+g_ufo_panel_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_ufo_panel_vtx_80 = 0x08000080; // type:vtx size:0x180 source:model_0.c
+g_ufo_panel_dl_200 = 0x08000200; // type:dl size:0x108 source:model_0.c
+g_ufo_panel_vtx_310 = 0x08000310; // type:vtx size:0x80 source:model_310.c
+g_ufo_panel_vtx_390 = 0x08000390; // type:vtx size:0x180 source:model_310.c
+g_ufo_panel_dl_510 = 0x08000510; // type:dl size:0x108 source:model_310.c
+g_ufo_panel_vtx_620 = 0x08000620; // type:vtx size:0x80 source:model_620.c
+g_ufo_panel_vtx_6A0 = 0x080006A0; // type:vtx size:0x180 source:model_620.c
+g_ufo_panel_vtx_820 = 0x08000820; // type:vtx size:0x200 source:model_620.c
+g_ufo_panel_vtx_A20 = 0x08000A20; // type:vtx size:0x80 source:model_620.c
+g_ufo_panel_dl_AA0 = 0x08000AA0; // type:dl size:0x168 source:model_620.c
+g_ufo_panel_planes_C10 = 0x08000C10; // type:planes size:0x208 source:collision_C10.c
+g_ufo_panel_tree_E18 = 0x08000E18; // type:tree size:0x246 source:collision_C10.c
+g_ufo_panel_planes_1060 = 0x08001060; // type:planes size:0x1E0 source:collision_1060.c
+g_ufo_panel_tree_1240 = 0x08001240; // type:tree size:0x222 source:collision_1060.c
+g_ufo_panel_planes_1470 = 0x08001470; // type:planes size:0x2F8 source:collision_1470.c
+g_ufo_panel_tree_1768 = 0x08001768; // type:tree size:0x3F0 source:collision_1470.c

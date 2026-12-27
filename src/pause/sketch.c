@@ -21,9 +21,9 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/atlas_face/atlas_face.h"
-#include "data/gfx/pause_uni/pause_uni.h"
+#include "files/enums.h"
+#include "gfx/atlas_face/atlas_face.h"
+#include "gfx/pause_uni/pause_uni.h"
 
 // clang-format off
 
@@ -70,7 +70,7 @@ static Gfx unscissor_dl[] = {
     gsSPEndDisplayList(),
 };
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short camera_angle[] = { 0x118, 0x119, 0x11A, 0x11B, 0 };
 #endif
 
@@ -424,7 +424,7 @@ int sketch_get_floor_y(int index, int count)
 
 void sketchback_main(Task *panel, ObjSolid *obj)
 {
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     static char *camera_angle[] = { "Camera\x01 Angle" };
 #endif
     Gfx *gfx;
@@ -477,7 +477,7 @@ void sketchback_main(Task *panel, ObjSolid *obj)
     yamamoto_set_font_pal(gfx, 0);
 
     gfx = yamamoto_begin_text(gfx);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_size(14, 16, 2, 4);
     gfx = yamamoto_draw_text(gfx, x + 0x58, y + 0x11,
                              (unsigned char *)cmap_data_get_castle_name(L->castle));
@@ -605,7 +605,7 @@ Task *sketchback_create(Task *task, int x, int y, int draw_list, int unused_a, i
         return NULL;
     }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->gfx = amem_alloc(g_sys->memory_blocks, 6800);
 #else
     L->gfx = amem_alloc(g_sys->memory_blocks, 7600);

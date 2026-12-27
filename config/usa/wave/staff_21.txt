@@ -1,2 +1,2 @@
 // Wave 1275 (0x4FB)
-g_staff_21_tex_1 = 0x08000000; // type:tex pic:C4_staff21_01_Otex
+g_staff_21_tex_1 = 0x08000000; // type:tex size:0x1990 pic:C4_staff21_01_Otex

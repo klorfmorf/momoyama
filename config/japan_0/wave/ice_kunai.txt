@@ -1,0 +1,4 @@
+// Wave 794 (0x31A)
+g_ice_kunai_vtx_0 = 0x08000000; // type:vtx size:0x1A0 source:model_0.c
+g_ice_kunai_lights_1A0 = 0x080001A0; // type:lights size:0x18 source:model_0.c
+g_ice_kunai_dl_1B8 = 0x080001B8; // type:dl size:0x118 source:model_0.c

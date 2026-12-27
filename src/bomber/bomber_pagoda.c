@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_big/bomber_big.h"
+#include "gfx/bomber_big/bomber_big.h"
 
 void bomber_pagoda_init(Task *task, ObjSolid *obj)
 {

@@ -1,2 +1,20 @@
 // Wave 442 (0x1BA)
-g_burikin_tex_1 = 0x08000EF0; // type:tex pic:burikin01_Ntex
+g_burikin_anim_10C_keys = 0x08000000; // type:keys size:0xAA source:anim_10C.anim
+g_burikin_anim_10C_joints = 0x080000AC; // type:joints size:0x60 source:anim_10C.anim
+g_burikin_anim_10C = 0x0800010C; // type:anim size:0xC source:anim_10C.anim
+g_burikin_vtx_120 = 0x08000120; // type:vtx size:0x200 source:model_120.c
+g_burikin_vtx_320 = 0x08000320; // type:vtx size:0x1E0 source:model_120.c
+g_burikin_vtx_500 = 0x08000500; // type:vtx size:0x200 source:model_120.c
+g_burikin_vtx_700 = 0x08000700; // type:vtx size:0x170 source:model_120.c
+g_burikin_vtx_870 = 0x08000870; // type:vtx size:0x60 source:model_120.c
+g_burikin_vtx_8D0 = 0x080008D0; // type:vtx size:0xE0 source:model_120.c
+g_burikin_vtx_9B0 = 0x080009B0; // type:vtx size:0xE0 source:model_120.c
+g_burikin_lights_A90 = 0x08000A90; // type:lights size:0x18 source:model_120.c
+g_burikin_lights_AA8 = 0x08000AA8; // type:lights size:0x18 source:model_120.c
+g_burikin_lights_AC0 = 0x08000AC0; // type:lights size:0x18 source:model_120.c
+g_burikin_dl_AD8 = 0x08000AD8; // type:dl size:0x268 source:model_120.c
+g_burikin_lights_D40 = 0x08000D40; // type:lights size:0x18 source:model_120.c
+g_burikin_dl_D58 = 0x08000D58; // type:dl size:0xC0 source:model_120.c
+g_burikin_lights_E18 = 0x08000E18; // type:lights size:0x18 source:model_120.c
+g_burikin_dl_E30 = 0x08000E30; // type:dl size:0xC0 source:model_120.c
+g_burikin_tex_1 = 0x08000EF0; // type:tex size:0x1000 pic:burikin01_Ntex

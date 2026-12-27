@@ -3,32 +3,32 @@
  */
 
 #include "douchu/pl_ebi_data.h"
-#include "data/files/enums.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/ebisumaru_motion/ebisumaru_motion.h"
+#include "files/enums.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/ebisumaru_motion/ebisumaru_motion.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 static PlFaceFrame face_default[] = {
-    { TEX_EBISUMARU_FACE01_ETEX, 1 }, { 0, 0 }, { TEX_EBISUMARU_FACE01_ETEX, 1 }, { 0, 0 },
+    { TEX_ebisumaru_face01_Etex, 1 }, { 0, 0 }, { TEX_ebisumaru_face01_Etex, 1 }, { 0, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_idle[] = {
-    { TEX_EBISUMARU_FACE02_ETEX, 1 }, { TEX_EBISUMARU_FACE03_ETEX, 3 }, { TEX_EBISUMARU_FACE04_ETEX, 5 }, { TEX_EBISUMARU_FACE05_ETEX, 7 },
-    { TEX_EBISUMARU_FACE04_ETEX, 9 }, { TEX_EBISUMARU_FACE03_ETEX, 11 }, { 0xFF, 0 }, { TEX_EBISUMARU_FACE02_ETEX, 1 },
-    { TEX_EBISUMARU_FACE03_ETEX, 3 }, { TEX_EBISUMARU_FACE04_ETEX, 5 }, { TEX_EBISUMARU_FACE05_ETEX, 7 }, { TEX_EBISUMARU_FACE04_ETEX, 9 },
-    { TEX_EBISUMARU_FACE03_ETEX, 11 }, { 0xFF, 0 }, { 0, 0 },
+    { TEX_ebisumaru_face02_Etex, 1 }, { TEX_ebisumaru_face03_Etex, 3 }, { TEX_ebisumaru_face04_Etex, 5 }, { TEX_ebisumaru_face05_Etex, 7 },
+    { TEX_ebisumaru_face04_Etex, 9 }, { TEX_ebisumaru_face03_Etex, 11 }, { 0xFF, 0 }, { TEX_ebisumaru_face02_Etex, 1 },
+    { TEX_ebisumaru_face03_Etex, 3 }, { TEX_ebisumaru_face04_Etex, 5 }, { TEX_ebisumaru_face05_Etex, 7 }, { TEX_ebisumaru_face04_Etex, 9 },
+    { TEX_ebisumaru_face03_Etex, 11 }, { 0xFF, 0 }, { 0, 0 },
 };
 
 static PlFaceFrame face_lie_down[] = {
-    { TEX_EBISUMARU_FACE06_ETEX, 2 }, { 0xFF, 0 }, { TEX_EBISUMARU_FACE06_ETEX, 2 }, { 0xFF, 0 },
+    { TEX_ebisumaru_face06_Etex, 2 }, { 0xFF, 0 }, { TEX_ebisumaru_face06_Etex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_hurt[] = {
-    { TEX_EBISUMARU_FACE07_ETEX, 2 }, { 0xFF, 0 }, { TEX_EBISUMARU_FACE07_ETEX, 2 }, { 0xFF, 0 },
+    { TEX_ebisumaru_face07_Etex, 2 }, { 0xFF, 0 }, { TEX_ebisumaru_face07_Etex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
@@ -54,7 +54,11 @@ PlAct g_pl_ebi_data_actions[] = {
     PL_ACT(g_ebisumaru_motion_stop_turn_around, 160, 1, 0, g_ebisumaru_motion_lie_down, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_lie_down, 70, 1, 0, g_ebisumaru_motion_prone_idle, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_prone_idle, 20, 0, 0, g_ebisumaru_motion_crawl, 2, 4, face_lie_down),
+#ifdef JAPAN_0
+    PL_ACT(g_ebisumaru_motion_crawl, 60, 0, 0, g_ebisumaru_motion_prone_stand_up, 2, 4, face_lie_down),
+#else
     PL_ACT(g_ebisumaru_motion_crawl, 60, 0, g_ebisumaru_se_crawl, g_ebisumaru_motion_prone_stand_up, 2, 4, face_lie_down),
+#endif
     PL_ACT(g_ebisumaru_motion_prone_stand_up, 70, 1, 0, g_ebisumaru_motion_jump_start, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_jump_start, 200, 1, 0, g_ebisumaru_motion_jump_apex, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_jump_start, 200, 1, 0, g_ebisumaru_motion_jump_apex, 2, 4, face_default),
@@ -77,11 +81,19 @@ PlAct g_pl_ebi_data_actions[] = {
     PL_ACT(g_ebisumaru_motion_knocked_forward_jump_up, 100, 1, 0, g_ebisumaru_motion_knockback_stand_up, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_knockback_stand_up, 100, 1, 0, g_ebisumaru_motion_knockback_jump_up, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_knockback_jump_up, 100, 1, 0, g_ebisumaru_motion_faint, 2, 4, face_default),
+#ifdef EUROPE
+    PL_ACT(g_ebisumaru_motion_faint, 48, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
+    PL_ACT(g_ebisumaru_motion_faint, 120, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
+    PL_ACT(g_ebisumaru_motion_faint, 120, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
+    PL_ACT(g_ebisumaru_motion_hurt_swimming, 168, 1, 0, g_ebisumaru_motion_knockback_start, 2, 4, face_lie_down),
+    PL_ACT(g_ebisumaru_motion_faint_swimming, 120, 1, 0, g_ebisumaru_motion_slide_kung_fu, 2, 4, face_lie_down),
+#else
     PL_ACT(g_ebisumaru_motion_faint, 40, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_faint, 100, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_faint, 100, 1, g_ebisumaru_se_faint, g_ebisumaru_motion_faint_swimming, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_hurt_swimming, 140, 1, 0, g_ebisumaru_motion_knockback_start, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_faint_swimming, 100, 1, 0, g_ebisumaru_motion_slide_kung_fu, 2, 4, face_lie_down),
+#endif
     PL_ACT(g_ebisumaru_motion_slide_kung_fu, 100, 0, 0, g_ebisumaru_motion_slide_kung_fu_stand_up, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_slide_kung_fu_stand_up, 60, 1, 0, g_ebisumaru_motion_slide, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_slide, 100, 0, 0, g_ebisumaru_motion_slide_stand_up, 2, 4, face_default),
@@ -99,10 +111,17 @@ PlAct g_pl_ebi_data_actions[] = {
     PL_ACT(g_ebisumaru_motion_teeter_right, 60, 0, 0, g_ebisumaru_motion_teeter_back, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_teeter_back, 60, 0, 0, g_ebisumaru_motion_teeter_left, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_teeter_left, 60, 0, 0, g_ebisumaru_motion_swim_idle, 2, 4, face_default),
+#ifdef JAPAN_0
+    PL_ACT(g_ebisumaru_motion_swim_idle, 40, 0, 0, g_ebisumaru_motion_swim, 7, 14, face_idle),
+    PL_ACT(g_ebisumaru_motion_swim, 60, 0, g_ebisumaru_se_swim, g_ebisumaru_motion_swim_start, 7, 14, face_idle),
+    PL_ACT(g_ebisumaru_motion_swim_start, 200, 1, 0, g_ebisumaru_motion_push_start, 7, 14, face_idle),
+    PL_ACT(g_ebisumaru_motion_swim_start, -200, 1, 0, g_ebisumaru_motion_push_start, 7, 14, face_idle),
+#else
     PL_ACT(g_ebisumaru_motion_swim_idle, 40, 0, 0, g_ebisumaru_motion_swim, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_swim, 60, 0, g_ebisumaru_se_swim, g_ebisumaru_motion_swim_start, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_swim_start, 200, 1, 0, g_ebisumaru_motion_push_start, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_swim_start, -200, 1, 0, g_ebisumaru_motion_push_start, 2, 4, face_default),
+#endif
     PL_ACT(g_ebisumaru_motion_push_start, 200, 1, 0, g_ebisumaru_motion_push, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_push, 20, 0, 0, g_ebisumaru_motion_pull_start, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_push_start, -200, 1, 0, g_ebisumaru_motion_push, 2, 4, face_default),
@@ -115,7 +134,11 @@ PlAct g_pl_ebi_data_actions[] = {
     PL_ACT(g_ebisumaru_motion_pick_up_idle, 40, 0, 0, g_ebisumaru_motion_throw_start, 2, 4, face_lie_down),
     PL_ACT(g_ebisumaru_motion_throw_start, 30, 1, 0, g_ebisumaru_motion_throw_end, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_throw_end, 80, 1, 0, g_ebisumaru_motion_carry, 2, 4, face_default),
+#ifdef JAPAN_0
+    PL_ACT(g_ebisumaru_motion_carry, 40, 0, 0, g_ebisumaru_motion_look_up, 2, 4, face_lie_down),
+#else
     PL_ACT(g_ebisumaru_motion_carry, 30, 0, g_ebisumaru_se_carry, g_ebisumaru_motion_look_up, 2, 4, face_lie_down),
+#endif
     PL_ACT(g_ebisumaru_motion_idle, 40, 0, 0, g_ebisumaru_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_idle, 40, 0, 0, g_ebisumaru_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_look_up, 40, 0, 0, g_ebisumaru_motion_look_down, 2, 4, face_default),
@@ -253,7 +276,13 @@ PlAct g_pl_ebi_data_actions[] = {
     PL_ACT(g_ebisumaru_motion_jump_apex, 320, 1, 0, g_ebisumaru_motion_fall, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_fall, 160, 1, 0, g_ebisumaru_motion_hard_landing, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_fall, 160, 1, 0, g_ebisumaru_motion_hard_landing, 2, 4, face_default),
+#ifdef EUROPE
+    PL_ACT(g_ebisumaru_motion_faint, 48, 1, 0, g_ebisumaru_motion_faint_swimming, 2, 4, face_hurt),
+#elif defined(JAPAN_0)
+    PL_ACT(g_ebisumaru_motion_faint, 40, 1, 0, g_ebisumaru_motion_faint_swimming, 2, 4, face_default),
+#else
     PL_ACT(g_ebisumaru_motion_faint, 40, 1, 0, g_ebisumaru_motion_faint_swimming, 2, 4, face_hurt),
+#endif
     PL_ACT(g_ebisumaru_motion_run, 110, 0, g_ebisumaru_se_run, g_ebisumaru_motion_stop_start, 2, 4, face_default),
     PL_ACT(g_ebisumaru_motion_burnt, 100, 1, 0, g_ebisumaru_motion_hurt_swimming, 2, 4, face_hurt),
     PL_ACT(g_ebisumaru_motion_idle, 100, 0, 0, g_ebisumaru_motion_low_health_idle, 2, 4, face_default),

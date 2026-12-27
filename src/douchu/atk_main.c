@@ -15,6 +15,7 @@
 #include "douchu/pl_input.h"
 #include "douchu/pl_move.h"
 #include "enemy/ene_spawn.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/math.h"
@@ -25,10 +26,10 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/item_effect/item_effect.h"
+#include "files/enums.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/item_effect/item_effect.h"
 
 // clang-format off
 
@@ -940,7 +941,7 @@ void atk_main_chain_pipe_head_main(Task *task, Obj *obj)
                             model->tz - pipe->PAvel.z, pipe->PAvel.x, pipe->PAvel.y, pipe->PAvel.z);
             if (ray.result == COL_HIT) {
                 target = ray.obj;
-                if (target != NULL && target->Etype == ACTOR_MANJI_BLOCK) {
+                if (target != NULL && target->Etype == OBJECT_manji_block) {
                     pipe->PAcount++;
                 } else {
                     pipe->PAvel.x *= -1.0f;

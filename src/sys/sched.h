@@ -67,5 +67,8 @@ OSMesgQueue *osScGetCmdQ(OSSched *sc);
 OSMesgQueue *osScGetUnknownQ(OSSched *sc);
 OSMesgQueue *osScGetInterruptQ(OSSched *sc);
 OSScTask *__scTaskReady(OSScTask *t);
+#ifdef EUROPE
+void SetViMode(void);
+#endif
 
 #endif  // SYS_SCHED_H

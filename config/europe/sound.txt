@@ -1,0 +1,518 @@
+// name semi fine atk dec sus rel pan
+// [drums]
+// name instrument semi fine atk dec sus rel pan
+
+[bank instruments]
+// name        semi fine  atk  dec  sus  rel  pan
+inst_000          4   26  127    0    0   20   64
+inst_001          4    8  127    0    0   20   64
+inst_002          6   26  127    0    0   20   64
+inst_003          6   26  127    0   65   20   64
+inst_004          9   26  127    0    0   20   64
+inst_005          6   26  127    0    0   20   64
+inst_006          6   26  127    0    0   20   64
+inst_007          6   26  127    0    0   20   64
+inst_008          6   26  127    0    0   20   64
+inst_009          6   26  127    0    0   20   64
+inst_010          6   26  127   85   52   14   64
+inst_011          6   26  127    0    0   15   64
+inst_012          9   26  127    0    0   20   64
+inst_013          9   26  127   85   55   20   64
+inst_014          5   26  127    0    0   20   64
+inst_015          5   26  127    0    0   20   64
+inst_016          4   26  127    0    0   20   64
+inst_017          4   26  127    0    0   20   64
+inst_018          6   26  127   90   35   15   64
+inst_019          9   26  127  106   40   15   64
+inst_020          6   26  127   95   35   12   64
+inst_021          6   26  127  223   75   18   64
+inst_022          6   26  127    0    0   20   64
+inst_023          5   26  127    0    0   20   64
+inst_024          6   26  127    0    0   20   64
+inst_025          6   26  127    0    0   20   64
+inst_026          6   26  127  154   65   20   64
+inst_027          1   26  127    0    0   20   64
+inst_028          1   26  127    0    0   20   64
+inst_029          6   26  127    0    0   20   64
+inst_030         -8    8  127    0    0   31   64
+inst_031          1   26  127    0    0   20   64
+inst_032         -8    8  127    0    0   31   64
+inst_033         -4   26  127    0    0   20   64
+inst_034          6   26  127  175   45   16   64
+inst_035          9    8  127   26   50   16   64
+inst_036         -8    8  127    0    0   31   64
+inst_037          1   26  127   90   57   15   64
+inst_038         -8    8  127    0    0   31   64
+inst_039          1   26  127    0    0   17   64
+inst_040          6   26  127    0    0   18   64
+inst_041          6   26  127  138   30   14   64
+inst_042         -8    8  127    0    0   31   64
+inst_043          4   26  127  202   55   16   64
+inst_044          6   26  127    0    0   31   64
+inst_045          6   26  127    0    0   31   64
+inst_046          4    8  127    0    0   31   64
+inst_047          6   26  127    0    0   31   64
+inst_048         -8    8  127    0    0   31   64
+inst_049          6   26  127    0    0   31   64
+inst_050          6   26  127    0    0   31   64
+inst_051         11   26  127   90   55   16   64
+inst_052         37   50  127   85   50   15   64
+inst_053          6   26  127    0    0   31   64
+inst_054          6   26  127    0    0   31   64
+inst_055          4    8  127    0    0   31   64
+inst_056         45   10  127    0   30   20   64
+inst_057         36    9  127    0   30   20   64
+inst_058         33   31  127    0    0   20   64
+inst_059         21   29  127    0    0   20   64
+inst_060         45   30  127    0    0   20   64
+inst_061         33   38  127    0    0   20   64
+inst_062         26    6  127  106   25   18   64
+inst_063         14    7  127  106   26   18   64
+inst_064         -1   27  127  106   45   18   64
+inst_065          5   22  127    0    0   20   64
+inst_066         12   10  127   85   20   31   64
+inst_067         23   30  127  143   70   20   64
+inst_068         11   29  127  143   70   20   64
+inst_069         28   10  127   85   40   14   64
+inst_070         19   10  127  117   45   14   64
+inst_071         11    9  127  119   45   14   64
+inst_072          0    9  127  170   45   14   64
+inst_073         30   27  127   95   58   15   64
+inst_074         20   26  127   95   59   15   64
+inst_075         13   26  127   95   60   15   64
+inst_076          6   26  127   95   60   15   64
+inst_077          6   29  127  165   53   16   64
+inst_078         17   25  127  164    0   16   64
+inst_079          2   27  127  164   50   16   64
+inst_080          2    8  127  229   27   20   64
+inst_081         23   29  127  239   67   18   64
+inst_082         11   29  127  239   68   18   64
+inst_083         -1   30  127  239   68   18   64
+inst_084         17   17  127  206   45   17   64
+inst_085         -8    8  127    0    0   31   64
+inst_086         42   25  127    0    0   18   64
+inst_087         26   28  127    0    0   18   64
+inst_088         14   24  127    0    0   18   64
+inst_089          2   25  127    0    0   18   64
+inst_090         -7   23  127    0    0   18   64
+inst_091          2   54  127    0    0   31   64
+inst_092         -2   15  127    0    0   20   64
+inst_093         17   20  127    0    0   18   64
+inst_094          5   26  127    0    0   18   64
+inst_095         13   40  127    0    0   18   64
+inst_096          4   26  127    0    0   18   64
+inst_097         -2   26  127    0    0   18   64
+inst_098         23   31  127    0    0   20   64
+inst_099         11   31  127    0    0   20   64
+inst_100         -1   29  127    0    0   20   64
+inst_101         16    9  127    0    0   20   64
+inst_102          0   11  127    0    0   20   64
+inst_103         14   33  127    0    0   20   64
+inst_104          2   32  127    0    0   31   64
+inst_105          7   11  127    0    0   20   64
+inst_106         14   29  127    0    0   20   64
+inst_107          2   28  127    0    0   20   64
+inst_108         -5   29  127    0    0   20   64
+inst_109         20   18  127   85   25   22   64
+inst_110          8   21  127   85   25   22   64
+inst_111         34  -30  127    0    0   22   64
+inst_112         17   22  127    0    0   20   64
+inst_113         36    0  127    0    0   22   64
+inst_114         -6   28  127    0    0   31   64
+inst_115         10   17  127    0    0   20   64
+inst_116         -2   18  127    0    0   20   64
+inst_117          4   34  127    0    0   20   64
+inst_118         24   28  127    0    0   31   64
+inst_119          6   27  127    0    0   20   64
+inst_120          9   26  127    0    0   31   64
+inst_121          6   26  127    0    0   31   64
+inst_122          6   26  127    0    0   31   64
+inst_123          6   26  127    0    0   31   64
+inst_124          6   26  127    0    0   31   64
+inst_125         10   27  127    0    0   20   64
+inst_126         -2   18  127    0    0   20   64
+inst_127         26   20  127    0    1   20   64
+inst_128         21   22  127    0    1   20   64
+inst_129         16   23  127    0    1   20   64
+inst_130         26   20  127    0    0   31   64
+inst_131         21   33  127    0    0   20   64
+inst_132         -1   32  127    0    0   20   64
+inst_133          6   26  127    0    0   20   64
+
+[bank effects]
+// name        semi fine  atk  dec  sus  rel  pan
+effect_000       -6   28  127    0    0   31   64
+effect_001        5   20  127    0    0   31   64
+effect_002        6   28  127    0    0   31   64
+effect_003       -6   28  127    0    0   31   64
+effect_004        9   26  127    0    0   31   64
+effect_005        9   26  127    0    0   31   64
+effect_006        2   54  127    0    0   31   64
+effect_007       -2   19  127    0    0   31   64
+effect_008        9   26  127    0    0   31   64
+effect_009        9   26  127    0    0   31   64
+effect_010        1   29  127    0    0   31   64
+effect_011       -4   30  127    0    0   31   64
+effect_012      -11   29  127    0    0   31   64
+effect_013        0    0  127    0    0   31   64
+effect_014        6   28  127    0    0   31   64
+effect_015      -11   29  127    0    0   31   64
+effect_016        6   28  127    0    0   31   64
+effect_017      -11   29  127    0    0   31   64
+effect_018      -18   28  127    0    0   31   64
+effect_019      -18   28  127    0    0   31   64
+effect_020       -4   30  127    0    0   31   64
+effect_021       -2   19  127    0    0   31   64
+effect_022        6   28  127    0    0   31   64
+effect_023        1   29  127    0    0   31   64
+effect_024        1   29  127    0    0   31   64
+effect_025        1   29  127    0    0   31   64
+effect_026       -8    8  127    0    0   31   64
+effect_027       -6   28  127    0    0   31   64
+effect_028        6   28  127    0    0   31   64
+effect_029        6   28  127    0    0   31   64
+effect_030      -11   29  127    0    0   31   64
+effect_031        1   29  127    0    0   31   64
+effect_032      -18   28  127    0    0   31   64
+effect_033        9   26  127    0    0   31   64
+effect_034        6   28  127    0    0   31   64
+effect_035        1   29  127    0    0   31   64
+effect_036        8   30  127    0    0   31   64
+effect_037       -4   30  127    0    0   31   64
+effect_038       -2   19  127    0    0   31   64
+effect_039       -4   30  127    0    0   31   64
+effect_040        1   29  127    0    0   31   64
+effect_041      -11   29  127    0    0   31   64
+effect_042      -11   29  127    0    0   31   64
+effect_043        6   28  127    0    0   31   64
+effect_044        6   28  127    0    0   31   64
+effect_045        1   29  127    0    0   31   64
+effect_046        1   29  127    0    0   31   64
+effect_047      -11   29  127    0    0   31   64
+effect_048       -2   19  127    0    0   31   64
+effect_049        6   28  127    0    0   31   64
+effect_050        2   54  127    0    0   31   64
+effect_051       -8    8  127    0    0   31   64
+effect_052        6   28  127    0    0   31   64
+effect_053        6   28  127    0    0   31   64
+effect_054      -11   29  127    0    0   31   64
+effect_055       -4   30  127    0    0   31   64
+effect_056       -6   28  127    0    0   31   64
+effect_057       -6   28  127    0    0   31   64
+effect_058       -6   28  127    0    0   31   64
+effect_059        1   29  127    0    0   31   64
+effect_060      -11   29  127    0    0   31   64
+effect_061       -2   19  127    0    0   31   64
+effect_062      -11   29  127    0    0   31   64
+effect_063      -23   29  127    0    0   31   64
+effect_064        1   29  127    0    0   31   64
+effect_065      -11   29  127    0    0   31   64
+effect_066        6   28  127    0    0   31   64
+effect_067        2   54  127    0    0   31   64
+effect_068       -6   28  127    0    0   31   64
+effect_069       -6   28  127    0    0   31   64
+effect_070       -6   28  127    0    0   31   64
+effect_071      -11   29  127    0    0   31   64
+effect_072       12    0  127    0    0   31   64
+effect_073      -18   28  127    0    0   31   64
+effect_074        5   20  127    0    0   31   64
+effect_075       -8    8  127    0    0   31   64
+effect_076        6   28  127    0    0   31   64
+effect_077        6   28  127    0    0   31   64
+effect_078       -2   19  127    0    0   31   64
+
+[bank voices]
+voice_000
+voice_001
+voice_002
+voice_003
+voice_004
+voice_005
+voice_006
+voice_007
+voice_008
+voice_009
+voice_010
+voice_011
+voice_012
+voice_013
+voice_014
+voice_015
+voice_016
+voice_017
+voice_018
+voice_019
+voice_020
+voice_021
+voice_022
+voice_023
+voice_024
+voice_025
+voice_026
+voice_027
+voice_028
+voice_029
+voice_030
+voice_031
+voice_032
+voice_033
+voice_034
+voice_035
+voice_036
+voice_037
+voice_038
+voice_039
+voice_040
+voice_041
+voice_042
+voice_043
+voice_044
+voice_045
+voice_046
+voice_047
+voice_048
+voice_049
+voice_050
+voice_051
+voice_052
+voice_053
+voice_054
+voice_055
+voice_056
+voice_057
+voice_058
+voice_059
+voice_060
+voice_061
+voice_062
+voice_063
+voice_064
+voice_065
+voice_066
+voice_067
+voice_068
+voice_069
+voice_070
+voice_071
+voice_072
+voice_073
+voice_074
+voice_075
+voice_076
+voice_077
+voice_078
+voice_079
+voice_080
+voice_081
+voice_082
+voice_083
+voice_084
+voice_085
+voice_086
+voice_087
+voice_088
+voice_089
+voice_090
+voice_091
+voice_092
+voice_093
+voice_094
+voice_095
+voice_096
+voice_097
+voice_098
+voice_099
+voice_100
+voice_101
+voice_102
+voice_103
+voice_104
+voice_105
+voice_106
+voice_107
+voice_108
+voice_109
+voice_110
+voice_111
+voice_112
+voice_113
+voice_114
+voice_115
+voice_116
+voice_117
+voice_118
+voice_119
+voice_120
+voice_121
+voice_122
+voice_123
+voice_124
+voice_125
+voice_126
+voice_127
+voice_128
+voice_129
+voice_130
+voice_131
+voice_132
+voice_133
+voice_134
+voice_135
+voice_136
+voice_137
+voice_138
+voice_139
+voice_140
+voice_141
+voice_142
+voice_143
+voice_144
+voice_145
+voice_146
+voice_147
+voice_148
+voice_149
+voice_150
+voice_151
+voice_152
+voice_153
+voice_154
+voice_155
+voice_156
+voice_157
+voice_158
+voice_159
+voice_160
+voice_161
+voice_162
+voice_163
+voice_164
+voice_165
+voice_166
+voice_167
+voice_168
+voice_169
+voice_170
+voice_171
+voice_172
+voice_173
+voice_174
+voice_175
+voice_176
+voice_177
+voice_178
+voice_179
+voice_180
+voice_181
+voice_182
+voice_183
+voice_184
+voice_185
+voice_186
+voice_187
+voice_188
+voice_189
+voice_190
+voice_191
+voice_192
+voice_193
+voice_194
+voice_195
+voice_196
+voice_197
+voice_198
+voice_199
+voice_200
+voice_201
+voice_202
+voice_203
+voice_204
+voice_205
+voice_206
+voice_207
+voice_208
+voice_209
+voice_210
+voice_211
+voice_212
+voice_213
+voice_214
+voice_215
+voice_216
+voice_217
+voice_218
+voice_219
+voice_220
+voice_221
+voice_222
+voice_223
+
+[bank bank_3]
+bank_3_000
+
+[bank bank_4]
+bank_4_000
+
+[bank bank_5]
+bank_5_000
+
+[bank bank_6]
+bank_6_000
+
+[bank bank_7]
+bank_7_000
+
+[drums]
+drum_72     inst_000      -8   26  127    0    0   20   64
+drum_73     inst_001      -8    8  127    0    0   20   64
+drum_74     inst_002      -6   26  127    0    0   20   64
+drum_75     inst_003      -6   26  127    0   65   31   64
+drum_76     inst_004      -3   26  127    0    0   20   64
+drum_77     inst_005      -6   28  127    0    0   20   64
+drum_78     inst_006      -6   28  127    0    0   20   64
+drum_79     inst_007      -6   28  127    0    0   20   64
+drum_80     inst_008      -6   28  127    0    0   20   62
+drum_81     inst_009      -6   28  127    0    0   20   66
+drum_82     inst_010      -2   28  127   85   52   14   35
+drum_83     inst_010      -5   28  127   85   52   14   50
+drum_84     inst_010      -8   28  127   85   52   14   78
+drum_85     inst_010     -12   28  127   85   52   14   93
+drum_86     inst_011      -2   28  127    0    0   15   15
+drum_87     inst_011      -5   28  127    0    0   15   40
+drum_88     inst_011      -8   28  127    0    0   15   80
+drum_89     inst_011     -12   28  127    0    0   15  110
+drum_90     inst_012      -3   26  127    0    0   20   32
+drum_91     inst_013      -3   26  127   90   35   20   32
+drum_92     inst_014      -5   20  127    0    0   20   32
+drum_93     inst_015      -5   20  127    0    0   20   32
+drum_94     inst_016      -8    8  127    0    0   20   72
+drum_95     inst_017      -8    8  127    0    0   20   72
+drum_96     inst_018      -6   28  127   90   35   18   96
+drum_97     inst_020      -6   28  127   95   35   15   68
+drum_98     inst_020      -4   28  127   95   35   15   52
+drum_99     inst_021      -6   28  126  223   75   18  100
+drum_100    inst_022      -6   28  127    0    0   20   25
+drum_101    inst_023      -7   20  127    0    0   20   60
+drum_102    inst_024      -6   28  127    0    0   20   10
+drum_103    inst_025      -6   28  127    0    0   20   10
+drum_104    inst_026      -6   28  127  154   65   20  117
+drum_105    inst_027     -11   29  127    0    0   20   20
+drum_106    inst_028     -11   29  127    0    0   20  107
+drum_107    inst_029      -6   28  127    0    0   20   90
+drum_108    inst_031     -11   29  127    0    0   20   38
+drum_109    inst_033     -12   30  127    0    0   20   28
+drum_110    inst_034      -6   28  127  175   45   16   40
+drum_111    inst_037     -11   29  127   90   57   15   94
+drum_112    inst_037     -33   29  127   90   57   15   34
+drum_113    inst_039     -11   29  127    0    0   17   67
+drum_114    inst_040      -6   28  127    0    0   18   12
+drum_115    inst_041      -6   28  127  138   30   14   72
+drum_116    inst_043     -13    8  127  202   55   16   58
+drum_117    inst_121      -6   28  127    0    0   31   64
+drum_118    inst_122      -6   28  127    0    0   31   64
+drum_119    inst_123      -6   28  127    0    0   31   64
+drum_120    inst_124      -6   28  127    0    0   31   64
+drum_121    inst_019      -3   26  127  141   65   20   64
+drum_122    inst_044      -6   26  127    0    0   31   64
+drum_123    inst_045      -6   26  127    0    0   31   64
+drum_124    inst_030      -6    8  127   90   35   14   64

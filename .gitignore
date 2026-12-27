@@ -1,32 +1,15 @@
-# Directories
 __pycache__/
-.splat/
 .venv/
 .vscode/
-asm/
-data/demo_keys/
-data/enemy/
-data/files/
-data/gfx/
-data/se/
-data/ocs/
-data/bgm/
-data/sound/
-data/tex/
-data/txt/
-bin/
+data/*/
 /build/
 expected/
 keep/
 
-# Files
-*.bin
 *.z64
-*.ld
-*auto.txt
-.splat_cache
 
 # Written by configure.py
 build.ninja
 .ninja_deps
+.ninja_lock
 .ninja_log

@@ -1,0 +1,19 @@
+// Wave 131 (0x83)
+g_siro_0_tex_1 = 0x0A000000; // type:tex size:0x1000 pic:siro_0_uni01_Ctex
+g_siro_0_tex_2 = 0x0A001000; // type:tex size:0x1000 pic:siro_0_uni02_Ctex
+g_siro_0_tex_3 = 0x0A002000; // type:tex size:0x1000 pic:siro_0_uni03_Ctex
+g_siro_0_tex_4 = 0x0A003000; // type:tex size:0x1000 pic:siro_0_uni04_Ctex
+g_siro_0_tex_5 = 0x0A004000; // type:tex size:0x1000 pic:siro_0_uni05_Ctex
+g_siro_0_tex_6 = 0x0A005000; // type:tex size:0x1000 pic:siro_0_uni06_Ctex
+g_siro_0_tex_7 = 0x0A006000; // type:tex size:0x1000 pic:siro_0_uni07_Ctex
+g_siro_0_tex_8 = 0x0A007000; // type:tex size:0x1000 pic:siro_0_uni08_Ctex
+g_siro_0_tex_9 = 0x0A008000; // type:tex size:0x1000 pic:siro_0_uni09_Ctex
+g_siro_0_tex_10 = 0x0A009000; // type:tex size:0x1000 pic:siro_0_uni10_Ctex
+g_siro_0_tex_11 = 0x0A00A000; // type:tex size:0x1000 pic:siro_0_uni11_Ctex
+g_siro_0_tex_12 = 0x0A00B000; // type:tex size:0x1000 pic:siro_0_uni12_Ctex
+g_siro_0_tex_13 = 0x0A00C000; // type:tex size:0x1000 pic:siro_0_uni13_Ctex
+g_siro_0_tex_14 = 0x0A00D000; // type:tex size:0x1000 pic:siro_0_uni14_Ctex
+g_siro_0_tex_15 = 0x0A00E000; // type:tex size:0x1000 pic:siro_0_uni15_Ctex
+g_siro_0_tex_16 = 0x0A00F000; // type:tex size:0x1000 pic:siro_0_uni16_Ctex
+g_siro_0_tex_17 = 0x0A010000; // type:tex size:0x1000 pic:siro_0_uni17_Ctex
+g_siro_0_tex_18 = 0x0A011000; // type:tex size:0x1000 pic:siro_0_uni18_Ctex

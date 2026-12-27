@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "sd_work.h"
-#include "data/files/sound.h"
+#include "files/sound.h"
 
 #define SD_ALL_OFF         1
 #define SD_BGM_OFF         2
@@ -78,17 +78,17 @@ extern unsigned char g_bgm_fade_timer;
 extern unsigned char g_bgm_fade_volume;
 extern unsigned char g_sd_fade_speed;
 extern unsigned char g_sd_fade_timer;
-extern unsigned char g_sd_fade_volume[2];
+extern unsigned char g_sd_fade_volume;
 extern unsigned short g_tempo_add;
 extern unsigned char g_tempo_up_timer;
 extern signed char g_bgm_volume_step;
-extern unsigned char g_bgm_volume[4];
-extern unsigned char g_se_fade_volumes[8];
+extern unsigned char g_bgm_volume;
+extern unsigned char g_se_fade_volumes[4];
 extern unsigned short g_se_fade_codes[4];
 extern ALVoice g_voices[16];
 extern SdWork g_sd_works[16];
 extern SdWork *g_sd;
 extern unsigned char *g_sd_cmd;
-extern void *g_fx_refs[4];
+extern void *g_fx_ref;
 
 #endif  // SYS_SD_MAIN_H

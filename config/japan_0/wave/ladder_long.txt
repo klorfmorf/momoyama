@@ -1,0 +1,7 @@
+// Wave 714 (0x2CA)
+g_ladder_long_vtx_0 = 0x08000000; // type:vtx size:0x100 source:model_0.c
+g_ladder_long_vtx_100 = 0x08000100; // type:vtx size:0x80 source:model_0.c
+g_ladder_long_lights_180 = 0x08000180; // type:lights size:0x18 source:model_0.c
+g_ladder_long_dl_198 = 0x08000198; // type:dl size:0x168 source:model_0.c
+g_ladder_long_planes_300 = 0x08000300; // type:planes size:0xDC source:collision_300.c
+g_ladder_long_tree_3DC = 0x080003DC; // type:tree size:0xF0 source:collision_300.c

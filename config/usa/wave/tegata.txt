@@ -1,2 +1,8 @@
 // Wave 400 (0x190)
-g_tegata_tex_1 = 0x080002F0; // type:tex pic:tegata01_Ntex
+g_tegata_vtx_0 = 0x08000000; // type:vtx size:0xA0 source:model_0.c
+g_tegata_vtx_A0 = 0x080000A0; // type:vtx size:0x80 source:model_0.c
+g_tegata_vtx_120 = 0x08000120; // type:vtx size:0x50 source:model_0.c
+g_tegata_vtx_170 = 0x08000170; // type:vtx size:0x50 source:model_0.c
+g_tegata_lights_1C0 = 0x080001C0; // type:lights size:0x18 source:model_0.c
+g_tegata_dl_1D8 = 0x080001D8; // type:dl size:0x118 source:model_0.c
+g_tegata_tex_1 = 0x080002F0; // type:tex size:0x1000 pic:tegata01_Ntex

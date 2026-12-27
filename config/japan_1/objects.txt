@@ -1,0 +1,1883 @@
+// Objects of each stage. The near_spawns of a grid cell exist only when the player is nearby.
+
+// objects_0
+g_objects_0_defs = 0x08000000; // file:objects_0 type:definitions size:0x120
+g_objects_0_spawns = 0x08000120; // file:objects_0 type:spawns size:0x244
+g_objects_0_grid = 0x08000364; // file:objects_0 type:grid size:0x9F4
+
+// objects_1
+g_objects_1_defs = 0x08000000; // file:objects_1 type:definitions size:0x50
+g_objects_1_spawns = 0x08000050; // file:objects_1 type:spawns size:0xA0
+g_objects_1_grid = 0x080000F0; // file:objects_1 type:grid size:0x20
+
+// objects_2
+g_objects_2_defs = 0x08000000; // file:objects_2 type:definitions size:0x80
+g_objects_2_spawns = 0x08000080; // file:objects_2 type:spawns size:0x118
+g_objects_2_grid = 0x08000198; // file:objects_2 type:grid size:0x3DC
+
+// objects_3
+g_objects_3_defs = 0x08000000; // file:objects_3 type:definitions size:0x60
+g_objects_3_spawns = 0x08000060; // file:objects_3 type:spawns size:0xC8
+g_objects_3_grid = 0x08000128; // file:objects_3 type:grid size:0x79C
+
+// objects_4
+g_objects_4_defs = 0x08000000; // file:objects_4 type:definitions size:0x60
+g_objects_4_spawns = 0x08000060; // file:objects_4 type:spawns size:0xA0
+g_objects_4_grid = 0x08000100; // file:objects_4 type:grid size:0x184
+
+// objects_5
+g_objects_5_defs = 0x08000000; // file:objects_5 type:definitions size:0xC0
+g_objects_5_spawns = 0x080000C0; // file:objects_5 type:spawns size:0x140
+g_objects_5_grid = 0x08000200; // file:objects_5 type:grid size:0x20
+
+// objects_6
+g_objects_6_defs = 0x08000000; // file:objects_6 type:definitions size:0x90
+g_objects_6_spawns = 0x08000090; // file:objects_6 type:spawns size:0x104
+g_objects_6_grid = 0x08000194; // file:objects_6 type:grid size:0x20
+
+// objects_7
+g_objects_7_defs = 0x08000000; // file:objects_7 type:definitions size:0xA0
+g_objects_7_spawns = 0x080000A0; // file:objects_7 type:spawns size:0x118
+g_objects_7_grid = 0x080001B8; // file:objects_7 type:grid size:0x20
+
+// objects_8
+g_objects_8_defs = 0x08000000; // file:objects_8 type:definitions size:0x90
+g_objects_8_spawns = 0x08000090; // file:objects_8 type:spawns size:0xDC
+g_objects_8_grid = 0x0800016C; // file:objects_8 type:grid size:0x20
+
+// objects_9
+g_objects_9_defs = 0x08000000; // file:objects_9 type:definitions size:0x120
+g_objects_9_spawns = 0x08000120; // file:objects_9 type:spawns size:0x1A4
+g_objects_9_grid = 0x080002C4; // file:objects_9 type:grid size:0x20
+
+// objects_10
+g_objects_10_defs = 0x08000000; // file:objects_10 type:definitions size:0xB0
+g_objects_10_spawns = 0x080000B0; // file:objects_10 type:spawns size:0xF0
+g_objects_10_grid = 0x080001A0; // file:objects_10 type:grid size:0x20
+
+// objects_11
+g_objects_11_defs = 0x08000000; // file:objects_11 type:definitions size:0x50
+g_objects_11_spawns = 0x08000050; // file:objects_11 type:spawns size:0x8C
+g_objects_11_grid = 0x080000DC; // file:objects_11 type:grid size:0x20
+
+// objects_12
+g_objects_12_defs = 0x08000000; // file:objects_12 type:definitions size:0xA0
+g_objects_12_spawns = 0x080000A0; // file:objects_12 type:spawns size:0xF0
+g_objects_12_grid = 0x08000190; // file:objects_12 type:grid size:0x20
+
+// objects_13
+g_objects_13_defs = 0x08000000; // file:objects_13 type:definitions size:0x100
+g_objects_13_spawns = 0x08000100; // file:objects_13 type:spawns size:0x154
+g_objects_13_grid = 0x08000254; // file:objects_13 type:grid size:0x20
+
+// objects_14
+g_objects_14_defs = 0x08000000; // file:objects_14 type:definitions size:0x70
+g_objects_14_spawns = 0x08000070; // file:objects_14 type:spawns size:0xF0
+g_objects_14_grid = 0x08000160; // file:objects_14 type:grid size:0x20
+
+// objects_15
+g_objects_15_defs = 0x08000000; // file:objects_15 type:definitions size:0x90
+g_objects_15_spawns = 0x08000090; // file:objects_15 type:spawns size:0xDC
+g_objects_15_grid = 0x0800016C; // file:objects_15 type:grid size:0x20
+
+// objects_16
+g_objects_16_defs = 0x08000000; // file:objects_16 type:definitions size:0xA0
+g_objects_16_spawns = 0x080000A0; // file:objects_16 type:spawns size:0xF0
+g_objects_16_grid = 0x08000190; // file:objects_16 type:grid size:0x20
+
+// objects_17
+g_objects_17_defs = 0x08000000; // file:objects_17 type:definitions size:0x90
+g_objects_17_spawns = 0x08000090; // file:objects_17 type:spawns size:0x104
+g_objects_17_grid = 0x08000194; // file:objects_17 type:grid size:0x20
+
+// objects_18
+g_objects_18_defs = 0x08000000; // file:objects_18 type:definitions size:0x70
+g_objects_18_spawns = 0x08000070; // file:objects_18 type:spawns size:0xC8
+g_objects_18_grid = 0x08000138; // file:objects_18 type:grid size:0x20
+
+// objects_19
+g_objects_19_defs = 0x08000000; // file:objects_19 type:definitions size:0x10
+g_objects_19_spawns = 0x08000010; // file:objects_19 type:spawns size:0x50
+g_objects_19_grid = 0x08000060; // file:objects_19 type:grid size:0x20
+
+// objects_20
+g_objects_20_defs = 0x08000000; // file:objects_20 type:definitions size:0xB0
+g_objects_20_spawns = 0x080000B0; // file:objects_20 type:spawns size:0x104
+g_objects_20_grid = 0x080001B4; // file:objects_20 type:grid size:0x20
+
+// objects_21
+g_objects_21_defs = 0x08000000; // file:objects_21 type:definitions size:0x50
+g_objects_21_spawns = 0x08000050; // file:objects_21 type:spawns size:0x1F4
+g_objects_21_grid = 0x08000244; // file:objects_21 type:grid size:0x20
+
+// objects_22
+g_objects_22_defs = 0x08000000; // file:objects_22 type:definitions size:0xA0
+g_objects_22_spawns = 0x080000A0; // file:objects_22 type:spawns size:0xDC
+g_objects_22_grid = 0x0800017C; // file:objects_22 type:grid size:0x20
+
+// objects_23
+g_objects_23_defs = 0x08000000; // file:objects_23 type:definitions size:0x30
+g_objects_23_spawns = 0x08000030; // file:objects_23 type:spawns size:0x78
+g_objects_23_grid = 0x080000A8; // file:objects_23 type:grid size:0x20
+
+// objects_24
+g_objects_24_spawns = 0x08000000; // file:objects_24 type:spawns size:0x14
+g_objects_24_grid = 0x08000014; // file:objects_24 type:grid size:0x20
+
+// objects_25
+g_objects_25_spawns = 0x08000000; // file:objects_25 type:spawns size:0x14
+g_objects_25_grid = 0x08000014; // file:objects_25 type:grid size:0x20
+
+// objects_26
+g_objects_26_defs = 0x08000000; // file:objects_26 type:definitions size:0xD0
+g_objects_26_spawns = 0x080000D0; // file:objects_26 type:spawns size:0x168
+g_objects_26_grid = 0x08000238; // file:objects_26 type:grid size:0x20
+
+// objects_27
+g_objects_27_spawns = 0x08000000; // file:objects_27 type:spawns size:0x14
+g_objects_27_grid = 0x08000014; // file:objects_27 type:grid size:0x20
+
+// objects_28
+g_objects_28_defs = 0x08000000; // file:objects_28 type:definitions size:0x20
+g_objects_28_spawns = 0x08000020; // file:objects_28 type:spawns size:0x104
+g_objects_28_grid = 0x08000124; // file:objects_28 type:grid size:0x20
+
+// objects_29
+g_objects_29_spawns = 0x08000000; // file:objects_29 type:spawns size:0x14
+g_objects_29_grid = 0x08000014; // file:objects_29 type:grid size:0x20
+
+// objects_30
+g_objects_30_spawns = 0x08000000; // file:objects_30 type:spawns size:0x14
+g_objects_30_grid = 0x08000014; // file:objects_30 type:grid size:0x20
+
+// objects_31
+g_objects_31_spawns = 0x08000000; // file:objects_31 type:spawns size:0x14
+g_objects_31_grid = 0x08000014; // file:objects_31 type:grid size:0x20
+
+// objects_32
+g_objects_32_spawns = 0x08000000; // file:objects_32 type:spawns size:0x14
+g_objects_32_grid = 0x08000014; // file:objects_32 type:grid size:0x20
+
+// objects_33
+g_objects_33_spawns = 0x08000000; // file:objects_33 type:spawns size:0x14
+g_objects_33_grid = 0x08000014; // file:objects_33 type:grid size:0x20
+
+// objects_34
+g_objects_34_spawns = 0x08000000; // file:objects_34 type:spawns size:0x14
+g_objects_34_grid = 0x08000014; // file:objects_34 type:grid size:0x20
+
+// objects_35
+g_objects_35_spawns = 0x08000000; // file:objects_35 type:spawns size:0x14
+g_objects_35_grid = 0x08000014; // file:objects_35 type:grid size:0x20
+
+// objects_36
+g_objects_36_spawns = 0x08000000; // file:objects_36 type:spawns size:0x14
+g_objects_36_grid = 0x08000014; // file:objects_36 type:grid size:0x20
+
+// objects_37
+g_objects_37_spawns = 0x08000000; // file:objects_37 type:spawns size:0x14
+g_objects_37_grid = 0x08000014; // file:objects_37 type:grid size:0x20
+
+// objects_38
+g_objects_38_spawns = 0x08000000; // file:objects_38 type:spawns size:0x14
+g_objects_38_grid = 0x08000014; // file:objects_38 type:grid size:0x20
+
+// objects_39
+g_objects_39_spawns = 0x08000000; // file:objects_39 type:spawns size:0x14
+g_objects_39_grid = 0x08000014; // file:objects_39 type:grid size:0x20
+
+// objects_84
+g_objects_84_defs = 0x08000000; // file:objects_84 type:definitions size:0x60
+g_objects_84_spawns = 0x08000060; // file:objects_84 type:spawns size:0xC8
+g_objects_84_grid = 0x08000128; // file:objects_84 type:grid size:0x20
+
+// objects_86
+g_objects_86_defs = 0x08000000; // file:objects_86 type:definitions size:0x70
+g_objects_86_spawns = 0x08000070; // file:objects_86 type:spawns size:0xDC
+g_objects_86_grid = 0x0800014C; // file:objects_86 type:grid size:0x20
+
+// objects_40
+g_objects_40_defs = 0x08000000; // file:objects_40 type:definitions size:0x40
+g_objects_40_spawns = 0x08000040; // file:objects_40 type:spawns size:0x64
+g_objects_40_grid = 0x080000A4; // file:objects_40 type:grid size:0x20
+
+// objects_41
+g_objects_41_spawns = 0x08000000; // file:objects_41 type:spawns size:0x14
+g_objects_41_grid = 0x08000014; // file:objects_41 type:grid size:0x20
+
+// objects_47
+g_objects_47_defs = 0x08000000; // file:objects_47 type:definitions size:0xA0
+g_objects_47_spawns = 0x080000A0; // file:objects_47 type:spawns size:0xF0
+g_objects_47_grid = 0x08000190; // file:objects_47 type:grid size:0x20
+
+// objects_48
+g_objects_48_defs = 0x08000000; // file:objects_48 type:definitions size:0xF0
+g_objects_48_spawns = 0x080000F0; // file:objects_48 type:spawns size:0x21C
+g_objects_48_grid = 0x0800030C; // file:objects_48 type:grid size:0x20
+
+// objects_49
+g_objects_49_defs = 0x08000000; // file:objects_49 type:definitions size:0xE0
+g_objects_49_spawns = 0x080000E0; // file:objects_49 type:spawns size:0x12C
+g_objects_49_grid = 0x0800020C; // file:objects_49 type:grid size:0x20
+
+// objects_50
+g_objects_50_defs = 0x08000000; // file:objects_50 type:definitions size:0x1B0
+g_objects_50_spawns = 0x080001B0; // file:objects_50 type:spawns size:0x230
+g_objects_50_grid = 0x080003E0; // file:objects_50 type:grid size:0x20
+
+// objects_51
+g_objects_51_defs = 0x08000000; // file:objects_51 type:definitions size:0x90
+g_objects_51_spawns = 0x08000090; // file:objects_51 type:spawns size:0x154
+g_objects_51_grid = 0x080001E4; // file:objects_51 type:grid size:0x20
+
+// objects_52
+g_objects_52_defs = 0x08000000; // file:objects_52 type:definitions size:0x170
+g_objects_52_spawns = 0x08000170; // file:objects_52 type:spawns size:0x2BC
+g_objects_52_grid = 0x0800042C; // file:objects_52 type:grid size:0x20
+
+// objects_53
+g_objects_53_defs = 0x08000000; // file:objects_53 type:definitions size:0x90
+g_objects_53_spawns = 0x08000090; // file:objects_53 type:spawns size:0x12C
+g_objects_53_grid = 0x080001BC; // file:objects_53 type:grid size:0x20
+
+// objects_54
+g_objects_54_defs = 0x08000000; // file:objects_54 type:definitions size:0xF0
+g_objects_54_spawns = 0x080000F0; // file:objects_54 type:spawns size:0x17C
+g_objects_54_grid = 0x0800026C; // file:objects_54 type:grid size:0x20
+
+// objects_55
+g_objects_55_defs = 0x08000000; // file:objects_55 type:definitions size:0x30
+g_objects_55_spawns = 0x08000030; // file:objects_55 type:spawns size:0x50
+g_objects_55_grid = 0x08000080; // file:objects_55 type:grid size:0x20
+
+// objects_56
+g_objects_56_defs = 0x08000000; // file:objects_56 type:definitions size:0x30
+g_objects_56_spawns = 0x08000030; // file:objects_56 type:spawns size:0x50
+g_objects_56_grid = 0x08000080; // file:objects_56 type:grid size:0x20
+
+// objects_57
+g_objects_57_defs = 0x08000000; // file:objects_57 type:definitions size:0x90
+g_objects_57_spawns = 0x08000090; // file:objects_57 type:spawns size:0x12C
+g_objects_57_grid = 0x080001BC; // file:objects_57 type:grid size:0x20
+
+// objects_58
+g_objects_58_defs = 0x08000000; // file:objects_58 type:definitions size:0x100
+g_objects_58_spawns = 0x08000100; // file:objects_58 type:spawns size:0x1E0
+g_objects_58_grid = 0x080002E0; // file:objects_58 type:grid size:0x20
+
+// objects_59
+g_objects_59_defs = 0x08000000; // file:objects_59 type:definitions size:0x70
+g_objects_59_spawns = 0x08000070; // file:objects_59 type:spawns size:0x104
+g_objects_59_grid = 0x08000174; // file:objects_59 type:grid size:0x20
+
+// objects_60
+g_objects_60_defs = 0x08000000; // file:objects_60 type:definitions size:0xB0
+g_objects_60_spawns = 0x080000B0; // file:objects_60 type:spawns size:0x1E0
+g_objects_60_grid = 0x08000290; // file:objects_60 type:grid size:0x20
+
+// objects_61
+g_objects_61_spawns = 0x08000000; // file:objects_61 type:spawns size:0x14
+g_objects_61_grid = 0x08000014; // file:objects_61 type:grid size:0x20
+
+// objects_62
+g_objects_62_defs = 0x08000000; // file:objects_62 type:definitions size:0xA0
+g_objects_62_spawns = 0x080000A0; // file:objects_62 type:spawns size:0x12C
+g_objects_62_grid = 0x080001CC; // file:objects_62 type:grid size:0x20
+
+// objects_63
+g_objects_63_defs = 0x08000000; // file:objects_63 type:definitions size:0x130
+g_objects_63_spawns = 0x08000130; // file:objects_63 type:spawns size:0x1E0
+g_objects_63_grid = 0x08000310; // file:objects_63 type:grid size:0x20
+
+// objects_64
+g_objects_64_defs = 0x08000000; // file:objects_64 type:definitions size:0x60
+g_objects_64_spawns = 0x08000060; // file:objects_64 type:spawns size:0xDC
+g_objects_64_grid = 0x0800013C; // file:objects_64 type:grid size:0x20
+
+// objects_65
+g_objects_65_defs = 0x08000000; // file:objects_65 type:definitions size:0x80
+g_objects_65_spawns = 0x08000080; // file:objects_65 type:spawns size:0x118
+g_objects_65_grid = 0x08000198; // file:objects_65 type:grid size:0x20
+
+// objects_66
+g_objects_66_defs = 0x08000000; // file:objects_66 type:definitions size:0x50
+g_objects_66_spawns = 0x08000050; // file:objects_66 type:spawns size:0x8C
+g_objects_66_grid = 0x080000DC; // file:objects_66 type:grid size:0x20
+
+// objects_67
+g_objects_67_defs = 0x08000000; // file:objects_67 type:definitions size:0xA0
+g_objects_67_spawns = 0x080000A0; // file:objects_67 type:spawns size:0x140
+g_objects_67_grid = 0x080001E0; // file:objects_67 type:grid size:0x20
+
+// objects_68
+g_objects_68_defs = 0x08000000; // file:objects_68 type:definitions size:0x90
+g_objects_68_spawns = 0x08000090; // file:objects_68 type:spawns size:0x17C
+g_objects_68_grid = 0x0800020C; // file:objects_68 type:grid size:0x20
+
+// objects_69
+g_objects_69_defs = 0x08000000; // file:objects_69 type:definitions size:0x70
+g_objects_69_spawns = 0x08000070; // file:objects_69 type:spawns size:0xA0
+g_objects_69_grid = 0x08000110; // file:objects_69 type:grid size:0x20
+
+// objects_70
+g_objects_70_defs = 0x08000000; // file:objects_70 type:definitions size:0xB0
+g_objects_70_spawns = 0x080000B0; // file:objects_70 type:spawns size:0x168
+g_objects_70_grid = 0x08000218; // file:objects_70 type:grid size:0x20
+
+// objects_71
+g_objects_71_spawns = 0x08000000; // file:objects_71 type:spawns size:0x14
+g_objects_71_grid = 0x08000014; // file:objects_71 type:grid size:0x20
+
+// objects_72
+g_objects_72_spawns = 0x08000000; // file:objects_72 type:spawns size:0x14
+g_objects_72_grid = 0x08000014; // file:objects_72 type:grid size:0x20
+
+// objects_73
+g_objects_73_defs = 0x08000000; // file:objects_73 type:definitions size:0xA0
+g_objects_73_spawns = 0x080000A0; // file:objects_73 type:spawns size:0xDC
+g_objects_73_grid = 0x0800017C; // file:objects_73 type:grid size:0x20
+
+// objects_85
+g_objects_85_defs = 0x08000000; // file:objects_85 type:definitions size:0x50
+g_objects_85_spawns = 0x08000050; // file:objects_85 type:spawns size:0x78
+g_objects_85_grid = 0x080000C8; // file:objects_85 type:grid size:0x20
+
+// objects_89
+g_objects_89_defs = 0x08000000; // file:objects_89 type:definitions size:0x30
+g_objects_89_spawns = 0x08000030; // file:objects_89 type:spawns size:0x50
+g_objects_89_grid = 0x08000080; // file:objects_89 type:grid size:0x20
+
+// objects_90
+g_objects_90_defs = 0x08000000; // file:objects_90 type:definitions size:0xE0
+g_objects_90_spawns = 0x080000E0; // file:objects_90 type:spawns size:0x190
+g_objects_90_grid = 0x08000270; // file:objects_90 type:grid size:0x20
+
+// objects_91
+g_objects_91_defs = 0x08000000; // file:objects_91 type:definitions size:0x100
+g_objects_91_spawns = 0x08000100; // file:objects_91 type:spawns size:0x1F4
+g_objects_91_grid = 0x080002F4; // file:objects_91 type:grid size:0x20
+
+// objects_92
+g_objects_92_defs = 0x08000000; // file:objects_92 type:definitions size:0xE0
+g_objects_92_spawns = 0x080000E0; // file:objects_92 type:spawns size:0x168
+g_objects_92_grid = 0x08000248; // file:objects_92 type:grid size:0x20
+
+// objects_93
+g_objects_93_defs = 0x08000000; // file:objects_93 type:definitions size:0xE0
+g_objects_93_spawns = 0x080000E0; // file:objects_93 type:spawns size:0x154
+g_objects_93_grid = 0x08000234; // file:objects_93 type:grid size:0x20
+
+// objects_94
+g_objects_94_defs = 0x08000000; // file:objects_94 type:definitions size:0xB0
+g_objects_94_spawns = 0x080000B0; // file:objects_94 type:spawns size:0x12C
+g_objects_94_grid = 0x080001DC; // file:objects_94 type:grid size:0x20
+
+// objects_95
+g_objects_95_defs = 0x08000000; // file:objects_95 type:definitions size:0xE0
+g_objects_95_spawns = 0x080000E0; // file:objects_95 type:spawns size:0x140
+g_objects_95_grid = 0x08000220; // file:objects_95 type:grid size:0x20
+
+// objects_96
+g_objects_96_defs = 0x08000000; // file:objects_96 type:definitions size:0xD0
+g_objects_96_spawns = 0x080000D0; // file:objects_96 type:spawns size:0x168
+g_objects_96_grid = 0x08000238; // file:objects_96 type:grid size:0x20
+
+// objects_97
+g_objects_97_defs = 0x08000000; // file:objects_97 type:definitions size:0xE0
+g_objects_97_spawns = 0x080000E0; // file:objects_97 type:spawns size:0x1B8
+g_objects_97_grid = 0x08000298; // file:objects_97 type:grid size:0x20
+
+// objects_98
+g_objects_98_defs = 0x08000000; // file:objects_98 type:definitions size:0xE0
+g_objects_98_spawns = 0x080000E0; // file:objects_98 type:spawns size:0x12C
+g_objects_98_grid = 0x0800020C; // file:objects_98 type:grid size:0x20
+
+// objects_99
+g_objects_99_defs = 0x08000000; // file:objects_99 type:definitions size:0x120
+g_objects_99_spawns = 0x08000120; // file:objects_99 type:spawns size:0x17C
+g_objects_99_grid = 0x0800029C; // file:objects_99 type:grid size:0x20
+
+// objects_100
+g_objects_100_defs = 0x08000000; // file:objects_100 type:definitions size:0xD0
+g_objects_100_spawns = 0x080000D0; // file:objects_100 type:spawns size:0x190
+g_objects_100_grid = 0x08000260; // file:objects_100 type:grid size:0x20
+
+// objects_101
+g_objects_101_defs = 0x08000000; // file:objects_101 type:definitions size:0x90
+g_objects_101_spawns = 0x08000090; // file:objects_101 type:spawns size:0xF0
+g_objects_101_grid = 0x08000180; // file:objects_101 type:grid size:0x20
+
+// objects_102
+g_objects_102_defs = 0x08000000; // file:objects_102 type:definitions size:0xD0
+g_objects_102_spawns = 0x080000D0; // file:objects_102 type:spawns size:0x190
+g_objects_102_grid = 0x08000260; // file:objects_102 type:grid size:0x20
+
+// objects_103
+g_objects_103_defs = 0x08000000; // file:objects_103 type:definitions size:0xB0
+g_objects_103_spawns = 0x080000B0; // file:objects_103 type:spawns size:0x104
+g_objects_103_grid = 0x080001B4; // file:objects_103 type:grid size:0x20
+
+// objects_104
+g_objects_104_defs = 0x08000000; // file:objects_104 type:definitions size:0x90
+g_objects_104_spawns = 0x08000090; // file:objects_104 type:spawns size:0x104
+g_objects_104_grid = 0x08000194; // file:objects_104 type:grid size:0x20
+
+// objects_105
+g_objects_105_defs = 0x08000000; // file:objects_105 type:definitions size:0x90
+g_objects_105_spawns = 0x08000090; // file:objects_105 type:spawns size:0x118
+g_objects_105_grid = 0x080001A8; // file:objects_105 type:grid size:0x20
+
+// objects_106
+g_objects_106_defs = 0x08000000; // file:objects_106 type:definitions size:0xA0
+g_objects_106_spawns = 0x080000A0; // file:objects_106 type:spawns size:0x12C
+g_objects_106_grid = 0x080001CC; // file:objects_106 type:grid size:0x20
+
+// objects_107
+g_objects_107_defs = 0x08000000; // file:objects_107 type:definitions size:0x90
+g_objects_107_spawns = 0x08000090; // file:objects_107 type:spawns size:0x154
+g_objects_107_grid = 0x080001E4; // file:objects_107 type:grid size:0x20
+
+// objects_108
+g_objects_108_defs = 0x08000000; // file:objects_108 type:definitions size:0x140
+g_objects_108_spawns = 0x08000140; // file:objects_108 type:spawns size:0x1E0
+g_objects_108_grid = 0x08000320; // file:objects_108 type:grid size:0x20
+
+// objects_109
+g_objects_109_defs = 0x08000000; // file:objects_109 type:definitions size:0x110
+g_objects_109_spawns = 0x08000110; // file:objects_109 type:spawns size:0x1CC
+g_objects_109_grid = 0x080002DC; // file:objects_109 type:grid size:0x20
+
+// objects_110
+g_objects_110_defs = 0x08000000; // file:objects_110 type:definitions size:0xB0
+g_objects_110_spawns = 0x080000B0; // file:objects_110 type:spawns size:0x17C
+g_objects_110_grid = 0x0800022C; // file:objects_110 type:grid size:0x20
+
+// objects_111
+g_objects_111_defs = 0x08000000; // file:objects_111 type:definitions size:0x170
+g_objects_111_spawns = 0x08000170; // file:objects_111 type:spawns size:0x26C
+g_objects_111_grid = 0x080003DC; // file:objects_111 type:grid size:0x574
+
+// objects_112
+g_objects_112_defs = 0x08000000; // file:objects_112 type:definitions size:0x80
+g_objects_112_spawns = 0x08000080; // file:objects_112 type:spawns size:0x12C
+g_objects_112_grid = 0x080001AC; // file:objects_112 type:grid size:0x20
+
+// objects_113
+g_objects_113_defs = 0x08000000; // file:objects_113 type:definitions size:0x70
+g_objects_113_spawns = 0x08000070; // file:objects_113 type:spawns size:0xA0
+g_objects_113_grid = 0x08000110; // file:objects_113 type:grid size:0x20
+
+// objects_114
+g_objects_114_spawns = 0x08000000; // file:objects_114 type:spawns size:0x14
+g_objects_114_grid = 0x08000014; // file:objects_114 type:grid size:0x20
+
+// objects_115
+g_objects_115_spawns = 0x08000000; // file:objects_115 type:spawns size:0x14
+g_objects_115_grid = 0x08000014; // file:objects_115 type:grid size:0x20
+
+// objects_116
+g_objects_116_spawns = 0x08000000; // file:objects_116 type:spawns size:0x14
+g_objects_116_grid = 0x08000014; // file:objects_116 type:grid size:0x20
+
+// objects_117
+g_objects_117_spawns = 0x08000000; // file:objects_117 type:spawns size:0x14
+g_objects_117_grid = 0x08000014; // file:objects_117 type:grid size:0x20
+
+// objects_118
+g_objects_118_spawns = 0x08000000; // file:objects_118 type:spawns size:0x14
+g_objects_118_grid = 0x08000014; // file:objects_118 type:grid size:0x20
+
+// objects_119
+g_objects_119_spawns = 0x08000000; // file:objects_119 type:spawns size:0x14
+g_objects_119_grid = 0x08000014; // file:objects_119 type:grid size:0x20
+
+// objects_120
+g_objects_120_spawns = 0x08000000; // file:objects_120 type:spawns size:0x14
+g_objects_120_grid = 0x08000014; // file:objects_120 type:grid size:0x20
+
+// objects_128
+g_objects_128_defs = 0x08000000; // file:objects_128 type:definitions size:0x10
+g_objects_128_spawns = 0x08000010; // file:objects_128 type:spawns size:0x28
+g_objects_128_grid = 0x08000038; // file:objects_128 type:grid size:0x20
+
+// objects_129
+g_objects_129_defs = 0x08000000; // file:objects_129 type:definitions size:0x80
+g_objects_129_spawns = 0x08000080; // file:objects_129 type:spawns size:0xB4
+g_objects_129_grid = 0x08000134; // file:objects_129 type:grid size:0x20
+
+// objects_130
+g_objects_130_defs = 0x08000000; // file:objects_130 type:definitions size:0x130
+g_objects_130_spawns = 0x08000130; // file:objects_130 type:spawns size:0x1E0
+g_objects_130_grid = 0x08000310; // file:objects_130 type:grid size:0x20
+
+// objects_131
+g_objects_131_defs = 0x08000000; // file:objects_131 type:definitions size:0xC0
+g_objects_131_spawns = 0x080000C0; // file:objects_131 type:spawns size:0x140
+g_objects_131_grid = 0x08000200; // file:objects_131 type:grid size:0x20
+
+// objects_132
+g_objects_132_defs = 0x08000000; // file:objects_132 type:definitions size:0x10
+g_objects_132_spawns = 0x08000010; // file:objects_132 type:spawns size:0x3C
+g_objects_132_grid = 0x0800004C; // file:objects_132 type:grid size:0x20
+
+// objects_133
+g_objects_133_defs = 0x08000000; // file:objects_133 type:definitions size:0x130
+g_objects_133_spawns = 0x08000130; // file:objects_133 type:spawns size:0x1F4
+g_objects_133_grid = 0x08000324; // file:objects_133 type:grid size:0x20
+
+// objects_134
+g_objects_134_defs = 0x08000000; // file:objects_134 type:definitions size:0xF0
+g_objects_134_spawns = 0x080000F0; // file:objects_134 type:spawns size:0x294
+g_objects_134_grid = 0x08000384; // file:objects_134 type:grid size:0x20
+
+// objects_135
+g_objects_135_defs = 0x08000000; // file:objects_135 type:definitions size:0xC0
+g_objects_135_spawns = 0x080000C0; // file:objects_135 type:spawns size:0x2D0
+g_objects_135_grid = 0x08000390; // file:objects_135 type:grid size:0x20
+
+// objects_136
+g_objects_136_defs = 0x08000000; // file:objects_136 type:definitions size:0x40
+g_objects_136_spawns = 0x08000040; // file:objects_136 type:spawns size:0x64
+g_objects_136_grid = 0x080000A4; // file:objects_136 type:grid size:0x20
+
+// objects_137
+g_objects_137_defs = 0x08000000; // file:objects_137 type:definitions size:0xA0
+g_objects_137_spawns = 0x080000A0; // file:objects_137 type:spawns size:0x1A4
+g_objects_137_grid = 0x08000244; // file:objects_137 type:grid size:0x20
+
+// objects_138
+g_objects_138_defs = 0x08000000; // file:objects_138 type:definitions size:0xA0
+g_objects_138_spawns = 0x080000A0; // file:objects_138 type:spawns size:0x12C
+g_objects_138_grid = 0x080001CC; // file:objects_138 type:grid size:0x20
+
+// objects_139
+g_objects_139_defs = 0x08000000; // file:objects_139 type:definitions size:0x80
+g_objects_139_spawns = 0x08000080; // file:objects_139 type:spawns size:0xB4
+g_objects_139_grid = 0x08000134; // file:objects_139 type:grid size:0x20
+
+// objects_140
+g_objects_140_defs = 0x08000000; // file:objects_140 type:definitions size:0x150
+g_objects_140_spawns = 0x08000150; // file:objects_140 type:spawns size:0x230
+g_objects_140_grid = 0x08000380; // file:objects_140 type:grid size:0x20
+
+// objects_141
+g_objects_141_defs = 0x08000000; // file:objects_141 type:definitions size:0xA0
+g_objects_141_spawns = 0x080000A0; // file:objects_141 type:spawns size:0x140
+g_objects_141_grid = 0x080001E0; // file:objects_141 type:grid size:0x20
+
+// objects_142
+g_objects_142_defs = 0x08000000; // file:objects_142 type:definitions size:0x80
+g_objects_142_spawns = 0x08000080; // file:objects_142 type:spawns size:0xDC
+g_objects_142_grid = 0x0800015C; // file:objects_142 type:grid size:0x20
+
+// objects_143
+g_objects_143_spawns = 0x08000000; // file:objects_143 type:spawns size:0x14
+g_objects_143_grid = 0x08000014; // file:objects_143 type:grid size:0x20
+
+// objects_144
+g_objects_144_defs = 0x08000000; // file:objects_144 type:definitions size:0xC0
+g_objects_144_spawns = 0x080000C0; // file:objects_144 type:spawns size:0x12C
+g_objects_144_grid = 0x080001EC; // file:objects_144 type:grid size:0x20
+
+// objects_145
+g_objects_145_defs = 0x08000000; // file:objects_145 type:definitions size:0x1F0
+g_objects_145_spawns = 0x080001F0; // file:objects_145 type:spawns size:0x2E4
+g_objects_145_grid = 0x080004D4; // file:objects_145 type:grid size:0x20
+
+// objects_146
+g_objects_146_spawns = 0x08000000; // file:objects_146 type:spawns size:0x14
+g_objects_146_grid = 0x08000014; // file:objects_146 type:grid size:0x20
+
+// objects_147
+g_objects_147_spawns = 0x08000000; // file:objects_147 type:spawns size:0x14
+g_objects_147_grid = 0x08000014; // file:objects_147 type:grid size:0x20
+
+// objects_148
+g_objects_148_defs = 0x08000000; // file:objects_148 type:definitions size:0x70
+g_objects_148_spawns = 0x08000070; // file:objects_148 type:spawns size:0xA0
+g_objects_148_grid = 0x08000110; // file:objects_148 type:grid size:0x20
+
+// objects_149
+g_objects_149_defs = 0x08000000; // file:objects_149 type:definitions size:0xC0
+g_objects_149_spawns = 0x080000C0; // file:objects_149 type:spawns size:0x140
+g_objects_149_grid = 0x08000200; // file:objects_149 type:grid size:0x20
+
+// objects_150
+g_objects_150_defs = 0x08000000; // file:objects_150 type:definitions size:0x90
+g_objects_150_spawns = 0x08000090; // file:objects_150 type:spawns size:0x118
+g_objects_150_grid = 0x080001A8; // file:objects_150 type:grid size:0x20
+
+// objects_151
+g_objects_151_defs = 0x08000000; // file:objects_151 type:definitions size:0xB0
+g_objects_151_spawns = 0x080000B0; // file:objects_151 type:spawns size:0x154
+g_objects_151_grid = 0x08000204; // file:objects_151 type:grid size:0x20
+
+// objects_152
+g_objects_152_defs = 0x08000000; // file:objects_152 type:definitions size:0xD0
+g_objects_152_spawns = 0x080000D0; // file:objects_152 type:spawns size:0x17C
+g_objects_152_grid = 0x0800024C; // file:objects_152 type:grid size:0x20
+
+// objects_153
+g_objects_153_defs = 0x08000000; // file:objects_153 type:definitions size:0xE0
+g_objects_153_spawns = 0x080000E0; // file:objects_153 type:spawns size:0x17C
+g_objects_153_grid = 0x0800025C; // file:objects_153 type:grid size:0x20
+
+// objects_154
+g_objects_154_spawns = 0x08000000; // file:objects_154 type:spawns size:0x14
+g_objects_154_grid = 0x08000014; // file:objects_154 type:grid size:0x20
+
+// objects_155
+g_objects_155_spawns = 0x08000000; // file:objects_155 type:spawns size:0x14
+g_objects_155_grid = 0x08000014; // file:objects_155 type:grid size:0x20
+
+// objects_156
+g_objects_156_spawns = 0x08000000; // file:objects_156 type:spawns size:0x14
+g_objects_156_grid = 0x08000014; // file:objects_156 type:grid size:0x20
+
+// objects_157
+g_objects_157_defs = 0x08000000; // file:objects_157 type:definitions size:0x50
+g_objects_157_spawns = 0x08000050; // file:objects_157 type:spawns size:0x78
+g_objects_157_grid = 0x080000C8; // file:objects_157 type:grid size:0x20
+
+// objects_168
+g_objects_168_defs = 0x08000000; // file:objects_168 type:definitions size:0x70
+g_objects_168_spawns = 0x08000070; // file:objects_168 type:spawns size:0xDC
+g_objects_168_grid = 0x0800014C; // file:objects_168 type:grid size:0x20
+
+// objects_169
+g_objects_169_defs = 0x08000000; // file:objects_169 type:definitions size:0xA0
+g_objects_169_spawns = 0x080000A0; // file:objects_169 type:spawns size:0x12C
+g_objects_169_grid = 0x080001CC; // file:objects_169 type:grid size:0x20
+
+// objects_170
+g_objects_170_defs = 0x08000000; // file:objects_170 type:definitions size:0xC0
+g_objects_170_spawns = 0x080000C0; // file:objects_170 type:spawns size:0x168
+g_objects_170_grid = 0x08000228; // file:objects_170 type:grid size:0x20
+
+// objects_171
+g_objects_171_defs = 0x08000000; // file:objects_171 type:definitions size:0x70
+g_objects_171_spawns = 0x08000070; // file:objects_171 type:spawns size:0xA0
+g_objects_171_grid = 0x08000110; // file:objects_171 type:grid size:0x20
+
+// objects_172
+g_objects_172_defs = 0x08000000; // file:objects_172 type:definitions size:0x90
+g_objects_172_spawns = 0x08000090; // file:objects_172 type:spawns size:0xC8
+g_objects_172_grid = 0x08000158; // file:objects_172 type:grid size:0x20
+
+// objects_173
+g_objects_173_defs = 0x08000000; // file:objects_173 type:definitions size:0x90
+g_objects_173_spawns = 0x08000090; // file:objects_173 type:spawns size:0x118
+g_objects_173_grid = 0x080001A8; // file:objects_173 type:grid size:0x20
+
+// objects_174
+g_objects_174_defs = 0x08000000; // file:objects_174 type:definitions size:0xF0
+g_objects_174_spawns = 0x080000F0; // file:objects_174 type:spawns size:0x168
+g_objects_174_grid = 0x08000258; // file:objects_174 type:grid size:0x20
+
+// objects_175
+g_objects_175_defs = 0x08000000; // file:objects_175 type:definitions size:0x80
+g_objects_175_spawns = 0x08000080; // file:objects_175 type:spawns size:0xF0
+g_objects_175_grid = 0x08000170; // file:objects_175 type:grid size:0x20
+
+// objects_176
+g_objects_176_defs = 0x08000000; // file:objects_176 type:definitions size:0xC0
+g_objects_176_spawns = 0x080000C0; // file:objects_176 type:spawns size:0x140
+g_objects_176_grid = 0x08000200; // file:objects_176 type:grid size:0x20
+
+// objects_177
+g_objects_177_defs = 0x08000000; // file:objects_177 type:definitions size:0x70
+g_objects_177_spawns = 0x08000070; // file:objects_177 type:spawns size:0xDC
+g_objects_177_grid = 0x0800014C; // file:objects_177 type:grid size:0x20
+
+// objects_178
+g_objects_178_defs = 0x08000000; // file:objects_178 type:definitions size:0x130
+g_objects_178_spawns = 0x08000130; // file:objects_178 type:spawns size:0x190
+g_objects_178_grid = 0x080002C0; // file:objects_178 type:grid size:0x20
+
+// objects_179
+g_objects_179_defs = 0x08000000; // file:objects_179 type:definitions size:0x80
+g_objects_179_spawns = 0x08000080; // file:objects_179 type:spawns size:0xF0
+g_objects_179_grid = 0x08000170; // file:objects_179 type:grid size:0x20
+
+// objects_180
+g_objects_180_defs = 0x08000000; // file:objects_180 type:definitions size:0x70
+g_objects_180_spawns = 0x08000070; // file:objects_180 type:spawns size:0xA0
+g_objects_180_grid = 0x08000110; // file:objects_180 type:grid size:0x20
+
+// objects_181
+g_objects_181_defs = 0x08000000; // file:objects_181 type:definitions size:0xD0
+g_objects_181_spawns = 0x080000D0; // file:objects_181 type:spawns size:0x118
+g_objects_181_grid = 0x080001E8; // file:objects_181 type:grid size:0x20
+
+// objects_182
+g_objects_182_defs = 0x08000000; // file:objects_182 type:definitions size:0x140
+g_objects_182_spawns = 0x08000140; // file:objects_182 type:spawns size:0x1E0
+g_objects_182_grid = 0x08000320; // file:objects_182 type:grid size:0x20
+
+// objects_183
+g_objects_183_defs = 0x08000000; // file:objects_183 type:definitions size:0x110
+g_objects_183_spawns = 0x08000110; // file:objects_183 type:spawns size:0x154
+g_objects_183_spawns_1 = 0x08000264; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_2 = 0x0800028C; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_3 = 0x080002B4; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_4 = 0x080002DC; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_5 = 0x08000304; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_6 = 0x0800032C; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_7 = 0x08000354; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_8 = 0x0800037C; // file:objects_183 type:near_spawns size:0x28
+g_objects_183_spawns_9 = 0x080003A4; // file:objects_183 type:near_spawns size:0x3C
+g_objects_183_grid = 0x080003E0; // file:objects_183 type:grid size:0x724
+
+// objects_184
+g_objects_184_defs = 0x08000000; // file:objects_184 type:definitions size:0xC0
+g_objects_184_spawns = 0x080000C0; // file:objects_184 type:spawns size:0x140
+g_objects_184_grid = 0x08000200; // file:objects_184 type:grid size:0x20
+
+// objects_185
+g_objects_185_defs = 0x08000000; // file:objects_185 type:definitions size:0x160
+g_objects_185_spawns = 0x08000160; // file:objects_185 type:spawns size:0x1F4
+g_objects_185_grid = 0x08000354; // file:objects_185 type:grid size:0x20
+
+// objects_186
+g_objects_186_defs = 0x08000000; // file:objects_186 type:definitions size:0x120
+g_objects_186_spawns = 0x08000120; // file:objects_186 type:spawns size:0x190
+g_objects_186_grid = 0x080002B0; // file:objects_186 type:grid size:0x20
+
+// objects_187
+g_objects_187_defs = 0x08000000; // file:objects_187 type:definitions size:0xC0
+g_objects_187_spawns = 0x080000C0; // file:objects_187 type:spawns size:0x168
+g_objects_187_grid = 0x08000228; // file:objects_187 type:grid size:0x20
+
+// objects_188
+g_objects_188_defs = 0x08000000; // file:objects_188 type:definitions size:0xC0
+g_objects_188_spawns = 0x080000C0; // file:objects_188 type:spawns size:0x12C
+g_objects_188_grid = 0x080001EC; // file:objects_188 type:grid size:0x20
+
+// objects_189
+g_objects_189_defs = 0x08000000; // file:objects_189 type:definitions size:0x100
+g_objects_189_spawns = 0x08000100; // file:objects_189 type:spawns size:0x168
+g_objects_189_grid = 0x08000268; // file:objects_189 type:grid size:0x20
+
+// objects_190
+g_objects_190_defs = 0x08000000; // file:objects_190 type:definitions size:0xA0
+g_objects_190_spawns = 0x080000A0; // file:objects_190 type:spawns size:0x1B8
+g_objects_190_grid = 0x08000258; // file:objects_190 type:grid size:0x20
+
+// objects_191
+g_objects_191_defs = 0x08000000; // file:objects_191 type:definitions size:0x80
+g_objects_191_spawns = 0x08000080; // file:objects_191 type:spawns size:0x104
+g_objects_191_grid = 0x08000184; // file:objects_191 type:grid size:0x20
+
+// objects_192
+g_objects_192_defs = 0x08000000; // file:objects_192 type:definitions size:0x90
+g_objects_192_spawns = 0x08000090; // file:objects_192 type:spawns size:0x118
+g_objects_192_grid = 0x080001A8; // file:objects_192 type:grid size:0x20
+
+// objects_193
+g_objects_193_defs = 0x08000000; // file:objects_193 type:definitions size:0x50
+g_objects_193_spawns = 0x08000050; // file:objects_193 type:spawns size:0x78
+g_objects_193_grid = 0x080000C8; // file:objects_193 type:grid size:0x20
+
+// objects_197
+g_objects_197_defs = 0x08000000; // file:objects_197 type:definitions size:0x60
+g_objects_197_spawns = 0x08000060; // file:objects_197 type:spawns size:0xDC
+g_objects_197_grid = 0x0800013C; // file:objects_197 type:grid size:0x20
+
+// objects_300
+g_objects_300_defs = 0x08000000; // file:objects_300 type:definitions size:0x1B0
+g_objects_300_spawns = 0x080001B0; // file:objects_300 type:spawns size:0x12C
+g_objects_300_spawns_1 = 0x080002DC; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_2 = 0x08000304; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_3 = 0x0800032C; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_4 = 0x08000354; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_5 = 0x0800037C; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_6 = 0x080003B8; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_7 = 0x080003E0; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_8 = 0x0800041C; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_9 = 0x08000444; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_10 = 0x0800046C; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_11 = 0x08000494; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_12 = 0x080004BC; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_13 = 0x080004E4; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_14 = 0x0800050C; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_15 = 0x08000534; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_16 = 0x08000570; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_17 = 0x08000598; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_18 = 0x080005C0; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_19 = 0x080005E8; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_20 = 0x08000610; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_21 = 0x08000638; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_22 = 0x08000660; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_23 = 0x0800069C; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_24 = 0x080006C4; // file:objects_300 type:near_spawns size:0x50
+g_objects_300_spawns_25 = 0x08000714; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_26 = 0x0800073C; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_27 = 0x08000778; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_28 = 0x080007A0; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_29 = 0x080007C8; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_30 = 0x08000804; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_31 = 0x0800082C; // file:objects_300 type:near_spawns size:0x3C
+g_objects_300_spawns_32 = 0x08000868; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_33 = 0x08000890; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_spawns_34 = 0x080008B8; // file:objects_300 type:near_spawns size:0x28
+g_objects_300_grid = 0x080008E0; // file:objects_300 type:grid size:0x3E4
+
+// objects_301
+g_objects_301_defs = 0x08000000; // file:objects_301 type:definitions size:0x1E0
+g_objects_301_spawns = 0x080001E0; // file:objects_301 type:spawns size:0x104
+g_objects_301_spawns_1 = 0x080002E4; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_2 = 0x08000320; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_3 = 0x0800035C; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_4 = 0x08000384; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_5 = 0x080003AC; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_6 = 0x080003E8; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_7 = 0x08000410; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_8 = 0x0800044C; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_9 = 0x08000474; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_10 = 0x0800049C; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_11 = 0x080004C4; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_12 = 0x08000500; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_13 = 0x0800053C; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_14 = 0x08000564; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_15 = 0x0800058C; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_16 = 0x080005B4; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_17 = 0x080005DC; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_18 = 0x08000604; // file:objects_301 type:near_spawns size:0x3C
+g_objects_301_spawns_19 = 0x08000640; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_20 = 0x08000668; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_21 = 0x08000690; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_22 = 0x080006B8; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_23 = 0x080006E0; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_spawns_24 = 0x08000708; // file:objects_301 type:near_spawns size:0x28
+g_objects_301_grid = 0x08000730; // file:objects_301 type:grid size:0x16C0
+
+// objects_302
+g_objects_302_defs = 0x08000000; // file:objects_302 type:definitions size:0x70
+g_objects_302_spawns = 0x08000070; // file:objects_302 type:spawns size:0xF0
+g_objects_302_grid = 0x08000160; // file:objects_302 type:grid size:0x20
+
+// objects_303
+g_objects_303_defs = 0x08000000; // file:objects_303 type:definitions size:0x90
+g_objects_303_spawns = 0x08000090; // file:objects_303 type:spawns size:0xC8
+g_objects_303_grid = 0x08000158; // file:objects_303 type:grid size:0x20
+
+// objects_304
+g_objects_304_defs = 0x08000000; // file:objects_304 type:definitions size:0x150
+g_objects_304_spawns = 0x08000150; // file:objects_304 type:spawns size:0x1CC
+g_objects_304_grid = 0x0800031C; // file:objects_304 type:grid size:0x20
+
+// objects_305
+g_objects_305_defs = 0x08000000; // file:objects_305 type:definitions size:0x90
+g_objects_305_spawns = 0x08000090; // file:objects_305 type:spawns size:0xA0
+g_objects_305_spawns_1 = 0x08000130; // file:objects_305 type:near_spawns size:0x78
+g_objects_305_grid = 0x080001A8; // file:objects_305 type:grid size:0x20
+
+// objects_306
+g_objects_306_defs = 0x08000000; // file:objects_306 type:definitions size:0xF0
+g_objects_306_spawns = 0x080000F0; // file:objects_306 type:spawns size:0xB4
+g_objects_306_spawns_1 = 0x080001A4; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_2 = 0x080001CC; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_3 = 0x080001F4; // file:objects_306 type:near_spawns size:0x3C
+g_objects_306_spawns_4 = 0x08000230; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_5 = 0x08000258; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_6 = 0x08000280; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_7 = 0x080002A8; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_spawns_8 = 0x080002D0; // file:objects_306 type:near_spawns size:0x28
+g_objects_306_grid = 0x080002F8; // file:objects_306 type:grid size:0x2BF0
+
+// objects_307
+g_objects_307_defs = 0x08000000; // file:objects_307 type:definitions size:0xF0
+g_objects_307_spawns = 0x080000F0; // file:objects_307 type:spawns size:0x168
+g_objects_307_grid = 0x08000258; // file:objects_307 type:grid size:0x1AAC
+
+// objects_308
+g_objects_308_defs = 0x08000000; // file:objects_308 type:definitions size:0xB0
+g_objects_308_spawns = 0x080000B0; // file:objects_308 type:spawns size:0x104
+g_objects_308_grid = 0x080001B4; // file:objects_308 type:grid size:0x12C
+
+// objects_309
+g_objects_309_defs = 0x08000000; // file:objects_309 type:definitions size:0x50
+g_objects_309_spawns = 0x08000050; // file:objects_309 type:spawns size:0x78
+g_objects_309_grid = 0x080000C8; // file:objects_309 type:grid size:0x20
+
+// objects_310
+g_objects_310_defs = 0x08000000; // file:objects_310 type:definitions size:0x90
+g_objects_310_spawns = 0x08000090; // file:objects_310 type:spawns size:0xC8
+g_objects_310_spawns_1 = 0x08000158; // file:objects_310 type:near_spawns size:0x28
+g_objects_310_spawns_2 = 0x08000180; // file:objects_310 type:near_spawns size:0x28
+g_objects_310_spawns_3 = 0x080001A8; // file:objects_310 type:near_spawns size:0x28
+g_objects_310_spawns_4 = 0x080001D0; // file:objects_310 type:near_spawns size:0x28
+g_objects_310_spawns_5 = 0x080001F8; // file:objects_310 type:near_spawns size:0x28
+g_objects_310_spawns_6 = 0x08000220; // file:objects_310 type:near_spawns size:0x3C
+g_objects_310_grid = 0x0800025C; // file:objects_310 type:grid size:0x49C
+
+// objects_311
+g_objects_311_defs = 0x08000000; // file:objects_311 type:definitions size:0xA0
+g_objects_311_spawns = 0x080000A0; // file:objects_311 type:spawns size:0xDC
+g_objects_311_grid = 0x0800017C; // file:objects_311 type:grid size:0x20
+
+// objects_312
+g_objects_312_defs = 0x08000000; // file:objects_312 type:definitions size:0x100
+g_objects_312_spawns = 0x08000100; // file:objects_312 type:spawns size:0x168
+g_objects_312_spawns_1 = 0x08000268; // file:objects_312 type:near_spawns size:0x50
+g_objects_312_spawns_2 = 0x080002B8; // file:objects_312 type:near_spawns size:0x28
+g_objects_312_spawns_3 = 0x080002E0; // file:objects_312 type:near_spawns size:0x50
+g_objects_312_spawns_4 = 0x08000330; // file:objects_312 type:near_spawns size:0x3C
+g_objects_312_spawns_5 = 0x0800036C; // file:objects_312 type:near_spawns size:0x28
+g_objects_312_spawns_6 = 0x08000394; // file:objects_312 type:near_spawns size:0x28
+g_objects_312_grid = 0x080003BC; // file:objects_312 type:grid size:0x51C
+
+// objects_313
+g_objects_313_defs = 0x08000000; // file:objects_313 type:definitions size:0xC0
+g_objects_313_spawns = 0x080000C0; // file:objects_313 type:spawns size:0x1B8
+g_objects_313_grid = 0x08000278; // file:objects_313 type:grid size:0xCDC
+
+// objects_314
+g_objects_314_defs = 0x08000000; // file:objects_314 type:definitions size:0x110
+g_objects_314_spawns = 0x08000110; // file:objects_314 type:spawns size:0xF0
+g_objects_314_spawns_1 = 0x08000200; // file:objects_314 type:near_spawns size:0x3C
+g_objects_314_spawns_2 = 0x0800023C; // file:objects_314 type:near_spawns size:0x28
+g_objects_314_spawns_3 = 0x08000264; // file:objects_314 type:near_spawns size:0x50
+g_objects_314_grid = 0x080002B4; // file:objects_314 type:grid size:0x11C
+
+// objects_315
+g_objects_315_defs = 0x08000000; // file:objects_315 type:definitions size:0x110
+g_objects_315_spawns = 0x08000110; // file:objects_315 type:spawns size:0x21C
+g_objects_315_spawns_1 = 0x0800032C; // file:objects_315 type:near_spawns size:0x3C
+g_objects_315_spawns_2 = 0x08000368; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_3 = 0x08000390; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_4 = 0x080003B8; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_5 = 0x080003E0; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_6 = 0x08000408; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_7 = 0x08000430; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_8 = 0x08000458; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_9 = 0x08000480; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_spawns_10 = 0x080004A8; // file:objects_315 type:near_spawns size:0x28
+g_objects_315_grid = 0x080004D0; // file:objects_315 type:grid size:0xA1C
+
+// objects_316
+g_objects_316_defs = 0x08000000; // file:objects_316 type:definitions size:0xA0
+g_objects_316_spawns = 0x080000A0; // file:objects_316 type:spawns size:0xDC
+g_objects_316_grid = 0x0800017C; // file:objects_316 type:grid size:0xDC
+
+// objects_317
+g_objects_317_defs = 0x08000000; // file:objects_317 type:definitions size:0xB0
+g_objects_317_spawns = 0x080000B0; // file:objects_317 type:spawns size:0xC8
+g_objects_317_spawns_1 = 0x08000178; // file:objects_317 type:near_spawns size:0x50
+g_objects_317_spawns_2 = 0x080001C8; // file:objects_317 type:near_spawns size:0x64
+g_objects_317_spawns_3 = 0x0800022C; // file:objects_317 type:near_spawns size:0x28
+g_objects_317_grid = 0x08000254; // file:objects_317 type:grid size:0xE8
+
+// objects_318
+g_objects_318_defs = 0x08000000; // file:objects_318 type:definitions size:0xA0
+g_objects_318_spawns = 0x080000A0; // file:objects_318 type:spawns size:0x140
+g_objects_318_grid = 0x080001E0; // file:objects_318 type:grid size:0x9C
+
+// objects_319
+g_objects_319_defs = 0x08000000; // file:objects_319 type:definitions size:0xA0
+g_objects_319_spawns = 0x080000A0; // file:objects_319 type:spawns size:0xA0
+g_objects_319_spawns_1 = 0x08000140; // file:objects_319 type:near_spawns size:0x28
+g_objects_319_spawns_2 = 0x08000168; // file:objects_319 type:near_spawns size:0x28
+g_objects_319_spawns_3 = 0x08000190; // file:objects_319 type:near_spawns size:0x3C
+g_objects_319_spawns_4 = 0x080001CC; // file:objects_319 type:near_spawns size:0x8C
+g_objects_319_spawns_5 = 0x08000258; // file:objects_319 type:near_spawns size:0x64
+g_objects_319_spawns_6 = 0x080002BC; // file:objects_319 type:near_spawns size:0x50
+g_objects_319_grid = 0x0800030C; // file:objects_319 type:grid size:0x12C
+
+// objects_320
+g_objects_320_defs = 0x08000000; // file:objects_320 type:definitions size:0xC0
+g_objects_320_spawns = 0x080000C0; // file:objects_320 type:spawns size:0x104
+g_objects_320_grid = 0x080001C4; // file:objects_320 type:grid size:0x9C
+
+// objects_321
+g_objects_321_defs = 0x08000000; // file:objects_321 type:definitions size:0xF0
+g_objects_321_spawns = 0x080000F0; // file:objects_321 type:spawns size:0x118
+g_objects_321_spawns_1 = 0x08000208; // file:objects_321 type:near_spawns size:0x64
+g_objects_321_spawns_2 = 0x0800026C; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_spawns_3 = 0x08000294; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_spawns_4 = 0x080002BC; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_spawns_5 = 0x080002E4; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_spawns_6 = 0x0800030C; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_spawns_7 = 0x08000334; // file:objects_321 type:near_spawns size:0x28
+g_objects_321_grid = 0x0800035C; // file:objects_321 type:grid size:0x3DC
+
+// objects_322
+g_objects_322_defs = 0x08000000; // file:objects_322 type:definitions size:0x100
+g_objects_322_spawns = 0x08000100; // file:objects_322 type:spawns size:0x12C
+g_objects_322_spawns_1 = 0x0800022C; // file:objects_322 type:near_spawns size:0x3C
+g_objects_322_spawns_2 = 0x08000268; // file:objects_322 type:near_spawns size:0x3C
+g_objects_322_spawns_3 = 0x080002A4; // file:objects_322 type:near_spawns size:0x3C
+g_objects_322_spawns_4 = 0x080002E0; // file:objects_322 type:near_spawns size:0x28
+g_objects_322_spawns_5 = 0x08000308; // file:objects_322 type:near_spawns size:0x28
+g_objects_322_spawns_6 = 0x08000330; // file:objects_322 type:near_spawns size:0x3C
+g_objects_322_spawns_7 = 0x0800036C; // file:objects_322 type:near_spawns size:0x28
+g_objects_322_spawns_8 = 0x08000394; // file:objects_322 type:near_spawns size:0x28
+g_objects_322_spawns_9 = 0x080003BC; // file:objects_322 type:near_spawns size:0x28
+g_objects_322_grid = 0x080003E4; // file:objects_322 type:grid size:0xB44
+
+// objects_323
+g_objects_323_defs = 0x08000000; // file:objects_323 type:definitions size:0x140
+g_objects_323_spawns = 0x08000140; // file:objects_323 type:spawns size:0x1B8
+g_objects_323_spawns_1 = 0x080002F8; // file:objects_323 type:near_spawns size:0x28
+g_objects_323_spawns_2 = 0x08000320; // file:objects_323 type:near_spawns size:0x28
+g_objects_323_spawns_3 = 0x08000348; // file:objects_323 type:near_spawns size:0x28
+g_objects_323_spawns_4 = 0x08000370; // file:objects_323 type:near_spawns size:0x3C
+g_objects_323_spawns_5 = 0x080003AC; // file:objects_323 type:near_spawns size:0x28
+g_objects_323_grid = 0x080003D4; // file:objects_323 type:grid size:0x61C
+
+// objects_324
+g_objects_324_defs = 0x08000000; // file:objects_324 type:definitions size:0x120
+g_objects_324_spawns = 0x08000120; // file:objects_324 type:spawns size:0x154
+g_objects_324_spawns_1 = 0x08000274; // file:objects_324 type:near_spawns size:0x28
+g_objects_324_spawns_2 = 0x0800029C; // file:objects_324 type:near_spawns size:0x3C
+g_objects_324_spawns_3 = 0x080002D8; // file:objects_324 type:near_spawns size:0x28
+g_objects_324_spawns_4 = 0x08000300; // file:objects_324 type:near_spawns size:0x3C
+g_objects_324_spawns_5 = 0x0800033C; // file:objects_324 type:near_spawns size:0x28
+g_objects_324_spawns_6 = 0x08000364; // file:objects_324 type:near_spawns size:0x3C
+g_objects_324_grid = 0x080003A0; // file:objects_324 type:grid size:0x1E1C
+
+// objects_345
+g_objects_345_defs = 0x08000000; // file:objects_345 type:definitions size:0x40
+g_objects_345_spawns = 0x08000040; // file:objects_345 type:spawns size:0xB4
+g_objects_345_grid = 0x080000F4; // file:objects_345 type:grid size:0x20
+
+// objects_346
+g_objects_346_defs = 0x08000000; // file:objects_346 type:definitions size:0x50
+g_objects_346_spawns = 0x08000050; // file:objects_346 type:spawns size:0x78
+g_objects_346_grid = 0x080000C8; // file:objects_346 type:grid size:0x58
+
+// objects_347
+g_objects_347_defs = 0x08000000; // file:objects_347 type:definitions size:0xA0
+g_objects_347_spawns = 0x080000A0; // file:objects_347 type:spawns size:0xDC
+g_objects_347_spawns_1 = 0x0800017C; // file:objects_347 type:near_spawns size:0x50
+g_objects_347_spawns_2 = 0x080001CC; // file:objects_347 type:near_spawns size:0x3C
+g_objects_347_spawns_3 = 0x08000208; // file:objects_347 type:near_spawns size:0x28
+g_objects_347_spawns_4 = 0x08000230; // file:objects_347 type:near_spawns size:0x3C
+g_objects_347_spawns_5 = 0x0800026C; // file:objects_347 type:near_spawns size:0x28
+g_objects_347_grid = 0x08000294; // file:objects_347 type:grid size:0x19C
+
+// objects_325
+g_objects_325_defs = 0x08000000; // file:objects_325 type:definitions size:0x110
+g_objects_325_spawns = 0x08000110; // file:objects_325 type:spawns size:0x104
+g_objects_325_spawns_1 = 0x08000214; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_2 = 0x0800023C; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_3 = 0x08000264; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_4 = 0x0800028C; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_5 = 0x080002B4; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_6 = 0x080002DC; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_7 = 0x08000304; // file:objects_325 type:near_spawns size:0x3C
+g_objects_325_spawns_8 = 0x08000340; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_9 = 0x08000368; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_10 = 0x08000390; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_11 = 0x080003B8; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_12 = 0x080003E0; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_13 = 0x08000408; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_spawns_14 = 0x08000430; // file:objects_325 type:near_spawns size:0x28
+g_objects_325_grid = 0x08000458; // file:objects_325 type:grid size:0x161C
+
+// objects_326
+g_objects_326_defs = 0x08000000; // file:objects_326 type:definitions size:0x120
+g_objects_326_spawns = 0x08000120; // file:objects_326 type:spawns size:0xDC
+g_objects_326_spawns_1 = 0x080001FC; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_2 = 0x08000224; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_3 = 0x0800024C; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_4 = 0x08000274; // file:objects_326 type:near_spawns size:0x3C
+g_objects_326_spawns_5 = 0x080002B0; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_6 = 0x080002D8; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_7 = 0x08000300; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_8 = 0x08000328; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_9 = 0x08000350; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_10 = 0x08000378; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_11 = 0x080003A0; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_12 = 0x080003C8; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_13 = 0x080003F0; // file:objects_326 type:near_spawns size:0x3C
+g_objects_326_spawns_14 = 0x0800042C; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_15 = 0x08000454; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_16 = 0x0800047C; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_17 = 0x080004A4; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_18 = 0x080004CC; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_19 = 0x080004F4; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_20 = 0x0800051C; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_21 = 0x08000544; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_22 = 0x0800056C; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_23 = 0x08000594; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_spawns_24 = 0x080005BC; // file:objects_326 type:near_spawns size:0x3C
+g_objects_326_spawns_25 = 0x080005F8; // file:objects_326 type:near_spawns size:0x28
+g_objects_326_grid = 0x08000620; // file:objects_326 type:grid size:0x1D54
+
+// objects_327
+g_objects_327_defs = 0x08000000; // file:objects_327 type:definitions size:0xA0
+g_objects_327_spawns = 0x080000A0; // file:objects_327 type:spawns size:0x104
+g_objects_327_grid = 0x080001A4; // file:objects_327 type:grid size:0x29C
+
+// objects_328
+g_objects_328_defs = 0x08000000; // file:objects_328 type:definitions size:0x120
+g_objects_328_spawns = 0x08000120; // file:objects_328 type:spawns size:0x140
+g_objects_328_spawns_1 = 0x08000260; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_2 = 0x08000288; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_3 = 0x080002B0; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_4 = 0x080002D8; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_5 = 0x08000300; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_6 = 0x08000328; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_7 = 0x08000350; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_8 = 0x08000378; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_9 = 0x080003A0; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_10 = 0x080003C8; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_11 = 0x080003F0; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_12 = 0x08000418; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_spawns_13 = 0x08000440; // file:objects_328 type:near_spawns size:0x28
+g_objects_328_grid = 0x08000468; // file:objects_328 type:grid size:0x358C
+
+// objects_329
+g_objects_329_defs = 0x08000000; // file:objects_329 type:definitions size:0x80
+g_objects_329_spawns = 0x08000080; // file:objects_329 type:spawns size:0x17C
+g_objects_329_grid = 0x080001FC; // file:objects_329 type:grid size:0xDC
+
+// objects_330
+g_objects_330_defs = 0x08000000; // file:objects_330 type:definitions size:0xB0
+g_objects_330_spawns = 0x080000B0; // file:objects_330 type:spawns size:0xC8
+g_objects_330_spawns_1 = 0x08000178; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_2 = 0x080001A0; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_3 = 0x080001C8; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_4 = 0x080001F0; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_5 = 0x08000218; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_6 = 0x08000240; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_7 = 0x08000268; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_8 = 0x08000290; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_9 = 0x080002B8; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_10 = 0x080002E0; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_11 = 0x08000308; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_12 = 0x08000330; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_13 = 0x08000358; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_14 = 0x08000380; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_15 = 0x080003A8; // file:objects_330 type:near_spawns size:0x3C
+g_objects_330_spawns_16 = 0x080003E4; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_17 = 0x0800040C; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_18 = 0x08000434; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_19 = 0x0800045C; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_20 = 0x08000484; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_21 = 0x080004AC; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_22 = 0x080004D4; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_23 = 0x080004FC; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_24 = 0x08000524; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_25 = 0x0800054C; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_26 = 0x08000574; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_spawns_27 = 0x0800059C; // file:objects_330 type:near_spawns size:0x28
+g_objects_330_grid = 0x080005C4; // file:objects_330 type:grid size:0x385C
+
+// objects_331
+g_objects_331_defs = 0x08000000; // file:objects_331 type:definitions size:0x100
+g_objects_331_spawns = 0x08000100; // file:objects_331 type:spawns size:0x168
+g_objects_331_spawns_1 = 0x08000268; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_2 = 0x08000290; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_3 = 0x080002B8; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_4 = 0x080002E0; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_5 = 0x08000308; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_6 = 0x08000330; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_7 = 0x08000358; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_8 = 0x08000380; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_9 = 0x080003A8; // file:objects_331 type:near_spawns size:0x3C
+g_objects_331_spawns_10 = 0x080003E4; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_11 = 0x0800040C; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_12 = 0x08000434; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_spawns_13 = 0x0800045C; // file:objects_331 type:near_spawns size:0x28
+g_objects_331_grid = 0x08000484; // file:objects_331 type:grid size:0x25EC
+
+// objects_332
+g_objects_332_defs = 0x08000000; // file:objects_332 type:definitions size:0x70
+g_objects_332_spawns = 0x08000070; // file:objects_332 type:spawns size:0xA0
+g_objects_332_grid = 0x08000110; // file:objects_332 type:grid size:0x20
+
+// objects_333
+g_objects_333_defs = 0x08000000; // file:objects_333 type:definitions size:0x110
+g_objects_333_spawns = 0x08000110; // file:objects_333 type:spawns size:0x1CC
+g_objects_333_spawns_1 = 0x080002DC; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_spawns_2 = 0x08000304; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_spawns_3 = 0x0800032C; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_spawns_4 = 0x08000354; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_spawns_5 = 0x0800037C; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_spawns_6 = 0x080003A4; // file:objects_333 type:near_spawns size:0x28
+g_objects_333_grid = 0x080003CC; // file:objects_333 type:grid size:0xCDC
+
+// objects_334
+g_objects_334_defs = 0x08000000; // file:objects_334 type:definitions size:0xE0
+g_objects_334_spawns = 0x080000E0; // file:objects_334 type:spawns size:0x208
+g_objects_334_grid = 0x080002E8; // file:objects_334 type:grid size:0x41C
+
+// objects_335
+g_objects_335_defs = 0x08000000; // file:objects_335 type:definitions size:0xF0
+g_objects_335_spawns = 0x080000F0; // file:objects_335 type:spawns size:0x1B8
+g_objects_335_grid = 0x080002A8; // file:objects_335 type:grid size:0x61C
+
+// objects_336
+g_objects_336_defs = 0x08000000; // file:objects_336 type:definitions size:0x170
+g_objects_336_spawns = 0x08000170; // file:objects_336 type:spawns size:0x2F8
+g_objects_336_grid = 0x08000468; // file:objects_336 type:grid size:0xA9C
+
+// objects_337
+g_objects_337_defs = 0x08000000; // file:objects_337 type:definitions size:0xD0
+g_objects_337_spawns = 0x080000D0; // file:objects_337 type:spawns size:0xF0
+g_objects_337_spawns_1 = 0x080001C0; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_spawns_2 = 0x080001E8; // file:objects_337 type:near_spawns size:0x3C
+g_objects_337_spawns_3 = 0x08000224; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_spawns_4 = 0x0800024C; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_spawns_5 = 0x08000274; // file:objects_337 type:near_spawns size:0x3C
+g_objects_337_spawns_6 = 0x080002B0; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_spawns_7 = 0x080002D8; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_spawns_8 = 0x08000300; // file:objects_337 type:near_spawns size:0x28
+g_objects_337_grid = 0x08000328; // file:objects_337 type:grid size:0x51C
+
+// objects_338
+g_objects_338_defs = 0x08000000; // file:objects_338 type:definitions size:0x150
+g_objects_338_spawns = 0x08000150; // file:objects_338 type:spawns size:0x190
+g_objects_338_spawns_1 = 0x080002E0; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_2 = 0x08000308; // file:objects_338 type:near_spawns size:0x3C
+g_objects_338_spawns_3 = 0x08000344; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_4 = 0x0800036C; // file:objects_338 type:near_spawns size:0x3C
+g_objects_338_spawns_5 = 0x080003A8; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_6 = 0x080003D0; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_7 = 0x080003F8; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_8 = 0x08000420; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_9 = 0x08000448; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_spawns_10 = 0x08000470; // file:objects_338 type:near_spawns size:0x28
+g_objects_338_grid = 0x08000498; // file:objects_338 type:grid size:0x67C
+
+// objects_339
+g_objects_339_defs = 0x08000000; // file:objects_339 type:definitions size:0x80
+g_objects_339_spawns = 0x08000080; // file:objects_339 type:spawns size:0xB4
+g_objects_339_grid = 0x08000134; // file:objects_339 type:grid size:0xDC
+
+// objects_340
+g_objects_340_defs = 0x08000000; // file:objects_340 type:definitions size:0xF0
+g_objects_340_spawns = 0x080000F0; // file:objects_340 type:spawns size:0x190
+g_objects_340_grid = 0x08000280; // file:objects_340 type:grid size:0x19C
+
+// objects_341
+g_objects_341_defs = 0x08000000; // file:objects_341 type:definitions size:0x50
+g_objects_341_spawns = 0x08000050; // file:objects_341 type:spawns size:0x78
+g_objects_341_grid = 0x080000C8; // file:objects_341 type:grid size:0x2C
+
+// objects_342
+g_objects_342_spawns = 0x08000000; // file:objects_342 type:spawns size:0x14
+g_objects_342_grid = 0x08000014; // file:objects_342 type:grid size:0x20
+
+// objects_343
+g_objects_343_defs = 0x08000000; // file:objects_343 type:definitions size:0x90
+g_objects_343_spawns = 0x08000090; // file:objects_343 type:spawns size:0xC8
+g_objects_343_grid = 0x08000158; // file:objects_343 type:grid size:0x9C
+
+// objects_344
+g_objects_344_defs = 0x08000000; // file:objects_344 type:definitions size:0x40
+g_objects_344_spawns = 0x08000040; // file:objects_344 type:spawns size:0x64
+g_objects_344_grid = 0x080000A4; // file:objects_344 type:grid size:0x20
+
+// objects_348
+g_objects_348_defs = 0x08000000; // file:objects_348 type:definitions size:0x60
+g_objects_348_spawns = 0x08000060; // file:objects_348 type:spawns size:0x168
+g_objects_348_grid = 0x080001C8; // file:objects_348 type:grid size:0x41C
+
+// objects_350
+g_objects_350_defs = 0x08000000; // file:objects_350 type:definitions size:0xE0
+g_objects_350_spawns = 0x080000E0; // file:objects_350 type:spawns size:0x17C
+g_objects_350_grid = 0x0800025C; // file:objects_350 type:grid size:0x20
+
+// objects_351
+g_objects_351_defs = 0x08000000; // file:objects_351 type:definitions size:0x170
+g_objects_351_spawns = 0x08000170; // file:objects_351 type:spawns size:0x1E0
+g_objects_351_grid = 0x08000350; // file:objects_351 type:grid size:0x1110
+
+// objects_352
+g_objects_352_defs = 0x08000000; // file:objects_352 type:definitions size:0x190
+g_objects_352_spawns = 0x08000190; // file:objects_352 type:spawns size:0x208
+g_objects_352_grid = 0x08000398; // file:objects_352 type:grid size:0x20
+
+// objects_353
+g_objects_353_defs = 0x08000000; // file:objects_353 type:definitions size:0x180
+g_objects_353_spawns = 0x08000180; // file:objects_353 type:spawns size:0x26C
+g_objects_353_grid = 0x080003EC; // file:objects_353 type:grid size:0xBBC
+
+// objects_354
+g_objects_354_defs = 0x08000000; // file:objects_354 type:definitions size:0xE0
+g_objects_354_spawns = 0x080000E0; // file:objects_354 type:spawns size:0x12C
+g_objects_354_grid = 0x0800020C; // file:objects_354 type:grid size:0x20
+
+// objects_355
+g_objects_355_defs = 0x08000000; // file:objects_355 type:definitions size:0xF0
+g_objects_355_spawns = 0x080000F0; // file:objects_355 type:spawns size:0x140
+g_objects_355_grid = 0x08000230; // file:objects_355 type:grid size:0x20
+
+// objects_356
+g_objects_356_defs = 0x08000000; // file:objects_356 type:definitions size:0xD0
+g_objects_356_spawns = 0x080000D0; // file:objects_356 type:spawns size:0x1A4
+g_objects_356_grid = 0x08000274; // file:objects_356 type:grid size:0x20
+
+// objects_357
+g_objects_357_defs = 0x08000000; // file:objects_357 type:definitions size:0x60
+g_objects_357_spawns = 0x08000060; // file:objects_357 type:spawns size:0x8C
+g_objects_357_grid = 0x080000EC; // file:objects_357 type:grid size:0x20
+
+// objects_358
+g_objects_358_defs = 0x08000000; // file:objects_358 type:definitions size:0x80
+g_objects_358_spawns = 0x08000080; // file:objects_358 type:spawns size:0xB4
+g_objects_358_grid = 0x08000134; // file:objects_358 type:grid size:0x20
+
+// objects_359
+g_objects_359_defs = 0x08000000; // file:objects_359 type:definitions size:0x80
+g_objects_359_spawns = 0x08000080; // file:objects_359 type:spawns size:0xB4
+g_objects_359_grid = 0x08000134; // file:objects_359 type:grid size:0x9C
+
+// objects_360
+g_objects_360_defs = 0x08000000; // file:objects_360 type:definitions size:0xF0
+g_objects_360_spawns = 0x080000F0; // file:objects_360 type:spawns size:0x140
+g_objects_360_grid = 0x08000230; // file:objects_360 type:grid size:0x5C
+
+// objects_361
+g_objects_361_defs = 0x08000000; // file:objects_361 type:definitions size:0x160
+g_objects_361_spawns = 0x08000160; // file:objects_361 type:spawns size:0x1CC
+g_objects_361_grid = 0x0800032C; // file:objects_361 type:grid size:0x11C
+
+// objects_362
+g_objects_362_defs = 0x08000000; // file:objects_362 type:definitions size:0x90
+g_objects_362_spawns = 0x08000090; // file:objects_362 type:spawns size:0xC8
+g_objects_362_grid = 0x08000158; // file:objects_362 type:grid size:0x5C
+
+// objects_363
+g_objects_363_defs = 0x08000000; // file:objects_363 type:definitions size:0xD0
+g_objects_363_spawns = 0x080000D0; // file:objects_363 type:spawns size:0x140
+g_objects_363_grid = 0x08000210; // file:objects_363 type:grid size:0x9C
+
+// objects_382
+g_objects_382_defs = 0x08000000; // file:objects_382 type:definitions size:0x90
+g_objects_382_spawns = 0x08000090; // file:objects_382 type:spawns size:0xC8
+g_objects_382_grid = 0x08000158; // file:objects_382 type:grid size:0x58
+
+// objects_384
+g_objects_384_defs = 0x08000000; // file:objects_384 type:definitions size:0xA0
+g_objects_384_spawns = 0x080000A0; // file:objects_384 type:spawns size:0x104
+g_objects_384_grid = 0x080001A4; // file:objects_384 type:grid size:0x9C
+
+// objects_386
+g_objects_386_defs = 0x08000000; // file:objects_386 type:definitions size:0x50
+g_objects_386_spawns = 0x08000050; // file:objects_386 type:spawns size:0x78
+g_objects_386_grid = 0x080000C8; // file:objects_386 type:grid size:0x5C
+
+// objects_389
+g_objects_389_defs = 0x08000000; // file:objects_389 type:definitions size:0x60
+g_objects_389_spawns = 0x08000060; // file:objects_389 type:spawns size:0x8C
+g_objects_389_grid = 0x080000EC; // file:objects_389 type:grid size:0x94
+
+// objects_364
+g_objects_364_defs = 0x08000000; // file:objects_364 type:definitions size:0x190
+g_objects_364_spawns = 0x08000190; // file:objects_364 type:spawns size:0x208
+g_objects_364_grid = 0x08000398; // file:objects_364 type:grid size:0x11C
+
+// objects_365
+g_objects_365_defs = 0x08000000; // file:objects_365 type:definitions size:0xA0
+g_objects_365_spawns = 0x080000A0; // file:objects_365 type:spawns size:0xDC
+g_objects_365_grid = 0x0800017C; // file:objects_365 type:grid size:0x5C
+
+// objects_366
+g_objects_366_defs = 0x08000000; // file:objects_366 type:definitions size:0xF0
+g_objects_366_spawns = 0x080000F0; // file:objects_366 type:spawns size:0x140
+g_objects_366_grid = 0x08000230; // file:objects_366 type:grid size:0x9C
+
+// objects_367
+g_objects_367_defs = 0x08000000; // file:objects_367 type:definitions size:0x80
+g_objects_367_spawns = 0x08000080; // file:objects_367 type:spawns size:0xB4
+g_objects_367_grid = 0x08000134; // file:objects_367 type:grid size:0x9C
+
+// objects_368
+g_objects_368_defs = 0x08000000; // file:objects_368 type:definitions size:0x80
+g_objects_368_spawns = 0x08000080; // file:objects_368 type:spawns size:0x1F4
+g_objects_368_grid = 0x08000274; // file:objects_368 type:grid size:0xE8
+
+// objects_369
+g_objects_369_defs = 0x08000000; // file:objects_369 type:definitions size:0x100
+g_objects_369_spawns = 0x08000100; // file:objects_369 type:spawns size:0x154
+g_objects_369_grid = 0x08000254; // file:objects_369 type:grid size:0x9C
+
+// objects_370
+g_objects_370_defs = 0x08000000; // file:objects_370 type:definitions size:0xE0
+g_objects_370_spawns = 0x080000E0; // file:objects_370 type:spawns size:0x12C
+g_objects_370_grid = 0x0800020C; // file:objects_370 type:grid size:0xDC
+
+// objects_371
+g_objects_371_defs = 0x08000000; // file:objects_371 type:definitions size:0x90
+g_objects_371_spawns = 0x08000090; // file:objects_371 type:spawns size:0xC8
+g_objects_371_grid = 0x08000158; // file:objects_371 type:grid size:0x9C
+
+// objects_372
+g_objects_372_spawns = 0x08000000; // file:objects_372 type:spawns size:0x14
+g_objects_372_grid = 0x08000014; // file:objects_372 type:grid size:0x20
+
+// objects_373
+g_objects_373_defs = 0x08000000; // file:objects_373 type:definitions size:0xD0
+g_objects_373_spawns = 0x080000D0; // file:objects_373 type:spawns size:0x118
+g_objects_373_grid = 0x080001E8; // file:objects_373 type:grid size:0x9C
+
+// objects_374
+g_objects_374_defs = 0x08000000; // file:objects_374 type:definitions size:0x150
+g_objects_374_spawns = 0x08000150; // file:objects_374 type:spawns size:0x1B8
+g_objects_374_grid = 0x08000308; // file:objects_374 type:grid size:0x9C
+
+// objects_375
+g_objects_375_defs = 0x08000000; // file:objects_375 type:definitions size:0x120
+g_objects_375_spawns = 0x08000120; // file:objects_375 type:spawns size:0x17C
+g_objects_375_grid = 0x0800029C; // file:objects_375 type:grid size:0x11C
+
+// objects_376
+g_objects_376_defs = 0x08000000; // file:objects_376 type:definitions size:0xC0
+g_objects_376_spawns = 0x080000C0; // file:objects_376 type:spawns size:0x104
+g_objects_376_grid = 0x080001C4; // file:objects_376 type:grid size:0x9C
+
+// objects_377
+g_objects_377_defs = 0x08000000; // file:objects_377 type:definitions size:0x100
+g_objects_377_spawns = 0x08000100; // file:objects_377 type:spawns size:0x154
+g_objects_377_grid = 0x08000254; // file:objects_377 type:grid size:0xDC
+
+// objects_378
+g_objects_378_defs = 0x08000000; // file:objects_378 type:definitions size:0x1B0
+g_objects_378_spawns = 0x080001B0; // file:objects_378 type:spawns size:0x230
+g_objects_378_grid = 0x080003E0; // file:objects_378 type:grid size:0x19C
+
+// objects_379
+g_objects_379_defs = 0x08000000; // file:objects_379 type:definitions size:0xC0
+g_objects_379_spawns = 0x080000C0; // file:objects_379 type:spawns size:0x104
+g_objects_379_grid = 0x080001C4; // file:objects_379 type:grid size:0x5C
+
+// objects_380
+g_objects_380_defs = 0x08000000; // file:objects_380 type:definitions size:0xE0
+g_objects_380_spawns = 0x080000E0; // file:objects_380 type:spawns size:0x12C
+g_objects_380_grid = 0x0800020C; // file:objects_380 type:grid size:0x9C
+
+// objects_381
+g_objects_381_defs = 0x08000000; // file:objects_381 type:definitions size:0x60
+g_objects_381_spawns = 0x08000060; // file:objects_381 type:spawns size:0x8C
+g_objects_381_grid = 0x080000EC; // file:objects_381 type:grid size:0x9C
+
+// objects_383
+g_objects_383_defs = 0x08000000; // file:objects_383 type:definitions size:0x40
+g_objects_383_spawns = 0x08000040; // file:objects_383 type:spawns size:0x64
+g_objects_383_grid = 0x080000A4; // file:objects_383 type:grid size:0x58
+
+// objects_385
+g_objects_385_defs = 0x08000000; // file:objects_385 type:definitions size:0xA0
+g_objects_385_spawns = 0x080000A0; // file:objects_385 type:spawns size:0xDC
+g_objects_385_grid = 0x0800017C; // file:objects_385 type:grid size:0x5C
+
+// objects_387
+g_objects_387_defs = 0x08000000; // file:objects_387 type:definitions size:0xA0
+g_objects_387_spawns = 0x080000A0; // file:objects_387 type:spawns size:0xDC
+g_objects_387_grid = 0x0800017C; // file:objects_387 type:grid size:0x9C
+
+// objects_388
+g_objects_388_defs = 0x08000000; // file:objects_388 type:definitions size:0xA0
+g_objects_388_spawns = 0x080000A0; // file:objects_388 type:spawns size:0xDC
+g_objects_388_grid = 0x0800017C; // file:objects_388 type:grid size:0x58
+
+// objects_400
+g_objects_400_defs = 0x08000000; // file:objects_400 type:definitions size:0xD0
+g_objects_400_spawns = 0x080000D0; // file:objects_400 type:spawns size:0x118
+g_objects_400_grid = 0x080001E8; // file:objects_400 type:grid size:0x20
+
+// objects_401
+g_objects_401_defs = 0x08000000; // file:objects_401 type:definitions size:0xD0
+g_objects_401_spawns = 0x080000D0; // file:objects_401 type:spawns size:0x118
+g_objects_401_grid = 0x080001E8; // file:objects_401 type:grid size:0x20
+
+// objects_402
+g_objects_402_defs = 0x08000000; // file:objects_402 type:definitions size:0xC0
+g_objects_402_spawns = 0x080000C0; // file:objects_402 type:spawns size:0x104
+g_objects_402_grid = 0x080001C4; // file:objects_402 type:grid size:0x20
+
+// objects_403
+g_objects_403_defs = 0x08000000; // file:objects_403 type:definitions size:0xD0
+g_objects_403_spawns = 0x080000D0; // file:objects_403 type:spawns size:0x154
+g_objects_403_grid = 0x08000224; // file:objects_403 type:grid size:0x20
+
+// objects_404
+g_objects_404_defs = 0x08000000; // file:objects_404 type:definitions size:0xC0
+g_objects_404_spawns = 0x080000C0; // file:objects_404 type:spawns size:0x104
+g_objects_404_grid = 0x080001C4; // file:objects_404 type:grid size:0x20
+
+// objects_405
+g_objects_405_spawns = 0x08000000; // file:objects_405 type:spawns size:0x14
+g_objects_405_grid = 0x08000014; // file:objects_405 type:grid size:0x20
+
+// objects_406
+g_objects_406_defs = 0x08000000; // file:objects_406 type:definitions size:0x60
+g_objects_406_spawns = 0x08000060; // file:objects_406 type:spawns size:0x8C
+g_objects_406_grid = 0x080000EC; // file:objects_406 type:grid size:0x20
+
+// objects_407
+g_objects_407_defs = 0x08000000; // file:objects_407 type:definitions size:0x70
+g_objects_407_spawns = 0x08000070; // file:objects_407 type:spawns size:0xA0
+g_objects_407_grid = 0x08000110; // file:objects_407 type:grid size:0x20
+
+// objects_408
+g_objects_408_defs = 0x08000000; // file:objects_408 type:definitions size:0x60
+g_objects_408_spawns = 0x08000060; // file:objects_408 type:spawns size:0x8C
+g_objects_408_grid = 0x080000EC; // file:objects_408 type:grid size:0x20
+
+// objects_409
+g_objects_409_defs = 0x08000000; // file:objects_409 type:definitions size:0x70
+g_objects_409_spawns = 0x08000070; // file:objects_409 type:spawns size:0xA0
+g_objects_409_grid = 0x08000110; // file:objects_409 type:grid size:0x20
+
+// objects_410
+g_objects_410_defs = 0x08000000; // file:objects_410 type:definitions size:0x70
+g_objects_410_spawns = 0x08000070; // file:objects_410 type:spawns size:0xA0
+g_objects_410_grid = 0x08000110; // file:objects_410 type:grid size:0x20
+
+// objects_411
+g_objects_411_defs = 0x08000000; // file:objects_411 type:definitions size:0x60
+g_objects_411_spawns = 0x08000060; // file:objects_411 type:spawns size:0x8C
+g_objects_411_grid = 0x080000EC; // file:objects_411 type:grid size:0x20
+
+// objects_412
+g_objects_412_defs = 0x08000000; // file:objects_412 type:definitions size:0x80
+g_objects_412_spawns = 0x08000080; // file:objects_412 type:spawns size:0xB4
+g_objects_412_grid = 0x08000134; // file:objects_412 type:grid size:0x20
+
+// objects_413
+g_objects_413_defs = 0x08000000; // file:objects_413 type:definitions size:0x70
+g_objects_413_spawns = 0x08000070; // file:objects_413 type:spawns size:0xA0
+g_objects_413_grid = 0x08000110; // file:objects_413 type:grid size:0x20
+
+// objects_414
+g_objects_414_defs = 0x08000000; // file:objects_414 type:definitions size:0xA0
+g_objects_414_spawns = 0x080000A0; // file:objects_414 type:spawns size:0xDC
+g_objects_414_grid = 0x0800017C; // file:objects_414 type:grid size:0x20
+
+// objects_415
+g_objects_415_defs = 0x08000000; // file:objects_415 type:definitions size:0xA0
+g_objects_415_spawns = 0x080000A0; // file:objects_415 type:spawns size:0xDC
+g_objects_415_grid = 0x0800017C; // file:objects_415 type:grid size:0x20
+
+// objects_416
+g_objects_416_defs = 0x08000000; // file:objects_416 type:definitions size:0x40
+g_objects_416_spawns = 0x08000040; // file:objects_416 type:spawns size:0x64
+g_objects_416_grid = 0x080000A4; // file:objects_416 type:grid size:0x20
+
+// objects_417
+g_objects_417_defs = 0x08000000; // file:objects_417 type:definitions size:0x40
+g_objects_417_spawns = 0x08000040; // file:objects_417 type:spawns size:0x64
+g_objects_417_grid = 0x080000A4; // file:objects_417 type:grid size:0x20
+
+// objects_418
+g_objects_418_defs = 0x08000000; // file:objects_418 type:definitions size:0x40
+g_objects_418_spawns = 0x08000040; // file:objects_418 type:spawns size:0x64
+g_objects_418_grid = 0x080000A4; // file:objects_418 type:grid size:0x20
+
+// objects_419
+g_objects_419_defs = 0x08000000; // file:objects_419 type:definitions size:0x40
+g_objects_419_spawns = 0x08000040; // file:objects_419 type:spawns size:0x64
+g_objects_419_grid = 0x080000A4; // file:objects_419 type:grid size:0x20
+
+// objects_420
+g_objects_420_defs = 0x08000000; // file:objects_420 type:definitions size:0x40
+g_objects_420_spawns = 0x08000040; // file:objects_420 type:spawns size:0x64
+g_objects_420_grid = 0x080000A4; // file:objects_420 type:grid size:0x20
+
+// objects_421
+g_objects_421_defs = 0x08000000; // file:objects_421 type:definitions size:0x70
+g_objects_421_spawns = 0x08000070; // file:objects_421 type:spawns size:0xA0
+g_objects_421_grid = 0x08000110; // file:objects_421 type:grid size:0x20
+
+// objects_422
+g_objects_422_spawns = 0x08000000; // file:objects_422 type:spawns size:0x14
+g_objects_422_grid = 0x08000014; // file:objects_422 type:grid size:0x20
+
+// objects_423
+g_objects_423_defs = 0x08000000; // file:objects_423 type:definitions size:0x60
+g_objects_423_spawns = 0x08000060; // file:objects_423 type:spawns size:0x8C
+g_objects_423_grid = 0x080000EC; // file:objects_423 type:grid size:0x20
+
+// objects_424
+g_objects_424_defs = 0x08000000; // file:objects_424 type:definitions size:0x60
+g_objects_424_spawns = 0x08000060; // file:objects_424 type:spawns size:0x8C
+g_objects_424_grid = 0x080000EC; // file:objects_424 type:grid size:0x20
+
+// objects_425
+g_objects_425_defs = 0x08000000; // file:objects_425 type:definitions size:0x60
+g_objects_425_spawns = 0x08000060; // file:objects_425 type:spawns size:0x8C
+g_objects_425_grid = 0x080000EC; // file:objects_425 type:grid size:0x20
+
+// objects_426
+g_objects_426_defs = 0x08000000; // file:objects_426 type:definitions size:0x60
+g_objects_426_spawns = 0x08000060; // file:objects_426 type:spawns size:0x8C
+g_objects_426_grid = 0x080000EC; // file:objects_426 type:grid size:0x20
+
+// objects_427
+g_objects_427_defs = 0x08000000; // file:objects_427 type:definitions size:0x60
+g_objects_427_spawns = 0x08000060; // file:objects_427 type:spawns size:0x8C
+g_objects_427_grid = 0x080000EC; // file:objects_427 type:grid size:0x20
+
+// objects_428
+g_objects_428_spawns = 0x08000000; // file:objects_428 type:spawns size:0x14
+g_objects_428_grid = 0x08000014; // file:objects_428 type:grid size:0x20
+
+// objects_429
+g_objects_429_defs = 0x08000000; // file:objects_429 type:definitions size:0x50
+g_objects_429_spawns = 0x08000050; // file:objects_429 type:spawns size:0x78
+g_objects_429_grid = 0x080000C8; // file:objects_429 type:grid size:0x20
+
+// objects_430
+g_objects_430_defs = 0x08000000; // file:objects_430 type:definitions size:0x50
+g_objects_430_spawns = 0x08000050; // file:objects_430 type:spawns size:0x78
+g_objects_430_grid = 0x080000C8; // file:objects_430 type:grid size:0x20
+
+// objects_431
+g_objects_431_spawns = 0x08000000; // file:objects_431 type:spawns size:0x14
+g_objects_431_grid = 0x08000014; // file:objects_431 type:grid size:0x20
+
+// objects_432
+g_objects_432_defs = 0x08000000; // file:objects_432 type:definitions size:0xA0
+g_objects_432_spawns = 0x080000A0; // file:objects_432 type:spawns size:0xDC
+g_objects_432_grid = 0x0800017C; // file:objects_432 type:grid size:0x20
+
+// objects_433
+g_objects_433_defs = 0x08000000; // file:objects_433 type:definitions size:0x90
+g_objects_433_spawns = 0x08000090; // file:objects_433 type:spawns size:0xC8
+g_objects_433_grid = 0x08000158; // file:objects_433 type:grid size:0x20
+
+// objects_434
+g_objects_434_defs = 0x08000000; // file:objects_434 type:definitions size:0x50
+g_objects_434_spawns = 0x08000050; // file:objects_434 type:spawns size:0x78
+g_objects_434_grid = 0x080000C8; // file:objects_434 type:grid size:0x20
+
+// objects_435
+g_objects_435_defs = 0x08000000; // file:objects_435 type:definitions size:0x90
+g_objects_435_spawns = 0x08000090; // file:objects_435 type:spawns size:0xC8
+g_objects_435_grid = 0x08000158; // file:objects_435 type:grid size:0x20
+
+// objects_436
+g_objects_436_defs = 0x08000000; // file:objects_436 type:definitions size:0x90
+g_objects_436_spawns = 0x08000090; // file:objects_436 type:spawns size:0xC8
+g_objects_436_grid = 0x08000158; // file:objects_436 type:grid size:0x20
+
+// objects_437
+g_objects_437_defs = 0x08000000; // file:objects_437 type:definitions size:0xA0
+g_objects_437_spawns = 0x080000A0; // file:objects_437 type:spawns size:0xDC
+g_objects_437_grid = 0x0800017C; // file:objects_437 type:grid size:0x20
+
+// objects_438
+g_objects_438_defs = 0x08000000; // file:objects_438 type:definitions size:0x90
+g_objects_438_spawns = 0x08000090; // file:objects_438 type:spawns size:0xC8
+g_objects_438_grid = 0x08000158; // file:objects_438 type:grid size:0x20
+
+// objects_439
+g_objects_439_spawns = 0x08000000; // file:objects_439 type:spawns size:0x14
+g_objects_439_grid = 0x08000014; // file:objects_439 type:grid size:0x20
+
+// objects_440
+g_objects_440_defs = 0x08000000; // file:objects_440 type:definitions size:0x60
+g_objects_440_spawns = 0x08000060; // file:objects_440 type:spawns size:0x8C
+g_objects_440_grid = 0x080000EC; // file:objects_440 type:grid size:0x20
+
+// objects_441
+g_objects_441_defs = 0x08000000; // file:objects_441 type:definitions size:0x60
+g_objects_441_spawns = 0x08000060; // file:objects_441 type:spawns size:0x8C
+g_objects_441_grid = 0x080000EC; // file:objects_441 type:grid size:0x20
+
+// objects_442
+g_objects_442_spawns = 0x08000000; // file:objects_442 type:spawns size:0x14
+g_objects_442_grid = 0x08000014; // file:objects_442 type:grid size:0x20
+
+// objects_443
+g_objects_443_defs = 0x08000000; // file:objects_443 type:definitions size:0x60
+g_objects_443_spawns = 0x08000060; // file:objects_443 type:spawns size:0x8C
+g_objects_443_grid = 0x080000EC; // file:objects_443 type:grid size:0x20
+
+// objects_444
+g_objects_444_defs = 0x08000000; // file:objects_444 type:definitions size:0x60
+g_objects_444_spawns = 0x08000060; // file:objects_444 type:spawns size:0x8C
+g_objects_444_grid = 0x080000EC; // file:objects_444 type:grid size:0x20
+
+// objects_445
+g_objects_445_defs = 0x08000000; // file:objects_445 type:definitions size:0x60
+g_objects_445_spawns = 0x08000060; // file:objects_445 type:spawns size:0x8C
+g_objects_445_grid = 0x080000EC; // file:objects_445 type:grid size:0x20
+
+// objects_446
+g_objects_446_defs = 0x08000000; // file:objects_446 type:definitions size:0x60
+g_objects_446_spawns = 0x08000060; // file:objects_446 type:spawns size:0x8C
+g_objects_446_grid = 0x080000EC; // file:objects_446 type:grid size:0x20
+
+// objects_447
+g_objects_447_defs = 0x08000000; // file:objects_447 type:definitions size:0x60
+g_objects_447_spawns = 0x08000060; // file:objects_447 type:spawns size:0x8C
+g_objects_447_grid = 0x080000EC; // file:objects_447 type:grid size:0x20
+
+// objects_448
+g_objects_448_spawns = 0x08000000; // file:objects_448 type:spawns size:0x14
+g_objects_448_grid = 0x08000014; // file:objects_448 type:grid size:0x20
+
+// objects_449
+g_objects_449_defs = 0x08000000; // file:objects_449 type:definitions size:0x60
+g_objects_449_spawns = 0x08000060; // file:objects_449 type:spawns size:0x8C
+g_objects_449_grid = 0x080000EC; // file:objects_449 type:grid size:0x20
+
+// objects_450
+g_objects_450_defs = 0x08000000; // file:objects_450 type:definitions size:0x60
+g_objects_450_spawns = 0x08000060; // file:objects_450 type:spawns size:0x8C
+g_objects_450_grid = 0x080000EC; // file:objects_450 type:grid size:0x20
+
+// objects_451
+g_objects_451_defs = 0x08000000; // file:objects_451 type:definitions size:0x60
+g_objects_451_spawns = 0x08000060; // file:objects_451 type:spawns size:0x8C
+g_objects_451_grid = 0x080000EC; // file:objects_451 type:grid size:0x20
+
+// objects_452
+g_objects_452_defs = 0x08000000; // file:objects_452 type:definitions size:0x50
+g_objects_452_spawns = 0x08000050; // file:objects_452 type:spawns size:0x78
+g_objects_452_grid = 0x080000C8; // file:objects_452 type:grid size:0x20
+
+// objects_453
+g_objects_453_defs = 0x08000000; // file:objects_453 type:definitions size:0x60
+g_objects_453_spawns = 0x08000060; // file:objects_453 type:spawns size:0x8C
+g_objects_453_grid = 0x080000EC; // file:objects_453 type:grid size:0x20
+
+// objects_454
+g_objects_454_defs = 0x08000000; // file:objects_454 type:definitions size:0x60
+g_objects_454_spawns = 0x08000060; // file:objects_454 type:spawns size:0x8C
+g_objects_454_grid = 0x080000EC; // file:objects_454 type:grid size:0x20
+
+// objects_455
+g_objects_455_defs = 0x08000000; // file:objects_455 type:definitions size:0x60
+g_objects_455_spawns = 0x08000060; // file:objects_455 type:spawns size:0x8C
+g_objects_455_grid = 0x080000EC; // file:objects_455 type:grid size:0x20
+
+// objects_456
+g_objects_456_defs = 0x08000000; // file:objects_456 type:definitions size:0x60
+g_objects_456_spawns = 0x08000060; // file:objects_456 type:spawns size:0x8C
+g_objects_456_grid = 0x080000EC; // file:objects_456 type:grid size:0x20
+
+// objects_457
+g_objects_457_defs = 0x08000000; // file:objects_457 type:definitions size:0x60
+g_objects_457_spawns = 0x08000060; // file:objects_457 type:spawns size:0x8C
+g_objects_457_grid = 0x080000EC; // file:objects_457 type:grid size:0x20
+
+// objects_458
+g_objects_458_defs = 0x08000000; // file:objects_458 type:definitions size:0x60
+g_objects_458_spawns = 0x08000060; // file:objects_458 type:spawns size:0x8C
+g_objects_458_grid = 0x080000EC; // file:objects_458 type:grid size:0x20
+
+// objects_459
+g_objects_459_defs = 0x08000000; // file:objects_459 type:definitions size:0x60
+g_objects_459_spawns = 0x08000060; // file:objects_459 type:spawns size:0x8C
+g_objects_459_grid = 0x080000EC; // file:objects_459 type:grid size:0x20
+
+// objects_460
+g_objects_460_defs = 0x08000000; // file:objects_460 type:definitions size:0x60
+g_objects_460_spawns = 0x08000060; // file:objects_460 type:spawns size:0x8C
+g_objects_460_grid = 0x080000EC; // file:objects_460 type:grid size:0x20
+
+// objects_461
+g_objects_461_defs = 0x08000000; // file:objects_461 type:definitions size:0x60
+g_objects_461_spawns = 0x08000060; // file:objects_461 type:spawns size:0x8C
+g_objects_461_grid = 0x080000EC; // file:objects_461 type:grid size:0x20
+
+// objects_462
+g_objects_462_spawns = 0x08000000; // file:objects_462 type:spawns size:0x14
+g_objects_462_grid = 0x08000014; // file:objects_462 type:grid size:0x20
+
+// objects_463
+g_objects_463_defs = 0x08000000; // file:objects_463 type:definitions size:0x80
+g_objects_463_spawns = 0x08000080; // file:objects_463 type:spawns size:0xB4
+g_objects_463_grid = 0x08000134; // file:objects_463 type:grid size:0x20
+
+// objects_464
+g_objects_464_defs = 0x08000000; // file:objects_464 type:definitions size:0x80
+g_objects_464_spawns = 0x08000080; // file:objects_464 type:spawns size:0xB4
+g_objects_464_grid = 0x08000134; // file:objects_464 type:grid size:0x20
+
+// objects_465
+g_objects_465_defs = 0x08000000; // file:objects_465 type:definitions size:0x80
+g_objects_465_spawns = 0x08000080; // file:objects_465 type:spawns size:0xB4
+g_objects_465_grid = 0x08000134; // file:objects_465 type:grid size:0x20
+
+// objects_466
+g_objects_466_defs = 0x08000000; // file:objects_466 type:definitions size:0x70
+g_objects_466_spawns = 0x08000070; // file:objects_466 type:spawns size:0xA0
+g_objects_466_grid = 0x08000110; // file:objects_466 type:grid size:0x20
+
+// objects_467
+g_objects_467_defs = 0x08000000; // file:objects_467 type:definitions size:0x50
+g_objects_467_spawns = 0x08000050; // file:objects_467 type:spawns size:0x78
+g_objects_467_grid = 0x080000C8; // file:objects_467 type:grid size:0x20
+
+// objects_468
+g_objects_468_defs = 0x08000000; // file:objects_468 type:definitions size:0x70
+g_objects_468_spawns = 0x08000070; // file:objects_468 type:spawns size:0xA0
+g_objects_468_grid = 0x08000110; // file:objects_468 type:grid size:0x20
+
+// objects_469
+g_objects_469_defs = 0x08000000; // file:objects_469 type:definitions size:0x20
+g_objects_469_spawns = 0x08000020; // file:objects_469 type:spawns size:0x3C
+g_objects_469_grid = 0x0800005C; // file:objects_469 type:grid size:0x20
+
+// objects_470
+g_objects_470_defs = 0x08000000; // file:objects_470 type:definitions size:0x30
+g_objects_470_spawns = 0x08000030; // file:objects_470 type:spawns size:0x50
+g_objects_470_grid = 0x08000080; // file:objects_470 type:grid size:0x20
+
+// objects_471
+g_objects_471_defs = 0x08000000; // file:objects_471 type:definitions size:0x30
+g_objects_471_spawns = 0x08000030; // file:objects_471 type:spawns size:0x50
+g_objects_471_grid = 0x08000080; // file:objects_471 type:grid size:0x20
+
+// objects_472
+g_objects_472_defs = 0x08000000; // file:objects_472 type:definitions size:0x30
+g_objects_472_spawns = 0x08000030; // file:objects_472 type:spawns size:0x50
+g_objects_472_grid = 0x08000080; // file:objects_472 type:grid size:0x20
+
+// objects_473
+g_objects_473_defs = 0x08000000; // file:objects_473 type:definitions size:0x20
+g_objects_473_spawns = 0x08000020; // file:objects_473 type:spawns size:0x3C
+g_objects_473_grid = 0x0800005C; // file:objects_473 type:grid size:0x20
+
+// objects_474
+g_objects_474_defs = 0x08000000; // file:objects_474 type:definitions size:0x40
+g_objects_474_spawns = 0x08000040; // file:objects_474 type:spawns size:0x64
+g_objects_474_grid = 0x080000A4; // file:objects_474 type:grid size:0x20
+
+// objects_475
+g_objects_475_defs = 0x08000000; // file:objects_475 type:definitions size:0x40
+g_objects_475_spawns = 0x08000040; // file:objects_475 type:spawns size:0x64
+g_objects_475_grid = 0x080000A4; // file:objects_475 type:grid size:0x20
+
+// objects_476
+g_objects_476_defs = 0x08000000; // file:objects_476 type:definitions size:0x40
+g_objects_476_spawns = 0x08000040; // file:objects_476 type:spawns size:0x64
+g_objects_476_grid = 0x080000A4; // file:objects_476 type:grid size:0x20
+
+// objects_477
+g_objects_477_defs = 0x08000000; // file:objects_477 type:definitions size:0x20
+g_objects_477_spawns = 0x08000020; // file:objects_477 type:spawns size:0x3C
+g_objects_477_grid = 0x0800005C; // file:objects_477 type:grid size:0x20
+
+// objects_478
+g_objects_478_defs = 0x08000000; // file:objects_478 type:definitions size:0x20
+g_objects_478_spawns = 0x08000020; // file:objects_478 type:spawns size:0x3C
+g_objects_478_grid = 0x0800005C; // file:objects_478 type:grid size:0x20
+
+// objects_480
+g_objects_480_defs = 0x08000000; // file:objects_480 type:definitions size:0x30
+g_objects_480_spawns = 0x08000030; // file:objects_480 type:spawns size:0x50
+g_objects_480_grid = 0x08000080; // file:objects_480 type:grid size:0x20
+
+// objects_481
+g_objects_481_defs = 0x08000000; // file:objects_481 type:definitions size:0x30
+g_objects_481_spawns = 0x08000030; // file:objects_481 type:spawns size:0x50
+g_objects_481_grid = 0x08000080; // file:objects_481 type:grid size:0x20
+
+// objects_482
+g_objects_482_defs = 0x08000000; // file:objects_482 type:definitions size:0x30
+g_objects_482_spawns = 0x08000030; // file:objects_482 type:spawns size:0x50
+g_objects_482_grid = 0x08000080; // file:objects_482 type:grid size:0x20
+
+// objects_483
+g_objects_483_defs = 0x08000000; // file:objects_483 type:definitions size:0x50
+g_objects_483_spawns = 0x08000050; // file:objects_483 type:spawns size:0x78
+g_objects_483_grid = 0x080000C8; // file:objects_483 type:grid size:0x20

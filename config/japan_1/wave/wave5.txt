@@ -1,0 +1,12 @@
+// Wave 469 (0x1D5)
+g_wave5_anim_1C_keys = 0x08000000; // type:keys size:0x1 source:anim_1C.anim
+g_wave5_anim_1C_joints = 0x08000004; // type:joints size:0x18 source:anim_1C.anim
+g_wave5_anim_1C = 0x0800001C; // type:anim size:0xC source:anim_1C.anim
+g_wave5_hit_48_items = 0x08000030; // type:items size:0x18 source:hit_48.anim
+g_wave5_hit_48 = 0x08000048; // type:hit size:0xC source:hit_48.anim
+g_wave5_vtx_60 = 0x08000060; // type:vtx size:0x40 source:model_60.c
+g_wave5_vtx_A0 = 0x080000A0; // type:vtx size:0x40 source:model_60.c
+g_wave5_vtx_E0 = 0x080000E0; // type:vtx size:0x60 source:model_60.c
+g_wave5_lights_140 = 0x08000140; // type:lights size:0x18 source:model_60.c
+g_wave5_lights_158 = 0x08000158; // type:lights size:0x18 source:model_60.c
+g_wave5_dl_170 = 0x08000170; // type:dl size:0x138 source:model_60.c

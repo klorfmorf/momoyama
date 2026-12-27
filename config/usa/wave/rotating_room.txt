@@ -1,2 +1,16 @@
 // Wave 720 (0x2D0)
-g_rotating_room_tex_1 = 0x080035C0; // type:tex pic:rotatingroom01_Ntex
+g_rotating_room_vtx_0 = 0x08000000; // type:vtx size:0x1E0 source:model_0.c
+g_rotating_room_vtx_1E0 = 0x080001E0; // type:vtx size:0x1E0 source:model_0.c
+g_rotating_room_vtx_3C0 = 0x080003C0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_5C0 = 0x080005C0; // type:vtx size:0x1E0 source:model_0.c
+g_rotating_room_vtx_7A0 = 0x080007A0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_9A0 = 0x080009A0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_BA0 = 0x08000BA0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_DA0 = 0x08000DA0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_FA0 = 0x08000FA0; // type:vtx size:0x200 source:model_0.c
+g_rotating_room_vtx_11A0 = 0x080011A0; // type:vtx size:0x100 source:model_0.c
+g_rotating_room_lights_12A0 = 0x080012A0; // type:lights size:0x18 source:model_0.c
+g_rotating_room_dl_12B8 = 0x080012B8; // type:dl size:0x3E8 source:model_0.c
+g_rotating_room_planes_16A0 = 0x080016A0; // type:planes size:0xC58 source:collision_16A0.c
+g_rotating_room_tree_22F8 = 0x080022F8; // type:tree size:0x12C0 source:collision_16A0.c
+g_rotating_room_tex_1 = 0x080035C0; // type:tex size:0x1000 pic:rotatingroom01_Ntex

@@ -4,8 +4,8 @@
 
 #include "enemy/ocs_data.h"
 #include "enemy/ene_ctrl.h"
-#include "data/files/enums.h"
-#include "data/files/ocs.h"
+#include "files/enums.h"
+#include "ocs/ocs.h"
 
 // clang-format off
 

@@ -17,9 +17,9 @@
 #include "sys/sd_main.h"
 #include "sys/tsk.h"
 #include "sys/vpak.h"
-#include "data/files/enums.h"
-#include "data/gfx/marble/marble.h"
-#include "data/gfx/momo/momo.h"
+#include "files/enums.h"
+#include "gfx/marble/marble.h"
+#include "gfx/momo/momo.h"
 
 // clang-format off
 
@@ -28,16 +28,6 @@ static Boss3dModelAnim right_launcher_anim = { (unsigned int)g_momo_anim_A4 + AN
 
 static Boss3dModelAnim left_launcher_anim = { (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME, 3, FILE_MOMO };
 
-#ifdef JAPAN_0
-static BalberraPartSpec main_gun_specs[6] = {
-    { { 24.0f, 334.9f, 330.0f }, 0x48019500, 110, { 0, 0, 0 } },
-    { { 14.0f, 251.0f, 360.0f }, 0x48019A80, 111, { 0, 0, 0 } },
-    { { 14.0f, 147.0f, 360.0f }, 0x480197C0, 112, { 0, 0, 0 } },
-    { { -24.0f, 334.9f, 330.0f }, 0x48018C60, 113, { 0, 0, 0 } },
-    { { -14.0f, 251.0f, 360.0f }, 0x48018F40, 113, { 0, 0, 0 } },
-    { { -14.0f, 147.0f, 360.0f }, 0x48019220, 113, { 0, 0, 0 } },
-};
-#else
 static BalberraPartSpec main_gun_specs[6] = {
     { { 24.0f, 334.9f, 330.0f }, ANIME_MODEL(g_momo_dl_183E0), 110, { 0, 0, 0 } },
     { { 14.0f, 251.0f, 360.0f }, ANIME_MODEL(g_momo_dl_18960), 111, { 0, 0, 0 } },
@@ -46,7 +36,6 @@ static BalberraPartSpec main_gun_specs[6] = {
     { { -14.0f, 251.0f, 360.0f }, ANIME_MODEL(g_momo_dl_17E20), 113, { 0, 0, 0 } },
     { { -14.0f, 147.0f, 360.0f }, ANIME_MODEL(g_momo_dl_18100), 113, { 0, 0, 0 } },
 };
-#endif
 
 static BalberraShotSpec mace_specs[6] = {
     { { -25.0f, 50.0f, 100.0f }, 40, 0 },

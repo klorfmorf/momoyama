@@ -16,4 +16,6 @@
 -Ilib/ultralib/include/PR
 -Ilib/ultralib/include/compiler/ido
 -Isrc
+-Idata/usa
+-Ibuild/usa
 -I.

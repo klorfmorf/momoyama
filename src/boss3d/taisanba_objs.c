@@ -23,10 +23,10 @@
 #include "sys/vpak.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
-#include "data/gfx/boss3d_uni/boss3d_uni.h"
-#include "data/gfx/marble/marble.h"
-#include "data/gfx/taisanba/taisanba.h"
+#include "files/enums.h"
+#include "gfx/boss3d_uni/boss3d_uni.h"
+#include "gfx/marble/marble.h"
+#include "gfx/taisanba/taisanba.h"
 
 // clang-format off
 
@@ -708,7 +708,11 @@ void taisanba_objs_intro_pan(Task *task, ObjSolid *obj)
     }
 
     if (camera->at.x >= boss_model->tx) {
+#ifdef EUROPE
+        task->BStimer = 110;
+#else
         task->BStimer = 200;
+#endif
         tsk_chg(taisanba_objs_intro_follow);
     }
 }
@@ -932,7 +936,11 @@ void taisanba_objs_defeat_cam_start(Task *task, ObjSolid *obj)
     camera->eye.x = x;
     camera->eye.z = -500.0f + z;
 
+#ifdef EUROPE
+    task->BStimer = 50;
+#else
     task->BStimer = 100;
+#endif
     task->BSboss_toss_count = 0;
     task->BSboss_dodge_count = 0;
     tsk_chg(taisanba_objs_defeat_cam_turn);
@@ -955,7 +963,11 @@ void taisanba_objs_defeat_cam_turn(Task *header, ObjSolid *nodes)
         camera->eye.z = -500.0f + z;
 
         if (task->BSdefeat_cam_angle == 0x155) {
+#ifdef EUROPE
+            task->BStimer = 20;
+#else
             task->BStimer = 40;
+#endif
             task->BSdefeat_cam_eye_z = camera->eye.z;
             task->BSdefeat_cam_at_x = camera->at.x;
             PRINTF(("bcw[MAIN_CAMERA_NO].posz = D->BSbuf00_fl = %f \n", camera->eye.z));

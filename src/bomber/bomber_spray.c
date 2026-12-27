@@ -12,8 +12,8 @@
 #include "sys/obj_alloc.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/spray/spray.h"
+#include "files/enums.h"
+#include "gfx/spray/spray.h"
 
 // clang-format off
 

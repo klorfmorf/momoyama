@@ -3,125 +3,32 @@
 
 #include "common.h"
 
-#define DECLARE_SEGMENT(name)                \
-    extern unsigned char name##_ROM_START[]; \
-    extern unsigned char name##_ROM_END[];   \
-    extern unsigned char name##_VRAM[];      \
-    extern unsigned char name##_VRAM_END[]
+#define DECLARE_FILE(name)                           \
+    extern unsigned char _##name##SegmentRomStart[]; \
+    extern unsigned char _##name##SegmentRomEnd[];   \
+    extern unsigned char _##name##SegmentStart[];    \
+    extern unsigned char _##name##SegmentEnd[]
 
-#define DECLARE_BSS_SEGMENT(name)           \
-    extern unsigned char name##_bss_VRAM[]; \
-    extern unsigned char name##_VRAM_END[]
+#define FILE_ROM_START(name) ((unsigned int)_##name##SegmentRomStart)
+#define FILE_ROM_END(name)   ((unsigned int)_##name##SegmentRomEnd)
 
-#define FILE_ROM_START(name) ((unsigned int)name##_ROM_START)
-#define FILE_ROM_END(name)   ((unsigned int)name##_ROM_END)
+#define FILE_RAM_START(name) ((unsigned int)_##name##SegmentStart)
+#define FILE_RAM_END(name)   ((unsigned int)_##name##SegmentEnd)
 
-#define FILE_RAM_START(name) ((unsigned int)name##_VRAM)
-#define FILE_RAM_END(name)   ((unsigned int)name##_VRAM_END)
-
-#define FILE_RAM_SIZE(name)  (name##_VRAM_END - name##_VRAM)
-
-#define FILE_BSS_START(name) ((unsigned int)name##_bss_VRAM)
-#define FILE_BSS_END(name)   ((unsigned int)name##_VRAM_END)
+#define FILE_RAM_SIZE(name)  (_##name##SegmentEnd - _##name##SegmentStart)
 
 // clang-format off
-DECLARE_SEGMENT(bgm_10);
-DECLARE_SEGMENT(bgm_11);
-DECLARE_SEGMENT(bgm_12);
-DECLARE_SEGMENT(bgm_13);
-DECLARE_SEGMENT(bgm_14);
-DECLARE_SEGMENT(bgm_15);
-DECLARE_SEGMENT(bgm_16);
-DECLARE_SEGMENT(bgm_17);
-DECLARE_SEGMENT(bgm_18);
-DECLARE_SEGMENT(bgm_19);
-DECLARE_SEGMENT(bgm_1a);
-DECLARE_SEGMENT(bgm_1b);
-DECLARE_SEGMENT(bgm_1c);
-DECLARE_SEGMENT(bgm_1d);
-DECLARE_SEGMENT(bgm_1e);
-DECLARE_SEGMENT(bgm_1f);
-DECLARE_SEGMENT(bgm_20);
-DECLARE_SEGMENT(bgm_21);
-DECLARE_SEGMENT(bgm_22);
-DECLARE_SEGMENT(bgm_23);
-DECLARE_SEGMENT(bgm_24);
-DECLARE_SEGMENT(bgm_25);
-DECLARE_SEGMENT(bgm_26);
-DECLARE_SEGMENT(bgm_27);
-DECLARE_SEGMENT(bgm_28);
-DECLARE_SEGMENT(bgm_29);
-DECLARE_SEGMENT(bgm_2a);
-DECLARE_SEGMENT(bgm_2b);
-DECLARE_SEGMENT(bgm_2c);
-DECLARE_SEGMENT(bgm_2d);
-DECLARE_SEGMENT(bgm_2e);
-DECLARE_SEGMENT(bgm_2f);
-DECLARE_SEGMENT(bgm_30);
-DECLARE_SEGMENT(bgm_31);
-DECLARE_SEGMENT(bgm_32);
-DECLARE_SEGMENT(bgm_33);
-DECLARE_SEGMENT(bgm_34);
-DECLARE_SEGMENT(bgm_35);
-DECLARE_SEGMENT(bgm_36);
-DECLARE_SEGMENT(bgm_37);
-DECLARE_SEGMENT(bgm_38);
-DECLARE_SEGMENT(bgm_39);
-DECLARE_SEGMENT(bgm_3a);
-DECLARE_SEGMENT(bgm_3b);
-DECLARE_SEGMENT(bgm_3c);
-DECLARE_SEGMENT(bgm_3d);
-DECLARE_SEGMENT(bgm_3e);
-DECLARE_SEGMENT(bgm_3f);
-DECLARE_SEGMENT(bgm_40);
-DECLARE_SEGMENT(bgm_41);
-DECLARE_SEGMENT(bgm_42);
-DECLARE_SEGMENT(bgm_43);
-DECLARE_SEGMENT(bgm_44);
-DECLARE_SEGMENT(bgm_45);
-DECLARE_SEGMENT(bgm_46);
-DECLARE_SEGMENT(bgm_47);
-DECLARE_SEGMENT(bgm_48);
-DECLARE_SEGMENT(bgm_49);
-DECLARE_SEGMENT(bgm_4a);
-DECLARE_SEGMENT(bgm_4b);
-DECLARE_SEGMENT(bgm_4c);
-DECLARE_SEGMENT(bgm_4d);
-DECLARE_SEGMENT(bgm_4e);
-DECLARE_SEGMENT(bgm_4f);
-DECLARE_SEGMENT(bgm_50);
-DECLARE_SEGMENT(bgm_51);
-DECLARE_SEGMENT(bgm_52);
-DECLARE_SEGMENT(bgm_53);
-DECLARE_SEGMENT(bgm_54);
-DECLARE_SEGMENT(bgm_55);
-DECLARE_SEGMENT(bgm_56);
-DECLARE_SEGMENT(bgm_57);
-DECLARE_SEGMENT(bgm_58);
-DECLARE_SEGMENT(bgm_59);
-DECLARE_SEGMENT(bgm_5a);
-DECLARE_SEGMENT(bgm_5b);
-DECLARE_SEGMENT(bgm_5c);
-DECLARE_SEGMENT(bgm_5d);
-DECLARE_SEGMENT(bgm_5e);
-DECLARE_SEGMENT(bgm_5f);
-DECLARE_SEGMENT(bgm_60);
-DECLARE_SEGMENT(bgm_61);
-DECLARE_SEGMENT(bgm_62);
-DECLARE_SEGMENT(bgm_63);
-DECLARE_SEGMENT(bgm_64);
-DECLARE_SEGMENT(bgm_65);
-DECLARE_SEGMENT(bgm_66);
-DECLARE_SEGMENT(bgm_67);
-DECLARE_SEGMENT(bgm_68);
-DECLARE_SEGMENT(bgm_69);
-DECLARE_SEGMENT(bgm_6a);
-DECLARE_SEGMENT(bgm_6b);
-DECLARE_SEGMENT(bgm_6c);
-DECLARE_SEGMENT(bgm_6d);
-DECLARE_SEGMENT(bgm_6e);
-// clang-format on
+#define SOUND_BANK(name)                 \
+    DECLARE_FILE(sound_##name##_ctl); \
+    DECLARE_FILE(sound_##name##_tbl);
+#include "files/sound_banks.h"
 
-#include "data/files/segments.h"
+#define BGM(name) DECLARE_FILE(name);
+#include "bgm_files.h"
+
+#define ANY_FILE(name, id) DECLARE_FILE(name);
+#include "files.h"
+extern unsigned char _ENDSIZESegmentRomStart[];
+// clang-format on
 
 #endif  // SEGMENTS_H

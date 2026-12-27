@@ -1,0 +1,2 @@
+// Wave 377 (0x179)
+g_file_377_tex_1 = 0x09000000; // type:tex size:0x1000 pic:file377_01_Ntex

@@ -1,0 +1,15 @@
+boss3d.o
+boss3d_battle.o
+boss3d_vram.o
+boss3d_util.o
+impact_atk.o
+boss3d_images.o
+boss3d_bg.o
+boss3d_congratulations.o
+kashiwagi.o
+taisanba.o
+taisanba_objs.o
+momo.o
+balberra.o
+momo_objs.o
+boss3d_demo_keys.o

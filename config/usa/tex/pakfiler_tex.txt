@@ -1,8 +1,8 @@
-pakfiler_pal_Ktex = 0x0; // raw:16x16
-I4_pakfiler_font_Ktex = 0x200; // raw:128x272
-I4_pakfiler_parts_Ktex = 0x4600; // raw:128x128
-I4_pakfiler_delete_Ktex = 0x6600; // raw:128x128
-I4_pakfiler_caution_Ktex = 0x8600; // raw:128x72
-I4_pakfiler_not_deleted_Ktex = 0x9800; // raw:128x104
-I4_pakfiler_new_pak_Ktex = 0xB200; // raw:128x104
-I4_pakfiler_error_Ktex = 0xCC00; // raw:128x104
+pakfiler_pal_Ktex = 0x0; // size:0x200 raw:16x16
+I4_pakfiler_font_Ktex = 0x200; // size:0x4400 raw:128x272
+I4_pakfiler_parts_Ktex = 0x4600; // size:0x2000 raw:128x128
+I4_pakfiler_delete_Ktex = 0x6600; // size:0x2000 raw:128x128
+I4_pakfiler_caution_Ktex = 0x8600; // size:0x1200 raw:128x72
+I4_pakfiler_not_deleted_Ktex = 0x9800; // size:0x1A00 raw:128x104
+I4_pakfiler_new_pak_Ktex = 0xB200; // size:0x1A00 raw:128x104
+I4_pakfiler_error_Ktex = 0xCC00; // size:0x1A00 raw:128x104

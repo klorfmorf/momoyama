@@ -1,0 +1,8 @@
+// Wave 412 (0x19C)
+g_d_kte_c_shadow_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_d_kte_c_shadow_vtx_200 = 0x08000200; // type:vtx size:0x200 source:model_0.c
+g_d_kte_c_shadow_vtx_400 = 0x08000400; // type:vtx size:0x1E0 source:model_0.c
+g_d_kte_c_shadow_vtx_5E0 = 0x080005E0; // type:vtx size:0x1F0 source:model_0.c
+g_d_kte_c_shadow_vtx_7D0 = 0x080007D0; // type:vtx size:0x1E0 source:model_0.c
+g_d_kte_c_shadow_vtx_9B0 = 0x080009B0; // type:vtx size:0xF0 source:model_0.c
+g_d_kte_c_shadow_dl_AA0 = 0x08000AA0; // type:dl size:0x250 source:model_0.c

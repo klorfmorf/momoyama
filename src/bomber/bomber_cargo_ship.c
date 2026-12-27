@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_enemy2/bomber_enemy2.h"
+#include "gfx/bomber_enemy2/bomber_enemy2.h"
 
 // clang-format off
 

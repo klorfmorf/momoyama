@@ -1,2 +1,4 @@
 // Wave 327 (0x147)
-g_tree_machi_2_anim = 0x08000154; // type:anim
+g_tree_machi_2_anim_keys = 0x08000000; // type:keys size:0x1 source:anim.anim
+g_tree_machi_2_anim_joints = 0x08000004; // type:joints size:0x150 source:anim.anim
+g_tree_machi_2_anim = 0x08000154; // type:anim size:0x40 source:anim.anim

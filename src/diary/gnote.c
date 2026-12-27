@@ -16,13 +16,13 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/gnote/gnote.h"
+#include "files/enums.h"
+#include "gfx/gnote/gnote.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short no_pak_texts[] = { 0x67, 0x8B, 0x71, 0x88, 0xAF, 0x84, 0xA4, 0x8C, 0x65, 0x40, 0x1, 0x6B, 0x8C, 0x71, 0x18,
     0x37, 0x20, 0xF, 0x22, 0xF, 0x48, 0, 0x85, 0x6B, 0x8C, 0x71, 0x19, 0x20, 0x18, 0xF, 0x19, 0x3F, 0x13, 0x34, 0x1,
     0x27, 0x46, 0x2F, 0x20, 0x15, 0x37, 0x33, 0x22, 0xD4, 0 };
@@ -141,7 +141,7 @@ int gnote_error(Task *screen, int status)
         case PAK_ERR_NO_PAK:
         case PAK_ERR_NO_CONTROLLER:
         no_pak:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_set(L->label, no_pak_texts);
             link2D_set_pos(L->label, 128, 152);
 #else
@@ -159,7 +159,7 @@ int gnote_error(Task *screen, int status)
 
             diary_text_set(L->label, pak_error_text);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             link2D_set_pos(L->label, 128, 152);
 #endif
 
@@ -171,7 +171,7 @@ int gnote_error(Task *screen, int status)
 }
 
 // clang-format off
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short page_text[] = { 0xA7, 0xAF, 0x96, 0, 0x40, 0x3B, 0x4F, 0x37, 0x94, 0x61, 0x80, 0x8B, 0 };
 #else
 static unsigned char *page_text = (unsigned char *) "Page";
@@ -208,7 +208,7 @@ Gfx *gnote_draw_note(Gfx *gfx, int x, int y, int file)
         yamamoto_set_font_size(7, 10, 0, 4);
 
         gfx = gnote_name_draw(gfx, x + 16, y + 16, name, 16);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         gfx = yamamoto_draw_char(gfx, x + 128, y + 16, 0xDC);
 #else
         gfx = yamamoto_draw_char(gfx, x + 128, y + 16, 0x2E);
@@ -420,7 +420,7 @@ Task *gnote_shade_create(Task *parent, int x, int y, int draw_list)
 }
 
 // clang-format off
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short pages_needed_text[] = { 0x3, 0xED, 0xEE, 0x1, 0xA7, 0xAF, 0x96, 0xEF, 0 };
 
 static unsigned short note_select_text[] = { 0x3, 0xB3, 0xBD, 0x6A, 0x70, 0xAA, 0x8C, 0x65, 0x4D, 0x11, 0x34, 0x52, 0xD4, 0 };
@@ -448,7 +448,7 @@ void gnote_pages_needed_main(Task *counter, ObjSolid *obj)
     obj->init_glist = g_diary_dl;
     g_diary_dl = yamamoto_begin_text(g_diary_dl);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_size(6, 8, 1, 1);
 #else
     yamamoto_set_font_size(6, 12, 1, -1);
@@ -457,7 +457,7 @@ void gnote_pages_needed_main(Task *counter, ObjSolid *obj)
     g_diary_dl = yamamoto_draw_text(g_diary_dl, L->link.x + 31, L->link.y + 130, pages_needed_text);
 
     if (L->pages < 10) {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         yamamoto_set_font_size(10, 10, 0, 4);
 #else
         yamamoto_set_font_size(10, 12, 0, 4);
@@ -465,7 +465,7 @@ void gnote_pages_needed_main(Task *counter, ObjSolid *obj)
 
         g_diary_dl = yamamoto_draw_number(g_diary_dl, L->link.x + 47, L->link.y + 192, L->pages, 1);
     } else {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         yamamoto_set_font_size(8, 10, 0, 4);
 #else
         yamamoto_set_font_size(8, 12, 0, 4);
@@ -629,14 +629,11 @@ void gnote_init(Task *screen, ObjSolid *obj)
     L->list = gnote_list_create(L->back, 74, 64, 7);
     gnote_shade_create(L->list, 0, 0, 8);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->label = diary_text_create(screen, 118, 157, 10, note_select_text);
-#else
-    L->label = diary_text_create(screen, 124, 150, 10, note_select_text);
-#endif
-#ifdef JAPAN_0
     diary_text_set_font(L->label, 6, 8, 1, 3);
 #else
+    L->label = diary_text_create(screen, 124, 150, 10, note_select_text);
     diary_text_set_font(L->label, 6, 12, 1, 0);
 #endif
 

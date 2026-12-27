@@ -19,10 +19,10 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/atlas/atlas.h"
-#include "data/gfx/atlas_face/atlas_face.h"
-#include "data/gfx/backdrop_1/backdrop_1.h"
+#include "files/enums.h"
+#include "gfx/atlas/atlas.h"
+#include "gfx/atlas_face/atlas_face.h"
+#include "gfx/backdrop_1/backdrop_1.h"
 
 // clang-format off
 
@@ -88,8 +88,10 @@ static float cam_height_3 = 1124.0f;
 
 static int last_zoom = 1;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_BACKDROP_1, 0 };
+#elif defined(EUROPE)
+static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_ATLAS, 0 };
 #else
 static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, 0 };
 #endif
@@ -487,7 +489,7 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
         return NULL;
     }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     image->tex_data = (unsigned char *)GetAddress((int)g_backdrop_1_tex_1, FILE_BACKDROP_1);
     image->pal_data =
         (unsigned char *)GetAddress((int)(g_backdrop_1_tex_1 + 640 * 240), FILE_BACKDROP_1);

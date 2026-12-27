@@ -1,0 +1,27 @@
+// Wave 695 (0x2B7)
+g_miracle_item_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_miracle_item_vtx_200 = 0x08000200; // type:vtx size:0x120 source:model_0.c
+g_miracle_item_vtx_320 = 0x08000320; // type:vtx size:0xD0 source:model_0.c
+g_miracle_item_dl_3F0 = 0x080003F0; // type:dl size:0x128 source:model_0.c
+g_miracle_item_vtx_520 = 0x08000520; // type:vtx size:0x200 source:model_520.c
+g_miracle_item_vtx_720 = 0x08000720; // type:vtx size:0x100 source:model_520.c
+g_miracle_item_vtx_820 = 0x08000820; // type:vtx size:0x200 source:model_520.c
+g_miracle_item_vtx_A20 = 0x08000A20; // type:vtx size:0x40 source:model_520.c
+g_miracle_item_vtx_A60 = 0x08000A60; // type:vtx size:0x1E0 source:model_520.c
+g_miracle_item_vtx_C40 = 0x08000C40; // type:vtx size:0x180 source:model_520.c
+g_miracle_item_dl_DC0 = 0x08000DC0; // type:dl size:0x218 source:model_520.c
+g_miracle_item_vtx_FE0 = 0x08000FE0; // type:vtx size:0x200 source:model_FE0.c
+g_miracle_item_vtx_11E0 = 0x080011E0; // type:vtx size:0x200 source:model_FE0.c
+g_miracle_item_vtx_13E0 = 0x080013E0; // type:vtx size:0x40 source:model_FE0.c
+g_miracle_item_dl_1420 = 0x08001420; // type:dl size:0x110 source:model_FE0.c
+g_miracle_item_vtx_1530 = 0x08001530; // type:vtx size:0x200 source:model_1530.c
+g_miracle_item_vtx_1730 = 0x08001730; // type:vtx size:0x200 source:model_1530.c
+g_miracle_item_vtx_1930 = 0x08001930; // type:vtx size:0x160 source:model_1530.c
+g_miracle_item_vtx_1A90 = 0x08001A90; // type:vtx size:0xD0 source:model_1530.c
+g_miracle_item_dl_1B60 = 0x08001B60; // type:dl size:0x238 source:model_1530.c
+g_miracle_item_vtx_1DA0 = 0x08001DA0; // type:vtx size:0x200 source:model_1DA0.c
+g_miracle_item_vtx_1FA0 = 0x08001FA0; // type:vtx size:0x1B0 source:model_1DA0.c
+g_miracle_item_dl_2150 = 0x08002150; // type:dl size:0xD8 source:model_1DA0.c
+g_miracle_item_tex_1 = 0x08002230; // type:tex size:0x1000 pic:miracleitem01_Ntex
+g_miracle_item_tex_2 = 0x08003230; // type:tex size:0x1000 pic:miracleitem02_Ntex
+g_miracle_item_tex_3 = 0x08004230; // type:tex size:0x1000 pic:miracleitem03_Ntex

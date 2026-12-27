@@ -1,5 +1,5 @@
-C4_sakura01_Ttex = 0x0;
-pine01_Ttex = 0x470;
-spire01_Ttex = 0xAB0;
-snowpine01_Ttex = 0xD70;
-bamboo01_Ttex = 0x1330;
+C4_sakura01_Ttex = 0x0; // size:0x46D
+pine01_Ttex = 0x470; // size:0x63E
+spire01_Ttex = 0xAB0; // size:0x2B1
+snowpine01_Ttex = 0xD70; // size:0x5B5
+bamboo01_Ttex = 0x1330; // size:0x26A

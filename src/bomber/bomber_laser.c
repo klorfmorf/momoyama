@@ -18,8 +18,8 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_big3/bomber_big3.h"
+#include "files/enums.h"
+#include "gfx/bomber_big3/bomber_big3.h"
 
 // clang-format off
 

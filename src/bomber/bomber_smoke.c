@@ -12,8 +12,8 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/ksmoke/ksmoke.h"
+#include "files/enums.h"
+#include "gfx/ksmoke/ksmoke.h"
 
 // clang-format off
 

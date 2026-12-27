@@ -18,6 +18,7 @@
 #include "douchu/stage_setup.h"
 #include "enemy/ene_spawn.h"
 #include "enemy/ene_talk.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/math.h"
 #include "sys/save.h"
@@ -25,11 +26,11 @@
 #include "sys/sd_main.h"
 #include "sys/stage.h"
 #include "sys/sys.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/yae/yae.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/yae/yae.h"
 
 // clang-format off
 
@@ -119,8 +120,8 @@ void pl_input_teeter(Task *task)
     }
 
     if ((g_sys_real.pl_controller[task->Pjoypad].btn_pressed & Z_TRIG)
-        && ABSF(task->Pground_normal.y) >= 0.9659258f && kind != ACTOR_LADDER
-        && kind != ACTOR_LADDER_MID && kind != ACTOR_LADDER_LONG
+        && ABSF(task->Pground_normal.y) >= 0.9659258f && kind != OBJECT_hasigo
+        && kind != OBJECT_hasigo_middle && kind != OBJECT_hasigo_long
         && task->Pground_kind != GROUND_NO_SLIDE_NO_EDGE
         && g_sys_real.stage_group != STAGE_GROUP_TOWN && !pl_interact_is_ebi_magic_on(task)
 #ifndef JAPAN_0
@@ -592,7 +593,7 @@ void pl_input_chain_pipe_setup(Task *task)
 {
     pl_se_play_rand_sd(task, 4);
     task->Pcontrol->ene_D =
-        pl_act_find_aim_target(task, g_ene_mgr.col_root, ACTOR_MANJI_BLOCK, 0x80, 115.0f);
+        pl_act_find_aim_target(task, g_ene_mgr.col_root, OBJECT_manji_block, 0x80, 115.0f);
     task->Pcontrol->aim_angle = 0;
 
     if (task->Pcontrol->ene_D != NULL) {
@@ -619,7 +620,7 @@ void pl_input_chain_pipe_prone_setup(Task *task)
 {
     pl_se_play_rand_sd(task, 4);
     task->Pcontrol->ene_D =
-        pl_act_find_aim_target(task, g_ene_mgr.col_root, ACTOR_MANJI_BLOCK, 0x80, 115.0f);
+        pl_act_find_aim_target(task, g_ene_mgr.col_root, OBJECT_manji_block, 0x80, 115.0f);
     task->Pcontrol->aim_angle = 0;
 
     if (task->Pcontrol->ene_D != NULL) {
@@ -639,7 +640,7 @@ void pl_input_chain_pipe_air_setup(Task *task)
 {
     pl_se_play_rand_sd(task, 4);
     task->Pcontrol->ene_D =
-        pl_act_find_aim_target(task, g_ene_mgr.col_root, ACTOR_MANJI_BLOCK, 0x80, 115.0f);
+        pl_act_find_aim_target(task, g_ene_mgr.col_root, OBJECT_manji_block, 0x80, 115.0f);
 }
 
 void pl_input_meat_hammer_setup(Task *task)

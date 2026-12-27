@@ -24,7 +24,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -167,7 +167,7 @@ Task *opening_fade_create(Task *task)
 
     L = OPENING_FADE_WORK(fade);
     yamamoto_alloc_solid_front(fade, 11);
-    L->frames = 16.0f;
+    L->frames = OPENING_FRAMES(16.0f);
     L->alpha = 255.0f;
 
     return fade;
@@ -362,7 +362,7 @@ void opening_main(Task *opening, ObjSolid *obj)
 
             switch (stage_nai_no) {
                 case 1:
-                    L->timer = 449;
+                    L->timer = OPENING_FRAMES(449);
                     L->state = 10;
                     break;
 
@@ -395,48 +395,48 @@ void opening_main(Task *opening, ObjSolid *obj)
         case 3:
             if (L->timer == 1) {
                 SdSet(0x126);
-            } else if (L->timer == 120) {
+            } else if (L->timer == OPENING_FRAMES(120)) {
                 L->tombi = op_chr_tombi_create(opening, 20.0f, 300.0f, -400.0f);
-            } else if (L->timer > 210) {
+            } else if (L->timer > OPENING_FRAMES(210)) {
                 L->timer = 0;
                 L->state = 4;
             }
             break;
 
         case 4:
-            dracam_set_steps(L->camera, 80.0f);
+            dracam_set_steps(L->camera, OPENING_FRAMES(80.0f));
             dracam_move_view(L->camera, 3200.0f);
             op_chr_tombi_get_pos(L->tombi, &x, &y, &z);
             dracam_move_ipos(L->camera, x, y, z);
             dracam_move_pos(L->camera, 20.0f, 150.0f, -200.0f);
 
-            if (L->timer == 74) {
+            if (L->timer == OPENING_FRAMES(74)) {
                 SdSet(0x255);
             }
 
-            if (L->timer > 360) {
+            if (L->timer > OPENING_FRAMES(360)) {
                 L->timer = 0;
                 L->state = 5;
             }
             break;
 
         case 5:
-            dracam_set_steps(L->camera, 160.0f);
+            dracam_set_steps(L->camera, OPENING_FRAMES(160.0f));
             dracam_move_ipos(L->camera, 20.0f, 300 - L->timer / 2, -400.0f);
-            dracam_set_steps(L->camera, 80.0f);
+            dracam_set_steps(L->camera, OPENING_FRAMES(80.0f));
             dracam_move_view(L->camera, 5120.0f);
             dracam_move_pos(L->camera, 20.0f, 100.0f, -200.0f);
 
-            if (L->timer == 110) {
+            if (L->timer == OPENING_FRAMES(110)) {
                 SdSet(0x44);
             }
 
-            if (L->timer > 330) {
+            if (L->timer > OPENING_FRAMES(330)) {
                 L->timer = 0;
                 L->state = 6;
-                dracam_set_steps(L->camera, 40.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(40.0f));
                 dracam_move_view(L->camera, 2560.0f);
-                dracam_set_steps(L->camera, 240.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
                 dracam_move_ipos(L->camera, 20.0f, 20.0f, -400.0f);
                 dracam_move_pos(L->camera, 20.0f, 20.0f, -100.0f);
                 dracam_copy_cam(L->camera, &cam);
@@ -447,8 +447,8 @@ void opening_main(Task *opening, ObjSolid *obj)
         case 6:
             cam.at.y -= 0.8;
 
-            if (L->timer == 120) {
-                dracam_set_steps(L->camera, 240.0f);
+            if (L->timer == OPENING_FRAMES(120)) {
+                dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
                 dracam_move_ipos(L->camera, 20.0f, 20.0f, -400.0f);
                 dracam_move_pos(L->camera, 20.0f, 20.0f, -100.0f);
 
@@ -458,7 +458,7 @@ void opening_main(Task *opening, ObjSolid *obj)
                 L->characters[1] = op_chr_old_man_create(opening, -4.0f, 0.0f, -197.0f);
                 L->characters[2] = op_chr_red_woman_create(opening, -2.0f, 0.0f, -147.0f);
                 L->characters[3] = op_chr_boy_create(opening, 60.0f, 0.0f, 0.0f);
-            } else if (L->timer > 300) {
+            } else if (L->timer > OPENING_FRAMES(300)) {
                 L->timer = 0;
                 L->state = 7;
             }
@@ -466,11 +466,11 @@ void opening_main(Task *opening, ObjSolid *obj)
 
         case 7:
             cam.at.y -= 0.8;
-            dracam_set_steps(L->camera, 240.0f);
+            dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
             dracam_move_ipos(L->camera, 20.0f, 12.0f, 0.0f);
             dracam_move_pos(L->camera, 20.0f, 5.0f, 80.0f);
 
-            if (L->timer > 360) {
+            if (L->timer > OPENING_FRAMES(360)) {
                 L->timer = 0;
                 L->state = 8;
             }
@@ -480,17 +480,17 @@ void opening_main(Task *opening, ObjSolid *obj)
             dracam_move_ipos(L->camera, 20.0f, 12.0f, 0.0f);
             dracam_move_pos(L->camera, 30.0f, 5.0f, 80.0f);
 
-            if (L->timer > 80) {
+            if (L->timer > OPENING_FRAMES(80)) {
                 L->timer = 0;
                 L->state = 9;
-                dracam_set_steps(L->camera, 160.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(160.0f));
                 dracam_move_ipos(L->camera, 20.0f, 12.0f, 0.0f);
                 dracam_move_pos(L->camera, 20.0f, 5.0f, 80.0f);
             }
             break;
 
         case 9:
-            if (L->timer > 300) {
+            if (L->timer > OPENING_FRAMES(300)) {
                 L->timer = 0;
                 L->state = 10;
             }
@@ -501,51 +501,51 @@ void opening_main(Task *opening, ObjSolid *obj)
                 L->effects[0] =
                     op_chr_dango_plate_create(opening, 0, 90.0f, 20.0f, -90.0f, -1.8f, 0.5f, 0.0f);
                 scTalkStart(0x28A);
-            } else if (L->timer == 20) {
+            } else if (L->timer == OPENING_FRAMES(20)) {
                 L->effects[1] =
                     op_chr_dango_plate_create(opening, 1, 90.0f, 20.0f, -85.0f, -2.8f, 0.6f, 0.0f);
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 op_chr_red_woman_turn_to(L->characters[2], x, z);
-            } else if (L->timer == 30) {
+            } else if (L->timer == OPENING_FRAMES(30)) {
                 SdSetPosVol(0x26E, 0x50, 0xA0);
-            } else if (L->timer == 40) {
+            } else if (L->timer == OPENING_FRAMES(40)) {
                 L->effects[2] =
                     op_chr_dango_plate_create(opening, 2, 90.0f, 20.0f, -85.0f, -1.3f, 0.4f, 0.0f);
-                dracam_set_steps(L->camera, 80.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(80.0f));
                 dracam_move_view(L->camera, 2560.0f);
                 dracam_move_ipos(L->camera, 40.0f, 12.0f, 0.0f);
                 dracam_move_pos(L->camera, 20.0f, 5.0f, 80.0f);
-            } else if (L->timer == 60) {
-                op_chr_pl_set_frames(L->player, 40.0f);
+            } else if (L->timer == OPENING_FRAMES(60)) {
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_RUN, 0.0f, 0);
                 op_chr_pl_walk_to(L->player, 30.0f, -80.0f);
-            } else if (L->timer == 80) {
+            } else if (L->timer == OPENING_FRAMES(80)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_STOP, 0.0f, 1);
                 op_chr_pl_walk_to(L->player, 30.0f, -80.0f);
                 SdSet(0x22F);
-            } else if (L->timer == 100) {
-                op_chr_pl_set_frames(L->player, 100.0f);
+            } else if (L->timer == OPENING_FRAMES(100)) {
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(100.0f));
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_RUN, 0.0f, 0);
                 op_chr_pl_walk_to(L->player, 10.0f, 60.0f);
-            } else if (L->timer == 70) {
-                op_chr_ebi_set_frames(L->ebisumaru, 40.0f);
+            } else if (L->timer == OPENING_FRAMES(70)) {
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_THROWN_OUT, 0.0f);
                 op_chr_ebi_walk_to(L->ebisumaru, 40.0f, -90.0f);
-            } else if (L->timer == 110) {
+            } else if (L->timer == OPENING_FRAMES(110)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_GET_UP, 0.0f);
-            } else if (L->timer == 195) {
-                op_chr_ebi_set_frames(L->ebisumaru, 100.0f);
+            } else if (L->timer == OPENING_FRAMES(195)) {
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(100.0f));
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_RUN, 4.0f);
                 op_chr_ebi_walk_to(L->ebisumaru, 0.0f, 60.0f);
                 L->manager = op_chr_manager_create(opening, 80.0f, 0.0f, -90.0f);
-                op_chr_manager_set_frames(L->manager, 80.0f);
+                op_chr_manager_set_frames(L->manager, OPENING_FRAMES(80.0f));
                 op_chr_manager_set_anim(L->manager, OP_MANAGER_WALK);
                 op_chr_manager_walk_to(L->manager, 40.0f, -90.0f);
-            } else if (L->timer == 275) {
+            } else if (L->timer == OPENING_FRAMES(275)) {
                 op_chr_manager_set_anim(L->manager, OP_MANAGER_SCOLD);
                 op_chr_manager_walk_to(L->manager, 35.0f, -75.0f);
                 scTalkStart(0x28B);
-            } else if (L->timer == 450) {
+            } else if (L->timer == OPENING_FRAMES(450)) {
                 L->timer = 0;
                 L->state = 11;
                 scenario_set_wait_frames(0);
@@ -580,108 +580,115 @@ void opening_main(Task *opening, ObjSolid *obj)
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_RUN, 0.0f);
                 dralig_set_dir(L->light, -100.0f, 100.0f, -100.0f);
                 g_sys->skybox_fallback_view = dracam_get_cam(L->camera);
-                op_chr_pl_set_frames(L->player, 300.0f);
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(300.0f));
                 op_chr_pl_walk_to(L->player, -270.0f, 20.0f);
 
-                dracam_set_steps(L->camera, 300.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(300.0f));
                 dracam_move_pos(L->camera, -300.0f, 20.0f, -20.0f);
                 dracam_move_ipos(L->camera, -280.0f, 15.0f, 30.0f);
             }
 
-            if (L->timer >= 100 && L->timer <= 200 && L->timer % 10 == 0) {
+            if (L->timer >= OPENING_FRAMES(100) && L->timer <= OPENING_FRAMES(200)
+                && L->timer % OPENING_FRAMES(10) == 0) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 object = ksmoke_create(opening, x, y + 3.0f, z, 0.2f, 255, 255, 255, 255, 1);
-                ksmoke_set_frames(object, 60.0f);
+                ksmoke_set_frames(object, OPENING_FRAMES(60.0f));
                 ksmoke_scale_to(object, 0.0f);
                 ksmoke_color_to(object, 0, 0, 0, 0);
             }
 
-            if (L->timer >= 195 && L->timer <= 295 && L->timer % 10 == 0) {
+            if (L->timer >= OPENING_FRAMES(195) && L->timer <= OPENING_FRAMES(295)
+                && L->timer % OPENING_FRAMES(10) == 0) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
                 object = ksmoke_create(opening, x, y + 3.0f, z, 0.2f, 255, 255, 255, 255, 1);
-                ksmoke_set_frames(object, 60.0f);
+                ksmoke_set_frames(object, OPENING_FRAMES(60.0f));
                 ksmoke_scale_to(object, 0.0f);
                 ksmoke_color_to(object, 0, 0, 0, 0);
             }
 
-            if (L->timer >= 100 && L->timer <= 200 && (L->timer - 100) % 14 == 0) {
+            if (L->timer >= OPENING_FRAMES(100) && L->timer <= OPENING_FRAMES(200)
+                && (L->timer - OPENING_FRAMES(100)) % OPENING_FRAMES(14) == 0) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x217, dracam_get_cam(L->camera), x, y, z, 2000.0f);
             }
 
-            if (L->timer >= 195 && L->timer <= 295 && (L->timer - 195) % 14 == 0) {
+            if (L->timer >= OPENING_FRAMES(195) && L->timer <= OPENING_FRAMES(295)
+                && (L->timer - OPENING_FRAMES(195)) % OPENING_FRAMES(14) == 0) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x219, dracam_get_cam(L->camera), x, y, z, 2000.0f);
             }
             break;
 
         case 11:
-            if (L->timer == 40) {
-                op_chr_ebi_set_frames(L->ebisumaru, 300.0f);
+            if (L->timer == OPENING_FRAMES(40)) {
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(300.0f));
                 op_chr_ebi_walk_to(L->ebisumaru, -280.0f, 40.0f);
-            } else if (L->timer == 320) {
+            } else if (L->timer == OPENING_FRAMES(320)) {
                 SdSet(0x127);
-                op_chr_ebi_set_frames(L->ebisumaru, 40.0f);
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 op_chr_ebi_walk_to(L->ebisumaru, -280.0f, 40.0f);
-            } else if (L->timer == 350) {
-                op_chr_ebi_set_frames(L->ebisumaru, 20.0f);
+            } else if (L->timer == OPENING_FRAMES(350)) {
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(20.0f));
                 op_chr_ebi_walk_to(L->ebisumaru, -280.0f, 40.0f);
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_STOP, 8.0f);
-            } else if (L->timer == 280) {
+            } else if (L->timer == OPENING_FRAMES(280)) {
                 SdSet(0x128);
-                op_chr_pl_set_frames(L->player, 40.0f);
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
                 op_chr_pl_walk_to(L->player, -270.0f, 20.0f);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_STOP, 0.0f, 1);
-            } else if (L->timer == 310) {
-                op_chr_pl_set_frames(L->player, 20.0f);
+            } else if (L->timer == OPENING_FRAMES(310)) {
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(20.0f));
                 op_chr_pl_walk_to(L->player, -270.0f, 20.0f);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_LOW_HEALTH_IDLE, 4.0f, 1);
-            } else if (L->timer == 340) {
+            } else if (L->timer == OPENING_FRAMES(340)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_LOW_HEALTH_IDLE, 4.0f, 0);
-            } else if (L->timer > 360) {
+            } else if (L->timer > OPENING_FRAMES(360)) {
                 L->timer = 0;
                 L->state = 12;
             }
 
-            if (L->timer >= 260 && L->timer <= 300 && L->timer % 10 == 0) {
+            if (L->timer >= OPENING_FRAMES(260) && L->timer <= OPENING_FRAMES(300)
+                && L->timer % OPENING_FRAMES(10) == 0) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 object = ksmoke_create(opening, x, y + 2.0f, z, 0.1f, 255, 255, 255, 255, 1);
-                ksmoke_set_frames(object, 60.0f);
+                ksmoke_set_frames(object, OPENING_FRAMES(60.0f));
                 ksmoke_scale_to(object, 0.0f);
                 ksmoke_color_to(object, 0, 0, 0, 0);
             }
 
-            if (L->timer >= 300 && L->timer <= 340 && L->timer % 10 == 0) {
+            if (L->timer >= OPENING_FRAMES(300) && L->timer <= OPENING_FRAMES(340)
+                && L->timer % OPENING_FRAMES(10) == 0) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
                 object = ksmoke_create(opening, x, y + 2.0f, z, 0.1f, 255, 255, 255, 255, 1);
-                ksmoke_set_frames(object, 60.0f);
+                ksmoke_set_frames(object, OPENING_FRAMES(60.0f));
                 ksmoke_scale_to(object, 0.0f);
                 ksmoke_color_to(object, 0, 0, 0, 0);
             }
 
-            if (L->timer >= 0 && L->timer <= 300 && L->timer % 14 == 0) {
+            if (L->timer >= 0 && L->timer <= OPENING_FRAMES(300)
+                && L->timer % OPENING_FRAMES(14) == 0) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x217, dracam_get_cam(L->camera), x, y, z, 2000.0f);
             }
             break;
 
         case 12:
-            if (L->timer == 180) {
+            if (L->timer == OPENING_FRAMES(180)) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
-                op_chr_pl_set_frames(L->player, 20.0f);
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(20.0f));
                 op_chr_pl_turn_to(L->player, x, z);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_IDLE, 8.0f, 0);
                 scTalkStart(0x28C);
-            } else if (L->timer == 300) {
+            } else if (L->timer == OPENING_FRAMES(300)) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
-                op_chr_ebi_set_frames(L->ebisumaru, 40.0f);
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_IDLE, 8.0f);
                 op_chr_ebi_turn_to(L->ebisumaru, x, z);
-            } else if (L->timer == 330) {
+            } else if (L->timer == OPENING_FRAMES(330)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_TALK_ANGRILY, 4.0f, 0);
-            } else if (L->timer == 510) {
+            } else if (L->timer == OPENING_FRAMES(510)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_IDLE, 8.0f, 0);
-            } else if (L->timer == 576) {
+            } else if (L->timer == OPENING_FRAMES(576)) {
                 if (L->manager != NULL) {
                     tsk_kill_with_children(L->manager);
                     L->manager = NULL;
@@ -705,19 +712,19 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 13:
-            if (L->timer == 10) {
+            if (L->timer == OPENING_FRAMES(10)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_DANCE, 8.0f);
-            } else if (L->timer == 300) {
+            } else if (L->timer == OPENING_FRAMES(300)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_IDLE, 8.0f);
-            } else if (L->timer == 370) {
+            } else if (L->timer == OPENING_FRAMES(370)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_TALK_ANGRILY, 4.0f, 0);
-            } else if (L->timer == 630) {
+            } else if (L->timer == OPENING_FRAMES(630)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_IDLE, 8.0f, 0);
-            } else if (L->timer == 650) {
+            } else if (L->timer == OPENING_FRAMES(650)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_DANCE, 8.0f);
-            } else if (L->timer == 910) {
+            } else if (L->timer == OPENING_FRAMES(910)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_IDLE, 8.0f);
-            } else if (L->timer == 1190) {
+            } else if (L->timer == OPENING_FRAMES(1190)) {
                 L->timer = 0;
                 L->state = 14;
                 SdSet(0x251);
@@ -750,22 +757,22 @@ void opening_main(Task *opening, ObjSolid *obj)
                     break;
             }
 
-            if (L->timer == 260) {
+            if (L->timer == OPENING_FRAMES(260)) {
                 SdSet(0x45);
             }
 
-            if (L->timer == 30) {
+            if (L->timer == OPENING_FRAMES(30)) {
                 pl_act_set_hold(g_pl_1, PL_STATE_LOOK_LEFT_SLOWLY, 4.0f, 1);
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_SHAKEN, 4.0f);
                 scTalkStart(0x28E);
-            } else if (L->timer == 210) {
-            } else if (L->timer == 380) {
+            } else if (L->timer == OPENING_FRAMES(210)) {
+            } else if (L->timer == OPENING_FRAMES(380)) {
                 L->timer = 0;
                 L->state = 15;
                 op_chr_pl_set_pos(L->player, -270.0f, 0.0f, 10.0f);
                 op_chr_ebi_set_pos(L->ebisumaru, -280.0f, 0.0f, 50.0f);
                 L->battleship = op_objs_battleship_create(opening, 700.0f, 0.0f, 10.0f);
-                op_objs_battleship_set_frames(L->battleship, 500.0f);
+                op_objs_battleship_set_frames(L->battleship, OPENING_FRAMES(500.0f));
                 op_objs_battleship_move_to(L->battleship, -300.0f, 300.0f, 10.0f);
 
                 dracam_set_view(L->camera, 0x1400);
@@ -780,7 +787,7 @@ void opening_main(Task *opening, ObjSolid *obj)
         case 15:
             SdSet(0x251 | SD_SE_FADE_OUT);
             op_objs_battleship_get_pos(L->battleship, &x, &y, &z);
-            dracam_set_steps(L->camera, 10.0f);
+            dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
 
             if (y < 100.0) {
                 y = 100.0f;
@@ -788,17 +795,17 @@ void opening_main(Task *opening, ObjSolid *obj)
 
             dracam_move_ipos(L->camera, x, y, z);
 
-            if (L->timer == 234) {
+            if (L->timer == OPENING_FRAMES(234)) {
                 SdSet(0x254);
             }
 
-            if (L->timer == 60) {
-                dracam_set_steps(L->camera, 500.0f);
+            if (L->timer == OPENING_FRAMES(60)) {
+                dracam_set_steps(L->camera, OPENING_FRAMES(500.0f));
                 dracam_move_pos(L->camera, -240.0f, 10.0f, 30.0f);
                 dracam_move_view(L->camera, 1280.0f);
-            } else if (L->timer == 500) {
+            } else if (L->timer == OPENING_FRAMES(500)) {
                 op_objs_battleship_move_to(L->battleship, -1000.0f, 0.0f, 10.0f);
-                dracam_set_steps(L->camera, 500.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(500.0f));
                 dracam_move_pos(L->camera, -160.0f, 10.0f, 30.0f);
                 dracam_move_view(L->camera, 5120.0f);
 
@@ -808,7 +815,7 @@ void opening_main(Task *opening, ObjSolid *obj)
                 op_chr_ebi_turn_to(L->ebisumaru, -500.0f, 30.0f);
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_LOOK_UP, 0.0f);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_LOOK_UP, 0.0f, 0);
-            } else if (L->timer == 1060) {
+            } else if (L->timer == OPENING_FRAMES(1060)) {
                 L->timer = 0;
                 L->state = 16;
                 op_chr_pl_set_pos(L->player, -270.0f, 0.0f, 20.0f);
@@ -829,7 +836,7 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 16:
-            if (L->timer > 720) {
+            if (L->timer > OPENING_FRAMES(720)) {
                 L->timer = 0;
                 L->state = 17;
             }
@@ -843,7 +850,7 @@ void opening_main(Task *opening, ObjSolid *obj)
 
                 op_objs_battleship_set_pos(L->battleship, 80.0f, 300.0f, -650.0f, 0);
                 op_objs_battleship_set_scale(L->battleship, 0.6f);
-                op_objs_battleship_set_frames(L->battleship, 500.0f);
+                op_objs_battleship_set_frames(L->battleship, OPENING_FRAMES(500.0f));
                 op_objs_battleship_move_to(L->battleship, 80.0f, 300.0f, -350.0f);
 
                 SdSet(0x110);
@@ -857,16 +864,16 @@ void opening_main(Task *opening, ObjSolid *obj)
 
                 L->timer = 0;
                 L->state = 18;
-                dracam_set_steps(L->camera, 10.0f);
-                dracam_move_pos_path(L->camera, 2, castle_eye_points, 1.0f, 500);
+                dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
+                dracam_move_pos_path(L->camera, 2, castle_eye_points, 1.0f, OPENING_FRAMES(500));
             }
             break;
 
         case 18:
-            if (L->timer == 484) {
+            if (L->timer == OPENING_FRAMES(484)) {
                 opening_fade_to(L->fade, 255.0f);
                 SdSet(0x110 | SD_SE_FADE_OUT);
-            } else if (L->timer == 500) {
+            } else if (L->timer == OPENING_FRAMES(500)) {
                 L->timer = 0;
                 L->state = 19;
                 tsk_kill_with_children(L->castle);
@@ -885,12 +892,14 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 20:
-            if (L->timer == 137) {
+#ifndef EUROPE
+            if (L->timer == OPENING_FRAMES(137)) {
                 dbprint();
             }
-            if (L->timer == 167) {
+            if (L->timer == OPENING_FRAMES(167)) {
                 dbprint();
             }
+#endif
 
             if (L->timer == 1) {
                 opening_fade_to(L->fade, 0.0f);
@@ -912,20 +921,20 @@ void opening_main(Task *opening, ObjSolid *obj)
                 dracam_set_view(L->camera, 0xA00);
                 dracam_set_ipos(L->camera, 10.0f, 60.0f, 20.0f);
                 dracam_set_pos(L->camera, -80.0f, 100.0f, 100.0f);
-                dracam_set_steps(L->camera, 500.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(500.0f));
                 dracam_move_ipos(L->camera, 10.0f, 10.0f, 20.0f);
                 dracam_move_pos(L->camera, -80.0f, 50.0f, 100.0f);
-            } else if (L->timer > 500) {
+            } else if (L->timer > OPENING_FRAMES(500)) {
                 L->timer = 0;
                 L->state = 21;
             }
             break;
 
         case 21:
-            if (L->timer == 120) {
+            if (L->timer == OPENING_FRAMES(120)) {
                 op_indoors_baron_set_anim(L->characters[1], OP_BARON_REPORT);
                 scTalkStart(0x290);
-            } else if (L->timer == 300) {
+            } else if (L->timer == OPENING_FRAMES(300)) {
                 L->characters[2] = op_indoors_dancin_create(opening, -15.0f, -5.0f, 90.0f);
                 op_indoors_dancin_face(L->characters[2], 0.0f, 0.0f);
                 op_indoors_dancin_set_anim(L->characters[2], OP_INDOORS_IDLE);
@@ -937,14 +946,18 @@ void opening_main(Task *opening, ObjSolid *obj)
                 dracam_set_ipos(L->camera, 0.0f, 35.0f, 100.0f);
                 dracam_set_pos(L->camera, -40.0f, 20.0f, 50.0f);
                 scTalkStart(0x291);
-            } else if (L->timer == 360) {
+            } else if (L->timer == OPENING_FRAMES(360)) {
                 op_indoors_dancin_set_anim(L->characters[2], OP_DANCIN_GESTURE);
-            } else if (L->timer == 480) {
+            } else if (L->timer == OPENING_FRAMES(480)) {
                 op_indoors_lily_set_anim(L->characters[3], OP_LILY_LAUGH);
-            } else if (L->timer == 460) {
-            } else if (L->timer == 764) {
+            } else if (L->timer == OPENING_FRAMES(460)) {
+#ifdef EUROPE
+            } else if (L->timer == OPENING_FRAMES(760)) {
+#else
+            } else if (L->timer == OPENING_FRAMES(764)) {
+#endif
                 opening_fade_to(L->fade, 255.0f);
-            } else if (L->timer == 780) {
+            } else if (L->timer == OPENING_FRAMES(780)) {
                 L->timer = 0;
                 L->state = 22;
             }
@@ -989,70 +1002,70 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 23:
-            if (L->timer < 500) {
+            if (L->timer < OPENING_FRAMES(500)) {
                 spline_get_pos(&point, &battleship_eye_path, (float)L->timer / 600.0);
-                dracam_set_steps(L->camera, 20.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(20.0f));
             } else {
                 spline_get_pos(&point, &battleship_eye_path, 1.0f);
-                dracam_set_steps(L->camera, 160.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(160.0f));
             }
 
             dracam_move_pos(L->camera, point.x * 0.305, point.y * 0.305, point.z * 0.305);
 
-            if (L->timer == 500) {
+            if (L->timer == OPENING_FRAMES(500)) {
                 SdSet(0x129);
             }
 
-            if (L->timer > 400 && L->timer % 20 == 0) {
+            if (L->timer > OPENING_FRAMES(400) && L->timer % OPENING_FRAMES(20) == 0) {
                 x = okutani_rand(80) - 40;
                 y = okutani_rand(80) - 40;
                 object = lball_create(L->effects[0], 0.0f + x, 127.0f + y, 150.0f, 1.0f, 0x80, 0xFF,
                                       0x80, 0x80, 0);
-                lball_set_frames(object, 120.0f);
+                lball_set_frames(object, OPENING_FRAMES(120.0f));
                 lball_move_to(object, 0.0f, 127.0f, 120.0f);
                 lball_color_to(object, 255, 255, 255, 255);
                 lball_scale_to(object, 0.0f);
                 object =
                     lball_create(L->effects[0], 0.0f, 127.0f, 120.0f, 12.0f, 255, 255, 255, 0, 0);
-                lball_set_frames(object, 80.0f);
+                lball_set_frames(object, OPENING_FRAMES(80.0f));
                 lball_scale_to(object, 0.0f);
                 lball_color_to(object, 255, 255, 255, 255);
             }
 
-            if (L->timer == 600) {
+            if (L->timer == OPENING_FRAMES(600)) {
                 L->timer = 0;
                 L->state = 24;
             }
             break;
 
         case 24:
-            if (L->timer % 10 == 0 && L->timer < 150) {
+            if (L->timer % OPENING_FRAMES(10) == 0 && L->timer < OPENING_FRAMES(150)) {
                 x = okutani_rand(80) - 40;
                 y = okutani_rand(80) - 40;
                 object = lball_create(L->effects[0], 0.0f + x, 127.0f + y, 150.0f, 1.0f, 0x80, 0xFF,
                                       0x80, 0x80, 0);
-                lball_set_frames(object, 40.0f);
+                lball_set_frames(object, OPENING_FRAMES(40.0f));
                 lball_move_to(object, 0.0f, 127.0f, 120.0f);
                 lball_color_to(object, 255, 255, 255, 255);
                 lball_scale_to(object, 0.0f);
             }
 
-            if (L->timer % 10 == 0 && L->timer < 180) {
+            if (L->timer % OPENING_FRAMES(10) == 0 && L->timer < OPENING_FRAMES(180)) {
                 object =
                     lball_create(L->effects[0], 0.0f, 127.0f, 120.0f, 10.0f, 255, 255, 255, 0, 0);
-                lball_set_frames(object, 40.0f);
+                lball_set_frames(object, OPENING_FRAMES(40.0f));
                 lball_scale_to(object, 0.0f);
                 lball_color_to(object, 255, 255, 255, 255);
             }
 
-            if (L->timer == 60) {
-                lball_set_frames(L->effects[0], 240.0f);
+            if (L->timer == OPENING_FRAMES(60)) {
+                lball_set_frames(L->effects[0], OPENING_FRAMES(240.0f));
                 lball_scale_to(L->effects[0], 4.0f);
-            } else if (L->timer == 180) {
-                lball_set_frames(L->effects[0], 10.0f);
+            } else if (L->timer == OPENING_FRAMES(180)) {
+                lball_set_frames(L->effects[0], OPENING_FRAMES(10.0f));
                 lball_scale_to(L->effects[0], 10.0f);
                 lball_move_to(L->effects[0], 0.0f, 127.0f, 150.0f);
-            } else if (L->timer == 240) {
+            } else if (L->timer == OPENING_FRAMES(240)) {
                 L->timer = 0;
                 L->state = 25;
                 SdSet(0x111 | SD_SE_FADE_OUT);
@@ -1069,7 +1082,7 @@ void opening_main(Task *opening, ObjSolid *obj)
 
         case 25:
             if (L->timer == 1) {
-                opening_fade_set_frames(L->fade, 16.0f);
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_to(L->fade, 0.0f);
                 opening_hide_stage();
                 opening_show_skybox();
@@ -1082,19 +1095,19 @@ void opening_main(Task *opening, ObjSolid *obj)
                 dracam_set_ipos(L->camera, 0.0f, 80.0f, 30.0f);
                 dracam_set_pos(L->camera, 80.0f, 40.0f, 80.0f);
                 dralig_set_dir(L->light, 0.0f, 0.0f, 100.0f);
-            } else if (L->timer == 60) {
+            } else if (L->timer == OPENING_FRAMES(60)) {
                 SdSet(0x12A);
                 L->effects[0] =
                     op_objs_beam_create(opening, 0.0f, 80.0f, 200.0f, 0x40, 0xFF, 0x40, 0xC0);
                 op_objs_beam_face(L->effects[0], 0.0f, 80.0f, 0.0f, 80.0f, 40.0f, 80.0f);
-                op_objs_beam_set_frames(L->effects[0], 10.0f);
+                op_objs_beam_set_frames(L->effects[0], OPENING_FRAMES(10.0f));
                 op_objs_beam_scale_y_to(L->effects[0], 0.48f);
                 L->effects[1] =
                     op_objs_beam_create(opening, 0.0f, 80.0f, 200.0f, 0xFF, 0xFF, 0xFF, 0xC0);
                 op_objs_beam_face(L->effects[1], 0.0f, 80.0f, 0.0f, 80.0f, 40.0f, 80.0f);
                 op_objs_beam_set_frames(L->effects[1], 1.0f);
                 op_objs_beam_scale_x_to(L->effects[1], 0.07f);
-                op_objs_beam_set_frames(L->effects[1], 10.0f);
+                op_objs_beam_set_frames(L->effects[1], OPENING_FRAMES(10.0f));
                 op_objs_beam_scale_y_to(L->effects[1], 0.48f);
 
                 L->timer = 0;
@@ -1103,7 +1116,7 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 26:
-            if (L->timer > 10) {
+            if (L->timer > OPENING_FRAMES(10)) {
                 switch (L->timer & 3) {
                     case 0:
                     case 2:
@@ -1118,29 +1131,29 @@ void opening_main(Task *opening, ObjSolid *obj)
                 }
             }
 
-            if (L->timer == 10) {
+            if (L->timer == OPENING_FRAMES(10)) {
                 SdSet(0x12B);
-                dralig_set_steps(L->light, 40.0f);
+                dralig_set_steps(L->light, OPENING_FRAMES(40.0f));
                 dralig_move_ambient(L->light, 0, 0, 0);
 
                 L->characters[0] =
                     lball_create(opening, 0.0f, 80.0f, 30.0f, 1.0f, 255, 255, 255, 255, 0);
-                lball_set_frames(L->characters[0], 80.0f);
+                lball_set_frames(L->characters[0], OPENING_FRAMES(80.0f));
                 lball_scale_to(L->characters[0], 5.0f);
                 L->characters[1] =
                     lball_create(opening, 0.0f, 80.0f, 30.0f, 0.1f, 255, 255, 255, 255, 0);
-                lball_set_frames(L->characters[1], 10.0f);
+                lball_set_frames(L->characters[1], OPENING_FRAMES(10.0f));
                 lball_scale_to(L->characters[1], 20.0f);
                 lball_color_to(L->characters[1], 255, 255, 255, 0);
-            } else if (L->timer == 40) {
-                op_objs_beam_set_frames(L->effects[0], 40.0f);
+            } else if (L->timer == OPENING_FRAMES(40)) {
+                op_objs_beam_set_frames(L->effects[0], OPENING_FRAMES(40.0f));
                 op_objs_beam_scale_x_to(L->effects[0], 0.0f);
-                op_objs_beam_set_frames(L->effects[1], 40.0f);
+                op_objs_beam_set_frames(L->effects[1], OPENING_FRAMES(40.0f));
                 op_objs_beam_scale_x_to(L->effects[1], 0.0f);
-            } else if (L->timer == 80) {
-                lball_set_frames(L->characters[0], 10.0f);
+            } else if (L->timer == OPENING_FRAMES(80)) {
+                lball_set_frames(L->characters[0], OPENING_FRAMES(10.0f));
                 lball_scale_to(L->characters[0], 20.0f);
-            } else if (L->timer == 120) {
+            } else if (L->timer == OPENING_FRAMES(120)) {
                 L->timer = 0;
                 L->state = 27;
 
@@ -1171,7 +1184,7 @@ void opening_main(Task *opening, ObjSolid *obj)
 
         case 27:
             if (L->timer == 1) {
-                opening_fade_set_frames(L->fade, 16.0f);
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_to(L->fade, 0.0f);
                 opening_clear_battleship_interior();
                 opening_load_castle();
@@ -1193,17 +1206,17 @@ void opening_main(Task *opening, ObjSolid *obj)
                 L->characters[2] = op_indoors_kurobei_create(opening, -60.0f, -75.0f, -75.0f);
                 op_indoors_kurobei_set_anim(L->characters[2], OP_INDOORS_IDLE);
                 SdSet(0x46);
-            } else if (L->timer == 30) {
+            } else if (L->timer == OPENING_FRAMES(30)) {
                 scTalkStart(0x292);
-            } else if (L->timer == 390) {
+            } else if (L->timer == OPENING_FRAMES(390)) {
                 op_indoors_princess_set_anim(L->characters[1], OP_PRINCESS_TURN_TO_BEAM);
-            } else if (L->timer == 600) {
+            } else if (L->timer == OPENING_FRAMES(600)) {
                 SdSet(0x112);
                 L->effects[0] =
                     lball_create(opening, -80.0f, -50.0f, -20.0f, 1.0f, 255, 255, 255, 255, 0);
-                lball_set_frames(L->effects[0], 30.0f);
+                lball_set_frames(L->effects[0], OPENING_FRAMES(30.0f));
                 lball_scale_to(L->effects[0], 20.0f);
-            } else if (L->timer == 720) {
+            } else if (L->timer == OPENING_FRAMES(720)) {
                 L->timer = 0;
                 L->state = 28;
 
@@ -1229,7 +1242,7 @@ void opening_main(Task *opening, ObjSolid *obj)
 
         case 28:
             if (L->timer == 1) {
-                opening_fade_set_frames(L->fade, 16.0f);
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_to(L->fade, 0.0f);
                 opening_clear_castle();
                 opening_load_battleship();
@@ -1262,19 +1275,19 @@ void opening_main(Task *opening, ObjSolid *obj)
                     }
 
                     object = ksmoke_create(L->characters[0], x, y, z, 2.0f, 255, 255, 255, 255, 0);
-                    ksmoke_set_frames(object, 250.0f);
+                    ksmoke_set_frames(object, OPENING_FRAMES(250.0f));
                     ksmoke_move_to(object, x, y + 50.0f, z);
                     ksmoke_scale_to(object, 0.0f);
                     ksmoke_color_to(object, 255, 255, 255, 0);
                 }
-            } else if (L->timer == 250) {
+            } else if (L->timer == OPENING_FRAMES(250)) {
                 SdSet(0x114);
                 scTalkStart(0x293);
-            } else if (L->timer == 490) {
-                opening_fade_set_frames(L->fade, 16.0f);
+            } else if (L->timer == OPENING_FRAMES(490)) {
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_set_color(L->fade, 0, 0, 0);
                 opening_fade_to(L->fade, 255.0f);
-            } else if (L->timer == 506) {
+            } else if (L->timer == OPENING_FRAMES(506)) {
                 L->timer = 0;
                 L->state = 29;
                 tsk_kill_with_children(L->castle);
@@ -1284,16 +1297,16 @@ void opening_main(Task *opening, ObjSolid *obj)
                 opening_load_battleship_interior();
             }
 
-            if (L->timer > 250 && L->timer < 400) {
-                i = (L->timer - 250) * 0x400 * 15 / 150;
-                x = (400 - L->timer) / 150.0f;
+            if (L->timer > OPENING_FRAMES(250) && L->timer < OPENING_FRAMES(400)) {
+                i = (L->timer - OPENING_FRAMES(250)) * 0x400 * 15 / OPENING_FRAMES(150);
+                x = OPENING_FRAMES(400 - L->timer) / (float)OPENING_FRAMES(150);
                 op_objs_western_castle_set_scale(L->castle, trig_sin(i) * 0.01 * x * x + 0.1);
             }
             break;
 
         case 29:
             if (L->timer == 1) {
-                opening_fade_set_frames(L->fade, 16.0f);
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_to(L->fade, 0.0f);
                 opening_hide_stage();
                 opening_hide_skybox();
@@ -1315,11 +1328,11 @@ void opening_main(Task *opening, ObjSolid *obj)
 
                 SdSet(0x47);
                 scTalkStart(0x294);
-            } else if (L->timer == 420) {
-                opening_fade_set_frames(L->fade, 16.0f);
+            } else if (L->timer == OPENING_FRAMES(420)) {
+                opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
                 opening_fade_set_color(L->fade, 0, 0, 0);
                 opening_fade_to(L->fade, 255.0f);
-            } else if (L->timer == 436) {
+            } else if (L->timer == OPENING_FRAMES(436)) {
                 L->timer = 0;
                 L->state = 30;
 
@@ -1333,10 +1346,10 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 30:
-            if (L->timer > 0 && L->timer < 420) {
+            if (L->timer > 0 && L->timer < OPENING_FRAMES(420)) {
                 i = L->timer;
                 spline_get_pos(&point, &western_castle_eye_path, (float)i / 600.0);
-                dracam_set_steps(L->camera, 10.0f);
+                dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
                 dracam_move_pos(L->camera, point.x, point.y, point.z);
             }
 
@@ -1363,10 +1376,10 @@ void opening_main(Task *opening, ObjSolid *obj)
                 op_objs_battleship_set_frames(L->battleship, 1.0f);
                 op_objs_battleship_turn_to(L->battleship, 0.0f, 100.0f);
                 SdSet(0x110);
-            } else if (L->timer == 120) {
-                op_objs_battleship_set_frames(L->battleship, 500.0f);
+            } else if (L->timer == OPENING_FRAMES(120)) {
+                op_objs_battleship_set_frames(L->battleship, OPENING_FRAMES(500.0f));
                 op_objs_battleship_move_to(L->battleship, 0.0f, 350.0f, 100.0f);
-            } else if (L->timer == 480) {
+            } else if (L->timer == OPENING_FRAMES(480)) {
                 opening_show_stage();
                 opening_show_skybox();
                 dralig_set_ambient(L->light, 0x60, 0x60, 0x60);
@@ -1413,80 +1426,81 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 31:
-            if (L->timer == 440) {
+            if (L->timer == OPENING_FRAMES(440)) {
                 scTalkStart(0x296);
             }
 
-            if (L->timer == 650) {
-                op_chr_pl_set_frames(L->player, 40.0f);
+            if (L->timer == OPENING_FRAMES(650)) {
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_RUN, 8.0f, 0);
                 op_chr_pl_walk_to(L->player, -300.0f, 10.0f);
-            } else if (L->timer == 670) {
-                op_chr_pl_set_frames(L->player, 40.0f);
+            } else if (L->timer == OPENING_FRAMES(670)) {
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
                 op_chr_pl_walk_to(L->player, -300.0f, 10.0f);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_STOP, 8.0f, 1);
-            } else if (L->timer == 690) {
+            } else if (L->timer == OPENING_FRAMES(690)) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
-                op_chr_pl_set_frames(L->player, 40.0f);
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
                 op_chr_pl_turn_to(L->player, x, z);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_IDLE, 8.0f, 0);
             }
 
-            if (L->timer == 670) {
+            if (L->timer == OPENING_FRAMES(670)) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
-                op_chr_ebi_set_frames(L->ebisumaru, 40.0f);
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_IDLE, 8.0f);
                 op_chr_ebi_turn_to(L->ebisumaru, x, z);
-            } else if (L->timer == 740) {
+            } else if (L->timer == OPENING_FRAMES(740)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_DANCE, 8.0f);
-            } else if (L->timer == 1100) {
+            } else if (L->timer == OPENING_FRAMES(1100)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_IDLE, 8.0f);
-            } else if (L->timer == 1180) {
+            } else if (L->timer == OPENING_FRAMES(1180)) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
-                op_chr_ebi_set_frames(L->ebisumaru, 40.0f);
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 op_chr_ebi_turn_to(L->ebisumaru, x + 100.0f, z);
-            } else if (L->timer == 1220) {
+            } else if (L->timer == OPENING_FRAMES(1220)) {
                 op_chr_ebi_set_anim(L->ebisumaru, OP_EBI_RUN, 8.0f);
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
-                op_chr_ebi_set_frames(L->ebisumaru, 100.0f);
+                op_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(100.0f));
                 op_chr_ebi_walk_to(L->ebisumaru, x + 100.0f, z);
             }
 
-            if (L->timer > 1470) {
+            if (L->timer > OPENING_FRAMES(1470)) {
                 L->timer = 0;
                 L->state = 32;
-            } else if (L->timer > 1220) {
+            } else if (L->timer > OPENING_FRAMES(1220)) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
                 op_chr_pl_set_frames(L->player, 2.0f);
                 op_chr_pl_turn_to(L->player, x, z);
             }
 
-            i = 1220;
-            if (L->timer >= i && (L->timer - i) % 14 == 0) {
+            i = OPENING_FRAMES(1220);
+            if (L->timer >= i && (L->timer - i) % OPENING_FRAMES(14) == 0) {
                 op_chr_ebi_get_pos(L->ebisumaru, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x219, dracam_get_cam(L->camera), x, y, z, 500.0f);
             }
             break;
 
         case 32:
-            if (L->timer == 60) {
+            if (L->timer == OPENING_FRAMES(60)) {
                 L->timer = 0;
                 L->state = 33;
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
-                op_chr_pl_set_frames(L->player, 100.0f);
+                op_chr_pl_set_frames(L->player, OPENING_FRAMES(100.0f));
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_RUN, 8.0f, 0);
                 op_chr_pl_walk_to(L->player, x + 100.0f, z);
             }
             break;
 
         case 33:
-            if (L->timer >= 0 && L->timer <= 120 && L->timer % 14 == 0) {
+            if (L->timer >= 0 && L->timer <= OPENING_FRAMES(120)
+                && L->timer % OPENING_FRAMES(14) == 0) {
                 op_chr_pl_get_pos(L->player, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x217, dracam_get_cam(L->camera), x, y, z, 500.0f);
             }
 
-            if (L->timer > 120) {
-#ifndef JAPAN_0
+            if (L->timer > OPENING_FRAMES(120)) {
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
                 scenario_set_wait_frames(0);
 #endif
 
@@ -1531,11 +1545,19 @@ Task *opening_create(Task *task)
     key = dracam_get_cam(L->camera);
     key->scissor0 = 0;
     key->scissor1 = 38;
+#ifdef EUROPE
+    key->scissor2 = 319;
+    key->scissor3 = 189;
+#else
     key->scissor2 = 320;
     key->scissor3 = 190;
+#endif
     key->far = 1000.0f;
 
     g_sys->skybox_fallback_view = key;
+#ifdef EUROPE
+    opening_scissor_create(opening, 0, 38, 320, 152, 10);
+#endif
     L->fade = opening_fade_create(opening);
     PRINTF(("opening: out \n"));
     return opening;

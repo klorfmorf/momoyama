@@ -12,8 +12,8 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/gameover/gameover.h"
+#include "files/enums.h"
+#include "gfx/gameover/gameover.h"
 
 // clang-format off
 

@@ -1,0 +1,5 @@
+// Wave 551 (0x227)
+g_water_182_vtx_0 = 0x08000000; // type:vtx size:0x70 source:model_0.c
+g_water_182_dl_70 = 0x08000070; // type:dl size:0x28 source:model_0.c
+g_water_182_planes_A0 = 0x080000A0; // type:planes size:0x1A4 source:collision_A0.c
+g_water_182_tree_244 = 0x08000244; // type:tree size:0x1DA source:collision_A0.c

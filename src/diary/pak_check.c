@@ -12,7 +12,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short warning_text[] = { 0x16, 0xF, 0x17, 0x15, 0xD4, 0xD4, 0 };
 
 static unsigned short problem_text[] = { 0x67, 0x8B, 0x71, 0x88, 0xAF, 0x84, 0xA4, 0x8C, 0x65, 0x23, 0xF6, 0xF7, 0x40, 0xE, 0x35,
@@ -58,7 +58,7 @@ int pak_is_alive(void)
     switch (state) {
         case PAK_CHECK_START:
             status = pak_start();
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             if (status != 0 && status != 1 && status != PAK_ERR_VIB_PAK) {
                 state = PAK_CHECK_MENU;
                 break;
@@ -101,7 +101,7 @@ int pak_is_alive(void)
 #endif
         case PAK_CHECK_MENU:
             g_glistp = yamamoto_begin_fill(g_glistp);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             g_glistp =
                 yamamoto_fill_rect(g_glistp, 119, choice * 16 + 135, 110, 12, 0, 0, 255, 255);
             g_glistp = yamamoto_set_font_pal(g_glistp, 0);
@@ -162,7 +162,7 @@ int pak_is_alive(void)
 
         case PAK_CHECK_POWER_OFF:
             g_glistp = yamamoto_begin_text(g_glistp);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             yamamoto_set_font_size(10, 12, 2, 4);
             g_glistp = yamamoto_draw_text(g_glistp, 64, 106, power_off_text);
 #else
@@ -173,7 +173,7 @@ int pak_is_alive(void)
 
         case PAK_CHECK_FAILED:
             g_glistp = yamamoto_begin_text(g_glistp);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             yamamoto_set_font_size(10, 12, 2, 4);
             g_glistp = yamamoto_draw_text(g_glistp, 100, 114, failed_text);
 #else

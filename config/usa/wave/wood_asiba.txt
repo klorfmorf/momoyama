@@ -1,2 +1,9 @@
 // Wave 426 (0x1AA)
-g_wood_asiba_tex_1 = 0x08000510; // type:tex pic:woodasiba01_Ntex
+g_wood_asiba_vtx_0 = 0x08000000; // type:vtx size:0x100 source:model_0.c
+g_wood_asiba_vtx_100 = 0x08000100; // type:vtx size:0x80 source:model_0.c
+g_wood_asiba_dl_180 = 0x08000180; // type:dl size:0xE8 source:model_0.c
+g_wood_asiba_planes_270 = 0x08000270; // type:planes size:0xB4 source:collision_270.c
+g_wood_asiba_tree_324 = 0x08000324; // type:tree size:0x96 source:collision_270.c
+g_wood_asiba_planes_3C0 = 0x080003C0; // type:planes size:0xB4 source:collision_3C0.c
+g_wood_asiba_tree_474 = 0x08000474; // type:tree size:0x96 source:collision_3C0.c
+g_wood_asiba_tex_1 = 0x08000510; // type:tex size:0x1000 pic:woodasiba01_Ntex

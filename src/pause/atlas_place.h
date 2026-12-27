@@ -8,7 +8,7 @@
 typedef struct AtlasPlace {
     /* 0x00 */ signed char entry_point;
     /* 0x01 */ signed char point;
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     FontChar name[10];
 #else
     /* 0x04 */ FontChar *name;

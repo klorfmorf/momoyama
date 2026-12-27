@@ -1,0 +1,5 @@
+// Wave 686 (0x2AE)
+g_edo_tobira_wall_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_edo_tobira_wall_dl_180 = 0x08000180; // type:dl size:0x70 source:model_0.c
+g_edo_tobira_wall_planes_1F0 = 0x080001F0; // type:planes size:0xDC source:collision_1F0.c
+g_edo_tobira_wall_tree_2CC = 0x080002CC; // type:tree size:0xE4 source:collision_1F0.c

@@ -1,0 +1,21 @@
+// Wave 710 (0x2C6)
+g_appear_asiba_vtx_0 = 0x08000000; // type:vtx size:0x1F0 source:model_0.c
+g_appear_asiba_vtx_1F0 = 0x080001F0; // type:vtx size:0xB0 source:model_0.c
+g_appear_asiba_lights_2A0 = 0x080002A0; // type:lights size:0x18 source:model_0.c
+g_appear_asiba_dl_2B8 = 0x080002B8; // type:dl size:0xE0 source:model_0.c
+g_appear_asiba_vtx_3A0 = 0x080003A0; // type:vtx size:0x200 source:model_3A0.c
+g_appear_asiba_vtx_5A0 = 0x080005A0; // type:vtx size:0x80 source:model_3A0.c
+g_appear_asiba_vtx_620 = 0x08000620; // type:vtx size:0x80 source:model_3A0.c
+g_appear_asiba_lights_6A0 = 0x080006A0; // type:lights size:0x18 source:model_3A0.c
+g_appear_asiba_dl_6B8 = 0x080006B8; // type:dl size:0x188 source:model_3A0.c
+g_appear_asiba_vtx_840 = 0x08000840; // type:vtx size:0x1F0 source:model_840.c
+g_appear_asiba_vtx_A30 = 0x08000A30; // type:vtx size:0x1B0 source:model_840.c
+g_appear_asiba_lights_BE0 = 0x08000BE0; // type:lights size:0x18 source:model_840.c
+g_appear_asiba_dl_BF8 = 0x08000BF8; // type:dl size:0xF0 source:model_840.c
+g_appear_asiba_planes_CF0 = 0x08000CF0; // type:planes size:0x398 source:collision_CF0.c
+g_appear_asiba_tree_1088 = 0x08001088; // type:tree size:0x444 source:collision_CF0.c
+g_appear_asiba_planes_14D0 = 0x080014D0; // type:planes size:0x67C source:collision_14D0.c
+g_appear_asiba_tree_1B4C = 0x08001B4C; // type:tree size:0x44A source:collision_14D0.c
+g_appear_asiba_planes_1FA0 = 0x08001FA0; // type:planes size:0x5DC source:collision_1FA0.c
+g_appear_asiba_tree_257C = 0x0800257C; // type:tree size:0x816 source:collision_1FA0.c
+g_appear_asiba_tex_1 = 0x08002DA0; // type:tex size:0x1000 pic:appearasiba01_Ntex

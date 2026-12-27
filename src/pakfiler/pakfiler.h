@@ -26,6 +26,9 @@ int pakfiler_read_file(unsigned char channel, int file_no, int offset, int size,
                        unsigned char *buffer);
 int pakfiler_write_file(unsigned char channel, int file_no, int offset, int size,
                         unsigned char *buffer);
+#if defined(JAPAN_0) || defined(JAPAN_1)
+int pakfiler_resize_file(unsigned char channel, OSPfsState *note, int length);
+#endif
 int pakfiler_get_error(unsigned char channel);
 int pakfiler_init(void);
 int pakfiler_main(Gfx **gfx, unsigned char *data);

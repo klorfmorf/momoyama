@@ -1,2 +1,11 @@
 // Wave 595 (0x253)
-g_st4_asiba_tex_1 = 0x080006D0; // type:tex pic:st4asiba01_Ntex
+g_st4_asiba_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_st4_asiba_vtx_80 = 0x08000080; // type:vtx size:0x80 source:model_0.c
+g_st4_asiba_vtx_100 = 0x08000100; // type:vtx size:0x1E0 source:model_0.c
+g_st4_asiba_vtx_2E0 = 0x080002E0; // type:vtx size:0x40 source:model_0.c
+g_st4_asiba_vtx_320 = 0x08000320; // type:vtx size:0x80 source:model_0.c
+g_st4_asiba_lights_3A0 = 0x080003A0; // type:lights size:0x18 source:model_0.c
+g_st4_asiba_dl_3B8 = 0x080003B8; // type:dl size:0x180 source:model_0.c
+g_st4_asiba_planes_540 = 0x08000540; // type:planes size:0xDC source:collision_540.c
+g_st4_asiba_tree_61C = 0x0800061C; // type:tree size:0xB4 source:collision_540.c
+g_st4_asiba_tex_1 = 0x080006D0; // type:tex size:0x1000 pic:st4asiba01_Ntex

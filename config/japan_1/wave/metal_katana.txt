@@ -1,0 +1,10 @@
+// Wave 821 (0x335)
+g_metal_katana_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_metal_katana_vtx_200 = 0x08000200; // type:vtx size:0x50 source:model_0.c
+g_metal_katana_vtx_250 = 0x08000250; // type:vtx size:0x140 source:model_0.c
+g_metal_katana_dl_390 = 0x08000390; // type:dl size:0x190 source:model_0.c
+g_metal_katana_vtx_520 = 0x08000520; // type:vtx size:0x200 source:model_520.c
+g_metal_katana_vtx_720 = 0x08000720; // type:vtx size:0x50 source:model_520.c
+g_metal_katana_vtx_770 = 0x08000770; // type:vtx size:0x140 source:model_520.c
+g_metal_katana_dl_8B0 = 0x080008B0; // type:dl size:0x190 source:model_520.c
+g_metal_katana_tex_1 = 0x08000A40; // type:tex size:0x1000 pic:metalkatana01_Ntex

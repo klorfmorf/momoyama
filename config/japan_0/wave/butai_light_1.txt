@@ -1,0 +1,4 @@
+// Wave 573 (0x23D)
+g_butai_light_1_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_butai_light_1_vtx_40 = 0x08000040; // type:vtx size:0x40 source:model_0.c
+g_butai_light_1_dl_80 = 0x08000080; // type:dl size:0x40 source:model_0.c

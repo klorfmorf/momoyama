@@ -1,0 +1,4 @@
+// Wave 619 (0x26B)
+g_water_341_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_341_dl_40 = 0x08000040; // type:dl size:0x18 source:model_0.c
+g_water_341_tex_1 = 0x08000060; // type:tex size:0x1000 pic:water341_01_Ntex

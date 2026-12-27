@@ -1,0 +1,8 @@
+// Wave 473 (0x1D9)
+g_drum_vtx_0 = 0x08000000; // type:vtx size:0x160 source:model_0.c
+g_drum_vtx_160 = 0x08000160; // type:vtx size:0xC0 source:model_0.c
+g_drum_lights_220 = 0x08000220; // type:lights size:0x18 source:model_0.c
+g_drum_lights_238 = 0x08000238; // type:lights size:0x18 source:model_0.c
+g_drum_dl_250 = 0x08000250; // type:dl size:0x158 source:model_0.c
+g_drum_planes_3B0 = 0x080003B0; // type:planes size:0x168 source:collision_3B0.c
+g_drum_tree_518 = 0x08000518; // type:tree size:0x168 source:collision_3B0.c

@@ -1,0 +1,2 @@
+// Wave 1277 (0x4FD)
+g_staff_23_tex_1 = 0x08000000; // type:tex size:0x3770 pic:C4_staff23_01_Otex

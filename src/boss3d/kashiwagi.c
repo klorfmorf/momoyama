@@ -25,9 +25,9 @@
 #include "sys/vram.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
-#include "data/gfx/boss3d_uni/boss3d_uni.h"
-#include "data/gfx/kashiwagi/kashiwagi.h"
+#include "files/enums.h"
+#include "gfx/boss3d_uni/boss3d_uni.h"
+#include "gfx/kashiwagi/kashiwagi.h"
 
 // clang-format off
 
@@ -3572,7 +3572,11 @@ void kashiwagi_defeat_cam_start(Task *task, ObjSolid *obj)
     camera->eye.x = x;
     camera->eye.z = -500.0f + z;
 
+#ifdef EUROPE
+    task->BStimer = 50;
+#else
     task->BStimer = 100;
+#endif
     task->BSboss_toss_count = 0;
     task->BSboss_dodge_count = 0;
     tsk_chg(kashiwagi_defeat_cam_turn);
@@ -3595,7 +3599,11 @@ void kashiwagi_defeat_cam_turn(Task *header, ObjSolid *nodes)
         camera->eye.z = -500.0f + z;
 
         if (task->BSdefeat_cam_angle == 0x155) {
+#ifdef EUROPE
+            task->BStimer = 40;
+#else
             task->BStimer = 80;
+#endif
             task->BSdefeat_cam_tilt = 0.0f;
             task->BSdefeat_cam_tilt_step = 0.0f;
             tsk_chg(kashiwagi_defeat_cam_fall);

@@ -1,0 +1,5 @@
+// Wave 508 (0x1FC)
+g_carry_box_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_carry_box_dl_180 = 0x08000180; // type:dl size:0xC8 source:model_0.c
+g_carry_box_planes_250 = 0x08000250; // type:planes size:0xC8 source:collision_250.c
+g_carry_box_tree_318 = 0x08000318; // type:tree size:0x8A source:collision_250.c

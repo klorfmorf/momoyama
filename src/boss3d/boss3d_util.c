@@ -16,9 +16,9 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/logo/logo.h"
-#include "data/gfx/ryo/ryo.h"
+#include "files/enums.h"
+#include "gfx/logo/logo.h"
+#include "gfx/ryo/ryo.h"
 
 // clang-format off
 
@@ -2257,7 +2257,7 @@ void boss3d_util_clamp_abs(float *value, float limit)
 int boss3d_util_logo_create(Task *task, float scale, unsigned char pri, float x, float y, float z,
                             float floor, float speed)
 {
-    Task *piece = (Task *)tsk_create_model_last(boss3d_util_logo_main, ANIME_MODEL(g_logo_dl_3D0),
+    Task *piece = (Task *)tsk_create_model_last(boss3d_util_logo_main, ANIME_MODEL(g_logo_dl),
                                                 g_impact_atk_koban_dl, x, y, z, 0x8000, 0x8000,
                                                 0x8000, scale, scale, scale, FILE_LOGO, 0);
 

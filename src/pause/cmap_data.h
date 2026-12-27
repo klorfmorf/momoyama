@@ -8,7 +8,7 @@
 typedef struct CmapFloor {
     /* 0x00 */ unsigned char count;
     /* 0x04 */ int obj;
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     FontChar name[4];
 #else
     /* 0x08 */ FontChar *name;
@@ -17,7 +17,7 @@ typedef struct CmapFloor {
 
 typedef struct CmapCastle {
     /* 0x00 */ unsigned char floor_count;
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     FontChar name[10];
 #else
     /* 0x04 */ FontChar *name;

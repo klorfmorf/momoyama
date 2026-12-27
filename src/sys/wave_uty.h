@@ -13,10 +13,6 @@
 #define FILE_OFFSET_MASK               0x80FFFFFF
 #define LOADED_FILE_TLB                0x40000000
 
-#define TEXTURE(id, buffer)            id, (unsigned int)(buffer)
-
-#define TEX_OFFSET(name)               ((unsigned int)(name))
-
 typedef struct FileTex {
     /* 0x00 */ unsigned int file_id;
     /* 0x04 */ unsigned int dest_addr;

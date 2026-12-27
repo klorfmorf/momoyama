@@ -14,12 +14,12 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/boss3d_uni/boss3d_uni.h"
-#include "data/gfx/haikei_congratulations/haikei_congratulations.h"
-#include "data/gfx/haikei_sky/haikei_sky.h"
-#include "data/gfx/haikei_space/haikei_space.h"
-#include "data/gfx/haikei_sunset/haikei_sunset.h"
+#include "files/enums.h"
+#include "gfx/boss3d_uni/boss3d_uni.h"
+#include "gfx/haikei_congratulations/haikei_congratulations.h"
+#include "gfx/haikei_sky/haikei_sky.h"
+#include "gfx/haikei_space/haikei_space.h"
+#include "gfx/haikei_sunset/haikei_sunset.h"
 
 // clang-format off
 

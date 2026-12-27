@@ -1,0 +1,5 @@
+// Wave 553 (0x229)
+g_water_179_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_179_dl_40 = 0x08000040; // type:dl size:0x18 source:model_0.c
+g_water_179_planes_60 = 0x08000060; // type:planes size:0x2D0 source:collision_60.c
+g_water_179_tree_330 = 0x08000330; // type:tree size:0x3CC source:collision_60.c

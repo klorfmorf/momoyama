@@ -1,0 +1,19 @@
+// Wave 515 (0x203)
+g_tennai_tobira_anim_38_keys = 0x08000000; // type:keys size:0x8 source:anim_38.anim
+g_tennai_tobira_anim_38_joints = 0x08000008; // type:joints size:0x30 source:anim_38.anim
+g_tennai_tobira_anim_38 = 0x08000038; // type:anim size:0xC source:anim_38.anim
+g_tennai_tobira_anim_88_keys = 0x08000050; // type:keys size:0x5 source:anim_88.anim
+g_tennai_tobira_anim_88_joints = 0x08000058; // type:joints size:0x30 source:anim_88.anim
+g_tennai_tobira_anim_88 = 0x08000088; // type:anim size:0xC source:anim_88.anim
+g_tennai_tobira_vtx_A0 = 0x080000A0; // type:vtx size:0xC0 source:model_A0.c
+g_tennai_tobira_lights_160 = 0x08000160; // type:lights size:0x18 source:model_A0.c
+g_tennai_tobira_dl_178 = 0x08000178; // type:dl size:0xC0 source:model_A0.c
+g_tennai_tobira_vtx_240 = 0x08000240; // type:vtx size:0x80 source:model_240.c
+g_tennai_tobira_lights_2C0 = 0x080002C0; // type:lights size:0x18 source:model_240.c
+g_tennai_tobira_dl_2D8 = 0x080002D8; // type:dl size:0xB8 source:model_240.c
+g_tennai_tobira_planes_390 = 0x08000390; // type:planes size:0x104 source:collision_390.c
+g_tennai_tobira_tree_494 = 0x08000494; // type:tree size:0xF6 source:collision_390.c
+g_tennai_tobira_planes_590 = 0x08000590; // type:planes size:0x104 source:collision_590.c
+g_tennai_tobira_tree_694 = 0x08000694; // type:tree size:0xF6 source:collision_590.c
+g_tennai_tobira_tex_1 = 0x08000790; // type:tex size:0x1000 pic:tennaitobira01_Ntex
+g_tennai_tobira_tex_2 = 0x08001790; // type:tex size:0x1000 pic:tennaitobira02_Ntex

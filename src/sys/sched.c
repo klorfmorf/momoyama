@@ -587,3 +587,18 @@ s32 __scSchedule(OSSched *sc, OSScTask **sp, OSScTask **dp, s32 availRCP)
 
     return avail;
 }
+
+#ifdef EUROPE
+void SetViMode(void)
+{
+    float scale = 0.9f;
+
+    osViModeTable[OS_VI_PAL_LAN1].fldRegs[0].vStart = 0x4A0256;
+    osViModeTable[OS_VI_PAL_LAN1].fldRegs[1].vStart = 0x4A0256;
+    osViModeTable[OS_VI_PAL_LAN1].fldRegs[0].origin = 1289;
+    osViModeTable[OS_VI_PAL_LAN1].fldRegs[1].origin = 1289;
+    PRINTF(("SetViMode %8x,%8x\n", osViModeTable[OS_VI_PAL_LAN1].fldRegs[0].vStart,
+            osViModeTable[OS_VI_PAL_LAN1].fldRegs[0].origin));
+    osViSetYScale(scale * 240.0 / 256.0);
+}
+#endif

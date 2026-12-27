@@ -17,13 +17,13 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/ending_photo/ending_photo.h"
-#include "data/gfx/ending_space/ending_space.h"
-#include "data/gfx/haikei_space/haikei_space.h"
-#include "data/gfx/haikei_sunset/haikei_sunset.h"
-#include "data/gfx/impact/impact.h"
-#include "data/gfx/kirakira/kirakira.h"
+#include "files/enums.h"
+#include "gfx/ending_photo/ending_photo.h"
+#include "gfx/ending_space/ending_space.h"
+#include "gfx/haikei_space/haikei_space.h"
+#include "gfx/haikei_sunset/haikei_sunset.h"
+#include "gfx/impact/impact.h"
+#include "gfx/kirakira/kirakira.h"
 
 // clang-format off
 

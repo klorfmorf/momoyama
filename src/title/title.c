@@ -23,20 +23,28 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/ebisumaru_demo/ebisumaru_demo.h"
-#include "data/gfx/geton_machinery/geton_machinery.h"
-#include "data/gfx/goemon_demo/goemon_demo.h"
-#include "data/gfx/impact_bust/impact_bust.h"
-#include "data/gfx/impact_demo/impact_demo.h"
-#include "data/gfx/logo/logo.h"
-#include "data/gfx/sasuke_demo/sasuke_demo.h"
-#include "data/gfx/start_option/start_option.h"
-#include "data/gfx/title_field/title_field.h"
-#include "data/gfx/title_house/title_house.h"
-#include "data/gfx/title_kashiwagi/title_kashiwagi.h"
-#include "data/gfx/title_town/title_town.h"
-#include "data/gfx/yae_demo/yae_demo.h"
+#include "files/enums.h"
+#include "gfx/ebisumaru_demo/ebisumaru_demo.h"
+#include "gfx/geton_machinery/geton_machinery.h"
+#include "gfx/goemon_demo/goemon_demo.h"
+#include "gfx/impact_bust/impact_bust.h"
+#include "gfx/impact_demo/impact_demo.h"
+#include "gfx/logo/logo.h"
+#include "gfx/sasuke_demo/sasuke_demo.h"
+#include "gfx/start_option/start_option.h"
+#include "gfx/title_field/title_field.h"
+#include "gfx/title_house/title_house.h"
+#include "gfx/title_kashiwagi/title_kashiwagi.h"
+#include "gfx/title_town/title_town.h"
+#include "gfx/yae_demo/yae_demo.h"
+
+#ifdef EUROPE
+#define TITLE_FRAMES(count) ((count) / 1.2f)
+#define TITLE_SPEED(speed)  ((speed) * 1.2f)
+#else
+#define TITLE_FRAMES(count) (count)
+#define TITLE_SPEED(speed)  (speed)
+#endif
 
 // clang-format off
 
@@ -246,7 +254,6 @@ void title_init(Task *task, ObjSolid *obj)
     SdSet2(SD_ALL_OFF);
     g_sys_real.title_menu_choice = TITLE_MENU_START;
     fade_create_black(task);
-    PRINTF(("bg create\n"));
     title_new(task);
     state.select = tselect_new(task);
     g_sys->mode_frame_count = 0;
@@ -261,6 +268,12 @@ void title_main(Task *task, ObjSolid *obj)
             if (fade_in(task)) {
                 break;
             }
+
+#ifdef JAPAN_1
+            if (g_sys_real.controller[0].btn_held_down & Z_TRIG) {
+                string_set_text(0, "V1_0", 16, 16);
+            }
+#endif
 
             state.phase++;
             break;
@@ -345,6 +358,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 1:
+            PRINTF(("bg create\n"));
             L->state++;
             break;
 
@@ -391,7 +405,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             bg_set_file(L->bg, FILE_BACKDROP_1);
             bg_set_base(L->bg, 0.0f, 200.0f);
             SdSet(0x20);
-            L->fade = title_fade_new(task, 0, 0, 0, 255, 0, 0, 30);
+            L->fade = title_fade_new(task, 0, 0, 0, 255, 0, 0, TITLE_FRAMES(30));
             title_fade_auto_delete(L->fade);
 
             for (i = 0; i < 1; i++) {
@@ -429,20 +443,20 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 4:
-            if (L->timer < 480) {
+            if (L->timer < TITLE_FRAMES(480)) {
                 break;
             }
 
             L->logo = logo_new(task);
             logo_scale(L->logo, 0.8f);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             logo_set_pos(L->logo, 0.0f, 0.0f, 190.0f);
 #else
             logo_set_pos(L->logo, 0.0f, -4.0f, 190.0f);
 #endif
 
-            logo_set_fade_frames(L->logo, 240);
+            logo_set_fade_frames(L->logo, TITLE_FRAMES(240));
             logo_fade_to(L->logo, 255);
             logo_set_vel(L->logo, 0.0f, 0.0f, -0.27f);
             L->state++;
@@ -452,7 +466,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             logo_get_pos(L->logo, &x, &y, &z);
 
             if (z <= 130.0) {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 logo_set_pos(L->logo, 0.0f, 0.0f, 130.0f);
 #else
                 logo_set_pos(L->logo, 0.0f, -4.0f, 130.0f);
@@ -464,7 +478,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 6:
-            if (L->timer < 900) {
+            if (L->timer < TITLE_FRAMES(900)) {
                 break;
             }
 
@@ -490,16 +504,16 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
             bg_set_file(L->bg, FILE_BACKDROP_1);
             bg_set_base(L->bg, 0.0f, 5.0f);
-            L->actors[0] = epl_new(task, EPL_GOEMON);
-            epl_ani_set(L->actors[0], EPL_ANIM_GOEMON_POSE, 0.0f);
-            epl_set_pos(L->actors[0], 0.0f, -6.0f, 0.0f);
+            L->charas[0] = epl_new(task, EPL_GOEMON);
+            epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_POSE, 0.0f);
+            epl_set_pos(L->charas[0], 0.0f, -6.0f, 0.0f);
 
-            epl_set_texture(L->actors[0], (unsigned int)g_goemon_demo_tex_6);
-            L->actors[1] = epl_new(task, EPL_EBISUMARU);
-            epl_ani_set(L->actors[1], EPL_ANIM_EBISUMARU_EAT, 0.0f);
+            epl_set_texture(L->charas[0], (unsigned int)g_goemon_demo_tex_6);
+            L->charas[1] = epl_new(task, EPL_EBISUMARU);
+            epl_ani_set(L->charas[1], EPL_ANIM_EBISUMARU_EAT, 0.0f);
 
-            epl_set_pos(L->actors[1], 12.8f, -72.0f, 41.3f);
-            epl_set_rot(L->actors[1], 0x3F5);
+            epl_set_pos(L->charas[1], 12.8f, -72.0f, 41.3f);
+            epl_set_rot(L->charas[1], 0x3F5);
             L->objects[0] = building_new(task, g_title_house_dl_520, FILE_TITLE_HOUSE);
             building_set_pos(L->objects[0], -23.0f, -72.0f, 118.4f);
             dracam_set_pos(L->camera, 60.0f, 4.0f, 4.0f);
@@ -509,22 +523,24 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 8:
-            if (L->timer < 60) {
+            if (L->timer < TITLE_FRAMES(60)) {
                 break;
             }
 
-            dracam_set_steps(L->camera, 240.0f);
+            PRINTF(("GOE_FRONT\n"));
+            dracam_set_steps(L->camera, TITLE_FRAMES(240.0f));
             dracam_move_pos(L->camera, 0.0f, 0.0f, 244.0f);
             L->timer = 0;
             L->state++;
             break;
 
         case 9:
-            if (L->timer < 240) {
+            if (L->timer < TITLE_FRAMES(240)) {
                 break;
             }
 
-            dracam_set_steps(L->camera, 270.0f);
+            PRINTF(("TO_EBI\n"));
+            dracam_set_steps(L->camera, TITLE_FRAMES(270.0f));
             dracam_move_pos(L->camera, 0.0f, -60.0f, 244.0f);
             dracam_move_ipos(L->camera, 0.0f, -60.0f, 4.0f);
             L->state++;
@@ -532,7 +548,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
         case 10:
             if (!dracam_is_moving(L->camera)) {
-                L->actors[0] = epl_delete(L->actors[0]);
+                L->charas[0] = epl_delete(L->charas[0]);
                 L->bg = bg_delete(L->bg);
                 dracam_stop(L->camera);
                 L->timer = 0;
@@ -541,7 +557,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 11:
-            if (L->timer < 60) {
+            if (L->timer < TITLE_FRAMES(60)) {
                 break;
             }
 
@@ -559,20 +575,20 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 13:
-            if (L->timer < 120) {
+            if (L->timer < TITLE_FRAMES(120)) {
                 break;
             }
 
-            L->actors[1] = epl_delete(L->actors[1]);
+            L->charas[1] = epl_delete(L->charas[1]);
             L->objects[0] = building_delete(L->objects[0]);
             L->state++;
 
         case 14:
-            PRINTF(("GOE_FRONT\n"));
-            L->actors[3] = epl_new(task, EPL_YAE);
-            epl_ani_set(L->actors[3], EPL_ANIM_YAE_HOLD_SPIRE, 0.0f);
-            epl_set_pos(L->actors[3], 9.6f, -7.0f, 2.8f);
-            epl_set_rot(L->actors[3], 0);
+            PRINTF(("SCENE 3\n"));
+            L->charas[3] = epl_new(task, EPL_YAE);
+            epl_ani_set(L->charas[3], EPL_ANIM_YAE_HOLD_SPIRE, 0.0f);
+            epl_set_pos(L->charas[3], 9.6f, -7.0f, 2.8f);
+            epl_set_rot(L->charas[3], 0);
             L->objects[0] = building_new(task, g_title_house_dl_1D48, FILE_TITLE_HOUSE);
             building_set_pos(L->objects[0], 0.0f, -180.0f, 0.0f);
             dracam_set_pos(L->camera, 400.0f, -12.0f, -512.0f);
@@ -585,25 +601,25 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 15:
-            dracam_set_steps(L->camera, 270.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(270.0f));
             dracam_move_ipos(L->camera, 6.0f, 4.0f, 0.0f);
             dracam_set_steps(L->camera, 5.0f);
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_1, 1.0f, 270);
+            dracam_move_pos_path(L->camera, 2, demo_cam_path_1, 1.0f, TITLE_FRAMES(270));
             L->timer = 0;
             L->state++;
             break;
 
         case 16:
-            if (L->timer < 360) {
+            if (L->timer < TITLE_FRAMES(360)) {
                 break;
             }
 
-            L->actors[3] = epl_delete(L->actors[3]);
+            L->charas[3] = epl_delete(L->charas[3]);
             L->objects[0] = building_delete(L->objects[0]);
-            L->actors[2] = epl_new(task, EPL_SASUKE);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_RUN, 0.0f);
-            epl_set_pos(L->actors[2], 0.0f, 0.0f, 0.0f);
-            epl_set_rot(L->actors[2], 0xD4);
+            L->charas[2] = epl_new(task, EPL_SASUKE);
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_RUN, 0.0f);
+            epl_set_pos(L->charas[2], 0.0f, 0.0f, 0.0f);
+            epl_set_rot(L->charas[2], 0xD4);
 
             for (i = 0; i < 2; i++) {
                 L->objects[i] = building_new(task, g_title_house_dl_E78, FILE_TITLE_HOUSE);
@@ -622,9 +638,9 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
             dracam_set_pos(L->camera, 58.0f, -6.0f, 2.0f);
             dracam_set_ipos(L->camera, 0.0f, 10.0f, 0.0f);
-            dracam_set_steps(L->camera, 180.0f);
-            dracam_set_steps(L->camera, 5.0f);
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_2, 1.0f, 240);
+            dracam_set_steps(L->camera, TITLE_FRAMES(180.0f));
+            dracam_set_steps(L->camera, TITLE_FRAMES(5.0f));
+            dracam_move_pos_path(L->camera, 2, demo_cam_path_2, 1.0f, TITLE_FRAMES(240));
 
             L->timer = 0;
             L->state++;
@@ -635,39 +651,47 @@ void title_demo_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            epl_set_vel_y(L->actors[2], 2.3f, -0.12f);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_JUMP, 0.0f);
+            epl_set_vel_y(L->charas[2], 2.3f, -0.12f);
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_JUMP, 0.0f);
             L->state++;
             break;
 
         case 18:
-            if (epl_get_vel_y(L->actors[2]) < 0.0f) {
-                epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_FALL, 0.0f);
+            if (epl_get_vel_y(L->charas[2]) < 0.0f) {
+                epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_FALL, 0.0f);
                 L->state++;
             }
             break;
 
         case 19:
-            if (((ObjSolid *)L->actors[2]->obj_head)->ty > 0.0f) {
+            if (((ObjSolid *)L->charas[2]->obj_head)->ty > 0.0f) {
                 break;
             }
 
-            epl_set_pos(L->actors[2], 0.0f, 0.0f, 0.0f);
-            epl_set_vel_y(L->actors[2], 0.0f, 0.0f);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_LAND, 0.0f);
+            epl_set_pos(L->charas[2], 0.0f, 0.0f, 0.0f);
+            epl_set_vel_y(L->charas[2], 0.0f, 0.0f);
+#ifdef EUROPE
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_RUN, 0.0f);
+#else
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_LAND, 0.0f);
+#endif
             L->timer = 0;
             L->state++;
             break;
 
         case 20:
-            if (L->timer == 5) {
-                epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_RUN, 0.0f);
+            if (L->timer == TITLE_FRAMES(5)) {
+                epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_RUN, 0.0f);
             }
-            if (L->timer < 142) {
+#ifdef EUROPE
+            if (L->timer < TITLE_FRAMES(110)) {
+#else
+            if (L->timer < TITLE_FRAMES(142)) {
+#endif
                 break;
             }
 
-            L->actors[2] = epl_delete(L->actors[2]);
+            L->charas[2] = epl_delete(L->charas[2]);
 
             // clang-format off
             for (i = 0; i < 2; i++) { L->objects[i] = building_delete(L->objects[i]); }
@@ -681,12 +705,12 @@ void title_demo_main(Task *task, ObjSolid *obj)
             L->state++;
 
         case 21:
-            PRINTF(("TO_EBI\n"));
-            L->actors[0] = epl_new(task, EPL_GOEMON);
-            epl_set_pos(L->actors[0], 0.0f, 0.0f, 0.0f);
-            epl_ani_set(L->actors[0], EPL_ANIM_GOEMON_WEAPON, 0.0f);
-            epl_set_texture(L->actors[0], (unsigned int)g_goemon_demo_tex_6);
-            epl_set_frame(L->actors[0], 0.0f);
+            PRINTF(("SCENE4\n"));
+            L->charas[0] = epl_new(task, EPL_GOEMON);
+            epl_set_pos(L->charas[0], 0.0f, 0.0f, 0.0f);
+            epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_WEAPON, 0.0f);
+            epl_set_texture(L->charas[0], (unsigned int)g_goemon_demo_tex_6);
+            epl_set_frame(L->charas[0], 0.0f);
 
             dracam_stop(L->camera);
             dracam_set_pos(L->camera, 62.0f, 21.0f, 52.0f);
@@ -697,15 +721,15 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 22:
-            if (L->timer < 25) {
+            if (L->timer < TITLE_FRAMES(25)) {
                 break;
             }
 
-            L->actors[0] = epl_delete(L->actors[0]);
-            L->actors[1] = epl_new(task, EPL_EBISUMARU);
-            epl_set_pos(L->actors[1], 0.0f, 0.0f, 0.0f);
-            epl_ani_set(L->actors[1], EPL_ANIM_EBISUMARU_WEAPON, 0.0f);
-            epl_set_frame(L->actors[1], 14.0f);
+            L->charas[0] = epl_delete(L->charas[0]);
+            L->charas[1] = epl_new(task, EPL_EBISUMARU);
+            epl_set_pos(L->charas[1], 0.0f, 0.0f, 0.0f);
+            epl_ani_set(L->charas[1], EPL_ANIM_EBISUMARU_WEAPON, 0.0f);
+            epl_set_frame(L->charas[1], 14.0f);
             dracam_set_pos(L->camera, -42.0f, -13.0f, 50.0f);
             dracam_set_ipos(L->camera, 2.0f, 12.0f, 0.0f);
             L->timer = 0;
@@ -713,15 +737,15 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 23:
-            if (L->timer < 25) {
+            if (L->timer < TITLE_FRAMES(25)) {
                 break;
             }
 
-            L->actors[1] = epl_delete(L->actors[1]);
-            L->actors[2] = epl_new(task, EPL_SASUKE);
-            epl_set_pos(L->actors[2], 0.0f, 0.0f, 0.0f);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_WEAPON, 0.0f);
-            epl_set_frame(L->actors[2], 9.0f);
+            L->charas[1] = epl_delete(L->charas[1]);
+            L->charas[2] = epl_new(task, EPL_SASUKE);
+            epl_set_pos(L->charas[2], 0.0f, 0.0f, 0.0f);
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_WEAPON, 0.0f);
+            epl_set_frame(L->charas[2], 9.0f);
             dracam_set_pos(L->camera, -14.0f, 17.0f, 46.0f);
             dracam_set_ipos(L->camera, -1.0f, 7.0f, 0.0f);
             L->timer = 0;
@@ -729,15 +753,15 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 24:
-            if (L->timer < 25) {
+            if (L->timer < TITLE_FRAMES(25)) {
                 break;
             }
 
-            L->actors[2] = epl_delete(L->actors[2]);
-            L->actors[3] = epl_new(task, EPL_YAE);
-            epl_set_pos(L->actors[3], 0.0f, 0.0f, 0.0f);
-            epl_ani_set(L->actors[3], EPL_ANIM_YAE_WEAPON, 0.0f);
-            epl_set_frame(L->actors[3], 5.0f);
+            L->charas[2] = epl_delete(L->charas[2]);
+            L->charas[3] = epl_new(task, EPL_YAE);
+            epl_set_pos(L->charas[3], 0.0f, 0.0f, 0.0f);
+            epl_ani_set(L->charas[3], EPL_ANIM_YAE_WEAPON, 0.0f);
+            epl_set_frame(L->charas[3], 5.0f);
             dracam_set_pos(L->camera, -24.0f, -3.0f, 46.0f);
             dracam_set_ipos(L->camera, 0.0f, 12.0f, 0.0f);
             L->timer = 0;
@@ -745,11 +769,11 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 25:
-            if (L->timer < 25) {
+            if (L->timer < TITLE_FRAMES(25)) {
                 break;
             }
 
-            L->actors[3] = epl_delete(L->actors[3]);
+            L->charas[3] = epl_delete(L->charas[3]);
             L->prop = impact_new(task);
             impact_set_pos(L->prop, 0.0f, 0.0f, 0.0f);
             impact_ani_set(L->prop, 0, 0.0f);
@@ -781,15 +805,16 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 28:
-            if (L->timer < 25) {
+#ifndef EUROPE
+            if (L->timer < TITLE_FRAMES(25)) {
                 break;
             }
 
+#endif
             L->unk_f8 = 1;
             L->state++;
 
         case 29:
-            PRINTF(("SCENE 3\n"));
             L->state++;
 
         case 30:
@@ -800,17 +825,17 @@ void title_demo_main(Task *task, ObjSolid *obj)
                 title_tube_set_rot(L->objects[i], i * 170);
             }
 
-            L->actors[0] = epl_new(task, EPL_GOEMON);
-            epl_set_pos(L->actors[0], 0.0f, 900.0f, 0.0f);
-            epl_ani_set(L->actors[0], EPL_ANIM_GOEMON_FALL, 0.0f);
-            epl_set_texture(L->actors[0], (unsigned int)g_goemon_demo_tex_6);
-            epl_get_pos(L->actors[0], &x, &y, &z);
-            epl_set_vel_y(L->actors[0], -8.0f, 0.0f);
+            L->charas[0] = epl_new(task, EPL_GOEMON);
+            epl_set_pos(L->charas[0], 0.0f, 900.0f, 0.0f);
+            epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_FALL, 0.0f);
+            epl_set_texture(L->charas[0], (unsigned int)g_goemon_demo_tex_6);
+            epl_get_pos(L->charas[0], &x, &y, &z);
+            epl_set_vel_y(L->charas[0], -8.0f, 0.0f);
 
             dracam_set_view(L->camera, 1280);
             dracam_set_pos(L->camera, 0.0f, 720.0f, 15.0f);
             dracam_set_ipos(L->camera, x, y, z);
-            dracam_set_steps(L->camera, 50.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(50.0f));
             dracam_move_pos(L->camera, 0.0f, 720.0f, 20.0f);
 
             L->timer = 0;
@@ -818,16 +843,16 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 31:
-            epl_get_pos(L->actors[0], &x, &y, &z);
+            epl_get_pos(L->charas[0], &x, &y, &z);
             dracam_set_steps(L->camera, 1.0f);
             dracam_move_ipos(L->camera, x, y, z);
 
-            if (L->timer < 60) {
+            if (L->timer < TITLE_FRAMES(60)) {
                 break;
             }
 
             L->state++;
-            L->actors[0] = epl_delete(L->actors[0]);
+            L->charas[0] = epl_delete(L->charas[0]);
 
             // clang-format off
             for (i = 0; i < 20; i++) { L->objects[i] = title_tube_delete(L->objects[i]); }
@@ -841,26 +866,26 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_ipos(L->camera, 0.0f, 45.0f, 0.0f);
 
             L->prop = title_foot_new(task, 0.0f, 100.0f, 0.0f);
-            title_foot_set_frames(L->prop, 20.0f);
+            title_foot_set_frames(L->prop, TITLE_FRAMES(20.0f));
             title_foot_rise_to(L->prop, 0.0f);
 
             L->timer = 0;
             break;
 
         case 32:
-            if (L->timer < 20) {
+            if (L->timer < TITLE_FRAMES(20)) {
                 break;
             }
 
             title_foot_set_anim(L->prop, 5);
-            dracam_set_steps(L->camera, 40.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(40.0f));
             dracam_move_ipos(L->camera, 0.0f, 16.0f, 0.0f);
             L->timer = 0;
             L->state++;
             break;
 
         case 33:
-            if (L->timer < 50) {
+            if (L->timer < TITLE_FRAMES(50)) {
                 break;
             }
 
@@ -872,7 +897,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_view(L->camera, 1600);
             dracam_set_pos(L->camera, -10.0f, 50.0f, 146.0f);
             dracam_set_ipos(L->camera, 0.0f, 31.0f, 0.0f);
-            dracam_set_steps(L->camera, 90.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(90.0f));
             dracam_move_pos(L->camera, -10.0f, 35.5f, 134.0f);
             dracam_move_ipos(L->camera, 0.0f, 20.0f, 0.0f);
 
@@ -881,7 +906,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 34:
-            if (L->timer < 90) {
+            if (L->timer < TITLE_FRAMES(90)) {
                 break;
             }
 
@@ -894,8 +919,8 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_view(L->camera, 960);
             dracam_set_ipos(L->camera, 0.0f, 0.0f, 0.0f);
             dracam_set_pos(L->camera, 90.6f, -53.0f, 194.4f);
-            dracam_set_steps(L->camera, 3.0f);
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_3, 1.0f, 60);
+            dracam_set_steps(L->camera, TITLE_FRAMES(3.0f));
+            dracam_move_pos_path(L->camera, 2, demo_cam_path_3, 1.0f, TITLE_FRAMES(60));
 
             L->bust_count = 0;
             L->timer = -40;
@@ -936,19 +961,35 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
         case 36:
             if (L->timer == 1) {
-                dracam_set_steps(L->camera, 85.0f);
+#ifdef EUROPE
+                dracam_set_steps(L->camera, TITLE_FRAMES(75.0f));
+#else
+                dracam_set_steps(L->camera, TITLE_FRAMES(85.0f));
+#endif
                 dracam_move_ipos(L->camera, 0.0f, 0.0f, 0.0f);
                 dracam_move_pos(L->camera, 2.0f, -1.3f, 145.9f);
-                title_body_set_frames(L->objects[0], 100.0f);
+                title_body_set_frames(L->objects[0], TITLE_FRAMES(100.0f));
                 title_body_fade_to(L->objects[0], 0);
-            } else if (L->timer == 55) {
-                title_bust_set_frames(L->objects[1], 16.0f);
+#ifdef EUROPE
+            } else if (L->timer == 37) {
+#else
+            } else if (L->timer == TITLE_FRAMES(55)) {
+#endif
+                title_bust_set_frames(L->objects[1], TITLE_FRAMES(16.0f));
                 title_bust_fade_eyes_to(L->objects[1], 255);
-            } else if (L->timer == 65) {
+#ifdef EUROPE
+            } else if (L->timer == 45) {
+#else
+            } else if (L->timer == TITLE_FRAMES(65)) {
+#endif
                 if (L->objects[0] != NULL) {
                     L->objects[0] = title_body_delete(L->objects[0]);
                 }
-            } else if (L->timer == 85) {
+#ifdef EUROPE
+            } else if (L->timer == 62) {
+#else
+            } else if (L->timer == TITLE_FRAMES(85)) {
+#endif
                 L->timer = 0;
                 L->objects[1] = title_bust_delete(L->objects[1]);
                 g_sys->disable_graphics_tasks = 1;
@@ -958,13 +999,16 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
         case 37:
             if (!title_demo_load_files(8)) {
+#ifdef EUROPE
+                PRINTF(("NO6_WAVE: %d\n", L->timer));
+                g_sys->disable_graphics_tasks = 0;
+#endif
                 L->scene8_loaded = 1;
                 L->state++;
             }
             break;
 
         case 38:
-            PRINTF(("SCENE4\n"));
             g_sys->disable_graphics_tasks = 0;
             L->state++;
 
@@ -989,8 +1033,8 @@ void title_demo_main(Task *task, ObjSolid *obj)
             epl_get_pos(L->prop, &x, &y, &z);
 
             dracam_set_ipos(L->camera, x, y + 25.0f, z);
-            dracam_set_steps(L->camera, 5.0f);
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_4, 1.0f, 120);
+            dracam_set_steps(L->camera, TITLE_FRAMES(5.0f));
+            dracam_move_pos_path(L->camera, 2, demo_cam_path_4, 1.0f, TITLE_FRAMES(120));
 
             L->building = building_new(task, g_title_field_dl_50B0, FILE_TITLE_FIELD);
             building_scale(L->building, 0.1f);
@@ -999,7 +1043,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 40:
-            if (L->timer < 132.0) {
+            if (L->timer < TITLE_FRAMES(132.0)) {
                 break;
             }
 
@@ -1013,7 +1057,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             epl_get_pos(L->kashiwagi, &x, &y, &z);
 
             dracam_set_ipos(L->camera, x, y + 25.0f, z);
-            dracam_set_steps(L->camera, 45.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(45.0f));
             dracam_move_pos(L->camera, -35.6f, 23.9f, -65.8f);
 
             L->timer = 0;
@@ -1021,14 +1065,14 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 41:
-            if (L->timer < 45.0) {
+            if (L->timer < TITLE_FRAMES(45.0)) {
                 break;
             }
 
             epl_set_frame(L->prop, 16.0f);
             dracam_set_pos(L->camera, -61.6f, 23.9f, -131.8f);
             dracam_set_ipos(L->camera, 5.0f, 1.0f, -37.6f);
-            dracam_set_steps(L->camera, 60.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(60.0f));
             dracam_move_pos(L->camera, 48.4f, 23.9f, -101.8f);
 
             L->timer = 0;
@@ -1039,7 +1083,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             if (L->scene9_loaded == 0 && !title_demo_load_files(9)) {
                 L->scene9_loaded = 1;
             }
-            if (L->timer < 69.0) {
+            if (L->timer < TITLE_FRAMES(69.0)) {
                 break;
             }
 
@@ -1049,15 +1093,15 @@ void title_demo_main(Task *task, ObjSolid *obj)
             L->building = building_delete(L->building);
 
             bg_set_base(L->bg, 540.0f, 40.0f);
-            L->actors[0] = epl_new(task, EPL_GOEMON);
-            epl_set_pos(L->actors[0], 0.0f, 0.0f, 0.0f);
-            epl_ani_set(L->actors[0], EPL_ANIM_GOEMON_RUN, 0.0f);
-            epl_set_texture(L->actors[0], (unsigned int)g_goemon_demo_tex_6);
+            L->charas[0] = epl_new(task, EPL_GOEMON);
+            epl_set_pos(L->charas[0], 0.0f, 0.0f, 0.0f);
+            epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_RUN, 0.0f);
+            epl_set_texture(L->charas[0], (unsigned int)g_goemon_demo_tex_6);
 
             dracam_set_view(L->camera, 2560);
             dracam_set_pos(L->camera, 22.0f, -2.0f, 14.0f);
             dracam_set_ipos(L->camera, 0.0f, 10.0f, 20.0f);
-            dracam_set_steps(L->camera, 180.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(180.0f));
             dracam_move_pos(L->camera, 26.0f, -2.0f, 42.0f);
             dracam_move_ipos(L->camera, -20.0f, 19.0f, -4.0f);
 
@@ -1065,49 +1109,49 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dralig_set_ambient(L->light, 64, 64, 64);
             dralig_set_color(L->light, 255, 255, 255);
 
-            L->actors[1] = epl_new(task, EPL_EBISUMARU);
-            epl_set_pos(L->actors[1], -13.0f, 0.0f, -13.0f);
-            epl_ani_set(L->actors[1], EPL_ANIM_EBISUMARU_RUN, 0.0f);
-            epl_set_frames(L->actors[1], 60.0f);
-            epl_move_to(L->actors[1], -13.0f, 0.0f, 0.0f);
-            L->actors[2] = epl_new(task, EPL_SASUKE);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_RUN, 0.0f);
+            L->charas[1] = epl_new(task, EPL_EBISUMARU);
+            epl_set_pos(L->charas[1], -13.0f, 0.0f, -13.0f);
+            epl_ani_set(L->charas[1], EPL_ANIM_EBISUMARU_RUN, 0.0f);
+            epl_set_frames(L->charas[1], TITLE_FRAMES(60.0f));
+            epl_move_to(L->charas[1], -13.0f, 0.0f, 0.0f);
+            L->charas[2] = epl_new(task, EPL_SASUKE);
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_RUN, 0.0f);
 
-            epl_set_pos(L->actors[2], -26.0f, 0.0f, -26.0f);
-            epl_set_frames(L->actors[2], 120.0f);
-            epl_move_to(L->actors[2], -26.0f, 0.0f, 0.0f);
+            epl_set_pos(L->charas[2], -26.0f, 0.0f, -26.0f);
+            epl_set_frames(L->charas[2], TITLE_FRAMES(120.0f));
+            epl_move_to(L->charas[2], -26.0f, 0.0f, 0.0f);
 
-            L->actors[3] = epl_new(task, EPL_YAE);
-            epl_set_pos(L->actors[3], -39.0f, 0.0f, -39.0f);
-            epl_ani_set(L->actors[3], EPL_ANIM_YAE_RUN, 0.0f);
-            epl_set_frames(L->actors[3], 180.0f);
-            epl_move_to(L->actors[3], -39.0f, 0.0f, 0.0f);
+            L->charas[3] = epl_new(task, EPL_YAE);
+            epl_set_pos(L->charas[3], -39.0f, 0.0f, -39.0f);
+            epl_ani_set(L->charas[3], EPL_ANIM_YAE_RUN, 0.0f);
+            epl_set_frames(L->charas[3], TITLE_FRAMES(180.0f));
+            epl_move_to(L->charas[3], -39.0f, 0.0f, 0.0f);
             L->timer = 0;
             L->state++;
             break;
 
         case 43:
-            if (L->timer < 390.0) {
+            if (L->timer < TITLE_FRAMES(390.0)) {
                 break;
             }
 
-            L->actors[0] = epl_delete(L->actors[0]);
-            L->actors[1] = epl_delete(L->actors[1]);
-            L->actors[2] = epl_delete(L->actors[2]);
-            L->actors[3] = epl_delete(L->actors[3]);
+            L->charas[0] = epl_delete(L->charas[0]);
+            L->charas[1] = epl_delete(L->charas[1]);
+            L->charas[2] = epl_delete(L->charas[2]);
+            L->charas[3] = epl_delete(L->charas[3]);
             L->bg = bg_delete(L->bg);
             L->state++;
             L->unk_104 = 1;
 
         case 44:
             PRINTF(("残像\n"));
-            L->actors[0] = epl_new(task, EPL_GOEMON);
-            epl_ani_set(L->actors[0], EPL_ANIM_GOEMON_FINAL, 0.0f);
-            epl_set_texture(L->actors[0], (unsigned int)g_goemon_demo_tex_10);
+            L->charas[0] = epl_new(task, EPL_GOEMON);
+            epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_FINAL, 0.0f);
+            epl_set_texture(L->charas[0], (unsigned int)g_goemon_demo_tex_10);
 
             dracam_set_pos(L->camera, 0.0f, 2.0f, 50.0f);
             dracam_set_ipos(L->camera, 0.0f, 10.0f, 0.0f);
-            dracam_set_steps(L->camera, 240.0f);
+            dracam_set_steps(L->camera, TITLE_FRAMES(240.0f));
             dracam_move_pos(L->camera, 0.0f, 4.0f, 155.0f);
             dracam_move_ipos(L->camera, 0.0f, 18.0f, 0.0f);
 
@@ -1116,37 +1160,37 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 45:
-            if (L->timer < 30) {
+            if (L->timer < TITLE_FRAMES(30)) {
                 break;
             }
 
-            L->actors[1] = epl_new(task, EPL_EBISUMARU);
-            epl_ani_set(L->actors[1], EPL_ANIM_EBISUMARU_FINAL, 0.0f);
-            epl_set_pos(L->actors[1], 50.0f, 0.0f, 0.0f);
-            epl_set_frames(L->actors[1], 60.0f);
-            epl_move_to(L->actors[1], 13.5f, 0.0f, 0.0f);
-            epl_set_rot(L->actors[1], 0);
+            L->charas[1] = epl_new(task, EPL_EBISUMARU);
+            epl_ani_set(L->charas[1], EPL_ANIM_EBISUMARU_FINAL, 0.0f);
+            epl_set_pos(L->charas[1], 50.0f, 0.0f, 0.0f);
+            epl_set_frames(L->charas[1], TITLE_FRAMES(60.0f));
+            epl_move_to(L->charas[1], 13.5f, 0.0f, 0.0f);
+            epl_set_rot(L->charas[1], 0);
 
-            L->actors[3] = epl_new(task, EPL_YAE);
-            epl_ani_set(L->actors[3], EPL_ANIM_YAE_FINAL, 0.0f);
-            epl_set_pos(L->actors[3], -100.0f, 0.0f, 0.0f);
-            epl_set_frames(L->actors[3], 120.0f);
-            epl_move_to(L->actors[3], -13.5f, 0.0f, 0.0f);
-            epl_set_rot(L->actors[3], 0);
+            L->charas[3] = epl_new(task, EPL_YAE);
+            epl_ani_set(L->charas[3], EPL_ANIM_YAE_FINAL, 0.0f);
+            epl_set_pos(L->charas[3], -100.0f, 0.0f, 0.0f);
+            epl_set_frames(L->charas[3], TITLE_FRAMES(120.0f));
+            epl_move_to(L->charas[3], -13.5f, 0.0f, 0.0f);
+            epl_set_rot(L->charas[3], 0);
 
-            L->actors[2] = epl_new(task, EPL_SASUKE);
-            epl_ani_set(L->actors[2], EPL_ANIM_SASUKE_FINAL, 0.0f);
-            epl_set_pos(L->actors[2], -150.0f, 0.0f, 0.0f);
-            epl_set_frames(L->actors[2], 180.0f);
-            epl_move_to(L->actors[2], -27.0f, 0.0f, 0.0f);
-            epl_set_rot(L->actors[2], 0);
+            L->charas[2] = epl_new(task, EPL_SASUKE);
+            epl_ani_set(L->charas[2], EPL_ANIM_SASUKE_FINAL, 0.0f);
+            epl_set_pos(L->charas[2], -150.0f, 0.0f, 0.0f);
+            epl_set_frames(L->charas[2], TITLE_FRAMES(180.0f));
+            epl_move_to(L->charas[2], -27.0f, 0.0f, 0.0f);
+            epl_set_rot(L->charas[2], 0);
 
             L->timer = 0;
             L->state++;
             break;
 
         case 46:
-            if (L->timer < 300) {
+            if (L->timer < TITLE_FRAMES(300)) {
                 break;
             }
 
@@ -1304,22 +1348,22 @@ void epl_main(Task *task, ObjSolid *obj)
 
 Task *epl_new(Task *task, int type)
 {
-    Task *actor = tsk_create_last_from(task, epl_main, 0);
+    Task *chara = tsk_create_last_from(task, epl_main, 0);
     ObjSolid *model;
     TitleEplWork *L;
 
-    if (actor == NULL) {
+    if (chara == NULL) {
         return NULL;
     }
 
-    L = TITLE_EPL_WORK(actor);
-    model = okutani_add_solid(actor, epl_anims[type] + ANIME_KIND_JCHAR, edge_dl, 0.0f, 0.0f, 0.0f,
+    L = TITLE_EPL_WORK(chara);
+    model = okutani_add_solid(chara, epl_anims[type] + ANIME_KIND_JCHAR, edge_dl, 0.0f, 0.0f, 0.0f,
                               0, 0, 0, 0.1f, 0.1f, 0.1f, epl_files[type], epl_tex_files[type]);
     L->x = L->y = L->z = 0.0f;
-    L->model = yamamoto_alloc_solid_back(actor, 9);
+    L->model = yamamoto_alloc_solid_back(chara, 9);
     PRINTF(("epl_new success (%08x)\n", model));
 
-    return actor;
+    return chara;
 }
 
 void *epl_delete(Task *task)
@@ -1337,7 +1381,7 @@ void epl_ani_set(Task *task, int anim, float delay)
     switch (anim) {
         case EPL_ANIM_GOEMON_POSE:
             L->loop = 1;
-            L->anim_speed = 0.2f;
+            L->anim_speed = TITLE_SPEED(0.2f);
             model->AModel = (unsigned int)g_goemon_demo_anim_58C + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model);
             break;
@@ -1351,28 +1395,28 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_GOEMON_FALL:
             L->loop = 1;
-            L->anim_speed = 0.2f;
+            L->anim_speed = TITLE_SPEED(0.2f);
             model->AModel = (unsigned int)g_goemon_demo_anim_17A8 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
 
         case EPL_ANIM_GOEMON_RUN:
             L->loop = 1;
-            L->anim_speed = 0.5f;
+            L->anim_speed = TITLE_SPEED(0.5f);
             model->AModel = (unsigned int)g_goemon_demo_anim_4178 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
 
         case EPL_ANIM_GOEMON_FINAL:
             L->loop = 0;
-            L->anim_speed = 0.15f;
+            L->anim_speed = TITLE_SPEED(0.15f);
             model->AModel = (unsigned int)g_goemon_demo_anim_4E48 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 1.0f;
             break;
 
         case EPL_ANIM_EBISUMARU_EAT:
             L->loop = 1;
-            L->anim_speed = 0.2f;
+            L->anim_speed = TITLE_SPEED(0.2f);
             model->AModel = (unsigned int)g_ebisumaru_demo_anim_3DA0 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model);
             break;
@@ -1386,7 +1430,7 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_EBISUMARU_RUN:
             L->loop = 1;
-            L->anim_speed = 0.5f;
+            L->anim_speed = TITLE_SPEED(0.5f);
             model->AModel = (unsigned int)g_ebisumaru_demo_anim_1200 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
@@ -1400,28 +1444,28 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_SASUKE_RUN:
             L->loop = 1;
-            L->anim_speed = 1.0f;
+            L->anim_speed = TITLE_SPEED(1.0f);
             model->AModel = (unsigned int)g_sasuke_demo_anim_36F0 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
 
         case EPL_ANIM_SASUKE_JUMP:
             L->loop = 0;
-            L->anim_speed = 0.9f;
+            L->anim_speed = TITLE_SPEED(0.9f);
             model->AModel = (unsigned int)g_sasuke_demo_anim_3AF4 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
 
         case EPL_ANIM_SASUKE_FALL:
             L->loop = 0;
-            L->anim_speed = 1.0f;
+            L->anim_speed = TITLE_SPEED(1.0f);
             model->AModel = (unsigned int)g_sasuke_demo_anim_6F5C + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
 
         case EPL_ANIM_SASUKE_LAND:
             L->loop = 1;
-            L->anim_speed = 0.2f;
+            L->anim_speed = TITLE_SPEED(0.2f);
             model->AModel = (unsigned int)g_sasuke_demo_anim_4018 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
@@ -1442,7 +1486,7 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_YAE_HOLD_SPIRE:
             L->loop = 1;
-            L->anim_speed = 0.2f;
+            L->anim_speed = TITLE_SPEED(0.2f);
             model->AModel = (unsigned int)g_yae_demo_anim_6310 + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 1.0f;
             break;
@@ -1456,7 +1500,7 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_YAE_RUN:
             L->loop = 1;
-            L->anim_speed = 0.5f;
+            L->anim_speed = TITLE_SPEED(0.5f);
             model->AModel = (unsigned int)g_yae_demo_anim_3B8C + ANIME_KIND_JCHAR;
             L->end_frame = anime_get_frame_count(model) - 2.0f;
             break;
@@ -1470,14 +1514,18 @@ void epl_ani_set(Task *task, int anim, float delay)
 
         case EPL_ANIM_IMPACT_FIGHT:
             L->loop = 0;
-            L->anim_speed = 0.1f;
+            L->anim_speed = TITLE_SPEED(0.1f);
             model->AModel = (unsigned int)g_impact_demo_anim_10A4 + ANIME_KIND_ANIME;
             L->end_frame = anime_get_frame_count(model) - 1.0f;
             break;
 
         case EPL_ANIM_KASHIWAGI_FIGHT:
             L->loop = 0;
+#ifdef EUROPE
+            L->anim_speed = 0.216f;
+#else
             L->anim_speed = 0.18f;
+#endif
             model->AModel = (unsigned int)g_title_kashiwagi_anim_E64 + ANIME_KIND_ANIME;
             L->end_frame = anime_get_frame_count(model) - 1.0f;
             break;
@@ -1553,8 +1601,8 @@ void epl_set_vel_y(Task *task, float vel_y, float accel_y)
 {
     TitleEplWork *L = TITLE_EPL_WORK(task);
 
-    L->vel_y = vel_y;
-    L->accel_y = accel_y;
+    L->vel_y = TITLE_SPEED(vel_y);
+    L->accel_y = TITLE_SPEED(accel_y);
 }
 
 void epl_set_frame(Task *task, float frame)
@@ -1888,7 +1936,7 @@ Task *logo_new(Task *task)
     L = TITLE_LOGO_WORK(logo);
     L->alpha = 0.0f;
     model =
-        okutani_add_solid(logo, ANIME_MODEL(g_logo_dl_3D0),
+        okutani_add_solid(logo, ANIME_MODEL(g_logo_dl),
                           (Gfx *)((unsigned int)logo_make_inter_dl((Gfx *)L->dl, 0, 0, 0, L->alpha)
                                   | ANIME_GLIST_COPY),
                           0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_LOGO, 0);
@@ -2984,7 +3032,7 @@ void title_scene_main(Task *task, ObjSolid *obj)
             L->logo = logo_new(task);
             logo_scale(L->logo, 3.7155557f);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             logo_set_pos(L->logo, 0.0f, -32.0f, -160.0f);
 #else
             logo_set_pos(L->logo, 0.0f, -16.0f, -160.0f);
@@ -3077,7 +3125,7 @@ Task *title_new(Task *task)
     key->far = 2000.0f;
 
     L->start_selects[0] = start_select_new(scene);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     start_select_set_pos(L->start_selects[0], -50.0f, 69.0f, -100.0f);
 #else
     start_select_set_pos(L->start_selects[0], -50.0f, 59.0f, -100.0f);
@@ -3085,7 +3133,7 @@ Task *title_new(Task *task)
 
     start_select_set_model(L->start_selects[0], (unsigned int)g_start_option_dl_40);
     L->start_selects[1] = start_select_new(scene);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     start_select_set_pos(L->start_selects[1], 32.0f, 69.0f, -100.0f);
 #else
     start_select_set_pos(L->start_selects[1], 32.0f, 59.0f, -100.0f);
@@ -3128,7 +3176,7 @@ Task *title_copyright_new(Task *task)
     image->pal_data = 0;
     image->tex_width = 221;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     image->tex_height = 18;
 #else
     image->tex_height = 28;
@@ -3137,7 +3185,7 @@ Task *title_copyright_new(Task *task)
     image->header.pri = 8;
     x = 40.0f;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     y = 200.0f;
 #else
     y = 190.0f;
@@ -3145,7 +3193,7 @@ Task *title_copyright_new(Task *task)
 
     width = 221.0f;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     height = 18.0f;
 #else
     height = 28.0f;
@@ -3208,7 +3256,7 @@ Task *tselect_new(Task *task)
     L->rot_y = 0x200;
     L->x = -50.0f;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->y = 69.0f;
 #else
     L->y = 59.0f;
@@ -3289,7 +3337,7 @@ Task *start_select_new(Task *task)
     L->rot_y = 0x200;
     L->x = -50.0f;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->y = 45.0f;
 #else
     L->y = 35.0f;

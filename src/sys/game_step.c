@@ -34,7 +34,7 @@
 #include "sys/wave_uty.h"
 #include "sys/window.h"
 #include "title/title.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -89,7 +89,7 @@ void game_step_pakfiler(void)
     switch (g_sys->step_sub) {
         case 0:
             PRINTF(("ROM TENSO \n"));
-            rom_file_load(FILE_PAKFILER_OBJ, pakfiler_obj_VRAM);
+            rom_file_load(FILE_PAKFILER_OBJ, _pakfiler_objSegmentStart);
             i = 0xFFFF;
 
             while (1) {
@@ -178,7 +178,7 @@ void game_step_pak_check(void)
 
     switch (g_sys->step_sub) {
         case 0:
-            rom_file_load(FILE_DIARY_OBJ, diary_obj_VRAM);
+            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
             i = 0xFFFF;
 
             while (1) {
@@ -215,7 +215,7 @@ void game_step_konami_logo(void)
     unsigned short i;
 
     if (g_sys->step_sub == 0) {
-        rom_file_load(FILE_KONAMI_OBJ, konami_obj_VRAM);
+        rom_file_load(FILE_KONAMI_OBJ, _konami_objSegmentStart);
         i = 0xFFFF;
 
         while (1) {
@@ -249,7 +249,7 @@ void game_step_goemon_logo(void)
     switch (g_sys_real.step_sub) {
         case 0:
             g_sys->retraces_per_game_step = 1;
-            rom_file_load(FILE_GLOGO_OBJ, glogo_obj_VRAM);
+            rom_file_load(FILE_GLOGO_OBJ, _glogo_objSegmentStart);
             i = 0x7FFF;
 
             while (1) {
@@ -323,8 +323,8 @@ void game_step_title(void)
             joypad_clear_demo_keys();
 
             if (g_sys->step_sub == 0) {
-                rom_file_load(FILE_DOUCHU_OBJ, douchu_obj_VRAM);
-                rom_file_load(FILE_TITLE_OBJ, title_obj_VRAM);
+                rom_file_load(FILE_DOUCHU_OBJ, _douchu_objSegmentStart);
+                rom_file_load(FILE_TITLE_OBJ, _title_objSegmentStart);
                 while (--delay) {
                 }
             }
@@ -428,7 +428,7 @@ void game_step_diary(void)
     switch (g_sys->step_sub) {
         case 0:
             game_step_reset_all();
-            rom_file_load(FILE_DIARY_OBJ, diary_obj_VRAM);
+            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
             while (--delay) {
             }
             g_sys->step_sub++;
@@ -525,7 +525,9 @@ void game_step_start_saved(void)
     }
 
     if (g_gfx_busy == 0) {
+#ifndef JAPAN_0
         PRINTF(("Game 2 Init1\n"));
+#endif
         stage_init_from_save();
         g_sys_real.step_sub = 1;
         game_step_reset_all();
@@ -535,6 +537,33 @@ void game_step_start_saved(void)
 
 void game_step_start_next(void)
 {
+#ifdef EUROPE
+    switch (g_sys_real.step_sub) {
+        case 0:
+            g_sys_real.disable_graphics_tasks = 1;
+            g_sys_real.step_sub++;
+            break;
+
+        case 1:
+            if (g_gfx_busy == 0) {
+                g_sys_real.step_sub++;
+            }
+            break;
+
+        case 2:
+        case 3:
+            g_sys_real.step_sub++;
+            break;
+
+        case 4:
+            PRINTF(("Game 2 Init2\n"));
+            stage_init_next();
+            g_sys_real.step_sub = 1;
+            game_step_reset_all();
+            game_step_set(GAME_STEP_PLAY);
+            break;
+    }
+#else
     if (g_sys_real.step_sub == 0 && g_sys_real.disable_graphics_tasks == 0) {
         g_sys_real.disable_graphics_tasks = 1;
         g_sys_real.step_sub++;
@@ -542,12 +571,15 @@ void game_step_start_next(void)
     }
 
     if (g_gfx_busy == 0) {
+#ifndef JAPAN_0
         PRINTF(("Game 2 Init2\n"));
+#endif
         stage_init_next();
         g_sys_real.step_sub = 1;
         game_step_reset_all();
         game_step_set(GAME_STEP_PLAY);
     }
+#endif
 }
 
 void game_step_play(void)
@@ -620,7 +652,7 @@ void game_step_options(void)
     switch (g_sys->step_sub) {
         case 0:
             game_step_reset_all();
-            rom_file_load(FILE_DIARY_OBJ, diary_obj_VRAM);
+            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
             while (--delay) {
             }
             g_sys->step_sub++;
@@ -679,7 +711,7 @@ void game_step_options(void)
         case 1:
             if (g_gfx_busy == 0) {
                 game_step_reset_all();
-                rom_file_load(FILE_DIARY_OBJ, diary_obj_VRAM);
+                rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
                 i = 0xFFFF;
 
                 while (1) {

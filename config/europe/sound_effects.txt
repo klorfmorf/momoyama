@@ -1,0 +1,15 @@
+// Sound effect tables and unused tracks
+
+// se_tbl_1
+se_tbl_1_unused_1 = 0x80070338; // file:se_tbl_1 type:unused size:0x8
+se_tbl_1_unused_2 = 0x80071E54; // file:se_tbl_1 type:unused size:0x10
+g_se_tbl_1_sounds = 0x80073B28; // file:se_tbl_1 type:table size:0x410
+
+// se_tbl_2
+se_tbl_2_unused_1 = 0x800749F0; // file:se_tbl_2 type:unused size:0x1C
+se_tbl_2_unused_2 = 0x80074F74; // file:se_tbl_2 type:unused size:0x13
+g_se_tbl_2_sounds = 0x8007526C; // file:se_tbl_2 type:table size:0x800
+
+// se_tbl_3
+se_tbl_3_unused_1 = 0x80075D1C; // file:se_tbl_3 type:unused size:0xE
+g_se_tbl_3_sounds = 0x800766C0; // file:se_tbl_3 type:table size:0x570

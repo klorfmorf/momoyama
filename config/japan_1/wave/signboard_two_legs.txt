@@ -1,0 +1,13 @@
+// Wave 431 (0x1AF)
+g_signboard_two_legs_vtx_0 = 0x08000000; // type:vtx size:0x60 source:model_0.c
+g_signboard_two_legs_vtx_60 = 0x08000060; // type:vtx size:0xC0 source:model_0.c
+g_signboard_two_legs_vtx_120 = 0x08000120; // type:vtx size:0x80 source:model_0.c
+g_signboard_two_legs_vtx_1A0 = 0x080001A0; // type:vtx size:0x200 source:model_0.c
+g_signboard_two_legs_vtx_3A0 = 0x080003A0; // type:vtx size:0x40 source:model_0.c
+g_signboard_two_legs_lights_3E0 = 0x080003E0; // type:lights size:0x18 source:model_0.c
+g_signboard_two_legs_lights_3F8 = 0x080003F8; // type:lights size:0x18 source:model_0.c
+g_signboard_two_legs_lights_410 = 0x08000410; // type:lights size:0x18 source:model_0.c
+g_signboard_two_legs_dl_428 = 0x08000428; // type:dl size:0x1A0 source:model_0.c
+g_signboard_two_legs_planes_5D0 = 0x080005D0; // type:planes size:0x12C source:collision_5D0.c
+g_signboard_two_legs_tree_6FC = 0x080006FC; // type:tree size:0x102 source:collision_5D0.c
+g_signboard_two_legs_tex_1 = 0x08000800; // type:tex size:0x1000 pic:signboardtwolegs01_Ntex

@@ -16,7 +16,7 @@
 #include "sys/vpak.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 #include "data/scenario.h"
 
 typedef enum ScenarioState {
@@ -36,8 +36,21 @@ extern short script_file_ids[794];
 // clang-format off
 
 // <<<<< data >>>>>
-#include "sys/scenario_cursor_tex.inc.c"
-#include "sys/scenario_page_mark_tex.inc.c"
+static Gfx cursor_tex_align[] = {
+    gsSPEndDisplayList(),
+};
+
+static unsigned short cursor_tex[] = {
+#include "tex/main/scenario_cursor.inc.c"
+};
+
+static Gfx button_tex_align[] = {
+    gsSPEndDisplayList(),
+};
+
+static unsigned short button_tex[] = {
+#include "tex/main/scenario_button.inc.c"
+};
 
 static void *file_names[123] = {
     NULL, NULL, NULL, NULL,
@@ -73,6 +86,7 @@ static void *file_names[123] = {
     "StageDanshin", "StageGojou", "Stage313",
 };
 
+#ifdef USA_0
 static void *msg_names[45] = {
     "ShopDigestSelect", "m_agito", "m_ajito2", "m_aki",
     "m_akiyoshi", "m_bossname", "m_danshin", "m_doutyu",
@@ -87,6 +101,7 @@ static void *msg_names[45] = {
     "m_uranai", "m_zazen", "sc_temp", "sc_test_101",
     "sc_test_102",
 };
+#endif
 
 static Gfx sprite_dl[] = {
     gsDPPipeSync(),
@@ -145,7 +160,7 @@ static ChoiceEntry      *cur_choice;
 static ChoiceEntry       choices[10];
 static TaskFunc          menu_exec;
 static int               unused_2;
-static ScenarioPageMark  page_mark;
+static ScenarioButton    button;
 static int               file_id;
 static int               seg_id;
 static int               addr_offset;
@@ -368,7 +383,7 @@ int scrunPrepare(int script, int id)
     flag_clear(SAVE_FLAG_SILENT_CHOICE);
     g_scenario_face_id = SCENARIO_FACE_NONE;
     SCENARIO_WORK(g_scenario_task)->cursor_blink = 0;
-    SCENARIO_WORK(g_scenario_task)->page_mark_blink = 0;
+    SCENARIO_WORK(g_scenario_task)->button_blink = 0;
 
     return 1;
 }
@@ -743,7 +758,10 @@ static char *face_names[15] = {
 };
 
 unsigned int g_scenario_file_ids[] = {
-#include "data/files/scenario_file_ids.inc"
+#define SCENARIO(name, id, source) id,
+#define TEMP_SCENARIO(name, id, source)
+#include "files.h"
+    FILE_SC_TEMP_TLB,
     0, 0,
 };
 
@@ -1192,7 +1210,7 @@ short *scenario_put_ctrl_code(int window, short *text)
             break;
 
         case SCENARIO_CTRL_NARROW:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             window_set_char_advance(g_scenario_window_id, 7);
 #else
             window_set_char_advance(g_scenario_window_id, 9);
@@ -1202,7 +1220,7 @@ short *scenario_put_ctrl_code(int window, short *text)
             break;
 
         case SCENARIO_CTRL_WIDE:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             window_set_char_advance(g_scenario_window_id, 13);
 #else
             window_set_char_advance(g_scenario_window_id, 9);
@@ -1244,33 +1262,33 @@ short *scenario_put_ctrl_code(int window, short *text)
 void scenario_start_page_wait(void)
 {
     Window *window = g_windows[g_scenario_window_id];
-    ScenarioPageMark *mark = &page_mark;
+    ScenarioButton *btn = &button;
 
-    mark->x = window->x + window->width - window->text_left - 14;
-    mark->y = window->y + window->strip_height * window->strip_count - window->text_top - 12;
-    mark->texture = page_mark_tex;
-    mark->blink_pattern = 0xFF00FF;
+    btn->x = window->x + window->width - window->text_left - 14;
+    btn->y = window->y + window->strip_height * window->strip_count - window->text_top - 12;
+    btn->texture = button_tex;
+    btn->blink_pattern = 0xFF00FF;
     state[0] = SCENARIO_PAGE;
 }
 
-void scenario_draw_page_mark(void)
+void scenario_draw_button(void)
 {
     gSPDisplayList(g_glistp++, sprite_dl);
-    gDPLoadTextureBlock(g_glistp++, page_mark_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
+    gDPLoadTextureBlock(g_glistp++, button_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPTextureRectangle(g_glistp++, page_mark.x << 2, page_mark.y << 2, (page_mark.x + 15) << 2,
-                        (page_mark.y + 15) << 2, G_TX_RENDERTILE,
-                        (SCENARIO_WORK(g_scenario_task)->page_mark_blink & 1) * 16 << 5, 0, 4 << 10,
+    gSPTextureRectangle(g_glistp++, button.x << 2, button.y << 2, (button.x + 15) << 2,
+                        (button.y + 15) << 2, G_TX_RENDERTILE,
+                        (SCENARIO_WORK(g_scenario_task)->button_blink & 1) * 16 << 5, 0, 4 << 10,
                         1 << 10);
 }
 
 void scenario_wait_page()
 {
-    page_mark.blink_pattern = (page_mark.blink_pattern >> 1) | (page_mark.blink_pattern << 31);
+    button.blink_pattern = (button.blink_pattern >> 1) | (button.blink_pattern << 31);
 
     if ((g_sys->game_loops_count & 0xF) == 0) {
-        SCENARIO_WORK(g_scenario_task)->page_mark_blink++;
+        SCENARIO_WORK(g_scenario_task)->button_blink++;
     }
 
     if (g_scenario_controller.btn_pressed & A_BUTTON) {
@@ -1526,7 +1544,7 @@ void scenario_draw_cursor(int x, int y)
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     y -= 2;
 #endif
 
@@ -1576,7 +1594,7 @@ void scenario_draw(void)
         scenario_draw_cursor(cur_choice->x, cur_choice->y);
     }
     if (state[0] == SCENARIO_PAGE) {
-        scenario_draw_page_mark();
+        scenario_draw_button();
     }
     if (g_scenario_face_id != SCENARIO_FACE_NONE) {
         scenario_draw_face();

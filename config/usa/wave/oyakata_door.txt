@@ -1,2 +1,10 @@
 // Wave 483 (0x1E3)
-g_oyakata_door_tex_1 = 0x08000550; // type:tex pic:oyakatadoor01_Ntex
+g_oyakata_door_vtx_0 = 0x08000000; // type:vtx size:0xC0 source:model_0.c
+g_oyakata_door_vtx_C0 = 0x080000C0; // type:vtx size:0x40 source:model_0.c
+g_oyakata_door_vtx_100 = 0x08000100; // type:vtx size:0xC0 source:model_0.c
+g_oyakata_door_vtx_1C0 = 0x080001C0; // type:vtx size:0x80 source:model_0.c
+g_oyakata_door_vtx_240 = 0x08000240; // type:vtx size:0x40 source:model_0.c
+g_oyakata_door_vtx_280 = 0x08000280; // type:vtx size:0x80 source:model_0.c
+g_oyakata_door_vtx_300 = 0x08000300; // type:vtx size:0x80 source:model_0.c
+g_oyakata_door_dl_380 = 0x08000380; // type:dl size:0x1D0 source:model_0.c
+g_oyakata_door_tex_1 = 0x08000550; // type:tex size:0x1000 pic:oyakatadoor01_Ntex

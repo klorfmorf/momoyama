@@ -26,7 +26,7 @@ static Vec3f points[49] = {
     { 14.3f, 0.3f, -15.2f }, { 15.2f, 0.3f, -24.5f }, { -21.0f, 1.0f, 12.0f },
 };
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static AtlasPlace list[16] = {
     { 8, 40, { 0x3, 0x3, 0x12, 0x30, 0x1E, 0x3D, 0x113, 0 } },
     { 7, 18, { 0x3, 0x3, 0x5F, 0x83, 0x26, 0x140, 0x141, 0 } },

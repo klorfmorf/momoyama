@@ -3,74 +3,74 @@
  */
 
 #include "douchu/pl_goe_data.h"
-#include "data/files/enums.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/goemon_motion/goemon_motion.h"
+#include "files/enums.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/goemon_motion/goemon_motion.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 static PlFaceFrame face_default[] = {
-    { TEX_GOEMON_FACE01_GTEX, 1 }, { 0, 0 }, { TEX_GOEMON_FACE01_GTEX, 1 }, { 0, 0 },
+    { TEX_goemon_face01_Gtex, 1 }, { 0, 0 }, { TEX_goemon_face01_Gtex, 1 }, { 0, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_idle[] = {
-    { TEX_GOEMON_FACE02_GTEX, 1 }, { TEX_GOEMON_FACE03_GTEX, 3 }, { TEX_GOEMON_FACE04_GTEX, 5 }, { TEX_GOEMON_FACE03_GTEX, 7 },
-    { TEX_GOEMON_FACE02_GTEX, 9 }, { TEX_GOEMON_FACE05_GTEX, 11 }, { TEX_GOEMON_FACE06_GTEX, 13 }, { TEX_GOEMON_FACE05_GTEX, 15 },
-    { TEX_GOEMON_FACE02_GTEX, 16 }, { 0xFF, 0 }, { TEX_GOEMON_FACE02_GTEX, 1 }, { TEX_GOEMON_FACE03_GTEX, 3 },
-    { TEX_GOEMON_FACE04_GTEX, 5 }, { TEX_GOEMON_FACE03_GTEX, 7 }, { TEX_GOEMON_FACE02_GTEX, 9 }, { TEX_GOEMON_FACE05_GTEX, 11 },
-    { TEX_GOEMON_FACE06_GTEX, 13 }, { TEX_GOEMON_FACE05_GTEX, 15 }, { TEX_GOEMON_FACE02_GTEX, 16 }, { 0xFF, 0 },
+    { TEX_goemon_face02_Gtex, 1 }, { TEX_goemon_face03_Gtex, 3 }, { TEX_goemon_face04_Gtex, 5 }, { TEX_goemon_face03_Gtex, 7 },
+    { TEX_goemon_face02_Gtex, 9 }, { TEX_goemon_face05_Gtex, 11 }, { TEX_goemon_face06_Gtex, 13 }, { TEX_goemon_face05_Gtex, 15 },
+    { TEX_goemon_face02_Gtex, 16 }, { 0xFF, 0 }, { TEX_goemon_face02_Gtex, 1 }, { TEX_goemon_face03_Gtex, 3 },
+    { TEX_goemon_face04_Gtex, 5 }, { TEX_goemon_face03_Gtex, 7 }, { TEX_goemon_face02_Gtex, 9 }, { TEX_goemon_face05_Gtex, 11 },
+    { TEX_goemon_face06_Gtex, 13 }, { TEX_goemon_face05_Gtex, 15 }, { TEX_goemon_face02_Gtex, 16 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_low_health_idle[] = {
-    { TEX_GOEMON_FACE07_GTEX, 2 }, { TEX_GOEMON_FACE08_GTEX, 5 }, { TEX_GOEMON_FACE09_GTEX, 8 }, { TEX_GOEMON_FACE10_GTEX, 11 },
-    { TEX_GOEMON_FACE11_GTEX, 13 }, { TEX_GOEMON_FACE10_GTEX, 16 }, { TEX_GOEMON_FACE09_GTEX, 19 }, { TEX_GOEMON_FACE08_GTEX, 22 },
-    { TEX_GOEMON_FACE07_GTEX, 23 }, { 0xFF, 0 }, { TEX_GOEMON_FACE07_GTEX, 2 }, { TEX_GOEMON_FACE08_GTEX, 5 },
-    { TEX_GOEMON_FACE09_GTEX, 8 }, { TEX_GOEMON_FACE10_GTEX, 11 }, { TEX_GOEMON_FACE11_GTEX, 13 }, { TEX_GOEMON_FACE10_GTEX, 16 },
-    { TEX_GOEMON_FACE09_GTEX, 19 }, { TEX_GOEMON_FACE08_GTEX, 22 }, { TEX_GOEMON_FACE07_GTEX, 23 }, { 0xFF, 0 },
+    { TEX_goemon_face07_Gtex, 2 }, { TEX_goemon_face08_Gtex, 5 }, { TEX_goemon_face09_Gtex, 8 }, { TEX_goemon_face10_Gtex, 11 },
+    { TEX_goemon_face11_Gtex, 13 }, { TEX_goemon_face10_Gtex, 16 }, { TEX_goemon_face09_Gtex, 19 }, { TEX_goemon_face08_Gtex, 22 },
+    { TEX_goemon_face07_Gtex, 23 }, { 0xFF, 0 }, { TEX_goemon_face07_Gtex, 2 }, { TEX_goemon_face08_Gtex, 5 },
+    { TEX_goemon_face09_Gtex, 8 }, { TEX_goemon_face10_Gtex, 11 }, { TEX_goemon_face11_Gtex, 13 }, { TEX_goemon_face10_Gtex, 16 },
+    { TEX_goemon_face09_Gtex, 19 }, { TEX_goemon_face08_Gtex, 22 }, { TEX_goemon_face07_Gtex, 23 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_whack[] = {
-    { TEX_GOEMON_FACE12_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE15_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face12_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face15_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_impatient_idle_end[] = {
-    { TEX_GOEMON_FACE01_GTEX, 26 }, { TEX_GOEMON_FACE13_GTEX, 34 }, { TEX_GOEMON_FACE01_GTEX, 43 }, { 0, 0 },
-    { TEX_GOEMON_FACE01_GTEX, 26 }, { TEX_GOEMON_FACE13_GTEX, 34 }, { TEX_GOEMON_FACE01_GTEX, 43 }, { 0, 0 },
+    { TEX_goemon_face01_Gtex, 26 }, { TEX_goemon_face13_Gtex, 34 }, { TEX_goemon_face01_Gtex, 43 }, { 0, 0 },
+    { TEX_goemon_face01_Gtex, 26 }, { TEX_goemon_face13_Gtex, 34 }, { TEX_goemon_face01_Gtex, 43 }, { 0, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_jump[] = {
-    { TEX_GOEMON_FACE05_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE05_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face05_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face05_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_hurt[] = {
-    { TEX_GOEMON_FACE14_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE14_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face14_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face14_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_teeter[] = {
-    { TEX_GOEMON_FACE13_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE13_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face13_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face13_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_look_behind[] = {
-    { TEX_GOEMON_FACE03_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE03_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face03_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face03_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_call_impact[] = {
-    { TEX_GOEMON_FACE06_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE06_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face06_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face06_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_talk_slowly[] = {
-    { TEX_GOEMON_FACE01_GTEX, 2 }, { 0xFF, 0 }, { TEX_GOEMON_FACE01_GTEX, 2 }, { 0xFF, 0 },
+    { TEX_goemon_face01_Gtex, 2 }, { 0xFF, 0 }, { TEX_goemon_face01_Gtex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
@@ -96,7 +96,11 @@ PlAct g_pl_goe_data_actions[] = {
     PL_ACT(g_goemon_motion_stop_turn_around, 80, 1, 0, g_goemon_motion_lie_down, 2, 4, face_jump),                                                                   // 18
     PL_ACT(g_goemon_motion_lie_down, 80, 1, 0, g_goemon_motion_prone_idle, 2, 4, face_default),                                                                      // 19
     PL_ACT(g_goemon_motion_prone_idle, 40, 0, 0, g_goemon_motion_crawl, 2, 4, face_default),                                                                         // 20
+#ifdef JAPAN_0
+    PL_ACT(g_goemon_motion_crawl, 100, 0, 0, g_goemon_motion_prone_stand_up, 2, 4, face_default),                                              // 21
+#else
     PL_ACT(g_goemon_motion_crawl, 100, 0, g_goemon_se_crawl, g_goemon_motion_prone_stand_up, 2, 4, face_default),                                              // 21
+#endif
     PL_ACT(g_goemon_motion_prone_stand_up, 100, 1, 0, g_goemon_motion_jump_start, 2, 4, face_default),                                                               // 22
     PL_ACT(g_goemon_motion_jump_start, 400, 1, 0, g_goemon_motion_jump_apex, 2, 4, face_jump),                                                                       // 23
     PL_ACT(g_goemon_motion_jump_start, 400, 1, 0, g_goemon_motion_jump_apex, 2, 4, face_default),                                                                    // 24
@@ -119,11 +123,19 @@ PlAct g_pl_goe_data_actions[] = {
     PL_ACT(g_goemon_motion_knocked_forward_jump_up, 108, 1, 0, g_goemon_motion_knockback_stand_up, 2, 4, face_default),                                              // 41
     PL_ACT(g_goemon_motion_knockback_stand_up, 60, 1, 0, g_goemon_motion_knockback_jump_up, 2, 4, face_default),                                                     // 42
     PL_ACT(g_goemon_motion_knockback_jump_up, 60, 1, 0, g_goemon_motion_faint, 2, 4, face_default),                                                                  // 43
+#ifdef EUROPE
+    PL_ACT(g_goemon_motion_faint, 48, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                  // 44
+    PL_ACT(g_goemon_motion_faint, 120, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                 // 45
+    PL_ACT(g_goemon_motion_faint, 120, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                 // 46
+    PL_ACT(g_goemon_motion_hurt_swimming, 72, 1, 0, g_goemon_motion_knockback_start, 2, 4, face_hurt),                                                               // 47
+    PL_ACT(g_goemon_motion_faint_swimming, 48, 1, 0, g_goemon_motion_slide_kung_fu, 2, 4, face_hurt),                                                                // 48
+#else
     PL_ACT(g_goemon_motion_faint, 40, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                  // 44
     PL_ACT(g_goemon_motion_faint, 100, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                 // 45
     PL_ACT(g_goemon_motion_faint, 100, 1, g_goemon_se_faint, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                 // 46
     PL_ACT(g_goemon_motion_hurt_swimming, 60, 1, 0, g_goemon_motion_knockback_start, 2, 4, face_hurt),                                                               // 47
     PL_ACT(g_goemon_motion_faint_swimming, 40, 1, 0, g_goemon_motion_slide_kung_fu, 2, 4, face_hurt),                                                                // 48
+#endif
     PL_ACT(g_goemon_motion_slide_kung_fu, 100, 0, 0, g_goemon_motion_slide_kung_fu_stand_up, 2, 4, face_teeter),                                                     // 49
     PL_ACT(g_goemon_motion_slide_kung_fu_stand_up, 60, 1, 0, g_goemon_motion_slide, 2, 4, face_default),                                                             // 50
     PL_ACT(g_goemon_motion_slide, 100, 0, 0, g_goemon_motion_slide_stand_up, 2, 4, face_teeter),                                                                     // 51
@@ -157,7 +169,11 @@ PlAct g_pl_goe_data_actions[] = {
     PL_ACT(g_goemon_motion_pick_up_idle, 40, 0, 0, g_goemon_motion_throw_start, 2, 4, face_whack),                                                                   // 79
     PL_ACT(g_goemon_motion_throw_start, 60, 1, 0, g_goemon_motion_throw_end, 2, 4, face_whack),                                                                      // 80
     PL_ACT(g_goemon_motion_throw_end, 100, 1, 0, g_goemon_motion_carry, 2, 4, face_default),                                                                         // 81
+#ifdef JAPAN_0
+    PL_ACT(g_goemon_motion_carry, 40, 0, 0, g_goemon_motion_look_up, 2, 4, face_whack),                                                        // 82
+#else
     PL_ACT(g_goemon_motion_carry, 40, 0, g_goemon_se_carry, g_goemon_motion_look_up, 2, 4, face_whack),                                                        // 82
+#endif
     PL_ACT(g_goemon_motion_idle, 40, 0, 0, g_goemon_motion_low_health_idle, 2, 4, face_default),                                                                     // 83
     PL_ACT(g_goemon_motion_idle, 40, 0, 0, g_goemon_motion_low_health_idle, 2, 4, face_default),                                                                     // 84
     PL_ACT(g_goemon_motion_look_up, 40, 0, 0, g_goemon_motion_look_down, 2, 4, face_default),                                                                        // 85
@@ -295,7 +311,13 @@ PlAct g_pl_goe_data_actions[] = {
     PL_ACT(g_goemon_motion_jump_start, 100, 1, 0, g_goemon_motion_jump_apex, 2, 4, face_default),                                                                    // 217
     PL_ACT(g_goemon_motion_fall, 144, 1, 0, g_goemon_motion_hard_landing, 2, 4, face_default),                                                                       // 218
     PL_ACT(g_goemon_motion_sit, 200, 1, 0, g_goemon_motion_talk_slowly, 2, 4, face_default),                                                                         // 219
+#ifdef EUROPE
+    PL_ACT(g_goemon_motion_faint, 48, 1, 0, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                                        // 220
+#elif defined(JAPAN_0)
+    PL_ACT(g_goemon_motion_faint, 40, 1, 0, g_goemon_motion_faint_swimming, 2, 4, face_default),                                                                        // 220
+#else
     PL_ACT(g_goemon_motion_faint, 40, 1, 0, g_goemon_motion_faint_swimming, 2, 4, face_hurt),                                                                        // 220
+#endif
     PL_ACT(g_goemon_motion_run, 140, 0, g_goemon_se_run, g_goemon_motion_stop_start, 2, 4, face_default),                                                      // 221
     PL_ACT(g_goemon_motion_burnt, 100, 1, 0, g_goemon_motion_hurt_swimming, 2, 4, face_hurt),                                                                        // 222
     PL_ACT(g_goemon_motion_talk_slowly, 20, 0, 0, g_goemon_motion_yes, 2, 4, face_talk_slowly),                                                                      // 223

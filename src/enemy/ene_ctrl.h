@@ -4,14 +4,16 @@
 #include "common.h"
 #include "task.h"
 
+// The comment after each operation lists its arguments ("-" is unused). Animation speeds, velocities, gravity, and the
+// speeds of movements to a point are in tenths.
 typedef enum EneCtrlOp {
     EC_WAIT = 0,                        // time
     EC_MOVE_POINT = 1,                  // x, -, z, speed
     EC_STEER_POINT = 3,                 // x, z, speed, turn, radius
     EC_TURN_POINT = 4,                  // x, y, z, turn
-    EC_JUMP = 5,                        // anim, anim speed, vx, vy, vz, gravity: until it lands
+    EC_JUMP = 5,                        // anim, anim speed, vx, vy, vz, gravity (until landing)
     EC_LOOK_AROUND = 6,                 // time, anim, anim speed
-    EC_GOTO = 7,                        // index of a command
+    EC_GOTO = 7,                        // command index
     EC_ANIM = 8,                        // anim, anim speed
     EC_ANIM_MOVE_POINT = 9,             // anim, x, -, z, speed
     EC_ANIM_TURN_POINT = 10,            // anim, x, y, z, turn
@@ -22,16 +24,16 @@ typedef enum EneCtrlOp {
     EC_MOVE_POINT_LOCAL = 16,           // x, -, z, speed, -
     EC_TURN_MOVE_POINT_LOCAL = 17,      // anim to turn, anim, x, -, z, speed, anim speed
     EC_TURN_PLAYER = 18,                // -
-    EC_RETURN = 19,                     // result; goes on behind it the next time
+    EC_RETURN = 19,                     // result (resumes after this command next time)
     EC_ELLIPSE_FROM = 20,               // angle, radius x, radius z, speed, rotation, time
     EC_SET_MODEL = 21,                  // model
     EC_TURN_MOVE_POINT_LOCAL_FLY = 22,  // x, y, z, speed, turn
-    EC_STAY = 23,                       // result; stays here
+    EC_STAY = 23,                       // result (remains on this command)
     EC_PLAYER_WALK = 24,                // x, y, z, speed
     EC_PLAYER_WALK_ABS = 25,            // x, y, z, speed
-    EC_PLAYER_JUMP = 26,                // time the button is held
+    EC_PLAYER_JUMP = 26,                // button hold time
     EC_PLAYER_OCS = 28,                 // player, recording
-    EC_SYNC = 29,                       // number: waits for EC_SYNC_SET
+    EC_SYNC = 29,                       // number (waits for EC_SYNC_SET)
     EC_SYNC_SET = 30,                   // number
     EC_ANIM_STOP = 31,
     EC_ANIM_START = 32,

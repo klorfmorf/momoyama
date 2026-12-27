@@ -1,0 +1,6 @@
+// Wave 472 (0x1D8)
+g_zabuton_vtx_0 = 0x08000000; // type:vtx size:0xA0 source:model_0.c
+g_zabuton_lights_A0 = 0x080000A0; // type:lights size:0x18 source:model_0.c
+g_zabuton_dl_B8 = 0x080000B8; // type:dl size:0xC8 source:model_0.c
+g_zabuton_planes_180 = 0x08000180; // type:planes size:0xF0 source:collision_180.c
+g_zabuton_tree_270 = 0x08000270; // type:tree size:0xC6 source:collision_180.c

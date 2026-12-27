@@ -9,8 +9,8 @@
 #include "sys/obj_alloc.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_hill/bomber_hill.h"
+#include "files/enums.h"
+#include "gfx/bomber_hill/bomber_hill.h"
 
 void bomber_hill_init(Task *task, ObjSolid *obj)
 {

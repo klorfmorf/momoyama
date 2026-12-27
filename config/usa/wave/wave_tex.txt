@@ -1,2 +1,2 @@
 // Wave 383 (0x17F)
-g_wave_tex_1 = 0x09000000; // type:tex pic:wave01_Ntex
+g_wave_tex_1 = 0x09000000; // type:tex size:0x1000 pic:wave01_Ntex

@@ -1,2 +1,4 @@
 // Wave 649 (0x289)
-g_dango_glow_tex_1 = 0x080000E0; // type:tex pic:I8_dangoglow01_Ntex
+g_dango_glow_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_dango_glow_dl_40 = 0x08000040; // type:dl size:0xA0 source:model_0.c
+g_dango_glow_tex_1 = 0x080000E0; // type:tex size:0x800 pic:I8_dangoglow01_Ntex

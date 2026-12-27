@@ -5,10 +5,10 @@
 #include "boss3d/boss3d_vram.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/momo/momo.h"
-#include "data/gfx/stage_road/stage_road.h"
-#include "data/gfx/stage_sea/stage_sea.h"
+#include "files/enums.h"
+#include "gfx/momo/momo.h"
+#include "gfx/stage_road/stage_road.h"
+#include "gfx/stage_sea/stage_sea.h"
 
 // clang-format off
 

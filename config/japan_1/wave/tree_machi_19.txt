@@ -1,0 +1,4 @@
+// Wave 333 (0x14D)
+g_tree_machi_19_anim_keys = 0x08000000; // type:keys size:0x1 source:anim.anim
+g_tree_machi_19_anim_joints = 0x08000004; // type:joints size:0x60 source:anim.anim
+g_tree_machi_19_anim = 0x08000064; // type:anim size:0x18 source:anim.anim

@@ -1,2 +1,2 @@
 // Wave 810 (0x32A)
-g_sc_face_korezou_tex_1 = 0x08000000; // type:tex pic:scfacekorezou01_Ntex
+g_sc_face_korezou_tex_1 = 0x08000000; // type:tex size:0x800 pic:scfacekorezou01_Ntex

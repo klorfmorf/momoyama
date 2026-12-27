@@ -6,7 +6,7 @@
 
 #define QUIT_MSG        32
 #define AUDIO_STACKSIZE 0x4000
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define AUDIO_DMA_BUF_COUNT 24
 #define AUDIO_DMA_BUF_SIZE  0x1000
 #else

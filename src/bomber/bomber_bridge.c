@@ -16,7 +16,7 @@
 #include "sys/solid_atari.h"
 #include "sys/trig.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_big/bomber_big.h"
+#include "gfx/bomber_big/bomber_big.h"
 
 void bomber_bridge_init(Task *task, ObjSolid *obj)
 {

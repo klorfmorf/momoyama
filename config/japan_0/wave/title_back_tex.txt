@@ -1,0 +1,2 @@
+// Wave 657 (0x291)
+g_title_back_tex_1 = 0x08000000; // type:tex size:0x12E00 pic:C8_titleback01_Ntex

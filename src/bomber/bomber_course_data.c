@@ -4,9 +4,9 @@
 
 #include "bomber/bomber_course_data.h"
 #include "bomber/bomber.h"
-#include "data/gfx/bomber_hill/bomber_hill.h"
-#include "data/gfx/bomber_water/bomber_water.h"
-#include "data/gfx/haikei_hangar/haikei_hangar.h"
+#include "gfx/bomber_hill/bomber_hill.h"
+#include "gfx/bomber_water/bomber_water.h"
+#include "gfx/haikei_hangar/haikei_hangar.h"
 
 // clang-format off
 

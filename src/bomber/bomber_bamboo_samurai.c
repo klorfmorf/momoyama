@@ -19,7 +19,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_enemy/bomber_enemy.h"
+#include "gfx/bomber_enemy/bomber_enemy.h"
 
 int trig_atan2(float y, float x);
 

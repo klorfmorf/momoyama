@@ -1,0 +1,5 @@
+// Wave 602 (0x25A)
+g_water_371_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_water_371_dl_80 = 0x08000080; // type:dl size:0x20 source:model_0.c
+g_water_371_planes_A0 = 0x080000A0; // type:planes size:0x1A4 source:collision_A0.c
+g_water_371_tree_244 = 0x08000244; // type:tree size:0x168 source:collision_A0.c

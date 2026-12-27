@@ -1,0 +1,7 @@
+// Wave 819 (0x333)
+g_metal_kozuchi_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_metal_kozuchi_vtx_200 = 0x08000200; // type:vtx size:0x160 source:model_0.c
+g_metal_kozuchi_dl_360 = 0x08000360; // type:dl size:0x168 source:model_0.c
+g_metal_kozuchi_vtx_4D0 = 0x080004D0; // type:vtx size:0x200 source:model_4D0.c
+g_metal_kozuchi_vtx_6D0 = 0x080006D0; // type:vtx size:0x160 source:model_4D0.c
+g_metal_kozuchi_dl_830 = 0x08000830; // type:dl size:0x168 source:model_4D0.c

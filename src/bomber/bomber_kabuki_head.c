@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_enemy3/bomber_enemy3.h"
+#include "gfx/bomber_enemy3/bomber_enemy3.h"
 
 void bomber_kabuki_head_init(Task *task, ObjSolid *obj)
 {

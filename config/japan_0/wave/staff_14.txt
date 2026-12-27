@@ -1,0 +1,2 @@
+// Wave 1268 (0x4F4)
+g_staff_14_tex_1 = 0x08000000; // type:tex size:0x1BA0 pic:C4_staff14_01_Otex

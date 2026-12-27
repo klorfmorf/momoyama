@@ -1,0 +1,7 @@
+// Wave 594 (0x252)
+g_bridge_asiba_vtx_0 = 0x08000000; // type:vtx size:0x100 source:model_0.c
+g_bridge_asiba_vtx_100 = 0x08000100; // type:vtx size:0x80 source:model_0.c
+g_bridge_asiba_dl_180 = 0x08000180; // type:dl size:0xE8 source:model_0.c
+g_bridge_asiba_planes_270 = 0x08000270; // type:planes size:0x104 source:collision_270.c
+g_bridge_asiba_tree_374 = 0x08000374; // type:tree size:0xDE source:collision_270.c
+g_bridge_asiba_tex_1 = 0x08000460; // type:tex size:0x1000 pic:bridgeasiba01_Ntex

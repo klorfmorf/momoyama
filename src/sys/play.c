@@ -30,7 +30,7 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "title/title.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -122,8 +122,8 @@ void play_pause(void)
 
         case PAUSE_LOAD_OBJ:
             if (g_sys->wait_frames-- == 0) {
-                rom_file_load(FILE_PAUSE_OBJ, pause_obj_VRAM);
-                PRINTF(("ATLAS RAM %08x\n", pause_obj_VRAM));
+                rom_file_load(FILE_PAUSE_OBJ, _pause_objSegmentStart);
+                PRINTF(("ATLAS RAM %08x\n", _pause_objSegmentStart));
                 g_sys->pause_state++;
             }
             break;
@@ -222,8 +222,8 @@ void play_pause(void)
             break;
 
         case PAUSE_RELOAD_OBJ:
-            rom_file_load(FILE_ENEMY_OBJ, enemy_obj_VRAM);
-            PRINTF(("DOUTHYU RAM %08x\n", enemy_obj_VRAM));
+            rom_file_load(FILE_ENEMY_OBJ, _enemy_objSegmentStart);
+            PRINTF(("DOUTHYU RAM %08x\n", _enemy_objSegmentStart));
 
             delay = 0x7FFF;
         wait:
@@ -312,12 +312,12 @@ void play_load_overlays(unsigned short file_0, unsigned short file_1)
     unsigned short i;
 
     if (file_0 != 0) {
-        rom_file_load(file_0, douchu_obj_VRAM);
+        rom_file_load(file_0, _douchu_objSegmentStart);
         PRINTF(("CODE MAX1 %08x \n"));
     }
 
     if (file_1 != 0) {
-        rom_file_load(file_1, enemy_obj_VRAM);
+        rom_file_load(file_1, _enemy_objSegmentStart);
         PRINTF(("CODE MAX2 %08x \n2"));
     }
 

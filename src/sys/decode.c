@@ -200,7 +200,7 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
             }
         }
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
         while (end++ & 0xF) {
             in = decode_next_byte(in);
         }

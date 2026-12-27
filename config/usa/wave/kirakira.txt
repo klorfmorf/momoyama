@@ -1,3 +1,10 @@
 // Wave 1198 (0x4AE)
-g_kirakira_tex_1 = 0x08000200; // type:tex pic:I8_kirakira01_Btex
-g_kirakira_tex_2 = 0x08000A00; // type:tex pic:I8_kirakira02_Btex
+g_kirakira_anim_48_keys = 0x08000000; // type:keys size:0x17 source:anim_48.anim
+g_kirakira_anim_48_joints = 0x08000018; // type:joints size:0x30 source:anim_48.anim
+g_kirakira_anim_48 = 0x08000048; // type:anim size:0xC source:anim_48.anim
+g_kirakira_vtx_60 = 0x08000060; // type:vtx size:0x40 source:model_60.c
+g_kirakira_dl_A0 = 0x080000A0; // type:dl size:0x90 source:model_60.c
+g_kirakira_vtx_130 = 0x08000130; // type:vtx size:0x40 source:model_130.c
+g_kirakira_dl_170 = 0x08000170; // type:dl size:0x90 source:model_130.c
+g_kirakira_tex_1 = 0x08000200; // type:tex size:0x800 pic:I8_kirakira01_Btex
+g_kirakira_tex_2 = 0x08000A00; // type:tex size:0x800 pic:I8_kirakira02_Btex

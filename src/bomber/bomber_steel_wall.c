@@ -17,7 +17,7 @@
 #include "sys/solid_atari.h"
 #include "sys/trig.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_big3/bomber_big3.h"
+#include "gfx/bomber_big3/bomber_big3.h"
 
 void bomber_steel_wall_init(Task *task, ObjSolid *obj)
 {

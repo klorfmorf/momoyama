@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_big3/bomber_big3.h"
+#include "gfx/bomber_big3/bomber_big3.h"
 
 // clang-format off
 

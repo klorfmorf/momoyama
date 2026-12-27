@@ -1,0 +1,2 @@
+// Wave 360 (0x168)
+g_taimatu_uni_tex_1 = 0x09000000; // type:tex size:0x1000 pic:taimatuuni01_Ntex

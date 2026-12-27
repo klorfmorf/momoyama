@@ -1,0 +1,5 @@
+// Wave 687 (0x2AF)
+g_show_atari_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_show_atari_dl_180 = 0x08000180; // type:dl size:0x70 source:model_0.c
+g_show_atari_planes_1F0 = 0x080001F0; // type:planes size:0xC8 source:collision_1F0.c
+g_show_atari_tree_2B8 = 0x080002B8; // type:tree size:0x8A source:collision_1F0.c

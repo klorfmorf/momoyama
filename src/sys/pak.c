@@ -12,9 +12,15 @@
 // clang-format off
 
 // <<<<< data >>>>>
+#if defined(JAPAN_0) || defined(JAPAN_1)
+static unsigned int game_name[4] = {
+    0x7C4F8B79, 0x8053724F, 0x00000000, 0x00000000,
+};
+#else
 static unsigned int game_name[4] = {
     0x26322C2D, 0x221C1A25, 0x0F272227, 0x231A0000,
 };
+#endif
 
 // <<<<< bss >>>>>
 static unsigned char ext_name[8];

@@ -1,0 +1,2 @@
+// Wave 366 (0x16E)
+g_snow_uni_tex_1 = 0x09000000; // type:tex size:0x1000 pic:snowuni01_Ntex

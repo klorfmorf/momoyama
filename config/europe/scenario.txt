@@ -1,0 +1,637 @@
+// Texts and messages of each scenario file. Two of the files consist of two scenarios.
+
+// sc_temp_tlb
+sc_temp_tlb_texts = 0x09000000; // file:sc_temp_tlb type:texts size:0xE4
+scenario_message_791 = 0x090000E4; // file:sc_temp_tlb type:message size:0x1C
+scenario_message_792 = 0x09000100; // file:sc_temp_tlb type:message size:0x1C
+scenario_message_793 = 0x0900011C; // file:sc_temp_tlb type:message size:0x2C
+
+// sc_kai_tlb
+sc_kai_tlb_texts = 0x08000000; // file:sc_kai_tlb type:texts size:0x40
+scenario_message_0 = 0x08000040; // file:sc_kai_tlb type:message size:0x4C
+
+// sc_fuji_tlb
+sc_fuji_tlb_texts = 0x08000000; // file:sc_fuji_tlb type:texts size:0x5C
+scenario_message_5 = 0x0800005C; // file:sc_fuji_tlb type:message size:0x4C
+
+// sc_musashi_tlb
+sc_musashi_tlb_texts = 0x08000000; // file:sc_musashi_tlb type:texts size:0x28
+scenario_message_10 = 0x08000028; // file:sc_musashi_tlb type:message size:0x44
+
+// sc_kazura_tlb
+sc_kazura_tlb_texts = 0x08000000; // file:sc_kazura_tlb type:texts size:0xA0
+scenario_message_15 = 0x080000A0; // file:sc_kazura_tlb type:message size:0x3C
+scenario_message_16 = 0x080000DC; // file:sc_kazura_tlb type:message size:0x44
+
+// sc_iyo2_tlb
+sc_iyo2_tlb_texts = 0x08000000; // file:sc_iyo2_tlb type:texts size:0x504
+scenario_message_20 = 0x08000504; // file:sc_iyo2_tlb type:message size:0x44
+scenario_message_21 = 0x08000548; // file:sc_iyo2_tlb type:message size:0x84
+scenario_message_22 = 0x080005CC; // file:sc_iyo2_tlb type:message size:0xB0
+scenario_message_23 = 0x0800067C; // file:sc_iyo2_tlb type:message size:0x38C
+
+// sc_aki_tlb
+sc_aki_tlb_texts = 0x08000000; // file:sc_aki_tlb type:texts size:0x40
+scenario_message_25 = 0x08000040; // file:sc_aki_tlb type:message size:0x4C
+
+// sc_akiyoshi_tlb
+sc_akiyoshi_tlb_texts = 0x08000000; // file:sc_akiyoshi_tlb type:texts size:0xA0
+scenario_message_30 = 0x080000A0; // file:sc_akiyoshi_tlb type:message size:0x3C
+scenario_message_31 = 0x080000DC; // file:sc_akiyoshi_tlb type:message size:0x44
+
+// sc_inaba_tlb
+sc_inaba_tlb_texts = 0x08000000; // file:sc_inaba_tlb type:texts size:0x40
+scenario_message_35 = 0x08000040; // file:sc_inaba_tlb type:message size:0x4C
+
+// sc_osore_tlb
+sc_osore_tlb_texts = 0x08000000; // file:sc_osore_tlb type:texts size:0x88
+scenario_message_40 = 0x08000088; // file:sc_osore_tlb type:message size:0x3C
+scenario_message_41 = 0x080000C4; // file:sc_osore_tlb type:message size:0x4C
+
+// sc_kaigan_tlb
+sc_kaigan_tlb_texts = 0x08000000; // file:sc_kaigan_tlb type:texts size:0x138
+scenario_message_45 = 0x08000138; // file:sc_kaigan_tlb type:message size:0x4C
+scenario_message_46 = 0x08000184; // file:sc_kaigan_tlb type:message size:0x4C
+
+// sc_kurashiki_tlb
+sc_kurashiki_tlb_texts = 0x08000000; // file:sc_kurashiki_tlb type:texts size:0x10C
+scenario_message_50 = 0x0800010C; // file:sc_kurashiki_tlb type:message size:0x54
+scenario_message_51 = 0x08000160; // file:sc_kurashiki_tlb type:message size:0x4C
+scenario_message_52 = 0x080001AC; // file:sc_kurashiki_tlb type:message size:0x4C
+
+// sc_kyotu_tlb
+sc_kyotu_tlb_texts = 0x08000000; // file:sc_kyotu_tlb type:texts size:0x1A84
+scenario_message_100 = 0x08001A84; // file:sc_kyotu_tlb type:message size:0x190
+scenario_message_101 = 0x08001C14; // file:sc_kyotu_tlb type:message size:0x28
+scenario_message_102 = 0x08001C3C; // file:sc_kyotu_tlb type:message size:0x15C
+scenario_message_103 = 0x08001D98; // file:sc_kyotu_tlb type:message size:0x74
+scenario_message_104 = 0x08001E0C; // file:sc_kyotu_tlb type:message size:0x74
+scenario_message_105 = 0x08001E80; // file:sc_kyotu_tlb type:message size:0xAC
+scenario_message_106 = 0x08001F2C; // file:sc_kyotu_tlb type:message size:0x124
+scenario_message_107 = 0x08002050; // file:sc_kyotu_tlb type:message size:0x28C
+scenario_message_108 = 0x080022DC; // file:sc_kyotu_tlb type:message size:0x26C
+scenario_message_109 = 0x08002548; // file:sc_kyotu_tlb type:message size:0x214
+scenario_message_110 = 0x0800275C; // file:sc_kyotu_tlb type:message size:0x214
+scenario_message_111 = 0x08002970; // file:sc_kyotu_tlb type:message size:0x214
+scenario_message_112 = 0x08002B84; // file:sc_kyotu_tlb type:message size:0xC4
+scenario_message_113 = 0x08002C48; // file:sc_kyotu_tlb type:message size:0x94
+scenario_message_114 = 0x08002CDC; // file:sc_kyotu_tlb type:message size:0xAC
+scenario_message_115 = 0x08002D88; // file:sc_kyotu_tlb type:message size:0xAC
+scenario_message_116 = 0x08002E34; // file:sc_kyotu_tlb type:message size:0xB8
+scenario_message_117 = 0x08002EEC; // file:sc_kyotu_tlb type:message size:0xA4
+scenario_message_118 = 0x08002F90; // file:sc_kyotu_tlb type:message size:0x9C
+scenario_message_119 = 0x0800302C; // file:sc_kyotu_tlb type:message size:0x84
+scenario_message_120 = 0x080030B0; // file:sc_kyotu_tlb type:message size:0xB8
+scenario_message_121 = 0x08003168; // file:sc_kyotu_tlb type:message size:0xA4
+scenario_message_122 = 0x0800320C; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_123 = 0x08003298; // file:sc_kyotu_tlb type:message size:0x84
+scenario_message_124 = 0x0800331C; // file:sc_kyotu_tlb type:message size:0xB8
+scenario_message_125 = 0x080033D4; // file:sc_kyotu_tlb type:message size:0xA4
+scenario_message_126 = 0x08003478; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_127 = 0x08003504; // file:sc_kyotu_tlb type:message size:0x84
+scenario_message_128 = 0x08003588; // file:sc_kyotu_tlb type:message size:0xAC
+scenario_message_129 = 0x08003634; // file:sc_kyotu_tlb type:message size:0xAC
+scenario_message_130 = 0x080036E0; // file:sc_kyotu_tlb type:message size:0x154
+scenario_message_131 = 0x08003834; // file:sc_kyotu_tlb type:message size:0x144
+scenario_message_132 = 0x08003978; // file:sc_kyotu_tlb type:message size:0x15C
+scenario_message_133 = 0x08003AD4; // file:sc_kyotu_tlb type:message size:0x144
+scenario_message_134 = 0x08003C18; // file:sc_kyotu_tlb type:message size:0xF4
+scenario_message_135 = 0x08003D0C; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_136 = 0x08003D98; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_137 = 0x08003E24; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_138 = 0x08003EB0; // file:sc_kyotu_tlb type:message size:0x8C
+scenario_message_139 = 0x08003F3C; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_140 = 0x08003FA0; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_141 = 0x0800401C; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_142 = 0x08004098; // file:sc_kyotu_tlb type:message size:0x84
+scenario_message_143 = 0x0800411C; // file:sc_kyotu_tlb type:message size:0x6C
+scenario_message_144 = 0x08004188; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_145 = 0x08004204; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_146 = 0x08004280; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_147 = 0x080042FC; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_148 = 0x08004378; // file:sc_kyotu_tlb type:message size:0x6C
+scenario_message_149 = 0x080043E4; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_150 = 0x08004448; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_151 = 0x080044AC; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_152 = 0x08004510; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_153 = 0x08004574; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_154 = 0x080045D8; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_155 = 0x0800463C; // file:sc_kyotu_tlb type:message size:0x64
+scenario_message_156 = 0x080046A0; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_157 = 0x0800471C; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_158 = 0x08004798; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_159 = 0x08004814; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_160 = 0x08004890; // file:sc_kyotu_tlb type:message size:0x7C
+scenario_message_161 = 0x0800490C; // file:sc_kyotu_tlb type:message size:0x6C
+
+// sc_agito_tlb
+sc_agito_tlb_texts = 0x08000000; // file:sc_agito_tlb type:texts size:0x4444
+scenario_message_200 = 0x08004444; // file:sc_agito_tlb type:message size:0x2DC
+scenario_message_201 = 0x08004720; // file:sc_agito_tlb type:message size:0x450
+scenario_message_202 = 0x08004B70; // file:sc_agito_tlb type:message size:0x17C
+scenario_message_203 = 0x08004CEC; // file:sc_agito_tlb type:message size:0xA0
+scenario_message_204 = 0x08004D8C; // file:sc_agito_tlb type:message size:0x9C
+scenario_message_205 = 0x08004E28; // file:sc_agito_tlb type:message size:0x4C
+scenario_message_206 = 0x08004E74; // file:sc_agito_tlb type:message size:0x74
+scenario_message_207 = 0x08004EE8; // file:sc_agito_tlb type:message size:0x5EC
+scenario_message_208 = 0x080054D4; // file:sc_agito_tlb type:message size:0x234
+scenario_message_209 = 0x08005708; // file:sc_agito_tlb type:message size:0x194
+scenario_message_210 = 0x0800589C; // file:sc_agito_tlb type:message size:0x66C
+scenario_message_211 = 0x08005F08; // file:sc_agito_tlb type:message size:0x94
+scenario_message_212 = 0x08005F9C; // file:sc_agito_tlb type:message size:0x44
+scenario_message_213 = 0x08005FE0; // file:sc_agito_tlb type:message size:0x44
+scenario_message_214 = 0x08006024; // file:sc_agito_tlb type:message size:0x4C
+scenario_message_215 = 0x08006070; // file:sc_agito_tlb type:message size:0x288
+scenario_message_216 = 0x080062F8; // file:sc_agito_tlb type:message size:0x250
+scenario_message_217 = 0x08006548; // file:sc_agito_tlb type:message size:0x150
+scenario_message_218 = 0x08006698; // file:sc_agito_tlb type:message size:0x90
+scenario_message_219 = 0x08006728; // file:sc_agito_tlb type:message size:0x38C
+scenario_message_220 = 0x08006AB4; // file:sc_agito_tlb type:message size:0x44
+scenario_message_221 = 0x08006AF8; // file:sc_agito_tlb type:message size:0x44
+scenario_message_222 = 0x08006B3C; // file:sc_agito_tlb type:message size:0x3C
+scenario_message_223 = 0x08006B78; // file:sc_agito_tlb type:message size:0x3C
+scenario_message_224 = 0x08006BB4; // file:sc_agito_tlb type:message size:0x24
+scenario_message_225 = 0x08006BD8; // file:sc_agito_tlb type:message size:0x34
+scenario_message_226 = 0x08006C0C; // file:sc_agito_tlb type:message size:0x3C
+
+// sc_ajito2_tlb
+sc_ajito2_tlb_texts = 0x08000000; // file:sc_ajito2_tlb type:texts size:0x2790
+scenario_message_250 = 0x08002790; // file:sc_ajito2_tlb type:message size:0x3C0
+scenario_message_251 = 0x08002B50; // file:sc_ajito2_tlb type:message size:0x154
+scenario_message_252 = 0x08002CA4; // file:sc_ajito2_tlb type:message size:0x23C
+scenario_message_253 = 0x08002EE0; // file:sc_ajito2_tlb type:message size:0x1D4
+scenario_message_254 = 0x080030B4; // file:sc_ajito2_tlb type:message size:0xBC
+scenario_message_255 = 0x08003170; // file:sc_ajito2_tlb type:message size:0x104
+scenario_message_256 = 0x08003274; // file:sc_ajito2_tlb type:message size:0x9C
+scenario_message_257 = 0x08003310; // file:sc_ajito2_tlb type:message size:0x44
+scenario_message_258 = 0x08003354; // file:sc_ajito2_tlb type:message size:0x44
+scenario_message_259 = 0x08003398; // file:sc_ajito2_tlb type:message size:0x3C
+scenario_message_260 = 0x080033D4; // file:sc_ajito2_tlb type:message size:0x31C
+scenario_message_261 = 0x080036F0; // file:sc_ajito2_tlb type:message size:0x634
+scenario_message_262 = 0x08003D24; // file:sc_ajito2_tlb type:message size:0x13C
+scenario_message_263 = 0x08003E60; // file:sc_ajito2_tlb type:message size:0x2D8
+scenario_message_264 = 0x08004138; // file:sc_ajito2_tlb type:message size:0x5C
+scenario_message_265 = 0x08004194; // file:sc_ajito2_tlb type:message size:0x4C
+
+// sc_hagure_tlb
+sc_hagure_tlb_texts = 0x08000000; // file:sc_hagure_tlb type:texts size:0x8258
+scenario_message_270 = 0x08008258; // file:sc_hagure_tlb type:message size:0xC0
+scenario_message_271 = 0x08008318; // file:sc_hagure_tlb type:message size:0x108
+scenario_message_272 = 0x08008420; // file:sc_hagure_tlb type:message size:0x154
+scenario_message_273 = 0x08008574; // file:sc_hagure_tlb type:message size:0xF4
+scenario_message_274 = 0x08008668; // file:sc_hagure_tlb type:message size:0x10C
+scenario_message_275 = 0x08008774; // file:sc_hagure_tlb type:message size:0x7C
+scenario_message_276 = 0x080087F0; // file:sc_hagure_tlb type:message size:0x15C
+scenario_message_277 = 0x0800894C; // file:sc_hagure_tlb type:message size:0xFC
+scenario_message_278 = 0x08008A48; // file:sc_hagure_tlb type:message size:0xBC
+scenario_message_279 = 0x08008B04; // file:sc_hagure_tlb type:message size:0x14C
+scenario_message_280 = 0x08008C50; // file:sc_hagure_tlb type:message size:0x84
+scenario_message_281 = 0x08008CD4; // file:sc_hagure_tlb type:message size:0xBC
+scenario_message_282 = 0x08008D90; // file:sc_hagure_tlb type:message size:0xEC
+scenario_message_283 = 0x08008E7C; // file:sc_hagure_tlb type:message size:0xEC
+scenario_message_284 = 0x08008F68; // file:sc_hagure_tlb type:message size:0x104
+scenario_message_285 = 0x0800906C; // file:sc_hagure_tlb type:message size:0xEC
+scenario_message_286 = 0x08009158; // file:sc_hagure_tlb type:message size:0xDC
+scenario_message_287 = 0x08009234; // file:sc_hagure_tlb type:message size:0x7C
+scenario_message_288 = 0x080092B0; // file:sc_hagure_tlb type:message size:0x114
+scenario_message_289 = 0x080093C4; // file:sc_hagure_tlb type:message size:0x1B8
+scenario_message_290 = 0x0800957C; // file:sc_hagure_tlb type:message size:0x104
+scenario_message_291 = 0x08009680; // file:sc_hagure_tlb type:message size:0xBC
+scenario_message_292 = 0x0800973C; // file:sc_hagure_tlb type:message size:0x144
+scenario_message_293 = 0x08009880; // file:sc_hagure_tlb type:message size:0x14C
+scenario_message_294 = 0x080099CC; // file:sc_hagure_tlb type:message size:0x74
+scenario_message_295 = 0x08009A40; // file:sc_hagure_tlb type:message size:0x14C
+scenario_message_296 = 0x08009B8C; // file:sc_hagure_tlb type:message size:0xE4
+scenario_message_297 = 0x08009C70; // file:sc_hagure_tlb type:message size:0x1D4
+scenario_message_298 = 0x08009E44; // file:sc_hagure_tlb type:message size:0x1A4
+scenario_message_299 = 0x08009FE8; // file:sc_hagure_tlb type:message size:0xC4
+scenario_message_300 = 0x0800A0AC; // file:sc_hagure_tlb type:message size:0xEC
+scenario_message_301 = 0x0800A198; // file:sc_hagure_tlb type:message size:0x1CC
+scenario_message_302 = 0x0800A364; // file:sc_hagure_tlb type:message size:0xBC
+scenario_message_303 = 0x0800A420; // file:sc_hagure_tlb type:message size:0xD4
+scenario_message_304 = 0x0800A4F4; // file:sc_hagure_tlb type:message size:0xDC
+scenario_message_305 = 0x0800A5D0; // file:sc_hagure_tlb type:message size:0xCC
+scenario_message_306 = 0x0800A69C; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_307 = 0x0800A6D0; // file:sc_hagure_tlb type:message size:0x200
+scenario_message_308 = 0x0800A8D0; // file:sc_hagure_tlb type:message size:0x3C
+scenario_message_309 = 0x0800A90C; // file:sc_hagure_tlb type:message size:0x9C
+scenario_message_310 = 0x0800A9A8; // file:sc_hagure_tlb type:message size:0xA4
+scenario_message_311 = 0x0800AA4C; // file:sc_hagure_tlb type:message size:0x8C
+scenario_message_312 = 0x0800AAD8; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_313 = 0x0800AB0C; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_314 = 0x0800AB40; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_315 = 0x0800AB74; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_316 = 0x0800ABA8; // file:sc_hagure_tlb type:message size:0x44
+scenario_message_317 = 0x0800ABEC; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_318 = 0x0800AC20; // file:sc_hagure_tlb type:message size:0x34
+scenario_message_319 = 0x0800AC54; // file:sc_hagure_tlb type:message size:0x8C
+scenario_message_320 = 0x0800ACE0; // file:sc_hagure_tlb type:message size:0x98
+scenario_message_321 = 0x0800AD78; // file:sc_hagure_tlb type:message size:0x38C
+
+// sc_zazen_tlb
+sc_zazen_tlb_texts = 0x08000000; // file:sc_zazen_tlb type:texts size:0x95D0
+scenario_message_330 = 0x080095D0; // file:sc_zazen_tlb type:message size:0x188
+scenario_message_331 = 0x08009758; // file:sc_zazen_tlb type:message size:0x1AC
+scenario_message_332 = 0x08009904; // file:sc_zazen_tlb type:message size:0x35C
+scenario_message_333 = 0x08009C60; // file:sc_zazen_tlb type:message size:0x5C
+scenario_message_334 = 0x08009CBC; // file:sc_zazen_tlb type:message size:0x1A4
+scenario_message_335 = 0x08009E60; // file:sc_zazen_tlb type:message size:0x144
+scenario_message_336 = 0x08009FA4; // file:sc_zazen_tlb type:message size:0x104
+scenario_message_337 = 0x0800A0A8; // file:sc_zazen_tlb type:message size:0x154
+scenario_message_338 = 0x0800A1FC; // file:sc_zazen_tlb type:message size:0x144
+scenario_message_339 = 0x0800A340; // file:sc_zazen_tlb type:message size:0x104
+scenario_message_340 = 0x0800A444; // file:sc_zazen_tlb type:message size:0x1BC
+scenario_message_341 = 0x0800A600; // file:sc_zazen_tlb type:message size:0x14C
+scenario_message_342 = 0x0800A74C; // file:sc_zazen_tlb type:message size:0x1E4
+scenario_message_343 = 0x0800A930; // file:sc_zazen_tlb type:message size:0x638
+scenario_message_344 = 0x0800AF68; // file:sc_zazen_tlb type:message size:0x164
+scenario_message_345 = 0x0800B0CC; // file:sc_zazen_tlb type:message size:0x1E4
+scenario_message_346 = 0x0800B2B0; // file:sc_zazen_tlb type:message size:0x144
+scenario_message_347 = 0x0800B3F4; // file:sc_zazen_tlb type:message size:0x2AC
+scenario_message_348 = 0x0800B6A0; // file:sc_zazen_tlb type:message size:0xBC
+scenario_message_349 = 0x0800B75C; // file:sc_zazen_tlb type:message size:0x3C
+scenario_message_350 = 0x0800B798; // file:sc_zazen_tlb type:message size:0x41C
+scenario_message_351 = 0x0800BBB4; // file:sc_zazen_tlb type:message size:0x474
+scenario_message_352 = 0x0800C028; // file:sc_zazen_tlb type:message size:0xD28
+scenario_message_353 = 0x0800CD50; // file:sc_zazen_tlb type:message size:0x3C
+scenario_message_354 = 0x0800CD8C; // file:sc_zazen_tlb type:message size:0x594
+scenario_message_355 = 0x0800D320; // file:sc_zazen_tlb type:message size:0x358
+scenario_message_356 = 0x0800D678; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_357 = 0x0800D6AC; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_358 = 0x0800D6E0; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_359 = 0x0800D714; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_360 = 0x0800D748; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_361 = 0x0800D77C; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_362 = 0x0800D7B0; // file:sc_zazen_tlb type:message size:0x34
+scenario_message_363 = 0x0800D7E4; // file:sc_zazen_tlb type:message size:0x2C
+scenario_message_364 = 0x0800D810; // file:sc_zazen_tlb type:message size:0x34
+
+// sc_syugyo_tlb
+sc_syugyo_tlb_texts = 0x08000000; // file:sc_syugyo_tlb type:texts size:0x2410
+scenario_message_370 = 0x08002410; // file:sc_syugyo_tlb type:message size:0x1C8
+scenario_message_371 = 0x080025D8; // file:sc_syugyo_tlb type:message size:0x2E4
+scenario_message_372 = 0x080028BC; // file:sc_syugyo_tlb type:message size:0x1BC
+scenario_message_373 = 0x08002A78; // file:sc_syugyo_tlb type:message size:0x5C
+scenario_message_374 = 0x08002AD4; // file:sc_syugyo_tlb type:message size:0x26C
+scenario_message_375 = 0x08002D40; // file:sc_syugyo_tlb type:message size:0x520
+scenario_message_376 = 0x08003260; // file:sc_syugyo_tlb type:message size:0x15C
+scenario_message_377 = 0x080033BC; // file:sc_syugyo_tlb type:message size:0x294
+scenario_message_378 = 0x08003650; // file:sc_syugyo_tlb type:message size:0x194
+scenario_message_379 = 0x080037E4; // file:sc_syugyo_tlb type:message size:0xD0
+
+// sc_omatu_tlb
+sc_omatu_tlb_texts = 0x08000000; // file:sc_omatu_tlb type:texts size:0x2698
+scenario_message_390 = 0x08002698; // file:sc_omatu_tlb type:message size:0x64
+scenario_message_391 = 0x080026FC; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_392 = 0x08002748; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_393 = 0x08002794; // file:sc_omatu_tlb type:message size:0x94
+scenario_message_394 = 0x08002828; // file:sc_omatu_tlb type:message size:0x7C
+scenario_message_395 = 0x080028A4; // file:sc_omatu_tlb type:message size:0x54
+scenario_message_396 = 0x080028F8; // file:sc_omatu_tlb type:message size:0x54
+scenario_message_397 = 0x0800294C; // file:sc_omatu_tlb type:message size:0x6C
+scenario_message_398 = 0x080029B8; // file:sc_omatu_tlb type:message size:0x8C
+scenario_message_399 = 0x08002A44; // file:sc_omatu_tlb type:message size:0xB4
+scenario_message_400 = 0x08002AF8; // file:sc_omatu_tlb type:message size:0x7C
+scenario_message_401 = 0x08002B74; // file:sc_omatu_tlb type:message size:0x6C
+scenario_message_402 = 0x08002BE0; // file:sc_omatu_tlb type:message size:0x3C
+scenario_message_403 = 0x08002C1C; // file:sc_omatu_tlb type:message size:0x34
+scenario_message_404 = 0x08002C50; // file:sc_omatu_tlb type:message size:0x34
+scenario_message_405 = 0x08002C84; // file:sc_omatu_tlb type:message size:0x84
+scenario_message_406 = 0x08002D08; // file:sc_omatu_tlb type:message size:0x44
+scenario_message_407 = 0x08002D4C; // file:sc_omatu_tlb type:message size:0x2C
+scenario_message_408 = 0x08002D78; // file:sc_omatu_tlb type:message size:0x3C
+scenario_message_409 = 0x08002DB4; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_410 = 0x08002E00; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_411 = 0x08002E4C; // file:sc_omatu_tlb type:message size:0x124
+scenario_message_412 = 0x08002F70; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_413 = 0x08002FBC; // file:sc_omatu_tlb type:message size:0x7C
+scenario_message_414 = 0x08003038; // file:sc_omatu_tlb type:message size:0x54
+scenario_message_415 = 0x0800308C; // file:sc_omatu_tlb type:message size:0x4C
+scenario_message_416 = 0x080030D8; // file:sc_omatu_tlb type:message size:0x44
+sc_omatu_tlb_texts_2 = 0x08003120; // file:sc_omatu_tlb type:texts size:0x204
+scenario_message_417 = 0x08003324; // file:sc_omatu_tlb type:message size:0x34
+scenario_message_418 = 0x08003358; // file:sc_omatu_tlb type:message size:0x34
+scenario_message_419 = 0x0800338C; // file:sc_omatu_tlb type:message size:0x2C
+
+// sc_eraya_tlb
+sc_eraya_tlb_texts = 0x08000000; // file:sc_eraya_tlb type:texts size:0x27C4
+scenario_message_430 = 0x080027C4; // file:sc_eraya_tlb type:message size:0x6C
+scenario_message_431 = 0x08002830; // file:sc_eraya_tlb type:message size:0x8C
+scenario_message_432 = 0x080028BC; // file:sc_eraya_tlb type:message size:0x8C
+scenario_message_433 = 0x08002948; // file:sc_eraya_tlb type:message size:0x64
+scenario_message_434 = 0x080029AC; // file:sc_eraya_tlb type:message size:0x94
+scenario_message_435 = 0x08002A40; // file:sc_eraya_tlb type:message size:0x7C
+scenario_message_436 = 0x08002ABC; // file:sc_eraya_tlb type:message size:0xDC
+scenario_message_437 = 0x08002B98; // file:sc_eraya_tlb type:message size:0xDC
+scenario_message_438 = 0x08002C74; // file:sc_eraya_tlb type:message size:0xD4
+scenario_message_439 = 0x08002D48; // file:sc_eraya_tlb type:message size:0x13C
+scenario_message_440 = 0x08002E84; // file:sc_eraya_tlb type:message size:0x4C
+scenario_message_441 = 0x08002ED0; // file:sc_eraya_tlb type:message size:0x9C
+scenario_message_442 = 0x08002F6C; // file:sc_eraya_tlb type:message size:0xA4
+scenario_message_443 = 0x08003010; // file:sc_eraya_tlb type:message size:0xD4
+scenario_message_444 = 0x080030E4; // file:sc_eraya_tlb type:message size:0x74
+scenario_message_445 = 0x08003158; // file:sc_eraya_tlb type:message size:0x2C
+scenario_message_446 = 0x08003184; // file:sc_eraya_tlb type:message size:0x64
+scenario_message_447 = 0x080031E8; // file:sc_eraya_tlb type:message size:0x5C
+scenario_message_448 = 0x08003244; // file:sc_eraya_tlb type:message size:0x84
+scenario_message_449 = 0x080032C8; // file:sc_eraya_tlb type:message size:0x4C
+scenario_message_450 = 0x08003314; // file:sc_eraya_tlb type:message size:0x5C
+scenario_message_451 = 0x08003370; // file:sc_eraya_tlb type:message size:0x5C
+sc_eraya_tlb_texts_2 = 0x080033D0; // file:sc_eraya_tlb type:texts size:0x1CC
+scenario_message_452 = 0x0800359C; // file:sc_eraya_tlb type:message size:0x168
+scenario_message_453 = 0x08003704; // file:sc_eraya_tlb type:message size:0x24
+
+// sc_iga_tlb
+sc_iga_tlb_texts = 0x08000000; // file:sc_iga_tlb type:texts size:0x1784
+scenario_message_460 = 0x08001784; // file:sc_iga_tlb type:message size:0xD8
+scenario_message_461 = 0x0800185C; // file:sc_iga_tlb type:message size:0x160
+scenario_message_462 = 0x080019BC; // file:sc_iga_tlb type:message size:0x64
+scenario_message_463 = 0x08001A20; // file:sc_iga_tlb type:message size:0x2A4
+scenario_message_464 = 0x08001CC4; // file:sc_iga_tlb type:message size:0x14C
+scenario_message_465 = 0x08001E10; // file:sc_iga_tlb type:message size:0xC0
+scenario_message_466 = 0x08001ED0; // file:sc_iga_tlb type:message size:0x54
+scenario_message_467 = 0x08001F24; // file:sc_iga_tlb type:message size:0x168
+scenario_message_468 = 0x0800208C; // file:sc_iga_tlb type:message size:0x104
+scenario_message_469 = 0x08002190; // file:sc_iga_tlb type:message size:0xE0
+scenario_message_470 = 0x08002270; // file:sc_iga_tlb type:message size:0xE0
+scenario_message_471 = 0x08002350; // file:sc_iga_tlb type:message size:0x94
+scenario_message_472 = 0x080023E4; // file:sc_iga_tlb type:message size:0x7C
+scenario_message_473 = 0x08002460; // file:sc_iga_tlb type:message size:0xB4
+scenario_message_474 = 0x08002514; // file:sc_iga_tlb type:message size:0xE0
+scenario_message_475 = 0x080025F4; // file:sc_iga_tlb type:message size:0x7C
+scenario_message_476 = 0x08002670; // file:sc_iga_tlb type:message size:0xAC
+scenario_message_477 = 0x0800271C; // file:sc_iga_tlb type:message size:0x44
+scenario_message_478 = 0x08002760; // file:sc_iga_tlb type:message size:0x48
+scenario_message_479 = 0x080027A8; // file:sc_iga_tlb type:message size:0x4C
+scenario_message_480 = 0x080027F4; // file:sc_iga_tlb type:message size:0x34
+
+// sc_doutyu_tlb
+sc_doutyu_tlb_texts = 0x08000000; // file:sc_doutyu_tlb type:texts size:0x63F8
+scenario_message_490 = 0x080063F8; // file:sc_doutyu_tlb type:message size:0x3E0
+scenario_message_491 = 0x080067D8; // file:sc_doutyu_tlb type:message size:0x268
+scenario_message_492 = 0x08006A40; // file:sc_doutyu_tlb type:message size:0x100
+scenario_message_493 = 0x08006B40; // file:sc_doutyu_tlb type:message size:0xE4
+scenario_message_494 = 0x08006C24; // file:sc_doutyu_tlb type:message size:0x68C
+scenario_message_495 = 0x080072B0; // file:sc_doutyu_tlb type:message size:0x614
+scenario_message_496 = 0x080078C4; // file:sc_doutyu_tlb type:message size:0xB4
+scenario_message_497 = 0x08007978; // file:sc_doutyu_tlb type:message size:0x4C8
+scenario_message_498 = 0x08007E40; // file:sc_doutyu_tlb type:message size:0x984
+scenario_message_499 = 0x080087C4; // file:sc_doutyu_tlb type:message size:0xB4C
+scenario_message_500 = 0x08009310; // file:sc_doutyu_tlb type:message size:0x104
+scenario_message_501 = 0x08009414; // file:sc_doutyu_tlb type:message size:0x2B8
+scenario_message_502 = 0x080096CC; // file:sc_doutyu_tlb type:message size:0xB8
+scenario_message_503 = 0x08009784; // file:sc_doutyu_tlb type:message size:0x54
+scenario_message_504 = 0x080097D8; // file:sc_doutyu_tlb type:message size:0x504
+scenario_message_505 = 0x08009CDC; // file:sc_doutyu_tlb type:message size:0x254
+scenario_message_506 = 0x08009F30; // file:sc_doutyu_tlb type:message size:0xB4
+scenario_message_507 = 0x08009FE4; // file:sc_doutyu_tlb type:message size:0x90
+scenario_message_508 = 0x0800A074; // file:sc_doutyu_tlb type:message size:0x38C
+
+// sc_impact_tlb
+sc_impact_tlb_texts = 0x08000000; // file:sc_impact_tlb type:texts size:0x52C
+scenario_message_530 = 0x0800052C; // file:sc_impact_tlb type:message size:0xCC
+scenario_message_531 = 0x080005F8; // file:sc_impact_tlb type:message size:0x394
+
+// sc_dragon_tlb
+sc_dragon_tlb_texts = 0x08000000; // file:sc_dragon_tlb type:texts size:0x6DC
+scenario_message_535 = 0x080006DC; // file:sc_dragon_tlb type:message size:0x6C0
+
+// sc_sogen_tlb
+sc_sogen_tlb_texts = 0x08000000; // file:sc_sogen_tlb type:texts size:0x27E4
+scenario_message_540 = 0x080027E4; // file:sc_sogen_tlb type:message size:0x44
+scenario_message_541 = 0x08002828; // file:sc_sogen_tlb type:message size:0x34
+scenario_message_542 = 0x0800285C; // file:sc_sogen_tlb type:message size:0x44
+scenario_message_543 = 0x080028A0; // file:sc_sogen_tlb type:message size:0x3C
+scenario_message_544 = 0x080028DC; // file:sc_sogen_tlb type:message size:0x44
+scenario_message_545 = 0x08002920; // file:sc_sogen_tlb type:message size:0x44
+scenario_message_546 = 0x08002964; // file:sc_sogen_tlb type:message size:0x19C
+scenario_message_547 = 0x08002B00; // file:sc_sogen_tlb type:message size:0x44
+scenario_message_548 = 0x08002B44; // file:sc_sogen_tlb type:message size:0x4C
+scenario_message_549 = 0x08002B90; // file:sc_sogen_tlb type:message size:0x660
+scenario_message_550 = 0x080031F0; // file:sc_sogen_tlb type:message size:0x824
+scenario_message_551 = 0x08003A14; // file:sc_sogen_tlb type:message size:0x21C
+scenario_message_552 = 0x08003C30; // file:sc_sogen_tlb type:message size:0x24
+
+// sc_tyamise_tlb
+sc_tyamise_tlb_texts = 0x08000000; // file:sc_tyamise_tlb type:texts size:0x24A8
+scenario_message_560 = 0x080024A8; // file:sc_tyamise_tlb type:message size:0x230
+scenario_message_561 = 0x080026D8; // file:sc_tyamise_tlb type:message size:0x5C
+scenario_message_562 = 0x08002734; // file:sc_tyamise_tlb type:message size:0x44
+scenario_message_563 = 0x08002778; // file:sc_tyamise_tlb type:message size:0x224
+scenario_message_564 = 0x0800299C; // file:sc_tyamise_tlb type:message size:0x54
+scenario_message_565 = 0x080029F0; // file:sc_tyamise_tlb type:message size:0x64
+scenario_message_566 = 0x08002A54; // file:sc_tyamise_tlb type:message size:0x3C
+scenario_message_567 = 0x08002A90; // file:sc_tyamise_tlb type:message size:0x5C
+scenario_message_568 = 0x08002AEC; // file:sc_tyamise_tlb type:message size:0x3C
+scenario_message_569 = 0x08002B28; // file:sc_tyamise_tlb type:message size:0x5C
+scenario_message_570 = 0x08002B84; // file:sc_tyamise_tlb type:message size:0x5C
+scenario_message_571 = 0x08002BE0; // file:sc_tyamise_tlb type:message size:0x34
+scenario_message_572 = 0x08002C14; // file:sc_tyamise_tlb type:message size:0x44
+scenario_message_573 = 0x08002C58; // file:sc_tyamise_tlb type:message size:0x3C
+scenario_message_574 = 0x08002C94; // file:sc_tyamise_tlb type:message size:0x6C
+scenario_message_575 = 0x08002D00; // file:sc_tyamise_tlb type:message size:0x184
+scenario_message_576 = 0x08002E84; // file:sc_tyamise_tlb type:message size:0xF4
+scenario_message_577 = 0x08002F78; // file:sc_tyamise_tlb type:message size:0x10C
+scenario_message_578 = 0x08003084; // file:sc_tyamise_tlb type:message size:0x8C
+
+// sc_mise00_tlb
+sc_mise00_tlb_texts = 0x08000000; // file:sc_mise00_tlb type:texts size:0x1B20
+scenario_message_580 = 0x08001B20; // file:sc_mise00_tlb type:message size:0x660
+scenario_message_581 = 0x08002180; // file:sc_mise00_tlb type:message size:0x9E4
+scenario_message_582 = 0x08002B64; // file:sc_mise00_tlb type:message size:0x890
+scenario_message_583 = 0x080033F4; // file:sc_mise00_tlb type:message size:0x8A8
+scenario_message_584 = 0x08003C9C; // file:sc_mise00_tlb type:message size:0x500
+scenario_message_585 = 0x0800419C; // file:sc_mise00_tlb type:message size:0x98
+scenario_message_586 = 0x08004234; // file:sc_mise00_tlb type:message size:0xE0
+scenario_message_587 = 0x08004314; // file:sc_mise00_tlb type:message size:0x35C
+scenario_message_588 = 0x08004670; // file:sc_mise00_tlb type:message size:0xC4
+scenario_message_589 = 0x08004734; // file:sc_mise00_tlb type:message size:0x1C
+
+// sc_mise01_tlb
+sc_mise01_tlb_texts = 0x08000000; // file:sc_mise01_tlb type:texts size:0x1CEC
+scenario_message_590 = 0x08001CEC; // file:sc_mise01_tlb type:message size:0x658
+scenario_message_591 = 0x08002344; // file:sc_mise01_tlb type:message size:0x9CC
+scenario_message_592 = 0x08002D10; // file:sc_mise01_tlb type:message size:0x8A0
+scenario_message_593 = 0x080035B0; // file:sc_mise01_tlb type:message size:0x8A0
+scenario_message_594 = 0x08003E50; // file:sc_mise01_tlb type:message size:0x508
+scenario_message_595 = 0x08004358; // file:sc_mise01_tlb type:message size:0x88
+scenario_message_596 = 0x080043E0; // file:sc_mise01_tlb type:message size:0xD8
+scenario_message_597 = 0x080044B8; // file:sc_mise01_tlb type:message size:0x33C
+scenario_message_598 = 0x080047F4; // file:sc_mise01_tlb type:message size:0xC4
+
+// sc_mise02_tlb
+sc_mise02_tlb_texts = 0x08000000; // file:sc_mise02_tlb type:texts size:0x286C
+scenario_message_600 = 0x0800286C; // file:sc_mise02_tlb type:message size:0x87C
+scenario_message_601 = 0x080030E8; // file:sc_mise02_tlb type:message size:0x76C
+scenario_message_602 = 0x08003854; // file:sc_mise02_tlb type:message size:0x890
+scenario_message_603 = 0x080040E4; // file:sc_mise02_tlb type:message size:0x8A0
+scenario_message_604 = 0x08004984; // file:sc_mise02_tlb type:message size:0x520
+scenario_message_605 = 0x08004EA4; // file:sc_mise02_tlb type:message size:0x90
+scenario_message_606 = 0x08004F34; // file:sc_mise02_tlb type:message size:0xD8
+scenario_message_607 = 0x0800500C; // file:sc_mise02_tlb type:message size:0x344
+scenario_message_608 = 0x08005350; // file:sc_mise02_tlb type:message size:0xC4
+scenario_message_609 = 0x08005414; // file:sc_mise02_tlb type:message size:0x190
+scenario_message_610 = 0x080055A4; // file:sc_mise02_tlb type:message size:0x84
+scenario_message_611 = 0x08005628; // file:sc_mise02_tlb type:message size:0x64
+scenario_message_612 = 0x0800568C; // file:sc_mise02_tlb type:message size:0x200
+scenario_message_613 = 0x0800588C; // file:sc_mise02_tlb type:message size:0x120
+scenario_message_614 = 0x080059AC; // file:sc_mise02_tlb type:message size:0x3C
+scenario_message_615 = 0x080059E8; // file:sc_mise02_tlb type:message size:0x5C
+
+// sc_mise03_tlb
+sc_mise03_tlb_texts = 0x08000000; // file:sc_mise03_tlb type:texts size:0x1D50
+scenario_message_620 = 0x08001D50; // file:sc_mise03_tlb type:message size:0x910
+scenario_message_621 = 0x08002660; // file:sc_mise03_tlb type:message size:0x914
+scenario_message_622 = 0x08002F74; // file:sc_mise03_tlb type:message size:0x8B0
+scenario_message_623 = 0x08003824; // file:sc_mise03_tlb type:message size:0x8A8
+scenario_message_624 = 0x080040CC; // file:sc_mise03_tlb type:message size:0x510
+scenario_message_625 = 0x080045DC; // file:sc_mise03_tlb type:message size:0x98
+scenario_message_626 = 0x08004674; // file:sc_mise03_tlb type:message size:0xD8
+scenario_message_627 = 0x0800474C; // file:sc_mise03_tlb type:message size:0x344
+scenario_message_628 = 0x08004A90; // file:sc_mise03_tlb type:message size:0xC4
+
+// sc_mise04_tlb
+sc_mise04_tlb_texts = 0x08000000; // file:sc_mise04_tlb type:texts size:0x1C2C
+scenario_message_635 = 0x08001C2C; // file:sc_mise04_tlb type:message size:0x85C
+scenario_message_636 = 0x08002488; // file:sc_mise04_tlb type:message size:0x98C
+scenario_message_637 = 0x08002E14; // file:sc_mise04_tlb type:message size:0x888
+scenario_message_638 = 0x0800369C; // file:sc_mise04_tlb type:message size:0x898
+scenario_message_639 = 0x08003F34; // file:sc_mise04_tlb type:message size:0x500
+scenario_message_640 = 0x08004434; // file:sc_mise04_tlb type:message size:0x88
+scenario_message_641 = 0x080044BC; // file:sc_mise04_tlb type:message size:0xD8
+scenario_message_642 = 0x08004594; // file:sc_mise04_tlb type:message size:0x344
+scenario_message_643 = 0x080048D8; // file:sc_mise04_tlb type:message size:0xC4
+
+// sc_uranai_tlb
+sc_uranai_tlb_texts = 0x08000000; // file:sc_uranai_tlb type:texts size:0x2F98
+scenario_message_648 = 0x08002F98; // file:sc_uranai_tlb type:message size:0xE24
+
+// sc_oping_tlb
+sc_oping_tlb_texts = 0x08000000; // file:sc_oping_tlb type:texts size:0xB2C
+scenario_message_650 = 0x08000B2C; // file:sc_oping_tlb type:message size:0x74
+scenario_message_651 = 0x08000BA0; // file:sc_oping_tlb type:message size:0x74
+scenario_message_652 = 0x08000C14; // file:sc_oping_tlb type:message size:0xA4
+scenario_message_653 = 0x08000CB8; // file:sc_oping_tlb type:message size:0x1AC
+scenario_message_654 = 0x08000E64; // file:sc_oping_tlb type:message size:0x9C
+scenario_message_655 = 0x08000F00; // file:sc_oping_tlb type:message size:0xDC
+scenario_message_656 = 0x08000FDC; // file:sc_oping_tlb type:message size:0x6C
+scenario_message_657 = 0x08001048; // file:sc_oping_tlb type:message size:0xC4
+scenario_message_658 = 0x0800110C; // file:sc_oping_tlb type:message size:0xAC
+scenario_message_659 = 0x080011B8; // file:sc_oping_tlb type:message size:0x74
+scenario_message_660 = 0x0800122C; // file:sc_oping_tlb type:message size:0xC4
+scenario_message_661 = 0x080012F0; // file:sc_oping_tlb type:message size:0xD4
+scenario_message_662 = 0x080013C4; // file:sc_oping_tlb type:message size:0x19C
+
+// sc_bossname_tlb
+sc_bossname_tlb_texts = 0x08000000; // file:sc_bossname_tlb type:texts size:0x318
+scenario_message_665 = 0x08000318; // file:sc_bossname_tlb type:message size:0x94
+scenario_message_666 = 0x080003AC; // file:sc_bossname_tlb type:message size:0x94
+scenario_message_667 = 0x08000440; // file:sc_bossname_tlb type:message size:0x94
+scenario_message_668 = 0x080004D4; // file:sc_bossname_tlb type:message size:0x9C
+scenario_message_669 = 0x08000570; // file:sc_bossname_tlb type:message size:0x94
+scenario_message_670 = 0x08000604; // file:sc_bossname_tlb type:message size:0x94
+scenario_message_671 = 0x08000698; // file:sc_bossname_tlb type:message size:0x94
+
+// sc_kunimei_tlb
+sc_kunimei_tlb_texts = 0x08000000; // file:sc_kunimei_tlb type:texts size:0x11B8
+scenario_message_675 = 0x080011B8; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_676 = 0x080011EC; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_677 = 0x08001218; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_678 = 0x08001244; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_679 = 0x08001270; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_680 = 0x080012A4; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_681 = 0x080012D8; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_682 = 0x08001304; // file:sc_kunimei_tlb type:message size:0x54
+scenario_message_683 = 0x08001358; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_684 = 0x08001384; // file:sc_kunimei_tlb type:message size:0x3C
+scenario_message_685 = 0x080013C0; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_686 = 0x08001404; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_687 = 0x08001438; // file:sc_kunimei_tlb type:message size:0x64
+scenario_message_688 = 0x0800149C; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_689 = 0x080014C8; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_690 = 0x0800150C; // file:sc_kunimei_tlb type:message size:0x24
+scenario_message_691 = 0x08001530; // file:sc_kunimei_tlb type:message size:0x2C
+scenario_message_692 = 0x0800155C; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_693 = 0x08001590; // file:sc_kunimei_tlb type:message size:0x34
+scenario_message_694 = 0x080015C4; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_695 = 0x08001610; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_696 = 0x0800165C; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_697 = 0x080016A0; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_698 = 0x080016E4; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_699 = 0x08001730; // file:sc_kunimei_tlb type:message size:0x54
+scenario_message_700 = 0x08001784; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_701 = 0x080017D0; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_702 = 0x0800181C; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_703 = 0x08001868; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_704 = 0x080018B4; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_705 = 0x08001900; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_706 = 0x0800194C; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_707 = 0x08001990; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_708 = 0x080019D4; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_709 = 0x08001A18; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_710 = 0x08001A5C; // file:sc_kunimei_tlb type:message size:0x54
+scenario_message_711 = 0x08001AB0; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_712 = 0x08001AF4; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_713 = 0x08001B40; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_714 = 0x08001B8C; // file:sc_kunimei_tlb type:message size:0x44
+scenario_message_715 = 0x08001BD0; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_716 = 0x08001C1C; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_717 = 0x08001C68; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_718 = 0x08001CB4; // file:sc_kunimei_tlb type:message size:0x4C
+scenario_message_719 = 0x08001D00; // file:sc_kunimei_tlb type:message size:0xC0
+scenario_message_720 = 0x08001DC0; // file:sc_kunimei_tlb type:message size:0xA8
+scenario_message_721 = 0x08001E68; // file:sc_kunimei_tlb type:message size:0x37C
+
+// sc_kanmon_tlb
+sc_kanmon_tlb_texts = 0x08000000; // file:sc_kanmon_tlb type:texts size:0xD7C
+scenario_message_750 = 0x08000D7C; // file:sc_kanmon_tlb type:message size:0x6C
+scenario_message_751 = 0x08000DE8; // file:sc_kanmon_tlb type:message size:0xB0
+scenario_message_752 = 0x08000E98; // file:sc_kanmon_tlb type:message size:0x188
+scenario_message_753 = 0x08001020; // file:sc_kanmon_tlb type:message size:0x15C
+scenario_message_754 = 0x0800117C; // file:sc_kanmon_tlb type:message size:0x17C
+scenario_message_755 = 0x080012F8; // file:sc_kanmon_tlb type:message size:0x94
+scenario_message_756 = 0x0800138C; // file:sc_kanmon_tlb type:message size:0x1F4
+scenario_message_757 = 0x08001580; // file:sc_kanmon_tlb type:message size:0x44
+
+// sc_eding_tlb
+sc_eding_tlb_texts = 0x08000000; // file:sc_eding_tlb type:texts size:0xD7C
+scenario_message_760 = 0x08000D7C; // file:sc_eding_tlb type:message size:0x164
+scenario_message_761 = 0x08000EE0; // file:sc_eding_tlb type:message size:0x84
+scenario_message_762 = 0x08000F64; // file:sc_eding_tlb type:message size:0x154
+scenario_message_763 = 0x080010B8; // file:sc_eding_tlb type:message size:0xE4
+scenario_message_764 = 0x0800119C; // file:sc_eding_tlb type:message size:0x1D4
+scenario_message_765 = 0x08001370; // file:sc_eding_tlb type:message size:0x84
+scenario_message_766 = 0x080013F4; // file:sc_eding_tlb type:message size:0x7C
+scenario_message_767 = 0x08001470; // file:sc_eding_tlb type:message size:0x1BC
+scenario_message_768 = 0x0800162C; // file:sc_eding_tlb type:message size:0xF4
+scenario_message_769 = 0x08001720; // file:sc_eding_tlb type:message size:0xE4
+scenario_message_770 = 0x08001804; // file:sc_eding_tlb type:message size:0x11C
+scenario_message_771 = 0x08001920; // file:sc_eding_tlb type:message size:0x84
+scenario_message_772 = 0x080019A4; // file:sc_eding_tlb type:message size:0x7C
+
+// sc_mizuki_tlb
+sc_mizuki_tlb_texts = 0x08000000; // file:sc_mizuki_tlb type:texts size:0x364
+scenario_message_775 = 0x08000364; // file:sc_mizuki_tlb type:message size:0x2B4
+
+// sc_kageyama_tlb
+sc_kageyama_tlb_texts = 0x08000000; // file:sc_kageyama_tlb type:texts size:0x3E0
+scenario_message_776 = 0x080003E0; // file:sc_kageyama_tlb type:message size:0x3A4
+
+// sc_danshin_tlb
+sc_danshin_tlb_texts = 0x08000000; // file:sc_danshin_tlb type:texts size:0x2A0
+scenario_message_777 = 0x080002A0; // file:sc_danshin_tlb type:message size:0x2EC
+
+// sc_gojyo_tlb
+sc_gojyo_tlb_texts = 0x08000000; // file:sc_gojyo_tlb type:texts size:0x1CD8
+scenario_message_780 = 0x08001CD8; // file:sc_gojyo_tlb type:message size:0x788
+scenario_message_781 = 0x08002460; // file:sc_gojyo_tlb type:message size:0xBC
+scenario_message_782 = 0x0800251C; // file:sc_gojyo_tlb type:message size:0x96C
+
+// sc_meoto_tlb
+sc_meoto_tlb_texts = 0x08000000; // file:sc_meoto_tlb type:texts size:0x24C
+scenario_message_785 = 0x0800024C; // file:sc_meoto_tlb type:message size:0x2C
+scenario_message_786 = 0x08000278; // file:sc_meoto_tlb type:message size:0x38
+scenario_message_787 = 0x080002B0; // file:sc_meoto_tlb type:message size:0x15C
+scenario_message_788 = 0x0800040C; // file:sc_meoto_tlb type:message size:0x74
+scenario_message_789 = 0x08000480; // file:sc_meoto_tlb type:message size:0x74
+scenario_message_790 = 0x080004F4; // file:sc_meoto_tlb type:message size:0xAC

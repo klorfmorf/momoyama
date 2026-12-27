@@ -1,12 +1,10 @@
 BasedOnStyle: LLVM
 
-# --- Indentation & Line Width ---
 IndentWidth: 4
 ContinuationIndentWidth: 4
 UseTab: Never
 ColumnLimit: 100
 
-# --- Braces & Vertical Structure ---
 BreakBeforeBraces: Linux
 IndentCaseLabels: true
 InsertBraces: false
@@ -17,14 +15,12 @@ KeepEmptyLines:
 MaxEmptyLinesToKeep: 1
 SeparateDefinitionBlocks: Always
 
-# --- Single-Line Collapsing ---
 AllowShortBlocksOnASingleLine: Never
 AllowShortCaseLabelsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
 
-# --- Wrapping & Operators ---
 AlignAfterOpenBracket: true
 AllowAllArgumentsOnNextLine: false
 AllowAllParametersOfDeclarationOnNextLine: false
@@ -34,12 +30,10 @@ BreakBeforeBinaryOperators: NonAssignment
 BreakBeforeTernaryOperators: true
 AlignOperands: AlignAfterOperator
 
-# --- Pointers, Casts & Bitfields ---
 PointerAlignment: Right
 SpaceAfterCStyleCast: false
 BitFieldColonSpacing: Both
 
-# --- Alignment ---
 AlignConsecutiveAssignments: None
 AlignConsecutiveDeclarations: None
 AlignConsecutiveMacros: AcrossEmptyLines
@@ -47,7 +41,6 @@ AlignEscapedNewlines: Left
 AlignTrailingComments: true
 SpacesBeforeTrailingComments: 2
 
-# --- Preprocessor, Strings & Comments ---
 IndentPPDirectives: None
 BreakStringLiterals: false
 ReflowComments: false

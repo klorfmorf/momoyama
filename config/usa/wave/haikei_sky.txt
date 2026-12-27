@@ -1,2 +1,2 @@
 // Wave 1223 (0x4C7)
-g_haikei_sky_tex_1 = 0x08000000; // type:tex pic:C8_haikeisky01_Rtex
+g_haikei_sky_tex_1 = 0x08000000; // type:tex size:0x25A00 pic:C8_haikeisky01_Rtex

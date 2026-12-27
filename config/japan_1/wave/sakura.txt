@@ -1,0 +1,14 @@
+// Wave 617 (0x269)
+g_sakura_anim_164_keys = 0x08000000; // type:keys size:0xD2 source:anim_164.anim
+g_sakura_anim_164_joints = 0x080000D4; // type:joints size:0x90 source:anim_164.anim
+g_sakura_anim_164 = 0x08000164; // type:anim size:0xC source:anim_164.anim
+g_sakura_vtx_170 = 0x08000170; // type:vtx size:0x80 source:model_170.c
+g_sakura_vtx_1F0 = 0x080001F0; // type:vtx size:0x80 source:model_170.c
+g_sakura_vtx_270 = 0x08000270; // type:vtx size:0x80 source:model_170.c
+g_sakura_vtx_2F0 = 0x080002F0; // type:vtx size:0x80 source:model_170.c
+g_sakura_vtx_370 = 0x08000370; // type:vtx size:0x80 source:model_170.c
+g_sakura_dl_3F0 = 0x080003F0; // type:dl size:0xA8 source:model_170.c
+g_sakura_dl_498 = 0x08000498; // type:dl size:0xA8 source:model_170.c
+g_sakura_dl_540 = 0x08000540; // type:dl size:0xA8 source:model_170.c
+g_sakura_dl_5E8 = 0x080005E8; // type:dl size:0xA8 source:model_170.c
+g_sakura_dl_690 = 0x08000690; // type:dl size:0xA8 source:model_170.c

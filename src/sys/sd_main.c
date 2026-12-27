@@ -4,18 +4,16 @@
 
 #include "common.h"
 #include "sd_work.h"
-#include "segments.h"
-#include "sys/audiomgr.h"
 #include "sys/bgm_tbl.h"
-#include "sys/decode.h"
-#include "sys/demo.h"
-#include "sys/main.h"
 #include "sys/sd_sub1.h"
-#include "sys/sys.h"
-#include "data/files/bgm.h"
-#include "data/files/se_tbl.h"
-#include "data/files/sound.h"
-#include "data/files/sound_room.h"
+#include "files/bgm.h"
+#include "files/se_tbl.h"
+#include "files/sound.h"
+#include "files/sound_room.h"
+
+#if defined(JAPAN_0) || defined(JAPAN_1)
+#include "prevent_bss_reordering.h"
+#endif
 
 void SsAllOff(void);
 void SsBgmOff(void);
@@ -33,17 +31,77 @@ void SsVolDownClr(void);
 
 // clang-format off
 
+// <<<<< bss >>>>>
+unsigned char         g_group_bgm_id;
+unsigned char         g_group_bgm_restart;
+unsigned char         g_echo_on[2];
+static unsigned short adjust_code;
+static unsigned short adjust_vol;
+static unsigned short adjust_pan;
+static ALPlayer       pl;
+static ALHeap         heap;
+ALBankFile           *g_sd_banks[SD_BANK_COUNT];
+static unsigned char  heap_buf[HEAP_SIZE];
+static unsigned char  start_delay;
+static unsigned char  req_lock;
+unsigned short        g_sd_tick_count;
+unsigned char         g_voice_id;
+unsigned char         g_bgm_paused;
+signed char           g_sd_volume_step;
+unsigned char         g_sd_volume;
+unsigned char         g_sd_mono;
+unsigned char         g_bgm_fade_speed;
+unsigned char         g_bgm_fade_timer;
+unsigned char         g_bgm_fade_volume;
+unsigned char         g_sd_fade_speed;
+unsigned char         g_sd_fade_timer;
+unsigned char         g_sd_fade_volume;
+unsigned short        g_tempo_add;
+unsigned char         g_tempo_up_timer;
+signed char           g_bgm_volume_step;
+unsigned char         g_bgm_volume;
+unsigned char         g_se_fade_volumes[4];
+unsigned short        g_se_fade_codes[4];
+static SdStartSet     start_set;
+static unsigned char  bgm_id;
+static unsigned char  req_count;
+static unsigned int   reqs[8];
+static unsigned int   code;
+static unsigned short next_bgm_id;
+static unsigned char  load_delay[2];
+static unsigned char *track_addrs[16];
+ALVoice               g_voices[16];
+SdWork                g_sd_works[16];
+SdWork               *g_sd;
+unsigned char        *g_sd_cmd;
+static unsigned char  bgm_buf[BGM_BUFFER_SIZE];
+void                 *g_fx_ref;
+
+// clang-format on
+
+// Included below the bss to prevent their declarations from changing its order
+#include "segments.h"
+#include "sys/audiomgr.h"
+#include "sys/decode.h"
+#include "sys/demo.h"
+#include "sys/main.h"
+#include "sys/sys.h"
+
+// clang-format off
 // <<<<< data >>>>>
 static unsigned int bank_rom_starts[SD_BANK_COUNT] = {
-#include "data/files/sd_main_bank_rom_starts.inc"
+#define SOUND_BANK(name) FILE_ROM_START(sound_##name##_ctl),
+#include "files/sound_banks.h"
 };
 
 static unsigned int bank_rom_ends[SD_BANK_COUNT] = {
-#include "data/files/sd_main_bank_rom_ends.inc"
+#define SOUND_BANK(name) FILE_ROM_END(sound_##name##_ctl),
+#include "files/sound_banks.h"
 };
 
 static unsigned char *wave_rom_starts[SD_BANK_COUNT] = {
-#include "data/files/sd_main_wave_rom_starts.inc"
+#define SOUND_BANK(name) _sound_##name##_tblSegmentRomStart,
+#include "files/sound_banks.h"
 };
 
 static SdData *se_tables[3] = {
@@ -58,38 +116,8 @@ s32 g_fx_params[10] = {
 };
 
 static unsigned int bgm_rom_starts[95] = {
-    FILE_ROM_START(bgm_10), FILE_ROM_START(bgm_11), FILE_ROM_START(bgm_12),
-    FILE_ROM_START(bgm_13), FILE_ROM_START(bgm_14), FILE_ROM_START(bgm_15),
-    FILE_ROM_START(bgm_16), FILE_ROM_START(bgm_17), FILE_ROM_START(bgm_18),
-    FILE_ROM_START(bgm_19), FILE_ROM_START(bgm_1a), FILE_ROM_START(bgm_1b),
-    FILE_ROM_START(bgm_1c), FILE_ROM_START(bgm_1d), FILE_ROM_START(bgm_1e),
-    FILE_ROM_START(bgm_1f), FILE_ROM_START(bgm_20), FILE_ROM_START(bgm_21),
-    FILE_ROM_START(bgm_22), FILE_ROM_START(bgm_23), FILE_ROM_START(bgm_24),
-    FILE_ROM_START(bgm_25), FILE_ROM_START(bgm_26), FILE_ROM_START(bgm_27),
-    FILE_ROM_START(bgm_28), FILE_ROM_START(bgm_29), FILE_ROM_START(bgm_2a),
-    FILE_ROM_START(bgm_2b), FILE_ROM_START(bgm_2c), FILE_ROM_START(bgm_2d),
-    FILE_ROM_START(bgm_2e), FILE_ROM_START(bgm_2f), FILE_ROM_START(bgm_30),
-    FILE_ROM_START(bgm_31), FILE_ROM_START(bgm_32), FILE_ROM_START(bgm_33),
-    FILE_ROM_START(bgm_34), FILE_ROM_START(bgm_35), FILE_ROM_START(bgm_36),
-    FILE_ROM_START(bgm_37), FILE_ROM_START(bgm_38), FILE_ROM_START(bgm_39),
-    FILE_ROM_START(bgm_3a), FILE_ROM_START(bgm_3b), FILE_ROM_START(bgm_3c),
-    FILE_ROM_START(bgm_3d), FILE_ROM_START(bgm_3e), FILE_ROM_START(bgm_3f),
-    FILE_ROM_START(bgm_40), FILE_ROM_START(bgm_41), FILE_ROM_START(bgm_42),
-    FILE_ROM_START(bgm_43), FILE_ROM_START(bgm_44), FILE_ROM_START(bgm_45),
-    FILE_ROM_START(bgm_46), FILE_ROM_START(bgm_47), FILE_ROM_START(bgm_48),
-    FILE_ROM_START(bgm_49), FILE_ROM_START(bgm_4a), FILE_ROM_START(bgm_4b),
-    FILE_ROM_START(bgm_4c), FILE_ROM_START(bgm_4d), FILE_ROM_START(bgm_4e),
-    FILE_ROM_START(bgm_4f), FILE_ROM_START(bgm_50), FILE_ROM_START(bgm_51),
-    FILE_ROM_START(bgm_52), FILE_ROM_START(bgm_53), FILE_ROM_START(bgm_54),
-    FILE_ROM_START(bgm_55), FILE_ROM_START(bgm_56), FILE_ROM_START(bgm_57),
-    FILE_ROM_START(bgm_58), FILE_ROM_START(bgm_59), FILE_ROM_START(bgm_5a),
-    FILE_ROM_START(bgm_5b), FILE_ROM_START(bgm_5c), FILE_ROM_START(bgm_5d),
-    FILE_ROM_START(bgm_5e), FILE_ROM_START(bgm_5f), FILE_ROM_START(bgm_60),
-    FILE_ROM_START(bgm_61), FILE_ROM_START(bgm_62), FILE_ROM_START(bgm_63),
-    FILE_ROM_START(bgm_64), FILE_ROM_START(bgm_65), FILE_ROM_START(bgm_66),
-    FILE_ROM_START(bgm_67), FILE_ROM_START(bgm_68), FILE_ROM_START(bgm_69),
-    FILE_ROM_START(bgm_6a), FILE_ROM_START(bgm_6b), FILE_ROM_START(bgm_6c),
-    FILE_ROM_START(bgm_6d), FILE_ROM_START(bgm_6e),
+#define BGM(name) FILE_ROM_START(name),
+#include "bgm_files.h"
 };
 
 static unsigned int bgm_rom_ends[95] = {
@@ -147,52 +175,6 @@ static void (*cmds[14])(void) = {
 static unsigned char fade_speeds[4] = {
     1, 2, 8, 8,
 };
-
-// <<<<< bss >>>>>
-unsigned char         g_group_bgm_id;
-unsigned char         g_group_bgm_restart;
-unsigned char         g_echo_on[2];
-static unsigned short adjust_code;
-static unsigned short adjust_vol;
-static unsigned short adjust_pan;
-static ALPlayer       pl;
-static ALHeap         heap;
-ALBankFile           *g_sd_banks[SD_BANK_COUNT];
-static unsigned char  heap_buf[HEAP_SIZE];
-static unsigned char  start_delay;
-static unsigned char  req_lock;
-unsigned short        g_sd_tick_count;
-unsigned char         g_voice_id;
-unsigned char         g_bgm_paused;
-signed char           g_sd_volume_step;
-unsigned char         g_sd_volume;
-unsigned char         g_sd_mono;
-unsigned char         g_bgm_fade_speed;
-unsigned char         g_bgm_fade_timer;
-unsigned char         g_bgm_fade_volume;
-unsigned char         g_sd_fade_speed;
-unsigned char         g_sd_fade_timer;
-unsigned char         g_sd_fade_volume[2];
-unsigned short        g_tempo_add;
-unsigned char         g_tempo_up_timer;
-signed char           g_bgm_volume_step;
-unsigned char         g_bgm_volume[4];
-unsigned char         g_se_fade_volumes[8];
-unsigned short        g_se_fade_codes[4];
-static SdStartSet     start_set;
-static unsigned char  bgm_id;
-static unsigned char  req_count;
-static unsigned int   reqs[8];
-static unsigned int   code;
-static unsigned short next_bgm_id;
-static unsigned char  load_delay[2];
-static unsigned char *track_addrs[16];
-ALVoice               g_voices[16];
-SdWork                g_sd_works[16];
-SdWork               *g_sd;
-unsigned char        *g_sd_cmd;
-static unsigned char  bgm_buf[BGM_BUFFER_SIZE];
-void                 *g_fx_refs[4];
 
 // clang-format on
 
@@ -315,7 +297,7 @@ void sd_main_init_voices(void)
     }
 
     SsAllOff();
-    g_fx_refs[0] = alSynGetFXRef(&alGlobals->drvr, 0, 0);
+    g_fx_ref = alSynGetFXRef(&alGlobals->drvr, 0, 0);
 }
 
 void SdSet(unsigned short id)
@@ -433,14 +415,14 @@ void SdParamChangeSet(void)
 
 void SoundSet(void)
 {
-    unsigned int *cmd;
+    int i;
     unsigned short id;
     int run;
 
-    cmd = reqs;
+    i = 0;
 
     while (req_count != 0) {
-        code = *cmd++;
+        code = reqs[i++];
         id = code & 0xFFFF;
         req_count--;
         run = 1;
@@ -593,8 +575,6 @@ unsigned char SsChFind(unsigned char kind)
     unsigned char best;
     unsigned char min;
 
-    best = 14;
-
     if (kind == 1) {
         best = 10;
         min = g_sd_works[best].priority;
@@ -606,6 +586,7 @@ unsigned char SsChFind(unsigned char kind)
             }
         }
     } else {
+        best = 14;
         min = 0xFF;
 
         for (i = 14; i >= 10; i -= 2) {
@@ -632,7 +613,7 @@ void sd_main_start_bgm(void)
 
     id = code & 0x7FFF;
     if ((group = g_bgm_tbl_entries[id - 0x10].group) == 0 || group != bgm_group) {
-        if (g_sd_fade_volume[0] != 0) {
+        if (g_sd_fade_volume != 0) {
             SsAllOff();
         } else {
             SsBgmOff();
@@ -830,7 +811,7 @@ void SsAllOff(void)
     int i;
     int j;
 
-    g_sd_fade_volume[0] = 0;
+    g_sd_fade_volume = 0;
 
     for (i = 0; i < 16; i++) {
         g_sd_works[i].code = 0x10;
@@ -860,7 +841,7 @@ void SsBgmOff(void)
     next_bgm_id = 0;
     load_delay[0] = 0;
     g_bgm_fade_volume = g_tempo_up_timer = g_tempo_add = 0;
-    g_bgm_volume_step = g_bgm_volume[0] = 0;
+    g_bgm_volume_step = g_bgm_volume = 0;
 
     for (i = 0; i < 16; i++) {
         id = g_sd_works[i].code & 0x7FFF;
@@ -944,8 +925,8 @@ void SsFadeOut(void)
         return;
     }
 
-    if (g_sd_fade_volume[0] == 0) {
-        g_sd_fade_volume[0] = 0xFF;
+    if (g_sd_fade_volume == 0) {
+        g_sd_fade_volume = 0xFF;
     }
 
     g_sd_fade_timer = g_sd_fade_speed = fade_speeds[code - SD_FADE_OUT_FAST];
@@ -965,14 +946,14 @@ void SsTempoUpClr(void)
 
 void SsVolDownSet(void)
 {
-    if (g_bgm_volume[0] == 0) {
+    if (g_bgm_volume == 0) {
         g_bgm_volume_step = -1;
     }
 }
 
 void SsVolDownClr(void)
 {
-    if (g_bgm_volume[0] != 0) {
+    if (g_bgm_volume != 0) {
         g_bgm_volume_step = 1;
     }
 }

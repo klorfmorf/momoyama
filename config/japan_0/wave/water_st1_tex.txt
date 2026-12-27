@@ -1,0 +1,2 @@
+// Wave 356 (0x164)
+g_water_st1_tex_1 = 0x09000000; // type:tex size:0x1000 pic:waterst1_01_Ntex

@@ -1,2 +1,2 @@
 // Wave 802 (0x322)
-g_minimap_308_tex_1 = 0x08000000; // type:tex pic:C4_minimap308_01_Ntex
+g_minimap_308_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap308_01_Ntex

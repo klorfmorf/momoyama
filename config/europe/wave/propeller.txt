@@ -1,0 +1,10 @@
+// Wave 708 (0x2C4)
+g_propeller_vtx_0 = 0x08000000; // type:vtx size:0x1C0 source:model_0.c
+g_propeller_lights_1C0 = 0x080001C0; // type:lights size:0x18 source:model_0.c
+g_propeller_dl_1D8 = 0x080001D8; // type:dl size:0x108 source:model_0.c
+g_propeller_vtx_2E0 = 0x080002E0; // type:vtx size:0xF0 source:model_2E0.c
+g_propeller_lights_3D0 = 0x080003D0; // type:lights size:0x18 source:model_2E0.c
+g_propeller_dl_3E8 = 0x080003E8; // type:dl size:0x108 source:model_2E0.c
+g_propeller_planes_4F0 = 0x080004F0; // type:planes size:0x1CC source:collision_4F0.c
+g_propeller_tree_6BC = 0x080006BC; // type:tree size:0x1F8 source:collision_4F0.c
+g_propeller_tex_1 = 0x080008C0; // type:tex size:0x820 pic:C4_propeller01_Ntex

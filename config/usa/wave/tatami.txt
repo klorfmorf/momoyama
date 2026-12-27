@@ -1,0 +1,10 @@
+// Wave 416 (0x1A0)
+g_tatami_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_tatami_lights_180 = 0x08000180; // type:lights size:0x18 source:model_0.c
+g_tatami_dl_198 = 0x08000198; // type:dl size:0xD8 source:model_0.c
+g_tatami_vtx_270 = 0x08000270; // type:vtx size:0x180 source:model_270.c
+g_tatami_lights_3F0 = 0x080003F0; // type:lights size:0x18 source:model_270.c
+g_tatami_dl_408 = 0x08000408; // type:dl size:0xD8 source:model_270.c
+g_tatami_vtx_4E0 = 0x080004E0; // type:vtx size:0x180 source:model_4E0.c
+g_tatami_lights_660 = 0x08000660; // type:lights size:0x18 source:model_4E0.c
+g_tatami_dl_678 = 0x08000678; // type:dl size:0xD8 source:model_4E0.c

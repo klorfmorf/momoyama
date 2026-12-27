@@ -1,0 +1,2 @@
+// Wave 787 (0x313)
+g_minimap_381_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap381_01_Ntex

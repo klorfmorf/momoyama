@@ -8,7 +8,7 @@
 
 #define OPTION_BUTTON_REPEAT(frames) ((frames) == 1 || ((frames) > 10 && (frames) % 4 == 0))
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define OPTION_SOUND_TEST_HIDDEN 0xFFFF
 #else
 #define OPTION_SOUND_TEST_HIDDEN 0xFF

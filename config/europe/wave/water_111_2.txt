@@ -1,0 +1,5 @@
+// Wave 613 (0x265)
+g_water_111_2_vtx_0 = 0x08000000; // type:vtx size:0xA0 source:model_0.c
+g_water_111_2_dl_A0 = 0x080000A0; // type:dl size:0x38 source:model_0.c
+g_water_111_2_planes_E0 = 0x080000E0; // type:planes size:0x3C0 source:collision_E0.c
+g_water_111_2_tree_4A0 = 0x080004A0; // type:tree size:0x2E2 source:collision_E0.c

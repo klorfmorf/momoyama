@@ -16,7 +16,7 @@ typedef struct DemoPlWork {
 
 #define DEMO_PL_WORK(task) ((DemoPlWork *)(task)->work.words)
 
-typedef struct DemoActorWork {
+typedef struct DemoCharaWork {
     /* 0x00 */ unsigned char unk_00[4];
     /* 0x04 */ int turn_frames;
     /* 0x08 */ int spin;
@@ -29,7 +29,7 @@ typedef struct DemoActorWork {
     /* 0x24 */ float turn_step;
     /* 0x28 */ float angle;
     /* 0x2C */ int turn_left;
-} DemoActorWork;  // size = 0x30
+} DemoCharaWork;  // size = 0x30
 
 typedef struct DemoObjectWork {
     /* 0x00 */ unsigned char unk_00[4];

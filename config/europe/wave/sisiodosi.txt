@@ -1,0 +1,9 @@
+// Wave 592 (0x250)
+g_sisiodosi_anim_1C_keys = 0x08000000; // type:keys size:0x1 source:anim_1C.anim
+g_sisiodosi_anim_1C_joints = 0x08000004; // type:joints size:0x18 source:anim_1C.anim
+g_sisiodosi_anim_1C = 0x0800001C; // type:anim size:0xC source:anim_1C.anim
+g_sisiodosi_vtx_30 = 0x08000030; // type:vtx size:0xA0 source:model_30.c
+g_sisiodosi_vtx_D0 = 0x080000D0; // type:vtx size:0x180 source:model_30.c
+g_sisiodosi_lights_250 = 0x08000250; // type:lights size:0x18 source:model_30.c
+g_sisiodosi_dl_268 = 0x08000268; // type:dl size:0xF0 source:model_30.c
+g_sisiodosi_tex_1 = 0x08000360; // type:tex size:0x1000 pic:sisiodosi01_Ntex

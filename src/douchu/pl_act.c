@@ -22,6 +22,7 @@
 #include "douchu/pl_yae_data.h"
 #include "enemy/ene_spawn.h"
 #include "enemy/ene_talk.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/math.h"
@@ -33,7 +34,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -287,9 +288,9 @@ static Gfx shadow_dl_0[8] = { 0 };
 static Gfx shadow_dl_1[8] = { 0 };
 
 static PlFaceFrame unused_face_frames[] = {
-    { TEX_GOEMON_FACE12_GTEX, 1 },
+    { TEX_goemon_face12_Gtex, 1 },
     { 0, 0 },
-    { TEX_GOEMON_FACE15_GTEX, 1 },
+    { TEX_goemon_face15_Gtex, 1 },
     { 0, 0 },
     { 0, 0 },
 };
@@ -404,7 +405,7 @@ int pl_act_dmg_hazard(Task *task)
         && !pl_interact_is_in_hurt_state(task) &&
 #ifdef JAPAN_0
         !pl_interact_is_ebi_magic_on(task) &&
-#else
+#elif !defined(JAPAN_1)
         task->Pstate != PL_STATE_MINI_EBISU_START && task->Pstate != PL_STATE_MINI_EBISU_END &&
 #endif
         (!task->Pinvincible_frames || (task->hit_flags & HIT_FLAG_HITTABLE))) {
@@ -589,7 +590,7 @@ int pl_act_dmg_react(Task *task)
                         hit->Eflags_0c |= ENE_STATE_TALKING;
                         ene_talk_stop_enemies();
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
                         pl_interact_clear_pad(task);
 #endif
 
@@ -1145,7 +1146,7 @@ Task *pl_act_find_aim_target(Task *task, Task *list, unsigned short kind, unsign
         if (range < dx || range < dy || range < dz) {
             continue;
         }
-        if (kind == ACTOR_MANJI_BLOCK && dx * dx + dz * dz <= SQ(5 * ROOT3 + 11.5)) {
+        if (kind == OBJECT_manji_block && dx * dx + dz * dz <= SQ(5 * ROOT3 + 11.5)) {
             continue;
         }
 
@@ -1491,7 +1492,7 @@ int WATER_CK(Task *task)
         && task->Pstate != PL_STATE_FAINT_SWIMMING_START && task->Pstate != PL_STATE_FAINT_SWIMMING
         && task->Pstate != PL_STATE_CHANGE_CHR && task->Pstate != PL_STATE_MINI_EBISU_START
         && task->Pstate != PL_STATE_MINI_EBISU_END &&
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
         task->Pstate != PL_STATE_SUDDEN_IMPACT_START && task->Pstate != PL_STATE_SUDDEN_IMPACT_END
         &&
 #endif
@@ -1526,7 +1527,7 @@ int WATER_CK(Task *task)
 
 int pl_act_charge_wpn(Task *task)
 {
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     if (g_stats.health <= 0) {
         task->Pcontrol->charge_frames = 0;
         return 0;
@@ -1543,7 +1544,7 @@ int pl_act_charge_wpn(Task *task)
         return 0;
     }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     if (pl_interact_is_ebi_magic_on(task)) {
 #else
     if (pl_interact_is_ebi_magic_on(task) || pl_interact_is_in_ladder_state(task)) {

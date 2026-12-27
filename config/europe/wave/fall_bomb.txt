@@ -1,0 +1,5 @@
+// Wave 478 (0x1DE)
+g_fall_bomb_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_fall_bomb_vtx_40 = 0x08000040; // type:vtx size:0x140 source:model_0.c
+g_fall_bomb_lights_180 = 0x08000180; // type:lights size:0x18 source:model_0.c
+g_fall_bomb_dl_198 = 0x08000198; // type:dl size:0xE8 source:model_0.c

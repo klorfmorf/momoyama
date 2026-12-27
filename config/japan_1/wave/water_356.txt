@@ -1,0 +1,5 @@
+// Wave 538 (0x21A)
+g_water_356_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_356_dl_40 = 0x08000040; // type:dl size:0x18 source:model_0.c
+g_water_356_planes_60 = 0x08000060; // type:planes size:0x12C source:collision_60.c
+g_water_356_tree_18C = 0x0800018C; // type:tree size:0x10E source:collision_60.c

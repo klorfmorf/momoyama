@@ -1,4 +1,4 @@
-# What the build downloads. The host picks the platform, where a tool has them.
+# Tools that are downloaded by configure.py. Tools with platform-specific archives use the one for the host.
 
 [ido]
 version = "v1.2"
@@ -27,7 +27,7 @@ strip = 1
 url = "https://github.com/n64decomp/sdk-tools/archive/72bf503d2b00d322cb04d58ecdac70af93189bca.tar.gz"
 sha256 = "3997939ad04d2a5a975d21628c02b169c3d8cc2c50dac99e067ef9baa5b196a2"
 
-# Not for the build: uv run ninja asm-differ
+# Not required for building. Download it with: uv run ninja asm-differ
 [asm-differ]
 version = "4eb23bc"
 exe = "diff.py"

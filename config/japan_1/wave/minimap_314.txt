@@ -1,0 +1,2 @@
+// Wave 730 (0x2DA)
+g_minimap_314_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap314_01_Ntex

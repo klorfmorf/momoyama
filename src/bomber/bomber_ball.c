@@ -12,8 +12,8 @@
 #include "bomber/bomber_util.h"
 #include "sys/anime.h"
 #include "sys/tsk.h"
-#include "data/files/enums.h"
-#include "data/gfx/marble/marble.h"
+#include "files/enums.h"
+#include "gfx/marble/marble.h"
 
 // clang-format off
 

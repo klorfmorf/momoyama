@@ -1,0 +1,5 @@
+// Wave 697 (0x2B9)
+g_sc_face_player_tex_1 = 0x08000000; // type:tex size:0x800 pic:scfaceplayer01_Ntex
+g_sc_face_player_tex_2 = 0x08000800; // type:tex size:0x800 pic:scfaceplayer02_Ntex
+g_sc_face_player_tex_3 = 0x08001000; // type:tex size:0x800 pic:scfaceplayer03_Ntex
+g_sc_face_player_tex_4 = 0x08001800; // type:tex size:0x800 pic:scfaceplayer04_Ntex

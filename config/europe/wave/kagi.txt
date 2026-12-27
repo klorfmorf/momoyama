@@ -1,0 +1,13 @@
+// Wave 419 (0x1A3)
+g_kagi_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_kagi_vtx_200 = 0x08000200; // type:vtx size:0xC0 source:model_0.c
+g_kagi_lights_2C0 = 0x080002C0; // type:lights size:0x18 source:model_0.c
+g_kagi_dl_2D8 = 0x080002D8; // type:dl size:0x158 source:model_0.c
+g_kagi_vtx_430 = 0x08000430; // type:vtx size:0x200 source:model_430.c
+g_kagi_vtx_630 = 0x08000630; // type:vtx size:0xC0 source:model_430.c
+g_kagi_lights_6F0 = 0x080006F0; // type:lights size:0x18 source:model_430.c
+g_kagi_dl_708 = 0x08000708; // type:dl size:0x158 source:model_430.c
+g_kagi_vtx_860 = 0x08000860; // type:vtx size:0x200 source:model_860.c
+g_kagi_vtx_A60 = 0x08000A60; // type:vtx size:0x200 source:model_860.c
+g_kagi_vtx_C60 = 0x08000C60; // type:vtx size:0xE0 source:model_860.c
+g_kagi_dl_D40 = 0x08000D40; // type:dl size:0x140 source:model_860.c

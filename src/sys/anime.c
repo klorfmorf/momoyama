@@ -11,13 +11,13 @@
 #include "sys/obj_alloc.h"
 #include "sys/sys.h"
 #include "sys/trig.h"
-#include "data/files/enums.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/op_ebisumaru/op_ebisumaru.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/yae/yae.h"
+#include "files/enums.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/op_ebisumaru/op_ebisumaru.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/yae/yae.h"
 
 // clang-format off
 
@@ -1069,7 +1069,7 @@ void anime_draw_model(unsigned int dlist)
         if ((unsigned int)cur_solid->init_glist & ANIME_GLIST_LOOKAT) {
             gSPLookAtX(g_glistp++, lookat_pool - 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             gSPLookAtY(g_glistp++, (char *)lookat_pool + 0xF);
 #else
             gSPLookAtY(g_glistp++, (char *)lookat_pool - 0x10);

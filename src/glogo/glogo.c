@@ -13,8 +13,8 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/glogo/glogo.h"
+#include "files/enums.h"
+#include "gfx/glogo/glogo.h"
 
 // clang-format off
 

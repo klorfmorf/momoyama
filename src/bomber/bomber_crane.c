@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_prop3/bomber_prop3.h"
+#include "gfx/bomber_prop3/bomber_prop3.h"
 
 void bomber_crane_init(Task *task, ObjSolid *obj)
 {

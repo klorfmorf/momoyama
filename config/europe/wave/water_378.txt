@@ -1,0 +1,5 @@
+// Wave 614 (0x266)
+g_water_378_vtx_0 = 0x08000000; // type:vtx size:0xA0 source:model_0.c
+g_water_378_dl_A0 = 0x080000A0; // type:dl size:0x30 source:model_0.c
+g_water_378_planes_D0 = 0x080000D0; // type:planes size:0x320 source:collision_D0.c
+g_water_378_tree_3F0 = 0x080003F0; // type:tree size:0x38A source:collision_D0.c

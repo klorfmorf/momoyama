@@ -129,7 +129,7 @@ unsigned short vram_is_inside_task(float x, float y, float z, Task *task)
 
     solid_atari_rotate_inverse(model->rx & ANGLE_MASK, model->ry & ANGLE_MASK,
                                model->rz & ANGLE_MASK, &x, &y, &z);
-    return vram_is_inside_model(x, y, z, scale, planes, obj);
+    return vram_is_inside_model(x, y, z, scale, planes, (ColNode *)obj);
 }
 
 void vram_cast_model(float x, float y, float z, float move_x, float move_y, float move_z,
@@ -1044,179 +1044,138 @@ unsigned short vram_is_inside(float x, float y, float z)
     return vram_is_inside_stage(x, y, z);
 }
 
-unsigned short vram_is_inside_model(float origin_x, float origin_y, float origin_z, float scale,
-                                    void *mesh_planes, void *mesh_nodes)
+unsigned short vram_is_inside_model(float x, float y, float z, float scale, ColPlane *mesh_planes,
+                                    ColNode *mesh_nodes)
 {
-    int list_end = COL_LIST_END;
-
-    unsigned char *nodes;
-    unsigned short node;
-    long next_tree;
-
     ColPlane *planes;
-    int plane;
-
-    float normal_x;
-    float normal_y;
-    float normal_z;
-    float distance;
-    float dot_product;
-    float signed_dist;
-
-    short back;
-    short front;
+    ColNode *nodes;
+    unsigned short node;
+    unsigned short next;
+    short child;
+    unsigned short index;
+    float nx;
+    float ny;
+    float nz;
+    float d;
+    float dist;
 
     node = 0;
 
-    planes = (ColPlane *)mesh_planes;
-    nodes = (unsigned char *)mesh_nodes;
+    planes = mesh_planes;
+    nodes = mesh_nodes;
 
     while (1) {
-        next_tree = ((unsigned short *)((unsigned char *)nodes + (node * 6)))[0];
+        next = COL_NODE_INDEX(nodes[node]);
 
-        while (
-            (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_x * scale)
-                < origin_x
-            || origin_x < (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_x
-                           * scale)
-            || (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_z * scale)
-                   < origin_z
-            || origin_z < (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_z
-                           * scale)
-            || (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_y * scale)
-                   < origin_y
-            || origin_y < (((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_y
-                           * scale)) {
-            if (next_tree == list_end) {
+        while (nodes[node + 1].x * scale < x || x < nodes[node + 2].x * scale
+               || nodes[node + 1].z * scale < z || z < nodes[node + 2].z * scale
+               || nodes[node + 1].y * scale < y || y < nodes[node + 2].y * scale) {
+            if (next == COL_LIST_END) {
                 return 0;
             }
 
-            node = next_tree;
-            next_tree = ((unsigned short *)((unsigned char *)nodes + (next_tree * 6)))[0];
+            node = next;
+            next = COL_NODE_INDEX(nodes[node]);
         }
 
         node += 3;
 
         while (1) {
-            plane = ((unsigned short *)((unsigned char *)nodes + (node * 6)))[0];
+            index = COL_NODE_INDEX(nodes[node]);
+            nx = planes[index].normal.x;
+            ny = planes[index].normal.y;
+            nz = planes[index].normal.z;
+            d = planes[index].distance * scale;
 
-            normal_x = planes[plane].normal.x;
-            normal_y = planes[plane].normal.y;
-            normal_z = planes[plane].normal.z;
-            distance = planes[plane].distance * scale;
-
-            dot_product = (origin_x * normal_x) + (origin_y * normal_y) + (origin_z * normal_z);
-            signed_dist = dot_product + distance;
-
-            if (signed_dist < 0.0) {
-                back = ((short *)((unsigned char *)nodes + (node * 6)))[1];
-
-                if (back == 0) {
+            dist = x * nx + y * ny + z * nz + d;
+            if (dist < 0.0) {
+                child = COL_NODE_BACK(nodes[node]);
+                if (child == 0) {
                     return COL_HIT;
                 } else {
-                    node = back;
+                    node = child;
                 }
             } else {
-                front = ((short *)((unsigned char *)nodes + (node * 6)))[2];
-
-                if (front == 0) {
-                    if (next_tree == list_end) {
+                child = COL_NODE_FRONT(nodes[node]);
+                if (child == 0) {
+                    if (next == COL_LIST_END) {
                         return 0;
                     }
 
-                    node = next_tree;
+                    node = next;
                     break;
                 } else {
-                    node = front;
+                    node = child;
                 }
             }
         }
     }
 }
 
-unsigned short vram_is_inside_stage(float origin_x, float origin_y, float origin_z)
+unsigned short vram_is_inside_stage(float x, float y, float z)
 {
-    int list_end = COL_LIST_END;
-
-    unsigned char *nodes;
-    unsigned short node;
-    long next_tree;
-
     ColPlane *planes;
-    int plane;
-
-    float normal_x;
-    float normal_y;
-    float normal_z;
-    float distance;
-    float dot_product;
-    float signed_dist;
-
-    short back;
-    short front;
+    ColNode *nodes;
+    unsigned short node;
+    unsigned short next;
+    short child;
+    unsigned short index;
+    float nx;
+    float ny;
+    float nz;
+    float d;
+    float dist;
 
     node = 0;
 
-    if (g_vram_planes == 0) {
+    if (g_vram_planes == NULL) {
         return 0;
     }
 
-    planes = (ColPlane *)g_vram_planes;
-    nodes = (unsigned char *)g_vram_nodes;
+    planes = g_vram_planes;
+    nodes = g_vram_nodes;
 
     while (1) {
-        next_tree = ((unsigned short *)((unsigned char *)nodes + (node * 6)))[0];
+        next = COL_NODE_INDEX(nodes[node]);
 
-        while (
-            ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_x < origin_x
-            || origin_x < ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_x
-            || ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_y < origin_y
-            || (origin_y + 10.0f)
-                   < ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_y
-            || ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_max_z < origin_z
-            || origin_z
-                   < ((ColTree *)((unsigned char *)nodes + node * sizeof(ColNode)))->box_min_z) {
-            if (next_tree == list_end) {
+        while (nodes[node + 1].x < x || x < nodes[node + 2].x || nodes[node + 1].y < y
+               || y + 10.0f < nodes[node + 2].y || nodes[node + 1].z < z || z < nodes[node + 2].z) {
+            if (next == COL_LIST_END) {
                 return 0;
             }
 
-            node = next_tree;
-            next_tree = ((unsigned short *)((unsigned char *)nodes + (next_tree * 6)))[0];
+            node = next;
+            next = COL_NODE_INDEX(nodes[node]);
         }
 
         node += 3;
 
         while (1) {
-            plane = ((unsigned short *)((unsigned char *)nodes + (node * 6)))[0];
+            index = COL_NODE_INDEX(nodes[node]);
+            nx = planes[index].normal.x;
+            ny = planes[index].normal.y;
+            nz = planes[index].normal.z;
+            d = planes[index].distance;
 
-            normal_x = planes[plane].normal.x;
-            normal_y = planes[plane].normal.y;
-            normal_z = planes[plane].normal.z;
-            distance = planes[plane].distance;
-
-            dot_product = (origin_x * normal_x) + (origin_y * normal_y) + (origin_z * normal_z);
-            signed_dist = dot_product + distance;
-
-            if (signed_dist < 0.0) {
-                back = ((short *)((unsigned char *)nodes + (node * 6)))[1];
-
-                if (back == 0) {
+            dist = x * nx + y * ny + z * nz + d;
+            if (dist < 0.0) {
+                child = COL_NODE_BACK(nodes[node]);
+                if (child == 0) {
                     return COL_HIT;
                 } else {
-                    node = back;
+                    node = child;
                 }
             } else {
-                front = ((short *)((unsigned char *)nodes + (node * 6)))[2];
-
-                if (front == 0) {
-                    if (next_tree == list_end) {
+                child = COL_NODE_FRONT(nodes[node]);
+                if (child == 0) {
+                    if (next == COL_LIST_END) {
                         return 0;
                     }
 
-                    node = next_tree;
+                    node = next;
                     break;
                 } else {
-                    node = front;
+                    node = child;
                 }
             }
         }

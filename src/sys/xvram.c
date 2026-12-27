@@ -779,7 +779,7 @@ void xvram_cast_model(float x, float y, float z, float dir_x, float dir_y, float
     }
 }
 
-static const char D_8007C290[] = "XVram Hosen Error p %f,%f,%f \n";
+static const char hosen_error_text[] = "XVram Hosen Error p %f,%f,%f \n";
 
 void xvram_cast_model_ray(float x, float y, float z, float dir_x, float dir_y, float dir_z,
                           float scale, ColPlane *mesh_planes, ColHead *mesh_nodes, ColHit *ray,

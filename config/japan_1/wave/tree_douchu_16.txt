@@ -1,0 +1,4 @@
+// Wave 308 (0x134)
+g_tree_douchu_16_anim_keys = 0x08000000; // type:keys size:0x1 source:anim.anim
+g_tree_douchu_16_anim_joints = 0x08000004; // type:joints size:0x108 source:anim.anim
+g_tree_douchu_16_anim = 0x0800010C; // type:anim size:0x34 source:anim.anim

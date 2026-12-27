@@ -44,6 +44,9 @@ Gfx *ene_util_2_scroll_dl_make(int mode, int r, int g, int b, int alpha, Gfx *dl
                                int masks, int maskt, int shifts, int shiftt);
 int ene_util_2_scroll_dl_free(Task *task, Gfx *dl);
 Gfx *ene_util_2_env_color_dl(ObjSolid *obj, int alpha, int r, int g, int b);
+#ifdef EUROPE
+void ene_util_2_set_anim(Task *task, int index, float scale, int loop);
+#endif
 
 extern Gfx g_scroll_dl[];
 

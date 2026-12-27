@@ -18,14 +18,14 @@
 #include "sys/tsk.h"
 #include "sys/vpak.h"
 #include "sys/vram.h"
-#include "data/files/enums.h"
-#include "data/gfx/boss3d_uni/boss3d_uni.h"
-#include "data/gfx/bspark/bspark.h"
-#include "data/gfx/burst/burst.h"
-#include "data/gfx/ksmoke/ksmoke.h"
-#include "data/gfx/rock/rock.h"
-#include "data/gfx/spray/spray.h"
-#include "data/gfx/taisanba/taisanba.h"
+#include "files/enums.h"
+#include "gfx/boss3d_uni/boss3d_uni.h"
+#include "gfx/bspark/bspark.h"
+#include "gfx/burst/burst.h"
+#include "gfx/ksmoke/ksmoke.h"
+#include "gfx/rock/rock.h"
+#include "gfx/spray/spray.h"
+#include "gfx/taisanba/taisanba.h"
 
 static Gfx missile_dl[25];
 static Gfx missile_trail_dl[11];
@@ -260,7 +260,11 @@ unsigned char impact_atk_start(unsigned char command, int port)
             break;
 
         case IMPACT_ATK_PIPE:
+#ifdef EUROPE
+            if (impact_atk_pipe_create(-50, port, 0.3f, 0.26f) == 1) {
+#else
             if (impact_atk_pipe_create(-50, port, 0.3f, 0.2f) == 1) {
+#endif
                 time = 15;
                 state->busy[IMPACT_BUSY_PIPE] = 1;
                 work->status.hook_gauge = 0;
@@ -270,7 +274,11 @@ unsigned char impact_atk_start(unsigned char command, int port)
             break;
 
         case IMPACT_ATK_PIPE_SWING:
+#ifdef EUROPE
+            if (impact_atk_pipe_swing_create(-50, port, 0.3f, 0.26f) == 1) {
+#else
             if (impact_atk_pipe_swing_create(-50, port, 0.3f, 0.2f) == 1) {
+#endif
                 time = 15;
                 state->busy[IMPACT_BUSY_PIPE] = 2;
                 SdSet2(0x22B);
@@ -558,9 +566,7 @@ void impact_atk_read_kick_command(int port)
     }
 }
 
-#ifndef JAPAN_0
 void impact_atk_nop(void) {}
-#endif
 
 void impact_atk_read_guard_command(int port)
 {
@@ -1336,16 +1342,11 @@ float impact_atk_pipe_head_links(Task *head, Task *hook)
     unsigned short yaw;
     float beyond;
     unsigned int models[] = {
-#ifdef JAPAN_0
-        0x4800A360, 0x4800A440, 0x4800A520, 0x4800A600, 0x4800A6E0,
-        0x4800A7C0, 0x4800A8A0, 0x4800A980, 0x4800A980,
-#else
         ANIME_MODEL(g_boss3d_uni_dl_A380), ANIME_MODEL(g_boss3d_uni_dl_A460),
         ANIME_MODEL(g_boss3d_uni_dl_A540), ANIME_MODEL(g_boss3d_uni_dl_A620),
         ANIME_MODEL(g_boss3d_uni_dl_A700), ANIME_MODEL(g_boss3d_uni_dl_A7E0),
         ANIME_MODEL(g_boss3d_uni_dl_A8C0), ANIME_MODEL(g_boss3d_uni_dl_A9A0),
         ANIME_MODEL(g_boss3d_uni_dl_A9A0),
-#endif
     };
 
     head_model = (ObjSolid *)head->obj_head;
@@ -1668,7 +1669,11 @@ int impact_atk_koban_create(int side, float size)
         yaw = 0x400 - aim->rx;
         pitch = aim->ry - 0x100;
         okutani_polar_to_xyz(400.0f, yaw, pitch, &aim_x, &aim_y, &aim_z);
+#ifdef EUROPE
+        okutani_set_vel_to(14.0f, coin->BSkoban_x + aim_x, aim_y, coin->BSkoban_z + aim_z, coin);
+#else
         okutani_set_vel_to(12.0f, coin->BSkoban_x + aim_x, aim_y, coin->BSkoban_z + aim_z, coin);
+#endif
 
         return 1;
     }
@@ -3268,9 +3273,7 @@ void impact_atk_guard_hold(Task *task, ObjSolid *obj)
     impact_atk_guard_place(task);
 }
 
-#ifndef JAPAN_0
 void impact_atk_guard_nop(void) {}
-#endif
 
 void impact_atk_guard_end(Task *task, ObjSolid *obj)
 {
@@ -3605,7 +3608,11 @@ void impact_atk_nga_hou_fly(Task *task, ObjSolid *obj)
         boss->BSvx = boss->BSvx / 10.0f;
         boss->BSvy = boss->BSvy / 10.0f;
         boss->BSvz = boss->BSvz / 10.0f;
+#ifdef EUROPE
+        boss->BStimer = 110;
+#else
         boss->BStimer = 150;
+#endif
         boss->BStimer2 = 0;
 
         state->busy[IMPACT_BUSY_NGA_HOU] = 5;
@@ -3624,7 +3631,11 @@ void impact_atk_nga_hou_fly(Task *task, ObjSolid *obj)
         vpak_action(0, VPAK_START, 0xAAAAAAAA);
         tsk_chg(impact_atk_nga_hou_push);
     } else if ((kind = impact_atk_nga_hou_hit(blast)) == 2) {
+#ifdef EUROPE
+        boss->BStimer = 110;
+#else
         boss->BStimer = 150;
+#endif
         boss->BStimer2 = 0;
         state->busy[IMPACT_BUSY_NGA_HOU] = 5;
         impact_atk_aura_create(header, 0.0f);
@@ -3647,7 +3658,11 @@ void impact_atk_nga_hou_fly(Task *task, ObjSolid *obj)
         tsk_chg(impact_atk_nga_hou_burst);
     } else if ((kind = impact_atk_nga_hou_hit(blast)) == 4) {
         header->hit_kind = HIT_KIND_IMPACT_NGA_HOU_BURST;
+#ifdef EUROPE
+        boss->BStimer = 110;
+#else
         boss->BStimer = 150;
+#endif
         boss->BStimer2 = 0;
         state->busy[IMPACT_BUSY_NGA_HOU] = 5;
         impact_atk_aura_create(header, 0.0f);
@@ -4433,6 +4448,15 @@ void impact_atk_aura_grow(Task *task, ObjSolid *obj)
     obj->tx = inner->tx = source->tx;
     obj->ty = inner->ty = task->BSaura_y + source->ty;
     obj->tz = inner->tz = source->tz;
+#ifdef EUROPE
+    obj->sx += 0.0072;
+    obj->sy += 0.0072;
+    obj->sz += 0.0072;
+
+    inner->sx += 0.0048;
+    inner->sy += 0.0048;
+    inner->sz += 0.0048;
+#else
     obj->sx += 0.006;
     obj->sy += 0.006;
     obj->sz += 0.006;
@@ -4440,6 +4464,7 @@ void impact_atk_aura_grow(Task *task, ObjSolid *obj)
     inner->sx += 0.004;
     inner->sy += 0.004;
     inner->sz += 0.004;
+#endif
     impact_atk_aura_color(task);
 
     if (obj->sx >= 0.5) {
@@ -4469,12 +4494,21 @@ void impact_atk_aura_fade(Task *task, ObjSolid *obj)
     alpha = impact_atk_aura_color(task);
 
     if (state->busy[IMPACT_BUSY_NGA_HOU] >= 10) {
+#ifdef EUROPE
+        obj->sx += 0.18;
+        obj->sy += 0.18;
+        obj->sz += 0.18;
+        inner->sx += 0.12;
+        inner->sy += 0.12;
+        inner->sz += 0.12;
+#else
         obj->sx += 0.15;
         obj->sy += 0.15;
         obj->sz += 0.15;
         inner->sx += 0.1;
         inner->sy += 0.1;
         inner->sz += 0.1;
+#endif
 
         if (alpha == 0.0f) {
             tsk_kill_self_and_children();

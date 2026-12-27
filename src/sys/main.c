@@ -22,7 +22,15 @@
 #include "sys/sys.h"
 #include "sys/vpak.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
+
+#ifdef EUROPE
+extern s32 osViClock;
+
+#define RESET_WIPE_SPEED 12
+#else
+#define RESET_WIPE_SPEED 10
+#endif
 
 // clang-format off
 
@@ -73,6 +81,11 @@ OSMesgQueue              *g_sched_cmd_queue;
 
 void main_boot(void)
 {
+#ifdef EUROPE
+    osTvType = OS_TV_PAL;
+    osViClock = VI_PAL_CLOCK;
+#endif
+
     osInitialize();
     osCreateThread(&g_idle_thread, 1, main_idle_thread, NULL, &event_thread, 9);
     osStartThread(&g_idle_thread);
@@ -101,7 +114,9 @@ void main_event_thread(void *arg)
     int retraces;
 
     sys_init();
+#ifndef EUROPE
     PRINTF(("SYSDW = %0x\n", g_sys));
+#endif
 
 #ifndef JAPAN_0
     rom_file_unmap_all();
@@ -117,15 +132,20 @@ void main_event_thread(void *arg)
 
     rom_file_load(FILE_8, g_frame_buffers);
     rom_file_load(FILE_10, g_wave_uty_buffer);
+#ifndef EUROPE
     PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_buffers, g_wave_uty_buffer));
+#endif
 
 #ifdef PROFILER
     profiler_reset();
 #endif
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
                       OS_VI_NTSC_LAF1, 1);
+#elif defined(EUROPE)
+    osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
+                      OS_VI_FPAL_LAN1, 1);
 #else
     if (osTvType == OS_TV_MPAL) {
         osCreateScheduler(&g_sched, sched_stack + 0x2000 / sizeof(unsigned long long), 13,
@@ -177,6 +197,10 @@ wait:
             i++;
         }
     }
+
+#ifdef EUROPE
+    osViSetYScale(0.832f);
+#endif
 
     while (1) {
         osRecvMesg(&sched_queue, (OSMesg *)&msg, OS_MESG_BLOCK);
@@ -304,7 +328,11 @@ void main_draw_reset_wipe(void)
 {
     unsigned short x;
 
+#ifdef EUROPE
+    if (reset_retraces < 15) {
+#else
     if (reset_retraces < 18) {
+#endif
         reset_retraces++;
 
         if ((g_gfx_busy | stepping) == 0) {
@@ -334,6 +362,9 @@ void main_draw_reset_wipe(void)
             }
 
             reset_frames++;
+#ifdef EUROPE
+            reset_frames++;
+#endif
             g_glistp = (Gfx *)&g_sys->graphics_buf[g_sys->cur_graphics_pool];
             main_set_segments();
             main_init_render_state();
@@ -347,13 +378,13 @@ void main_draw_reset_wipe(void)
             gDPSetFillColor(g_glistp++,
                             GPACK_RGBA5551(0, 0, 0, 1) << 16 | GPACK_RGBA5551(0, 0, 0, 1));
 
-            x = reset_frames * 10;
+            x = reset_frames * RESET_WIPE_SPEED;
             if (x >= SCREEN_WIDTH / 2) {
                 x = SCREEN_WIDTH / 2;
             }
 
             gDPFillRectangle(g_glistp++, 0, 0, x, SCREEN_HEIGHT - 1);
-            x = SCREEN_WIDTH - reset_frames * 10;
+            x = SCREEN_WIDTH - reset_frames * RESET_WIPE_SPEED;
             if (x >= SCREEN_WIDTH) {
                 x = SCREEN_WIDTH - 1;
             }
@@ -362,13 +393,13 @@ void main_draw_reset_wipe(void)
             }
 
             gDPFillRectangle(g_glistp++, x, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
-            x = reset_frames * 10;
+            x = reset_frames * RESET_WIPE_SPEED;
             if (x >= 118) {
                 x = 118;
             }
 
             gDPFillRectangle(g_glistp++, 0, 0, SCREEN_WIDTH - 1, x);
-            x = SCREEN_HEIGHT - reset_frames * 10;
+            x = SCREEN_HEIGHT - reset_frames * RESET_WIPE_SPEED;
             if (x >= SCREEN_HEIGHT) {
                 x = SCREEN_HEIGHT - 1;
             }
@@ -383,6 +414,22 @@ void main_draw_reset_wipe(void)
             g_gfx_busy = 0;
         }
 
+#ifdef EUROPE
+    } else {
+        osViSetMode(&osViModeTable[OS_VI_PAL_LAN1]);
+        osViSetYScale(1.0f);
+        osViBlack(TRUE);
+        osWritebackDCacheAll();
+        SdSet2(SD_ALL_OFF);
+        g_sys->fill_color_red = 0;
+        g_sys->fill_color_green = 0;
+        g_sys->fill_color_blue = 0;
+
+        if (vpak_init(0) == 0) {
+            vpak_action(0, VPAK_STOP, 0);
+        }
+    }
+#else
         if (reset_frames == 17) {
             osViSetYScale(1.0f);
             SdSet2(SD_ALL_OFF);
@@ -390,22 +437,23 @@ void main_draw_reset_wipe(void)
             g_sys->fill_color_green = 0;
             g_sys->fill_color_blue = 0;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
             if (vpak_init(0) == 0) {
                 vpak_action(0, VPAK_STOP, 0);
             }
 #endif
         }
     }
+#endif
 }
 
 void main_set_segments(void)
 {
     gSPSegment(g_glistp++, 0, 0);
-    gSPSegment(g_glistp++, 1, g_depth_buffer_phys);
+    gSPSegment(g_glistp++, 1, OS_K0_TO_PHYSICAL(g_depth_buffer));
     gSPSegment(g_glistp++, 2, OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
     gSPSegment(g_glistp++, 4, OS_K0_TO_PHYSICAL(&g_sys->graphics_buf[g_sys->cur_graphics_pool]));
-    gSPSegment(g_glistp++, 5, g_ascii_buffer_phys);
+    gSPSegment(g_glistp++, 5, OS_K0_TO_PHYSICAL(g_ascii_buffer));
     gSPSegment(g_glistp++, 6, 0x325800);
     gSPSegment(g_glistp++, 9, 0x325800);
 }

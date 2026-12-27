@@ -14,12 +14,12 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/ebisumaru_demo/ebisumaru_demo.h"
-#include "data/gfx/ending_mati/ending_mati.h"
-#include "data/gfx/ending_yama/ending_yama.h"
-#include "data/gfx/sasuke_demo/sasuke_demo.h"
-#include "data/gfx/yae_demo/yae_demo.h"
+#include "files/enums.h"
+#include "gfx/ebisumaru_demo/ebisumaru_demo.h"
+#include "gfx/ending_mati/ending_mati.h"
+#include "gfx/ending_yama/ending_yama.h"
+#include "gfx/sasuke_demo/sasuke_demo.h"
+#include "gfx/yae_demo/yae_demo.h"
 
 void ending_chr_sas_main(Task *sasuke, ObjSolid *obj)
 {

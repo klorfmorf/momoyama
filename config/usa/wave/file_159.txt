@@ -1,2 +1,2 @@
 // Wave 159 (0x9F)
-g_file_159_tex_1 = 0x09000000; // type:tex pic:file159_01_Dtex
+g_file_159_tex_1 = 0x09000000; // type:tex size:0x1000 pic:file159_01_Dtex

@@ -217,8 +217,32 @@ void window_effect_stop_pulse(int id)
     }
 }
 
-void window_effect_update_entry(WindowEntry *entry, float scale) {}
+void window_effect_update_entry(WindowEntry *entry, float step)
+{
+#if defined(JAPAN_0) || defined(JAPAN_1)
+    entry->angle_step = step;
+    entry->angle += step;
+#endif
+}
 
-void window_effect_nop(int arg0, int arg1) {}
+void window_effect_accel_entry(WindowEntry *entry, float value)
+{
+#if defined(JAPAN_0) || defined(JAPAN_1)
+    entry->angle_step += value;
+    if (entry->angle_step > 100.0f) {
+        entry->angle_step = 100.0f;
+    }
+    entry->angle += entry->angle_step;
+#endif
+}
 
-void window_effect_nop_2(int arg0, int arg1) {}
+void window_effect_accel_entry_2(WindowEntry *entry, float value)
+{
+#if defined(JAPAN_0) || defined(JAPAN_1)
+    entry->angle_step += value;
+    if (entry->angle_step > 100.0f) {
+        entry->angle_step = 100.0f;
+    }
+    entry->angle += entry->angle_step;
+#endif
+}

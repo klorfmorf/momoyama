@@ -19,8 +19,8 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/diary_uni/diary_uni.h"
+#include "files/enums.h"
+#include "gfx/diary_uni/diary_uni.h"
 
 extern Vtx g_diary_uni_vtx_1F0[];
 extern Vtx g_diary_uni_vtx_350[];
@@ -35,7 +35,7 @@ extern Vtx g_diary_uni_vtx_BB0[];
 // <<<<< data >>>>>
 static unsigned short files[] = { FILE_DIARY_UNI, 0 };
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short entry_texts[] = { 0xE5, 0xE6, 0xE7, 0 };
 
 static unsigned short beginning_text[] = { 0x27, 0x46, 0x2F, 0x13, 0x34, 0, 0x61, 0x85, 0x5E, 0, 0x65, 0x85, 0x5E, 0 };
@@ -145,7 +145,7 @@ Task *diary_text_create(Task *task, int x, int y, int draw_list, unsigned char *
     link2D_set_pos(label, x, y);
     L->text = text;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->glyph_width = 12;
     L->glyph_height = 12;
     L->space_x = 2;
@@ -163,7 +163,7 @@ Task *diary_text_create(Task *task, int x, int y, int draw_list, unsigned char *
 }
 
 // clang-format off
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short place_names[][12] = {
     { 0x27, 0x42, 0x37, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },
     { 0x123, 0x111, 0x112, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },
@@ -219,7 +219,7 @@ void diary_entry_main(Task *entry, ObjSolid *obj)
     obj->init_glist = g_diary_dl;
 
     g_diary_dl = yamamoto_begin_text(g_diary_dl);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_size(12, 12, 2, 4);
     g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y, entry_texts);
     g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 42, y, L->number, 1);
@@ -294,7 +294,7 @@ void diary_entry_set(Task *entry, int number, int health, int money, int place, 
         yamamoto_clear_sp_screen(L->sprite_screen);
 
         if (health != 0) {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_put_health(L->sprite_screen, 62, 0, health);
 #else
             diary_put_health(L->sprite_screen, 20, -1, health);
@@ -473,7 +473,7 @@ int diary_panel_measure(Task *panel, int *width, int *height)
             return -1;
 
         case 0:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             *width = 52;
 #else
             *width = 56;

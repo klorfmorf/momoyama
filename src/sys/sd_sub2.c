@@ -6,7 +6,7 @@
 #include "sd_work.h"
 #include "sys/sd_main.h"
 #include "sys/sd_sub1.h"
-#include "data/files/sound.h"
+#include "files/sound.h"
 
 // clang-format off
 
@@ -41,12 +41,12 @@ static unsigned char rand_table[128] = {
     0x46, 0xF0, 0x9A, 0xD7, 0xE2, 0x0F, 0x11, 0xC5, 0x74, 0xF6, 0x7A, 0x2C, 0x8F, 0xFB, 0x19, 0x6A,
 };
 
-#include "data/files/sd_sub2_insts.inc"
+#include "files/sound_insts.inc"
 
 static InstParam inst_default = { 0, 0, 127, 0, 0, 31, 64 };
 
 static DrumInstParam drums[] = {
-#include "data/files/sd_sub2_drums.inc"
+#include "files/sound_drums.inc"
 };
 
 // clang-format on
@@ -294,14 +294,14 @@ void echo_param_set(void)
         param = g_fx_params[3];
     }
 
-    alSynSetFXParam(&alGlobals->drvr, g_fx_refs[0], 3, &param);
+    alSynSetFXParam(&alGlobals->drvr, g_fx_ref, 3, &param);
     v = *g_sd_cmd++;
     param = v << 7;
     if (param == 0) {
         param = g_fx_params[4];
     }
 
-    alSynSetFXParam(&alGlobals->drvr, g_fx_refs[0], 4, &param);
+    alSynSetFXParam(&alGlobals->drvr, g_fx_ref, 4, &param);
 
     if (g_sd->fx_mix != 0) {
         alSynSetFXMix(&alGlobals->drvr, &g_voices[g_voice_id], g_sd->fx_mix);

@@ -3,68 +3,70 @@
  */
 
 #include "douchu/pl_sas_data.h"
-#include "data/files/enums.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/sasuke_motion/sasuke_motion.h"
+#include "files/enums.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/sasuke_motion/sasuke_motion.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 static PlFaceFrame face_default[] = {
-    { TEX_SASUKE_FACE01_STEX, 1 }, { 0, 0 }, { TEX_SASUKE_FACE01_STEX, 1 }, { 0, 0 },
+    { TEX_sasuke_face01_Stex, 1 }, { 0, 0 }, { TEX_sasuke_face01_Stex, 1 }, { 0, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_idle[] = {
-    { TEX_SASUKE_FACE02_STEX, 2 }, { TEX_SASUKE_FACE03_STEX, 5 }, { TEX_SASUKE_FACE04_STEX, 8 }, { TEX_SASUKE_FACE05_STEX, 11 },
-    { TEX_SASUKE_FACE04_STEX, 14 }, { TEX_SASUKE_FACE03_STEX, 17 }, { TEX_SASUKE_FACE02_STEX, 19 }, { 0xFF, 0 },
-    { TEX_SASUKE_FACE02_STEX, 2 }, { TEX_SASUKE_FACE03_STEX, 5 }, { TEX_SASUKE_FACE04_STEX, 8 }, { TEX_SASUKE_FACE05_STEX, 11 },
-    { TEX_SASUKE_FACE04_STEX, 14 }, { TEX_SASUKE_FACE03_STEX, 17 }, { TEX_SASUKE_FACE02_STEX, 19 }, { 0xFF, 0 },
+    { TEX_sasuke_face02_Stex, 2 }, { TEX_sasuke_face03_Stex, 5 }, { TEX_sasuke_face04_Stex, 8 }, { TEX_sasuke_face05_Stex, 11 },
+    { TEX_sasuke_face04_Stex, 14 }, { TEX_sasuke_face03_Stex, 17 }, { TEX_sasuke_face02_Stex, 19 }, { 0xFF, 0 },
+    { TEX_sasuke_face02_Stex, 2 }, { TEX_sasuke_face03_Stex, 5 }, { TEX_sasuke_face04_Stex, 8 }, { TEX_sasuke_face05_Stex, 11 },
+    { TEX_sasuke_face04_Stex, 14 }, { TEX_sasuke_face03_Stex, 17 }, { TEX_sasuke_face02_Stex, 19 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_low_health_idle[] = {
-    { TEX_SASUKE_FACE06_STEX, 2 }, { TEX_SASUKE_FACE07_STEX, 6 }, { TEX_SASUKE_FACE08_STEX, 10 }, { TEX_SASUKE_FACE09_STEX, 14 },
-    { TEX_SASUKE_FACE08_STEX, 18 }, { TEX_SASUKE_FACE07_STEX, 22 }, { TEX_SASUKE_FACE06_STEX, 23 }, { 0xFF, 0 },
-    { TEX_SASUKE_FACE06_STEX, 2 }, { TEX_SASUKE_FACE07_STEX, 6 }, { TEX_SASUKE_FACE08_STEX, 10 }, { TEX_SASUKE_FACE09_STEX, 14 },
-    { TEX_SASUKE_FACE08_STEX, 18 }, { TEX_SASUKE_FACE07_STEX, 22 }, { TEX_SASUKE_FACE06_STEX, 23 }, { 0xFF, 0 },
+    { TEX_sasuke_face06_Stex, 2 }, { TEX_sasuke_face07_Stex, 6 }, { TEX_sasuke_face08_Stex, 10 }, { TEX_sasuke_face09_Stex, 14 },
+    { TEX_sasuke_face08_Stex, 18 }, { TEX_sasuke_face07_Stex, 22 }, { TEX_sasuke_face06_Stex, 23 }, { 0xFF, 0 },
+    { TEX_sasuke_face06_Stex, 2 }, { TEX_sasuke_face07_Stex, 6 }, { TEX_sasuke_face08_Stex, 10 }, { TEX_sasuke_face09_Stex, 14 },
+    { TEX_sasuke_face08_Stex, 18 }, { TEX_sasuke_face07_Stex, 22 }, { TEX_sasuke_face06_Stex, 23 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_walk[] = {
-    { TEX_SASUKE_FACE01_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE01_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face01_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face01_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_impatient_idle[] = {
-    { TEX_SASUKE_FACE10_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE10_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face10_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face10_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_jump[] = {
-    { TEX_SASUKE_FACE02_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE02_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face02_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face02_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_hurt[] = {
-    { TEX_SASUKE_FACE11_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE11_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face11_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face11_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_teeter[] = {
-    { TEX_SASUKE_FACE12_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE12_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face12_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face12_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
 static PlFaceFrame face_push[] = {
-    { TEX_SASUKE_FACE13_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE13_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face13_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face13_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
 
+#ifndef JAPAN_0
 static PlFaceFrame face_burnt[] = {
-    { TEX_SASUKE_FACE12_STEX, 2 }, { 0xFF, 0 }, { TEX_SASUKE_FACE12_STEX, 2 }, { 0xFF, 0 },
+    { TEX_sasuke_face12_Stex, 2 }, { 0xFF, 0 }, { TEX_sasuke_face12_Stex, 2 }, { 0xFF, 0 },
     { 0, 0 },
 };
+#endif
 
 PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_idle, 40, 0, 0, g_sasuke_motion_low_health_idle, 8, 16, face_idle),
@@ -88,7 +90,11 @@ PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_stop_turn_around, 120, 1, 0, g_sasuke_motion_lie_down, 2, 4, face_jump),
     PL_ACT(g_sasuke_motion_lie_down, 100, 1, 0, g_sasuke_motion_prone_idle, 2, 4, face_jump),
     PL_ACT(g_sasuke_motion_prone_idle, 60, 0, 0, g_sasuke_motion_crawl, 2, 4, face_jump),
+#ifdef JAPAN_0
+    PL_ACT(g_sasuke_motion_crawl, 90, 0, 0, g_sasuke_motion_prone_stand_up, 2, 4, face_walk),
+#else
     PL_ACT(g_sasuke_motion_crawl, 90, 0, g_sasuke_se_crawl, g_sasuke_motion_prone_stand_up, 2, 4, face_walk),
+#endif
     PL_ACT(g_sasuke_motion_prone_stand_up, 110, 1, 0, g_sasuke_motion_jump_start, 2, 4, face_jump),
     PL_ACT(g_sasuke_motion_jump_start, 400, 1, 0, g_sasuke_motion_jump_apex, 2, 4, face_jump),
     PL_ACT(g_sasuke_motion_jump_start, 400, 1, 0, g_sasuke_motion_jump_apex, 2, 4, face_default),
@@ -111,11 +117,19 @@ PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_knocked_forward_jump_up, 100, 1, 0, g_sasuke_motion_knockback_stand_up, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_knockback_stand_up, 100, 1, 0, g_sasuke_motion_knockback_jump_up, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_knockback_jump_up, 100, 1, 0, g_sasuke_motion_faint, 2, 4, face_default),
+#ifdef EUROPE
+    PL_ACT(g_sasuke_motion_faint, 48, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
+    PL_ACT(g_sasuke_motion_faint, 120, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
+    PL_ACT(g_sasuke_motion_faint, 120, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
+    PL_ACT(g_sasuke_motion_hurt_swimming, 72, 1, 0, g_sasuke_motion_knockback_start, 2, 4, face_hurt),
+    PL_ACT(g_sasuke_motion_faint_swimming, 96, 1, 0, g_sasuke_motion_slide_kung_fu, 2, 4, face_hurt),
+#else
     PL_ACT(g_sasuke_motion_faint, 40, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
     PL_ACT(g_sasuke_motion_faint, 100, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
     PL_ACT(g_sasuke_motion_faint, 100, 1, g_sasuke_se_faint, g_sasuke_motion_faint_swimming, 2, 4, face_hurt),
     PL_ACT(g_sasuke_motion_hurt_swimming, 60, 1, 0, g_sasuke_motion_knockback_start, 2, 4, face_hurt),
     PL_ACT(g_sasuke_motion_faint_swimming, 80, 1, 0, g_sasuke_motion_slide_kung_fu, 2, 4, face_hurt),
+#endif
     PL_ACT(g_sasuke_motion_slide_kung_fu, 100, 0, 0, g_sasuke_motion_slide_kung_fu_stand_up, 2, 4, face_teeter),
     PL_ACT(g_sasuke_motion_slide_kung_fu_stand_up, 60, 1, 0, g_sasuke_motion_slide, 2, 4, face_walk),
     PL_ACT(g_sasuke_motion_slide, 100, 0, 0, g_sasuke_motion_slide_stand_up, 2, 4, face_teeter),
@@ -133,10 +147,17 @@ PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_teeter_right, 60, 0, 0, g_sasuke_motion_teeter_back, 2, 4, face_teeter),
     PL_ACT(g_sasuke_motion_teeter_back, 60, 0, 0, g_sasuke_motion_teeter_left, 2, 4, face_teeter),
     PL_ACT(g_sasuke_motion_teeter_left, 60, 0, 0, g_sasuke_motion_swim_idle, 2, 4, face_teeter),
+#ifdef JAPAN_0
+    PL_ACT(g_sasuke_motion_swim_idle, 70, 0, 0, g_sasuke_motion_swim, 8, 16, face_idle),
+    PL_ACT(g_sasuke_motion_swim, 60, 0, g_sasuke_se_swim, g_sasuke_motion_swim_start, 8, 16, face_idle),
+    PL_ACT(g_sasuke_motion_swim_start, 200, 1, 0, g_sasuke_motion_push_start, 8, 16, face_idle),
+    PL_ACT(g_sasuke_motion_swim_start, -200, 1, 0, g_sasuke_motion_push_start, 8, 16, face_idle),
+#else
     PL_ACT(g_sasuke_motion_swim_idle, 70, 0, 0, g_sasuke_motion_swim, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_swim, 60, 0, g_sasuke_se_swim, g_sasuke_motion_swim_start, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_swim_start, 200, 1, 0, g_sasuke_motion_push_start, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_swim_start, -200, 1, 0, g_sasuke_motion_push_start, 2, 4, face_default),
+#endif
     PL_ACT(g_sasuke_motion_push_start, 200, 1, 0, g_sasuke_motion_push, 2, 4, face_walk),
     PL_ACT(g_sasuke_motion_push, 20, 0, 0, g_sasuke_motion_pull_start, 2, 4, face_push),
     PL_ACT(g_sasuke_motion_push_start, -200, 1, 0, g_sasuke_motion_push, 2, 4, face_walk),
@@ -149,7 +170,11 @@ PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_pick_up_idle, 40, 0, 0, g_sasuke_motion_throw_start, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_throw_start, 60, 1, 0, g_sasuke_motion_throw_end, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_throw_end, 100, 1, 0, g_sasuke_motion_carry, 2, 4, face_default),
+#ifdef JAPAN_0
+    PL_ACT(g_sasuke_motion_carry, 40, 0, 0, g_sasuke_motion_look_up, 2, 4, face_default),
+#else
     PL_ACT(g_sasuke_motion_carry, 40, 0, g_sasuke_se_carry, g_sasuke_motion_look_up, 2, 4, face_default),
+#endif
     PL_ACT(g_sasuke_motion_idle, 40, 0, 0, g_sasuke_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_idle, 40, 0, 0, g_sasuke_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_look_up, 40, 0, 0, g_sasuke_motion_look_down, 8, 16, face_idle),
@@ -287,9 +312,19 @@ PlAct g_pl_sas_data_actions[] = {
     PL_ACT(g_sasuke_motion_jump_apex, 250, 1, 0, g_sasuke_motion_fall, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_fall, 200, 1, 0, g_sasuke_motion_hard_landing, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_fall, 200, 1, 0, g_sasuke_motion_hard_landing, 2, 4, face_default),
+#ifdef EUROPE
+    PL_ACT(g_sasuke_motion_faint, 48, 1, 0, g_sasuke_motion_faint_swimming, 2, 4, face_jump),
+#elif defined(JAPAN_0)
+    PL_ACT(g_sasuke_motion_faint, 40, 1, 0, g_sasuke_motion_faint_swimming, 2, 4, face_default),
+#else
     PL_ACT(g_sasuke_motion_faint, 40, 1, 0, g_sasuke_motion_faint_swimming, 2, 4, face_jump),
+#endif
     PL_ACT(g_sasuke_motion_run, 140, 0, g_sasuke_se_run, g_sasuke_motion_stop_start, 2, 4, face_default),
+#ifdef JAPAN_0
+    PL_ACT(g_sasuke_motion_hurt_swimming, 100, 1, 0, g_sasuke_motion_knockback_start, 2, 4, face_jump),
+#else
     PL_ACT(g_sasuke_motion_hurt_swimming, 100, 1, 0, g_sasuke_motion_knockback_start, 2, 4, face_burnt),
+#endif
     PL_ACT(g_sasuke_motion_idle, 100, 0, 0, g_sasuke_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_idle, 100, 1, 0, g_sasuke_motion_low_health_idle, 2, 4, face_default),
     PL_ACT(g_sasuke_motion_idle, 100, 1, 0, g_sasuke_motion_low_health_idle, 2, 4, face_default),

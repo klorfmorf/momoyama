@@ -1,0 +1,3 @@
+// Wave 616 (0x268)
+g_water_ring_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_ring_dl_40 = 0x08000040; // type:dl size:0xA0 source:model_0.c

@@ -40,12 +40,12 @@
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
-#include "data/gfx/backdrop_1/backdrop_1.h"
-#include "data/gfx/backdrop_2/backdrop_2.h"
-#include "data/gfx/backdrop_3/backdrop_3.h"
-#include "data/gfx/backdrop_4/backdrop_4.h"
-#include "data/gfx/stages.h"
+#include "files/enums.h"
+#include "gfx/backdrop_1/backdrop_1.h"
+#include "gfx/backdrop_2/backdrop_2.h"
+#include "gfx/backdrop_3/backdrop_3.h"
+#include "gfx/backdrop_4/backdrop_4.h"
+#include "gfx/stages.h"
 
 // clang-format off
 
@@ -1392,7 +1392,7 @@ void stage_main_init_step_2(Task *task, Obj *obj)
     g_sys_real.pl_mgr_task = g_pl_tasks[0];
     g_sys_real.pl_exists = 1;
     PRINTF(("v_Test_3d_init: req Enemy_Main_tsk a\n"));
-    g_sys_real.actor_mgr_task = tsk_create_last(Enemy_main, 0);
+    g_sys_real.enemy_main_task = tsk_create_last(Enemy_main, 0);
 
     fade_create_black(task);
     osViBlack(1);
@@ -1597,7 +1597,7 @@ void stage_main_change_clear(Task *task, Obj *obj)
     }
 
     tsk_kill_with_children(g_sys->dummy_task);
-    tsk_kill_with_children(g_sys->actor_mgr_task);
+    tsk_kill_with_children(g_sys->enemy_main_task);
     tsk_kill_with_children(g_sys->script_task);
     string_clear_all();
     window_init();
@@ -1677,7 +1677,7 @@ void stage_main_change_load(Task *task, Obj *obj)
     g_sys->dummy_task = g_ene_mgr.col_root = tsk_create(ene_common_parent_idle, 0);
     g_sys->stage_graphics_task = tsk_create_solid(stage_main_model_init, 0);
     PRINTF(("v_Test_3d_init: req Enemy_Main_tsk a\n"));
-    g_sys->actor_mgr_task = tsk_create_last(Enemy_main, 0);
+    g_sys->enemy_main_task = tsk_create_last(Enemy_main, 0);
     g_sys->script_task = tsk_create(scenario_task_init, 0);
     g_sys->stage_lighting_task->status &= ~TASK_STATUS_SUSPEND_UPDATE;
     g_sys->stage_lighting_task->status &= ~TASK_STATUS_SUSPEND_DRAW;
@@ -2003,7 +2003,7 @@ void stage_main_clear_tasks(void)
 {
     g_sys->pl_mgr_task = 0;
     g_sys->dummy_task = 0;
-    g_sys->actor_mgr_task = 0;
+    g_sys->enemy_main_task = 0;
     g_sys->skybox_mgr_task = NULL;
     g_sys->stage_lighting_task = NULL;
     g_sys->gauge_task = NULL;
@@ -2015,7 +2015,7 @@ void stage_main_clear_tasks(void)
 void stage_main_clear_subtasks(void)
 {
     g_sys->dummy_task = 0;
-    g_sys->actor_mgr_task = 0;
+    g_sys->enemy_main_task = 0;
     g_sys->skybox_mgr_task = NULL;
     g_sys->gauge_task = 0;
     g_sys->stage_graphics_task = 0;
@@ -2245,7 +2245,7 @@ void stage_main_clear_cam_areas(void)
 
 void stage_main_run_obj_tasks(void)
 {
-    Task *task = g_sys->actor_mgr_task;
+    Task *task = g_sys->enemy_main_task;
     unsigned short level;
 
     task->exec[1](task, task->obj_head);

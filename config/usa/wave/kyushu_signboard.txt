@@ -1,3 +1,6 @@
 // Wave 692 (0x2B4)
-g_kyushu_signboard_tex_1 = 0x08000170; // type:tex pic:kyushusignboard01_Ntex
-g_kyushu_signboard_tex_2 = 0x08001170; // type:tex pic:kyushusignboard02_Ntex
+g_kyushu_signboard_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_kyushu_signboard_vtx_40 = 0x08000040; // type:vtx size:0x40 source:model_0.c
+g_kyushu_signboard_dl_80 = 0x08000080; // type:dl size:0xF0 source:model_0.c
+g_kyushu_signboard_tex_1 = 0x08000170; // type:tex size:0x1000 pic:kyushusignboard01_Ntex
+g_kyushu_signboard_tex_2 = 0x08001170; // type:tex size:0x1000 pic:kyushusignboard02_Ntex

@@ -1,2 +1,7 @@
 // Wave 422 (0x1A6)
-g_manji_block_tex_1 = 0x080003B0; // type:tex pic:manjiblock01_Ntex
+g_manji_block_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_manji_block_lights_180 = 0x08000180; // type:lights size:0x18 source:model_0.c
+g_manji_block_dl_198 = 0x08000198; // type:dl size:0xD8 source:model_0.c
+g_manji_block_planes_270 = 0x08000270; // type:planes size:0xB4 source:collision_270.c
+g_manji_block_tree_324 = 0x08000324; // type:tree size:0x8A source:collision_270.c
+g_manji_block_tex_1 = 0x080003B0; // type:tex size:0x1000 pic:manjiblock01_Ntex

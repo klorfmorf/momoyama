@@ -1,0 +1,23 @@
+// Wave 127 (0x7F)
+g_hud_tex_kiseru_silver = 0x0A000000; // type:tex size:0x1000 pic:kiseru_silver_Utex
+g_hud_tex_kiseru_gold = 0x0A001000; // type:tex size:0x1000 pic:kiseru_gold_Utex
+g_hud_tex_koban = 0x0A002000; // type:tex size:0x1000 pic:koban_Utex
+g_hud_tex_katana = 0x0A003000; // type:tex size:0x1000 pic:katana_Utex
+g_hud_tex_bazooka = 0x0A004000; // type:tex size:0x1000 pic:bazooka_Utex
+g_hud_tex_kunai = 0x0A005000; // type:tex size:0x1000 pic:kunai_Utex
+g_hud_tex_kunai_gold = 0x0A006000; // type:tex size:0x1000 pic:kunai_gold_Utex
+g_hud_tex_kozuchi = 0x0A007000; // type:tex size:0x1000 pic:kozuchi_Utex
+g_hud_tex_kozuchi_gold = 0x0A008000; // type:tex size:0x1000 pic:kozuchi_gold_Utex
+g_hud_tex_bomb = 0x0A009000; // type:tex size:0x1000 pic:bomb_Utex
+g_hud_tex_maneki_neko = 0x0A00A000; // type:tex size:0x1000 pic:maneki_neko_Utex
+g_hud_tex_onigiri = 0x0A00B000; // type:tex size:0x1000 pic:onigiri_Utex
+g_hud_tex_onigiri_2 = 0x0A00C000; // type:tex size:0x1000 pic:onigiri02_Utex
+g_hud_tex_camera = 0x0A00D000; // type:tex size:0x1000 pic:camera_Utex
+g_hud_tex_face_goemon = 0x0A00E000; // type:tex size:0x1000 pic:face_goemon_Utex
+g_hud_tex_face_yae = 0x0A00F000; // type:tex size:0x1000 pic:face_yae_Utex
+g_hud_tex_frame = 0x0A010000; // type:tex size:0x1000 pic:frame_Utex
+g_hud_tex_panel_left = 0x0A011000; // type:tex size:0x1000 pic:panel_left_Utex
+g_hud_tex_panel_right = 0x0A012000; // type:tex size:0x1000 pic:panel_right_Utex
+g_hud_tex_item = 0x0A013000; // type:tex size:0x1000 pic:item_Utex
+g_hud_tex_armor = 0x0A014000; // type:tex size:0x1000 pic:armor_Utex
+g_hud_tex_helmet = 0x0A015000; // type:tex size:0x1000 pic:helmet_Utex

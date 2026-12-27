@@ -19,10 +19,10 @@
 #include "sys/scenario.h"
 #include "sys/sys.h"
 #include "sys/trig.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/yae/yae.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/yae/yae.h"
 
 // clang-format off
 
@@ -316,6 +316,11 @@ int cam_look_joy_cam_is_allowed(Task *task)
         return 0;
     }
     if (task->Ppushed != 0 || task->Pcontrol->vel_len > 0.08) {
+#elif defined(JAPAN_1)
+    if (!pl_interact_is_in_idle_state(task)) {
+        return 0;
+    }
+    if (task->Ppushed != 0 || task->Pcontrol->vel_len > 0.08 || g_cam_task->Cstill_frames == 0) {
 #else
     if (!pl_interact_is_in_idle_state(task) || scenario_is_running() || task->Ppushed != 0
         || task->Pcontrol->vel_len > 0.08 || g_cam_task->Cstill_frames == 0) {
@@ -368,6 +373,7 @@ void cam_look_turn_pl_objs(Task *task, AnimeCam *key)
         task->Cidle_face_angle = g_pl_1->Pangle;
         return;
     }
+
     if (!(task->Cidle_face_angle & 0x400)) {
         angle = pl_move_get_angle_to_point(g_pl_1, key->eye.x, key->eye.y, key->eye.z, &sin, &cos);
         task->Cidle_face_angle = angle | 0x400;

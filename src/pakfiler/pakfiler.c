@@ -7,7 +7,7 @@
 #include "sys/sd_main.h"
 #include "sys/sys.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -175,6 +175,19 @@ int pakfiler_write_file(unsigned char channel, int file_no, int offset, int size
 
     return pakfiler_get_error(channel);
 }
+
+#if defined(JAPAN_0) || defined(JAPAN_1)
+int pakfiler_resize_file(unsigned char channel, OSPfsState *note, int length)
+{
+    if (!g_pak_state[channel]) {
+        return osPfsReSizeFile(&g_pfs[channel], note->company_code, note->game_code,
+                               (unsigned char *)note->game_name, (unsigned char *)note->ext_name,
+                               length);
+    }
+
+    return pakfiler_get_error(channel);
+}
+#endif
 
 int pakfiler_get_error(unsigned char channel)
 {

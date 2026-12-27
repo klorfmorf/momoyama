@@ -1,0 +1,13 @@
+// Wave 706 (0x2C2)
+g_st4_door_anim_54_keys = 0x08000000; // type:keys size:0xA source:anim_54.anim
+g_st4_door_anim_54_joints = 0x0800000C; // type:joints size:0x48 source:anim_54.anim
+g_st4_door_anim_54 = 0x08000054; // type:anim size:0xC source:anim_54.anim
+g_st4_door_vtx_60 = 0x08000060; // type:vtx size:0x120 source:model_60.c
+g_st4_door_vtx_180 = 0x08000180; // type:vtx size:0x140 source:model_60.c
+g_st4_door_lights_2C0 = 0x080002C0; // type:lights size:0x18 source:model_60.c
+g_st4_door_dl_2D8 = 0x080002D8; // type:dl size:0xD0 source:model_60.c
+g_st4_door_lights_3A8 = 0x080003A8; // type:lights size:0x18 source:model_60.c
+g_st4_door_dl_3C0 = 0x080003C0; // type:dl size:0xD0 source:model_60.c
+g_st4_door_planes_490 = 0x08000490; // type:planes size:0xDC source:collision_490.c
+g_st4_door_tree_56C = 0x0800056C; // type:tree size:0xDE source:collision_490.c
+g_st4_door_tex_1 = 0x08000650; // type:tex size:0x1000 pic:st4door01_Ntex

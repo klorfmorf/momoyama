@@ -212,7 +212,11 @@ void ene_util_2_get_backdrop_pos(float *out, float *dir, float width, float heig
 
 int ene_util_2_fade_in(Task *task)
 {
+#ifdef EUROPE
+    return ene_util_2_fade_in_by(task, 19);
+#else
     return ene_util_2_fade_in_by(task, 16);
+#endif
 }
 
 int ene_util_2_fade_in_by(Task *task, unsigned char amount)
@@ -517,3 +521,10 @@ Gfx g_scroll_dl[] = {
     gsDPSetAlphaCompare(G_AC_THRESHOLD),
     gsSPEndDisplayList(),
 };
+
+#ifdef EUROPE
+void ene_util_2_set_anim(Task *task, int index, float scale, int loop)
+{
+    (*ene_util_set_anim)(task, index, scale * 6.0f / 5.0f, loop);
+}
+#endif

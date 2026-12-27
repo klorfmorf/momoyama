@@ -1,0 +1,11 @@
+// Wave 793 (0x319)
+g_ebisu_camera_vtx_0 = 0x08000000; // type:vtx size:0x50 source:model_0.c
+g_ebisu_camera_vtx_50 = 0x08000050; // type:vtx size:0xA0 source:model_0.c
+g_ebisu_camera_vtx_F0 = 0x080000F0; // type:vtx size:0x40 source:model_0.c
+g_ebisu_camera_vtx_130 = 0x08000130; // type:vtx size:0x90 source:model_0.c
+g_ebisu_camera_vtx_1C0 = 0x080001C0; // type:vtx size:0x100 source:model_0.c
+g_ebisu_camera_vtx_2C0 = 0x080002C0; // type:vtx size:0x190 source:model_0.c
+g_ebisu_camera_vtx_450 = 0x08000450; // type:vtx size:0x140 source:model_0.c
+g_ebisu_camera_lights_590 = 0x08000590; // type:lights size:0x18 source:model_0.c
+g_ebisu_camera_lights_5A8 = 0x080005A8; // type:lights size:0x18 source:model_0.c
+g_ebisu_camera_dl_5C0 = 0x080005C0; // type:dl size:0x258 source:model_0.c

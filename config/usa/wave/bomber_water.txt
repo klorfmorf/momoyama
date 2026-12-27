@@ -1,3 +1,4 @@
 // Wave 1219 (0x4C3)
-g_bomber_water_dl = 0x08000040; // type:dl
-g_bomber_water_tex_1 = 0x08000090; // type:tex pic:bomberwater01_Rtex
+g_bomber_water_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model.c
+g_bomber_water_dl = 0x08000040; // type:dl size:0x48 source:model.c
+g_bomber_water_tex_1 = 0x08000090; // type:tex size:0x1000 pic:bomberwater01_Rtex

@@ -1,0 +1,22 @@
+// Wave 1227 (0x4CB)
+g_bomber_big3_vtx_0 = 0x08000000; // type:vtx size:0xC0 source:kiuso.c
+g_bomber_big3_vtx_C0 = 0x080000C0; // type:vtx size:0x1F0 source:kiuso.c
+g_bomber_big3_vtx_2B0 = 0x080002B0; // type:vtx size:0x60 source:kiuso.c
+g_bomber_big3_vtx_310 = 0x08000310; // type:vtx size:0x80 source:kiuso.c
+g_bomber_big3_vtx_390 = 0x08000390; // type:vtx size:0xE0 source:kiuso.c
+g_bomber_big3_vtx_470 = 0x08000470; // type:vtx size:0x100 source:kiuso.c
+g_bomber_big3_vtx_570 = 0x08000570; // type:vtx size:0xE0 source:kiuso.c
+g_bomber_big3_kiuso_dl = 0x08000650; // type:dl size:0x2B8 source:kiuso.c
+g_bomber_big3_vtx_910 = 0x08000910; // type:vtx size:0x1D0 source:laser_emitters.c
+g_bomber_big3_vtx_AE0 = 0x08000AE0; // type:vtx size:0x120 source:laser_emitters.c
+g_bomber_big3_laser_emitters_dl = 0x08000C00; // type:dl size:0x178 source:laser_emitters.c
+g_bomber_big3_vtx_D80 = 0x08000D80; // type:vtx size:0x40 source:laser.c
+g_bomber_big3_laser_dl = 0x08000DC0; // type:dl size:0x88 source:laser.c
+g_bomber_big3_vtx_E50 = 0x08000E50; // type:vtx size:0x40 source:steel_wall.c
+g_bomber_big3_steel_wall_dl = 0x08000E90; // type:dl size:0xA0 source:steel_wall.c
+g_bomber_big3_tex_1 = 0x08000F30; // type:tex size:0x1000 pic:bomberbig3_01_Rtex
+g_bomber_big3_tex_2 = 0x08001F30; // type:tex size:0x1000 pic:bomberbig3_02_Rtex
+g_bomber_big3_tex_3 = 0x08002F30; // type:tex size:0x1000 pic:bomberbig3_03_Rtex
+g_bomber_big3_tex_4 = 0x08003F30; // type:tex size:0x1000 pic:bomberbig3_04_Rtex
+g_bomber_big3_tex_5 = 0x08004F30; // type:tex size:0x800 pic:I8_bomberbig3_05_Rtex
+g_bomber_big3_tex_6 = 0x08005730; // type:tex size:0x1000 pic:bomberbig3_06_Rtex

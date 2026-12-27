@@ -1,0 +1,2 @@
+// Wave 146 (0x92)
+g_file_146_tex_1 = 0x0A000000; // type:tex size:0x1000 pic:file146_01_Dtex

@@ -1,0 +1,7 @@
+ebisumaru_face01_Etex = 0x0; // size:0x1000 raw:64x32
+ebisumaru_face02_Etex = 0x1000; // size:0x1000 raw:64x32
+ebisumaru_face03_Etex = 0x2000; // size:0x1000 raw:64x32
+ebisumaru_face04_Etex = 0x3000; // size:0x1000 raw:64x32
+ebisumaru_face05_Etex = 0x4000; // size:0x1000 raw:64x32
+ebisumaru_face06_Etex = 0x5000; // size:0x1000 raw:64x32
+ebisumaru_face07_Etex = 0x6000; // size:0x1000 raw:64x32

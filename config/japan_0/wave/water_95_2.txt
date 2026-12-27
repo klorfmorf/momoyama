@@ -1,0 +1,5 @@
+// Wave 622 (0x26E)
+g_water_95_2_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_water_95_2_dl_80 = 0x08000080; // type:dl size:0x28 source:model_0.c
+g_water_95_2_planes_B0 = 0x080000B0; // type:planes size:0x1A4 source:collision_B0.c
+g_water_95_2_tree_254 = 0x08000254; // type:tree size:0x1D4 source:collision_B0.c

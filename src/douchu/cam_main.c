@@ -20,7 +20,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/xvram.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 

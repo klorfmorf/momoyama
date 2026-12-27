@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_prop2/bomber_prop2.h"
+#include "gfx/bomber_prop2/bomber_prop2.h"
 
 void bomber_tall_stilt_house_init(Task *task, ObjSolid *obj)
 {

@@ -14,7 +14,7 @@
 #include "sys/anime.h"
 #include "sys/sd_main.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_enemy/bomber_enemy.h"
+#include "gfx/bomber_enemy/bomber_enemy.h"
 
 // clang-format off
 

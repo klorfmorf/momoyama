@@ -1,0 +1,11 @@
+// Wave 417 (0x1A1)
+g_rolling_rock_anim_44_keys = 0x08000000; // type:keys size:0x14 source:anim_44.anim
+g_rolling_rock_anim_44_joints = 0x08000014; // type:joints size:0x30 source:anim_44.anim
+g_rolling_rock_anim_44 = 0x08000044; // type:anim size:0xC source:anim_44.anim
+g_rolling_rock_vtx_50 = 0x08000050; // type:vtx size:0x1E0 source:model_50.c
+g_rolling_rock_vtx_230 = 0x08000230; // type:vtx size:0x200 source:model_50.c
+g_rolling_rock_vtx_430 = 0x08000430; // type:vtx size:0x1F0 source:model_50.c
+g_rolling_rock_vtx_620 = 0x08000620; // type:vtx size:0x110 source:model_50.c
+g_rolling_rock_lights_730 = 0x08000730; // type:lights size:0x18 source:model_50.c
+g_rolling_rock_dl_748 = 0x08000748; // type:dl size:0x190 source:model_50.c
+g_rolling_rock_tex_1 = 0x080008E0; // type:tex size:0x1000 pic:rollingrock01_Ntex

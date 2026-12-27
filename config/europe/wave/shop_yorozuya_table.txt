@@ -1,0 +1,5 @@
+// Wave 650 (0x28A)
+g_shop_yorozuya_table_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_shop_yorozuya_table_dl_180 = 0x08000180; // type:dl size:0x70 source:model_0.c
+g_shop_yorozuya_table_planes_1F0 = 0x080001F0; // type:planes size:0x118 source:collision_1F0.c
+g_shop_yorozuya_table_tree_308 = 0x08000308; // type:tree size:0x108 source:collision_1F0.c

@@ -1,0 +1,4 @@
+// Wave 603 (0x25B)
+g_waterfall_340_vtx_0 = 0x08000000; // type:vtx size:0x60 source:model_0.c
+g_waterfall_340_vtx_60 = 0x08000060; // type:vtx size:0x40 source:model_0.c
+g_waterfall_340_dl_A0 = 0x080000A0; // type:dl size:0x30 source:model_0.c

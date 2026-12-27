@@ -14,7 +14,7 @@
 #include "sys/tsk.h"
 #include "sys/yamamoto.h"
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
 static unsigned char *where_text;
 static unsigned char *where_copy_text;
 static unsigned char *which_text;
@@ -31,7 +31,7 @@ static SaveFile *saves[3] = {
     PAK_SLOT_SAVE(slots[0]), PAK_SLOT_SAVE(slots[1]), PAK_SLOT_SAVE(slots[2]),
 };
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short select_text[] = { 0xE5, 0xE6, 0xE7, 0x3A, 0x11, 0x34, 0x51, 0x52, 0x19, 0xD4, 0x00 };
 
 static unsigned short copy_text[] = { 0xE5, 0xE6, 0xE7, 0x3A, 0x10, 0x1F, 0x1A, 0x00 };
@@ -49,7 +49,7 @@ static unsigned short which_copy_text[] = { 0x03, 0x02, 0x4E, 0x37, 0x3A, 0x10, 
 
 static unsigned short mempack_ok_text[] = { 0xBA, 0x03, 0xE9, 0xEA, 0x01, 0xBB, 0x03, 0x30, 0x4E, 0x36, 0x00 };
 
-static unsigned short unused_text[] = { 0x67, 0x8B, 0x71, 0x88, 0xAF, 0x84, 0xA4, 0x8C, 0x65, 0x40, 0xF5, 0x1F, 0x13, 0x35,
+static unsigned short not_found_text[] = { 0x67, 0x8B, 0x71, 0x88, 0xAF, 0x84, 0xA4, 0x8C, 0x65, 0x40, 0xF5, 0x1F, 0x13, 0x35,
     0x2C, 0x1B, 0x3B, 0x00 };
 
 static unsigned short full_text[] = { 0x93, 0xAF, 0x7E, 0x76, 0xAF, 0x71, 0x40, 0x0F, 0x3C, 0x54, 0x0F, 0x4D, 0x1A, 0x01,
@@ -292,7 +292,7 @@ void mempack_delete_all(Task *menu)
 }
 
 // clang-format off
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
 static unsigned char *mempack_ok_text = (unsigned char *) "\002\004A\002\000  OK\001\002\005B\002\000 Go back";
 
 static unsigned char *full_text = (unsigned char *) "The game note is full.\001Please erase some data. 1 free\001note (and 16 pages) required.";
@@ -313,14 +313,11 @@ void mempack_create_prompt(Task *menu)
     L->title_panel = diary_rect_create(menu, 244, 22, 9, 0);
     diary_rect_set_color(L->title_panel, 0, 0, 0, 0x80, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     label = diary_text_create(L->title_panel, 4, 2, 10, mempack_ok_text);
-#else
-    label = diary_text_create(L->title_panel, 2, 2, 10, mempack_ok_text);
-#endif
-#ifdef JAPAN_0
     diary_text_set_font(label, 8, 10, 1, 4);
 #else
+    label = diary_text_create(L->title_panel, 2, 2, 10, mempack_ok_text);
     diary_text_set_font(label, 8, 12, 0, 2);
 #endif
 }
@@ -428,6 +425,35 @@ void mempack_start_fade_out(Task *menu, ObjSolid *obj)
     tsk_chg(mempack_fade_out);
 }
 
+#if defined(JAPAN_0) || defined(JAPAN_1)
+void mempack_wait_not_found(Task *menu, ObjSolid *obj)
+{
+    MempackWork *L = MEMPACK_WORK(menu);
+
+    if (L->timer == 0) {
+        tsk_chg(mempack_start);
+    }
+
+    L->timer--;
+}
+
+void mempack_disp_not_found(Task *menu, ObjSolid *obj)
+{
+    MempackWork *L = MEMPACK_WORK(menu);
+    Task *label;
+
+    mempack_delete_all(menu);
+    L->panels[0] = diary_rect_create(menu, 48, 100, 9, 5);
+    diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
+
+    label = diary_text_create(L->panels[0], 4, 4, 10, not_found_text);
+    diary_text_set_font(label, 10, 12, 2, 4);
+
+    L->timer = 90;
+    tsk_chg(mempack_wait_not_found);
+}
+#endif
+
 void mempack_wait_full(Task *menu, ObjSolid *obj)
 {
     MempackWork *L = MEMPACK_WORK(menu);
@@ -447,7 +473,7 @@ void mempack_disp_full(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 90, 9, 6);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_create(L->panels[0], 20, 6, 10, full_text);
 #else
     diary_text_create(L->panels[0], 4, 0, 10, full_text);
@@ -476,7 +502,7 @@ void mempack_disp_no_pages(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 90, 9, 6);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_create(L->panels[0], 20, 6, 10, no_pages_text);
 #else
     diary_text_create(L->panels[0], 4, 0, 10, no_pages_text);
@@ -499,14 +525,11 @@ void disp_pack_err(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 90, 9, 7);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     label = diary_text_create(L->panels[0], 4, 4, 10, mempack_pak_error_text);
-#else
-    label = diary_text_create(L->panels[0], 4, 3, 10, mempack_pak_error_text);
-#endif
-#ifdef JAPAN_0
     diary_text_set_font(label, 10, 12, 2, 4);
 #else
+    label = diary_text_create(L->panels[0], 4, 3, 10, mempack_pak_error_text);
     diary_text_set_font(label, 8, 12, 1, 1);
 #endif
 
@@ -517,7 +540,7 @@ void disp_pack_err(Task *menu, ObjSolid *obj)
 void mempack_halt_inserted(Task *task, ObjSolid *obj) {}
 
 // clang-format off
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
 static unsigned char *inserted_text = (unsigned char *) "The Controller Pak has now been \001connected. Please press the Reset \001Button and start from the\001beginning.";
 
 static unsigned char *no_pak_text = (unsigned char *) "The Controller Pak is not \001connected. Data cannot be saved.\001Is that OK?";
@@ -537,14 +560,11 @@ void mempack_disp_inserted(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 90, 9, 7);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     label = diary_text_create(L->panels[0], 4, 4, 10, inserted_text);
-#else
-    label = diary_text_create(L->panels[0], 4, 3, 10, inserted_text);
-#endif
-#ifdef JAPAN_0
     diary_text_set_font(label, 10, 12, 2, 4);
 #else
+    label = diary_text_create(L->panels[0], 4, 3, 10, inserted_text);
     diary_text_set_font(label, 8, 12, 1, 1);
 #endif
 
@@ -576,7 +596,7 @@ void mempack_disp_no_pak(Task *menu, ObjSolid *obj)
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
     label = diary_text_create(L->panels[0], 4, 4, 10, no_pak_text);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_set_font(label, 10, 12, 1, 4);
 #else
     diary_text_set_font(label, 8, 12, 1, 2);
@@ -606,14 +626,11 @@ void mempack_disp_destroyed(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 90, 9, 7);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     label = diary_text_create(L->panels[0], 12, 4, 10, destroyed_text);
-#else
-    label = diary_text_create(L->panels[0], 4, 3, 10, destroyed_text);
-#endif
-#ifdef JAPAN_0
     diary_text_set_font(label, 10, 12, 2, 4);
 #else
+    label = diary_text_create(L->panels[0], 4, 3, 10, destroyed_text);
     diary_text_set_font(label, 8, 12, 1, 1);
 #endif
 
@@ -661,7 +678,7 @@ void mempack_create_note(Task *menu, ObjSolid *obj)
 void mempack_disp_creating_note(Task *menu, ObjSolid *obj)
 {
     MempackWork *L = MEMPACK_WORK(menu);
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     Task *label;
 #endif
 
@@ -669,7 +686,7 @@ void mempack_disp_creating_note(Task *menu, ObjSolid *obj)
     L->panels[0] = diary_rect_create(menu, 48, 100, 9, 5);
     diary_rect_set_color(L->panels[0], 0, 0, 0xFF, 0x80, 1);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_create(L->panels[0], 32, 4, 10, creating_text);
 #else
     label = diary_text_create(L->panels[0], 8, 4, 10, creating_text);
@@ -746,7 +763,7 @@ void mempack_use_pak_main(Task *menu, ObjSolid *obj)
                     case PFS_ERR_INVALID:
                         PRINTF(("ゴエモンノートを作成します\n"));
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
                         if (pak_count_files() == 0
                             && g_mem_pak->used_files >= g_mem_pak->max_files) {
                             tsk_chg(mempack_disp_full);
@@ -785,7 +802,7 @@ void mempack_use_pak_menu(Task *menu, ObjSolid *obj)
 
     mempack_delete_panels(menu);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->panels[0] = diary_rect_create(menu, 48, 80, 9, 4);
 #else
     L->panels[0] = diary_rect_create(menu, 56, 80, 9, 4);
@@ -793,13 +810,13 @@ void mempack_use_pak_menu(Task *menu, ObjSolid *obj)
 
     diary_rect_set_color(L->panels[0], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     label = diary_text_create(L->panels[0], 6, 4, 10, use_pak_text);
 #else
     label = diary_text_create(L->panels[0], 26, 5, 10, (unsigned char *)"Use Controller Pak");
 #endif
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->panels[1] = diary_rect_create(menu, 48, 122, 9, 4);
 #else
     L->panels[1] = diary_rect_create(menu, 56, 122, 9, 4);
@@ -807,7 +824,7 @@ void mempack_use_pak_menu(Task *menu, ObjSolid *obj)
 
     diary_rect_set_color(L->panels[1], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_create(L->panels[1], 6, 4, 10, not_use_pak_text);
 #else
     diary_text_create(L->panels[1], 26, 5, 10, (unsigned char *)"Not use Controller Pak");
@@ -931,7 +948,7 @@ void mempack_which_main(Task *menu, ObjSolid *obj)
                     L->cursor = diary_arrow_create(menu, 16, 0, 10);
                     mempack_place_cursor(L->cursor, L->panels[cur_choice]);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                     diary_text_set_font(diary_text_create(L->cursor, -40, -5, 10, where_text), 8, 8,
                                         2, 4);
 #else
@@ -987,7 +1004,7 @@ void mempack_diary_main(Task *menu, ObjSolid *obj)
     int slot;
     MempackWork *L = MEMPACK_WORK(menu);
     SaveFile **state;
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     Task *label;
 #endif
 
@@ -1027,7 +1044,7 @@ void mempack_diary_main(Task *menu, ObjSolid *obj)
                 mempack_move_cursor(menu, MEMPACK_DIARY_1);
                 link2D_move(L->panels[cur_choice], 30, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 label = diary_text_create(L->cursor, -40, -5, 10, which_text);
                 diary_text_set_font(label, 8, 8, 2, 4);
 #else
@@ -1043,7 +1060,7 @@ void mempack_diary_main(Task *menu, ObjSolid *obj)
                 mempack_move_cursor(menu, MEMPACK_DIARY_1);
                 link2D_move(L->panels[cur_choice], 30, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 label = diary_text_create(L->cursor, -40, -5, 10, which_text);
                 diary_text_set_font(label, 8, 8, 2, 4);
 #else
@@ -1065,7 +1082,7 @@ void mempack_diary_main(Task *menu, ObjSolid *obj)
 void mempack_diary_menu(Task *menu, ObjSolid *obj)
 {
     MempackWork *L = MEMPACK_WORK(menu);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     Task *label;
 #endif
     Task *entry;
@@ -1084,7 +1101,7 @@ void mempack_diary_menu(Task *menu, ObjSolid *obj)
         diary_rect_set_color(L->panels[i], 0x20, 0x20, 0x20, 0x60, 0);
     }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     diary_text_create(L->panels[0], 10, 2, 10, select_text);
     label = diary_text_create(L->panels[MEMPACK_COPY], 2, 2, 10, copy_text);
     diary_text_set_font(label, 12, 12, 1, 4);
@@ -1120,7 +1137,7 @@ void mempack_start(Task *menu, ObjSolid *obj)
     L->link.x = 0;
     L->link.y = 0;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     PRINTF(("task: arrow create \n"));
 #endif
 
@@ -1154,7 +1171,7 @@ void Dtsk_disp_mempack(Task *menu, ObjSolid *obj)
 }
 
 // clang-format off
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
 static unsigned char *where_text = (unsigned char *) "Where?";
 
 static unsigned char *where_copy_text = (unsigned char *) "Where to copy?";

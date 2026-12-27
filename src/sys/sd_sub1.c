@@ -74,7 +74,11 @@ static float pitch_table[76] = {
     1.414213f / 2, 1.498306f / 2, 1.5874f / 2, 1.681791f / 2, 1.781796f / 2, 1.887747f / 2,
     1.0f, 1.059463f, 1.122462f, 1.189207f, 1.259921f, 1.334839f,
     1.414213f, 1.498306f, 1.5874f, 1.681791f, 1.781796f, 1.887747f,
+#if defined(JAPAN_0) || defined(JAPAN_1)
+    2.0f, 0.0f, 0.0f, 0.0f,
+#else
     2.0f, 2.0f, 0.0f, 0.0f,
+#endif
 };
 
 // clang-format on
@@ -91,13 +95,13 @@ void SdSeqInt(void)
         }
     }
 
-    if (g_sd_fade_volume[0] != 0 && g_bgm_paused == 0 && !(g_sd_tick_count & 3)) {
+    if (g_sd_fade_volume != 0 && g_bgm_paused == 0 && !(g_sd_tick_count & 3)) {
         g_sd_fade_timer--;
         if (g_sd_fade_timer == 0) {
             g_sd_fade_timer = g_sd_fade_speed;
-            g_sd_fade_volume[0] -= 4;
+            g_sd_fade_volume -= 4;
 
-            if (g_sd_fade_volume[0] < 0x10) {
+            if (g_sd_fade_volume < 0x10) {
                 SsAllOff();
             }
         }
@@ -133,9 +137,9 @@ void SdSeqInt(void)
     }
 
     if (g_bgm_volume_step != 0 && !(g_sd_tick_count & 1)) {
-        g_bgm_volume[0] += g_bgm_volume_step;
+        g_bgm_volume += g_bgm_volume_step;
 
-        if (g_bgm_volume[0] == 0xD0 || g_bgm_volume[0] == 0) {
+        if (g_bgm_volume == 0xD0 || g_bgm_volume == 0) {
             g_bgm_volume_step = 0;
         }
     }
@@ -359,7 +363,7 @@ void sd_sub1_update_fade(void)
         return;
     }
 
-    if (g_sd_fade_volume[0] != 0) {
+    if (g_sd_fade_volume != 0) {
         volxset();
         return;
     }
@@ -448,8 +452,8 @@ void volxset(void)
     if (g_sd->volume_scale != 0) {
         vol = (g_sd->volume_scale * vol) >> 8;
     }
-    if (g_sd_fade_volume[0] != 0) {
-        vol = (g_sd_fade_volume[0] * vol) >> 8;
+    if (g_sd_fade_volume != 0) {
+        vol = (g_sd_fade_volume * vol) >> 8;
     }
 
     id = g_sd->code & 0x7FFF;
@@ -457,8 +461,8 @@ void volxset(void)
         if (g_bgm_fade_volume != 0) {
             vol = (g_bgm_fade_volume * vol) >> 8;
         }
-        if (g_bgm_volume[0] != 0) {
-            vol = (g_bgm_volume[0] * vol) >> 8;
+        if (g_bgm_volume != 0) {
+            vol = (g_bgm_volume * vol) >> 8;
         }
     }
 

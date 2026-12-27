@@ -1,0 +1,5 @@
+// Wave 535 (0x217)
+g_water_350_vtx_0 = 0x08000000; // type:vtx size:0x60 source:model_0.c
+g_water_350_dl_60 = 0x08000060; // type:dl size:0x20 source:model_0.c
+g_water_350_planes_80 = 0x08000080; // type:planes size:0x1A4 source:collision_80.c
+g_water_350_tree_224 = 0x08000224; // type:tree size:0x192 source:collision_80.c

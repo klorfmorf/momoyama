@@ -1,0 +1,7 @@
+diary.o
+mempack.o
+diary_frame.o
+gnote.o
+gnote_name.o
+pak_check.o
+option.o

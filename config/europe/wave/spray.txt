@@ -1,0 +1,7 @@
+// Wave 1196 (0x4AC)
+g_spray_anim_58_keys = 0x08000000; // type:keys size:0x26 source:anim_58.anim
+g_spray_anim_58_joints = 0x08000028; // type:joints size:0x30 source:anim_58.anim
+g_spray_anim_58 = 0x08000058; // type:anim size:0xC source:anim_58.anim
+g_spray_vtx_70 = 0x08000070; // type:vtx size:0x80 source:model_70.c
+g_spray_dl_F0 = 0x080000F0; // type:dl size:0xA0 source:model_70.c
+g_spray_tex_1 = 0x08000190; // type:tex size:0x800 pic:I8_spray01_Btex

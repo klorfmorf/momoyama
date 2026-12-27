@@ -1,0 +1,3 @@
+// Wave 534 (0x216)
+g_water_339_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_339_dl_40 = 0x08000040; // type:dl size:0x18 source:model_0.c

@@ -15,10 +15,10 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/bomber_hud/bomber_hud.h"
-#include "data/gfx/burst/burst.h"
-#include "data/gfx/impact/impact.h"
+#include "files/enums.h"
+#include "gfx/bomber_hud/bomber_hud.h"
+#include "gfx/burst/burst.h"
+#include "gfx/impact/impact.h"
 
 int trig_atan2(float y, float x);
 

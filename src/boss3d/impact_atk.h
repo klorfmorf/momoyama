@@ -197,9 +197,7 @@ unsigned char impact_atk_count_press(unsigned char *counter, unsigned char value
 void impact_atk_read_rush_command(int port);
 void impact_atk_read_nga_hou_command(int port);
 void impact_atk_read_kick_command(int port);
-#ifndef JAPAN_0
 void impact_atk_nop(void);
-#endif
 void impact_atk_read_guard_command(int port);
 int impact_atk_punch_create(int kind, float scale, float grow, float shrink, float life,
                             unsigned char hit_kind);
@@ -267,9 +265,7 @@ void impact_atk_guard_raise(Task *task, ObjSolid *obj);
 void impact_atk_guard_wait(Task *task, ObjSolid *obj);
 void impact_atk_guard_lower(Task *task, ObjSolid *obj);
 void impact_atk_guard_hold(Task *task, ObjSolid *obj);
-#ifndef JAPAN_0
 void impact_atk_guard_nop(void);
-#endif
 void impact_atk_guard_end(Task *task, ObjSolid *obj);
 int impact_atk_is_guard_released(Task *task);
 void impact_atk_guard_place(Task *task);

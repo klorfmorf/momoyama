@@ -1,5 +1,5 @@
-# The flags are in compile_flags.txt. This only sets which diagnostics the editor shows:
-# the code has to match what IDO compiled, so it breaks some rules of modern C on purpose.
+# The flags are in compile_flags.txt. This file only selects which diagnostics the editor shows.
+# The code has to match what IDO compiled, so it breaks some rules of modern C on purpose.
 CompileFlags:
   Add:
     - -Wno-error=incompatible-pointer-types
@@ -16,7 +16,7 @@ Diagnostics:
       - bugprone-integer-division
       - bugprone-sizeof-expression
 ---
-# Pieces of a .c file, which do not compile on their own.
+# Fragments of a .c file that do not compile on their own.
 If:
   PathMatch: .*\.inc\.c
 Diagnostics:

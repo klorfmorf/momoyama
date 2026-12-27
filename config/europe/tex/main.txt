@@ -1,0 +1,6 @@
+I4_window_large = 0x8005C680; // size:0x2400 raw:256x72
+I4_window_small = 0x8005EA80; // size:0x2400 raw:256x72
+I4_window_medium = 0x80060E80; // size:0x2400 raw:256x72
+I4_font = 0x800634B0; // size:0x900 raw:8x576
+scenario_cursor = 0x80076C38; // size:0x1000 raw:32x64
+scenario_button = 0x80077C40; // size:0x400 raw:32x16

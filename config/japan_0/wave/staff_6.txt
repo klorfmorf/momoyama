@@ -1,0 +1,2 @@
+// Wave 1260 (0x4EC)
+g_staff_6_tex_1 = 0x08000000; // type:tex size:0x1010 pic:C4_staff6_01_Otex

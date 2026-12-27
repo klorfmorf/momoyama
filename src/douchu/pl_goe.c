@@ -9,6 +9,7 @@
 #include "douchu/pl_interact.h"
 #include "douchu/pl_se.h"
 #include "enemy/ene_spawn.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
@@ -125,7 +126,7 @@ void pl_goe_chain_pipe_reel_out_air(Task *task, ObjSolid *obj)
     }
 
     task->Pcontrol->ene_D =
-        pl_act_find_aim_target(task, g_ene_mgr.col_root, ACTOR_MANJI_BLOCK, 0x80, 115.0f);
+        pl_act_find_aim_target(task, g_ene_mgr.col_root, OBJECT_manji_block, 0x80, 115.0f);
     target = task->Pcontrol->ene_D;
     target_solid = target != NULL ? (ObjSolid *)target->obj_head : NULL;
     PRINTF(("00:pl_ty[%f]\n", obj->ty));

@@ -266,7 +266,7 @@ typedef struct Sys {
     /* 0xCF8B8 */ Task *menu_tasks[8];
     /* 0xCF8D8 */ void *pl_mgr_task;
     /* 0xCF8DC */ void *dummy_task;
-    /* 0xCF8E0 */ Task *actor_mgr_task;
+    /* 0xCF8E0 */ Task *enemy_main_task;
     /* 0xCF8E4 */ void *skybox_mgr_task;
     /* 0xCF8E8 */ Task *stage_lighting_task;
     /* 0xCF8EC */ Task *script_task;

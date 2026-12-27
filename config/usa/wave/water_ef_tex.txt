@@ -1,2 +1,2 @@
 // Wave 379 (0x17B)
-g_water_ef_tex_1 = 0x09000000; // type:tex pic:I8_wateref01_Ntex
+g_water_ef_tex_1 = 0x09000000; // type:tex size:0x800 pic:I8_wateref01_Ntex

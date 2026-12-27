@@ -1,2 +1,25 @@
 // Wave 423 (0x1A7)
-g_hanging_ceiling_tex_1 = 0x08000CE0; // type:tex pic:hangingceiling01_Ntex
+g_hanging_ceiling_anim_64_keys = 0x08000000; // type:keys size:0x1 source:anim_64.anim
+g_hanging_ceiling_anim_64_joints = 0x08000004; // type:joints size:0x60 source:anim_64.anim
+g_hanging_ceiling_anim_64 = 0x08000064; // type:anim size:0xC source:anim_64.anim
+g_hanging_ceiling_hit_14C_keys = 0x08000070; // type:keys size:0x12 source:hit_14C.anim
+g_hanging_ceiling_hit_14C_items = 0x08000084; // type:items size:0xC8 source:hit_14C.anim
+g_hanging_ceiling_hit_14C = 0x0800014C; // type:hit size:0xC source:hit_14C.anim
+g_hanging_ceiling_vtx_160 = 0x08000160; // type:vtx size:0x100 source:model_160.c
+g_hanging_ceiling_vtx_260 = 0x08000260; // type:vtx size:0x40 source:model_160.c
+g_hanging_ceiling_vtx_2A0 = 0x080002A0; // type:vtx size:0x40 source:model_160.c
+g_hanging_ceiling_vtx_2E0 = 0x080002E0; // type:vtx size:0x100 source:model_160.c
+g_hanging_ceiling_vtx_3E0 = 0x080003E0; // type:vtx size:0x100 source:model_160.c
+g_hanging_ceiling_vtx_4E0 = 0x080004E0; // type:vtx size:0x40 source:model_160.c
+g_hanging_ceiling_vtx_520 = 0x08000520; // type:vtx size:0x40 source:model_160.c
+g_hanging_ceiling_lights_560 = 0x08000560; // type:lights size:0x18 source:model_160.c
+g_hanging_ceiling_lights_578 = 0x08000578; // type:lights size:0x18 source:model_160.c
+g_hanging_ceiling_dl_590 = 0x08000590; // type:dl size:0x100 source:model_160.c
+g_hanging_ceiling_lights_690 = 0x08000690; // type:lights size:0x18 source:model_160.c
+g_hanging_ceiling_lights_6A8 = 0x080006A8; // type:lights size:0x18 source:model_160.c
+g_hanging_ceiling_dl_6C0 = 0x080006C0; // type:dl size:0x188 source:model_160.c
+g_hanging_ceiling_lights_848 = 0x08000848; // type:lights size:0x18 source:model_160.c
+g_hanging_ceiling_dl_860 = 0x08000860; // type:dl size:0xB0 source:model_160.c
+g_hanging_ceiling_planes_910 = 0x08000910; // type:planes size:0x1F4 source:collision_910.c
+g_hanging_ceiling_tree_B04 = 0x08000B04; // type:tree size:0x1D4 source:collision_910.c
+g_hanging_ceiling_tex_1 = 0x08000CE0; // type:tex size:0x1000 pic:hangingceiling01_Ntex

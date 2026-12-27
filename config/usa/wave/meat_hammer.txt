@@ -1,2 +1,8 @@
 // Wave 792 (0x318)
-g_meat_hammer_tex_1 = 0x08000750; // type:tex pic:meathammer01_Ntex
+g_meat_hammer_vtx_0 = 0x08000000; // type:vtx size:0x200 source:model_0.c
+g_meat_hammer_vtx_200 = 0x08000200; // type:vtx size:0x180 source:model_0.c
+g_meat_hammer_vtx_380 = 0x08000380; // type:vtx size:0x140 source:model_0.c
+g_meat_hammer_lights_4C0 = 0x080004C0; // type:lights size:0x18 source:model_0.c
+g_meat_hammer_lights_4D8 = 0x080004D8; // type:lights size:0x18 source:model_0.c
+g_meat_hammer_dl_4F0 = 0x080004F0; // type:dl size:0x260 source:model_0.c
+g_meat_hammer_tex_1 = 0x08000750; // type:tex size:0x1000 pic:meathammer01_Ntex

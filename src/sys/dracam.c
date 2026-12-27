@@ -117,7 +117,7 @@ Task *dracam_destroy(Task *task)
     return NULL;
 }
 
-static const char D_8007B070[] = "Error: _type_=%d \n";
+static const char camera_type_error_text[] = "Error: _type_=%d \n";
 
 int dracam_is_moving(Task *task)
 {
@@ -487,7 +487,7 @@ void dralig_move_ambient(Task *task, unsigned char r, unsigned char g, unsigned 
     L->ambient_b_speed = ABS_DIFF(L->ambient_b_target, L->ambient_b) / L->steps;
 }
 
-static const char D_8007B114[] = "Error: _type_=%d \n";
+static const char light_type_error_text[] = "Error: _type_=%d \n";
 
 Task *dralig_create(Task *task, int priority)
 {

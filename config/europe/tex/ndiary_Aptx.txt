@@ -1,0 +1,5 @@
+diaryuni01_Atex = 0x0; // size:0xBA
+diaryuni02_Atex = 0xC0; // size:0x35
+gnote01_Atex = 0x100; // size:0x3571
+gnote02_Atex = 0x3680; // size:0x3285
+gnote03_Atex = 0x6910; // size:0x25BC

@@ -17,9 +17,9 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/item_effect/item_effect.h"
+#include "files/enums.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/item_effect/item_effect.h"
 
 extern Task *g_pl[2];
 extern ObjSolid *g_pl_sld;

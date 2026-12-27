@@ -4,8 +4,10 @@
 #include "common.h"
 
 #define PAK_COMPANY_CODE 0x4134
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 #define PAK_GAME_CODE 0x4E47354A
+#elif defined(EUROPE)
+#define PAK_GAME_CODE 0x4E473550
 #else
 #define PAK_GAME_CODE 0x4E473545
 #endif

@@ -19,8 +19,8 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/hud_UNI_TEX/hud_UNI_TEX.h"
+#include "files/enums.h"
+#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
 
 // clang-format off
 

@@ -6,13 +6,13 @@
 #include "bomber/bomber.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/pause_uni/pause_uni.h"
+#include "files/enums.h"
+#include "gfx/pause_uni/pause_uni.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static CmapCastle list[5] = {
     { 3, { 0x003, 0x002, 0x123, 0x111, 0x112, 0x113 }, 2, 0,
       {

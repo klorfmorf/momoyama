@@ -1,0 +1,2 @@
+// Wave 1273 (0x4F9)
+g_staff_19_tex_1 = 0x08000000; // type:tex size:0x848 pic:C4_staff19_01_Otex

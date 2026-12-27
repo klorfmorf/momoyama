@@ -21,8 +21,8 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/atlas/atlas.h"
+#include "files/enums.h"
+#include "gfx/atlas/atlas.h"
 
 // clang-format off
 // <<<<< bss >>>>>
@@ -481,7 +481,7 @@ void dinfo_main(Task *dinfo, ObjSolid *obj)
 
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
     gfx = yamamoto_begin_fill(gfx);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     gfx = yamamoto_fill_rect(gfx, L->x, L->y, 114, 16, 0, 0, 0, 128);
 #else
     gfx = yamamoto_fill_rect(gfx, L->x, L->y, 168, 16, 0, 0, 0, 128);
@@ -490,7 +490,7 @@ void dinfo_main(Task *dinfo, ObjSolid *obj)
     yamamoto_set_font_pal(gfx, 0);
     gfx = yamamoto_begin_text(gfx);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_size(10, 12, 2, 4);
 #else
     yamamoto_set_font_size(8, 12, 1, 4);
@@ -532,7 +532,7 @@ Task *dinfo_create(Task *task, int x, int y, int draw_list)
 
     yamamoto_alloc_solid_front(dinfo, draw_list);
     L = DINFO_WORK(dinfo);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->gfx = amem_alloc(g_sys->memory_blocks, 930);
 #else
     L->gfx = amem_alloc(g_sys->memory_blocks, 2500);

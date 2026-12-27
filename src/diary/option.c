@@ -15,8 +15,8 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "data/files/enums.h"
-#include "data/gfx/diary_uni/diary_uni.h"
+#include "files/enums.h"
+#include "gfx/diary_uni/diary_uni.h"
 
 typedef enum OptionState {
     OPTION_START = 0,
@@ -34,7 +34,7 @@ typedef enum OptionState {
 // clang-format off
 
 // <<<<< data >>>>>
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short ok_text[] = { 0xBA, 0x3, 0xE9, 0xEA, 0x1, 0xBB, 0x3, 0x30, 0x4E, 0x36, 0 };
 
 static unsigned short title_text[] = { 0x62, 0xA6, 0x69, 0x8F, 0x8B, 0 };
@@ -354,16 +354,13 @@ Task *option_sound_type_create(Task *task, int x, int y, int draw_list, int valu
 
     L->sprite_screen = sprite = yamamoto_create_sp_screen(sel, 2, draw_list);
     if (sprite == -1) {
-#ifndef JAPAN_0
         PRINTF(("Error: not create sprite screen!"));
-#endif
-
         return NULL;
     }
 
     L->value = value;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->glyph_width = 12;
 #else
     L->glyph_width = 8;
@@ -398,7 +395,7 @@ void option_sound_test_main(Task *sel, ObjSolid *obj)
 
     g_diary_dl = yamamoto_begin_text(g_diary_dl);
     g_diary_dl = yamamoto_set_font_pal(g_diary_dl, L->color);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     g_diary_dl = yamamoto_draw_text(g_diary_dl, L->link.x + 26, L->link.y + 32,
 #else
     g_diary_dl = yamamoto_draw_text(g_diary_dl, L->link.x + 18, L->link.y + 32,
@@ -442,16 +439,13 @@ Task *option_sound_test_create(Task *task, int x, int y, int draw_list, int valu
 
     L->sprite_screen = sprite = yamamoto_create_sp_screen(sel, 2, draw_list);
     if (sprite == -1) {
-#ifndef JAPAN_0
         PRINTF(("Error: not create sprite screen!"));
-#endif
-
         return NULL;
     }
 
     L->value = value;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     L->glyph_width = 12;
 #else
     L->glyph_width = 8;
@@ -519,7 +513,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->title_panel = diary_rect_create(option, 244, 22, 9, 0);
             diary_rect_set_color(L->title_panel, 0, 0, 0, 0x80, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             label = diary_text_create(L->title_panel, 4, 2, 10, ok_text);
             diary_text_set_font(label, 8, 10, 1, 4);
 #else
@@ -559,7 +553,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[0] = diary_rect_create(option, 78, 28, 6, 1);
             diary_rect_set_color(L->panels[0], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             label = diary_text_create(L->panels[0], 48, 2, 7, title_text);
             diary_text_set_font(label, 12, 12, 1, 4);
 #else
@@ -570,7 +564,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[1] = diary_rect_create(option, 48, 104, 6, 4);
             diary_rect_set_color(L->panels[1], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_create(L->panels[1], 60, 4, 7, erase_text);
 #else
             diary_text_create(L->panels[1], 52, 4, 7, erase_text);
@@ -579,7 +573,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[2] = diary_rect_create(option, 48, 144, 6, 4);
             diary_rect_set_color(L->panels[2], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_create(L->panels[2], 68, 4, 7, sound_text);
 #else
             diary_text_create(L->panels[2], 76, 4, 7, sound_text);
@@ -655,7 +649,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[0] = diary_rect_create(option, 78, 28, 6, 1);
             diary_rect_set_color(L->panels[0], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             label = diary_text_create(L->panels[0], 48, 2, 7, title_text);
             diary_text_set_font(label, 12, 12, 1, 4);
 #else
@@ -666,7 +660,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[1] = diary_rect_create(option, 48, 88, 6, 4);
             diary_rect_set_color(L->panels[1], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_create(L->panels[1], 60, 4, 7, erase_text);
 #else
             diary_text_create(L->panels[1], 52, 4, 7, erase_text);
@@ -675,7 +669,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[2] = diary_rect_create(option, 48, 128, 6, 4);
             diary_rect_set_color(L->panels[2], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_create(L->panels[2], 68, 4, 7, sound_text);
 #else
             diary_text_create(L->panels[2], 76, 4, 7, sound_text);
@@ -684,7 +678,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[3] = diary_rect_create(option, 48, 168, 6, 4);
             diary_rect_set_color(L->panels[3], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             diary_text_create(L->panels[3], 46, 4, 7, boss_text);
 #else
             label = diary_text_create(L->panels[3], 8, 4, 7, boss_text);
@@ -768,7 +762,7 @@ void option_main(Task *option, ObjSolid *obj)
             L->panels[0] = diary_rect_create(option, 78, 28, 6, 1);
             diary_rect_set_color(L->panels[0], 0x20, 0x20, 0x20, 0x60, 0);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             label = diary_text_create(L->panels[0], 36, 2, 7, sound_text);
             diary_text_set_font(label, 12, 12, 1, 4);
 #else

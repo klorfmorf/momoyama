@@ -1,2 +1,8 @@
 // Wave 498 (0x1F2)
-g_koro_tex_1 = 0x080003A0; // type:tex pic:koro01_Ntex
+g_koro_anim_4C_keys = 0x08000000; // type:keys size:0x1A source:anim_4C.anim
+g_koro_anim_4C_joints = 0x0800001C; // type:joints size:0x30 source:anim_4C.anim
+g_koro_anim_4C = 0x0800004C; // type:anim size:0xC source:anim_4C.anim
+g_koro_vtx_60 = 0x08000060; // type:vtx size:0xC0 source:model_60.c
+g_koro_vtx_120 = 0x08000120; // type:vtx size:0x180 source:model_60.c
+g_koro_dl_2A0 = 0x080002A0; // type:dl size:0x100 source:model_60.c
+g_koro_tex_1 = 0x080003A0; // type:tex size:0x1000 pic:koro01_Ntex

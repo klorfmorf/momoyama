@@ -68,12 +68,12 @@ typedef struct ScenarioProgress {
     /* 0x14 */ unsigned int file_addr;
 } ScenarioProgress;  // size = 0x18
 
-typedef struct ScenarioPageMark {
+typedef struct ScenarioButton {
     /* 0x00 */ int x;
     /* 0x04 */ int y;
     /* 0x08 */ unsigned short *texture;
     /* 0x0C */ unsigned int blink_pattern;
-} ScenarioPageMark;  // size = 0x10
+} ScenarioButton;  // size = 0x10
 
 typedef struct ChoiceEntry {
     /* 0x00 */ int x;
@@ -85,7 +85,7 @@ typedef struct ChoiceEntry {
 
 typedef struct ScenarioWork {
     /* 0x00 */ unsigned char cursor_blink;
-    /* 0x01 */ unsigned char page_mark_blink;
+    /* 0x01 */ unsigned char button_blink;
 } ScenarioWork;  // size = 0x2
 
 #define SCENARIO_WORK(task) ((ScenarioWork *)(task)->work.words)
@@ -113,7 +113,7 @@ short *scenario_put_char(int window, short *text);
 int scenario_wait_char(void);
 short *scenario_put_ctrl_code(int window, short *text);
 void scenario_start_page_wait(void);
-void scenario_draw_page_mark(void);
+void scenario_draw_button(void);
 void scenario_wait_page(void);
 void scenario_wait_btn(void);
 void scenario_open_window(void);

@@ -23,8 +23,8 @@
 #include "sys/tsk.h"
 #include "sys/vpak.h"
 #include "sys/warp.h"
-#include "data/files/enums.h"
-#include "data/gfx/momo/momo.h"
+#include "files/enums.h"
+#include "gfx/momo/momo.h"
 
 // clang-format off
 
@@ -57,8 +57,8 @@ static Boss3dModelAnim anim_barge_back = { (unsigned int)g_momo_anim_9AF0 + ANIM
 
 static Boss3dModelAnim anim_pull = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
 
-#ifdef JAPAN_0
-static Boss3dModelAnim anim_unused = { 0x1800A6E4, 21, FILE_MOMO };
+#if defined(JAPAN_0) || defined(JAPAN_1)
+static Boss3dModelAnim anim_unused = { (unsigned int)g_momo_anim_A6E4 + ANIME_KIND_ANIME, 21, FILE_MOMO };
 #else
 static Boss3dModelAnim anim_unused = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
 #endif
@@ -133,7 +133,15 @@ void momo_intro_wait(Task *task, ObjSolid *obj)
     momo_set_guard_demo();
     boss3d_util_task_anim_loop(task, 80.0f);
     task->BSvy = 0.3f;
+#ifdef EUROPE
+    if (g_sys->stage_group == STAGE_GROUP_BOSS3D) {
+        task->BStimer = 100;
+    } else {
+        task->BStimer = 90;
+    }
+#else
     task->BStimer = 100;
+#endif
     tsk_chg(momo_intro_smoke);
 }
 
@@ -152,7 +160,11 @@ void momo_intro_smoke(Task *task, ObjSolid *obj)
         if (g_sys->stage_group == STAGE_GROUP_BOSS3D) {
             scTalkStart(0x212);
         } else {
+#ifdef EUROPE
+            task->BStimer2 = 1;
+#else
             task->BStimer2 = 80;
+#endif
         }
 
         tsk_chg(momo_intro_talk);
@@ -962,7 +974,11 @@ void momo_meteor_fade(Task *task, ObjSolid *obj)
     }
 
     if (boss_03_all_work->dark_alpha == 200) {
+#ifdef EUROPE
+        task->BStimer = 750;
+#else
         task->BStimer = 1000;
+#endif
         task->BStimer2 = 1;
         task->BSmeteor_interval = 100;
         tsk_chg(momo_meteor_fire);

@@ -76,9 +76,16 @@ typedef struct OpChrTombiWork {
     /* 0x0C */ float y;
     /* 0x10 */ float center_z;
     /* 0x14 */ float radius;
+#ifdef EUROPE
+    /* 0x18 */ float angle_sum;
+    /* 0x1C */ unsigned short angle;
+    /* 0x1E */ unsigned char unk_1e[0x2];
+} OpChrTombiWork;  // size = 0x20
+#else
     /* 0x18 */ unsigned short angle;
     /* 0x1A */ unsigned char unk_1a[0x2];
 } OpChrTombiWork;  // size = 0x1C
+#endif
 
 #define OP_CHR_TOMBI_WORK(task) ((OpChrTombiWork *)(task)->work.words)
 

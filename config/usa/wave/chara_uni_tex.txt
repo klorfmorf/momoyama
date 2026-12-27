@@ -1,2 +1,2 @@
 // Wave 370 (0x172)
-g_chara_uni_tex_1 = 0x09000000; // type:tex pic:charauni01_Ntex
+g_chara_uni_tex_1 = 0x09000000; // type:tex size:0x1000 pic:charauni01_Ntex

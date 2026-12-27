@@ -11,19 +11,6 @@
 #define stage_exit(ry, range, trigger, yaw_step) \
     (((ry) << 16) | ((((range) >> 4) & 0xF) << 12) | (((trigger) & 0xF) << 8) | ((yaw_step) & 0xFF))
 
-typedef enum ActorType {
-    ACTOR_HANATABA_OTUKITAI = 0xFF,
-    ACTOR_DANSER = 0x104,
-    ACTOR_D_KTE_C = 0x10A,
-    ACTOR_MANJI_BLOCK = 0x196,
-    ACTOR_DRUM = 0x1A1,
-    ACTOR_BENKEI = 0x1C0,
-    ACTOR_IRON_BOX = 0x245,
-    ACTOR_LADDER = 0x322,
-    ACTOR_LADDER_MID = 0x33B,
-    ACTOR_LADDER_LONG = 0x33C
-} ActorType;
-
 typedef struct EneSpawn {
     /* 0x00 */ short x, y, z;
     /* 0x06 */ unsigned short rx, ry, rz;

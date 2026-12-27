@@ -15,6 +15,7 @@
 #include "douchu/pl_move.h"
 #include "douchu/stage_setup.h"
 #include "enemy/ene_spawn.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/game_step.h"
 #include "sys/math.h"
@@ -182,13 +183,13 @@ void pl_main_before(Task *task, ObjSolid *obj)
     if (WATER_CK(task)) {
         atk_main_end_marked(task, 1);
     }
-    if (pl_interact_check_ladder(task, ACTOR_LADDER)) {
+    if (pl_interact_check_ladder(task, OBJECT_hasigo)) {
         atk_main_end_marked(task, 1);
     }
-    if (pl_interact_check_ladder(task, ACTOR_LADDER_MID)) {
+    if (pl_interact_check_ladder(task, OBJECT_hasigo_middle)) {
         atk_main_end_marked(task, 1);
     }
-    if (pl_interact_check_ladder(task, ACTOR_LADDER_LONG)) {
+    if (pl_interact_check_ladder(task, OBJECT_hasigo_long)) {
         atk_main_end_marked(task, 1);
     }
     if (SLIDE_CK(task)) {

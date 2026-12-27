@@ -519,7 +519,7 @@ unsigned short pl_move_walk(Task *task, float max_speed, float speed)
         }
 
         if (!(task->Pcontrol->slide_flags & 1)) {
-            if (task->Pcontrol->slide_flags == 0 && 0.0001 < task->Pcontrol->vel_len
+            if (!task->Pcontrol->slide_flags && 0.0001 < task->Pcontrol->vel_len
                 && (task->Pcontrol->contact_flags & 0x1F) != 0x1F) {
                 math_world_to_plane((Vec3f *)&task->Pvel_x, &local, &task->Pground_normal);
                 local.y = 0.0f;
@@ -574,7 +574,11 @@ unsigned short pl_move_walk(Task *task, float max_speed, float speed)
 
         if (!(task->Pcontrol->slide_flags & 1) || (task->Pcontrol->slide_flags & 2)) {
             if (length <= 0.03) {
+#ifdef JAPAN_0
+                task->Pvel_x = task->Pvel_y = task->Pvel_z = .0f;
+#else
                 task->Pvel_x = task->Pvel_y = task->Pvel_z = 0.f;
+#endif
 
                 if (task->Pcontrol->slide_flags & 1) {
                     task->Pcontrol->slide_flags |= 8;
@@ -641,10 +645,12 @@ unsigned short pl_move_walk(Task *task, float max_speed, float speed)
         }
 
         if (!task->Pcontrol->slide_flags
-#ifndef JAPAN_0
+#ifdef JAPAN_0
+            && (task->Pcontrol->contact_flags & 0x1F) != 0x1F && 0.f <= accel_y
+#else
             && ((task->Pcontrol->contact_flags & 0x1F) != 0x1F || pl_interact_is_ebi_magic_on(task))
-#endif
             && (task->Pcontrol->contact_flags & 0x1F) != 0x1F && 0.0f <= accel_y
+#endif
             && task->Pvel_y < 0.0f && task->Paccel_y < -0.05) {
             task->Pcontrol->slide_flags |= 1;
         }
@@ -657,7 +663,11 @@ unsigned short pl_move_walk(Task *task, float max_speed, float speed)
         }
 
         if (task->Pcontrol->slide_flags & 8) {
+#ifdef JAPAN_0
+            task->Pvel_x = task->Pvel_y = task->Pvel_z = .0f;
+#else
             task->Pvel_x = task->Pvel_y = task->Pvel_z = 0.f;
+#endif
             heading = ANGLE_NONE;
         }
     } else {

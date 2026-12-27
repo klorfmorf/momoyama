@@ -1,2 +1,2 @@
 // Wave 364 (0x16C)
-g_tonosama_uni_tex_1 = 0x09000000; // type:tex pic:tonosamauni01_Ntex
+g_tonosama_uni_tex_1 = 0x09000000; // type:tex size:0x1000 pic:tonosamauni01_Ntex

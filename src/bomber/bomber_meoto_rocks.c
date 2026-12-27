@@ -15,7 +15,7 @@
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
-#include "data/gfx/bomber_big2/bomber_big2.h"
+#include "gfx/bomber_big2/bomber_big2.h"
 
 void bomber_meoto_rocks_init(Task *task, ObjSolid *obj)
 {

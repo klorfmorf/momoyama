@@ -1,0 +1,13 @@
+// Wave 1203 (0x4B3)
+g_marble_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_marble_dl_40 = 0x08000040; // type:dl size:0xA0 source:model_0.c
+g_marble_vtx_E0 = 0x080000E0; // type:vtx size:0x40 source:model_E0.c
+g_marble_dl_120 = 0x08000120; // type:dl size:0xA0 source:model_E0.c
+g_marble_vtx_1C0 = 0x080001C0; // type:vtx size:0x40 source:model_1C0.c
+g_marble_dl_200 = 0x08000200; // type:dl size:0xA0 source:model_1C0.c
+g_marble_vtx_2A0 = 0x080002A0; // type:vtx size:0x40 source:model_2A0.c
+g_marble_dl_2E0 = 0x080002E0; // type:dl size:0xA0 source:model_2A0.c
+g_marble_tex_1 = 0x08000380; // type:tex size:0x1000 pic:marble01_Btex
+g_marble_tex_2 = 0x08001380; // type:tex size:0x1000 pic:marble02_Btex
+g_marble_tex_3 = 0x08002380; // type:tex size:0x1000 pic:marble03_Btex
+g_marble_tex_4 = 0x08003380; // type:tex size:0x1000 pic:marble04_Btex

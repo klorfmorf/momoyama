@@ -1,0 +1,24 @@
+// Wave 575 (0x23F)
+g_butai_vtx_0 = 0x08000000; // type:vtx size:0xD0 source:model_0.c
+g_butai_dl_D0 = 0x080000D0; // type:dl size:0x68 source:model_0.c
+g_butai_vtx_140 = 0x08000140; // type:vtx size:0x100 source:model_140.c
+g_butai_dl_240 = 0x08000240; // type:dl size:0xB8 source:model_140.c
+g_butai_vtx_300 = 0x08000300; // type:vtx size:0x200 source:model_300.c
+g_butai_vtx_500 = 0x08000500; // type:vtx size:0x200 source:model_300.c
+g_butai_vtx_700 = 0x08000700; // type:vtx size:0x200 source:model_300.c
+g_butai_vtx_900 = 0x08000900; // type:vtx size:0xC0 source:model_300.c
+g_butai_lights_9C0 = 0x080009C0; // type:lights size:0x18 source:model_300.c
+g_butai_dl_9D8 = 0x080009D8; // type:dl size:0x198 source:model_300.c
+g_butai_vtx_B70 = 0x08000B70; // type:vtx size:0x70 source:model_B70.c
+g_butai_vtx_BE0 = 0x08000BE0; // type:vtx size:0x40 source:model_B70.c
+g_butai_vtx_C20 = 0x08000C20; // type:vtx size:0x40 source:model_B70.c
+g_butai_vtx_C60 = 0x08000C60; // type:vtx size:0x80 source:model_B70.c
+g_butai_vtx_CE0 = 0x08000CE0; // type:vtx size:0x70 source:model_B70.c
+g_butai_lights_D50 = 0x08000D50; // type:lights size:0x18 source:model_B70.c
+g_butai_dl_D68 = 0x08000D68; // type:dl size:0x1E8 source:model_B70.c
+g_butai_tex_1 = 0x08000F50; // type:tex size:0x800 pic:I8_butai01_Ntex
+g_butai_tex_2 = 0x08001750; // type:tex size:0x1000 pic:butai02_Ntex
+g_butai_tex_3 = 0x08002750; // type:tex size:0x1000 pic:butai03_Ntex
+g_butai_tex_4 = 0x08003750; // type:tex size:0x1000 pic:butai04_Ntex
+g_butai_tex_5 = 0x08004750; // type:tex size:0x1000 pic:butai05_Ntex
+g_butai_tex_6 = 0x08005750; // type:tex size:0x1000 pic:butai06_Ntex

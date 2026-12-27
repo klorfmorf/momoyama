@@ -2,7 +2,7 @@
 #define SYS_ROM_FILE_H
 
 #include "common.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 #define LOAD_FILE_MAX       FILE_END
 #define LOAD_VRAM_START(id) vram_table[(unsigned int)(((id) - 1) * 2) + 0]

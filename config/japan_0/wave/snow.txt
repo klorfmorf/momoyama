@@ -1,0 +1,14 @@
+// Wave 618 (0x26A)
+g_snow_anim_118_keys = 0x08000000; // type:keys size:0x9D source:anim_118.anim
+g_snow_anim_118_joints = 0x080000A0; // type:joints size:0x78 source:anim_118.anim
+g_snow_anim_118 = 0x08000118; // type:anim size:0xC source:anim_118.anim
+g_snow_vtx_130 = 0x08000130; // type:vtx size:0x60 source:model_130.c
+g_snow_vtx_190 = 0x08000190; // type:vtx size:0x60 source:model_130.c
+g_snow_vtx_1F0 = 0x080001F0; // type:vtx size:0x60 source:model_130.c
+g_snow_vtx_250 = 0x08000250; // type:vtx size:0x60 source:model_130.c
+g_snow_dl_2B0 = 0x080002B0; // type:dl size:0xA0 source:model_130.c
+g_snow_dl_350 = 0x08000350; // type:dl size:0xA0 source:model_130.c
+g_snow_dl_3F0 = 0x080003F0; // type:dl size:0xA0 source:model_130.c
+g_snow_dl_490 = 0x08000490; // type:dl size:0xA0 source:model_130.c
+g_snow_vtx_530 = 0x08000530; // type:vtx size:0x180 source:model_530.c
+g_snow_dl_6B0 = 0x080006B0; // type:dl size:0xB8 source:model_530.c

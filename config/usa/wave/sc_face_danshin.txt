@@ -1,2 +1,2 @@
 // Wave 807 (0x327)
-g_sc_face_danshin_tex_1 = 0x08000000; // type:tex pic:scfacedanshin01_Ntex
+g_sc_face_danshin_tex_1 = 0x08000000; // type:tex size:0x800 pic:scfacedanshin01_Ntex

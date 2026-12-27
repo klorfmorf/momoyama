@@ -46,7 +46,7 @@ typedef struct Link3DWork {
 
 #define LINK3D_WORK(task) ((Link3DWork *)(task)->work.words)
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 typedef unsigned short FontChar;
 #else
 typedef char FontChar;
@@ -81,7 +81,7 @@ void yamamoto_set_font_size(unsigned int width, unsigned int height, unsigned in
                             unsigned int space_y);
 Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx);
 Gfx *yamamoto_begin_text(Gfx *gdl);
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, int code);
 Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned short *text);
 #else

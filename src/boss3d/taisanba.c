@@ -20,8 +20,8 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/vpak.h"
-#include "data/files/enums.h"
-#include "data/gfx/taisanba/taisanba.h"
+#include "files/enums.h"
+#include "gfx/taisanba/taisanba.h"
 
 // clang-format off
 

@@ -1,0 +1,3 @@
+// Wave 583 (0x247)
+g_water_ef_unused_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_water_ef_unused_dl_40 = 0x08000040; // type:dl size:0xA0 source:model_0.c

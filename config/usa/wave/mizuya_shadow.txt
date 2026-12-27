@@ -1,0 +1,14 @@
+// Wave 486 (0x1E6)
+g_mizuya_shadow_anim_DC_keys = 0x08000000; // type:keys size:0x49 source:anim_DC.anim
+g_mizuya_shadow_anim_DC_joints = 0x0800004C; // type:joints size:0x90 source:anim_DC.anim
+g_mizuya_shadow_anim_DC = 0x080000DC; // type:anim size:0xC source:anim_DC.anim
+g_mizuya_shadow_vtx_F0 = 0x080000F0; // type:vtx size:0x40 source:model_F0.c
+g_mizuya_shadow_vtx_130 = 0x08000130; // type:vtx size:0x80 source:model_F0.c
+g_mizuya_shadow_vtx_1B0 = 0x080001B0; // type:vtx size:0x80 source:model_F0.c
+g_mizuya_shadow_vtx_230 = 0x08000230; // type:vtx size:0x80 source:model_F0.c
+g_mizuya_shadow_vtx_2B0 = 0x080002B0; // type:vtx size:0x80 source:model_F0.c
+g_mizuya_shadow_dl_330 = 0x08000330; // type:dl size:0x48 source:model_F0.c
+g_mizuya_shadow_dl_378 = 0x08000378; // type:dl size:0x58 source:model_F0.c
+g_mizuya_shadow_dl_3D0 = 0x080003D0; // type:dl size:0x58 source:model_F0.c
+g_mizuya_shadow_dl_428 = 0x08000428; // type:dl size:0x58 source:model_F0.c
+g_mizuya_shadow_dl_480 = 0x08000480; // type:dl size:0x58 source:model_F0.c

@@ -1,0 +1,10 @@
+// Wave 590 (0x24E)
+g_suimon_anim_1C_keys = 0x08000000; // type:keys size:0x1 source:anim_1C.anim
+g_suimon_anim_1C_joints = 0x08000004; // type:joints size:0x18 source:anim_1C.anim
+g_suimon_anim_1C = 0x0800001C; // type:anim size:0xC source:anim_1C.anim
+g_suimon_vtx_30 = 0x08000030; // type:vtx size:0x40 source:model_30.c
+g_suimon_lights_70 = 0x08000070; // type:lights size:0x18 source:model_30.c
+g_suimon_dl_88 = 0x08000088; // type:dl size:0xA8 source:model_30.c
+g_suimon_planes_130 = 0x08000130; // type:planes size:0x118 source:collision_130.c
+g_suimon_tree_248 = 0x08000248; // type:tree size:0x108 source:collision_130.c
+g_suimon_tex_1 = 0x08000350; // type:tex size:0x1000 pic:suimon01_Ntex

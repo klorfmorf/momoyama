@@ -103,7 +103,7 @@ void pl_yae_sword_shield_hold(Task *task, unsigned char act)
 
     pl_input_turn_to_target(task, 16);
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
     if (!(g_sys_real.pl_controller[task->Pjoypad].btn_held_down & B_BUTTON)) {
 #else
     if (!(g_sys_real.pl_controller[task->Pjoypad].btn_held_down & B_BUTTON)

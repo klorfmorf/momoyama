@@ -11,9 +11,9 @@
 #include "sys/anime.h"
 #include "sys/obj_alloc.h"
 #include "sys/tsk.h"
-#include "data/files/enums.h"
-#include "data/gfx/effect_uni/effect_uni.h"
-#include "data/gfx/item_effect/item_effect.h"
+#include "files/enums.h"
+#include "gfx/effect_uni/effect_uni.h"
+#include "gfx/item_effect/item_effect.h"
 
 // clang-format off
 

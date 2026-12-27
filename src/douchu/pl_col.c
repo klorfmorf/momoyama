@@ -154,7 +154,7 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
     Vec3f points[6];
     Vec3f moved;
     int pad[5];
-    Vec3f down;
+    float down[3];
     float value;
     float out[3];
     float step[3];
@@ -193,8 +193,13 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
     pos->z = value;
     step[2] = value;
 
+#ifdef JAPAN_0
+    pl_ground_kind = task->Pground_kind;
+    length = sqrtf(step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
+#else
     length = sqrtf(step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
     pl_ground_kind = task->Pground_kind;
+#endif
     task->Pcontrol->contact_flags = 0;
     g_wall_kind = g_ground_kind = g_ledge_kind = g_water_kind = 0;
     g_wall_model = g_ground_model = g_ledge_model = NULL;
@@ -206,16 +211,15 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
         ledge_check = 0;
     }
 
-    down.x = 0.0f;
-    down.y = -1.0f;
-    down.z = 0.0f;
+    down[0] = down[2] = 0.0f;
+    down[1] = -1.0f;
     pl_col_move_level_dir(task, obj, pos, &moved, &dir);
     saved.x = dir.x;
     saved.y = dir.y;
     saved.z = dir.z;
 
 #ifndef JAPAN_0
-    pl_col_probe_ceiling(task, obj, pos, &dir, points, &down);
+    pl_col_probe_ceiling(task, obj, pos, &dir, points, (Vec3f *)down);
 #endif
 
     speed = pl_col_probe_walls(task, obj, pos, &dir, points, &moved);
@@ -274,15 +278,15 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
 #ifdef JAPAN_0
         speed = pl_col_probe_walls(task, obj, pos, &dir, points, &moved);
         pos->y += task->Pvertical_speed * speed / length;
-        pl_col_probe_ceiling(task, obj, pos, &dir, points, &down);
+        pl_col_probe_ceiling(task, obj, pos, &dir, points, (Vec3f *)down);
 #else
         pl_col_probe_walls(task, obj, pos, &dir, points, &moved);
 #endif
 
-        pl_col_probe_floor(task, obj, pos, &dir, points, &down);
+        pl_col_probe_floor(task, obj, pos, &dir, points, (Vec3f *)down);
     } else {
-        pl_col_probe_ceiling(task, obj, pos, &dir, points, &down);
-        pl_col_probe_floor(task, obj, pos, &dir, points, &down);
+        pl_col_probe_ceiling(task, obj, pos, &dir, points, (Vec3f *)down);
+        pl_col_probe_floor(task, obj, pos, &dir, points, (Vec3f *)down);
 
         if (g_wall_kind != 0 && g_ground_kind != 0) {
             task->Pcontrol->contact_flags |= 1;
@@ -305,7 +309,7 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
             restore_pending++;
         }
 
-        PL_BURA(task, obj, pos, &saved, points, &down);
+        PL_BURA(task, obj, pos, &saved, points, (Vec3f *)down);
     }
 
     return (int)g_ground_model;
@@ -364,7 +368,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
     float half;
     float best;
     float dist;
-#ifndef JAPAN_0
+#ifdef USA_0
     float near_dist;
 #endif
     float radius;
@@ -461,7 +465,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
                           centre[2], radius);
     result = ray.result;
     if (result == COL_HIT) {
-#ifdef JAPAN_0
+#ifndef USA_0
         g_wall_obj_kind = 0;
 #endif
 
@@ -469,7 +473,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
         hit_y = ray.ans_y;
 
         hit_z = ray.hit_z;
-#ifdef JAPAN_0
+#ifndef USA_0
         best = hit_x * hit_x + hit_y * hit_y + hit_z * hit_z;
         {
 #else

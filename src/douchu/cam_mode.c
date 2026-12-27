@@ -564,7 +564,7 @@ void cam_mode_update_swim(Task *task, ObjSolid *obj)
     cam_mode_key_turn_blend(task, key, 0x12, 0x2D0);
 
     if (g_pl_1->Pcontrol->swim_speed < 0.1f) {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         cam_mode_key_pitch(task, key, 3, 0x10);
 #else
         cam_mode_key_pitch(task, key, 3, 0x60);
@@ -1145,7 +1145,7 @@ unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short
 
             task->Cpitch_speed -= step;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             if ((task->Cpitch_speed & 0x8000) && task->Cpitch_speed < -limit) {
 #else
             if ((task->Cpitch_speed & 0x8000) && task->Cpitch_speed < (unsigned short)-limit) {
@@ -1165,7 +1165,7 @@ unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short
         } else {
             task->Cpitch_speed += step;
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
             if (!(task->Cpitch_speed & 0x8000) && task->Cpitch_speed < limit) {
 #else
             if (!(task->Cpitch_speed & 0x8000) && task->Cpitch_speed > limit) {
@@ -1203,7 +1203,7 @@ void cam_mode_key_pitch_follow(Task *task, AnimeCam *key)
     }
 
     if (near_limit < g_eye_ground_dist) {
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         cam_mode_key_pitch(task, key, 3, 0x10);
 #else
         cam_mode_key_pitch(task, key, 3, 0x60);

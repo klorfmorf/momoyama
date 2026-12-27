@@ -10,6 +10,14 @@ typedef struct OpeningTrack {
     /* 0x04 */ float speed;
 } OpeningTrack;  // size = 0x8
 
+#ifdef EUROPE
+#define OPENING_FRAMES(count) ((int)((count) * 5.0 / 6.0 + 0.9))
+#define OPENING_SPEED(speed)  ((speed) * 6.0 / 5.0)
+#else
+#define OPENING_FRAMES(count) (count)
+#define OPENING_SPEED(speed)  (speed)
+#endif
+
 #define OPENING_TRACK_MOVE(value, track)                     \
     if (ABS_DIFF((track).target, (value)) < (track).speed) { \
         (value) = (track).target;                            \

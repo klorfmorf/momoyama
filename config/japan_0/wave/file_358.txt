@@ -1,0 +1,2 @@
+// Wave 358 (0x166)
+g_file_358_tex_1 = 0x09000000; // type:tex size:0x1000 pic:file358_01_Ntex

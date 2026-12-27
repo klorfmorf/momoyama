@@ -1,2 +1,2 @@
 // Wave 742 (0x2E6)
-g_minimap_326_tex_1 = 0x08000000; // type:tex pic:C4_minimap326_01_Ntex
+g_minimap_326_tex_1 = 0x08000000; // type:tex size:0x820 pic:C4_minimap326_01_Ntex

@@ -1,0 +1,4 @@
+// Wave 482 (0x1E2)
+g_oyakata_manjuu_vtx_0 = 0x08000000; // type:vtx size:0x40 source:model_0.c
+g_oyakata_manjuu_dl_40 = 0x08000040; // type:dl size:0xA0 source:model_0.c
+g_oyakata_manjuu_tex_1 = 0x080000E0; // type:tex size:0x1000 pic:oyakatamanjuu01_Ntex

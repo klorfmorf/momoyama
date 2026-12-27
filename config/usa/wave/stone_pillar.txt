@@ -1,2 +1,9 @@
 // Wave 432 (0x1B0)
-g_stone_pillar_tex_1 = 0x08000490; // type:tex pic:stonepillar01_Ntex
+g_stone_pillar_vtx_0 = 0x08000000; // type:vtx size:0x50 source:model_0.c
+g_stone_pillar_vtx_50 = 0x08000050; // type:vtx size:0xD0 source:model_0.c
+g_stone_pillar_vtx_120 = 0x08000120; // type:vtx size:0x80 source:model_0.c
+g_stone_pillar_lights_1A0 = 0x080001A0; // type:lights size:0x18 source:model_0.c
+g_stone_pillar_dl_1B8 = 0x080001B8; // type:dl size:0x108 source:model_0.c
+g_stone_pillar_planes_2C0 = 0x080002C0; // type:planes size:0xDC source:collision_2C0.c
+g_stone_pillar_tree_39C = 0x0800039C; // type:tree size:0xEA source:collision_2C0.c
+g_stone_pillar_tex_1 = 0x08000490; // type:tex size:0x1000 pic:stonepillar01_Ntex

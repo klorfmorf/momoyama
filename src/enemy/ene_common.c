@@ -19,8 +19,8 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
-#include "data/gfx/waves.h"
+#include "files/enums.h"
+#include "gfx/waves.h"
 
 // clang-format off
 

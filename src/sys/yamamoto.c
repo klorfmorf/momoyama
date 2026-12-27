@@ -4,7 +4,7 @@
 
 #include "sys/yamamoto.h"
 #include "math_types.h"
-#include "actor/staff_roll.h"
+#include "enemy_tlb/staff_roll.h"
 #include "sys/amem.h"
 #include "sys/anime.h"
 #include "sys/obj_alloc.h"
@@ -16,7 +16,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -41,9 +41,15 @@ static unsigned int link2D_light[2] = {
     0x646464FF, 0xFFFF0000,
 };
 
+#if defined(JAPAN_0) || defined(JAPAN_1)
+static unsigned int link2D_ambient[2] = {
+    0x80808000, 0x00000000,
+};
+#else
 static unsigned int link2D_ambient[6] = {
     0x80808000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000,
 };
+#endif
 
 Gfx g_fill_dl[] = {
     gsDPPipeSync(),
@@ -61,6 +67,17 @@ Gfx g_fill_dl[] = {
     gsSPEndDisplayList(),
 };
 
+#if defined(JAPAN_0) || defined(JAPAN_1)
+static unsigned int font_pal_black[16] = {
+    0x00000001, 0x318D0001, 0x00000001, 0x318D0001, 0x00000001, 0x318D0001, 0x00000001, 0x318D0001,
+    0x00000000, 0x00000000, 0x00010001, 0x00010001, 0x318D318D, 0x318D318D, 0x00000000, 0x00000000,
+};
+
+static unsigned int font_pal_gray[16] = {
+    0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001,
+    0x00000000, 0x00000000, 0x318D318D, 0x318D318D, 0x18C718C7, 0x18C718C7, 0x00000000, 0x00000000,
+};
+#else
 static unsigned int font_pal_black[16] = {
     0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001,
     0x00000000, 0x00000000, 0x318D318D, 0x318D318D, 0x18C718C7, 0x18C718C7, 0x00010001, 0x00010001,
@@ -70,6 +87,7 @@ static unsigned int font_pal_gray[16] = {
     0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53,
     0x00000000, 0x00000000, 0x18C718C7, 0x18C718C7, 0x318D318D, 0x318D318D, 0x4A534A53, 0x4A534A53,
 };
+#endif
 
 static Gfx text_dl[] = {
     gsDPPipeSync(),
@@ -90,7 +108,11 @@ static Gfx text_dl[] = {
 
 static void *font_pal = (void *) g_font_pal_white;
 
+#if defined(JAPAN_0) || defined(JAPAN_1)
+int g_yamamoto_font_width = 12;
+#else
 int g_yamamoto_font_width = 8;
+#endif
 
 static int font_height = 12;
 
@@ -418,7 +440,7 @@ Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx)
         case 4:
             font_pal = g_font_pal_blue;
             break;
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
         case 5:
             font_pal = g_font_pal_green;
             break;
@@ -446,7 +468,7 @@ Gfx *yamamoto_begin_text(Gfx *gdl)
     return gdl;
 }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, int code)
 {
     int width = g_yamamoto_font_width, height = font_height;
@@ -477,7 +499,7 @@ Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, unsigned char code)
 }
 #endif
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
 Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned short *text)
 {
     int pos_x = x;
@@ -558,7 +580,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
     unsigned char started = 0;
     unsigned char code;
 
-#ifndef JAPAN_0
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
     y++;
 #endif
 
@@ -578,7 +600,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                     goto next;
                 }
 
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0;
 #else
                 code = '0';
@@ -588,7 +610,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 1:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 1;
 #else
                 code = '1';
@@ -598,7 +620,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 2:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 2;
 #else
                 code = '2';
@@ -608,7 +630,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 3:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 3;
 #else
                 code = '3';
@@ -618,7 +640,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 4:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 4;
 #else
                 code = '4';
@@ -628,7 +650,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 5:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 5;
 #else
                 code = '5';
@@ -638,7 +660,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 6:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 6;
 #else
                 code = '6';
@@ -648,7 +670,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 7:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 7;
 #else
                 code = '7';
@@ -658,7 +680,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 8:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 8;
 #else
                 code = '8';
@@ -668,7 +690,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
                 break;
 
             case 9:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
                 code = 0xB0 + 9;
 #else
                 code = '9';
@@ -681,7 +703,7 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
         gfx = yamamoto_draw_char(gfx, x, y, code);
 
     next:
-#ifdef JAPAN_0
+#if defined(JAPAN_0) || defined(JAPAN_1)
         x += g_yamamoto_font_width + g_yamamoto_font_space_x;
 #else
         x += g_yamamoto_font_width * g_char_widths[0] / g_char_widths[0] + g_yamamoto_font_space_x;

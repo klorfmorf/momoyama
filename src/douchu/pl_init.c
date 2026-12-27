@@ -16,7 +16,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 
@@ -181,11 +181,13 @@ void pl_init_respawn(Task *task)
     PRINTF(("COMDEBUG4\n"));
 
 #ifdef JAPAN_0
-    if (pl_interact_is_ebi_magic_on(task)) {
+    if (pl_interact_is_in_mermaid_or_faint_state(task)) {
         pl_yae_mermaid_enter(task);
         pl_act_set(task, PL_STATE_MERMAID_IDLE);
+        PRINTF(("COMDEBUG5\n"));
     } else if (task->Pcontrol->jyutu_time == 0) {
         pl_act_set(task, PL_STATE_IDLE);
+        PRINTF(("COMDEBUG6\n"));
     }
 #else
     if (pl_interact_is_in_mermaid_or_faint_state(task) != 0) {

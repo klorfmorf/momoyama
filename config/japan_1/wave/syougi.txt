@@ -1,0 +1,16 @@
+// Wave 502 (0x1F6)
+g_syougi_vtx_0 = 0x08000000; // type:vtx size:0x50 source:model_0.c
+g_syougi_vtx_50 = 0x08000050; // type:vtx size:0x50 source:model_0.c
+g_syougi_vtx_A0 = 0x080000A0; // type:vtx size:0x120 source:model_0.c
+g_syougi_dl_1C0 = 0x080001C0; // type:dl size:0x118 source:model_0.c
+g_syougi_vtx_2E0 = 0x080002E0; // type:vtx size:0x50 source:model_2E0.c
+g_syougi_vtx_330 = 0x08000330; // type:vtx size:0x50 source:model_2E0.c
+g_syougi_vtx_380 = 0x08000380; // type:vtx size:0x120 source:model_2E0.c
+g_syougi_dl_4A0 = 0x080004A0; // type:dl size:0x148 source:model_2E0.c
+g_syougi_vtx_5F0 = 0x080005F0; // type:vtx size:0x50 source:model_5F0.c
+g_syougi_vtx_640 = 0x08000640; // type:vtx size:0x50 source:model_5F0.c
+g_syougi_vtx_690 = 0x08000690; // type:vtx size:0x120 source:model_5F0.c
+g_syougi_dl_7B0 = 0x080007B0; // type:dl size:0x148 source:model_5F0.c
+g_syougi_planes_900 = 0x08000900; // type:planes size:0x12C source:collision_900.c
+g_syougi_tree_A2C = 0x08000A2C; // type:tree size:0x11A source:collision_900.c
+g_syougi_tex_1 = 0x08000B50; // type:tex size:0x1000 pic:syougi01_Ntex

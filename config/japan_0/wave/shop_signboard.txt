@@ -1,0 +1,5 @@
+// Wave 683 (0x2AB)
+g_shop_signboard_vtx_0 = 0x08000000; // type:vtx size:0x180 source:model_0.c
+g_shop_signboard_dl_180 = 0x08000180; // type:dl size:0x70 source:model_0.c
+g_shop_signboard_planes_1F0 = 0x080001F0; // type:planes size:0x104 source:collision_1F0.c
+g_shop_signboard_tree_2F4 = 0x080002F4; // type:tree size:0xF6 source:collision_1F0.c

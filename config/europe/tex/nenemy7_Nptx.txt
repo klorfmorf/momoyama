@@ -1,0 +1,3 @@
+water341_01_Ntex = 0x0; // size:0x6A4
+ushiwaka01_Ntex = 0x6B0; // size:0x339
+ushiwaka02_Ntex = 0x9F0; // size:0x25C

@@ -8,7 +8,7 @@
 #include "sys/amem.h"
 #include "sys/bit_reader.h"
 #include "sys/sys.h"
-#include "data/files/enums.h"
+#include "files/enums.h"
 
 // clang-format off
 

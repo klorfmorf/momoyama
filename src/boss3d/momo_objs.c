@@ -23,11 +23,11 @@
 #include "sys/vpak.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "data/files/enums.h"
-#include "data/gfx/impact/impact.h"
-#include "data/gfx/kirakira/kirakira.h"
-#include "data/gfx/momo/momo.h"
-#include "data/gfx/momo_ef/momo_ef.h"
+#include "files/enums.h"
+#include "gfx/impact/impact.h"
+#include "gfx/kirakira/kirakira.h"
+#include "gfx/momo/momo.h"
+#include "gfx/momo_ef/momo_ef.h"
 
 // clang-format off
 
@@ -771,11 +771,17 @@ void momo_objs_shield_break(Task *task, ObjSolid *obj)
     }
 }
 
+#if defined(JAPAN_0) || defined(JAPAN_1)
+#define BODY_ANIM g_momo_anim_A6E4
+#else
+#define BODY_ANIM g_momo_anim_E9C
+#endif
+
 int momo_objs_body_create(Task *task)
 {
     ObjSolid *head = (ObjSolid *)task->obj_head;
     Task *body = tsk_create_model_last_from(
-        task, momo_objs_body_idle, (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME,
+        task, momo_objs_body_idle, (unsigned int)BODY_ANIM + ANIME_KIND_ANIME,
         g_impact_atk_decal_dl, head->tx, head->ty, head->tz, head->rx, head->ry, head->rz, head->sx,
         head->sy, head->sz, FILE_MOMO, 0);
     ObjSolid *model;
@@ -1306,7 +1312,11 @@ void momo_objs_balberra_defeat_pan(Task *task, ObjSolid *obj)
 {
     Boss3dStage *state = &boss3D_all_work->stage;
 
+#ifdef EUROPE
+    if (boss3d_util_cam_eye_to(1.8f, -250.0f, -100.0f, 0.0f)) {
+#else
     if (boss3d_util_cam_eye_to(1.5f, -250.0f, -100.0f, 0.0f)) {
+#endif
         SdSet2(0x17B);
         boss3d_bg_flash(0xFF, 0xFF, 0xFF, 0xFF);
         tsk_chg_for(state->floors[0], balberra_right_half_fall);
@@ -1655,7 +1665,11 @@ void momo_objs_defeat_cam_start(Task *task, ObjSolid *obj)
     camera->eye.x = x;
     camera->eye.z = -500.0f + z;
 
+#ifdef EUROPE
+    task->BStimer = 50;
+#else
     task->BStimer = 100;
+#endif
     task->BSboss_toss_count = 0;
     task->BSboss_dodge_count = 0;
     tsk_chg(momo_objs_defeat_cam_turn);

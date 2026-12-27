@@ -15,17 +15,18 @@
 #include "douchu/pl_sas.h"
 #include "douchu/pl_se.h"
 #include "enemy/ene_spawn.h"
+#include "object_types.h"
 #include "sys/anime.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"
-#include "data/gfx/ebisumaru/ebisumaru.h"
-#include "data/gfx/ebisumaru_motion/ebisumaru_motion.h"
-#include "data/gfx/goemon/goemon.h"
-#include "data/gfx/goemon_motion/goemon_motion.h"
-#include "data/gfx/sasuke/sasuke.h"
-#include "data/gfx/sasuke_motion/sasuke_motion.h"
-#include "data/gfx/yae/yae.h"
-#include "data/gfx/yae_motion/yae_motion.h"
+#include "gfx/ebisumaru/ebisumaru.h"
+#include "gfx/ebisumaru_motion/ebisumaru_motion.h"
+#include "gfx/goemon/goemon.h"
+#include "gfx/goemon_motion/goemon_motion.h"
+#include "gfx/sasuke/sasuke.h"
+#include "gfx/sasuke_motion/sasuke_motion.h"
+#include "gfx/yae/yae.h"
+#include "gfx/yae_motion/yae_motion.h"
 
 // clang-format off
 
@@ -1075,7 +1076,7 @@ int pl_state_is_too_weak_to_push(Task *task)
 {
     if (task->Pcharacter == CHR_GOE) {
         if (task->Pcontrol->push_task != NULL) {
-            if (task->Pcontrol->push_task->Etype == ACTOR_IRON_BOX) {
+            if (task->Pcontrol->push_task->Etype == OBJECT_iron_box) {
                 return task->Pcontrol->jyutu_time == 0;
             }
         }

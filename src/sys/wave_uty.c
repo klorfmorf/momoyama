@@ -9,27 +9,42 @@
 #include "sys/pic.h"
 #include "sys/rom_file.h"
 #include "sys/sys.h"
-#include "data/files/enums.h"
-#include "data/gfx/waves.h"
-#include "data/tex/textures.h"
+#include "files/enums.h"
 
 // clang-format off
 
+#define TEXTURE(name) extern unsigned char name[];
+#include "tex/textures.h"
+
+#define TEXTURE_BUFFER(buffer, texture) extern unsigned char buffer[];
+#include "gfx/textures.h"
+
 // <<<<< data >>>>>
 static unsigned short tex_files[] = {
-#include "data/files/wave_uty_texture_files.inc"
+#define PIC_TEXTURES(name, id) TEX_START_##name, id,
+#include "tex/textures.h"
+    0x0000, 0x0000,
 };
 
 static unsigned int tex_offsets[] = {
-#include "data/files/wave_uty_texture_offsets.inc"
+#define TEXTURE(name) (unsigned int)name,
+#include "tex/textures.h"
+    0x00000000,
 };
 
 static unsigned int no_textures = 0;
 
-#include "data/files/wave_uty_textures.inc"
+// Textures of each file, stored as pairs of a TextureId and its buffer and terminated by 0
+#define WAVE_TEXTURES(name) static unsigned int name##_textures[] = {
+#define TEXTURE_BUFFER(buffer, texture) TEX_##texture, (unsigned int)buffer,
+#define WAVE_TEXTURES_END(name) 0x00000000, };
+#include "gfx/textures.h"
 
 void *g_wave_uty_textures[LOAD_FILE_MAX - 1] = {
-#include "data/files/wave_uty_texture_table.inc"
+#define TEX_WAVE(name, id) name##_textures,
+#define TEX_BSS_WAVE(name, id) name##_textures,
+#define ANY_FILE(name, id) &no_textures,
+#include "files.h"
 };
 
 // <<<<< bss >>>>>
@@ -436,12 +451,7 @@ unsigned char *wave_uty_read_file(unsigned int id, unsigned char *data)
     unsigned char *end;
     unsigned short i;
 
-#ifdef JAPAN_0
-    if (id >= 0x8769) {
-#else
     if (id >= TEX_END) {
-#endif
-
         PRINTF(("can't Read romUnpress NO [%04x] over _ENDPTXSegmentRomNo\n", id));
         return data;
     }
@@ -457,7 +467,7 @@ unsigned char *wave_uty_read_file(unsigned int id, unsigned char *data)
             main_read_rom(rom, data, size);
             g_rom_busy = busy;
 
-            if (id == TEX_C4_SHOP32_01_HTEX) {
+            if (id == TEX_C4_shop32_01_Htex) {
                 for (i = 0; i < size; i++) {
                     if (i % 16 == 0) {
                         PRINTF(("\nDEBUG [%03x] ", i));
@@ -485,12 +495,7 @@ unsigned int wave_uty_get_file_size(unsigned int id, int *rom)
     unsigned int *item;
     unsigned int file_end;
 
-#ifdef JAPAN_0
-    if (id >= 0x8769) {
-#else
     if (id >= TEX_END) {
-#endif
-
         PRINTF(("can't Read romUnpress NO [%04x] over _ENDPTXSegmentRomNo\n", id));
         if (rom != NULL) {
             *rom = 0;

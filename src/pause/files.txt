@@ -1,0 +1,7 @@
+pause_test.o
+atlas.o
+atlas_place.o
+koryuta.o
+status.o
+sketch.o
+cmap_data.o

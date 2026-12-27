@@ -1,0 +1,2 @@
+// Wave 1280 (0x500)
+g_staff_26_tex_1 = 0x08000000; // type:tex size:0x3680 pic:C4_staff26_01_Otex

@@ -1,2 +1,6 @@
 // Wave 707 (0x2C3)
-g_entrance_sign_tex_1 = 0x080002C0; // type:tex pic:C4_entrancesign01_Ntex
+g_entrance_sign_vtx_0 = 0x08000000; // type:vtx size:0x80 source:model_0.c
+g_entrance_sign_dl_80 = 0x08000080; // type:dl size:0xD8 source:model_0.c
+g_entrance_sign_vtx_160 = 0x08000160; // type:vtx size:0x80 source:model_160.c
+g_entrance_sign_dl_1E0 = 0x080001E0; // type:dl size:0xE0 source:model_160.c
+g_entrance_sign_tex_1 = 0x080002C0; // type:tex size:0x820 pic:C4_entrancesign01_Ntex
