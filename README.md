@@ -1,5 +1,7 @@
 # Mystical Ninja Starring Goemon Decompilation
 
+![Decompiled: 100%](https://img.shields.io/badge/decompiled-100%25-brightgreen)
+
 ## Building
 
 ### Prerequisites
@@ -78,6 +80,31 @@ To build a version other than USA, pass the `--version` flag to both commands (f
 | `uv run ninja` | Build `build/usa/mnsg.compressed.z64` and verify its SHA-1 checksum. If the game has been modified, a mismatch warning is emitted, though the ROM can still be run. `build/usa/mnsg.z64` is the uncompressed ROM. |
 | `uv run ninja -t clean` | Remove build outputs (pass `-g` to remove downloaded tools as well). |
 
+### Editor
+
+The editor changes the game without a terminal or a code editor. It runs in the browser:
+
+| System | Start |
+| --- | --- |
+| Windows | Double-click `editor.bat`. It requires the [Windows Subsystem for Linux](https://learn.microsoft.com/windows/wsl/install). |
+| Linux | Run `./editor.sh`, or `uv run editor.py` if `uv` is installed. |
+
+On the first start, the editor installs the prerequisites, asks for the ROM, extracts the assets, and builds the game.
+
+| Page | Purpose |
+| --- | --- |
+| Stages | Place objects, enemies, and exits, choose the model, music, fog, and backdrop, and exchange the stage model with Blender as `.glb` files |
+| Movements | Edit the paths of people and the recorded input of demos |
+| Textures | Paint textures and palettes, or replace them with `.png` files |
+| Dialogue | Edit the scripts with a preview of the text box |
+| Music, Sound effects | Edit tracks in a piano roll and import MIDI files |
+| Instruments | Replace samples and change their loops and envelopes |
+| Name sounds | Listen to the instruments and drums one by one and name them |
+
+**Test this stage** builds a copy of the game that starts in the open stage. **Build and play** builds the full game, which can also be saved as a `.bps` patch.
+
+The editor changes the files in `data/usa/` and `src/`, which can still be edited by hand. It keeps the original of each changed file in `.editor/`, and the start page can restore them.
+
 ### Changing the Game
 
 Edit the files in `src/` and `data/usa/`, then run `uv run ninja`.
@@ -102,7 +129,8 @@ Extraction and building are separate processes that share only the assets in `da
 | `tools/configure/` | `configure.py` | Reads `spec` and `include/files.h` to generate the linker script |
 | `tools/compile/` | `ninja` | Compiles C source files and assets in `data/usa/` |
 | `tools/link/` | `ninja` | Combines each segment's code before the final link |
-| `tools/shared/` | Both | File formats, ROM compression, and checksums |
+| `tools/editor/` | `editor.py` | Serves the editor to the browser |
+| `tools/shared/` | All | File formats, ROM compression, and checksums |
 
 ### ROM Layout
 
