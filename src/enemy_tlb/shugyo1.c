@@ -33,8 +33,8 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "files/enums.h"
-#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
 #include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
+#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
 
 typedef enum Shugyo1State {
     SHUGYO1_SET = 0,
@@ -105,12 +105,12 @@ void shugyo1_tinfo_load_sprites(void)
     tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
     tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
     tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_3, FILE_SHUGYO_UNI_TEX);
-    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_kiseru_silver, FILE_HUD_UNI_TEX);
-    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_kiseru_gold, FILE_HUD_UNI_TEX);
-    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_koban, FILE_HUD_UNI_TEX);
-    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_katana, FILE_HUD_UNI_TEX);
-    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_bazooka, FILE_HUD_UNI_TEX);
-    tex_8 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_kunai, FILE_HUD_UNI_TEX);
+    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    tex_8 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
 }
 
 void shugyo1_tinfo_free_sprites(void)

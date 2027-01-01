@@ -8,7 +8,7 @@
 #include "sys/pic.h"
 #include "sys/sys.h"
 #include "files/enums.h"
-#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
+#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
 
 // clang-format off
 
@@ -22,31 +22,31 @@ static ObjSpriteTex sprite_tex[5] = {
 };
 
 ObjSpriteTex g_status_textures[25] = {
-    { 64, 32, 16, 0, 0, g_hud_tex_kiseru_silver, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kiseru_silver, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kiseru_gold, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_koban, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_katana, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_bazooka, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kunai, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kunai_gold, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kozuchi, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_kozuchi_gold, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_bomb, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_maneki_neko, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_maneki_neko, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_onigiri, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_onigiri_2, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_camera, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_face_goemon, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_face_yae, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_frame, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_panel_left, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_panel_right, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_item, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_item, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_armor, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_hud_tex_helmet, FILE_HUD_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kozuchi_gold, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_face_goemon, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_face_yae, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_frame, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_panel_left, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_item, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_item, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX, 0 },
 };
 
 static ObjSpritePart parts[11] = {

@@ -30,7 +30,6 @@
 #include "sys/yamamoto.h"
 #include "files/enums.h"
 #include "gfx/ending_photo/ending_photo.h"
-#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
 #include "gfx/staff_0/staff_0.h"
 #include "gfx/staff_1/staff_1.h"
 #include "gfx/staff_10/staff_10.h"
@@ -64,6 +63,7 @@
 #include "gfx/staff_7/staff_7.h"
 #include "gfx/staff_8/staff_8.h"
 #include "gfx/staff_9/staff_9.h"
+#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
 
 typedef enum MagicStep {
     MAGIC_INIT_STEP = 0,
@@ -211,7 +211,7 @@ static Gfx monotone_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned short wave_ids[] = { FILE_HUD_UNI_TEX, 0 };
+static unsigned short wave_ids[] = { FILE_STATUS_UNI_TEX, 0 };
 
 // clang-format on
 
@@ -753,7 +753,7 @@ Task *tfade_create(Task *parent)
 void kneko_load(void)
 {
     (*wave_uty_load_list)(wave_ids);
-    kneko_tex = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_hud_tex_maneki_neko, FILE_HUD_UNI_TEX);
+    kneko_tex = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
 }
 
 #if defined(JAPAN_0) || defined(JAPAN_1)

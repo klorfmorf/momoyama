@@ -1873,7 +1873,7 @@ int stage_main_load_files(unsigned char poll)
     ids[2] = 0;
     ids[3] = 0;
     ids[4] = 0;
-    ids[0] = FILE_HUD_UNI_TEX;
+    ids[0] = FILE_STATUS_UNI_TEX;
 
     n = 0;
     first = 10;
@@ -1914,7 +1914,7 @@ int stage_main_load_files(unsigned char poll)
 
     switch (first) {
         case 0:
-            g_sys->stage_file_list[0] = FILE_HUD_UNI_TEX;
+            g_sys->stage_file_list[0] = FILE_STATUS_UNI_TEX;
             n = 1;
 
         case 1:

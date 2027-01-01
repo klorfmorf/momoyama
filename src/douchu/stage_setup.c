@@ -20,7 +20,7 @@
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
 #include "files/enums.h"
-#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
+#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
 
 // clang-format off
 
@@ -98,9 +98,9 @@ ObjSpriteTex g_minimap_textures[] = {
     { 64, 32, 0x10, 0, 0, NULL, 0x0, 0 },
     { 64, 32, 0x10, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
     { 64, 64, 0x1, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
-    { 64, 32, 0x10, 0, 0, g_hud_tex_kiseru_silver, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 0x10, 0, 0, g_hud_tex_onigiri, FILE_HUD_UNI_TEX, 0 },
-    { 64, 32, 0x10, 0, 0, g_hud_tex_camera, FILE_HUD_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX, 0 },
 };
 
 static unsigned short area_starts_road[6] = { 0, 6, 13, 20, 30, 0xFFFF };

@@ -17,14 +17,14 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "files/enums.h"
-#include "gfx/hud_UNI_TEX/hud_UNI_TEX.h"
 #include "gfx/pause_uni/pause_uni.h"
 #include "gfx/status/status.h"
+#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files[6] = { FILE_STATUS, FILE_HUD_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
+static unsigned short files[6] = { FILE_STATUS, FILE_STATUS_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
 static unsigned short goe_magic[] = { 0x0F, 0x3C, 0x19, 0x3F, 0x15, 0x1C, 0x15, 0x27, 0x1F, 0 };
@@ -113,23 +113,25 @@ void status_load_tex(void)
     yae = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_20, FILE_STATUS);
     pl_edges = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_21, FILE_STATUS);
     hata = yamamoto_alloc_tex(64, 64, 0, 15, g_status_tex_22, FILE_STATUS);
-    kiseru_silver = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kiseru_silver, FILE_HUD_UNI_TEX);
-    kiseru_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kiseru_gold, FILE_HUD_UNI_TEX);
-    koban = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_koban, FILE_HUD_UNI_TEX);
-    katana = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_katana, FILE_HUD_UNI_TEX);
-    bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_bazooka, FILE_HUD_UNI_TEX);
-    kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kunai, FILE_HUD_UNI_TEX);
-    kunai_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kunai_gold, FILE_HUD_UNI_TEX);
-    kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kozuchi, FILE_HUD_UNI_TEX);
-    kozuchi_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_kozuchi_gold, FILE_HUD_UNI_TEX);
-    bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_bomb, FILE_HUD_UNI_TEX);
-    maneki_neko = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_maneki_neko, FILE_HUD_UNI_TEX);
-    onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_onigiri, FILE_HUD_UNI_TEX);
-    onigiri_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_onigiri_2, FILE_HUD_UNI_TEX);
-    camera = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_camera, FILE_HUD_UNI_TEX);
-    armor = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_armor, FILE_HUD_UNI_TEX);
-    helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_helmet, FILE_HUD_UNI_TEX);
-    panel_right = yamamoto_alloc_tex(64, 32, 16, 0, g_hud_tex_panel_right, FILE_HUD_UNI_TEX);
+    kiseru_silver =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    kiseru_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    koban = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    katana = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    kunai_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX);
+    kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX);
+    kozuchi_gold =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi_gold, FILE_STATUS_UNI_TEX);
+    bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX);
+    maneki_neko = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
+    onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX);
+    onigiri_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX);
+    camera = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX);
+    armor = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX);
+    helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX);
+    panel_right = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX);
 }
 
 void status_free_tex(void)

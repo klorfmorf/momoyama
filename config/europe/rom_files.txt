@@ -126,7 +126,7 @@ backdrop_1 tex_bss_wave
 backdrop_2 tex_bss_wave
 backdrop_3 tex_bss_wave
 backdrop_4 tex_bss_wave
-hud_UNI_TEX tex_bss_wave
+status_UNI_TEX tex_bss_wave
 effect_uni wave
 nuni_Uptx pic
 file_130 wave
@@ -1212,7 +1212,7 @@ haikei_sunset tex_bss_wave
 haikei_space tex_bss_wave
 nbomber_Rptx pic
 impact wave
-bomber_hud wave
+bomber_gauge wave
 rock wave
 bomber_hill wave
 bomber_enemy wave

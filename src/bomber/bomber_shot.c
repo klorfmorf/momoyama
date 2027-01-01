@@ -16,7 +16,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "files/enums.h"
-#include "gfx/bomber_hud/bomber_hud.h"
+#include "gfx/bomber_gauge/bomber_gauge.h"
 #include "gfx/burst/burst.h"
 #include "gfx/impact/impact.h"
 
@@ -178,8 +178,8 @@ int bomber_shot_create(Task *task, ObjSolid *obj)
     }
 
     shot = tsk_create_model_last_from(game->shots, bomber_shot_init,
-                                      ANIME_MODEL(g_bomber_hud_shot_dl), g_bomber_dl_model, 0.0f,
-                                      0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_BOMBER_HUD, 0);
+                                      ANIME_MODEL(g_bomber_gauge_shot_dl), g_bomber_dl_model, 0.0f,
+                                      0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_BOMBER_GAUGE, 0);
     if (shot != NULL) {
         shot_model = (ObjSolid *)shot->obj_head;
         BOMBER_WORK(shot)->game = game;
