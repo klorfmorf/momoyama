@@ -173,20 +173,20 @@ void door_key_wait(Task *task, ObjSolid *obj)
         switch (task->Ekey_kind) {
             case KEY_SILVER:
                 (*flag_set)(task->Ekey_flag);
-                (*scTalkStart)(0x6D);
+                (*scTalkStart)(SC_KYOTU_109);
                 PRINTF(("銀の鍵をゲットしました:[%d],no[%d]\n", task->Ekey_flag,
                         (*flag_test)(task->Ekey_flag)));
                 break;
 
             case KEY_GOLD:
                 (*flag_set)(task->Ekey_flag);
-                (*scTalkStart)(0x6E);
+                (*scTalkStart)(SC_KYOTU_110);
                 PRINTF(("金の鍵をゲットしました:[%x]\n", (*flag_test)(task->Ekey_flag)));
                 break;
 
             case KEY_DIAMOND:
                 (*flag_set)(task->Ekey_flag);
-                (*scTalkStart)(0x6F);
+                (*scTalkStart)(SC_KYOTU_111);
                 PRINTF(("ダイヤの鍵をゲットしました:[%x]\n", (*flag_test)(task->Ekey_flag)));
                 break;
 
@@ -437,7 +437,7 @@ void door_locked_wait(Task *task, ObjSolid *obj)
             (*stage_setup_stop_pl)();
 
 #ifdef JAPAN_0
-            (*scTalkStart)(0x70);
+            (*scTalkStart)(SC_KYOTU_112);
 #else
             g_save.castle_key_held[g_sys_real.SIRO_NO] = 0;
 #endif
@@ -448,13 +448,13 @@ void door_locked_wait(Task *task, ObjSolid *obj)
             PRINTF(("鍵を持っていません。\n"));
 
             if (task->Edoor_lock_kind == 0 && !(*scenario_is_running)()) {
-                (*scTalkStart)(0x89);
+                (*scTalkStart)(SC_KYOTU_137);
             } else if (task->Edoor_lock_kind == 1 && !(*scenario_is_running)()) {
-                (*scTalkStart)(0x88);
+                (*scTalkStart)(SC_KYOTU_136);
             } else if (task->Edoor_lock_kind == 2 && !(*scenario_is_running)()) {
-                (*scTalkStart)(0x87);
+                (*scTalkStart)(SC_KYOTU_135);
             } else if (task->Edoor_lock_kind == 3 && !(*scenario_is_running)()) {
-                (*scTalkStart)(0x32);
+                (*scTalkStart)(SC_KURASHIKI_50);
             }
 
             task->Estage_change_hit = 0;
@@ -1307,7 +1307,7 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
         PRINTF(("プレイヤーが備前ヒビ扉と接触しました。\n"));
 
         if (!(*scenario_is_running)()) {
-            (*scTalkStart)(0x33);
+            (*scTalkStart)(SC_KURASHIKI_51);
         }
 
         task->Estage_change_hit = 0;
@@ -1317,7 +1317,7 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
         PRINTF(("プレイヤーがレベル３爆破扉と接触しました。\n"));
 
         if (g_save.wpn_level[0] != 2 && !(*scenario_is_running)()) {
-            (*scTalkStart)(0x8A);
+            (*scTalkStart)(SC_KYOTU_138);
         }
 
         task->Estage_change_hit = 0;
@@ -1327,7 +1327,7 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
         PRINTF(("プレイヤーが秋芳洞ヒビ扉と接触しました。\n"));
 
         if (!(*scenario_is_running)()) {
-            (*scTalkStart)(0x2AF);
+            (*scTalkStart)(SC_KUNIMEI_687);
         }
 
         task->Estage_change_hit = 0;
@@ -2168,7 +2168,7 @@ void door_flag_atari_init(Task *task, ObjSolid *obj)
                 PRINTF(("プレイヤーが幽霊ボス謎の当たりと接触しました。\n"));
 
                 if (!(*scenario_is_running)()) {
-                    (*scTalkStart)(0xE2);
+                    (*scTalkStart)(SC_AGITO_226);
                 }
 
                 task->Estage_change_hit = 0;
@@ -2247,7 +2247,7 @@ void door_flag_atari_wait(Task *task, ObjSolid *obj)
         PRINTF(("プレイヤーが温泉門と接触しました。\n"));
 
         if (!(*scenario_is_running)()) {
-            (*scTalkStart)(0x2AD);
+            (*scTalkStart)(SC_KUNIMEI_685);
         }
 
         task->Estage_change_hit = 0;
@@ -2261,7 +2261,7 @@ void door_flag_atari_wait(Task *task, ObjSolid *obj)
         PRINTF(("プレイヤーが三重の塔の扉と接触しました。\n"));
 
         if (!(*scenario_is_running)()) {
-            (*scTalkStart)(0x2AA);
+            (*scTalkStart)(SC_KUNIMEI_682);
         }
 
         task->Estage_change_hit = 0;
@@ -2280,7 +2280,7 @@ void door_flag_atari_wait(Task *task, ObjSolid *obj)
         }
 
         if (!(*scenario_is_running)()) {
-            (*scTalkStart)(0xDC);
+            (*scTalkStart)(SC_AGITO_220);
         }
 
         task->Estage_change_hit = 0;

@@ -158,7 +158,7 @@ void momo_intro_smoke(Task *task, ObjSolid *obj)
 
     if (task->BStimer == 2) {
         if (g_sys->stage_group == STAGE_GROUP_BOSS3D) {
-            scTalkStart(0x212);
+            scTalkStart(SC_IMPACT_530);
         } else {
 #ifdef EUROPE
             task->BStimer2 = 1;
@@ -213,7 +213,7 @@ void momo_intro_rise(Task *task, ObjSolid *obj)
 void momo_intro_eyes(Task *task, ObjSolid *obj)
 {
     if (++task->BStimer == 1) {
-        scTalkStart(0x29C);
+        scTalkStart(SC_BOSSNAME_668);
         boss3d_bg_flash(0xFF, 0xFF, 0xFF, 0xFF);
         momo_objs_eye_glow_create(task, obj->sx * 15.0f + obj->tx, obj->sy * 347.0f + obj->ty,
                                   obj->sz * 40.0f + obj->tz, 0);

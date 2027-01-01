@@ -186,7 +186,7 @@ void balberra_enter_rise(Task *task, ObjSolid *obj)
         task->BSvy += 0.01;
 
         if (task->BSvy >= 0.0f) {
-            scTalkStart(0x29B);
+            scTalkStart(SC_BOSSNAME_667);
             task->BStimer = 100;
             tsk_chg(balberra_enter_talk);
         }

@@ -3446,7 +3446,7 @@ void kashiwagi_intro_pan(Task *task, ObjSolid *obj)
         camera->at.y += task->BSintro_at_step;
 
         if (task->BStimer == 40) {
-            scTalkStart(0x299);
+            scTalkStart(SC_BOSSNAME_665);
         }
     } else if (task->BStimer2-- <= 0) {
         task->BSintro_eye_step = 150.0f / 140;

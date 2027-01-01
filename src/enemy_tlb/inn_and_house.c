@@ -230,7 +230,7 @@ void house_first_talk(Task *task, ObjSolid *obj)
 {
     if (!(*flag_test)(SAVE_FLAG_START_TALK_DONE)) {
         (*flag_set)(SAVE_FLAG_START_TALK_DONE);
-        (*scTalkStart)(0x137);
+        (*scTalkStart)(SC_HAGURE_311);
     }
 
     (*tsk_kill_self_and_children)();
@@ -283,7 +283,7 @@ Task *house_bought_create(Task *task, int index)
                 return NULL;
             }
 
-            child->Earg_msg = 0x1C5;
+            child->Earg_msg = SC_ERAYA_453;
             child->Etype2 = 139;
             (*ene_talk_init)(child);
 

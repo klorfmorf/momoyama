@@ -96,7 +96,7 @@ void koban_atari_demo(Task *task, ObjSolid *obj)
                 (*dracam_move_ipos)(L->cam, 1.0f, 41.0f, -186.0f);
 
                 if (!(*flag_test)(SAVE_FLAG_GOT_FIRE_RYO)) {
-                    (*scTalkStartPl)(0x1ED, 1);
+                    (*scTalkStartPl)(SC_DOUTYU_493, 1);
                 }
             }
 
@@ -125,9 +125,9 @@ void koban_atari_demo(Task *task, ObjSolid *obj)
 
             if (task->Etimer >= 50 && !(*ene_util_2_fade_in)(task)) {
                 if (g_save.has_charge[0] == 1) {
-                    (*scTalkStartPl)(0x1ED, 1);
+                    (*scTalkStartPl)(SC_DOUTYU_493, 1);
                 } else {
-                    (*scTalkStartPl)(0x82, 1);
+                    (*scTalkStartPl)(SC_KYOTU_130, 1);
                 }
 
                 task->Etimer = 0;

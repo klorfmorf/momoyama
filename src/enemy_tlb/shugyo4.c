@@ -769,7 +769,7 @@ void Egyonin_task(Task *task, ObjSolid *obj)
                             | ENE_FLAG_SOLID_BODY | ENE_FLAG_RIDEABLE;
             task->Eflags_08 = ENE_ATTR_SHADOW_ON_FLOOR;
             task->Ecol_entry = 0;
-            task->Emessage = 0x176;
+            task->Emessage = SC_SYUGYO_374;
             task->hit_kind = HIT_KIND_TALK;
             task->Eflags_0c = ENE_STATE_CAN_TALK;
 
@@ -857,7 +857,7 @@ void Egyonin_task(Task *task, ObjSolid *obj)
                 (*SdSet)(100);
                 shugyo4_tfade_start(work->fade, 0.0f);
             } else if (work->timer == 40) {
-                (*scTalkStart)(0x177);
+                (*scTalkStart)(SC_SYUGYO_375);
                 work->state = SHUGYO4_RULES;
             }
             break;
@@ -1049,7 +1049,7 @@ void Egyonin_task(Task *task, ObjSolid *obj)
                 }
             } else if (work->timer == 40) {
                 if ((*flag_test)(SAVE_FLAG_MERMAID_TRAINING_PASSED)) {
-                    (*scTalkStart)(0x176);
+                    (*scTalkStart)(SC_SYUGYO_374);
 
                     if (work->fade != NULL) {
                         work->fade = shugyo4_tfade_delete(work->fade);

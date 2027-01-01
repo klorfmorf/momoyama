@@ -324,7 +324,7 @@ void song_demo_main(Task *task, ObjSolid *obj)
             if (task->Etimer == 0) {
                 PRINTF(("前奏ステップ\n"));
                 (*SdSet2)(0x3A);
-                (*scTalkStart)(0x309);
+                (*scTalkStart)(SC_DANSHIN_777);
 
                 (*dracam_set_view)(DEMO_DRACAM, 0xA00);
                 (*dracam_set_pos)(DEMO_DRACAM, -383.0f, -126.0f, -184.0f);

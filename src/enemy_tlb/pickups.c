@@ -40,7 +40,7 @@ void pickups_yajirushi_wait_touch(Task *task, ObjSolid *obj)
         (*ene_talk_lock_input)();
 #endif
 
-        (*scTalkStart)(0x6C);
+        (*scTalkStart)(SC_KYOTU_108);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
         (*flag_set)(task->Epickup_flag);
@@ -92,7 +92,7 @@ void pickups_korezou_wait_touch(Task *task, ObjSolid *obj)
         (*ene_talk_lock_input)();
 #endif
 
-        (*scTalkStart)(0x6B);
+        (*scTalkStart)(SC_KYOTU_107);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
         task->Eflags_04 = 0;
@@ -176,9 +176,9 @@ void pickups_maneki_gin_wait_touch(Task *task, ObjSolid *obj)
         (*flag_set)(task->Epickup_flag);
 
         if ((*flag_test)(SAVE_FLAG_SILVER_CAT_HUSBAND_WIFE_ROCKS)) {
-            (*scTalkStart)(0x312);
+            (*scTalkStart)(SC_MEOTO_786);
         } else {
-            (*scTalkStart)(0x66);
+            (*scTalkStart)(SC_KYOTU_102);
         }
 
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
@@ -235,7 +235,7 @@ void pickups_maneki_kin_wait_touch(Task *task, ObjSolid *obj)
 #endif
 
         (*ene_util_sparkle_create)(task, 0);
-        (*scTalkStart)(0x6A);
+        (*scTalkStart)(SC_KYOTU_106);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
         task->Eflags_04 = 0;
@@ -279,7 +279,7 @@ void pickups_ooiri_wait_touch(Task *task, ObjSolid *obj)
         (*ene_talk_lock_input)();
 #endif
 
-        (*scTalkStart)(0x64);
+        (*scTalkStart)(SC_KYOTU_100);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
         task->Eflags_04 = 0;

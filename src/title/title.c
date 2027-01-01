@@ -396,7 +396,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
         case 3:
             PRINTF(("SCENE 1\n"));
             title_demo_load_files(1);
-            scTalkStart(0x308);
+            scTalkStart(SC_KAGEYAMA_776);
 
             L->scene1_loaded = 1;
             L->bg = bg_new(task);

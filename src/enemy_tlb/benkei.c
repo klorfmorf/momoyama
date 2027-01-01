@@ -703,7 +703,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 work->benkei = (*benkei_start_task)(task, benkei_talker_init, ENE_CATEGORY_TOUCH,
                                                     FILE_BENKEI_TLB);
                 work->benkei->Earg00I = 0x23;
-                work->benkei->Earg01I = 0x30C;
+                work->benkei->Earg01I = SC_GOJYO_780;
                 work->benkei->Earg02I = 0;
                 work->state = BOWLING_DONE;
             } else {
@@ -739,7 +739,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 (*ene_talk_lock_input)();
                 (*pl_input_stop_vel)(g_pl_1);
                 (*pl_act_set)(g_pl_1, PL_STATE_IDLE);
-                (*scTalkStart)(0x30C);
+                (*scTalkStart)(SC_GOJYO_780);
                 work->timer = 0;
                 work->state = BOWLING_TALK;
             }
@@ -881,14 +881,14 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
             (*pl_act_set)(g_pl_1, PL_STATE_IDLE);
             (*benkei_chara_set_state)(work->benkei, BENKEI_LOST);
             (*flag_set)(SAVE_FLAG_BENKEI_GAME_WON);
-            (*scTalkStart)(0x30C);
+            (*scTalkStart)(SC_GOJYO_780);
             work->state = BOWLING_WON_TALK;
             break;
 
         case BOWLING_WON_TALK:
             if (!(*scenario_is_running)()) {
                 (*pl_act_set)(g_pl_1, PL_STATE_DEMO_RUN_FAST);
-                (*scTalkStart)(0x30D);
+                (*scTalkStart)(SC_GOJYO_781);
                 work->state = BOWLING_WON_WALK;
             }
             break;
@@ -923,7 +923,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
 
         case BOWLING_WON_WAIT:
             if (work->timer == 120) {
-                (*scTalkStart)(0x30E);
+                (*scTalkStart)(SC_GOJYO_782);
                 work->state = BOWLING_WON_END;
             }
             break;
@@ -954,7 +954,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 work->benkei = (*benkei_start_task)(task, benkei_talker_init, ENE_CATEGORY_TOUCH,
                                                     FILE_BENKEI_TLB);
                 work->benkei->Earg00I = 0x23;
-                work->benkei->Earg01I = 0x30C;
+                work->benkei->Earg01I = SC_GOJYO_780;
                 work->benkei->Earg02I = 0;
                 work->state = BOWLING_DONE;
             }
@@ -981,7 +981,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 (*pl_interact_lift_release)(g_pl_1);
                 (*pl_act_set)(g_pl_1, PL_STATE_DEMO_STAND);
                 (*benkei_chara_set_state)(work->benkei, BENKEI_CHARGE);
-                (*scTalkStart)(0x30C);
+                (*scTalkStart)(SC_GOJYO_780);
             } else {
                 done = (*benkei_chara_is_done)(work->benkei);
                 if (done == 1) {

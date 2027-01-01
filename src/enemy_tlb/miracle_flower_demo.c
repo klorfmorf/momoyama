@@ -145,7 +145,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
 
             mf_vanish(work->flower);
             PRINTF(("エビス丸「なまえ\n"));
-            (*scTalkStart)(0x72);
+            (*scTalkStart)(SC_KYOTU_114);
             work->step++;
             break;
 
@@ -203,7 +203,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
 
         case 9:
             (*ene_util_set_anim)(work->colon, 3, 0.5f, 1);
-            (*scTalkStart)(0xCE);
+            (*scTalkStart)(SC_AGITO_206);
             work->step++;
             break;
 
@@ -253,7 +253,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0xCF);
+            (*scTalkStart)(SC_AGITO_207);
             work->timer = FRAMES(30);
             work->step++;
             break;
@@ -313,7 +313,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 20:
-            (*scTalkStart)(0xD0);
+            (*scTalkStart)(SC_AGITO_208);
             work->step++;
             break;
 
@@ -354,7 +354,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 25:
-            (*scTalkStart)(0xD7);
+            (*scTalkStart)(SC_AGITO_215);
             work->step++;
             break;
 

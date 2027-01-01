@@ -201,31 +201,31 @@ void fish_caught(Task *task, ObjSolid *obj)
     switch (FISH_WORK(task)->kind) {
         case FISH_RED:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
-                (*scTalkStart)(0x7C);
+                (*scTalkStart)(SC_KYOTU_124);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
-                (*scTalkStart)(0x7B);
+                (*scTalkStart)(SC_KYOTU_123);
             } else {
-                (*scTalkStart)(0x77);
+                (*scTalkStart)(SC_KYOTU_119);
             }
             break;
 
         case FISH_YELLOW:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
-                (*scTalkStart)(0x7F);
+                (*scTalkStart)(SC_KYOTU_127);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
-                (*scTalkStart)(0x78);
+                (*scTalkStart)(SC_KYOTU_120);
             } else {
-                (*scTalkStart)(0x77);
+                (*scTalkStart)(SC_KYOTU_119);
             }
             break;
 
         case FISH_BLUE:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
-                (*scTalkStart)(0x7F);
+                (*scTalkStart)(SC_KYOTU_127);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
-                (*scTalkStart)(0x7B);
+                (*scTalkStart)(SC_KYOTU_123);
             } else {
-                (*scTalkStart)(0x74);
+                (*scTalkStart)(SC_KYOTU_116);
             }
             break;
     }
@@ -234,42 +234,42 @@ void fish_caught(Task *task, ObjSolid *obj)
         case FISH_RED:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
                 if (g_save.fish_caught[FISH_RED] == 8 && !(*flag_test)(SAVE_FLAG_RED_FISH_DONE)) {
-                    (*scTalkStart)(0x7D);
+                    (*scTalkStart)(SC_KYOTU_125);
                 } else {
-                    (*scTalkStart)(0x7C);
+                    (*scTalkStart)(SC_KYOTU_124);
                 }
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
-                (*scTalkStart)(0x7B);
+                (*scTalkStart)(SC_KYOTU_123);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_BLUE_FISH)) {
-                (*scTalkStart)(0x77);
+                (*scTalkStart)(SC_KYOTU_119);
             }
             break;
 
         case FISH_YELLOW:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
-                (*scTalkStart)(0x7F);
+                (*scTalkStart)(SC_KYOTU_127);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
                 if (g_save.fish_caught[FISH_YELLOW] == 5
                     && !(*flag_test)(SAVE_FLAG_YELLOW_FISH_DONE)) {
-                    (*scTalkStart)(0x79);
+                    (*scTalkStart)(SC_KYOTU_121);
                 } else {
-                    (*scTalkStart)(0x78);
+                    (*scTalkStart)(SC_KYOTU_120);
                 }
             } else if ((*flag_test)(SAVE_FLAG_SEEK_BLUE_FISH)) {
-                (*scTalkStart)(0x77);
+                (*scTalkStart)(SC_KYOTU_119);
             }
             break;
 
         case FISH_BLUE:
             if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
-                (*scTalkStart)(0x7F);
+                (*scTalkStart)(SC_KYOTU_127);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
-                (*scTalkStart)(0x7B);
+                (*scTalkStart)(SC_KYOTU_123);
             } else if ((*flag_test)(SAVE_FLAG_SEEK_BLUE_FISH)) {
                 if (g_save.fish_caught[FISH_BLUE] == 3 && !(*flag_test)(SAVE_FLAG_BLUE_FISH_DONE)) {
-                    (*scTalkStart)(0x75);
+                    (*scTalkStart)(SC_KYOTU_117);
                 } else {
-                    (*scTalkStart)(0x74);
+                    (*scTalkStart)(SC_KYOTU_116);
                 }
             }
             break;

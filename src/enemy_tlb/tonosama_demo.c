@@ -173,7 +173,7 @@ void tonosama_demo_main(Task *task, ObjSolid *obj)
 
             if (!(*dracam_is_moving)(work->cam) && (*ene_move_turn_to_angle)(g_pl_1, 0x90, 5)) {
                 (*gauge_hide)();
-                (*scTalkStartPl)(0xC9, 1);
+                (*scTalkStartPl)(SC_AGITO_201, 1);
                 task->Etimer = 0;
                 work->step = TONO_TALK_STEP;
             }
@@ -325,7 +325,7 @@ void tonosama_demo_main(Task *task, ObjSolid *obj)
             PRINTF(("TONO_TALK_STEP3!!\n"));
             (*ene_util_sparkle_create)(work->tegata, 0);
             (*tsk_kill_with_children)(work->tegata);
-            (*scTalkStartPl)(0xCA, 1);
+            (*scTalkStartPl)(SC_AGITO_202, 1);
             task->Etimer = 0;
             work->step = TONO_MODOSU_STEP;
             break;

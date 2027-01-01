@@ -136,7 +136,7 @@ void demo113_main(Task *task, ObjSolid *obj)
             }
 
             mstar_vanish(work->star);
-            (*scTalkStart)(0x73);
+            (*scTalkStart)(SC_KYOTU_115);
             work->step++;
             break;
 
@@ -192,7 +192,7 @@ void demo113_main(Task *task, ObjSolid *obj)
 
         case 11:
             (*ene_util_set_anim)(work->shalon, 0, 0.5f, 1);
-            (*scTalkStart)(0xD1);
+            (*scTalkStart)(SC_AGITO_209);
             g_sys_real.pl_event_mode = 0;
             miracle_star_demo_pl_set_turn_frames(work->player, 30);
             miracle_star_demo_pl_turn_to(work->player, 0x3A0);
@@ -213,7 +213,7 @@ void demo113_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0xD2);
+            (*scTalkStart)(SC_AGITO_210);
             work->timer = 30;
             work->step++;
             break;
@@ -277,7 +277,7 @@ void demo113_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0xD3);
+            (*scTalkStart)(SC_AGITO_211);
             work->step++;
             break;
 
@@ -308,7 +308,7 @@ void demo113_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0xD8);
+            (*scTalkStart)(SC_AGITO_216);
             work->step++;
             break;
 

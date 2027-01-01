@@ -62,7 +62,7 @@ void kameisi_ginneko(Task *task, ObjSolid *obj)
             }
 
             if (task->Eflags_0c & ENE_STATE_TOUCHED) {
-                (*scTalkStart)(0x65);
+                (*scTalkStart)(SC_KYOTU_101);
                 (*ene_util_shadow_hide)(task);
                 (*ene_util_sparkle_create)(task, 0);
                 (*flag_set)(SAVE_FLAG_SILVER_CAT_TURTLE_ROCK);

@@ -646,7 +646,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
                                    cam_positions[2].z);
             } else if (L->timer == 200) {
                 (*SdSet)(0x69);
-                (*scTalkStart)(0xFA);
+                (*scTalkStart)(SC_AJITO2_250);
                 (*demo_wact7_polon_set_pose)(L->polon, POLON_GESTURE);
                 L->step = 2;
             }
@@ -672,7 +672,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
                 (*SdSet)(0x10);
             } else if (L->timer == 80) {
                 (*demo_wact7_ranko_set_pose)(L->ranko, RANKO_GESTURE);
-                (*scTalkStart)(0xFB);
+                (*scTalkStart)(SC_AJITO2_251);
                 L->timer = 0;
                 L->step = 4;
             }
@@ -682,7 +682,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
             if (!(*scenario_is_running)()) {
                 L->danshin = (*demo_wact7_danshin_create)(task, 50.0f, -170.0f, 8.0f);
                 (*demo_wact7_ranko_set_pose)(L->ranko, RANKO_TURN_TO_DANSHIN);
-                (*scTalkStart)(0xFC);
+                (*scTalkStart)(SC_AJITO2_252);
                 L->timer = 0;
                 L->step = 5;
             }
@@ -699,7 +699,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
 
         case 6:
             if (L->timer == 30) {
-                (*scTalkStart)(0xFD);
+                (*scTalkStart)(SC_AJITO2_253);
                 (*dracam_set_steps)(L->cam, 40.0f);
                 (*dracam_set_ipos)(L->cam, 24.0f, -158.0f, 0.0f);
                 (*dracam_set_pos)(L->cam, -76.0f, -186.0f, 0.0f);
@@ -721,7 +721,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
             } else if (L->timer == 20) {
                 L->ranko = demo_wact7_ranko_delete(L->ranko);
             } else if (L->timer == 30) {
-                (*scTalkStart)(0xFE);
+                (*scTalkStart)(SC_AJITO2_254);
             } else if (L->timer == 60) {
                 demo_wact7_polon_set_pose(L->polon, POLON_TURN_FRONT);
             } else if (L->timer == 90) {
@@ -740,7 +740,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
 
         case 10:
             if (L->timer == 30) {
-                (*scTalkStart)(0xFF);
+                (*scTalkStart)(SC_AJITO2_255);
                 L->timer = 0;
                 L->step = 11;
             }
@@ -757,7 +757,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
         case 12:
             if (L->timer == 60) {
                 L->polon = demo_wact7_polon_delete(L->polon);
-                (*scTalkStart)(0x100);
+                (*scTalkStart)(SC_AJITO2_256);
                 (*dracam_set_ipos)(L->cam, -100.0f, -190.0f, 0.0f);
                 (*dracam_set_pos)(L->cam, 100.0f, -150.0f, 50.0f);
                 (*pl_act_set)(g_pl_1, PL_STATE_DEMO_RUN_FAST);
@@ -788,7 +788,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
                 (*SdSet)(0x6D);
                 L->alarm = demo_wact7_alarm_create(task);
             } else if (L->timer == 30) {
-                (*scTalkStart)(0x104);
+                (*scTalkStart)(SC_AJITO2_260);
                 L->timer = 0;
                 L->step = 15;
             }
@@ -796,7 +796,7 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
 
         case 15:
             if (!(*scenario_is_running)()) {
-                (*scTalkStart)(0x1D1);
+                (*scTalkStart)(SC_IGA_465);
                 L->timer = 0;
                 L->step = 16;
             }

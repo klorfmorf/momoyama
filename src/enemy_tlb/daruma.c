@@ -1869,7 +1869,7 @@ void EBcamera_shot4(Task *task, ObjSolid *obj)
 
     if ((*flag_test)(SAVE_FLAG_DARUMA_CHANGE_LANDED)) {
         (*flag_clear)(SAVE_FLAG_DARUMA_CHANGE_LANDED);
-        (*scTalkStart)(0x29E);
+        (*scTalkStart)(SC_BOSSNAME_670);
         (*tsk_chg)(EBcamera_shot5);
     }
 }

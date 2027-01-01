@@ -318,7 +318,7 @@ void ryu_demo_start(Task *header, ObjSolid *model)
             if (task->Etimer == 1) {
                 (*ene_talk_lock_input)();
                 (*ene_talk_stop_enemies)();
-                (*scTalkStartPl)(0x217, 1);
+                (*scTalkStartPl)(SC_DRAGON_535, 1);
             }
 
             if (!(*scenario_is_running)()) {

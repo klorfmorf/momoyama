@@ -300,7 +300,7 @@ void sasuke_join_demo_take_head(Task *task, ObjSolid *obj)
     Task *child;
 
     PRINTF(("サスケの首を得た!!\n"));
-    (*scTalkStart)(0x81);
+    (*scTalkStart)(SC_KYOTU_129);
 
     child = (*ene_util_sparkle_create)(&(*(work->battery_black)), 0);
     if (child != NULL) {
@@ -341,7 +341,7 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
     switch (work->step) {
         case INIT_STEP:
             PRINTF(("サスケ合体デモ初期化ステップ\n"));
-            (*scTalkStartPl)(0x1F0, 1);
+            (*scTalkStartPl)(SC_DOUTYU_496, 1);
             task->Eplayer->tx = 6.0f;
             task->Eplayer->ty = -62.0f;
             task->Eplayer->tz = 375.0f;
@@ -689,7 +689,7 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
             }
 
             if (!(*dracam_is_moving)(work->cam)) {
-                (*scTalkStartPl)(0x1F1, 1);
+                (*scTalkStartPl)(SC_DOUTYU_497, 1);
                 (*ene_util_set_anim)(work->sasuke, 0, 0.25f, 1);
                 task->Etimer = 0;
                 work->step = SASUKE_TALK_STEP;
@@ -1004,7 +1004,7 @@ void sasuke_join_demo_kahanshin_turn(Task *task, ObjSolid *obj)
 
     if (task->Eflags_0c & ENE_STATE_TOUCHED) {
         PRINTF(("OKOKOK!!\n"));
-        (*scTalkStart)(0x80);
+        (*scTalkStart)(SC_KYOTU_128);
         (*tsk_chg)(sasuke_join_demo_kahanshin_end);
     }
 }

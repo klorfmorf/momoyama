@@ -184,7 +184,7 @@ void mmimic_main(Task *task, ObjSolid *obj)
             (*flag_clear)(SAVE_FLAG_TALK_CUE_1);
             task->Etype2 = 984;
             (*ene_talk_set_anim)(task, 0, 0.25f, 1);
-            task->Emessage = 0x226;
+            task->Emessage = SC_SOGEN_550;
             head = (ObjSolid *)task->obj_head;
             head->init_glist = (Gfx *)((unsigned int)wpn_upgrade_build_env_list(task, 0, 0, 0, 0xFF)
                                        | ANIME_GLIST_COPY);

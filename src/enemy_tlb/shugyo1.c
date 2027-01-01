@@ -736,7 +736,7 @@ void shugyo1_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x173);
+            (*scTalkStart)(SC_SYUGYO_371);
             work->state = SHUGYO1_TALK_WAIT;
             break;
 

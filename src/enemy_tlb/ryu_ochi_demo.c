@@ -379,7 +379,7 @@ void ryu_ochi_demo_main(Task *task, ObjSolid *obj)
 #else
             if (task->Etimer >= 30 && (*enemy_control)(work->ryu) == 1) {
 #endif
-                (*scTalkStartPl)(0x1EE, 1);
+                (*scTalkStartPl)(SC_DOUTYU_494, 1);
                 task->Etimer = 0;
                 work->step = RYU_TALK_STEP;
             }
@@ -556,7 +556,7 @@ void ryu_ochi_demo_main(Task *task, ObjSolid *obj)
             }
 
             if (ryu_node->ani_fg & ANI_FG_END) {
-                (*scTalkStartPl)(0x1EF, 1);
+                (*scTalkStartPl)(SC_DOUTYU_495, 1);
                 task->Etimer = 0;
                 work->step = RYU_ITEM2_STEP;
             }

@@ -225,7 +225,7 @@ void comeback_demo_kashiwagi(Task *task, ObjSolid *obj)
         case TALK_STEP:
 #ifdef JAPAN_0
             if (task->Etimer == 10) {
-                (*scTalkStartPl)(0x1D4, 1);
+                (*scTalkStartPl)(SC_IGA_468, 1);
                 (*flag_set)(SAVE_FLAG_KASHIWAGI_RETURN_DONE);
             }
             if (task->Etimer >= 10 && (*scenario_is_running)() == 0) {
@@ -234,7 +234,7 @@ void comeback_demo_kashiwagi(Task *task, ObjSolid *obj)
             }
 #else
             if (task->Etimer == 10) {
-                (*scTalkStartPl)(0x1D4, 1);
+                (*scTalkStartPl)(SC_IGA_468, 1);
                 (*flag_set)(SAVE_FLAG_KASHIWAGI_RETURN_DONE);
                 task->Etimer = 0;
                 work->step = TALK_WAIT_STEP;
@@ -424,7 +424,7 @@ void comeback_demo_taisanbar(Task *task, ObjSolid *obj)
         case TALK_STEP:
 #ifdef JAPAN_0
             if (task->Etimer == 10) {
-                (*scTalkStartPl)(0x1F4, 1);
+                (*scTalkStartPl)(SC_DOUTYU_500, 1);
                 (*flag_set)(SAVE_FLAG_THAISAMBA_RETURN_DONE);
             }
 
@@ -434,7 +434,7 @@ void comeback_demo_taisanbar(Task *task, ObjSolid *obj)
             }
 #else
             if (task->Etimer == 10) {
-                (*scTalkStartPl)(0x1F4, 1);
+                (*scTalkStartPl)(SC_DOUTYU_500, 1);
                 (*flag_set)(SAVE_FLAG_THAISAMBA_RETURN_DONE);
                 task->Etimer = 0;
                 work->step = TALK_WAIT_STEP;

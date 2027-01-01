@@ -1700,7 +1700,7 @@ void momo_objs_defeat_cam_turn(Task *task, ObjSolid *obj)
             tsk_chg(momo_objs_defeat_cam_talk);
 
             if (g_sys->stage_group == STAGE_GROUP_BOSS3D) {
-                scTalkStart(0x213);
+                scTalkStart(SC_IMPACT_531);
                 vpak_action(0, VPAK_STOP, 0);
             } else {
                 task->BStimer2 = 100;

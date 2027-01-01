@@ -301,7 +301,7 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
 #else
             if (task->Etimer >= 61 && (*enemy_control)(work->kihachi) == 1) {
 #endif
-                (*scTalkStartPl)(0x162, 1);
+                (*scTalkStartPl)(SC_ZAZEN_354, 1);
                 (*flag_set_temp)(0);
                 task->Etimer = 0;
                 work->step = KIHACHI_TALK_STEP;
@@ -482,7 +482,7 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
 
         case KIHACHI_GESTURE_STEP2:
             if (task->Etimer == 1) {
-                (*scTalkStartPl)(0x163, 1);
+                (*scTalkStartPl)(SC_ZAZEN_355, 1);
                 (*ene_ctrl_set)(work->kihachi, 0x6A);
 
                 work->mizuyura = (*ene_util_2_effect_create)(task, kihachi_demo_mizuyura_init,
@@ -648,7 +648,7 @@ void kihachi_demo_second_contact(Task *task, ObjSolid *obj)
                     work->step = KIHACHI_SNOW_STEP;
                 }
 
-                (*scTalkStartPl)(0x162, 1);
+                (*scTalkStartPl)(SC_ZAZEN_354, 1);
             }
             break;
 

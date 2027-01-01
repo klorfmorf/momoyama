@@ -185,7 +185,7 @@ void yaesannyuu_demo_main(Task *task, ObjSolid *obj)
             if (yaw == 0) {
 #endif
                 yae->ry = 0;
-                (*scTalkStartPl)(0x14A, 1);
+                (*scTalkStartPl)(SC_ZAZEN_330, 1);
                 task->Etimer = 0;
                 L->step = YAE_TALK_STEP;
             } else {
@@ -283,7 +283,7 @@ void yaesannyuu_demo_main(Task *task, ObjSolid *obj)
             (*dracam_set_pos)(L->cam, 47.0f, 11.0f, -67.0f);
             (*dracam_set_ipos)(L->cam, -35.0f, 34.0f, -152.0f);
 
-            (*scTalkStartPl)(0x14B, 1);
+            (*scTalkStartPl)(SC_ZAZEN_331, 1);
             task->Etimer = 0;
             L->step = YAE_TALK_STEP2;
             break;
@@ -350,7 +350,7 @@ void yaesannyuu_demo_main(Task *task, ObjSolid *obj)
         case CAMERA_WAIT_STEP:
             if (task->Etimer >= 30 && (*dracam_is_moving)(L->cam) == 0
                 && (*scenario_is_running)() == 0) {
-                (*scTalkStartPl)(0x14C, 1);
+                (*scTalkStartPl)(SC_ZAZEN_332, 1);
                 task->Etimer = 0;
                 L->step = PL_TALK_STEP2;
             }

@@ -295,7 +295,7 @@ void monoshiri_house_demo_pl_main(Task *task, ObjSolid *obj)
             break;
 
         case 3:
-            (*scTalkStart)(0x1CC);
+            (*scTalkStart)(SC_IGA_460);
             L->step++;
             break;
 
@@ -389,7 +389,7 @@ void monoshiri_house_demo_pl_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x1CD);
+            (*scTalkStart)(SC_IGA_461);
             L->step++;
             break;
 
@@ -407,7 +407,7 @@ void monoshiri_house_demo_pl_main(Task *task, ObjSolid *obj)
             }
 
             (*SdSet)(0x69);
-            (*scTalkStart)(0x1CE);
+            (*scTalkStart)(SC_IGA_462);
             L->timer = 30;
             L->step++;
             break;
@@ -434,7 +434,7 @@ void monoshiri_house_demo_pl_main(Task *task, ObjSolid *obj)
 
         case 17:
             if (!(*scenario_is_running)()) {
-                (*scTalkStart)(0x1CF);
+                (*scTalkStart)(SC_IGA_463);
                 L->step++;
             }
             break;
@@ -454,7 +454,7 @@ void monoshiri_house_demo_pl_main(Task *task, ObjSolid *obj)
             }
 
             (*flag_set)(SAVE_FLAG_WISE_MAN_HOUSE_BLOWN_UP);
-            (*scTalkStart)(0x1D0);
+            (*scTalkStart)(SC_IGA_464);
             L->step++;
             break;
 

@@ -831,7 +831,7 @@ void ebisu_camera_wait_get(Task *task, ObjSolid *obj)
 {
     if (task->Eflags_0c & ENE_STATE_TOUCHED) {
         (*ene_talk_lock_input)();
-        (*scTalkStart)(0x83);
+        (*scTalkStart)(SC_KYOTU_131);
         (*flag_set)(SAVE_FLAG_GOT_WIND_UP_CAMERA);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
@@ -984,7 +984,7 @@ void ufo_power_wait_pl(Task *task, ObjSolid *obj)
         if (!(*scenario_is_running)()) {
             PRINTF(("電源上方にプレイヤー確認。\n"));
             (*SdSet)(0x2A5);
-            (*scTalkStart)(0xD5);
+            (*scTalkStart)(SC_AGITO_213);
             (*tsk_chg)(ufo_power_on);
         }
     }
@@ -1104,7 +1104,7 @@ void ufo_panel_main(Task *task, ObjSolid *obj)
     if (!(*flag_test)(SAVE_FLAG_CRANE_POWER) && !(*flag_test_temp)(0xF)
         && obj == g_pl_1->Pfloor_solid) {
         (*flag_set_temp)(0xF);
-        (*scTalkStart)(0xD4);
+        (*scTalkStart)(SC_AGITO_212);
     }
 }
 
@@ -1334,7 +1334,7 @@ void ufo_cam_explain(Task *task, ObjSolid *obj)
     (*dracam_move_ipos)(L->cam, -88.0f, -82.0f, 100.0f);
     (*dracam_copy_cam)(L->cam, node);
 
-    (*scTalkStart)(0xD6);
+    (*scTalkStart)(SC_AGITO_214);
     (*tsk_chg)(ufo_cam_explain_end);
 }
 
@@ -2096,7 +2096,7 @@ void miracle_moon_wait_get(Task *task, ObjSolid *obj)
 void miracle_moon_get(Task *task, ObjSolid *obj)
 {
     PRINTF(("ミラクルムーンをゲットしました。\n"));
-    (*scTalkStart)(0x71);
+    (*scTalkStart)(SC_KYOTU_113);
     (*SdSet)(0x26B);
     (*ene_talk_lock_input)();
     (*ene_util_sparkle_create)(task, 0);
@@ -2939,7 +2939,7 @@ void meat_hammer_wait_get(Task *task, ObjSolid *obj)
 
     if (task->Eflags_0c & ENE_STATE_TOUCHED) {
         (*ene_talk_lock_input)();
-        (*scTalkStart)(0x86);
+        (*scTalkStart)(SC_KYOTU_134);
         (*flag_set)(SAVE_FLAG_GOT_MEAT_HAMMER);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
@@ -2994,7 +2994,7 @@ void ice_kunai_wait_get(Task *task, ObjSolid *obj)
 
     if (task->Eflags_0c & ENE_STATE_TOUCHED) {
         (*ene_talk_lock_input)();
-        (*scTalkStart)(0x84);
+        (*scTalkStart)(SC_KYOTU_132);
         (*flag_set)(SAVE_FLAG_GOT_ICE_KUNAI);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);
@@ -3044,7 +3044,7 @@ void yae_bazooka_wait_get(Task *task, ObjSolid *obj)
 
     if (task->Eflags_0c & ENE_STATE_TOUCHED) {
         (*ene_talk_lock_input)();
-        (*scTalkStart)(0x85);
+        (*scTalkStart)(SC_KYOTU_133);
         (*flag_set)(SAVE_FLAG_GOT_BAZOOKA);
         (*ene_util_set_atk_sphere)(task, 0, 0, 0);
         (*ene_util_shadow_hide)(task);

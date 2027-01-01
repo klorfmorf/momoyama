@@ -4,6 +4,7 @@
 
 #include "enemy_tlb/townsfolk.h"
 #include "save_flags.h"
+#include "scenario_ids.h"
 #include "douchu/cam_main.h"
 #include "douchu/pl_change.h"
 #include "douchu/pl_init.h"
@@ -575,7 +576,7 @@ void townsfolk_hiker_or_boy_init(Task *task, ObjSolid *obj)
 {
     if ((*flag_test)(SAVE_FLAG_DHARUMANYO_BEATEN)) {
         task->Etype2 = 703;
-        task->Ebuf01I = 0x14E;
+        task->Ebuf01I = SC_ZAZEN_334;
         (*tsk_chg)(townsfolk_boy_init);
     } else {
         task->Etype2 = 709;

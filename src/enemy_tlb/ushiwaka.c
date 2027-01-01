@@ -479,7 +479,7 @@ void ushiwaka_demo2_init(Task *task, ObjSolid *obj)
 
         (*ene_talk_lock_input)();
         (*gauge_hide)();
-        (*scTalkStartPl)(0x160, 1);
+        (*scTalkStartPl)(SC_ZAZEN_352, 1);
         work->cam = (*dracam_create)(task, 0);
         work->light = (*dralig_create)(task, 0);
         (*dracam_set_cam)(work->cam, work->key);

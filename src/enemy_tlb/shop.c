@@ -401,9 +401,9 @@ void shop_tensouki_receptionist(Task *task, ObjSolid *obj)
         case 2:
             if ((*flag_test_temp)(1)) {
                 if (g_sys_real.stage_no == 0x1B8) {
-                    (*shopForceTalkWith2_ftw)(task, 0x262, shop_tensouki_receptionist_end);
+                    (*shopForceTalkWith2_ftw)(task, SC_MISE02_610, shop_tensouki_receptionist_end);
                 } else {
-                    (*shopForceTalkWith2_ftw)(task, 0x266, shop_tensouki_receptionist_end);
+                    (*shopForceTalkWith2_ftw)(task, SC_MISE02_614, shop_tensouki_receptionist_end);
                 }
             }
             break;
@@ -546,7 +546,7 @@ void shop_yadoya_oyaji_late_talk(Task *task, ObjSolid *obj)
     }
 
     PRINTF(("SC_H_YADO_ASA (%d)\n", 0x249));
-    (*shopForceTalkWith2_ftw)(task, 0x249, shop_yadoya_oyaji_talk_end);
+    (*shopForceTalkWith2_ftw)(task, SC_MISE00_585, shop_yadoya_oyaji_talk_end);
 }
 
 void shop_yadoya_oyaji_talk_end(Task *task, ObjSolid *obj)
@@ -620,9 +620,9 @@ void shop_gym_scene(Task *task, ObjSolid *obj)
         case 1:
             if (L->timer >= 15) {
                 if (g_sys_real.stage_nai_no == 0x3F) {
-                    (*shopForceTalkWith2_ftw)(task, 0x172, shop_gym_scene_end);
+                    (*shopForceTalkWith2_ftw)(task, SC_SYUGYO_370, shop_gym_scene_end);
                 } else {
-                    (*shopForceTalkWith2_ftw)(task, 0x178, shop_gym_scene_end);
+                    (*shopForceTalkWith2_ftw)(task, SC_SYUGYO_376, shop_gym_scene_end);
                 }
 
                 L->step++;

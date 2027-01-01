@@ -229,7 +229,7 @@ void geton_main(Task *task, ObjSolid *obj)
                     SdSet(SD_FADE_OUT);
                 }
             } else if (L->timer == OPENING_FRAMES(130)) {
-                scTalkStart(0x307);
+                scTalkStart(SC_MIZUKI_775);
                 SdSet(0x11);
                 geton_objs_pl_get_pos(L->player, &x, &y, &z);
                 dracam_set_ipos(L->camera, x, y + 15.0f, z + 5.0f);

@@ -169,7 +169,7 @@ void taisanba_intro_fall(Task *task, ObjSolid *obj)
 
     if (task->BSvy <= 0.0f && obj->ty <= level) {
         boss3D_all_work->demo_phase = 4;
-        scTalkStart(0x29A);
+        scTalkStart(SC_BOSSNAME_666);
         taisanba_splash(task, 0.7f, 0.5f, 0.3f);
         tsk_chg(taisanba_intro_float);
     }

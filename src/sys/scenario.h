@@ -2,6 +2,7 @@
 #define SYS_SCENARIO_H
 
 #include "common.h"
+#include "scenario_ids.h"
 #include "task.h"
 #include "sys/joypad.h"
 

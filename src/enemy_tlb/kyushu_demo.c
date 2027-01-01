@@ -185,7 +185,7 @@ void kyushu_demo_pl_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x2F2);
+            (*scTalkStart)(SC_KANMON_754);
             L->step++;
             break;
 
@@ -229,7 +229,7 @@ void kyushu_demo_pl_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x2F3);
+            (*scTalkStart)(SC_KANMON_755);
             L->step++;
             break;
 
@@ -256,7 +256,7 @@ void kyushu_demo_pl_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x2F4);
+            (*scTalkStart)(SC_KANMON_756);
             L->step++;
             break;
 
@@ -285,13 +285,13 @@ void kyushu_demo_omitchan_appear(Task *task, ObjSolid *obj)
 
         case 1:
             (*SdSet)(0x3E);
-            (*scTalkStart)(0x2EE);
+            (*scTalkStart)(SC_KANMON_750);
             L->step++;
             break;
 
         case 2:
             if ((*flag_test_temp)(2)) {
-                (*scTalkStart)(0x2EF);
+                (*scTalkStart)(SC_KANMON_751);
                 task->Etype2 = 795;
                 task->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
                                 | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT
@@ -321,7 +321,7 @@ void kyushu_demo_omitchan_appear(Task *task, ObjSolid *obj)
 
         case 5:
             (*ene_util_set_anim)(task, 3, 1.0f / 3, 1);
-            (*pseudoTalkWith)(task, 0x2F1, kyushu_demo_omitchan_walk);
+            (*pseudoTalkWith)(task, SC_KANMON_753, kyushu_demo_omitchan_walk);
             L->step = 0;
             break;
     }

@@ -112,7 +112,7 @@ void demo193_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x105);
+            (*scTalkStart)(SC_AJITO2_261);
             work->step++;
             break;
 
@@ -173,7 +173,7 @@ void demo193_main(Task *task, ObjSolid *obj)
             break;
 
         case 7:
-            (*scTalkStart)(0x106);
+            (*scTalkStart)(SC_AJITO2_262);
             work->step++;
             break;
 
@@ -239,7 +239,7 @@ void demo193_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x107);
+            (*scTalkStart)(SC_AJITO2_263);
             work->step++;
             break;
 
@@ -248,7 +248,7 @@ void demo193_main(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x1D1);
+            (*scTalkStart)(SC_IGA_465);
             work->step++;
             break;
 

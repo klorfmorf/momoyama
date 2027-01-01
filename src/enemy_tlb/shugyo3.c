@@ -549,7 +549,7 @@ void shugyo3(Task *task, ObjSolid *obj)
                 break;
             }
 
-            (*scTalkStart)(0x179);
+            (*scTalkStart)(SC_SYUGYO_377);
             L->state = SHUGYO3_TALK_WAIT;
             break;
 

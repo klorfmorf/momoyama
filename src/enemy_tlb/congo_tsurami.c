@@ -3183,7 +3183,7 @@ void congo_cam_move(Task *task, ObjSolid *obj)
 void congo_cam_talk(Task *task, ObjSolid *obj)
 {
     if (task->Etimer == 85) {
-        (*scTalkStart)(0x29D);
+        (*scTalkStart)(SC_BOSSNAME_669);
     }
     if (task->Etimer == 80) {
         (*flag_set)(SAVE_FLAG_CONGO_TURN);
@@ -4035,7 +4035,7 @@ void ghost_demo_main(Task *task, ObjSolid *obj)
             (*dracam_move_ipos)(L->camera, 11.0f, -18.0f, 14.0f);
 
             if (L->timer == 50) {
-                (*scTalkStart)(0x29F);
+                (*scTalkStart)(SC_BOSSNAME_671);
             }
             if (L->timer--) {
                 return;
@@ -4343,7 +4343,7 @@ void baron_demo_main(Task *task, ObjSolid *obj)
 
         case BARON_DEMO_TALK_STEP:
             (*SdSet)(0x69);
-            (*scTalkStart)(0xC8);
+            (*scTalkStart)(SC_AGITO_200);
             PRINTF(("シナリオスタートしました。\n"));
             (*baron_get_pos)(L->baron, &baron_x, &baron_y, &baron_z);
 

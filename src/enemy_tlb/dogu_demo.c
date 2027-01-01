@@ -94,7 +94,7 @@ void dogu_demo_main(Task *task, ObjSolid *obj)
 
         case 2:
             if (!dogu_demo_pl_is_walking(work->player) && !(*dracam_is_moving)(work->cam)) {
-                (*scTalkStart)(0x1F6);
+                (*scTalkStart)(SC_DOUTYU_502);
                 work->step++;
             }
             break;
@@ -116,7 +116,7 @@ void dogu_demo_main(Task *task, ObjSolid *obj)
 
         case 4:
             if (!(*dracam_is_moving)(work->cam)) {
-                (*scTalkStart)(0x1F9);
+                (*scTalkStart)(SC_DOUTYU_505);
                 work->step++;
             }
             break;
