@@ -579,7 +579,11 @@ rule host_cc
 
     def texture_sizes(self) -> None:
         pngs = files_in(f"{DATA}/tex", "*/*.png")
-        self.ninja.build(TEXTURE_SIZES, "texture_sizes", implicit=["tool_scripts", *pngs])
+        # Ninja does not detect renamed or deleted textures because the timestamp is still the same.
+        # List changes do trigger rebuilds.
+        texture_list = f"{TEXTURE_SIZES}.txt"
+        write_if_changed(Path(texture_list), pngs)
+        self.ninja.build(TEXTURE_SIZES, "texture_sizes", implicit=["tool_scripts", texture_list, *pngs])
 
     def code_textures(self) -> None:
         arrays = []
