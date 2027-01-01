@@ -401,15 +401,15 @@ void dralig_main(Task *task, Obj *obj)
     }
 
     math_normalize(&dir);
-    L->light_dir[0] = dir.x * 125.0f;
-    L->light_dir[1] = dir.y * 125.0f;
-    L->light_dir[2] = dir.z * 125.0f;
-    L->light_col[0] = L->r;
-    L->light_col[1] = L->g;
-    L->light_col[2] = L->b;
-    L->ambient_col[0] = L->ambient_r;
-    L->ambient_col[1] = L->ambient_g;
-    L->ambient_col[2] = L->ambient_b;
+    L->light.dir[0] = dir.x * 125.0f;
+    L->light.dir[1] = dir.y * 125.0f;
+    L->light.dir[2] = dir.z * 125.0f;
+    L->light.col[0] = L->r;
+    L->light.col[1] = L->g;
+    L->light.col[2] = L->b;
+    L->ambient.col[0] = L->ambient_r;
+    L->ambient.col[1] = L->ambient_g;
+    L->ambient.col[2] = L->ambient_b;
 }
 
 void dralig_set_steps(Task *task, float steps)
@@ -518,7 +518,7 @@ Task *dralig_create(Task *task, int priority)
     }
 
     node->header.kind = OBJ_KIND_SOLID;
-    node->AModel = (unsigned int)L->light_dir + ANIME_KIND_LIGHT;
+    node->AModel = (unsigned int)&L->light + ANIME_KIND_LIGHT;
     node->header.pri = priority;
 
     node = obj_alloc_back(light, OBJ_KIND_SOLID, 1);
@@ -528,7 +528,7 @@ Task *dralig_create(Task *task, int priority)
     }
 
     node->header.kind = OBJ_KIND_SOLID;
-    node->AModel = (unsigned int)L->ambient_col + ANIME_KIND_AMBIENT;
+    node->AModel = (unsigned int)&L->ambient + ANIME_KIND_AMBIENT;
     node->header.pri = priority;
     PRINTF(("dralig_create end\n"));
 

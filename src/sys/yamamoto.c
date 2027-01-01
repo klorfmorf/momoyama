@@ -37,18 +37,12 @@ AnimeCam g_link2D_cam = {
     -160.0f, -120.0f, 160.0f, 120.0f
 };
 
-static unsigned int link2D_light[2] = {
-    0x646464FF, 0xFFFF0000,
-};
+static AnimeLight link2D_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
 
-#if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned int link2D_ambient[2] = {
-    0x80808000, 0x00000000,
-};
-#else
-static unsigned int link2D_ambient[6] = {
-    0x80808000, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000,
-};
+static AnimeAmbient link2D_ambient = { { 0x80, 0x80, 0x80 }, 0 };
+
+#if !defined(JAPAN_0) && !defined(JAPAN_1)
+static unsigned int unused_data[4] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
 #endif
 
 Gfx g_fill_dl[] = {
@@ -759,7 +753,7 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)link2D_light + ANIME_KIND_LIGHT;
+            model->AModel = (unsigned int)&link2D_light + ANIME_KIND_LIGHT;
             model->header.pri = priority;
 
         case 1:
@@ -770,7 +764,7 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)link2D_ambient + ANIME_KIND_AMBIENT;
+            model->AModel = (unsigned int)&link2D_ambient + ANIME_KIND_AMBIENT;
             model->header.pri = priority;
 
         case 0:

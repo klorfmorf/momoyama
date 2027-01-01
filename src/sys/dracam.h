@@ -92,10 +92,9 @@ typedef struct DemoLightWork {
     /* 0x64 */ float ambient_b;
     /* 0x68 */ float ambient_b_target;
     /* 0x6C */ float ambient_b_speed;
-    /* 0x70 */ signed char light_dir[3];
-    /* 0x73 */ unsigned char light_col[3];
-    /* 0x76 */ unsigned char ambient_col[3];
-    /* 0x79 */ unsigned char pad_79[27];
+    /* 0x70 */ AnimeLight light;
+    /* 0x76 */ AnimeAmbient ambient;
+    /* 0x7A */ unsigned char pad_7a[26];
 } DemoLightWork;  // size = 0x94
 
 #define DEMO_LIGHT_WORK(task) ((DemoLightWork *)(task)->work.words)
