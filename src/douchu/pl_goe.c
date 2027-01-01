@@ -9,7 +9,7 @@
 #include "douchu/pl_interact.h"
 #include "douchu/pl_se.h"
 #include "enemy/ene_spawn.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/sd_main.h"
 #include "sys/solid_atari.h"

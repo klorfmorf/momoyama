@@ -1,5 +1,5 @@
-#ifndef OBJECT_TYPES_H
-#define OBJECT_TYPES_H
+#ifndef STAGE_OBJECT_TYPES_H
+#define STAGE_OBJECT_TYPES_H
 
 // Object types used in data/<version>/objects/, where the OBJECT_ prefix is omitted. The comment after each type
 // defines its argument formats (mxw for two shorts, mxb for four bytes, stage_exit for an exit, int for an integer).
@@ -261,4 +261,4 @@ typedef enum ObjectType {
     OBJECT_shop_prop = 1025
 } ObjectType;
 
-#endif  // OBJECT_TYPES_H
+#endif  // STAGE_OBJECT_TYPES_H

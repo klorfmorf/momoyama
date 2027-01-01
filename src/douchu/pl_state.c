@@ -15,7 +15,7 @@
 #include "douchu/pl_sas.h"
 #include "douchu/pl_se.h"
 #include "enemy/ene_spawn.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"

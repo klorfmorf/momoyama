@@ -5,7 +5,7 @@
 #include "opening/ending_chr.h"
 #include "math_types.h"
 #include "douchu/pl_init.h"
-#include "opening/op_objs.h"
+#include "opening/opening_objs.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/okutani.h"
@@ -24,7 +24,7 @@
 void ending_chr_sas_main(Task *sasuke, ObjSolid *obj)
 {
     ObjSolid *model = obj;
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
     float count;
     float last;
 
@@ -77,7 +77,7 @@ void ending_chr_sas_main(Task *sasuke, ObjSolid *obj)
 
 void ending_chr_sas_set_anim(Task *sasuke, int anim, float blend)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
     ObjSolid *model = (ObjSolid *)sasuke->obj_head;
 
     switch (anim) {
@@ -118,14 +118,14 @@ void ending_chr_sas_set_anim(Task *sasuke, int anim, float blend)
 
 void ending_chr_sas_set_frames(Task *sasuke, float frames)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     L->frames = frames;
 }
 
 void ending_chr_sas_set_pos(Task *sasuke, float x, float y, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     L->x = x;
     L->y = y;
@@ -134,7 +134,7 @@ void ending_chr_sas_set_pos(Task *sasuke, float x, float y, float z)
 
 void ending_chr_sas_get_pos(Task *sasuke, float *x, float *y, float *z)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     *x = L->x;
     *y = L->y;
@@ -143,7 +143,7 @@ void ending_chr_sas_get_pos(Task *sasuke, float *x, float *y, float *z)
 
 void ending_chr_sas_stop(Task *sasuke)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     L->x_track.speed = 0.0f;
     L->z_track.speed = 0.0f;
@@ -151,7 +151,7 @@ void ending_chr_sas_stop(Task *sasuke)
 
 void ending_chr_sas_turn_to(Task *sasuke, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
     unsigned short heading = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 
     L->turn_frames = L->frames + 0.5;
@@ -160,14 +160,14 @@ void ending_chr_sas_turn_to(Task *sasuke, float x, float z)
 
 void ending_chr_sas_face(Task *sasuke, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     L->angle = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 }
 
 void ending_chr_sas_walk_to(Task *sasuke, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
 
     L->x_track.target = x;
     L->z_track.target = z;
@@ -178,7 +178,7 @@ void ending_chr_sas_walk_to(Task *sasuke, float x, float z)
 
 void ending_chr_sas_hide(Task *sasuke)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
     ObjSolid *model = (ObjSolid *)sasuke->obj_head;
 
     model->hidden = 1;
@@ -187,7 +187,7 @@ void ending_chr_sas_hide(Task *sasuke)
 
 void ending_chr_sas_show(Task *sasuke)
 {
-    OpChrWork *L = OP_CHR_WORK(sasuke);
+    OpeningChrWork *L = OPENING_CHR_WORK(sasuke);
     ObjSolid *model = (ObjSolid *)sasuke->obj_head;
 
     model->hidden = 0;
@@ -198,13 +198,13 @@ Task *ending_chr_sas_create(Task *task, float x, float y, float z)
 {
     Task *sasuke = tsk_create_last_from(task, ending_chr_sas_main, 0);
     ObjSolid *second;
-    OpChrWork *L;
+    OpeningChrWork *L;
 
     if (sasuke == NULL) {
         return NULL;
     }
 
-    L = OP_CHR_WORK(sasuke);
+    L = OPENING_CHR_WORK(sasuke);
     okutani_add_solid(sasuke, (unsigned int)g_sasuke_demo_anim_758 + ANIME_KIND_JCHAR,
                       (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0,
                       0, 0.1f, 0.1f, 0.1f, FILE_SASUKE_DEMO, 0);
@@ -220,7 +220,7 @@ Task *ending_chr_sas_create(Task *task, float x, float y, float z)
 void ending_chr_yae_main(Task *yae, ObjSolid *obj)
 {
     ObjSolid *model = obj;
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
     float count;
     float last;
 
@@ -273,7 +273,7 @@ void ending_chr_yae_main(Task *yae, ObjSolid *obj)
 
 void ending_chr_yae_set_anim(Task *yae, int anim, float blend)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
     ObjSolid *model = (ObjSolid *)yae->obj_head;
 
     switch (anim) {
@@ -314,21 +314,21 @@ void ending_chr_yae_set_anim(Task *yae, int anim, float blend)
 
 void ending_chr_yae_set_frames(Task *yae, float frames)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     L->frames = frames;
 }
 
 void ending_chr_yae_face(Task *yae, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     L->angle = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 }
 
 void ending_chr_yae_set_pos(Task *yae, float x, float y, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     L->x = x;
     L->y = y;
@@ -337,7 +337,7 @@ void ending_chr_yae_set_pos(Task *yae, float x, float y, float z)
 
 void ending_chr_yae_get_pos(Task *yae, float *x, float *y, float *z)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     *x = L->x;
     *y = L->y;
@@ -346,7 +346,7 @@ void ending_chr_yae_get_pos(Task *yae, float *x, float *y, float *z)
 
 void ending_chr_yae_stop(Task *yae)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     L->x_track.speed = 0.0f;
     L->z_track.speed = 0.0f;
@@ -354,7 +354,7 @@ void ending_chr_yae_stop(Task *yae)
 
 void ending_chr_yae_turn_to(Task *yae, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
     unsigned short heading = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 
     L->turn_frames = L->frames + 0.5;
@@ -363,7 +363,7 @@ void ending_chr_yae_turn_to(Task *yae, float x, float z)
 
 void ending_chr_yae_walk_to(Task *yae, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
 
     L->x_track.target = x;
     L->z_track.target = z;
@@ -374,7 +374,7 @@ void ending_chr_yae_walk_to(Task *yae, float x, float z)
 
 void ending_chr_yae_hide(Task *yae)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
     ObjSolid *model = (ObjSolid *)yae->obj_head;
 
     model->hidden = 1;
@@ -383,7 +383,7 @@ void ending_chr_yae_hide(Task *yae)
 
 void ending_chr_yae_show(Task *yae)
 {
-    OpChrWork *L = OP_CHR_WORK(yae);
+    OpeningChrWork *L = OPENING_CHR_WORK(yae);
     ObjSolid *model = (ObjSolid *)yae->obj_head;
 
     model->hidden = 0;
@@ -394,13 +394,13 @@ Task *ending_chr_yae_create(Task *task, float x, float y, float z)
 {
     Task *yae = tsk_create_last_from(task, ending_chr_yae_main, 0);
     ObjSolid *second;
-    OpChrWork *L;
+    OpeningChrWork *L;
 
     if (yae == NULL) {
         return NULL;
     }
 
-    L = OP_CHR_WORK(yae);
+    L = OPENING_CHR_WORK(yae);
     okutani_add_solid(yae, (unsigned int)g_yae_demo_anim_CFC + ANIME_KIND_JCHAR,
                       (Gfx *)((unsigned int)g_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
                       0.1f, 0.1f, 0.1f, FILE_YAE_DEMO, 0);
@@ -416,7 +416,7 @@ Task *ending_chr_yae_create(Task *task, float x, float y, float z)
 void ending_chr_ebi_main(Task *ebisumaru, ObjSolid *obj)
 {
     ObjSolid *model = obj;
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
     float count;
     float last;
 
@@ -469,7 +469,7 @@ void ending_chr_ebi_main(Task *ebisumaru, ObjSolid *obj)
 
 void ending_chr_ebi_set_anim(Task *ebisumaru, int anim, float blend)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
     ObjSolid *model = (ObjSolid *)ebisumaru->obj_head;
 
     switch (anim) {
@@ -522,21 +522,21 @@ void ending_chr_ebi_set_anim(Task *ebisumaru, int anim, float blend)
 
 void ending_chr_ebi_set_frames(Task *ebisumaru, float frames)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     L->frames = frames;
 }
 
 void ending_chr_ebi_face(Task *ebisumaru, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     L->angle = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 }
 
 void ending_chr_ebi_set_pos(Task *ebisumaru, float x, float y, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     L->x = x;
     L->y = y;
@@ -545,7 +545,7 @@ void ending_chr_ebi_set_pos(Task *ebisumaru, float x, float y, float z)
 
 void ending_chr_ebi_get_pos(Task *ebisumaru, float *x, float *y, float *z)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     *x = L->x;
     *y = L->y;
@@ -554,7 +554,7 @@ void ending_chr_ebi_get_pos(Task *ebisumaru, float *x, float *y, float *z)
 
 void ending_chr_ebi_stop(Task *ebisumaru)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     L->x_track.speed = 0.0f;
     L->z_track.speed = 0.0f;
@@ -562,7 +562,7 @@ void ending_chr_ebi_stop(Task *ebisumaru)
 
 void ending_chr_ebi_turn_to(Task *ebisumaru, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
     unsigned short heading = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
 
     L->turn_frames = L->frames + 0.5;
@@ -571,7 +571,7 @@ void ending_chr_ebi_turn_to(Task *ebisumaru, float x, float z)
 
 void ending_chr_ebi_walk_to(Task *ebisumaru, float x, float z)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
 
     L->x_track.target = x;
     L->z_track.target = z;
@@ -582,7 +582,7 @@ void ending_chr_ebi_walk_to(Task *ebisumaru, float x, float z)
 
 void ending_chr_ebi_hide(Task *ebisumaru)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
     ObjSolid *model = (ObjSolid *)ebisumaru->obj_head;
 
     model->hidden = 1;
@@ -591,7 +591,7 @@ void ending_chr_ebi_hide(Task *ebisumaru)
 
 void ending_chr_ebi_show(Task *ebisumaru)
 {
-    OpChrWork *L = OP_CHR_WORK(ebisumaru);
+    OpeningChrWork *L = OPENING_CHR_WORK(ebisumaru);
     ObjSolid *model = (ObjSolid *)ebisumaru->obj_head;
 
     model->hidden = 0;
@@ -602,13 +602,13 @@ Task *ending_chr_ebi_create(Task *task, float x, float y, float z)
 {
     Task *ebisumaru = tsk_create_last_from(task, ending_chr_ebi_main, 0);
     ObjSolid *second;
-    OpChrWork *L;
+    OpeningChrWork *L;
 
     if (ebisumaru == NULL) {
         return NULL;
     }
 
-    L = OP_CHR_WORK(ebisumaru);
+    L = OPENING_CHR_WORK(ebisumaru);
     okutani_add_solid(ebisumaru, (unsigned int)g_ebisumaru_demo_anim_4B4 + ANIME_KIND_JCHAR,
                       (Gfx *)((unsigned int)g_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
                       0.1f, 0.1f, 0.1f, FILE_EBISUMARU_DEMO, 0);

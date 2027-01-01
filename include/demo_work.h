@@ -1,5 +1,5 @@
-#ifndef DEMO_H
-#define DEMO_H
+#ifndef DEMO_WORK_H
+#define DEMO_WORK_H
 
 #include "common.h"
 #include "task.h"
@@ -66,4 +66,4 @@ typedef struct DemoFlashWork {
 
 #define Edemo_work            work.E.buf[0].p
 
-#endif  // DEMO_H
+#endif  // DEMO_WORK_H

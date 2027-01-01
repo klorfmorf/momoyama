@@ -3,7 +3,7 @@
  */
 
 #include "enemy_tlb/miracle_star_demo.h"
-#include "demo.h"
+#include "demo_work.h"
 #include "save_flags.h"
 #include "douchu/gauge.h"
 #include "douchu/pl_act.h"

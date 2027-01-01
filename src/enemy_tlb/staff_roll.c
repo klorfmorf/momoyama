@@ -7,7 +7,7 @@
 #include "memory_map.h"
 #include "save_flags.h"
 #include "segments.h"
-#include "tfade.h"
+#include "tfade_work.h"
 #include "enemy_tlb/door.h"
 #include "douchu/pl_change.h"
 #include "douchu/pl_init.h"

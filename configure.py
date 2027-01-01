@@ -185,7 +185,7 @@ SCRIPTS = {
 # Additional inputs of the scripts in each directory
 SCRIPT_INPUTS = {
     "txt": ["include/files.h", "include/save_flags.h", f"{DATA}/txt/*.sc"],
-    "objects": ["include/object_types.h"],
+    "objects": ["include/stage_object_types.h"],
     "se": [SOUND_LIST],
     "bgm": [SOUND_LIST],
 }

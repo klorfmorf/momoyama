@@ -2,7 +2,7 @@
  * Author: Masahiro Yamamoto
  */
 
-#include "opening/op_objs.h"
+#include "opening/opening_objs.h"
 #include "math_types.h"
 #include "opening/opening.h"
 #include "sys/anime.h"
@@ -19,8 +19,8 @@
 #include "gfx/ksmoke/ksmoke.h"
 #include "gfx/lball/lball.h"
 #include "gfx/ooedo_tobira/ooedo_tobira.h"
-#include "gfx/op_danshin_ranko/op_danshin_ranko.h"
-#include "gfx/op_siro/op_siro.h"
+#include "gfx/opening_danshin_ranko/opening_danshin_ranko.h"
+#include "gfx/opening_siro/opening_siro.h"
 #include "gfx/senkan/senkan.h"
 
 // clang-format off
@@ -122,7 +122,7 @@ static OpeningImgFrame explosion_images[] = {
 };
 // clang-format on
 
-void op_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned char index)
+void opening_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned char index)
 {
     OpeningImgAnim *anim = &OPENING_IMG_ANIM(obj)[index];
 
@@ -134,7 +134,7 @@ void op_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned char ind
     }
 }
 
-int op_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char period)
+int opening_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char period)
 {
     OpeningImgAnim *anim = &OPENING_IMG_ANIM(obj)[index];
     OpeningImgFrame *frames;
@@ -170,7 +170,7 @@ int op_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char period)
     return 1;
 }
 
-int op_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char period)
+int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char period)
 {
     OpeningImgAnim *anim = &OPENING_IMG_ANIM(obj)[index];
     OpeningImgFrame *frames;
@@ -212,7 +212,7 @@ int op_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char peri
     return 1;
 }
 
-void op_objs_battleship_main(Task *battleship, ObjSolid *obj)
+void opening_objs_battleship_main(Task *battleship, ObjSolid *obj)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -237,14 +237,14 @@ void op_objs_battleship_main(Task *battleship, ObjSolid *obj)
     L->barrier->tz = L->z;
 }
 
-void op_objs_battleship_set_frames(Task *battleship, float frames)
+void opening_objs_battleship_set_frames(Task *battleship, float frames)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
     L->frames = frames;
 }
 
-void op_objs_battleship_set_scale(Task *battleship, float scale)
+void opening_objs_battleship_set_scale(Task *battleship, float scale)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -253,7 +253,8 @@ void op_objs_battleship_set_scale(Task *battleship, float scale)
     L->barrier->sx = L->barrier->sy = L->barrier->sz = scale / 2;
 }
 
-void op_objs_battleship_set_pos(Task *battleship, float x, float y, float z, unsigned short rot)
+void opening_objs_battleship_set_pos(Task *battleship, float x, float y, float z,
+                                     unsigned short rot)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -263,7 +264,7 @@ void op_objs_battleship_set_pos(Task *battleship, float x, float y, float z, uns
     L->angle = rot;
 }
 
-void op_objs_battleship_get_pos(Task *battleship, float *x, float *y, float *z)
+void opening_objs_battleship_get_pos(Task *battleship, float *x, float *y, float *z)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -272,7 +273,7 @@ void op_objs_battleship_get_pos(Task *battleship, float *x, float *y, float *z)
     *z = L->z;
 }
 
-void op_objs_battleship_stop(Task *battleship)
+void opening_objs_battleship_stop(Task *battleship)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -281,7 +282,7 @@ void op_objs_battleship_stop(Task *battleship)
     L->z_track.speed = 0.0f;
 }
 
-void op_objs_battleship_turn_to(Task *battleship, float x, float z)
+void opening_objs_battleship_turn_to(Task *battleship, float x, float z)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
     unsigned short heading = trig_atan2(x - L->x, z - L->z) & ANGLE_MASK;
@@ -290,7 +291,7 @@ void op_objs_battleship_turn_to(Task *battleship, float x, float z)
     L->turn_step = (heading - L->angle) / L->turn_frames;
 }
 
-void op_objs_battleship_move_to(Task *battleship, float x, float y, float z)
+void opening_objs_battleship_move_to(Task *battleship, float x, float y, float z)
 {
     OpeningMoveWork *L = OPENING_MOVE_WORK(battleship);
 
@@ -303,9 +304,9 @@ void op_objs_battleship_move_to(Task *battleship, float x, float y, float z)
     L->angle = trig_atan2(L->x_track.target - L->x, L->z_track.target - L->z) & ANGLE_MASK;
 }
 
-Task *op_objs_battleship_create(Task *task, float x, float y, float z)
+Task *opening_objs_battleship_create(Task *task, float x, float y, float z)
 {
-    Task *battleship = tsk_create_last_from(task, op_objs_battleship_main, 0);
+    Task *battleship = tsk_create_last_from(task, opening_objs_battleship_main, 0);
     ObjSolid *model;
     OpeningMoveWork *L;
 
@@ -327,11 +328,11 @@ Task *op_objs_battleship_create(Task *task, float x, float y, float z)
     return battleship;
 }
 
-void op_objs_doors_main(Task *task, ObjSolid *obj) {}
+void opening_objs_doors_main(Task *task, ObjSolid *obj) {}
 
-Task *op_objs_doors_create(Task *task)
+Task *opening_objs_doors_create(Task *task)
 {
-    Task *door = tsk_create_last_from(task, op_objs_doors_main, 0);
+    Task *door = tsk_create_last_from(task, opening_objs_doors_main, 0);
 
     if (door == NULL) {
         return NULL;
@@ -346,31 +347,31 @@ Task *op_objs_doors_create(Task *task)
     return door;
 }
 
-void op_objs_castle_main(Task *door, ObjSolid *obj) {}
+void opening_objs_castle_main(Task *door, ObjSolid *obj) {}
 
-void op_objs_castle_set_rot(Task *castle, float rot)
+void opening_objs_castle_set_rot(Task *castle, float rot)
 {
     ObjSolid *model = (ObjSolid *)castle->obj_head;
 
     model->ry = rot;
 }
 
-Task *op_objs_castle_create(Task *task, float x, float y, float z)
+Task *opening_objs_castle_create(Task *task, float x, float y, float z)
 {
-    Task *castle = tsk_create_last_from(task, op_objs_castle_main, 0);
+    Task *castle = tsk_create_last_from(task, opening_objs_castle_main, 0);
 
     if (castle == NULL) {
         return NULL;
     }
 
-    okutani_add_solid(castle, ANIME_MODEL(g_op_siro_dl_1870), g_lit_opa_dl, x, y, z, 0, 0, 0, 0.1f,
-                      0.1f, 0.1f, FILE_OP_SIRO, 0);
+    okutani_add_solid(castle, ANIME_MODEL(g_opening_siro_dl_1870), g_lit_opa_dl, x, y, z, 0, 0, 0,
+                      0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
     return castle;
 }
 
-void op_objs_western_castle_main(Task *western_castle, ObjSolid *obj)
+void opening_objs_western_castle_main(Task *western_castle, ObjSolid *obj)
 {
-    OpObjsWesternCastleWork *L = OP_OBJS_WESTERN_CASTLE_WORK(western_castle);
+    OpeningObjsWesternCastleWork *L = OPENING_OBJS_WESTERN_CASTLE_WORK(western_castle);
 
     if (0.0001 < L->scale_speed) {
         if (ABS_DIFF(L->target_scale, obj->sz) < L->scale_speed) {
@@ -386,46 +387,46 @@ void op_objs_western_castle_main(Task *western_castle, ObjSolid *obj)
     obj->sx = obj->sy = obj->sz;
 }
 
-void op_objs_western_castle_set_frames(Task *western_castle, float frames)
+void opening_objs_western_castle_set_frames(Task *western_castle, float frames)
 {
-    OpObjsWesternCastleWork *L = OP_OBJS_WESTERN_CASTLE_WORK(western_castle);
+    OpeningObjsWesternCastleWork *L = OPENING_OBJS_WESTERN_CASTLE_WORK(western_castle);
 
     L->frames = frames;
 }
 
-void op_objs_western_castle_set_scale(Task *western_castle, float scale)
+void opening_objs_western_castle_set_scale(Task *western_castle, float scale)
 {
     ObjSolid *model = (ObjSolid *)western_castle->obj_head;
 
     model->sx = model->sy = model->sz = scale;
 }
 
-void op_objs_western_castle_set_rot(Task *western_castle, float rot)
+void opening_objs_western_castle_set_rot(Task *western_castle, float rot)
 {
     ObjSolid *model = (ObjSolid *)western_castle->obj_head;
 
     model->ry = rot;
 }
 
-void op_objs_western_castle_scale_to(Task *western_castle, float target)
+void opening_objs_western_castle_scale_to(Task *western_castle, float target)
 {
     ObjSolid *model = (ObjSolid *)western_castle->obj_head;
-    OpObjsWesternCastleWork *L = OP_OBJS_WESTERN_CASTLE_WORK(western_castle);
+    OpeningObjsWesternCastleWork *L = OPENING_OBJS_WESTERN_CASTLE_WORK(western_castle);
 
     L->target_scale = target;
     L->scale_speed = ABS_DIFF(L->target_scale, model->sz) / L->frames;
 }
 
-Task *op_objs_western_castle_create(Task *task, float x, float y, float z)
+Task *opening_objs_western_castle_create(Task *task, float x, float y, float z)
 {
-    Task *western_castle = tsk_create_last_from(task, op_objs_western_castle_main, 0);
+    Task *western_castle = tsk_create_last_from(task, opening_objs_western_castle_main, 0);
 
     if (western_castle == NULL) {
         return NULL;
     }
 
-    okutani_add_solid(western_castle, ANIME_MODEL(g_op_siro_dl_4570), g_lit_opa_dl, x, y, z, 0, 0,
-                      0, 0.1f, 0.1f, 0.1f, FILE_OP_SIRO, 0);
+    okutani_add_solid(western_castle, ANIME_MODEL(g_opening_siro_dl_4570), g_lit_opa_dl, x, y, z, 0,
+                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
     return western_castle;
 }
 
@@ -539,9 +540,9 @@ Task *lball_create(Task *task, float x, float y, float z, float scale, unsigned 
     return light_ball;
 }
 
-void op_objs_monitor_main(Task *monitor, ObjSolid *obj)
+void opening_objs_monitor_main(Task *monitor, ObjSolid *obj)
 {
-    OpObjsMonitorWork *L = OP_OBJS_MONITOR_WORK(monitor);
+    OpeningObjsMonitorWork *L = OPENING_OBJS_MONITOR_WORK(monitor);
 
     switch (L->timer & 7) {
         case 0:
@@ -570,10 +571,10 @@ void op_objs_monitor_main(Task *monitor, ObjSolid *obj)
     L->timer++;
 }
 
-Task *op_objs_monitor_create(Task *task, float x, float y, float z, float to_x, float to_z)
+Task *opening_objs_monitor_create(Task *task, float x, float y, float z, float to_x, float to_z)
 {
-    Task *monitor = tsk_create_last_from(task, op_objs_monitor_main, 0);
-    OpObjsMonitorWork *L;
+    Task *monitor = tsk_create_last_from(task, opening_objs_monitor_main, 0);
+    OpeningObjsMonitorWork *L;
     int angle;
     unsigned short heading;
 
@@ -583,18 +584,18 @@ Task *op_objs_monitor_create(Task *task, float x, float y, float z, float to_x, 
 
     angle = trig_atan2(to_x - x, to_z - z);
     heading = (angle + 0x200) & 0x3FF;
-    L = OP_OBJS_MONITOR_WORK(monitor);
-    L->screen =
-        okutani_add_solid(monitor, ANIME_MODEL(g_op_danshin_ranko_monitor_screen_dl), g_lit_opa_dl,
-                          x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f, FILE_OP_DANSHIN_RANKO, 0);
-    L->frame =
-        okutani_add_solid(monitor, ANIME_MODEL(g_op_danshin_ranko_monitor_frame_dl), g_lit_opa_dl,
-                          x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f, FILE_OP_DANSHIN_RANKO, 0);
+    L = OPENING_OBJS_MONITOR_WORK(monitor);
+    L->screen = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_screen_dl),
+                                  g_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
+                                  FILE_OPENING_DANSHIN_RANKO, 0);
+    L->frame = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_frame_dl),
+                                 g_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
+                                 FILE_OPENING_DANSHIN_RANKO, 0);
 
     return monitor;
 }
 
-void op_objs_beam_main(Task *beam, ObjSolid *obj)
+void opening_objs_beam_main(Task *beam, ObjSolid *obj)
 {
     OpeningBeamWork *L = OPENING_BEAM_WORK(beam);
 
@@ -615,14 +616,14 @@ void op_objs_beam_main(Task *beam, ObjSolid *obj)
     ANIME_WRITEBACK(L->model->init_glist, g_opening_ldl);
 }
 
-void op_objs_beam_set_frames(Task *beam, float frames)
+void opening_objs_beam_set_frames(Task *beam, float frames)
 {
     OpeningBeamWork *L = OPENING_BEAM_WORK(beam);
 
     L->frames = frames;
 }
 
-void op_objs_beam_scale_x_to(Task *beam, float target)
+void opening_objs_beam_scale_x_to(Task *beam, float target)
 {
     OpeningBeamWork *L = OPENING_BEAM_WORK(beam);
 
@@ -630,7 +631,7 @@ void op_objs_beam_scale_x_to(Task *beam, float target)
     L->scale_x_track.speed = ABS_DIFF(L->scale_x_track.target, L->scale_x) / L->frames;
 }
 
-void op_objs_beam_scale_y_to(Task *beam, float target)
+void opening_objs_beam_scale_y_to(Task *beam, float target)
 {
     OpeningBeamWork *L = OPENING_BEAM_WORK(beam);
 
@@ -638,7 +639,8 @@ void op_objs_beam_scale_y_to(Task *beam, float target)
     L->scale_y_track.speed = ABS_DIFF(L->scale_y_track.target, L->scale_y) / L->frames;
 }
 
-void op_objs_beam_face(Task *beam, float x, float y, float z, float to_x, float to_y, float to_z)
+void opening_objs_beam_face(Task *beam, float x, float y, float z, float to_x, float to_y,
+                            float to_z)
 {
     OpeningBeamWork *L = OPENING_BEAM_WORK(beam);
     Vec3f dir;
@@ -660,10 +662,10 @@ void op_objs_beam_face(Task *beam, float x, float y, float z, float to_x, float 
     L->model->rz = rot[2];
 }
 
-Task *op_objs_beam_create(Task *task, float x, float y, float z, unsigned char r, unsigned char g,
-                          unsigned char b, unsigned char a)
+Task *opening_objs_beam_create(Task *task, float x, float y, float z, unsigned char r,
+                               unsigned char g, unsigned char b, unsigned char a)
 {
-    Task *beam = tsk_create_last_from(task, op_objs_beam_main, 0);
+    Task *beam = tsk_create_last_from(task, opening_objs_beam_main, 0);
     OpeningBeamWork *L;
 
     if (beam == NULL) {
@@ -725,7 +727,7 @@ void ksmoke_main(Task *smoke, ObjSolid *obj)
         }
     }
 
-    op_objs_img_step_loop(obj, 0, 4);
+    opening_objs_img_step_loop(obj, 0, 4);
     obj->init_glist = (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY);
     gSPDisplayList(g_opening_ldl++, L->gfx);
     gDPSetEnvColor(g_opening_ldl++, (unsigned int)L->r, (unsigned int)L->g, (unsigned int)L->b,
@@ -810,7 +812,7 @@ Task *ksmoke_create(Task *task, float x, float y, float z, float scale, unsigned
     gSPEndDisplayList(g_opening_ldl++);
 
     ANIME_WRITEBACK(model->init_glist, g_opening_ldl);
-    op_objs_img_start(model, ksmoke_images, 0);
+    opening_objs_img_start(model, ksmoke_images, 0);
     return smoke;
 }
 
@@ -848,7 +850,7 @@ void bspark_main(Task *explosion, ObjSolid *obj)
         }
     }
 
-    op_objs_img_step_loop(obj, 0, 2);
+    opening_objs_img_step_loop(obj, 0, 2);
     obj->init_glist = (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY);
     gSPDisplayList(g_opening_ldl++, L->gfx);
     gDPSetEnvColor(g_opening_ldl++, 0, 0, 0, (unsigned int)L->alpha);
@@ -939,7 +941,7 @@ Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned
     gDPSetEnvColor(g_opening_ldl++, 0, 0, 0, alpha);
     gSPEndDisplayList(g_opening_ldl++);
 
-    op_objs_img_start(model, explosion_images, 0);
+    opening_objs_img_start(model, explosion_images, 0);
     PRINTF(("bspark_create: out \n"));
     return explosion;
 }

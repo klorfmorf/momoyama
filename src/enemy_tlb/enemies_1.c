@@ -9,7 +9,7 @@
 #include "enemy/ene_move.h"
 #include "enemy/ene_spawn.h"
 #include "enemy/ene_util.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/sd_location.h"
 #include "sys/sys.h"

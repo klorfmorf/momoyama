@@ -5,7 +5,7 @@
 #include "enemy_tlb/shugyo1.h"
 #include "math_types.h"
 #include "save_flags.h"
-#include "tfade.h"
+#include "tfade_work.h"
 #include "enemy_tlb/door.h"
 #include "douchu/gauge.h"
 #include "douchu/pl_act.h"

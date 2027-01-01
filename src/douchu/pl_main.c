@@ -15,7 +15,7 @@
 #include "douchu/pl_move.h"
 #include "douchu/stage_setup.h"
 #include "enemy/ene_spawn.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/game_step.h"
 #include "sys/math.h"

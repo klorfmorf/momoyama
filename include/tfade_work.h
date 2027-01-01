@@ -1,5 +1,5 @@
-#ifndef TFADE_H
-#define TFADE_H
+#ifndef TFADE_WORK_H
+#define TFADE_WORK_H
 
 #include "common.h"
 
@@ -17,4 +17,4 @@ typedef struct TfadeWork {
 
 #define TFADE_WORK(task) ((TfadeWork *)(task)->work.words)
 
-#endif  // TFADE_H
+#endif  // TFADE_WORK_H

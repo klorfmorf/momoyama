@@ -11,9 +11,9 @@
 #include "opening/ending_chr.h"
 #include "opening/ending_objs.h"
 #include "opening/geton_objs.h"
-#include "opening/op_chr.h"
-#include "opening/op_objs.h"
 #include "opening/opening.h"
+#include "opening/opening_chr.h"
+#include "opening/opening_objs.h"
 #include "sys/anime.h"
 #include "sys/dracam.h"
 #include "sys/okutani.h"
@@ -129,8 +129,8 @@ void ending_main(Task *ending, ObjSolid *obj)
                 g_sys->skybox_fallback_view = dracam_get_cam(L->camera);
                 g_sys->disable_graphics_tasks = 0;
 
-                L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
-                op_chr_pl_hide(L->player);
+                L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                opening_chr_pl_hide(L->player);
                 ending_load_chr();
                 ending_load_impact();
                 ending_load_space();
@@ -330,11 +330,11 @@ void ending_main(Task *ending, ObjSolid *obj)
                 }
 
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
-                op_chr_pl_set_pos(L->player, 0.0f, 12.0f, -10.0f);
+                opening_chr_pl_show(L->player);
+                opening_chr_pl_set_pos(L->player, 0.0f, 12.0f, -10.0f);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
 
                 if (L->ebisumaru == NULL) {
@@ -405,7 +405,7 @@ void ending_main(Task *ending, ObjSolid *obj)
 
                 ending_objs_space_set_frames(L->backdrop, OPENING_FRAMES(60.0f));
                 ending_objs_space_fade_to(L->backdrop, 255);
-                op_chr_pl_get_pos(L->player, &x, &y, &z);
+                opening_chr_pl_get_pos(L->player, &x, &y, &z);
 
                 L->objs[1] = geton_objs_impact_bust_create(ending, x, y + 10.5, z + 10.0f);
                 geton_objs_impact_bust_set_anim(L->objs[1], GETON_IMPACT_HEAD_RAISED);
@@ -415,7 +415,7 @@ void ending_main(Task *ending, ObjSolid *obj)
                 geton_objs_impact_bust_set_alpha(L->objs[1], 0);
                 geton_objs_impact_bust_fade_to(L->objs[1], 255);
             } else if (L->timer == OPENING_FRAMES(120)) {
-                op_chr_pl_hide(L->player);
+                opening_chr_pl_hide(L->player);
 
                 if (L->player != NULL) {
                     tsk_kill_with_children(L->player);
@@ -564,13 +564,13 @@ void ending_main(Task *ending, ObjSolid *obj)
                 ending_objs_impact_face(L->objs[0], 0.0f, 100.0f);
 
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
-                op_chr_pl_set_pos(L->player, 0.0f, 0.0f, 20.0f);
+                opening_chr_pl_show(L->player);
+                opening_chr_pl_set_pos(L->player, 0.0f, 0.0f, 20.0f);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
-                op_chr_pl_get_pos(L->player, &x, &y, &z);
+                opening_chr_pl_get_pos(L->player, &x, &y, &z);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);
@@ -626,7 +626,7 @@ void ending_main(Task *ending, ObjSolid *obj)
                 }
 
                 ending_chr_ebi_hide(L->ebisumaru);
-                op_chr_pl_get_pos(L->player, &x, &y, &z);
+                opening_chr_pl_get_pos(L->player, &x, &y, &z);
                 ending_chr_sas_get_pos(L->sasuke, &x2, &y2, &z2);
                 x = (x + x2) / 2;
                 z = (z + z2) / 2;
@@ -678,13 +678,13 @@ void ending_main(Task *ending, ObjSolid *obj)
                 dracam_set_shake(L->camera, 2, 0.0f, 1.0f, 0.0f);
 
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
+                opening_chr_pl_show(L->player);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
-                op_chr_pl_set_pos(L->player, -8.0f, 50.0f, 300.0f);
-                op_chr_pl_face(L->player, 0.0f, -100.0f);
+                opening_chr_pl_set_pos(L->player, -8.0f, 50.0f, 300.0f);
+                opening_chr_pl_face(L->player, 0.0f, -100.0f);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);
@@ -749,8 +749,8 @@ void ending_main(Task *ending, ObjSolid *obj)
                 scTalkStart(SC_EDING_764);
                 ending_chr_yae_set_anim(L->yae, ENDING_ANIM_TALK, 4.0f);
             } else if (L->timer == OPENING_FRAMES(40)) {
-                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
-                op_chr_pl_turn_to(L->player, 100.0f, 250.0f);
+                opening_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
+                opening_chr_pl_turn_to(L->player, 100.0f, 250.0f);
                 ending_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(60.0f));
                 ending_chr_ebi_turn_to(L->ebisumaru, 100.0f, 250.0f);
                 ending_chr_sas_set_frames(L->sasuke, OPENING_FRAMES(35.0f));
@@ -771,7 +771,7 @@ void ending_main(Task *ending, ObjSolid *obj)
             } else if (L->timer == OPENING_FRAMES(570)) {
                 ending_chr_sas_set_anim(L->sasuke, ENDING_ANIM_TALK, 8.0f);
             } else if (L->timer == OPENING_FRAMES(610)) {
-                op_chr_pl_turn_to(L->player, -100.0f, 250.0f);
+                opening_chr_pl_turn_to(L->player, -100.0f, 250.0f);
             } else if (L->timer == OPENING_FRAMES(840)) {
                 ending_chr_sas_set_anim(L->sasuke, ENDING_ANIM_IDLE, 8.0f);
             } else if (L->timer == OPENING_FRAMES(900)) {
@@ -783,8 +783,8 @@ void ending_main(Task *ending, ObjSolid *obj)
             } else if (L->timer == OPENING_FRAMES(1160)) {
                 ending_chr_ebi_set_anim(L->ebisumaru, ENDING_ANIM_IDLE, 4.0f);
             } else if (L->timer == OPENING_FRAMES(1240)) {
-                op_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
-                op_chr_pl_turn_to(L->player, 0.0f, 400.0f);
+                opening_chr_pl_set_frames(L->player, OPENING_FRAMES(40.0f));
+                opening_chr_pl_turn_to(L->player, 0.0f, 400.0f);
                 ending_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(40.0f));
                 ending_chr_ebi_turn_to(L->ebisumaru, 0.0f, 400.0f);
                 ending_chr_sas_set_frames(L->sasuke, OPENING_FRAMES(60.0f));
@@ -834,12 +834,12 @@ void ending_main(Task *ending, ObjSolid *obj)
                 dralig_set_dir(L->light, -100.0f, 50.0f, -20.0f);
 
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
-                op_chr_pl_set_pos(L->player, 64.0f, 0.0f, 36.0f);
-                op_chr_pl_face(L->player, 0.0f, -200.0f);
+                opening_chr_pl_show(L->player);
+                opening_chr_pl_set_pos(L->player, 64.0f, 0.0f, 36.0f);
+                opening_chr_pl_face(L->player, 0.0f, -200.0f);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);
@@ -851,8 +851,8 @@ void ending_main(Task *ending, ObjSolid *obj)
                 ending_chr_ebi_face(L->ebisumaru, 0.0f, -150.0f);
 
                 pl_act_set(g_pl_1, PL_STATE_DEMO_RUN_SLOW);
-                op_chr_pl_set_frames(L->player, OPENING_FRAMES(200.0f));
-                op_chr_pl_walk_to(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_frames(L->player, OPENING_FRAMES(200.0f));
+                opening_chr_pl_walk_to(L->player, 0.0f, -200.0f);
 
                 ending_chr_ebi_set_anim(L->ebisumaru, ENDING_ANIM_RUN, 0.0f);
                 ending_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(300.0f));
@@ -860,13 +860,13 @@ void ending_main(Task *ending, ObjSolid *obj)
             } else if (L->timer == OPENING_FRAMES(40)) {
                 SdSet(0x22F);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_STOP_SLOW);
-                op_chr_pl_set_frames(L->player, OPENING_FRAMES(320.0f));
-                op_chr_pl_walk_to(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_frames(L->player, OPENING_FRAMES(320.0f));
+                opening_chr_pl_walk_to(L->player, 0.0f, -200.0f);
             } else if (L->timer == OPENING_FRAMES(60)) {
                 ending_chr_ebi_set_anim(L->ebisumaru, ENDING_ANIM_STOP, 4.0f);
                 ending_chr_ebi_set_frames(L->ebisumaru, OPENING_FRAMES(480.0f));
                 ending_chr_ebi_walk_to(L->ebisumaru, 0.0f, -150.0f);
-                op_chr_pl_stop(L->player);
+                opening_chr_pl_stop(L->player);
                 pl_act_set_hold(g_pl_1, PL_STATE_DEMO_IDLE, 8.0f, 0);
                 scTalkStart(SC_EDING_765);
             } else if (L->timer == OPENING_FRAMES(80)) {
@@ -891,7 +891,7 @@ void ending_main(Task *ending, ObjSolid *obj)
 
             if (L->timer >= 0 && L->timer <= OPENING_FRAMES(40)
                 && L->timer % OPENING_FRAMES(14) == 0) {
-                op_chr_pl_get_pos(L->player, &x, &y, &z);
+                opening_chr_pl_get_pos(L->player, &x, &y, &z);
                 sd_location_play_pos_yaw_range(0x217, dracam_get_cam(L->camera), x, y, z, 10000.0f);
             }
 
@@ -904,8 +904,8 @@ void ending_main(Task *ending, ObjSolid *obj)
 
         case 15:
             if (L->timer == 1) {
-                op_chr_pl_set_pos(L->player, 12.0f, 0.0f, 100.0f);
-                op_chr_pl_face(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_pos(L->player, 12.0f, 0.0f, 100.0f);
+                opening_chr_pl_face(L->player, 0.0f, -200.0f);
                 ending_chr_ebi_set_pos(L->ebisumaru, -12.0f, 0.0f, 100.0f);
                 ending_chr_ebi_face(L->ebisumaru, 0.0f, -200.0f);
                 L->objs[0] = ending_chr_crowd_create(ending, 0.0f, 0.0f, -1000.0f);
@@ -937,13 +937,13 @@ void ending_main(Task *ending, ObjSolid *obj)
         case 16:
             if (L->timer == 1) {
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
+                opening_chr_pl_show(L->player);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
-                op_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
-                op_chr_pl_face(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
+                opening_chr_pl_face(L->player, 0.0f, -200.0f);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);
@@ -1010,7 +1010,7 @@ void ending_main(Task *ending, ObjSolid *obj)
 #else
             } else if (L->timer == OPENING_FRAMES(630)) {
 #endif
-                op_chr_pl_hide(L->player);
+                opening_chr_pl_hide(L->player);
 
                 if (L->player != NULL) {
                     tsk_kill_with_children(L->player);
@@ -1072,13 +1072,13 @@ void ending_main(Task *ending, ObjSolid *obj)
         case 19:
             if (L->timer == 1) {
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
+                opening_chr_pl_show(L->player);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
-                op_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
-                op_chr_pl_face(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
+                opening_chr_pl_face(L->player, 0.0f, -200.0f);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);
@@ -1126,11 +1126,11 @@ void ending_main(Task *ending, ObjSolid *obj)
             } else if (L->timer == OPENING_FRAMES(300)) {
                 ending_chr_ebi_set_anim(L->ebisumaru, ENDING_ANIM_LAUGH_ONCE, 8.0f);
             } else if (L->timer == OPENING_FRAMES(360)) {
-                op_chr_pl_hold_time(L->player);
+                opening_chr_pl_hold_time(L->player);
             } else if (L->timer == OPENING_FRAMES(460)) {
                 SdSet(0x1D);
             } else if (L->timer == OPENING_FRAMES(480)) {
-                op_chr_pl_hide(L->player);
+                opening_chr_pl_hide(L->player);
 
                 if (L->player != NULL) {
                     tsk_kill_with_children(L->player);
@@ -1198,13 +1198,13 @@ void ending_main(Task *ending, ObjSolid *obj)
                 }
 
                 if (L->player == NULL) {
-                    L->player = op_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
+                    L->player = opening_chr_pl_create(ending, 0.0f, 0.0f, 0.0f);
                 }
 
-                op_chr_pl_show(L->player);
+                opening_chr_pl_show(L->player);
                 pl_act_set(g_pl_1, PL_STATE_DEMO_IDLE);
-                op_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
-                op_chr_pl_face(L->player, 0.0f, -200.0f);
+                opening_chr_pl_set_pos(L->player, 0.0f, 0.0f, 52.0f);
+                opening_chr_pl_face(L->player, 0.0f, -200.0f);
 
                 if (L->ebisumaru == NULL) {
                     L->ebisumaru = ending_chr_ebi_create(ending, 0.0f, 0.0f, 0.0f);

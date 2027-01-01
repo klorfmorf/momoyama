@@ -18,7 +18,7 @@
 #include "douchu/stage_setup.h"
 #include "enemy/ene_spawn.h"
 #include "enemy/ene_talk.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/math.h"
 #include "sys/save.h"

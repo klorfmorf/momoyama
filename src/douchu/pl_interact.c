@@ -13,7 +13,7 @@
 #include "douchu/pl_state.h"
 #include "enemy/ene_main.h"
 #include "enemy/ene_spawn.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/math.h"
 #include "sys/ride_wall.h"

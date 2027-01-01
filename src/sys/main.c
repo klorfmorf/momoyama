@@ -130,8 +130,8 @@ void main_event_thread(void *arg)
     osCreateMesgQueue(&sched_queue, sched_msgs, 8);
     osCreateMesgQueue(&step_queue, step_msgs, 1);
 
-    rom_file_load(FILE_8, g_frame_buffers);
-    rom_file_load(FILE_10, g_wave_uty_buffer);
+    rom_file_load(FILE_FRAME_BUFFERS, g_frame_buffers);
+    rom_file_load(FILE_WAVE_UTY_BUFFER, g_wave_uty_buffer);
 #ifndef EUROPE
     PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_buffers, g_wave_uty_buffer));
 #endif

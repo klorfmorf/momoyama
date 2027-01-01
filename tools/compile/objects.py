@@ -2,7 +2,7 @@
 Compile stage objects to C. The source contains one object per line:
 
     cell 5000 5000 5000                             cell size (see tools/shared/objects/grid.py)
-    tree 0 0 0 pos(100,0,-50)                       type from include/object_types.h, 3 arguments
+    tree 0 0 0 pos(100,0,-50)                       type from include/stage_object_types.h, 3 arguments
     tree 0 0 0 pos(150,0,0) rot(0,256,0) near       appears only when the player is nearby
 """
 
@@ -155,7 +155,7 @@ def compile_objects(path: Path) -> str:
     }
 
     definitions = name_definitions(prefix, objects)
-    lines = ['#include "data/objects.h"', '#include "object_types.h"', ""]
+    lines = ['#include "data/objects.h"', '#include "stage_object_types.h"', ""]
     lines += definition_lines(path, objects, definitions)
     always = [item for item in objects if not item.near]
     lines += list_lines(f"{prefix}_spawns", always, definitions)

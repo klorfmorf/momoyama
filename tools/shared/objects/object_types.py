@@ -1,5 +1,5 @@
 """
-Read the object types from include/object_types.h. Comments specify the argument formats:
+Read the object types from include/stage_object_types.h. Comments specify the argument formats:
 
     OBJECT_Kirikae_point = 140,  // mxw mxw stage_exit
 """
@@ -13,7 +13,7 @@ from tools.shared.errors import AssetError
 from tools.shared.paths import INCLUDE, shown
 from tools.shared.text import signed
 
-HEADER = INCLUDE / "object_types.h"
+HEADER = INCLUDE / "stage_object_types.h"
 MEMBER_RE = re.compile(r"^\s+OBJECT_(\w+) = (\d+),?(?:\s*// (.+))?$", re.MULTILINE | re.ASCII)
 ARGUMENT_COUNT = 3
 

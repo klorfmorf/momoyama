@@ -1,7 +1,7 @@
 opening.o
-op_chr.o
-op_objs.o
-op_indoors.o
+opening_chr.o
+opening_objs.o
+opening_indoors.o
 geton.o
 geton_objs.o
 ending.o

@@ -1,18 +1,18 @@
-#ifndef OPENING_OP_OBJS_H
-#define OPENING_OP_OBJS_H
+#ifndef OPENING_OPENING_OBJS_H
+#define OPENING_OPENING_OBJS_H
 
 #include "common.h"
 #include "task.h"
 #include "opening/opening.h"
 #include "sys/yamamoto.h"
 
-typedef struct OpObjsWesternCastleWork {
+typedef struct OpeningObjsWesternCastleWork {
     /* 0x00 */ float frames;
     /* 0x04 */ float scale_speed;
     /* 0x08 */ float target_scale;
-} OpObjsWesternCastleWork;  // size = 0xC
+} OpeningObjsWesternCastleWork;  // size = 0xC
 
-#define OP_OBJS_WESTERN_CASTLE_WORK(task) ((OpObjsWesternCastleWork *)(task)->work.words)
+#define OPENING_OBJS_WESTERN_CASTLE_WORK(task) ((OpeningObjsWesternCastleWork *)(task)->work.words)
 
 typedef struct LBALL_W {
     /* 0x00 */ float frames;
@@ -52,14 +52,14 @@ typedef struct KSMOKE_W {
 
 #define KSMOKE_WORK(task) ((KSMOKE_W *)(task)->work.words)
 
-typedef struct OpObjsMonitorWork {
+typedef struct OpeningObjsMonitorWork {
     /* 0x00 */ ObjSolid *screen;
     /* 0x04 */ ObjSolid *frame;
     /* 0x08 */ short timer;
     /* 0x0A */ unsigned char unk_0a[0x2];
-} OpObjsMonitorWork;  // size = 0xC
+} OpeningObjsMonitorWork;  // size = 0xC
 
-#define OP_OBJS_MONITOR_WORK(task) ((OpObjsMonitorWork *)(task)->work.words)
+#define OPENING_OBJS_MONITOR_WORK(task) ((OpeningObjsMonitorWork *)(task)->work.words)
 
 typedef struct BsparkWork {
     /* 0x00 */ Link3DWork link;
@@ -75,29 +75,30 @@ typedef struct BsparkWork {
 
 #define BSPARK_WORK(task) ((BsparkWork *)(task)->work.words)
 
-void op_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned char index);
-int op_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char period);
-int op_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char period);
-void op_objs_battleship_main(Task *battleship, ObjSolid *obj);
-void op_objs_battleship_set_frames(Task *battleship, float frames);
-void op_objs_battleship_set_scale(Task *battleship, float scale);
-void op_objs_battleship_set_pos(Task *battleship, float x, float y, float z, unsigned short rot);
-void op_objs_battleship_get_pos(Task *battleship, float *x, float *y, float *z);
-void op_objs_battleship_stop(Task *battleship);
-void op_objs_battleship_turn_to(Task *battleship, float x, float z);
-void op_objs_battleship_move_to(Task *battleship, float x, float y, float z);
-Task *op_objs_battleship_create(Task *task, float x, float y, float z);
-void op_objs_doors_main(Task *task, ObjSolid *obj);
-Task *op_objs_doors_create(Task *task);
-void op_objs_castle_main(Task *door, ObjSolid *obj);
-void op_objs_castle_set_rot(Task *castle, float rot);
-Task *op_objs_castle_create(Task *task, float x, float y, float z);
-void op_objs_western_castle_main(Task *western_castle, ObjSolid *obj);
-void op_objs_western_castle_set_frames(Task *western_castle, float frames);
-void op_objs_western_castle_set_scale(Task *western_castle, float scale);
-void op_objs_western_castle_set_rot(Task *western_castle, float rot);
-void op_objs_western_castle_scale_to(Task *western_castle, float target);
-Task *op_objs_western_castle_create(Task *task, float x, float y, float z);
+void opening_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned char index);
+int opening_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char period);
+int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char period);
+void opening_objs_battleship_main(Task *battleship, ObjSolid *obj);
+void opening_objs_battleship_set_frames(Task *battleship, float frames);
+void opening_objs_battleship_set_scale(Task *battleship, float scale);
+void opening_objs_battleship_set_pos(Task *battleship, float x, float y, float z,
+                                     unsigned short rot);
+void opening_objs_battleship_get_pos(Task *battleship, float *x, float *y, float *z);
+void opening_objs_battleship_stop(Task *battleship);
+void opening_objs_battleship_turn_to(Task *battleship, float x, float z);
+void opening_objs_battleship_move_to(Task *battleship, float x, float y, float z);
+Task *opening_objs_battleship_create(Task *task, float x, float y, float z);
+void opening_objs_doors_main(Task *task, ObjSolid *obj);
+Task *opening_objs_doors_create(Task *task);
+void opening_objs_castle_main(Task *door, ObjSolid *obj);
+void opening_objs_castle_set_rot(Task *castle, float rot);
+Task *opening_objs_castle_create(Task *task, float x, float y, float z);
+void opening_objs_western_castle_main(Task *western_castle, ObjSolid *obj);
+void opening_objs_western_castle_set_frames(Task *western_castle, float frames);
+void opening_objs_western_castle_set_scale(Task *western_castle, float scale);
+void opening_objs_western_castle_set_rot(Task *western_castle, float rot);
+void opening_objs_western_castle_scale_to(Task *western_castle, float target);
+Task *opening_objs_western_castle_create(Task *task, float x, float y, float z);
 void lball_main(Task *light_ball, ObjSolid *obj);
 void lball_set_frames(Task *light_ball, float frames);
 void lball_scale_to(Task *light_ball, float scale);
@@ -106,15 +107,16 @@ void lball_color_to(Task *light_ball, unsigned char r, unsigned char g, unsigned
                     unsigned char a);
 Task *lball_create(Task *task, float x, float y, float z, float scale, unsigned char r,
                    unsigned char g, unsigned char b, unsigned char a, int kind);
-void op_objs_monitor_main(Task *monitor, ObjSolid *obj);
-Task *op_objs_monitor_create(Task *task, float x, float y, float z, float to_x, float to_z);
-void op_objs_beam_main(Task *beam, ObjSolid *obj);
-void op_objs_beam_set_frames(Task *beam, float frames);
-void op_objs_beam_scale_x_to(Task *beam, float target);
-void op_objs_beam_scale_y_to(Task *beam, float target);
-void op_objs_beam_face(Task *beam, float x, float y, float z, float to_x, float to_y, float to_z);
-Task *op_objs_beam_create(Task *task, float x, float y, float z, unsigned char r, unsigned char g,
-                          unsigned char b, unsigned char a);
+void opening_objs_monitor_main(Task *monitor, ObjSolid *obj);
+Task *opening_objs_monitor_create(Task *task, float x, float y, float z, float to_x, float to_z);
+void opening_objs_beam_main(Task *beam, ObjSolid *obj);
+void opening_objs_beam_set_frames(Task *beam, float frames);
+void opening_objs_beam_scale_x_to(Task *beam, float target);
+void opening_objs_beam_scale_y_to(Task *beam, float target);
+void opening_objs_beam_face(Task *beam, float x, float y, float z, float to_x, float to_y,
+                            float to_z);
+Task *opening_objs_beam_create(Task *task, float x, float y, float z, unsigned char r,
+                               unsigned char g, unsigned char b, unsigned char a);
 void ksmoke_main(Task *smoke, ObjSolid *obj);
 void ksmoke_set_frames(Task *smoke, float frames);
 void ksmoke_scale_to(Task *smoke, float scale);
@@ -135,4 +137,4 @@ Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned
 extern Gfx g_xlu_zcmp_dl[];
 extern Gfx g_xlu_zupd_dl[];
 
-#endif  // OPENING_OP_OBJS_H
+#endif  // OPENING_OPENING_OBJS_H

@@ -3,7 +3,7 @@
  */
 
 #include "enemy_tlb/dogu_demo.h"
-#include "demo.h"
+#include "demo_work.h"
 #include "math_types.h"
 #include "save_flags.h"
 #include "douchu/pl_act.h"

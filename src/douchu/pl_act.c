@@ -22,7 +22,7 @@
 #include "douchu/pl_yae_data.h"
 #include "enemy/ene_spawn.h"
 #include "enemy/ene_talk.h"
-#include "object_types.h"
+#include "stage_object_types.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/math.h"

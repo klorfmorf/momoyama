@@ -68,24 +68,24 @@ beginseg
 endseg
 
 beginseg
-    name    "file_8"
+    name    "frame_buffers"
     flags   OBJECT
     address 0x80261000
-    include "src/sys/file_8.o"
+    include "src/sys/frame_buffers.o"
 endseg
 
 beginseg
-    name    "file_9"
+    name    "amem_heap"
     flags   OBJECT
     address 0x802F7000
-    include "src/sys/file_9.o"
+    include "src/sys/amem_heap.o"
 endseg
 
 beginseg
-    name    "file_10"
+    name    "wave_uty_buffer"
     flags   OBJECT
     address 0x80304000
-    include "src/sys/file_10.o"
+    include "src/sys/wave_uty_buffer.o"
 endseg
 
 beginseg
@@ -199,9 +199,9 @@ beginwave
     include "file_5"
     include "file_6"
     include "rail_data"
-    include "file_8"
-    include "file_9"
-    include "file_10"
+    include "frame_buffers"
+    include "amem_heap"
+    include "wave_uty_buffer"
     include "douchu_obj"
     include "enemy_obj"
     include "boss3d_obj"

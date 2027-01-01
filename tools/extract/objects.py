@@ -93,7 +93,7 @@ def definition(data: bytes, offset: int) -> str:
     number, *arguments = DEFINITION.unpack_from(data, offset)
     object_type = types_by_number().get(number)
     if object_type is None:
-        raise AssetError(f"object type {number} is not defined in include/object_types.h")
+        raise AssetError(f"object type {number} is not defined in include/stage_object_types.h")
     return " ".join([object_type.name, *object_type.arguments(arguments)])
 
 

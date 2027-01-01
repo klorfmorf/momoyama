@@ -3,7 +3,7 @@
  */
 
 #include "enemy_tlb/demo_wact7.h"
-#include "demo.h"
+#include "demo_work.h"
 #include "math_types.h"
 #include "douchu/gauge.h"
 #include "douchu/pl_act.h"

@@ -3,7 +3,7 @@
  */
 
 #include "enemy_tlb/song_demo.h"
-#include "demo.h"
+#include "demo_work.h"
 #include "math_types.h"
 #include "douchu/gauge.h"
 #include "douchu/pl_init.h"

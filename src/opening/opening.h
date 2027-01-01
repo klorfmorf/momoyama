@@ -33,7 +33,7 @@ typedef struct OpeningTrack {
         OPENING_TRACK_MOVE(value, track)        \
     }
 
-typedef struct OpChrWork {
+typedef struct OpeningChrWork {
     /* 0x00 */ unsigned char still;
     /* 0x01 */ unsigned char loop;
     /* 0x04 */ float anim_speed;
@@ -48,9 +48,9 @@ typedef struct OpChrWork {
     /* 0x32 */ short turn_frames;
     /* 0x34 */ short turn_step;
     /* 0x38 */ ObjSolid *shadow;
-} OpChrWork;  // size = 0x3C
+} OpeningChrWork;  // size = 0x3C
 
-#define OP_CHR_WORK(task) ((OpChrWork *)(task)->work.words)
+#define OPENING_CHR_WORK(task) ((OpeningChrWork *)(task)->work.words)
 
 typedef struct OpeningBeamWork {
     /* 0x00 */ float frames;

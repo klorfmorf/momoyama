@@ -5,8 +5,8 @@
 #include "opening/geton_objs.h"
 #include "math_types.h"
 #include "douchu/pl_init.h"
-#include "opening/op_objs.h"
 #include "opening/opening.h"
+#include "opening/opening_objs.h"
 #include "sys/anime.h"
 #include "sys/gfx_data.h"
 #include "sys/math.h"
@@ -1274,7 +1274,7 @@ void geton_objs_pl_main(Task *player, ObjSolid *obj)
     }
 
     if (L->img_period) {
-        op_objs_img_step_loop(model, 0, L->img_period);
+        opening_objs_img_step_loop(model, 0, L->img_period);
     }
 }
 
@@ -1291,7 +1291,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 1;
                     L->anim_speed = 0.1f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_BDC + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_images, 0);
+                    opening_objs_img_start(model, goe_images, 0);
                     L->img_period = 4;
                     break;
 
@@ -1299,7 +1299,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 1;
                     L->anim_speed = 0.1f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_2EE8 + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_images, 0);
+                    opening_objs_img_start(model, goe_images, 0);
                     L->img_period = 4;
                     break;
 
@@ -1307,7 +1307,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 0;
                     L->anim_speed = 0.1f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_1338 + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_images, 0);
+                    opening_objs_img_start(model, goe_images, 0);
                     L->img_period = 4;
                     break;
 
@@ -1315,7 +1315,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 0;
                     L->anim_speed = 0.1f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_17A8 + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_images, 0);
+                    opening_objs_img_start(model, goe_images, 0);
                     L->img_period = 4;
                     break;
 
@@ -1323,7 +1323,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 0;
                     L->anim_speed = 0.25f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_272C + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_wink_images, 0);
+                    opening_objs_img_start(model, goe_wink_images, 0);
                     L->img_period = 100;
                     break;
 
@@ -1331,7 +1331,7 @@ void geton_objs_pl_set_anim(Task *player, int act, float frame)
                     L->loop = 0;
                     L->anim_speed = 0.1f;
                     model->AModel = (unsigned int)g_goemon_demo_anim_2894 + ANIME_KIND_JCHAR;
-                    op_objs_img_start(model, goe_images, 0);
+                    opening_objs_img_start(model, goe_images, 0);
                     L->img_period = 4;
                     break;
             }

@@ -3,8 +3,8 @@
  */
 
 #include "enemy_tlb/benkei.h"
-#include "object_types.h"
 #include "save_flags.h"
+#include "stage_object_types.h"
 #include "douchu/gauge.h"
 #include "douchu/pl_act.h"
 #include "douchu/pl_init.h"

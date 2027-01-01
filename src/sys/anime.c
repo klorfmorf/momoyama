@@ -15,7 +15,7 @@
 #include "gfx/ebisumaru/ebisumaru.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/goemon/goemon.h"
-#include "gfx/op_ebisumaru/op_ebisumaru.h"
+#include "gfx/opening_ebisumaru/opening_ebisumaru.h"
 #include "gfx/sasuke/sasuke.h"
 #include "gfx/yae/yae.h"
 
@@ -1095,8 +1095,8 @@ void anime_draw_model(unsigned int dlist)
                  || (g_pl_1->Pcharacter == CHR_EBI && dlist == (unsigned int)g_ebisumaru_head_dl)
                  || (g_pl_1->Pcharacter == CHR_SAS && dlist == (unsigned int)g_sasuke_head_dl)
                  || (g_pl_1->Pcharacter == CHR_YAE && dlist == (unsigned int)g_yae_head_dl)))
-            || (cur_solid->SegWave[0].file_id == FILE_OP_EBISUMARU
-                && dlist == (unsigned int)g_op_ebisumaru_head_dl)
+            || (cur_solid->SegWave[0].file_id == FILE_OPENING_EBISUMARU
+                && dlist == (unsigned int)g_opening_ebisumaru_head_dl)
             || dlist == (unsigned int)g_joy_cam_part_0_dl) {
             scale = 2.5f;
         } else if ((g_pl_shadow_obj == cur_solid && g_pl_1 != NULL && g_pl_1->Pcharacter == CHR_YAE
