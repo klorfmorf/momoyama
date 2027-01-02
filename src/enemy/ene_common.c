@@ -19,20 +19,20 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
-#include "gfx/waves.h"
+#include "waves/enums.h"
+#include "gfx/models.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_ene_common_tree_files[34] = {
-    FILE_TREE_DOUCHU_0, FILE_TREE_DOUCHU_6, FILE_TREE_DOUCHU_7, FILE_TREE_DOUCHU_12, FILE_TREE_DOUCHU_16,
-    FILE_TREE_DOUCHU_17, FILE_TREE_DOUCHU_18, FILE_TREE_DOUCHU_19, FILE_TREE_DOUCHU_20, FILE_TREE_DOUCHU_14,
-    FILE_TREE_DOUCHU_15, FILE_TREE_DOUCHU_21, FILE_TREE_DOUCHU_22, FILE_TREE_DOUCHU_23, FILE_TREE_DOUCHU_28,
-    FILE_TREE_DOUCHU_25, FILE_TREE_DOUCHU_37, FILE_TREE_DOUCHU_32, FILE_TREE_DOUCHU_33, FILE_TREE_DOUCHU_31,
-    FILE_TREE_DOUCHU_10, FILE_TREE_DOUCHU_11, FILE_TREE_MACHI_1, FILE_TREE_MACHI_2, FILE_TREE_MACHI_3,
-    FILE_TREE_MACHI_4, FILE_TREE_MACHI_5, FILE_TREE_MACHI_10, FILE_TREE_MACHI_15, FILE_TREE_MACHI_19,
-    FILE_TREE_MACHI_21, FILE_TREE_MACHI_27, FILE_TREE_MACHI_28, FILE_TREE_MACHI_30,
+unsigned short g_ene_common_tree_waves[34] = {
+    WAVE_TREE_DOUCHU_0, WAVE_TREE_DOUCHU_6, WAVE_TREE_DOUCHU_7, WAVE_TREE_DOUCHU_12, WAVE_TREE_DOUCHU_16,
+    WAVE_TREE_DOUCHU_17, WAVE_TREE_DOUCHU_18, WAVE_TREE_DOUCHU_19, WAVE_TREE_DOUCHU_20, WAVE_TREE_DOUCHU_14,
+    WAVE_TREE_DOUCHU_15, WAVE_TREE_DOUCHU_21, WAVE_TREE_DOUCHU_22, WAVE_TREE_DOUCHU_23, WAVE_TREE_DOUCHU_28,
+    WAVE_TREE_DOUCHU_25, WAVE_TREE_DOUCHU_37, WAVE_TREE_DOUCHU_32, WAVE_TREE_DOUCHU_33, WAVE_TREE_DOUCHU_31,
+    WAVE_TREE_DOUCHU_10, WAVE_TREE_DOUCHU_11, WAVE_TREE_MACHI_1, WAVE_TREE_MACHI_2, WAVE_TREE_MACHI_3,
+    WAVE_TREE_MACHI_4, WAVE_TREE_MACHI_5, WAVE_TREE_MACHI_10, WAVE_TREE_MACHI_15, WAVE_TREE_MACHI_19,
+    WAVE_TREE_MACHI_21, WAVE_TREE_MACHI_27, WAVE_TREE_MACHI_28, WAVE_TREE_MACHI_30,
 };
 
 void *g_ene_common_tree_models[34] = {
@@ -72,945 +72,945 @@ void *g_ene_common_tree_models[34] = {
     g_tree_machi_30_anim,
 };
 
-unsigned short g_ene_common_files_1[] = { FILE_ITEM_EFFECT, 0 };
+unsigned short g_ene_common_waves_1[] = { WAVE_ITEM_EFFECT, 0 };
 
-unsigned short g_ene_common_files_2[] = { FILE_HUSUMA_TEX, 0 };
+unsigned short g_ene_common_waves_2[] = { WAVE_HUSUMA_TEX, 0 };
 
-unsigned short g_ene_common_files_3[] = { FILE_KABUTOGANI_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_3[] = { WAVE_KABUTOGANI_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_4[] = { FILE_TATAMI_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_4[] = { WAVE_TATAMI_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_5[] = { FILE_BOX_TEX, 0 };
+unsigned short g_ene_common_waves_5[] = { WAVE_BOX_TEX, 0 };
 
-unsigned short g_ene_common_files_6[] = { FILE_NIOU_TEX, 0 };
+unsigned short g_ene_common_waves_6[] = { WAVE_NIOU_TEX, 0 };
 
-unsigned short g_ene_common_files_7[] = { FILE_GUARD_TEX, 0 };
+unsigned short g_ene_common_waves_7[] = { WAVE_GUARD_TEX, 0 };
 
-unsigned short g_ene_common_files_8[] = { FILE_OTUKITAI_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_8[] = { WAVE_OTUKITAI_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_9[] = { FILE_TOGE_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_9[] = { WAVE_TOGE_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_10[] = { FILE_SUSI_TEX, 0 };
+unsigned short g_ene_common_waves_10[] = { WAVE_SUSI_TEX, 0 };
 
-unsigned short g_ene_common_files_11[] = { FILE_TOBIRA5_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_11[] = { WAVE_TOBIRA5_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_12[] = { FILE_ASIBA5_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_12[] = { WAVE_ASIBA5_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_13[] = { FILE_WATER_ST2_TEX, 0 };
+unsigned short g_ene_common_waves_13[] = { WAVE_WATER_ST2_TEX, 0 };
 
-unsigned short g_ene_common_files_14[] = { FILE_MAGMA5_TEX, 0 };
+unsigned short g_ene_common_waves_14[] = { WAVE_MAGMA5_TEX, 0 };
 
-unsigned short g_ene_common_files_15[] = { FILE_ST3_TEX, 0 };
+unsigned short g_ene_common_waves_15[] = { WAVE_ST3_TEX, 0 };
 
-unsigned short g_ene_common_files_16[] = { FILE_WATER_TEX, 0 };
+unsigned short g_ene_common_waves_16[] = { WAVE_WATER_TEX, 0 };
 
-unsigned short g_ene_common_files_17[] = { FILE_WATER_MACHI_TEX, 0 };
+unsigned short g_ene_common_waves_17[] = { WAVE_WATER_MACHI_TEX, 0 };
 
-unsigned short g_ene_common_files_18[] = { FILE_WATERFALL_TEX, 0 };
+unsigned short g_ene_common_waves_18[] = { WAVE_WATERFALL_TEX, 0 };
 
-unsigned short g_ene_common_files_19[] = { FILE_WATER_ST1_TEX, 0 };
+unsigned short g_ene_common_waves_19[] = { WAVE_WATER_ST1_TEX, 0 };
 
-unsigned short g_ene_common_files_20[] = { FILE_WATER_ST1_2_TEX, 0 };
+unsigned short g_ene_common_waves_20[] = { WAVE_WATER_ST1_2_TEX, 0 };
 
-unsigned short g_ene_common_files_21[] = { FILE_358, 0 };
+unsigned short g_ene_common_waves_21[] = { WAVE_358, 0 };
 
-unsigned short g_ene_common_files_22[] = { FILE_WATER_ST3_TEX, 0 };
+unsigned short g_ene_common_waves_22[] = { WAVE_WATER_ST3_TEX, 0 };
 
-unsigned short g_ene_common_files_23[] = { FILE_TAIMATU_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_23[] = { WAVE_TAIMATU_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_24[] = { FILE_UFO_TEX, 0 };
+unsigned short g_ene_common_waves_24[] = { WAVE_UFO_TEX, 0 };
 
-unsigned short g_ene_common_files_25[] = { FILE_362, 0 };
+unsigned short g_ene_common_waves_25[] = { WAVE_362, 0 };
 
-unsigned short g_ene_common_files_26[] = { FILE_SAKURA_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_26[] = { WAVE_SAKURA_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_27[] = { FILE_TONOSAMA_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_27[] = { WAVE_TONOSAMA_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_28[] = { FILE_DANSHIN_RANKO_TEX, 0 };
+unsigned short g_ene_common_waves_28[] = { WAVE_DANSHIN_RANKO_TEX, 0 };
 
-unsigned short g_ene_common_files_29[] = { FILE_SNOW_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_29[] = { WAVE_SNOW_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_30[] = { FILE_DOOR_DOTYU_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_30[] = { WAVE_DOOR_DOTYU_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_31[] = { FILE_WATER_RING_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_31[] = { WAVE_WATER_RING_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_32[] = { FILE_BARON_TEX, 0 };
+unsigned short g_ene_common_waves_32[] = { WAVE_BARON_TEX, 0 };
 
-unsigned short g_ene_common_files_33[] = { FILE_CHARA_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_33[] = { WAVE_CHARA_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_34[] = { FILE_OYAKATA_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_34[] = { WAVE_OYAKATA_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_35[] = { FILE_WATER_ST2_2_TEX, 0 };
+unsigned short g_ene_common_waves_35[] = { WAVE_WATER_ST2_2_TEX, 0 };
 
-unsigned short g_ene_common_files_36[] = { FILE_LIFT_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_36[] = { WAVE_LIFT_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_37[] = { FILE_BUTAI_LIGHT_TEX, 0 };
+unsigned short g_ene_common_waves_37[] = { WAVE_BUTAI_LIGHT_TEX, 0 };
 
-unsigned short g_ene_common_files_38[] = { FILE_ROTATING_ROOM_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_38[] = { WAVE_ROTATING_ROOM_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_39[] = { FILE_WATER_ST4_TEX, 0 };
+unsigned short g_ene_common_waves_39[] = { WAVE_WATER_ST4_TEX, 0 };
 
-unsigned short g_ene_common_files_40[] = { FILE_377, 0 };
+unsigned short g_ene_common_waves_40[] = { WAVE_377, 0 };
 
-unsigned short g_ene_common_files_41[] = { FILE_SOUP_TEX, 0 };
+unsigned short g_ene_common_waves_41[] = { WAVE_SOUP_TEX, 0 };
 
-unsigned short g_ene_common_files_42[] = { FILE_WATER_EF_TEX, 0 };
+unsigned short g_ene_common_waves_42[] = { WAVE_WATER_EF_TEX, 0 };
 
-unsigned short g_ene_common_files_43[] = { FILE_KUNAI_TEX, 0 };
+unsigned short g_ene_common_waves_43[] = { WAVE_KUNAI_TEX, 0 };
 
-unsigned short g_ene_common_files_44[] = { FILE_CAMERA_TEX, 0 };
+unsigned short g_ene_common_waves_44[] = { WAVE_CAMERA_TEX, 0 };
 
-unsigned short g_ene_common_files_45[] = { FILE_SHOP_CHARA_TEX, 0 };
+unsigned short g_ene_common_waves_45[] = { WAVE_SHOP_CHARA_TEX, 0 };
 
-unsigned short g_ene_common_files_46[] = { FILE_WAVE_TEX, 0 };
+unsigned short g_ene_common_waves_46[] = { WAVE_WAVE_TEX, 0 };
 
-unsigned short g_ene_common_files_47[] = { FILE_METAL_TEX, 0 };
+unsigned short g_ene_common_waves_47[] = { WAVE_METAL_TEX, 0 };
 
-unsigned short g_ene_common_files_121[] = { FILE_TEGATA, 0 };
+unsigned short g_ene_common_waves_121[] = { WAVE_TEGATA, 0 };
 
-unsigned short g_ene_common_files_126[] = { FILE_BAKUHATU, 0 };
+unsigned short g_ene_common_waves_126[] = { WAVE_BAKUHATU, 0 };
 
-unsigned short g_ene_common_files_133[] = { FILE_DANGO2, 0 };
+unsigned short g_ene_common_waves_133[] = { WAVE_DANGO2, 0 };
 
-unsigned short g_ene_common_files_134[] = { FILE_KOREZOU, 0 };
+unsigned short g_ene_common_waves_134[] = { WAVE_KOREZOU, 0 };
 
-unsigned short g_ene_common_files_135[] = { FILE_YAJIRUSHI, 0 };
+unsigned short g_ene_common_waves_135[] = { WAVE_YAJIRUSHI, 0 };
 
-unsigned short g_ene_common_files_139[] = { FILE_SIGNBOARD, 0 };
+unsigned short g_ene_common_waves_139[] = { WAVE_SIGNBOARD, 0 };
 
-unsigned short g_ene_common_files_145[] = { FILE_OOIRI, 0 };
+unsigned short g_ene_common_waves_145[] = { WAVE_OOIRI, 0 };
 
-unsigned short g_ene_common_files_202[] = { FILE_DAIBUTU_HAND, FILE_NIOU_TEX };
+unsigned short g_ene_common_waves_202[] = { WAVE_DAIBUTU_HAND, WAVE_NIOU_TEX };
 
-unsigned short g_ene_common_files_203[] = { FILE_YUUREI, FILE_TONOSAMA_UNI_TEX };
+unsigned short g_ene_common_waves_203[] = { WAVE_YUUREI, WAVE_TONOSAMA_UNI_TEX };
 
-unsigned short g_ene_common_files_204[] = { FILE_DARUMA, 0 };
+unsigned short g_ene_common_waves_204[] = { WAVE_DARUMA, 0 };
 
-unsigned short g_ene_common_files_250[] = { FILE_SYANSYAN, 0 };
+unsigned short g_ene_common_waves_250[] = { WAVE_SYANSYAN, 0 };
 
-unsigned short g_ene_common_files_251[] = { FILE_OTUKITAI, FILE_OTUKITAI_UNI_TEX };
+unsigned short g_ene_common_waves_251[] = { WAVE_OTUKITAI, WAVE_OTUKITAI_UNI_TEX };
 
-unsigned short g_ene_common_files_253[] = { FILE_OTUKITAI_PRESENT, FILE_OTUKITAI_UNI_TEX };
+unsigned short g_ene_common_waves_253[] = { WAVE_OTUKITAI_PRESENT, WAVE_OTUKITAI_UNI_TEX };
 
-unsigned short g_ene_common_files_255[] = { FILE_HANATABA_OTUKITAI, FILE_OTUKITAI_UNI_TEX };
+unsigned short g_ene_common_waves_255[] = { WAVE_HANATABA_OTUKITAI, WAVE_OTUKITAI_UNI_TEX };
 
-unsigned short g_ene_common_files_256[] = { FILE_OTUKITAI_JUMP, FILE_OTUKITAI_UNI_TEX };
+unsigned short g_ene_common_waves_256[] = { WAVE_OTUKITAI_JUMP, WAVE_OTUKITAI_UNI_TEX };
 
-unsigned short g_ene_common_files_258[] = { FILE_SYAKU, 0 };
+unsigned short g_ene_common_waves_258[] = { WAVE_SYAKU, 0 };
 
-unsigned short g_ene_common_files_259[] = { FILE_KAKASI, 0 };
+unsigned short g_ene_common_waves_259[] = { WAVE_KAKASI, 0 };
 
-unsigned short g_ene_common_files_260[] = { FILE_DANSER_LEGS, 0 };
+unsigned short g_ene_common_waves_260[] = { WAVE_DANSER_LEGS, 0 };
 
-unsigned short g_ene_common_files_261[] = { FILE_BURIKIN, 0 };
+unsigned short g_ene_common_waves_261[] = { WAVE_BURIKIN, 0 };
 
-unsigned short g_ene_common_files_262[] = { FILE_HIKESHI, 0 };
+unsigned short g_ene_common_waves_262[] = { WAVE_HIKESHI, 0 };
 
-unsigned short g_ene_common_files_263[] = { FILE_KADOMATU, 0 };
+unsigned short g_ene_common_waves_263[] = { WAVE_KADOMATU, 0 };
 
-unsigned short g_ene_common_files_268[] = { FILE_WAGASHI, 0 };
+unsigned short g_ene_common_waves_268[] = { WAVE_WAGASHI, 0 };
 
-unsigned short g_ene_common_files_269[] = { FILE_D_KTE_B_BOMB, 0 };
+unsigned short g_ene_common_waves_269[] = { WAVE_D_KTE_B_BOMB, 0 };
 
-unsigned short g_ene_common_files_270[] = { FILE_D_KTE_C_SHADOW, 0 };
+unsigned short g_ene_common_waves_270[] = { WAVE_D_KTE_C_SHADOW, 0 };
 
-unsigned short g_ene_common_files_300[] = { FILE_KUBIDEKO, 0 };
+unsigned short g_ene_common_waves_300[] = { WAVE_KUBIDEKO, 0 };
 
-unsigned short g_ene_common_files_301[] = { FILE_SISIGASIRA, 0 };
+unsigned short g_ene_common_waves_301[] = { WAVE_SISIGASIRA, 0 };
 
-unsigned short g_ene_common_files_302[] = { FILE_TATUNOOTOSIGO, 0 };
+unsigned short g_ene_common_waves_302[] = { WAVE_TATUNOOTOSIGO, 0 };
 
-unsigned short g_ene_common_files_303[] = { FILE_D_UNI, 0 };
+unsigned short g_ene_common_waves_303[] = { WAVE_D_UNI, 0 };
 
-unsigned short g_ene_common_files_304[] = { FILE_SIKAODORI, 0 };
+unsigned short g_ene_common_waves_304[] = { WAVE_SIKAODORI, 0 };
 
-unsigned short g_ene_common_files_305[] = { FILE_HANAFUDA, 0 };
+unsigned short g_ene_common_waves_305[] = { WAVE_HANAFUDA, 0 };
 
-unsigned short g_ene_common_files_306[] = { FILE_DARUMA_SAN, 0 };
+unsigned short g_ene_common_waves_306[] = { WAVE_DARUMA_SAN, 0 };
 
-unsigned short g_ene_common_files_307[] = { FILE_OBA, 0 };
+unsigned short g_ene_common_waves_307[] = { WAVE_OBA, 0 };
 
-unsigned short g_ene_common_files_308[] = { FILE_SANSYOKU_DANGO, 0 };
+unsigned short g_ene_common_waves_308[] = { WAVE_SANSYOKU_DANGO, 0 };
 
-unsigned short g_ene_common_files_309[] = { FILE_HADOU_NINJA_UNI_TEX, 0 };
+unsigned short g_ene_common_waves_309[] = { WAVE_HADOU_NINJA_UNI_TEX, 0 };
 
-unsigned short g_ene_common_files_310[] = { FILE_SYOUYU_UO, 0 };
+unsigned short g_ene_common_waves_310[] = { WAVE_SYOUYU_UO, 0 };
 
-unsigned short g_ene_common_files_311[] = { FILE_JTORO, FILE_SUSI_TEX };
+unsigned short g_ene_common_waves_311[] = { WAVE_JTORO, WAVE_SUSI_TEX };
 
-unsigned short g_ene_common_files_312[] = { FILE_JGYOKU, FILE_SUSI_TEX };
+unsigned short g_ene_common_waves_312[] = { WAVE_JGYOKU, WAVE_SUSI_TEX };
 
-unsigned short g_ene_common_files_313[] = { FILE_JEBI, FILE_SUSI_TEX };
+unsigned short g_ene_common_waves_313[] = { WAVE_JEBI, WAVE_SUSI_TEX };
 
-unsigned short g_ene_common_files_314[] = { FILE_SENSHA, 0 };
+unsigned short g_ene_common_waves_314[] = { WAVE_SENSHA, 0 };
 
-unsigned short g_ene_common_files_316[] = { FILE_KANI, 0 };
+unsigned short g_ene_common_waves_316[] = { WAVE_KANI, 0 };
 
-unsigned short g_ene_common_files_317[] = { FILE_YOROI, 0 };
+unsigned short g_ene_common_waves_317[] = { WAVE_YOROI, 0 };
 
-unsigned short g_ene_common_files_318[] = { FILE_MUSICAL, 0 };
+unsigned short g_ene_common_waves_318[] = { WAVE_MUSICAL, 0 };
 
-unsigned short g_ene_common_files_319[] = { FILE_HANNYA, 0 };
+unsigned short g_ene_common_waves_319[] = { WAVE_HANNYA, 0 };
 
-unsigned short g_ene_common_files_320[] = { FILE_KABUKIMONO, 0 };
+unsigned short g_ene_common_waves_320[] = { WAVE_KABUKIMONO, 0 };
 
-unsigned short g_ene_common_files_321[] = { FILE_TENJOU_NINJA, 0 };
+unsigned short g_ene_common_waves_321[] = { WAVE_TENJOU_NINJA, 0 };
 
-unsigned short g_ene_common_files_322[] = { FILE_OYAKATA, FILE_OYAKATA_UNI_TEX };
+unsigned short g_ene_common_waves_322[] = { WAVE_OYAKATA, WAVE_OYAKATA_UNI_TEX };
 
-unsigned short g_ene_common_files_323[] = { FILE_BAMBOO_MASK, 0 };
+unsigned short g_ene_common_waves_323[] = { WAVE_BAMBOO_MASK, 0 };
 
-unsigned short g_ene_common_files_324[] = { FILE_TAKOSANBA, 0 };
+unsigned short g_ene_common_waves_324[] = { WAVE_TAKOSANBA, 0 };
 
-unsigned short g_ene_common_files_325[] = { FILE_SUMOTAKO, 0 };
+unsigned short g_ene_common_waves_325[] = { WAVE_SUMOTAKO, 0 };
 
-unsigned short g_ene_common_files_327[] = { FILE_TURU_BOMBER, 0 };
+unsigned short g_ene_common_waves_327[] = { WAVE_TURU_BOMBER, 0 };
 
-unsigned short g_ene_common_files_328[] = { FILE_TAKE_HEBI, 0 };
+unsigned short g_ene_common_waves_328[] = { WAVE_TAKE_HEBI, 0 };
 
-unsigned short g_ene_common_files_400[] = { FILE_TATAMI, FILE_TATAMI_UNI_TEX };
+unsigned short g_ene_common_waves_400[] = { WAVE_TATAMI, WAVE_TATAMI_UNI_TEX };
 
-unsigned short g_ene_common_files_401[] = { FILE_ROLLING_ROCK, 0 };
+unsigned short g_ene_common_waves_401[] = { WAVE_ROLLING_ROCK, 0 };
 
-unsigned short g_ene_common_files_402[] = { FILE_TUBO, 0 };
+unsigned short g_ene_common_waves_402[] = { WAVE_TUBO, 0 };
 
-unsigned short g_ene_common_files_403[] = { FILE_KAGI, 0 };
+unsigned short g_ene_common_waves_403[] = { WAVE_KAGI, 0 };
 
-unsigned short g_ene_common_files_404[] = { FILE_ZYOUMAE, 0 };
+unsigned short g_ene_common_waves_404[] = { WAVE_ZYOUMAE, 0 };
 
-unsigned short g_ene_common_files_405[] = { FILE_TAIMATU, FILE_TAIMATU_UNI_TEX };
+unsigned short g_ene_common_waves_405[] = { WAVE_TAIMATU, WAVE_TAIMATU_UNI_TEX };
 
-unsigned short g_ene_common_files_406[] = { FILE_MANJI_BLOCK, 0 };
+unsigned short g_ene_common_waves_406[] = { WAVE_MANJI_BLOCK, 0 };
 
-unsigned short g_ene_common_files_407[] = { FILE_HANGING_CEILING, FILE_TOGE_UNI_TEX };
+unsigned short g_ene_common_waves_407[] = { WAVE_HANGING_CEILING, WAVE_TOGE_UNI_TEX };
 
-unsigned short g_ene_common_files_408[] = { FILE_TOGE, FILE_TOGE_UNI_TEX };
+unsigned short g_ene_common_waves_408[] = { WAVE_TOGE, WAVE_TOGE_UNI_TEX };
 
-unsigned short g_ene_common_files_409[] = { FILE_BOMB, 0 };
+unsigned short g_ene_common_waves_409[] = { WAVE_BOMB, 0 };
 
-unsigned short g_ene_common_files_411[] = { FILE_WAVE5, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_411[] = { WAVE_WAVE5, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_413[] = { FILE_BLADE, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_413[] = { WAVE_BLADE, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_414[] = { FILE_SENSU, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_414[] = { WAVE_SENSU, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_416[] = { FILE_ZABUTON, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_416[] = { WAVE_ZABUTON, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_417[] = { FILE_DRUM, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_417[] = { WAVE_DRUM, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_418[] = { FILE_MIRROR, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_418[] = { WAVE_MIRROR, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_419[] = { FILE_BELCON5, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_419[] = { WAVE_BELCON5, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_420[] = { FILE_CYOUTIN, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_420[] = { WAVE_CYOUTIN, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_422[] = { FILE_KITUNE_OMEN, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_422[] = { WAVE_KITUNE_OMEN, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_425[] = { FILE_FALL_BOMB, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_425[] = { WAVE_FALL_BOMB, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_426[] = { FILE_SKIPPING, 0 };
+unsigned short g_ene_common_waves_426[] = { WAVE_SKIPPING, 0 };
 
-unsigned short g_ene_common_files_427[] = { FILE_TOGE_CHAIN, FILE_LIFT_UNI_TEX };
+unsigned short g_ene_common_waves_427[] = { WAVE_TOGE_CHAIN, WAVE_LIFT_UNI_TEX };
 
-unsigned short g_ene_common_files_428[] = { FILE_OYAKATA_BOMB, 0 };
+unsigned short g_ene_common_waves_428[] = { WAVE_OYAKATA_BOMB, 0 };
 
-unsigned short g_ene_common_files_429[] = { FILE_OYAKATA_MANJUU, 0 };
+unsigned short g_ene_common_waves_429[] = { WAVE_OYAKATA_MANJUU, 0 };
 
-unsigned short g_ene_common_files_430[] = { FILE_OYAKATA_DOOR, 0 };
+unsigned short g_ene_common_waves_430[] = { WAVE_OYAKATA_DOOR, 0 };
 
-unsigned short g_ene_common_files_431[] = { FILE_MONOSHIRI, 0 };
+unsigned short g_ene_common_waves_431[] = { WAVE_MONOSHIRI, 0 };
 
-unsigned short g_ene_common_files_432[] = { FILE_RYU, 0 };
+unsigned short g_ene_common_waves_432[] = { WAVE_RYU, 0 };
 
-unsigned short g_ene_common_files_433[] = { FILE_MIZUYA_SHADOW, 0 };
+unsigned short g_ene_common_waves_433[] = { WAVE_MIZUYA_SHADOW, 0 };
 
-unsigned short g_ene_common_files_434[] = { FILE_SHUGYO3_ASIBA, 0 };
+unsigned short g_ene_common_waves_434[] = { WAVE_SHUGYO3_ASIBA, 0 };
 
-unsigned short g_ene_common_files_441[] = { FILE_UFO_GAME, FILE_UFO_TEX };
+unsigned short g_ene_common_waves_441[] = { WAVE_UFO_GAME, WAVE_UFO_TEX };
 
-unsigned short g_ene_common_files_442[] = { FILE_UFO_POWER, FILE_UFO_TEX };
+unsigned short g_ene_common_waves_442[] = { WAVE_UFO_POWER, WAVE_UFO_TEX };
 
-unsigned short g_ene_common_files_443[] = { FILE_UFO_PANEL, FILE_UFO_TEX };
+unsigned short g_ene_common_waves_443[] = { WAVE_UFO_PANEL, WAVE_UFO_TEX };
 
-unsigned short g_ene_common_files_444[] = { FILE_EGOE_ANGRY, 0 };
+unsigned short g_ene_common_waves_444[] = { WAVE_EGOE_ANGRY, 0 };
 
-unsigned short g_ene_common_files_446[] = { FILE_BIRRIYARD_BALL, 0 };
+unsigned short g_ene_common_waves_446[] = { WAVE_BIRRIYARD_BALL, 0 };
 
-unsigned short g_ene_common_files_448[] = { FILE_BENKEI, FILE_CHARA_UNI_TEX };
+unsigned short g_ene_common_waves_448[] = { WAVE_BENKEI, WAVE_CHARA_UNI_TEX };
 
-unsigned short g_ene_common_files_449[] = { FILE_UFO_SEED, FILE_UFO_TEX };
+unsigned short g_ene_common_waves_449[] = { WAVE_UFO_SEED, WAVE_UFO_TEX };
 
-unsigned short g_ene_common_files_451[] = { FILE_KORO, 0 };
+unsigned short g_ene_common_waves_451[] = { WAVE_KORO, 0 };
 
-unsigned short g_ene_common_files_500[] = { FILE_WOOD_ASIBA, 0 };
+unsigned short g_ene_common_waves_500[] = { WAVE_WOOD_ASIBA, 0 };
 
-unsigned short g_ene_common_files_503[] = { FILE_KABUTOGANI, FILE_KABUTOGANI_UNI_TEX };
+unsigned short g_ene_common_waves_503[] = { WAVE_KABUTOGANI, WAVE_KABUTOGANI_UNI_TEX };
 
-unsigned short g_ene_common_files_504[] = { FILE_LOG_ASIBA, 0 };
+unsigned short g_ene_common_waves_504[] = { WAVE_LOG_ASIBA, 0 };
 
-unsigned short g_ene_common_files_505[] = { FILE_ST3_ASIBA, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_505[] = { WAVE_ST3_ASIBA, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_507[] = { FILE_ASIBA5, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_507[] = { WAVE_ASIBA5, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_508[] = { FILE_LIFT, FILE_LIFT_UNI_TEX };
+unsigned short g_ene_common_waves_508[] = { WAVE_LIFT, WAVE_LIFT_UNI_TEX };
 
-unsigned short g_ene_common_files_509[] = { FILE_SYOUGI, FILE_TAIMATU_UNI_TEX };
+unsigned short g_ene_common_waves_509[] = { WAVE_SYOUGI, WAVE_TAIMATU_UNI_TEX };
 
-unsigned short g_ene_common_files_550[] = { FILE_SWITCH, 0 };
+unsigned short g_ene_common_waves_550[] = { WAVE_SWITCH, 0 };
 
-unsigned short g_ene_common_files_570[] = { FILE_HUSUMA, FILE_HUSUMA_TEX };
+unsigned short g_ene_common_waves_570[] = { WAVE_HUSUMA, WAVE_HUSUMA_TEX };
 
-unsigned short g_ene_common_files_572[] = { FILE_NORMAL_TOBIRA, FILE_KABUTOGANI_UNI_TEX };
+unsigned short g_ene_common_waves_572[] = { WAVE_NORMAL_TOBIRA, WAVE_KABUTOGANI_UNI_TEX };
 
-unsigned short g_ene_common_files_575[] = { FILE_TOBIRA5, FILE_TOBIRA5_UNI_TEX };
+unsigned short g_ene_common_waves_575[] = { WAVE_TOBIRA5, WAVE_TOBIRA5_UNI_TEX };
 
-unsigned short g_ene_common_files_576[] = { FILE_EDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_576[] = { WAVE_EDO_TOBIRA, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_578[] = { FILE_DOOR_DOTYU, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_578[] = { WAVE_DOOR_DOTYU, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_579[] = { FILE_CARRY_BOX, FILE_BOX_TEX };
+unsigned short g_ene_common_waves_579[] = { WAVE_CARRY_BOX, WAVE_BOX_TEX };
 
-unsigned short g_ene_common_files_581[] = { FILE_IRON_BOX, FILE_BOX_TEX };
+unsigned short g_ene_common_waves_581[] = { WAVE_IRON_BOX, WAVE_BOX_TEX };
 
-unsigned short g_ene_common_files_583[] = { FILE_510, 0 };
+unsigned short g_ene_common_waves_583[] = { WAVE_510, 0 };
 
-unsigned short g_ene_common_files_589[] = { FILE_OOEDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_589[] = { WAVE_OOEDO_TOBIRA, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_590[] = { FILE_KYUSHU_BRIDGE, 0 };
+unsigned short g_ene_common_waves_590[] = { WAVE_KYUSHU_BRIDGE, 0 };
 
-unsigned short g_ene_common_files_591[] = { FILE_VRAM_STONE, 0 };
+unsigned short g_ene_common_waves_591[] = { WAVE_VRAM_STONE, 0 };
 
-unsigned short g_ene_common_files_592[] = { FILE_VRAM_TELEPO, 0 };
+unsigned short g_ene_common_waves_592[] = { WAVE_VRAM_TELEPO, 0 };
 
-unsigned short g_ene_common_files_598[] = { FILE_TENNAI_TOBIRA, 0 };
+unsigned short g_ene_common_waves_598[] = { WAVE_TENNAI_TOBIRA, 0 };
 
-unsigned short g_ene_common_files_600[] = { FILE_WATER_300, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_600[] = { WAVE_WATER_300, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_601[] = { FILE_WATER_300_2, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_601[] = { WAVE_WATER_300_2, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_602[] = { FILE_WATER_304, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_602[] = { WAVE_WATER_304, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_603[] = { FILE_WATER_304_2, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_603[] = { WAVE_WATER_304_2, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_604[] = { FILE_WATER_307, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_604[] = { WAVE_WATER_307, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_605[] = { FILE_WATER_309, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_605[] = { WAVE_WATER_309, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_606[] = { FILE_WATER_312, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_606[] = { WAVE_WATER_312, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_607[] = { FILE_WATER_314, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_607[] = { WAVE_WATER_314, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_608[] = { FILE_WATER_315, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_608[] = { WAVE_WATER_315, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_609[] = { FILE_WATER_323, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_609[] = { WAVE_WATER_323, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_610[] = { FILE_WATER_UNUSED, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_610[] = { WAVE_WATER_UNUSED, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_611[] = { FILE_WATER_329, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_611[] = { WAVE_WATER_329, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_612[] = { FILE_WATER_330, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_612[] = { WAVE_WATER_330, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_613[] = { FILE_WATER_333, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_613[] = { WAVE_WATER_333, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_615[] = { FILE_WATER_335, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_615[] = { WAVE_WATER_335, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_616[] = { FILE_WATER_338, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_616[] = { WAVE_WATER_338, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_617[] = { FILE_WATER_338_2, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_617[] = { WAVE_WATER_338_2, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_618[] = { FILE_WATER_338_3, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_618[] = { WAVE_WATER_338_3, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_619[] = { FILE_WATER_339, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_619[] = { WAVE_WATER_339, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_620[] = { FILE_WATER_350, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_620[] = { WAVE_WATER_350, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_621[] = { FILE_WATER_353, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_621[] = { WAVE_WATER_353, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_622[] = { FILE_WATER_354, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_622[] = { WAVE_WATER_354, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_623[] = { FILE_WATER_356, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_623[] = { WAVE_WATER_356, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_624[] = { FILE_WATER_360, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_624[] = { WAVE_WATER_360, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_625[] = { FILE_WATER_322, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_625[] = { WAVE_WATER_322, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_626[] = { FILE_WATER_363, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_626[] = { WAVE_WATER_363, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_627[] = { FILE_WATER_365, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_627[] = { WAVE_WATER_365, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_628[] = { FILE_WATER_366, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_628[] = { WAVE_WATER_366, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_629[] = { FILE_WATER_369, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_629[] = { WAVE_WATER_369, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_630[] = { FILE_WATER_370, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_630[] = { WAVE_WATER_370, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_631[] = { FILE_WATER_371, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_631[] = { WAVE_WATER_371, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_632[] = { FILE_WATERFALL_340, FILE_WATERFALL_TEX };
+unsigned short g_ene_common_waves_632[] = { WAVE_WATERFALL_340, WAVE_WATERFALL_TEX };
 
-unsigned short g_ene_common_files_633[] = { FILE_WATER_340, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_633[] = { WAVE_WATER_340, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_635[] = { FILE_WATER_9, FILE_WATER_ST1_TEX };
+unsigned short g_ene_common_waves_635[] = { WAVE_WATER_9, WAVE_WATER_ST1_TEX };
 
-unsigned short g_ene_common_files_636[] = { FILE_WATER_9_2, FILE_WATER_ST1_2_TEX };
+unsigned short g_ene_common_waves_636[] = { WAVE_WATER_9_2, WAVE_WATER_ST1_2_TEX };
 
-unsigned short g_ene_common_files_637[] = { FILE_WATER_338_4, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_637[] = { WAVE_WATER_338_4, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_639[] = { FILE_WATER_97, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_639[] = { WAVE_WATER_97, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_640[] = { FILE_WATER_98, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_640[] = { WAVE_WATER_98, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_641[] = { FILE_WATER_105, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_641[] = { WAVE_WATER_105, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_642[] = { FILE_WATER_112, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_642[] = { WAVE_WATER_112, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_643[] = { FILE_WATER_111, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_643[] = { WAVE_WATER_111, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_644[] = { FILE_WATER_111_2, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_644[] = { WAVE_WATER_111_2, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_645[] = { FILE_WATER_378, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_645[] = { WAVE_WATER_378, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_646[] = { FILE_WATER_381, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_646[] = { WAVE_WATER_381, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_649[] = { FILE_WATER_RING, FILE_WATER_RING_UNI_TEX };
+unsigned short g_ene_common_waves_649[] = { WAVE_WATER_RING, WAVE_WATER_RING_UNI_TEX };
 
-unsigned short g_ene_common_files_650[] = { FILE_SAKURA, FILE_SAKURA_UNI_TEX };
+unsigned short g_ene_common_waves_650[] = { WAVE_SAKURA, WAVE_SAKURA_UNI_TEX };
 
-unsigned short g_ene_common_files_652[] = { FILE_SNOW, FILE_SNOW_UNI_TEX };
+unsigned short g_ene_common_waves_652[] = { WAVE_SNOW, WAVE_SNOW_UNI_TEX };
 
-unsigned short g_ene_common_files_654[] = { FILE_WATER_341, 0 };
+unsigned short g_ene_common_waves_654[] = { WAVE_WATER_341, 0 };
 
-unsigned short g_ene_common_files_655[] = { FILE_USHIWAKA, FILE_CHARA_UNI_TEX };
+unsigned short g_ene_common_waves_655[] = { WAVE_USHIWAKA, WAVE_CHARA_UNI_TEX };
 
-unsigned short g_ene_common_files_658[] = { FILE_WATER_95, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_658[] = { WAVE_WATER_95, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_659[] = { FILE_WATER_95_2, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_659[] = { WAVE_WATER_95_2, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_660[] = { FILE_WATER_100, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_660[] = { WAVE_WATER_100, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_661[] = { FILE_WATER_110, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_661[] = { WAVE_WATER_110, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_662[] = { FILE_WATER_110_2, FILE_WATER_ST3_TEX };
+unsigned short g_ene_common_waves_662[] = { WAVE_WATER_110_2, WAVE_WATER_ST3_TEX };
 
-unsigned short g_ene_common_files_663[] = { FILE_WATER_51, FILE_WATER_ST2_TEX };
+unsigned short g_ene_common_waves_663[] = { WAVE_WATER_51, WAVE_WATER_ST2_TEX };
 
-unsigned short g_ene_common_files_664[] = { FILE_WATER_52, FILE_WATER_ST2_TEX };
+unsigned short g_ene_common_waves_664[] = { WAVE_WATER_52, WAVE_WATER_ST2_TEX };
 
-unsigned short g_ene_common_files_665[] = { FILE_WATER_54, FILE_WATER_ST2_TEX };
+unsigned short g_ene_common_waves_665[] = { WAVE_WATER_54, WAVE_WATER_ST2_TEX };
 
-unsigned short g_ene_common_files_666[] = { FILE_WATER_57, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_666[] = { WAVE_WATER_57, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_667[] = { FILE_WATER_59, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_667[] = { WAVE_WATER_59, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_668[] = { FILE_WATER_62, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_668[] = { WAVE_WATER_62, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_669[] = { FILE_WATER_58, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_669[] = { WAVE_WATER_58, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_670[] = { FILE_WATER_48, FILE_WATER_ST2_TEX };
+unsigned short g_ene_common_waves_670[] = { WAVE_WATER_48, WAVE_WATER_ST2_TEX };
 
-unsigned short g_ene_common_files_671[] = { FILE_WATER_63, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_671[] = { WAVE_WATER_63, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_673[] = { FILE_WATER_182, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_673[] = { WAVE_WATER_182, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_674[] = { FILE_WATER_170, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_674[] = { WAVE_WATER_170, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_675[] = { FILE_WATER_179, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_675[] = { WAVE_WATER_179, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_676[] = { FILE_WATER_12, FILE_WATER_ST1_TEX };
+unsigned short g_ene_common_waves_676[] = { WAVE_WATER_12, WAVE_WATER_ST1_TEX };
 
-unsigned short g_ene_common_files_677[] = { FILE_WATER_145, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_677[] = { WAVE_WATER_145, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_678[] = { FILE_WATER_131, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_678[] = { WAVE_WATER_131, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_679[] = { FILE_WATER_134, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_679[] = { WAVE_WATER_134, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_680[] = { FILE_WATER_148, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_680[] = { WAVE_WATER_148, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_681[] = { FILE_WATER_145_2, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_681[] = { WAVE_WATER_145_2, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_682[] = { FILE_SOUP_152, FILE_SOUP_TEX };
+unsigned short g_ene_common_waves_682[] = { WAVE_SOUP_152, WAVE_SOUP_TEX };
 
-unsigned short g_ene_common_files_683[] = { FILE_WATER_153, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_683[] = { WAVE_WATER_153, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_684[] = { FILE_SOUP_145, FILE_SOUP_TEX };
+unsigned short g_ene_common_waves_684[] = { WAVE_SOUP_145, WAVE_SOUP_TEX };
 
-unsigned short g_ene_common_files_685[] = { FILE_SOUP_136, FILE_SOUP_TEX };
+unsigned short g_ene_common_waves_685[] = { WAVE_SOUP_136, WAVE_SOUP_TEX };
 
-unsigned short g_ene_common_files_686[] = { FILE_SOUP_135, FILE_SOUP_TEX };
+unsigned short g_ene_common_waves_686[] = { WAVE_SOUP_135, WAVE_SOUP_TEX };
 
-unsigned short g_ene_common_files_687[] = { FILE_WATER_UNUSED_2, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_687[] = { WAVE_WATER_UNUSED_2, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_688[] = { FILE_WATER_67, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_688[] = { WAVE_WATER_67, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_689[] = { FILE_WATER_70, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_689[] = { WAVE_WATER_70, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_690[] = { FILE_WATER_137, FILE_WATER_ST4_TEX };
+unsigned short g_ene_common_waves_690[] = { WAVE_WATER_137, WAVE_WATER_ST4_TEX };
 
-unsigned short g_ene_common_files_691[] = { FILE_WATER_313, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_691[] = { WAVE_WATER_313, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_692[] = { FILE_WATER_334, FILE_WATER_TEX };
+unsigned short g_ene_common_waves_692[] = { WAVE_WATER_334, WAVE_WATER_TEX };
 
-unsigned short g_ene_common_files_693[] = { FILE_WATER_73, FILE_WATER_ST2_2_TEX };
+unsigned short g_ene_common_waves_693[] = { WAVE_WATER_73, WAVE_WATER_ST2_2_TEX };
 
-unsigned short g_ene_common_files_701[] = { FILE_DOG, 0 };
+unsigned short g_ene_common_waves_701[] = { WAVE_DOG, 0 };
 
-unsigned short g_ene_common_files_702[] = { FILE_TOWNSFOLK_OLD_MAN, 0 };
+unsigned short g_ene_common_waves_702[] = { WAVE_TOWNSFOLK_OLD_MAN, 0 };
 
-unsigned short g_ene_common_files_703[] = { FILE_TOWNSFOLK_BOY, 0 };
+unsigned short g_ene_common_waves_703[] = { WAVE_TOWNSFOLK_BOY, 0 };
 
-unsigned short g_ene_common_files_704[] = { FILE_TOWNSFOLK_PURPLE_WOMAN, 0 };
+unsigned short g_ene_common_waves_704[] = { WAVE_TOWNSFOLK_PURPLE_WOMAN, 0 };
 
-unsigned short g_ene_common_files_705[] = { FILE_TOWNSFOLK_GIRL, 0 };
+unsigned short g_ene_common_waves_705[] = { WAVE_TOWNSFOLK_GIRL, 0 };
 
-unsigned short g_ene_common_files_706[] = { FILE_TOWNSFOLK_BROWN_MAN, 0 };
+unsigned short g_ene_common_waves_706[] = { WAVE_TOWNSFOLK_BROWN_MAN, 0 };
 
-unsigned short g_ene_common_files_708[] = { FILE_SURI, 0 };
+unsigned short g_ene_common_waves_708[] = { WAVE_SURI, 0 };
 
-unsigned short g_ene_common_files_709[] = { FILE_TOWNSFOLK_HIKER, 0 };
+unsigned short g_ene_common_waves_709[] = { WAVE_TOWNSFOLK_HIKER, 0 };
 
-unsigned short g_ene_common_files_710[] = { FILE_TOWNSFOLK_MIDDLE_AGED_MAN, 0 };
+unsigned short g_ene_common_waves_710[] = { WAVE_TOWNSFOLK_MIDDLE_AGED_MAN, 0 };
 
-unsigned short g_ene_common_files_711[] = { FILE_TOWNSFOLK_BLUE_MAN, 0 };
+unsigned short g_ene_common_waves_711[] = { WAVE_TOWNSFOLK_BLUE_MAN, 0 };
 
-unsigned short g_ene_common_files_712[] = { FILE_TOWNSFOLK_RED_WOMAN, 0 };
+unsigned short g_ene_common_waves_712[] = { WAVE_TOWNSFOLK_RED_WOMAN, 0 };
 
-unsigned short g_ene_common_files_713[] = { FILE_TOWNSFOLK_RUNNING_MAN, 0 };
+unsigned short g_ene_common_waves_713[] = { WAVE_TOWNSFOLK_RUNNING_MAN, 0 };
 
-unsigned short g_ene_common_files_714[] = { FILE_TOWNSFOLK_FARMER, 0 };
+unsigned short g_ene_common_waves_714[] = { WAVE_TOWNSFOLK_FARMER, 0 };
 
-unsigned short g_ene_common_files_715[] = { FILE_TOWNSFOLK_RONIN, 0 };
+unsigned short g_ene_common_waves_715[] = { WAVE_TOWNSFOLK_RONIN, 0 };
 
-unsigned short g_ene_common_files_716[] = { FILE_TOWNSFOLK_GUARD, FILE_GUARD_TEX };
+unsigned short g_ene_common_waves_716[] = { WAVE_TOWNSFOLK_GUARD, WAVE_GUARD_TEX };
 
-unsigned short g_ene_common_files_717[] = { FILE_TOWNSFOLK_LANTERN_GUARD, FILE_GUARD_TEX };
+unsigned short g_ene_common_waves_717[] = { WAVE_TOWNSFOLK_LANTERN_GUARD, WAVE_GUARD_TEX };
 
-unsigned short g_ene_common_files_718[] = { FILE_TOWNSFOLK_YOUNG_WOMAN, 0 };
+unsigned short g_ene_common_waves_718[] = { WAVE_TOWNSFOLK_YOUNG_WOMAN, 0 };
 
-unsigned short g_ene_common_files_721[] = { FILE_TONOSAMA, FILE_TONOSAMA_UNI_TEX };
+unsigned short g_ene_common_waves_721[] = { WAVE_TONOSAMA, WAVE_TONOSAMA_UNI_TEX };
 
-unsigned short g_ene_common_files_722[] = { FILE_YUKIHIME, 0 };
+unsigned short g_ene_common_waves_722[] = { WAVE_YUKIHIME, 0 };
 
-unsigned short g_ene_common_files_726[] = { FILE_YAE_DEMO, 0 };
+unsigned short g_ene_common_waves_726[] = { WAVE_YAE_DEMO, 0 };
 
-unsigned short g_ene_common_files_730[] = { FILE_EBISUMARU_DEMO, FILE_CAMERA_TEX };
+unsigned short g_ene_common_waves_730[] = { WAVE_EBISUMARU_DEMO, WAVE_CAMERA_TEX };
 
-unsigned short g_ene_common_files_731[] = { FILE_GOEMON_DEMO, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_731[] = { WAVE_GOEMON_DEMO, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_751[] = { FILE_DANGO_PLATE, 0 };
+unsigned short g_ene_common_waves_751[] = { WAVE_DANGO_PLATE, 0 };
 
-unsigned short g_ene_common_files_752[] = { FILE_DANGO_GLOW, 0 };
+unsigned short g_ene_common_waves_752[] = { WAVE_DANGO_GLOW, 0 };
 
-unsigned short g_ene_common_files_753[] = { FILE_SHOP_YOROZUYA_TABLE, 0 };
+unsigned short g_ene_common_waves_753[] = { WAVE_SHOP_YOROZUYA_TABLE, 0 };
 
-unsigned short g_ene_common_files_754[] = { FILE_SHOP_PART_OYAJI, 0 };
+unsigned short g_ene_common_waves_754[] = { WAVE_SHOP_PART_OYAJI, 0 };
 
-unsigned short g_ene_common_files_755[] = { FILE_SHOP_RESTAURANT_TABLE, 0 };
+unsigned short g_ene_common_waves_755[] = { WAVE_SHOP_RESTAURANT_TABLE, 0 };
 
-unsigned short g_ene_common_files_756[] = { FILE_INN_SLEEP, 0 };
+unsigned short g_ene_common_waves_756[] = { WAVE_INN_SLEEP, 0 };
 
-unsigned short g_ene_common_files_757[] = { FILE_SHOP_URANAI_DANCER, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_757[] = { WAVE_SHOP_URANAI_DANCER, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_758[] = { FILE_SHOP_RESTAURANT, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_758[] = { WAVE_SHOP_RESTAURANT, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_759[] = { FILE_SHOP_TOURISM_WOMAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_759[] = { WAVE_SHOP_TOURISM_WOMAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_760[] = { FILE_SHOP_DRUNK, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_760[] = { WAVE_SHOP_DRUNK, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_761[] = { FILE_SHOP_SLEEPING_WOMAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_761[] = { WAVE_SHOP_SLEEPING_WOMAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_762[] = { FILE_SHOP_KNEELING_WOMAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_762[] = { WAVE_SHOP_KNEELING_WOMAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_763[] = { FILE_SHOP_FAN_WOMAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_763[] = { WAVE_SHOP_FAN_WOMAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_764[] = { FILE_SHOP_YOROZUYA, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_764[] = { WAVE_SHOP_YOROZUYA, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_765[] = { FILE_SHOP_OLD_WOMAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_765[] = { WAVE_SHOP_OLD_WOMAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_766[] = { FILE_TENSOUKI_RECEPTIONIST, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_766[] = { WAVE_TENSOUKI_RECEPTIONIST, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_767[] = { FILE_SHOP_BLUE_KIMONO_MAN, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_767[] = { WAVE_SHOP_BLUE_KIMONO_MAN, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_768[] = { FILE_SHOP_PRIEST, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_768[] = { WAVE_SHOP_PRIEST, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_769[] = { FILE_SHOP_HOSTESS, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_769[] = { WAVE_SHOP_HOSTESS, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_770[] = { FILE_YADOYA_OYAJI, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_770[] = { WAVE_YADOYA_OYAJI, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_771[] = { FILE_SHOP_IDLE, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_771[] = { WAVE_SHOP_IDLE, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_772[] = { FILE_SHOP_GUARD, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_772[] = { WAVE_SHOP_GUARD, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_773[] = { FILE_SHOP_MOKUBEI, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_773[] = { WAVE_SHOP_MOKUBEI, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_774[] = { FILE_SHOP_URANAI, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_774[] = { WAVE_SHOP_URANAI, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_775[] = { FILE_SHOP_GYM_TRAINER, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_775[] = { WAVE_SHOP_GYM_TRAINER, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_778[] = { FILE_TENSOUKI, 0 };
+unsigned short g_ene_common_waves_778[] = { WAVE_TENSOUKI, 0 };
 
-unsigned short g_ene_common_files_780[] = { FILE_SHOP_PART_6, 0 };
+unsigned short g_ene_common_waves_780[] = { WAVE_SHOP_PART_6, 0 };
 
-unsigned short g_ene_common_files_781[] = { FILE_TENSOUKI_BLOCK, 0 };
+unsigned short g_ene_common_waves_781[] = { WAVE_TENSOUKI_BLOCK, 0 };
 
-unsigned short g_ene_common_files_782[] = { FILE_SHOP_SIGNBOARD, 0 };
+unsigned short g_ene_common_waves_782[] = { WAVE_SHOP_SIGNBOARD, 0 };
 
-unsigned short g_ene_common_files_783[] = { FILE_DANSHIN, FILE_DANSHIN_RANKO_TEX };
+unsigned short g_ene_common_waves_783[] = { WAVE_DANSHIN, WAVE_DANSHIN_RANKO_TEX };
 
-unsigned short g_ene_common_files_784[] = { FILE_RANKO, FILE_DANSHIN_RANKO_TEX };
+unsigned short g_ene_common_waves_784[] = { WAVE_RANKO, WAVE_DANSHIN_RANKO_TEX };
 
-unsigned short g_ene_common_files_785[] = { FILE_EDO_TOBIRA_WALL, 0 };
+unsigned short g_ene_common_waves_785[] = { WAVE_EDO_TOBIRA_WALL, 0 };
 
-unsigned short g_ene_common_files_786[] = { FILE_SHOW_ATARI, 0 };
+unsigned short g_ene_common_waves_786[] = { WAVE_SHOW_ATARI, 0 };
 
-unsigned short g_ene_common_files_788[] = { FILE_SHOP_BASKET, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_788[] = { WAVE_SHOP_BASKET, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_789[] = { FILE_KIHACHI, FILE_CHARA_UNI_TEX };
+unsigned short g_ene_common_waves_789[] = { WAVE_KIHACHI, WAVE_CHARA_UNI_TEX };
 
-unsigned short g_ene_common_files_791[] = { FILE_DEBRIS, 0 };
+unsigned short g_ene_common_waves_791[] = { WAVE_DEBRIS, 0 };
 
-unsigned short g_ene_common_files_792[] = { FILE_BARON, FILE_BARON_TEX };
+unsigned short g_ene_common_waves_792[] = { WAVE_BARON, WAVE_BARON_TEX };
 
-unsigned short g_ene_common_files_794[] = { FILE_SC_FACE_PLAYER, 0 };
+unsigned short g_ene_common_waves_794[] = { WAVE_SC_FACE_PLAYER, 0 };
 
-unsigned short g_ene_common_files_795[] = { FILE_OMITCHAN, 0 };
+unsigned short g_ene_common_waves_795[] = { WAVE_OMITCHAN, 0 };
 
-unsigned short g_ene_common_files_799[] = { FILE_ST3_DOOR, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_799[] = { WAVE_ST3_DOOR, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_800[] = { FILE_KOI, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_800[] = { WAVE_KOI, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_801[] = { FILE_ST2_DOOR, 0 };
+unsigned short g_ene_common_waves_801[] = { WAVE_ST2_DOOR, 0 };
 
-unsigned short g_ene_common_files_802[] = { FILE_LADDER, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_802[] = { WAVE_LADDER, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_803[] = { FILE_NIOU, FILE_NIOU_TEX };
+unsigned short g_ene_common_waves_803[] = { WAVE_NIOU, WAVE_NIOU_TEX };
 
-unsigned short g_ene_common_files_807[] = { FILE_SIGNBOARD_TWO_LEGS, 0 };
+unsigned short g_ene_common_waves_807[] = { WAVE_SIGNBOARD_TWO_LEGS, 0 };
 
-unsigned short g_ene_common_files_808[] = { FILE_STONE_PILLAR, 0 };
+unsigned short g_ene_common_waves_808[] = { WAVE_STONE_PILLAR, 0 };
 
-unsigned short g_ene_common_files_810[] = { FILE_GLASS5, 0 };
+unsigned short g_ene_common_waves_810[] = { WAVE_GLASS5, 0 };
 
-unsigned short g_ene_common_files_811[] = { FILE_TOFU, 0 };
+unsigned short g_ene_common_waves_811[] = { WAVE_TOFU, 0 };
 
-unsigned short g_ene_common_files_812[] = { FILE_SASUKE_DEMO, FILE_KUNAI_TEX };
+unsigned short g_ene_common_waves_812[] = { WAVE_SASUKE_DEMO, WAVE_KUNAI_TEX };
 
-unsigned short g_ene_common_files_815[] = { FILE_ST4_DOOR, 0 };
+unsigned short g_ene_common_waves_815[] = { WAVE_ST4_DOOR, 0 };
 
-unsigned short g_ene_common_files_816[] = { FILE_ENTRANCE_SIGN, 0 };
+unsigned short g_ene_common_waves_816[] = { WAVE_ENTRANCE_SIGN, 0 };
 
-unsigned short g_ene_common_files_817[] = { FILE_PROPELLER, 0 };
+unsigned short g_ene_common_waves_817[] = { WAVE_PROPELLER, 0 };
 
-unsigned short g_ene_common_files_818[] = { FILE_BELCON4, 0 };
+unsigned short g_ene_common_waves_818[] = { WAVE_BELCON4, 0 };
 
-unsigned short g_ene_common_files_819[] = { FILE_APPEAR_ASIBA, 0 };
+unsigned short g_ene_common_waves_819[] = { WAVE_APPEAR_ASIBA, 0 };
 
-unsigned short g_ene_common_files_820[] = { FILE_ST4_SUSI, 0 };
+unsigned short g_ene_common_waves_820[] = { WAVE_ST4_SUSI, 0 };
 
-unsigned short g_ene_common_files_822[] = { FILE_DOGU, 0 };
+unsigned short g_ene_common_waves_822[] = { WAVE_DOGU, 0 };
 
-unsigned short g_ene_common_files_824[] = { FILE_FISH, 0 };
+unsigned short g_ene_common_waves_824[] = { WAVE_FISH, 0 };
 
-unsigned short g_ene_common_files_826[] = { FILE_SOYAKATA, FILE_OYAKATA_UNI_TEX };
+unsigned short g_ene_common_waves_826[] = { WAVE_SOYAKATA, WAVE_OYAKATA_UNI_TEX };
 
-unsigned short g_ene_common_files_827[] = { FILE_LADDER_MID, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_827[] = { WAVE_LADDER_MID, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_828[] = { FILE_LADDER_LONG, FILE_DOOR_DOTYU_UNI_TEX };
+unsigned short g_ene_common_waves_828[] = { WAVE_LADDER_LONG, WAVE_DOOR_DOTYU_UNI_TEX };
 
-unsigned short g_ene_common_files_831[] = { FILE_KYUSHU_SIGNBOARD, 0 };
+unsigned short g_ene_common_waves_831[] = { WAVE_KYUSHU_SIGNBOARD, 0 };
 
-unsigned short g_ene_common_files_838[] = { FILE_SHOP_WITCH, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_838[] = { WAVE_SHOP_WITCH, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_839[] = { FILE_SHOP_EBOSHI_PRIEST, FILE_SHOP_CHARA_TEX };
+unsigned short g_ene_common_waves_839[] = { WAVE_SHOP_EBOSHI_PRIEST, WAVE_SHOP_CHARA_TEX };
 
-unsigned short g_ene_common_files_842[] = { FILE_PILLAR5, 0 };
+unsigned short g_ene_common_waves_842[] = { WAVE_PILLAR5, 0 };
 
-unsigned short g_ene_common_files_848[] = { FILE_MIRACLE_ITEM, 0 };
+unsigned short g_ene_common_waves_848[] = { WAVE_MIRACLE_ITEM, 0 };
 
-unsigned short g_ene_common_files_849[] = { FILE_COLON, 0 };
+unsigned short g_ene_common_waves_849[] = { WAVE_COLON, 0 };
 
-unsigned short g_ene_common_files_850[] = { FILE_SHALON, 0 };
+unsigned short g_ene_common_waves_850[] = { WAVE_SHALON, 0 };
 
-unsigned short g_ene_common_files_851[] = { FILE_POLON, 0 };
+unsigned short g_ene_common_waves_851[] = { WAVE_POLON, 0 };
 
-unsigned short g_ene_common_files_853[] = { FILE_KORYUUTA, FILE_CHARA_UNI_TEX };
+unsigned short g_ene_common_waves_853[] = { WAVE_KORYUUTA, WAVE_CHARA_UNI_TEX };
 
-unsigned short g_ene_common_files_854[] = { FILE_ROTATING_ROOM, FILE_ROTATING_ROOM_UNI_TEX };
+unsigned short g_ene_common_waves_854[] = { WAVE_ROTATING_ROOM, WAVE_ROTATING_ROOM_UNI_TEX };
 
-unsigned short g_ene_common_files_857[] = { FILE_KAIDAN, 0 };
+unsigned short g_ene_common_waves_857[] = { WAVE_KAIDAN, 0 };
 
-unsigned short g_ene_common_files_858[] = { FILE_BUTAI_LIGHT_1, FILE_BUTAI_LIGHT_TEX };
+unsigned short g_ene_common_waves_858[] = { WAVE_BUTAI_LIGHT_1, WAVE_BUTAI_LIGHT_TEX };
 
-unsigned short g_ene_common_files_859[] = { FILE_BUTAI_LIGHT_2, FILE_BUTAI_LIGHT_TEX };
+unsigned short g_ene_common_waves_859[] = { WAVE_BUTAI_LIGHT_2, WAVE_BUTAI_LIGHT_TEX };
 
-unsigned short g_ene_common_files_864[] = { FILE_TITLE_TOWN, FILE_WATER_MACHI_TEX };
+unsigned short g_ene_common_waves_864[] = { WAVE_TITLE_TOWN, WAVE_WATER_MACHI_TEX };
 
-unsigned short g_ene_common_files_865[] = { FILE_IMPACT_DEMO, 0 };
+unsigned short g_ene_common_waves_865[] = { WAVE_IMPACT_DEMO, 0 };
 
-unsigned short g_ene_common_files_869[] = { FILE_UDON, FILE_TAIMATU_UNI_TEX };
+unsigned short g_ene_common_waves_869[] = { WAVE_UDON, WAVE_TAIMATU_UNI_TEX };
 
-unsigned short g_ene_common_files_870[] = { FILE_TURNER, FILE_TAIMATU_UNI_TEX };
+unsigned short g_ene_common_waves_870[] = { WAVE_TURNER, WAVE_TAIMATU_UNI_TEX };
 
-unsigned short g_ene_common_files_871[] = { FILE_BUTAI, 0 };
+unsigned short g_ene_common_waves_871[] = { WAVE_BUTAI, 0 };
 
-unsigned short g_ene_common_files_872[] = { FILE_TITLE_KASHIWAGI, 0 };
+unsigned short g_ene_common_waves_872[] = { WAVE_TITLE_KASHIWAGI, 0 };
 
-unsigned short g_ene_common_files_873[] = { FILE_TITLE_FIELD, 0 };
+unsigned short g_ene_common_waves_873[] = { WAVE_TITLE_FIELD, 0 };
 
-unsigned short g_ene_common_files_874[] = { FILE_DANSHIN_RANKO, FILE_DANSHIN_RANKO_TEX };
+unsigned short g_ene_common_waves_874[] = { WAVE_DANSHIN_RANKO, WAVE_DANSHIN_RANKO_TEX };
 
-unsigned short g_ene_common_files_878[] = { FILE_TITLE_BACK_TEX, 0 };
+unsigned short g_ene_common_waves_878[] = { WAVE_TITLE_BACK_TEX, 0 };
 
-unsigned short g_ene_common_files_879[] = { FILE_TITLE_HOUSE, 0 };
+unsigned short g_ene_common_waves_879[] = { WAVE_TITLE_HOUSE, 0 };
 
-unsigned short g_ene_common_files_880[] = { FILE_MINIMAP_300, 0 };
+unsigned short g_ene_common_waves_880[] = { WAVE_MINIMAP_300, 0 };
 
-unsigned short g_ene_common_files_881[] = { FILE_MINIMAP_304, 0 };
+unsigned short g_ene_common_waves_881[] = { WAVE_MINIMAP_304, 0 };
 
-unsigned short g_ene_common_files_882[] = { FILE_MINIMAP_305, 0 };
+unsigned short g_ene_common_waves_882[] = { WAVE_MINIMAP_305, 0 };
 
-unsigned short g_ene_common_files_883[] = { FILE_MINIMAP_306, 0 };
+unsigned short g_ene_common_waves_883[] = { WAVE_MINIMAP_306, 0 };
 
-unsigned short g_ene_common_files_884[] = { FILE_MINIMAP_307, 0 };
+unsigned short g_ene_common_waves_884[] = { WAVE_MINIMAP_307, 0 };
 
-unsigned short g_ene_common_files_885[] = { FILE_MINIMAP_310, 0 };
+unsigned short g_ene_common_waves_885[] = { WAVE_MINIMAP_310, 0 };
 
-unsigned short g_ene_common_files_886[] = { FILE_MINIMAP_311, 0 };
+unsigned short g_ene_common_waves_886[] = { WAVE_MINIMAP_311, 0 };
 
-unsigned short g_ene_common_files_887[] = { FILE_MINIMAP_312, 0 };
+unsigned short g_ene_common_waves_887[] = { WAVE_MINIMAP_312, 0 };
 
-unsigned short g_ene_common_files_888[] = { FILE_MINIMAP_313, 0 };
+unsigned short g_ene_common_waves_888[] = { WAVE_MINIMAP_313, 0 };
 
-unsigned short g_ene_common_files_889[] = { FILE_MINIMAP_314, 0 };
+unsigned short g_ene_common_waves_889[] = { WAVE_MINIMAP_314, 0 };
 
-unsigned short g_ene_common_files_890[] = { FILE_MINIMAP_315, 0 };
+unsigned short g_ene_common_waves_890[] = { WAVE_MINIMAP_315, 0 };
 
-unsigned short g_ene_common_files_891[] = { FILE_MINIMAP_316, 0 };
+unsigned short g_ene_common_waves_891[] = { WAVE_MINIMAP_316, 0 };
 
-unsigned short g_ene_common_files_892[] = { FILE_MINIMAP_317, 0 };
+unsigned short g_ene_common_waves_892[] = { WAVE_MINIMAP_317, 0 };
 
-unsigned short g_ene_common_files_893[] = { FILE_MINIMAP_318, 0 };
+unsigned short g_ene_common_waves_893[] = { WAVE_MINIMAP_318, 0 };
 
-unsigned short g_ene_common_files_894[] = { FILE_MINIMAP_319, 0 };
+unsigned short g_ene_common_waves_894[] = { WAVE_MINIMAP_319, 0 };
 
-unsigned short g_ene_common_files_895[] = { FILE_MINIMAP_320, 0 };
+unsigned short g_ene_common_waves_895[] = { WAVE_MINIMAP_320, 0 };
 
-unsigned short g_ene_common_files_896[] = { FILE_MINIMAP_321, 0 };
+unsigned short g_ene_common_waves_896[] = { WAVE_MINIMAP_321, 0 };
 
-unsigned short g_ene_common_files_897[] = { FILE_MINIMAP_322, 0 };
+unsigned short g_ene_common_waves_897[] = { WAVE_MINIMAP_322, 0 };
 
-unsigned short g_ene_common_files_898[] = { FILE_MINIMAP_323, 0 };
+unsigned short g_ene_common_waves_898[] = { WAVE_MINIMAP_323, 0 };
 
-unsigned short g_ene_common_files_899[] = { FILE_MINIMAP_324, 0 };
+unsigned short g_ene_common_waves_899[] = { WAVE_MINIMAP_324, 0 };
 
-unsigned short g_ene_common_files_900[] = { FILE_MINIMAP_325, 0 };
+unsigned short g_ene_common_waves_900[] = { WAVE_MINIMAP_325, 0 };
 
-unsigned short g_ene_common_files_901[] = { FILE_MINIMAP_326, 0 };
+unsigned short g_ene_common_waves_901[] = { WAVE_MINIMAP_326, 0 };
 
-unsigned short g_ene_common_files_902[] = { FILE_MINIMAP_327, 0 };
+unsigned short g_ene_common_waves_902[] = { WAVE_MINIMAP_327, 0 };
 
-unsigned short g_ene_common_files_903[] = { FILE_MINIMAP_328, 0 };
+unsigned short g_ene_common_waves_903[] = { WAVE_MINIMAP_328, 0 };
 
-unsigned short g_ene_common_files_904[] = { FILE_MINIMAP_329, 0 };
+unsigned short g_ene_common_waves_904[] = { WAVE_MINIMAP_329, 0 };
 
-unsigned short g_ene_common_files_905[] = { FILE_MINIMAP_330, 0 };
+unsigned short g_ene_common_waves_905[] = { WAVE_MINIMAP_330, 0 };
 
-unsigned short g_ene_common_files_906[] = { FILE_MINIMAP_331, 0 };
+unsigned short g_ene_common_waves_906[] = { WAVE_MINIMAP_331, 0 };
 
-unsigned short g_ene_common_files_907[] = { FILE_MINIMAP_332, 0 };
+unsigned short g_ene_common_waves_907[] = { WAVE_MINIMAP_332, 0 };
 
-unsigned short g_ene_common_files_908[] = { FILE_MINIMAP_333, 0 };
+unsigned short g_ene_common_waves_908[] = { WAVE_MINIMAP_333, 0 };
 
-unsigned short g_ene_common_files_909[] = { FILE_MINIMAP_334, 0 };
+unsigned short g_ene_common_waves_909[] = { WAVE_MINIMAP_334, 0 };
 
-unsigned short g_ene_common_files_910[] = { FILE_MINIMAP_335, 0 };
+unsigned short g_ene_common_waves_910[] = { WAVE_MINIMAP_335, 0 };
 
-unsigned short g_ene_common_files_911[] = { FILE_MINIMAP_336, 0 };
+unsigned short g_ene_common_waves_911[] = { WAVE_MINIMAP_336, 0 };
 
-unsigned short g_ene_common_files_912[] = { FILE_MINIMAP_337, 0 };
+unsigned short g_ene_common_waves_912[] = { WAVE_MINIMAP_337, 0 };
 
-unsigned short g_ene_common_files_913[] = { FILE_MINIMAP_338, 0 };
+unsigned short g_ene_common_waves_913[] = { WAVE_MINIMAP_338, 0 };
 
-unsigned short g_ene_common_files_914[] = { FILE_MINIMAP_339, 0 };
+unsigned short g_ene_common_waves_914[] = { WAVE_MINIMAP_339, 0 };
 
-unsigned short g_ene_common_files_915[] = { FILE_MINIMAP_340, 0 };
+unsigned short g_ene_common_waves_915[] = { WAVE_MINIMAP_340, 0 };
 
-unsigned short g_ene_common_files_916[] = { FILE_MINIMAP_350, 0 };
+unsigned short g_ene_common_waves_916[] = { WAVE_MINIMAP_350, 0 };
 
-unsigned short g_ene_common_files_917[] = { FILE_MINIMAP_351, 0 };
+unsigned short g_ene_common_waves_917[] = { WAVE_MINIMAP_351, 0 };
 
-unsigned short g_ene_common_files_918[] = { FILE_MINIMAP_352, 0 };
+unsigned short g_ene_common_waves_918[] = { WAVE_MINIMAP_352, 0 };
 
-unsigned short g_ene_common_files_919[] = { FILE_MINIMAP_353, 0 };
+unsigned short g_ene_common_waves_919[] = { WAVE_MINIMAP_353, 0 };
 
-unsigned short g_ene_common_files_920[] = { FILE_MINIMAP_354, 0 };
+unsigned short g_ene_common_waves_920[] = { WAVE_MINIMAP_354, 0 };
 
-unsigned short g_ene_common_files_921[] = { FILE_MINIMAP_355, 0 };
+unsigned short g_ene_common_waves_921[] = { WAVE_MINIMAP_355, 0 };
 
-unsigned short g_ene_common_files_922[] = { FILE_MINIMAP_356, 0 };
+unsigned short g_ene_common_waves_922[] = { WAVE_MINIMAP_356, 0 };
 
-unsigned short g_ene_common_files_923[] = { FILE_MINIMAP_357, 0 };
+unsigned short g_ene_common_waves_923[] = { WAVE_MINIMAP_357, 0 };
 
-unsigned short g_ene_common_files_924[] = { FILE_MINIMAP_358, 0 };
+unsigned short g_ene_common_waves_924[] = { WAVE_MINIMAP_358, 0 };
 
-unsigned short g_ene_common_files_925[] = { FILE_MINIMAP_359, 0 };
+unsigned short g_ene_common_waves_925[] = { WAVE_MINIMAP_359, 0 };
 
-unsigned short g_ene_common_files_926[] = { FILE_MINIMAP_360, 0 };
+unsigned short g_ene_common_waves_926[] = { WAVE_MINIMAP_360, 0 };
 
-unsigned short g_ene_common_files_927[] = { FILE_MINIMAP_361, 0 };
+unsigned short g_ene_common_waves_927[] = { WAVE_MINIMAP_361, 0 };
 
-unsigned short g_ene_common_files_928[] = { FILE_MINIMAP_362, 0 };
+unsigned short g_ene_common_waves_928[] = { WAVE_MINIMAP_362, 0 };
 
-unsigned short g_ene_common_files_929[] = { FILE_MINIMAP_363, 0 };
+unsigned short g_ene_common_waves_929[] = { WAVE_MINIMAP_363, 0 };
 
-unsigned short g_ene_common_files_930[] = { FILE_MINIMAP_364, 0 };
+unsigned short g_ene_common_waves_930[] = { WAVE_MINIMAP_364, 0 };
 
-unsigned short g_ene_common_files_931[] = { FILE_MINIMAP_365, 0 };
+unsigned short g_ene_common_waves_931[] = { WAVE_MINIMAP_365, 0 };
 
-unsigned short g_ene_common_files_932[] = { FILE_MINIMAP_366, 0 };
+unsigned short g_ene_common_waves_932[] = { WAVE_MINIMAP_366, 0 };
 
-unsigned short g_ene_common_files_933[] = { FILE_MINIMAP_367, 0 };
+unsigned short g_ene_common_waves_933[] = { WAVE_MINIMAP_367, 0 };
 
-unsigned short g_ene_common_files_934[] = { FILE_MINIMAP_368, 0 };
+unsigned short g_ene_common_waves_934[] = { WAVE_MINIMAP_368, 0 };
 
-unsigned short g_ene_common_files_935[] = { FILE_MINIMAP_369, 0 };
+unsigned short g_ene_common_waves_935[] = { WAVE_MINIMAP_369, 0 };
 
-unsigned short g_ene_common_files_936[] = { FILE_MINIMAP_370, 0 };
+unsigned short g_ene_common_waves_936[] = { WAVE_MINIMAP_370, 0 };
 
-unsigned short g_ene_common_files_937[] = { FILE_MINIMAP_371, 0 };
+unsigned short g_ene_common_waves_937[] = { WAVE_MINIMAP_371, 0 };
 
-unsigned short g_ene_common_files_938[] = { FILE_MINIMAP_373, 0 };
+unsigned short g_ene_common_waves_938[] = { WAVE_MINIMAP_373, 0 };
 
-unsigned short g_ene_common_files_939[] = { FILE_MINIMAP_374, 0 };
+unsigned short g_ene_common_waves_939[] = { WAVE_MINIMAP_374, 0 };
 
-unsigned short g_ene_common_files_940[] = { FILE_MINIMAP_375, 0 };
+unsigned short g_ene_common_waves_940[] = { WAVE_MINIMAP_375, 0 };
 
-unsigned short g_ene_common_files_941[] = { FILE_MINIMAP_376, 0 };
+unsigned short g_ene_common_waves_941[] = { WAVE_MINIMAP_376, 0 };
 
-unsigned short g_ene_common_files_942[] = { FILE_MINIMAP_377, 0 };
+unsigned short g_ene_common_waves_942[] = { WAVE_MINIMAP_377, 0 };
 
-unsigned short g_ene_common_files_943[] = { FILE_MINIMAP_378, 0 };
+unsigned short g_ene_common_waves_943[] = { WAVE_MINIMAP_378, 0 };
 
-unsigned short g_ene_common_files_944[] = { FILE_MINIMAP_379, 0 };
+unsigned short g_ene_common_waves_944[] = { WAVE_MINIMAP_379, 0 };
 
-unsigned short g_ene_common_files_945[] = { FILE_MINIMAP_380, 0 };
+unsigned short g_ene_common_waves_945[] = { WAVE_MINIMAP_380, 0 };
 
-unsigned short g_ene_common_files_946[] = { FILE_MINIMAP_381, 0 };
+unsigned short g_ene_common_waves_946[] = { WAVE_MINIMAP_381, 0 };
 
-unsigned short g_ene_common_files_948[] = { FILE_YUSOU_ASIBA, 0 };
+unsigned short g_ene_common_waves_948[] = { WAVE_YUSOU_ASIBA, 0 };
 
-unsigned short g_ene_common_files_951[] = { FILE_WATER_EF_51, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_951[] = { WAVE_WATER_EF_51, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_952[] = { FILE_WATER_EF_52, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_952[] = { WAVE_WATER_EF_52, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_953[] = { FILE_WATER_EF_54, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_953[] = { WAVE_WATER_EF_54, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_954[] = { FILE_WATER_EF_57, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_954[] = { WAVE_WATER_EF_57, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_955[] = { FILE_WATER_EF_59, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_955[] = { WAVE_WATER_EF_59, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_956[] = { FILE_WATER_EF_62, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_956[] = { WAVE_WATER_EF_62, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_957[] = { FILE_WATER_EF_UNUSED, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_957[] = { WAVE_WATER_EF_UNUSED, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_958[] = { FILE_WATER_EF_67, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_958[] = { WAVE_WATER_EF_67, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_959[] = { FILE_WATER_EF_70, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_959[] = { WAVE_WATER_EF_70, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_960[] = { FILE_WATER_EF_48, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_960[] = { WAVE_WATER_EF_48, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_961[] = { FILE_WATER_EF_58, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_961[] = { WAVE_WATER_EF_58, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_962[] = { FILE_WATER_EF_63, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_962[] = { WAVE_WATER_EF_63, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_963[] = { FILE_SASUKE_BATTERY, 0 };
+unsigned short g_ene_common_waves_963[] = { WAVE_SASUKE_BATTERY, 0 };
 
-unsigned short g_ene_common_files_964[] = { FILE_USO_ASIBA, 0 };
+unsigned short g_ene_common_waves_964[] = { WAVE_USO_ASIBA, 0 };
 
-unsigned short g_ene_common_files_969[] = { FILE_SUIMON, 0 };
+unsigned short g_ene_common_waves_969[] = { WAVE_SUIMON, 0 };
 
-unsigned short g_ene_common_files_970[] = { FILE_YARI, 0 };
+unsigned short g_ene_common_waves_970[] = { WAVE_YARI, 0 };
 
-unsigned short g_ene_common_files_971[] = { FILE_HINA, FILE_ST3_TEX };
+unsigned short g_ene_common_waves_971[] = { WAVE_HINA, WAVE_ST3_TEX };
 
-unsigned short g_ene_common_files_973[] = { FILE_MINIMAP_301, 0 };
+unsigned short g_ene_common_waves_973[] = { WAVE_MINIMAP_301, 0 };
 
-unsigned short g_ene_common_files_974[] = { FILE_MINIMAP_302, 0 };
+unsigned short g_ene_common_waves_974[] = { WAVE_MINIMAP_302, 0 };
 
-unsigned short g_ene_common_files_975[] = { FILE_MINIMAP_303, 0 };
+unsigned short g_ene_common_waves_975[] = { WAVE_MINIMAP_303, 0 };
 
-unsigned short g_ene_common_files_978[] = { FILE_MEAT_HAMMER, 0 };
+unsigned short g_ene_common_waves_978[] = { WAVE_MEAT_HAMMER, 0 };
 
-unsigned short g_ene_common_files_979[] = { FILE_EBISU_CAMERA, FILE_CAMERA_TEX };
+unsigned short g_ene_common_waves_979[] = { WAVE_EBISU_CAMERA, WAVE_CAMERA_TEX };
 
-unsigned short g_ene_common_files_980[] = { FILE_ICE_KUNAI, FILE_KUNAI_TEX };
+unsigned short g_ene_common_waves_980[] = { WAVE_ICE_KUNAI, WAVE_KUNAI_TEX };
 
-unsigned short g_ene_common_files_981[] = { FILE_YAE_BAZOOKA, 0 };
+unsigned short g_ene_common_waves_981[] = { WAVE_YAE_BAZOOKA, 0 };
 
-unsigned short g_ene_common_files_982[] = { FILE_SISIODOSI, 0 };
+unsigned short g_ene_common_waves_982[] = { WAVE_SISIODOSI, 0 };
 
-unsigned short g_ene_common_files_983[] = { FILE_ST5_BOMB_DOOR, FILE_ASIBA5_UNI_TEX };
+unsigned short g_ene_common_waves_983[] = { WAVE_ST5_BOMB_DOOR, WAVE_ASIBA5_UNI_TEX };
 
-unsigned short g_ene_common_files_984[] = { FILE_MMIMIC, FILE_CHARA_UNI_TEX };
+unsigned short g_ene_common_waves_984[] = { WAVE_MMIMIC, WAVE_CHARA_UNI_TEX };
 
-unsigned short g_ene_common_files_994[] = { FILE_BRIDGE_ASIBA, 0 };
+unsigned short g_ene_common_waves_994[] = { WAVE_BRIDGE_ASIBA, 0 };
 
-unsigned short g_ene_common_files_995[] = { FILE_ST4_ASIBA, 0 };
+unsigned short g_ene_common_waves_995[] = { WAVE_ST4_ASIBA, 0 };
 
-unsigned short g_ene_common_files_996[] = { FILE_WAVE_174, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_996[] = { WAVE_WAVE_174, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_997[] = { FILE_WAVE_175, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_997[] = { WAVE_WAVE_175, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_998[] = { FILE_WAVE_177, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_998[] = { WAVE_WAVE_177, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_999[] = { FILE_WAVE_181, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_999[] = { WAVE_WAVE_181, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_1000[] = { FILE_MAGMA_173, FILE_MAGMA5_TEX };
+unsigned short g_ene_common_waves_1000[] = { WAVE_MAGMA_173, WAVE_MAGMA5_TEX };
 
-unsigned short g_ene_common_files_1001[] = { FILE_KORYUUTA_FLUTE, 0 };
+unsigned short g_ene_common_waves_1001[] = { WAVE_KORYUUTA_FLUTE, 0 };
 
-unsigned short g_ene_common_files_1004[] = { FILE_ST4_SHADE, 0 };
+unsigned short g_ene_common_waves_1004[] = { WAVE_ST4_SHADE, 0 };
 
-unsigned short g_ene_common_files_1005[] = { FILE_MINIMAP_308, 0 };
+unsigned short g_ene_common_waves_1005[] = { WAVE_MINIMAP_308, 0 };
 
-unsigned short g_ene_common_files_1006[] = { FILE_MINIMAP_309, 0 };
+unsigned short g_ene_common_waves_1006[] = { WAVE_MINIMAP_309, 0 };
 
-unsigned short g_ene_common_files_1009[] = { FILE_SC_FACE_SHALON, 0 };
+unsigned short g_ene_common_waves_1009[] = { WAVE_SC_FACE_SHALON, 0 };
 
-unsigned short g_ene_common_files_1010[] = { FILE_SC_FACE_BARON, 0 };
+unsigned short g_ene_common_waves_1010[] = { WAVE_SC_FACE_BARON, 0 };
 
-unsigned short g_ene_common_files_1011[] = { FILE_SC_FACE_COLON, 0 };
+unsigned short g_ene_common_waves_1011[] = { WAVE_SC_FACE_COLON, 0 };
 
-unsigned short g_ene_common_files_1012[] = { FILE_SC_FACE_DANSHIN, 0 };
+unsigned short g_ene_common_waves_1012[] = { WAVE_SC_FACE_DANSHIN, 0 };
 
-unsigned short g_ene_common_files_1013[] = { FILE_SC_FACE_POLON, 0 };
+unsigned short g_ene_common_waves_1013[] = { WAVE_SC_FACE_POLON, 0 };
 
-unsigned short g_ene_common_files_1014[] = { FILE_SC_FACE_IMPACT, 0 };
+unsigned short g_ene_common_waves_1014[] = { WAVE_SC_FACE_IMPACT, 0 };
 
-unsigned short g_ene_common_files_1015[] = { FILE_SC_FACE_KOREZOU, 0 };
+unsigned short g_ene_common_waves_1015[] = { WAVE_SC_FACE_KOREZOU, 0 };
 
-unsigned short g_ene_common_files_1016[] = { FILE_SC_FACE_KORYUTA, 0 };
+unsigned short g_ene_common_waves_1016[] = { WAVE_SC_FACE_KORYUTA, 0 };
 
-unsigned short g_ene_common_files_1017[] = { FILE_SC_FACE_MONOSHIRI, 0 };
+unsigned short g_ene_common_waves_1017[] = { WAVE_SC_FACE_MONOSHIRI, 0 };
 
-unsigned short g_ene_common_files_1018[] = { FILE_SC_FACE_OMITSU, 0 };
+unsigned short g_ene_common_waves_1018[] = { WAVE_SC_FACE_OMITSU, 0 };
 
-unsigned short g_ene_common_files_1019[] = { FILE_SC_FACE_RANKO, 0 };
+unsigned short g_ene_common_waves_1019[] = { WAVE_SC_FACE_RANKO, 0 };
 
-unsigned short g_ene_common_files_1021[] = { FILE_SHOP_GLASS, 0 };
+unsigned short g_ene_common_waves_1021[] = { WAVE_SHOP_GLASS, 0 };
 
-unsigned short g_ene_common_files_1022[] = { FILE_WAVE_181_2, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_1022[] = { WAVE_WAVE_181_2, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_1023[] = { FILE_WAVE_181_3, FILE_WAVE_TEX };
+unsigned short g_ene_common_waves_1023[] = { WAVE_WAVE_181_3, WAVE_WAVE_TEX };
 
-unsigned short g_ene_common_files_1026[] = { FILE_WATER_EF_73, FILE_WATER_EF_TEX };
+unsigned short g_ene_common_waves_1026[] = { WAVE_WATER_EF_73, WAVE_WATER_EF_TEX };
 
-unsigned short g_ene_common_files_1027[] = { FILE_METAL_KISERU, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_1027[] = { WAVE_METAL_KISERU, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_1028[] = { FILE_METAL_KOZUCHI, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_1028[] = { WAVE_METAL_KOZUCHI, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_1029[] = { FILE_METAL_KUNAI, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_1029[] = { WAVE_METAL_KUNAI, WAVE_METAL_TEX };
 
-unsigned short g_ene_common_files_1030[] = { FILE_METAL_KATANA, FILE_METAL_TEX };
+unsigned short g_ene_common_waves_1030[] = { WAVE_METAL_KATANA, WAVE_METAL_TEX };
 
 void *g_ene_common_models_1[] = {
     g_item_effect_dl_40,
@@ -1656,7 +1656,7 @@ void *g_ene_common_models_579[] = { g_carry_box_dl_180, NULL };
 
 void *g_ene_common_models_581[] = { g_iron_box_dl_180, NULL };
 
-void *g_ene_common_models_583[] = { g_file_510_anim, NULL };
+void *g_ene_common_models_583[] = { g_wave_510_anim, NULL };
 
 void *g_ene_common_models_589[] = {
     g_ooedo_tobira_anim_38,
@@ -3640,949 +3640,949 @@ ColEntry g_ene_common_cols_1023[] = {
     { NULL, NULL },
 };
 
-EneKind g_ene_common_kind_1 = { g_ene_common_files_1, g_ene_common_models_1, g_ene_common_tex_anims_1, NULL };
+EneKind g_ene_common_kind_1 = { g_ene_common_waves_1, g_ene_common_models_1, g_ene_common_tex_anims_1, NULL };
 
-EneKind g_ene_common_kind_2 = { g_ene_common_files_2, g_ene_common_models_2, NULL, NULL };
+EneKind g_ene_common_kind_2 = { g_ene_common_waves_2, g_ene_common_models_2, NULL, NULL };
 
-EneKind g_ene_common_kind_3 = { g_ene_common_files_3, g_ene_common_models_3, NULL, NULL };
+EneKind g_ene_common_kind_3 = { g_ene_common_waves_3, g_ene_common_models_3, NULL, NULL };
 
-EneKind g_ene_common_kind_4 = { g_ene_common_files_4, g_ene_common_models_4, NULL, NULL };
+EneKind g_ene_common_kind_4 = { g_ene_common_waves_4, g_ene_common_models_4, NULL, NULL };
 
-EneKind g_ene_common_kind_5 = { g_ene_common_files_5, g_ene_common_models_5, NULL, NULL };
+EneKind g_ene_common_kind_5 = { g_ene_common_waves_5, g_ene_common_models_5, NULL, NULL };
 
-EneKind g_ene_common_kind_6 = { g_ene_common_files_6, g_ene_common_models_6, NULL, NULL };
+EneKind g_ene_common_kind_6 = { g_ene_common_waves_6, g_ene_common_models_6, NULL, NULL };
 
-EneKind g_ene_common_kind_7 = { g_ene_common_files_7, g_ene_common_models_7, NULL, NULL };
+EneKind g_ene_common_kind_7 = { g_ene_common_waves_7, g_ene_common_models_7, NULL, NULL };
 
-EneKind g_ene_common_kind_8 = { g_ene_common_files_8, g_ene_common_models_8, NULL, NULL };
+EneKind g_ene_common_kind_8 = { g_ene_common_waves_8, g_ene_common_models_8, NULL, NULL };
 
-EneKind g_ene_common_kind_9 = { g_ene_common_files_9, g_ene_common_models_9, NULL, NULL };
+EneKind g_ene_common_kind_9 = { g_ene_common_waves_9, g_ene_common_models_9, NULL, NULL };
 
-EneKind g_ene_common_kind_10 = { g_ene_common_files_10, g_ene_common_models_10, NULL, NULL };
+EneKind g_ene_common_kind_10 = { g_ene_common_waves_10, g_ene_common_models_10, NULL, NULL };
 
-EneKind g_ene_common_kind_11 = { g_ene_common_files_11, g_ene_common_models_11, NULL, NULL };
+EneKind g_ene_common_kind_11 = { g_ene_common_waves_11, g_ene_common_models_11, NULL, NULL };
 
-EneKind g_ene_common_kind_12 = { g_ene_common_files_12, g_ene_common_models_12, NULL, NULL };
+EneKind g_ene_common_kind_12 = { g_ene_common_waves_12, g_ene_common_models_12, NULL, NULL };
 
-EneKind g_ene_common_kind_13 = { g_ene_common_files_13, g_ene_common_models_13, NULL, NULL };
+EneKind g_ene_common_kind_13 = { g_ene_common_waves_13, g_ene_common_models_13, NULL, NULL };
 
-EneKind g_ene_common_kind_14 = { g_ene_common_files_14, g_ene_common_models_14, NULL, NULL };
+EneKind g_ene_common_kind_14 = { g_ene_common_waves_14, g_ene_common_models_14, NULL, NULL };
 
-EneKind g_ene_common_kind_15 = { g_ene_common_files_15, g_ene_common_models_15, NULL, NULL };
+EneKind g_ene_common_kind_15 = { g_ene_common_waves_15, g_ene_common_models_15, NULL, NULL };
 
-EneKind g_ene_common_kind_16 = { g_ene_common_files_16, g_ene_common_models_16, NULL, NULL };
+EneKind g_ene_common_kind_16 = { g_ene_common_waves_16, g_ene_common_models_16, NULL, NULL };
 
-EneKind g_ene_common_kind_17 = { g_ene_common_files_17, g_ene_common_models_17, NULL, NULL };
+EneKind g_ene_common_kind_17 = { g_ene_common_waves_17, g_ene_common_models_17, NULL, NULL };
 
-EneKind g_ene_common_kind_18 = { g_ene_common_files_18, g_ene_common_models_18, NULL, NULL };
+EneKind g_ene_common_kind_18 = { g_ene_common_waves_18, g_ene_common_models_18, NULL, NULL };
 
-EneKind g_ene_common_kind_19 = { g_ene_common_files_19, g_ene_common_models_19, NULL, NULL };
+EneKind g_ene_common_kind_19 = { g_ene_common_waves_19, g_ene_common_models_19, NULL, NULL };
 
-EneKind g_ene_common_kind_20 = { g_ene_common_files_20, g_ene_common_models_20, NULL, NULL };
+EneKind g_ene_common_kind_20 = { g_ene_common_waves_20, g_ene_common_models_20, NULL, NULL };
 
-EneKind g_ene_common_kind_21 = { g_ene_common_files_21, g_ene_common_models_21, NULL, NULL };
+EneKind g_ene_common_kind_21 = { g_ene_common_waves_21, g_ene_common_models_21, NULL, NULL };
 
-EneKind g_ene_common_kind_22 = { g_ene_common_files_22, g_ene_common_models_22, NULL, NULL };
+EneKind g_ene_common_kind_22 = { g_ene_common_waves_22, g_ene_common_models_22, NULL, NULL };
 
-EneKind g_ene_common_kind_23 = { g_ene_common_files_23, g_ene_common_models_23, NULL, NULL };
+EneKind g_ene_common_kind_23 = { g_ene_common_waves_23, g_ene_common_models_23, NULL, NULL };
 
-EneKind g_ene_common_kind_24 = { g_ene_common_files_24, g_ene_common_models_24, NULL, NULL };
+EneKind g_ene_common_kind_24 = { g_ene_common_waves_24, g_ene_common_models_24, NULL, NULL };
 
-EneKind g_ene_common_kind_25 = { g_ene_common_files_25, g_ene_common_models_25, NULL, NULL };
+EneKind g_ene_common_kind_25 = { g_ene_common_waves_25, g_ene_common_models_25, NULL, NULL };
 
-EneKind g_ene_common_kind_26 = { g_ene_common_files_26, g_ene_common_models_26, NULL, NULL };
+EneKind g_ene_common_kind_26 = { g_ene_common_waves_26, g_ene_common_models_26, NULL, NULL };
 
-EneKind g_ene_common_kind_27 = { g_ene_common_files_27, g_ene_common_models_27, NULL, NULL };
+EneKind g_ene_common_kind_27 = { g_ene_common_waves_27, g_ene_common_models_27, NULL, NULL };
 
-EneKind g_ene_common_kind_28 = { g_ene_common_files_28, g_ene_common_models_28, NULL, NULL };
+EneKind g_ene_common_kind_28 = { g_ene_common_waves_28, g_ene_common_models_28, NULL, NULL };
 
-EneKind g_ene_common_kind_29 = { g_ene_common_files_29, g_ene_common_models_29, NULL, NULL };
+EneKind g_ene_common_kind_29 = { g_ene_common_waves_29, g_ene_common_models_29, NULL, NULL };
 
-EneKind g_ene_common_kind_30 = { g_ene_common_files_30, g_ene_common_models_30, NULL, NULL };
+EneKind g_ene_common_kind_30 = { g_ene_common_waves_30, g_ene_common_models_30, NULL, NULL };
 
-EneKind g_ene_common_kind_31 = { g_ene_common_files_31, g_ene_common_models_31, NULL, NULL };
+EneKind g_ene_common_kind_31 = { g_ene_common_waves_31, g_ene_common_models_31, NULL, NULL };
 
-EneKind g_ene_common_kind_32 = { g_ene_common_files_32, g_ene_common_models_32, NULL, NULL };
+EneKind g_ene_common_kind_32 = { g_ene_common_waves_32, g_ene_common_models_32, NULL, NULL };
 
-EneKind g_ene_common_kind_33 = { g_ene_common_files_33, g_ene_common_models_33, NULL, NULL };
+EneKind g_ene_common_kind_33 = { g_ene_common_waves_33, g_ene_common_models_33, NULL, NULL };
 
-EneKind g_ene_common_kind_34 = { g_ene_common_files_34, g_ene_common_models_34, NULL, NULL };
+EneKind g_ene_common_kind_34 = { g_ene_common_waves_34, g_ene_common_models_34, NULL, NULL };
 
-EneKind g_ene_common_kind_35 = { g_ene_common_files_35, g_ene_common_models_35, NULL, NULL };
+EneKind g_ene_common_kind_35 = { g_ene_common_waves_35, g_ene_common_models_35, NULL, NULL };
 
-EneKind g_ene_common_kind_36 = { g_ene_common_files_36, g_ene_common_models_36, NULL, NULL };
+EneKind g_ene_common_kind_36 = { g_ene_common_waves_36, g_ene_common_models_36, NULL, NULL };
 
-EneKind g_ene_common_kind_37 = { g_ene_common_files_37, g_ene_common_models_37, NULL, NULL };
+EneKind g_ene_common_kind_37 = { g_ene_common_waves_37, g_ene_common_models_37, NULL, NULL };
 
-EneKind g_ene_common_kind_38 = { g_ene_common_files_38, g_ene_common_models_38, NULL, NULL };
+EneKind g_ene_common_kind_38 = { g_ene_common_waves_38, g_ene_common_models_38, NULL, NULL };
 
-EneKind g_ene_common_kind_39 = { g_ene_common_files_39, g_ene_common_models_39, NULL, NULL };
+EneKind g_ene_common_kind_39 = { g_ene_common_waves_39, g_ene_common_models_39, NULL, NULL };
 
-EneKind g_ene_common_kind_40 = { g_ene_common_files_40, g_ene_common_models_40, NULL, NULL };
+EneKind g_ene_common_kind_40 = { g_ene_common_waves_40, g_ene_common_models_40, NULL, NULL };
 
-EneKind g_ene_common_kind_41 = { g_ene_common_files_41, g_ene_common_models_41, NULL, NULL };
+EneKind g_ene_common_kind_41 = { g_ene_common_waves_41, g_ene_common_models_41, NULL, NULL };
 
-EneKind g_ene_common_kind_42 = { g_ene_common_files_42, g_ene_common_models_42, NULL, NULL };
+EneKind g_ene_common_kind_42 = { g_ene_common_waves_42, g_ene_common_models_42, NULL, NULL };
 
-EneKind g_ene_common_kind_43 = { g_ene_common_files_43, g_ene_common_models_43, NULL, NULL };
+EneKind g_ene_common_kind_43 = { g_ene_common_waves_43, g_ene_common_models_43, NULL, NULL };
 
-EneKind g_ene_common_kind_44 = { g_ene_common_files_44, g_ene_common_models_44, NULL, NULL };
+EneKind g_ene_common_kind_44 = { g_ene_common_waves_44, g_ene_common_models_44, NULL, NULL };
 
-EneKind g_ene_common_kind_45 = { g_ene_common_files_45, g_ene_common_models_45, NULL, NULL };
+EneKind g_ene_common_kind_45 = { g_ene_common_waves_45, g_ene_common_models_45, NULL, NULL };
 
-EneKind g_ene_common_kind_46 = { g_ene_common_files_46, g_ene_common_models_46, NULL, NULL };
+EneKind g_ene_common_kind_46 = { g_ene_common_waves_46, g_ene_common_models_46, NULL, NULL };
 
-EneKind g_ene_common_kind_47 = { g_ene_common_files_47, g_ene_common_models_47, NULL, NULL };
+EneKind g_ene_common_kind_47 = { g_ene_common_waves_47, g_ene_common_models_47, NULL, NULL };
 
-EneKind g_ene_common_kind_121 = { g_ene_common_files_121, g_ene_common_models_121, NULL, NULL };
+EneKind g_ene_common_kind_121 = { g_ene_common_waves_121, g_ene_common_models_121, NULL, NULL };
 
 EneKind g_ene_common_kind_126 = {
-    g_ene_common_files_126, g_ene_common_models_126, g_ene_common_tex_anims_126, g_ene_common_cols_126,
+    g_ene_common_waves_126, g_ene_common_models_126, g_ene_common_tex_anims_126, g_ene_common_cols_126,
 };
 
-EneKind g_ene_common_kind_133 = { g_ene_common_files_133, g_ene_common_models_133, NULL, NULL };
+EneKind g_ene_common_kind_133 = { g_ene_common_waves_133, g_ene_common_models_133, NULL, NULL };
 
-EneKind g_ene_common_kind_134 = { g_ene_common_files_134, g_ene_common_models_134, NULL, NULL };
+EneKind g_ene_common_kind_134 = { g_ene_common_waves_134, g_ene_common_models_134, NULL, NULL };
 
-EneKind g_ene_common_kind_135 = { g_ene_common_files_135, g_ene_common_models_135, NULL, NULL };
+EneKind g_ene_common_kind_135 = { g_ene_common_waves_135, g_ene_common_models_135, NULL, NULL };
 
-EneKind g_ene_common_kind_139 = { g_ene_common_files_139, g_ene_common_models_139, NULL, g_ene_common_cols_139 };
+EneKind g_ene_common_kind_139 = { g_ene_common_waves_139, g_ene_common_models_139, NULL, g_ene_common_cols_139 };
 
-EneKind g_ene_common_kind_145 = { g_ene_common_files_145, g_ene_common_models_145, NULL, NULL };
+EneKind g_ene_common_kind_145 = { g_ene_common_waves_145, g_ene_common_models_145, NULL, NULL };
 
-EneKind g_ene_common_kind_202 = { g_ene_common_files_202, g_ene_common_models_202, NULL, g_ene_common_cols_202 };
+EneKind g_ene_common_kind_202 = { g_ene_common_waves_202, g_ene_common_models_202, NULL, g_ene_common_cols_202 };
 
-EneKind g_ene_common_kind_203 = { g_ene_common_files_203, g_ene_common_models_203, NULL, NULL };
+EneKind g_ene_common_kind_203 = { g_ene_common_waves_203, g_ene_common_models_203, NULL, NULL };
 
-EneKind g_ene_common_kind_204 = { g_ene_common_files_204, g_ene_common_models_204, NULL, NULL };
+EneKind g_ene_common_kind_204 = { g_ene_common_waves_204, g_ene_common_models_204, NULL, NULL };
 
-EneKind g_ene_common_kind_250 = { g_ene_common_files_250, g_ene_common_models_250, NULL, NULL };
+EneKind g_ene_common_kind_250 = { g_ene_common_waves_250, g_ene_common_models_250, NULL, NULL };
 
-EneKind g_ene_common_kind_251 = { g_ene_common_files_251, g_ene_common_models_251, NULL, NULL };
+EneKind g_ene_common_kind_251 = { g_ene_common_waves_251, g_ene_common_models_251, NULL, NULL };
 
-EneKind g_ene_common_kind_253 = { g_ene_common_files_253, g_ene_common_models_253, NULL, NULL };
+EneKind g_ene_common_kind_253 = { g_ene_common_waves_253, g_ene_common_models_253, NULL, NULL };
 
-EneKind g_ene_common_kind_255 = { g_ene_common_files_255, g_ene_common_models_255, NULL, NULL };
+EneKind g_ene_common_kind_255 = { g_ene_common_waves_255, g_ene_common_models_255, NULL, NULL };
 
-EneKind g_ene_common_kind_256 = { g_ene_common_files_256, g_ene_common_models_256, NULL, NULL };
+EneKind g_ene_common_kind_256 = { g_ene_common_waves_256, g_ene_common_models_256, NULL, NULL };
 
-EneKind g_ene_common_kind_258 = { g_ene_common_files_258, g_ene_common_models_258, NULL, NULL };
+EneKind g_ene_common_kind_258 = { g_ene_common_waves_258, g_ene_common_models_258, NULL, NULL };
 
-EneKind g_ene_common_kind_259 = { g_ene_common_files_259, g_ene_common_models_259, NULL, NULL };
+EneKind g_ene_common_kind_259 = { g_ene_common_waves_259, g_ene_common_models_259, NULL, NULL };
 
-EneKind g_ene_common_kind_260 = { g_ene_common_files_260, g_ene_common_models_260, NULL, NULL };
+EneKind g_ene_common_kind_260 = { g_ene_common_waves_260, g_ene_common_models_260, NULL, NULL };
 
-EneKind g_ene_common_kind_261 = { g_ene_common_files_261, g_ene_common_models_261, NULL, NULL };
+EneKind g_ene_common_kind_261 = { g_ene_common_waves_261, g_ene_common_models_261, NULL, NULL };
 
-EneKind g_ene_common_kind_262 = { g_ene_common_files_262, g_ene_common_models_262, NULL, NULL };
+EneKind g_ene_common_kind_262 = { g_ene_common_waves_262, g_ene_common_models_262, NULL, NULL };
 
-EneKind g_ene_common_kind_263 = { g_ene_common_files_263, g_ene_common_models_263, NULL, NULL };
+EneKind g_ene_common_kind_263 = { g_ene_common_waves_263, g_ene_common_models_263, NULL, NULL };
 
-EneKind g_ene_common_kind_268 = { g_ene_common_files_268, g_ene_common_models_268, NULL, NULL };
+EneKind g_ene_common_kind_268 = { g_ene_common_waves_268, g_ene_common_models_268, NULL, NULL };
 
-EneKind g_ene_common_kind_269 = { g_ene_common_files_269, g_ene_common_models_269, NULL, NULL };
+EneKind g_ene_common_kind_269 = { g_ene_common_waves_269, g_ene_common_models_269, NULL, NULL };
 
-EneKind g_ene_common_kind_270 = { g_ene_common_files_270, g_ene_common_models_270, NULL, NULL };
+EneKind g_ene_common_kind_270 = { g_ene_common_waves_270, g_ene_common_models_270, NULL, NULL };
 
-EneKind g_ene_common_kind_300 = { g_ene_common_files_300, g_ene_common_models_300, g_ene_common_tex_anims_300, NULL };
+EneKind g_ene_common_kind_300 = { g_ene_common_waves_300, g_ene_common_models_300, g_ene_common_tex_anims_300, NULL };
 
-EneKind g_ene_common_kind_301 = { g_ene_common_files_301, g_ene_common_models_301, g_ene_common_tex_anims_301, NULL };
+EneKind g_ene_common_kind_301 = { g_ene_common_waves_301, g_ene_common_models_301, g_ene_common_tex_anims_301, NULL };
 
-EneKind g_ene_common_kind_302 = { g_ene_common_files_302, g_ene_common_models_302, NULL, NULL };
+EneKind g_ene_common_kind_302 = { g_ene_common_waves_302, g_ene_common_models_302, NULL, NULL };
 
-EneKind g_ene_common_kind_303 = { g_ene_common_files_303, g_ene_common_models_303, g_ene_common_tex_anims_303, NULL };
+EneKind g_ene_common_kind_303 = { g_ene_common_waves_303, g_ene_common_models_303, g_ene_common_tex_anims_303, NULL };
 
-EneKind g_ene_common_kind_304 = { g_ene_common_files_304, g_ene_common_models_304, g_ene_common_tex_anims_304, NULL };
+EneKind g_ene_common_kind_304 = { g_ene_common_waves_304, g_ene_common_models_304, g_ene_common_tex_anims_304, NULL };
 
-EneKind g_ene_common_kind_305 = { g_ene_common_files_305, g_ene_common_models_305, NULL, NULL };
+EneKind g_ene_common_kind_305 = { g_ene_common_waves_305, g_ene_common_models_305, NULL, NULL };
 
-EneKind g_ene_common_kind_306 = { g_ene_common_files_306, g_ene_common_models_306, NULL, NULL };
+EneKind g_ene_common_kind_306 = { g_ene_common_waves_306, g_ene_common_models_306, NULL, NULL };
 
-EneKind g_ene_common_kind_307 = { g_ene_common_files_307, g_ene_common_models_307, NULL, NULL };
+EneKind g_ene_common_kind_307 = { g_ene_common_waves_307, g_ene_common_models_307, NULL, NULL };
 
-EneKind g_ene_common_kind_308 = { g_ene_common_files_308, g_ene_common_models_308, NULL, NULL };
+EneKind g_ene_common_kind_308 = { g_ene_common_waves_308, g_ene_common_models_308, NULL, NULL };
 
-EneKind g_ene_common_kind_309 = { g_ene_common_files_309, g_ene_common_models_309, NULL, NULL };
+EneKind g_ene_common_kind_309 = { g_ene_common_waves_309, g_ene_common_models_309, NULL, NULL };
 
-EneKind g_ene_common_kind_310 = { g_ene_common_files_310, g_ene_common_models_310, NULL, NULL };
+EneKind g_ene_common_kind_310 = { g_ene_common_waves_310, g_ene_common_models_310, NULL, NULL };
 
-EneKind g_ene_common_kind_311 = { g_ene_common_files_311, g_ene_common_models_311, NULL, NULL };
+EneKind g_ene_common_kind_311 = { g_ene_common_waves_311, g_ene_common_models_311, NULL, NULL };
 
-EneKind g_ene_common_kind_312 = { g_ene_common_files_312, g_ene_common_models_312, NULL, NULL };
+EneKind g_ene_common_kind_312 = { g_ene_common_waves_312, g_ene_common_models_312, NULL, NULL };
 
-EneKind g_ene_common_kind_313 = { g_ene_common_files_313, g_ene_common_models_313, NULL, NULL };
+EneKind g_ene_common_kind_313 = { g_ene_common_waves_313, g_ene_common_models_313, NULL, NULL };
 
-EneKind g_ene_common_kind_314 = { g_ene_common_files_314, g_ene_common_models_314, NULL, NULL };
+EneKind g_ene_common_kind_314 = { g_ene_common_waves_314, g_ene_common_models_314, NULL, NULL };
 
-EneKind g_ene_common_kind_316 = { g_ene_common_files_316, g_ene_common_models_316, NULL, NULL };
+EneKind g_ene_common_kind_316 = { g_ene_common_waves_316, g_ene_common_models_316, NULL, NULL };
 
-EneKind g_ene_common_kind_317 = { g_ene_common_files_317, g_ene_common_models_317, NULL, NULL };
+EneKind g_ene_common_kind_317 = { g_ene_common_waves_317, g_ene_common_models_317, NULL, NULL };
 
-EneKind g_ene_common_kind_318 = { g_ene_common_files_318, g_ene_common_models_318, NULL, NULL };
+EneKind g_ene_common_kind_318 = { g_ene_common_waves_318, g_ene_common_models_318, NULL, NULL };
 
-EneKind g_ene_common_kind_319 = { g_ene_common_files_319, g_ene_common_models_319, NULL, NULL };
+EneKind g_ene_common_kind_319 = { g_ene_common_waves_319, g_ene_common_models_319, NULL, NULL };
 
-EneKind g_ene_common_kind_320 = { g_ene_common_files_320, g_ene_common_models_320, NULL, NULL };
+EneKind g_ene_common_kind_320 = { g_ene_common_waves_320, g_ene_common_models_320, NULL, NULL };
 
-EneKind g_ene_common_kind_321 = { g_ene_common_files_321, g_ene_common_models_321, NULL, NULL };
+EneKind g_ene_common_kind_321 = { g_ene_common_waves_321, g_ene_common_models_321, NULL, NULL };
 
-EneKind g_ene_common_kind_322 = { g_ene_common_files_322, g_ene_common_models_322, NULL, NULL };
+EneKind g_ene_common_kind_322 = { g_ene_common_waves_322, g_ene_common_models_322, NULL, NULL };
 
-EneKind g_ene_common_kind_323 = { g_ene_common_files_323, g_ene_common_models_323, NULL, NULL };
+EneKind g_ene_common_kind_323 = { g_ene_common_waves_323, g_ene_common_models_323, NULL, NULL };
 
-EneKind g_ene_common_kind_324 = { g_ene_common_files_324, g_ene_common_models_324, NULL, NULL };
+EneKind g_ene_common_kind_324 = { g_ene_common_waves_324, g_ene_common_models_324, NULL, NULL };
 
-EneKind g_ene_common_kind_325 = { g_ene_common_files_325, g_ene_common_models_325, NULL, NULL };
+EneKind g_ene_common_kind_325 = { g_ene_common_waves_325, g_ene_common_models_325, NULL, NULL };
 
-EneKind g_ene_common_kind_327 = { g_ene_common_files_327, g_ene_common_models_327, NULL, NULL };
+EneKind g_ene_common_kind_327 = { g_ene_common_waves_327, g_ene_common_models_327, NULL, NULL };
 
-EneKind g_ene_common_kind_328 = { g_ene_common_files_328, g_ene_common_models_328, NULL, NULL };
+EneKind g_ene_common_kind_328 = { g_ene_common_waves_328, g_ene_common_models_328, NULL, NULL };
 
-EneKind g_ene_common_kind_400 = { g_ene_common_files_400, g_ene_common_models_400, NULL, NULL };
+EneKind g_ene_common_kind_400 = { g_ene_common_waves_400, g_ene_common_models_400, NULL, NULL };
 
-EneKind g_ene_common_kind_401 = { g_ene_common_files_401, g_ene_common_models_401, NULL, NULL };
+EneKind g_ene_common_kind_401 = { g_ene_common_waves_401, g_ene_common_models_401, NULL, NULL };
 
-EneKind g_ene_common_kind_402 = { g_ene_common_files_402, g_ene_common_models_402, NULL, g_ene_common_cols_402 };
+EneKind g_ene_common_kind_402 = { g_ene_common_waves_402, g_ene_common_models_402, NULL, g_ene_common_cols_402 };
 
-EneKind g_ene_common_kind_403 = { g_ene_common_files_403, g_ene_common_models_403, NULL, NULL };
+EneKind g_ene_common_kind_403 = { g_ene_common_waves_403, g_ene_common_models_403, NULL, NULL };
 
-EneKind g_ene_common_kind_404 = { g_ene_common_files_404, g_ene_common_models_404, NULL, g_ene_common_cols_404 };
+EneKind g_ene_common_kind_404 = { g_ene_common_waves_404, g_ene_common_models_404, NULL, g_ene_common_cols_404 };
 
-EneKind g_ene_common_kind_405 = { g_ene_common_files_405, g_ene_common_models_405, NULL, g_ene_common_cols_405 };
+EneKind g_ene_common_kind_405 = { g_ene_common_waves_405, g_ene_common_models_405, NULL, g_ene_common_cols_405 };
 
-EneKind g_ene_common_kind_406 = { g_ene_common_files_406, g_ene_common_models_406, NULL, g_ene_common_cols_406 };
+EneKind g_ene_common_kind_406 = { g_ene_common_waves_406, g_ene_common_models_406, NULL, g_ene_common_cols_406 };
 
-EneKind g_ene_common_kind_407 = { g_ene_common_files_407, g_ene_common_models_407, NULL, g_ene_common_cols_407 };
+EneKind g_ene_common_kind_407 = { g_ene_common_waves_407, g_ene_common_models_407, NULL, g_ene_common_cols_407 };
 
-EneKind g_ene_common_kind_408 = { g_ene_common_files_408, g_ene_common_models_408, NULL, NULL };
+EneKind g_ene_common_kind_408 = { g_ene_common_waves_408, g_ene_common_models_408, NULL, NULL };
 
-EneKind g_ene_common_kind_409 = { g_ene_common_files_409, g_ene_common_models_409, NULL, g_ene_common_cols_409 };
+EneKind g_ene_common_kind_409 = { g_ene_common_waves_409, g_ene_common_models_409, NULL, g_ene_common_cols_409 };
 
-EneKind g_ene_common_kind_411 = { g_ene_common_files_411, g_ene_common_models_411, NULL, NULL };
+EneKind g_ene_common_kind_411 = { g_ene_common_waves_411, g_ene_common_models_411, NULL, NULL };
 
-EneKind g_ene_common_kind_413 = { g_ene_common_files_413, g_ene_common_models_413, NULL, NULL };
+EneKind g_ene_common_kind_413 = { g_ene_common_waves_413, g_ene_common_models_413, NULL, NULL };
 
-EneKind g_ene_common_kind_414 = { g_ene_common_files_414, g_ene_common_models_414, NULL, g_ene_common_cols_414 };
+EneKind g_ene_common_kind_414 = { g_ene_common_waves_414, g_ene_common_models_414, NULL, g_ene_common_cols_414 };
 
-EneKind g_ene_common_kind_416 = { g_ene_common_files_416, g_ene_common_models_416, NULL, g_ene_common_cols_416 };
+EneKind g_ene_common_kind_416 = { g_ene_common_waves_416, g_ene_common_models_416, NULL, g_ene_common_cols_416 };
 
-EneKind g_ene_common_kind_417 = { g_ene_common_files_417, g_ene_common_models_417, NULL, g_ene_common_cols_417 };
+EneKind g_ene_common_kind_417 = { g_ene_common_waves_417, g_ene_common_models_417, NULL, g_ene_common_cols_417 };
 
-EneKind g_ene_common_kind_418 = { g_ene_common_files_418, g_ene_common_models_418, NULL, g_ene_common_cols_418 };
+EneKind g_ene_common_kind_418 = { g_ene_common_waves_418, g_ene_common_models_418, NULL, g_ene_common_cols_418 };
 
-EneKind g_ene_common_kind_419 = { g_ene_common_files_419, g_ene_common_models_419, NULL, g_ene_common_cols_419 };
+EneKind g_ene_common_kind_419 = { g_ene_common_waves_419, g_ene_common_models_419, NULL, g_ene_common_cols_419 };
 
-EneKind g_ene_common_kind_420 = { g_ene_common_files_420, g_ene_common_models_420, NULL, g_ene_common_cols_420 };
+EneKind g_ene_common_kind_420 = { g_ene_common_waves_420, g_ene_common_models_420, NULL, g_ene_common_cols_420 };
 
-EneKind g_ene_common_kind_422 = { g_ene_common_files_422, g_ene_common_models_422, NULL, NULL };
+EneKind g_ene_common_kind_422 = { g_ene_common_waves_422, g_ene_common_models_422, NULL, NULL };
 
-EneKind g_ene_common_kind_425 = { g_ene_common_files_425, g_ene_common_models_425, NULL, NULL };
+EneKind g_ene_common_kind_425 = { g_ene_common_waves_425, g_ene_common_models_425, NULL, NULL };
 
-EneKind g_ene_common_kind_426 = { g_ene_common_files_426, g_ene_common_models_426, NULL, NULL };
+EneKind g_ene_common_kind_426 = { g_ene_common_waves_426, g_ene_common_models_426, NULL, NULL };
 
-EneKind g_ene_common_kind_427 = { g_ene_common_files_427, g_ene_common_models_427, NULL, NULL };
+EneKind g_ene_common_kind_427 = { g_ene_common_waves_427, g_ene_common_models_427, NULL, NULL };
 
-EneKind g_ene_common_kind_428 = { g_ene_common_files_428, g_ene_common_models_428, NULL, NULL };
+EneKind g_ene_common_kind_428 = { g_ene_common_waves_428, g_ene_common_models_428, NULL, NULL };
 
-EneKind g_ene_common_kind_429 = { g_ene_common_files_429, g_ene_common_models_429, NULL, NULL };
+EneKind g_ene_common_kind_429 = { g_ene_common_waves_429, g_ene_common_models_429, NULL, NULL };
 
-EneKind g_ene_common_kind_430 = { g_ene_common_files_430, g_ene_common_models_430, NULL, NULL };
+EneKind g_ene_common_kind_430 = { g_ene_common_waves_430, g_ene_common_models_430, NULL, NULL };
 
-EneKind g_ene_common_kind_431 = { g_ene_common_files_431, g_ene_common_models_431, NULL, NULL };
+EneKind g_ene_common_kind_431 = { g_ene_common_waves_431, g_ene_common_models_431, NULL, NULL };
 
-EneKind g_ene_common_kind_432 = { g_ene_common_files_432, g_ene_common_models_432, NULL, g_ene_common_cols_432 };
+EneKind g_ene_common_kind_432 = { g_ene_common_waves_432, g_ene_common_models_432, NULL, g_ene_common_cols_432 };
 
-EneKind g_ene_common_kind_433 = { g_ene_common_files_433, g_ene_common_models_433, NULL, NULL };
+EneKind g_ene_common_kind_433 = { g_ene_common_waves_433, g_ene_common_models_433, NULL, NULL };
 
-EneKind g_ene_common_kind_434 = { g_ene_common_files_434, g_ene_common_models_434, NULL, g_ene_common_cols_434 };
+EneKind g_ene_common_kind_434 = { g_ene_common_waves_434, g_ene_common_models_434, NULL, g_ene_common_cols_434 };
 
-EneKind g_ene_common_kind_441 = { g_ene_common_files_441, g_ene_common_models_441, NULL, g_ene_common_cols_441 };
+EneKind g_ene_common_kind_441 = { g_ene_common_waves_441, g_ene_common_models_441, NULL, g_ene_common_cols_441 };
 
-EneKind g_ene_common_kind_442 = { g_ene_common_files_442, g_ene_common_models_442, NULL, g_ene_common_cols_442 };
+EneKind g_ene_common_kind_442 = { g_ene_common_waves_442, g_ene_common_models_442, NULL, g_ene_common_cols_442 };
 
-EneKind g_ene_common_kind_443 = { g_ene_common_files_443, g_ene_common_models_443, NULL, g_ene_common_cols_443 };
+EneKind g_ene_common_kind_443 = { g_ene_common_waves_443, g_ene_common_models_443, NULL, g_ene_common_cols_443 };
 
-EneKind g_ene_common_kind_444 = { g_ene_common_files_444, g_ene_common_models_444, NULL, NULL };
+EneKind g_ene_common_kind_444 = { g_ene_common_waves_444, g_ene_common_models_444, NULL, NULL };
 
-EneKind g_ene_common_kind_446 = { g_ene_common_files_446, g_ene_common_models_446, NULL, NULL };
+EneKind g_ene_common_kind_446 = { g_ene_common_waves_446, g_ene_common_models_446, NULL, NULL };
 
-EneKind g_ene_common_kind_448 = { g_ene_common_files_448, g_ene_common_models_448, NULL, NULL };
+EneKind g_ene_common_kind_448 = { g_ene_common_waves_448, g_ene_common_models_448, NULL, NULL };
 
-EneKind g_ene_common_kind_449 = { g_ene_common_files_449, g_ene_common_models_449, NULL, g_ene_common_cols_449 };
+EneKind g_ene_common_kind_449 = { g_ene_common_waves_449, g_ene_common_models_449, NULL, g_ene_common_cols_449 };
 
-EneKind g_ene_common_kind_451 = { g_ene_common_files_451, g_ene_common_models_451, NULL, NULL };
+EneKind g_ene_common_kind_451 = { g_ene_common_waves_451, g_ene_common_models_451, NULL, NULL };
 
-EneKind g_ene_common_kind_500 = { g_ene_common_files_500, g_ene_common_models_500, NULL, g_ene_common_cols_500 };
+EneKind g_ene_common_kind_500 = { g_ene_common_waves_500, g_ene_common_models_500, NULL, g_ene_common_cols_500 };
 
-EneKind g_ene_common_kind_503 = { g_ene_common_files_503, g_ene_common_models_503, NULL, g_ene_common_cols_503 };
+EneKind g_ene_common_kind_503 = { g_ene_common_waves_503, g_ene_common_models_503, NULL, g_ene_common_cols_503 };
 
-EneKind g_ene_common_kind_504 = { g_ene_common_files_504, g_ene_common_models_504, NULL, g_ene_common_cols_504 };
+EneKind g_ene_common_kind_504 = { g_ene_common_waves_504, g_ene_common_models_504, NULL, g_ene_common_cols_504 };
 
-EneKind g_ene_common_kind_505 = { g_ene_common_files_505, g_ene_common_models_505, NULL, g_ene_common_cols_505 };
+EneKind g_ene_common_kind_505 = { g_ene_common_waves_505, g_ene_common_models_505, NULL, g_ene_common_cols_505 };
 
-EneKind g_ene_common_kind_507 = { g_ene_common_files_507, g_ene_common_models_507, NULL, g_ene_common_cols_507 };
+EneKind g_ene_common_kind_507 = { g_ene_common_waves_507, g_ene_common_models_507, NULL, g_ene_common_cols_507 };
 
-EneKind g_ene_common_kind_508 = { g_ene_common_files_508, g_ene_common_models_508, NULL, g_ene_common_cols_508 };
+EneKind g_ene_common_kind_508 = { g_ene_common_waves_508, g_ene_common_models_508, NULL, g_ene_common_cols_508 };
 
-EneKind g_ene_common_kind_509 = { g_ene_common_files_509, g_ene_common_models_509, NULL, g_ene_common_cols_509 };
+EneKind g_ene_common_kind_509 = { g_ene_common_waves_509, g_ene_common_models_509, NULL, g_ene_common_cols_509 };
 
-EneKind g_ene_common_kind_550 = { g_ene_common_files_550, g_ene_common_models_550, NULL, g_ene_common_cols_550 };
+EneKind g_ene_common_kind_550 = { g_ene_common_waves_550, g_ene_common_models_550, NULL, g_ene_common_cols_550 };
 
-EneKind g_ene_common_kind_570 = { g_ene_common_files_570, g_ene_common_models_570, NULL, g_ene_common_cols_570 };
+EneKind g_ene_common_kind_570 = { g_ene_common_waves_570, g_ene_common_models_570, NULL, g_ene_common_cols_570 };
 
-EneKind g_ene_common_kind_572 = { g_ene_common_files_572, g_ene_common_models_572, NULL, g_ene_common_cols_572 };
+EneKind g_ene_common_kind_572 = { g_ene_common_waves_572, g_ene_common_models_572, NULL, g_ene_common_cols_572 };
 
-EneKind g_ene_common_kind_575 = { g_ene_common_files_575, g_ene_common_models_575, NULL, g_ene_common_cols_575 };
+EneKind g_ene_common_kind_575 = { g_ene_common_waves_575, g_ene_common_models_575, NULL, g_ene_common_cols_575 };
 
-EneKind g_ene_common_kind_576 = { g_ene_common_files_576, g_ene_common_models_576, NULL, g_ene_common_cols_576 };
+EneKind g_ene_common_kind_576 = { g_ene_common_waves_576, g_ene_common_models_576, NULL, g_ene_common_cols_576 };
 
-EneKind g_ene_common_kind_578 = { g_ene_common_files_578, g_ene_common_models_578, NULL, g_ene_common_cols_578 };
+EneKind g_ene_common_kind_578 = { g_ene_common_waves_578, g_ene_common_models_578, NULL, g_ene_common_cols_578 };
 
-EneKind g_ene_common_kind_579 = { g_ene_common_files_579, g_ene_common_models_579, NULL, g_ene_common_cols_579 };
+EneKind g_ene_common_kind_579 = { g_ene_common_waves_579, g_ene_common_models_579, NULL, g_ene_common_cols_579 };
 
-EneKind g_ene_common_kind_581 = { g_ene_common_files_581, g_ene_common_models_581, NULL, g_ene_common_cols_581 };
+EneKind g_ene_common_kind_581 = { g_ene_common_waves_581, g_ene_common_models_581, NULL, g_ene_common_cols_581 };
 
-EneKind g_ene_common_kind_583 = { g_ene_common_files_583, g_ene_common_models_583, NULL, NULL };
+EneKind g_ene_common_kind_583 = { g_ene_common_waves_583, g_ene_common_models_583, NULL, NULL };
 
-EneKind g_ene_common_kind_589 = { g_ene_common_files_589, g_ene_common_models_589, NULL, g_ene_common_cols_589 };
+EneKind g_ene_common_kind_589 = { g_ene_common_waves_589, g_ene_common_models_589, NULL, g_ene_common_cols_589 };
 
-EneKind g_ene_common_kind_590 = { g_ene_common_files_590, g_ene_common_models_590, NULL, NULL };
+EneKind g_ene_common_kind_590 = { g_ene_common_waves_590, g_ene_common_models_590, NULL, NULL };
 
-EneKind g_ene_common_kind_591 = { g_ene_common_files_591, g_ene_common_models_591, NULL, g_ene_common_cols_591 };
+EneKind g_ene_common_kind_591 = { g_ene_common_waves_591, g_ene_common_models_591, NULL, g_ene_common_cols_591 };
 
-EneKind g_ene_common_kind_592 = { g_ene_common_files_592, g_ene_common_models_592, NULL, g_ene_common_cols_592 };
+EneKind g_ene_common_kind_592 = { g_ene_common_waves_592, g_ene_common_models_592, NULL, g_ene_common_cols_592 };
 
-EneKind g_ene_common_kind_598 = { g_ene_common_files_598, g_ene_common_models_598, NULL, g_ene_common_cols_598 };
+EneKind g_ene_common_kind_598 = { g_ene_common_waves_598, g_ene_common_models_598, NULL, g_ene_common_cols_598 };
 
-EneKind g_ene_common_kind_600 = { g_ene_common_files_600, g_ene_common_models_600, NULL, g_ene_common_cols_600 };
+EneKind g_ene_common_kind_600 = { g_ene_common_waves_600, g_ene_common_models_600, NULL, g_ene_common_cols_600 };
 
-EneKind g_ene_common_kind_601 = { g_ene_common_files_601, g_ene_common_models_601, NULL, g_ene_common_cols_601 };
+EneKind g_ene_common_kind_601 = { g_ene_common_waves_601, g_ene_common_models_601, NULL, g_ene_common_cols_601 };
 
-EneKind g_ene_common_kind_602 = { g_ene_common_files_602, g_ene_common_models_602, NULL, g_ene_common_cols_602 };
+EneKind g_ene_common_kind_602 = { g_ene_common_waves_602, g_ene_common_models_602, NULL, g_ene_common_cols_602 };
 
-EneKind g_ene_common_kind_603 = { g_ene_common_files_603, g_ene_common_models_603, NULL, g_ene_common_cols_603 };
+EneKind g_ene_common_kind_603 = { g_ene_common_waves_603, g_ene_common_models_603, NULL, g_ene_common_cols_603 };
 
-EneKind g_ene_common_kind_604 = { g_ene_common_files_604, g_ene_common_models_604, NULL, g_ene_common_cols_604 };
+EneKind g_ene_common_kind_604 = { g_ene_common_waves_604, g_ene_common_models_604, NULL, g_ene_common_cols_604 };
 
-EneKind g_ene_common_kind_605 = { g_ene_common_files_605, g_ene_common_models_605, NULL, g_ene_common_cols_605 };
+EneKind g_ene_common_kind_605 = { g_ene_common_waves_605, g_ene_common_models_605, NULL, g_ene_common_cols_605 };
 
-EneKind g_ene_common_kind_606 = { g_ene_common_files_606, g_ene_common_models_606, NULL, g_ene_common_cols_606 };
+EneKind g_ene_common_kind_606 = { g_ene_common_waves_606, g_ene_common_models_606, NULL, g_ene_common_cols_606 };
 
-EneKind g_ene_common_kind_607 = { g_ene_common_files_607, g_ene_common_models_607, NULL, g_ene_common_cols_607 };
+EneKind g_ene_common_kind_607 = { g_ene_common_waves_607, g_ene_common_models_607, NULL, g_ene_common_cols_607 };
 
-EneKind g_ene_common_kind_608 = { g_ene_common_files_608, g_ene_common_models_608, NULL, g_ene_common_cols_608 };
+EneKind g_ene_common_kind_608 = { g_ene_common_waves_608, g_ene_common_models_608, NULL, g_ene_common_cols_608 };
 
-EneKind g_ene_common_kind_609 = { g_ene_common_files_609, g_ene_common_models_609, NULL, g_ene_common_cols_609 };
+EneKind g_ene_common_kind_609 = { g_ene_common_waves_609, g_ene_common_models_609, NULL, g_ene_common_cols_609 };
 
-EneKind g_ene_common_kind_610 = { g_ene_common_files_610, g_ene_common_models_610, NULL, g_ene_common_cols_610 };
+EneKind g_ene_common_kind_610 = { g_ene_common_waves_610, g_ene_common_models_610, NULL, g_ene_common_cols_610 };
 
-EneKind g_ene_common_kind_611 = { g_ene_common_files_611, g_ene_common_models_611, NULL, g_ene_common_cols_611 };
+EneKind g_ene_common_kind_611 = { g_ene_common_waves_611, g_ene_common_models_611, NULL, g_ene_common_cols_611 };
 
-EneKind g_ene_common_kind_612 = { g_ene_common_files_612, g_ene_common_models_612, NULL, g_ene_common_cols_612 };
+EneKind g_ene_common_kind_612 = { g_ene_common_waves_612, g_ene_common_models_612, NULL, g_ene_common_cols_612 };
 
-EneKind g_ene_common_kind_613 = { g_ene_common_files_613, g_ene_common_models_613, NULL, g_ene_common_cols_613 };
+EneKind g_ene_common_kind_613 = { g_ene_common_waves_613, g_ene_common_models_613, NULL, g_ene_common_cols_613 };
 
-EneKind g_ene_common_kind_615 = { g_ene_common_files_615, g_ene_common_models_615, NULL, g_ene_common_cols_615 };
+EneKind g_ene_common_kind_615 = { g_ene_common_waves_615, g_ene_common_models_615, NULL, g_ene_common_cols_615 };
 
-EneKind g_ene_common_kind_616 = { g_ene_common_files_616, g_ene_common_models_616, NULL, g_ene_common_cols_616 };
+EneKind g_ene_common_kind_616 = { g_ene_common_waves_616, g_ene_common_models_616, NULL, g_ene_common_cols_616 };
 
-EneKind g_ene_common_kind_617 = { g_ene_common_files_617, g_ene_common_models_617, NULL, g_ene_common_cols_617 };
+EneKind g_ene_common_kind_617 = { g_ene_common_waves_617, g_ene_common_models_617, NULL, g_ene_common_cols_617 };
 
-EneKind g_ene_common_kind_618 = { g_ene_common_files_618, g_ene_common_models_618, NULL, g_ene_common_cols_618 };
+EneKind g_ene_common_kind_618 = { g_ene_common_waves_618, g_ene_common_models_618, NULL, g_ene_common_cols_618 };
 
-EneKind g_ene_common_kind_619 = { g_ene_common_files_619, g_ene_common_models_619, NULL, NULL };
+EneKind g_ene_common_kind_619 = { g_ene_common_waves_619, g_ene_common_models_619, NULL, NULL };
 
-EneKind g_ene_common_kind_620 = { g_ene_common_files_620, g_ene_common_models_620, NULL, g_ene_common_cols_620 };
+EneKind g_ene_common_kind_620 = { g_ene_common_waves_620, g_ene_common_models_620, NULL, g_ene_common_cols_620 };
 
-EneKind g_ene_common_kind_621 = { g_ene_common_files_621, g_ene_common_models_621, NULL, g_ene_common_cols_621 };
+EneKind g_ene_common_kind_621 = { g_ene_common_waves_621, g_ene_common_models_621, NULL, g_ene_common_cols_621 };
 
-EneKind g_ene_common_kind_622 = { g_ene_common_files_622, g_ene_common_models_622, NULL, g_ene_common_cols_622 };
+EneKind g_ene_common_kind_622 = { g_ene_common_waves_622, g_ene_common_models_622, NULL, g_ene_common_cols_622 };
 
-EneKind g_ene_common_kind_623 = { g_ene_common_files_623, g_ene_common_models_623, NULL, g_ene_common_cols_623 };
+EneKind g_ene_common_kind_623 = { g_ene_common_waves_623, g_ene_common_models_623, NULL, g_ene_common_cols_623 };
 
-EneKind g_ene_common_kind_624 = { g_ene_common_files_624, g_ene_common_models_624, NULL, g_ene_common_cols_624 };
+EneKind g_ene_common_kind_624 = { g_ene_common_waves_624, g_ene_common_models_624, NULL, g_ene_common_cols_624 };
 
-EneKind g_ene_common_kind_625 = { g_ene_common_files_625, g_ene_common_models_625, NULL, g_ene_common_cols_625 };
+EneKind g_ene_common_kind_625 = { g_ene_common_waves_625, g_ene_common_models_625, NULL, g_ene_common_cols_625 };
 
-EneKind g_ene_common_kind_626 = { g_ene_common_files_626, g_ene_common_models_626, NULL, g_ene_common_cols_626 };
+EneKind g_ene_common_kind_626 = { g_ene_common_waves_626, g_ene_common_models_626, NULL, g_ene_common_cols_626 };
 
-EneKind g_ene_common_kind_627 = { g_ene_common_files_627, g_ene_common_models_627, NULL, g_ene_common_cols_627 };
+EneKind g_ene_common_kind_627 = { g_ene_common_waves_627, g_ene_common_models_627, NULL, g_ene_common_cols_627 };
 
-EneKind g_ene_common_kind_628 = { g_ene_common_files_628, g_ene_common_models_628, NULL, g_ene_common_cols_628 };
+EneKind g_ene_common_kind_628 = { g_ene_common_waves_628, g_ene_common_models_628, NULL, g_ene_common_cols_628 };
 
-EneKind g_ene_common_kind_629 = { g_ene_common_files_629, g_ene_common_models_629, NULL, g_ene_common_cols_629 };
+EneKind g_ene_common_kind_629 = { g_ene_common_waves_629, g_ene_common_models_629, NULL, g_ene_common_cols_629 };
 
-EneKind g_ene_common_kind_630 = { g_ene_common_files_630, g_ene_common_models_630, NULL, g_ene_common_cols_630 };
+EneKind g_ene_common_kind_630 = { g_ene_common_waves_630, g_ene_common_models_630, NULL, g_ene_common_cols_630 };
 
-EneKind g_ene_common_kind_631 = { g_ene_common_files_631, g_ene_common_models_631, NULL, g_ene_common_cols_631 };
+EneKind g_ene_common_kind_631 = { g_ene_common_waves_631, g_ene_common_models_631, NULL, g_ene_common_cols_631 };
 
-EneKind g_ene_common_kind_632 = { g_ene_common_files_632, g_ene_common_models_632, NULL, NULL };
+EneKind g_ene_common_kind_632 = { g_ene_common_waves_632, g_ene_common_models_632, NULL, NULL };
 
-EneKind g_ene_common_kind_633 = { g_ene_common_files_633, g_ene_common_models_633, NULL, g_ene_common_cols_633 };
+EneKind g_ene_common_kind_633 = { g_ene_common_waves_633, g_ene_common_models_633, NULL, g_ene_common_cols_633 };
 
-EneKind g_ene_common_kind_635 = { g_ene_common_files_635, g_ene_common_models_635, NULL, g_ene_common_cols_635 };
+EneKind g_ene_common_kind_635 = { g_ene_common_waves_635, g_ene_common_models_635, NULL, g_ene_common_cols_635 };
 
-EneKind g_ene_common_kind_636 = { g_ene_common_files_636, g_ene_common_models_636, NULL, g_ene_common_cols_636 };
+EneKind g_ene_common_kind_636 = { g_ene_common_waves_636, g_ene_common_models_636, NULL, g_ene_common_cols_636 };
 
-EneKind g_ene_common_kind_637 = { g_ene_common_files_637, g_ene_common_models_637, NULL, g_ene_common_cols_637 };
+EneKind g_ene_common_kind_637 = { g_ene_common_waves_637, g_ene_common_models_637, NULL, g_ene_common_cols_637 };
 
-EneKind g_ene_common_kind_639 = { g_ene_common_files_639, g_ene_common_models_639, NULL, g_ene_common_cols_639 };
+EneKind g_ene_common_kind_639 = { g_ene_common_waves_639, g_ene_common_models_639, NULL, g_ene_common_cols_639 };
 
-EneKind g_ene_common_kind_640 = { g_ene_common_files_640, g_ene_common_models_640, NULL, g_ene_common_cols_640 };
+EneKind g_ene_common_kind_640 = { g_ene_common_waves_640, g_ene_common_models_640, NULL, g_ene_common_cols_640 };
 
-EneKind g_ene_common_kind_641 = { g_ene_common_files_641, g_ene_common_models_641, NULL, g_ene_common_cols_641 };
+EneKind g_ene_common_kind_641 = { g_ene_common_waves_641, g_ene_common_models_641, NULL, g_ene_common_cols_641 };
 
-EneKind g_ene_common_kind_642 = { g_ene_common_files_642, g_ene_common_models_642, NULL, g_ene_common_cols_642 };
+EneKind g_ene_common_kind_642 = { g_ene_common_waves_642, g_ene_common_models_642, NULL, g_ene_common_cols_642 };
 
-EneKind g_ene_common_kind_643 = { g_ene_common_files_643, g_ene_common_models_643, NULL, g_ene_common_cols_643 };
+EneKind g_ene_common_kind_643 = { g_ene_common_waves_643, g_ene_common_models_643, NULL, g_ene_common_cols_643 };
 
-EneKind g_ene_common_kind_644 = { g_ene_common_files_644, g_ene_common_models_644, NULL, g_ene_common_cols_644 };
+EneKind g_ene_common_kind_644 = { g_ene_common_waves_644, g_ene_common_models_644, NULL, g_ene_common_cols_644 };
 
-EneKind g_ene_common_kind_645 = { g_ene_common_files_645, g_ene_common_models_645, NULL, g_ene_common_cols_645 };
+EneKind g_ene_common_kind_645 = { g_ene_common_waves_645, g_ene_common_models_645, NULL, g_ene_common_cols_645 };
 
-EneKind g_ene_common_kind_646 = { g_ene_common_files_646, g_ene_common_models_646, NULL, g_ene_common_cols_646 };
+EneKind g_ene_common_kind_646 = { g_ene_common_waves_646, g_ene_common_models_646, NULL, g_ene_common_cols_646 };
 
-EneKind g_ene_common_kind_649 = { g_ene_common_files_649, g_ene_common_models_649, NULL, NULL };
+EneKind g_ene_common_kind_649 = { g_ene_common_waves_649, g_ene_common_models_649, NULL, NULL };
 
-EneKind g_ene_common_kind_650 = { g_ene_common_files_650, g_ene_common_models_650, NULL, NULL };
+EneKind g_ene_common_kind_650 = { g_ene_common_waves_650, g_ene_common_models_650, NULL, NULL };
 
-EneKind g_ene_common_kind_652 = { g_ene_common_files_652, g_ene_common_models_652, NULL, NULL };
+EneKind g_ene_common_kind_652 = { g_ene_common_waves_652, g_ene_common_models_652, NULL, NULL };
 
-EneKind g_ene_common_kind_654 = { g_ene_common_files_654, g_ene_common_models_654, NULL, NULL };
+EneKind g_ene_common_kind_654 = { g_ene_common_waves_654, g_ene_common_models_654, NULL, NULL };
 
-EneKind g_ene_common_kind_655 = { g_ene_common_files_655, g_ene_common_models_655, NULL, NULL };
+EneKind g_ene_common_kind_655 = { g_ene_common_waves_655, g_ene_common_models_655, NULL, NULL };
 
-EneKind g_ene_common_kind_658 = { g_ene_common_files_658, g_ene_common_models_658, NULL, g_ene_common_cols_658 };
+EneKind g_ene_common_kind_658 = { g_ene_common_waves_658, g_ene_common_models_658, NULL, g_ene_common_cols_658 };
 
-EneKind g_ene_common_kind_659 = { g_ene_common_files_659, g_ene_common_models_659, NULL, g_ene_common_cols_659 };
+EneKind g_ene_common_kind_659 = { g_ene_common_waves_659, g_ene_common_models_659, NULL, g_ene_common_cols_659 };
 
-EneKind g_ene_common_kind_660 = { g_ene_common_files_660, g_ene_common_models_660, NULL, g_ene_common_cols_660 };
+EneKind g_ene_common_kind_660 = { g_ene_common_waves_660, g_ene_common_models_660, NULL, g_ene_common_cols_660 };
 
-EneKind g_ene_common_kind_661 = { g_ene_common_files_661, g_ene_common_models_661, NULL, g_ene_common_cols_661 };
+EneKind g_ene_common_kind_661 = { g_ene_common_waves_661, g_ene_common_models_661, NULL, g_ene_common_cols_661 };
 
-EneKind g_ene_common_kind_662 = { g_ene_common_files_662, g_ene_common_models_662, NULL, g_ene_common_cols_662 };
+EneKind g_ene_common_kind_662 = { g_ene_common_waves_662, g_ene_common_models_662, NULL, g_ene_common_cols_662 };
 
-EneKind g_ene_common_kind_663 = { g_ene_common_files_663, g_ene_common_models_663, NULL, g_ene_common_cols_663 };
+EneKind g_ene_common_kind_663 = { g_ene_common_waves_663, g_ene_common_models_663, NULL, g_ene_common_cols_663 };
 
-EneKind g_ene_common_kind_664 = { g_ene_common_files_664, g_ene_common_models_664, NULL, g_ene_common_cols_664 };
+EneKind g_ene_common_kind_664 = { g_ene_common_waves_664, g_ene_common_models_664, NULL, g_ene_common_cols_664 };
 
-EneKind g_ene_common_kind_665 = { g_ene_common_files_665, g_ene_common_models_665, NULL, g_ene_common_cols_665 };
+EneKind g_ene_common_kind_665 = { g_ene_common_waves_665, g_ene_common_models_665, NULL, g_ene_common_cols_665 };
 
-EneKind g_ene_common_kind_666 = { g_ene_common_files_666, g_ene_common_models_666, NULL, g_ene_common_cols_666 };
+EneKind g_ene_common_kind_666 = { g_ene_common_waves_666, g_ene_common_models_666, NULL, g_ene_common_cols_666 };
 
-EneKind g_ene_common_kind_667 = { g_ene_common_files_667, g_ene_common_models_667, NULL, g_ene_common_cols_667 };
+EneKind g_ene_common_kind_667 = { g_ene_common_waves_667, g_ene_common_models_667, NULL, g_ene_common_cols_667 };
 
-EneKind g_ene_common_kind_668 = { g_ene_common_files_668, g_ene_common_models_668, NULL, g_ene_common_cols_668 };
+EneKind g_ene_common_kind_668 = { g_ene_common_waves_668, g_ene_common_models_668, NULL, g_ene_common_cols_668 };
 
-EneKind g_ene_common_kind_669 = { g_ene_common_files_669, g_ene_common_models_669, NULL, g_ene_common_cols_669 };
+EneKind g_ene_common_kind_669 = { g_ene_common_waves_669, g_ene_common_models_669, NULL, g_ene_common_cols_669 };
 
-EneKind g_ene_common_kind_670 = { g_ene_common_files_670, g_ene_common_models_670, NULL, g_ene_common_cols_670 };
+EneKind g_ene_common_kind_670 = { g_ene_common_waves_670, g_ene_common_models_670, NULL, g_ene_common_cols_670 };
 
-EneKind g_ene_common_kind_671 = { g_ene_common_files_671, g_ene_common_models_671, NULL, g_ene_common_cols_671 };
+EneKind g_ene_common_kind_671 = { g_ene_common_waves_671, g_ene_common_models_671, NULL, g_ene_common_cols_671 };
 
-EneKind g_ene_common_kind_673 = { g_ene_common_files_673, g_ene_common_models_673, NULL, g_ene_common_cols_673 };
+EneKind g_ene_common_kind_673 = { g_ene_common_waves_673, g_ene_common_models_673, NULL, g_ene_common_cols_673 };
 
-EneKind g_ene_common_kind_674 = { g_ene_common_files_674, g_ene_common_models_674, NULL, g_ene_common_cols_674 };
+EneKind g_ene_common_kind_674 = { g_ene_common_waves_674, g_ene_common_models_674, NULL, g_ene_common_cols_674 };
 
-EneKind g_ene_common_kind_675 = { g_ene_common_files_675, g_ene_common_models_675, NULL, g_ene_common_cols_675 };
+EneKind g_ene_common_kind_675 = { g_ene_common_waves_675, g_ene_common_models_675, NULL, g_ene_common_cols_675 };
 
-EneKind g_ene_common_kind_676 = { g_ene_common_files_676, g_ene_common_models_676, NULL, g_ene_common_cols_676 };
+EneKind g_ene_common_kind_676 = { g_ene_common_waves_676, g_ene_common_models_676, NULL, g_ene_common_cols_676 };
 
-EneKind g_ene_common_kind_677 = { g_ene_common_files_677, g_ene_common_models_677, NULL, g_ene_common_cols_677 };
+EneKind g_ene_common_kind_677 = { g_ene_common_waves_677, g_ene_common_models_677, NULL, g_ene_common_cols_677 };
 
-EneKind g_ene_common_kind_678 = { g_ene_common_files_678, g_ene_common_models_678, NULL, g_ene_common_cols_678 };
+EneKind g_ene_common_kind_678 = { g_ene_common_waves_678, g_ene_common_models_678, NULL, g_ene_common_cols_678 };
 
-EneKind g_ene_common_kind_679 = { g_ene_common_files_679, g_ene_common_models_679, NULL, g_ene_common_cols_679 };
+EneKind g_ene_common_kind_679 = { g_ene_common_waves_679, g_ene_common_models_679, NULL, g_ene_common_cols_679 };
 
-EneKind g_ene_common_kind_680 = { g_ene_common_files_680, g_ene_common_models_680, NULL, g_ene_common_cols_680 };
+EneKind g_ene_common_kind_680 = { g_ene_common_waves_680, g_ene_common_models_680, NULL, g_ene_common_cols_680 };
 
-EneKind g_ene_common_kind_681 = { g_ene_common_files_681, g_ene_common_models_681, NULL, g_ene_common_cols_681 };
+EneKind g_ene_common_kind_681 = { g_ene_common_waves_681, g_ene_common_models_681, NULL, g_ene_common_cols_681 };
 
-EneKind g_ene_common_kind_682 = { g_ene_common_files_682, g_ene_common_models_682, NULL, g_ene_common_cols_682 };
+EneKind g_ene_common_kind_682 = { g_ene_common_waves_682, g_ene_common_models_682, NULL, g_ene_common_cols_682 };
 
-EneKind g_ene_common_kind_683 = { g_ene_common_files_683, g_ene_common_models_683, NULL, g_ene_common_cols_683 };
+EneKind g_ene_common_kind_683 = { g_ene_common_waves_683, g_ene_common_models_683, NULL, g_ene_common_cols_683 };
 
-EneKind g_ene_common_kind_684 = { g_ene_common_files_684, g_ene_common_models_684, NULL, g_ene_common_cols_684 };
+EneKind g_ene_common_kind_684 = { g_ene_common_waves_684, g_ene_common_models_684, NULL, g_ene_common_cols_684 };
 
-EneKind g_ene_common_kind_685 = { g_ene_common_files_685, g_ene_common_models_685, NULL, g_ene_common_cols_685 };
+EneKind g_ene_common_kind_685 = { g_ene_common_waves_685, g_ene_common_models_685, NULL, g_ene_common_cols_685 };
 
-EneKind g_ene_common_kind_686 = { g_ene_common_files_686, g_ene_common_models_686, NULL, g_ene_common_cols_686 };
+EneKind g_ene_common_kind_686 = { g_ene_common_waves_686, g_ene_common_models_686, NULL, g_ene_common_cols_686 };
 
-EneKind g_ene_common_kind_687 = { g_ene_common_files_687, g_ene_common_models_687, NULL, g_ene_common_cols_687 };
+EneKind g_ene_common_kind_687 = { g_ene_common_waves_687, g_ene_common_models_687, NULL, g_ene_common_cols_687 };
 
-EneKind g_ene_common_kind_688 = { g_ene_common_files_688, g_ene_common_models_688, NULL, g_ene_common_cols_688 };
+EneKind g_ene_common_kind_688 = { g_ene_common_waves_688, g_ene_common_models_688, NULL, g_ene_common_cols_688 };
 
-EneKind g_ene_common_kind_689 = { g_ene_common_files_689, g_ene_common_models_689, NULL, g_ene_common_cols_689 };
+EneKind g_ene_common_kind_689 = { g_ene_common_waves_689, g_ene_common_models_689, NULL, g_ene_common_cols_689 };
 
-EneKind g_ene_common_kind_690 = { g_ene_common_files_690, g_ene_common_models_690, NULL, g_ene_common_cols_690 };
+EneKind g_ene_common_kind_690 = { g_ene_common_waves_690, g_ene_common_models_690, NULL, g_ene_common_cols_690 };
 
-EneKind g_ene_common_kind_691 = { g_ene_common_files_691, g_ene_common_models_691, NULL, NULL };
+EneKind g_ene_common_kind_691 = { g_ene_common_waves_691, g_ene_common_models_691, NULL, NULL };
 
-EneKind g_ene_common_kind_692 = { g_ene_common_files_692, g_ene_common_models_692, NULL, g_ene_common_cols_692 };
+EneKind g_ene_common_kind_692 = { g_ene_common_waves_692, g_ene_common_models_692, NULL, g_ene_common_cols_692 };
 
-EneKind g_ene_common_kind_693 = { g_ene_common_files_693, g_ene_common_models_693, NULL, g_ene_common_cols_693 };
+EneKind g_ene_common_kind_693 = { g_ene_common_waves_693, g_ene_common_models_693, NULL, g_ene_common_cols_693 };
 
-EneKind g_ene_common_kind_701 = { g_ene_common_files_701, g_ene_common_models_701, NULL, NULL };
+EneKind g_ene_common_kind_701 = { g_ene_common_waves_701, g_ene_common_models_701, NULL, NULL };
 
-EneKind g_ene_common_kind_702 = { g_ene_common_files_702, g_ene_common_models_702, NULL, NULL };
+EneKind g_ene_common_kind_702 = { g_ene_common_waves_702, g_ene_common_models_702, NULL, NULL };
 
-EneKind g_ene_common_kind_703 = { g_ene_common_files_703, g_ene_common_models_703, NULL, NULL };
+EneKind g_ene_common_kind_703 = { g_ene_common_waves_703, g_ene_common_models_703, NULL, NULL };
 
-EneKind g_ene_common_kind_704 = { g_ene_common_files_704, g_ene_common_models_704, NULL, NULL };
+EneKind g_ene_common_kind_704 = { g_ene_common_waves_704, g_ene_common_models_704, NULL, NULL };
 
-EneKind g_ene_common_kind_705 = { g_ene_common_files_705, g_ene_common_models_705, NULL, NULL };
+EneKind g_ene_common_kind_705 = { g_ene_common_waves_705, g_ene_common_models_705, NULL, NULL };
 
-EneKind g_ene_common_kind_706 = { g_ene_common_files_706, g_ene_common_models_706, NULL, NULL };
+EneKind g_ene_common_kind_706 = { g_ene_common_waves_706, g_ene_common_models_706, NULL, NULL };
 
-EneKind g_ene_common_kind_708 = { g_ene_common_files_708, g_ene_common_models_708, NULL, NULL };
+EneKind g_ene_common_kind_708 = { g_ene_common_waves_708, g_ene_common_models_708, NULL, NULL };
 
-EneKind g_ene_common_kind_709 = { g_ene_common_files_709, g_ene_common_models_709, NULL, NULL };
+EneKind g_ene_common_kind_709 = { g_ene_common_waves_709, g_ene_common_models_709, NULL, NULL };
 
-EneKind g_ene_common_kind_710 = { g_ene_common_files_710, g_ene_common_models_710, NULL, NULL };
+EneKind g_ene_common_kind_710 = { g_ene_common_waves_710, g_ene_common_models_710, NULL, NULL };
 
-EneKind g_ene_common_kind_711 = { g_ene_common_files_711, g_ene_common_models_711, NULL, NULL };
+EneKind g_ene_common_kind_711 = { g_ene_common_waves_711, g_ene_common_models_711, NULL, NULL };
 
-EneKind g_ene_common_kind_712 = { g_ene_common_files_712, g_ene_common_models_712, NULL, NULL };
+EneKind g_ene_common_kind_712 = { g_ene_common_waves_712, g_ene_common_models_712, NULL, NULL };
 
-EneKind g_ene_common_kind_713 = { g_ene_common_files_713, g_ene_common_models_713, NULL, NULL };
+EneKind g_ene_common_kind_713 = { g_ene_common_waves_713, g_ene_common_models_713, NULL, NULL };
 
-EneKind g_ene_common_kind_714 = { g_ene_common_files_714, g_ene_common_models_714, NULL, NULL };
+EneKind g_ene_common_kind_714 = { g_ene_common_waves_714, g_ene_common_models_714, NULL, NULL };
 
-EneKind g_ene_common_kind_715 = { g_ene_common_files_715, g_ene_common_models_715, NULL, NULL };
+EneKind g_ene_common_kind_715 = { g_ene_common_waves_715, g_ene_common_models_715, NULL, NULL };
 
-EneKind g_ene_common_kind_716 = { g_ene_common_files_716, g_ene_common_models_716, NULL, NULL };
+EneKind g_ene_common_kind_716 = { g_ene_common_waves_716, g_ene_common_models_716, NULL, NULL };
 
-EneKind g_ene_common_kind_717 = { g_ene_common_files_717, g_ene_common_models_717, NULL, NULL };
+EneKind g_ene_common_kind_717 = { g_ene_common_waves_717, g_ene_common_models_717, NULL, NULL };
 
-EneKind g_ene_common_kind_718 = { g_ene_common_files_718, g_ene_common_models_718, NULL, NULL };
+EneKind g_ene_common_kind_718 = { g_ene_common_waves_718, g_ene_common_models_718, NULL, NULL };
 
-EneKind g_ene_common_kind_721 = { g_ene_common_files_721, g_ene_common_models_721, NULL, NULL };
+EneKind g_ene_common_kind_721 = { g_ene_common_waves_721, g_ene_common_models_721, NULL, NULL };
 
-EneKind g_ene_common_kind_722 = { g_ene_common_files_722, g_ene_common_models_722, NULL, NULL };
+EneKind g_ene_common_kind_722 = { g_ene_common_waves_722, g_ene_common_models_722, NULL, NULL };
 
-EneKind g_ene_common_kind_726 = { g_ene_common_files_726, g_ene_common_models_726, NULL, NULL };
+EneKind g_ene_common_kind_726 = { g_ene_common_waves_726, g_ene_common_models_726, NULL, NULL };
 
-EneKind g_ene_common_kind_730 = { g_ene_common_files_730, g_ene_common_models_730, NULL, NULL };
+EneKind g_ene_common_kind_730 = { g_ene_common_waves_730, g_ene_common_models_730, NULL, NULL };
 
-EneKind g_ene_common_kind_731 = { g_ene_common_files_731, g_ene_common_models_731, NULL, NULL };
+EneKind g_ene_common_kind_731 = { g_ene_common_waves_731, g_ene_common_models_731, NULL, NULL };
 
-EneKind g_ene_common_kind_751 = { g_ene_common_files_751, g_ene_common_models_751, NULL, NULL };
+EneKind g_ene_common_kind_751 = { g_ene_common_waves_751, g_ene_common_models_751, NULL, NULL };
 
-EneKind g_ene_common_kind_752 = { g_ene_common_files_752, g_ene_common_models_752, NULL, NULL };
+EneKind g_ene_common_kind_752 = { g_ene_common_waves_752, g_ene_common_models_752, NULL, NULL };
 
-EneKind g_ene_common_kind_753 = { g_ene_common_files_753, g_ene_common_models_753, NULL, g_ene_common_cols_753 };
+EneKind g_ene_common_kind_753 = { g_ene_common_waves_753, g_ene_common_models_753, NULL, g_ene_common_cols_753 };
 
-EneKind g_ene_common_kind_754 = { g_ene_common_files_754, g_ene_common_models_754, NULL, g_ene_common_cols_754 };
+EneKind g_ene_common_kind_754 = { g_ene_common_waves_754, g_ene_common_models_754, NULL, g_ene_common_cols_754 };
 
-EneKind g_ene_common_kind_755 = { g_ene_common_files_755, g_ene_common_models_755, NULL, g_ene_common_cols_755 };
+EneKind g_ene_common_kind_755 = { g_ene_common_waves_755, g_ene_common_models_755, NULL, g_ene_common_cols_755 };
 
-EneKind g_ene_common_kind_756 = { g_ene_common_files_756, g_ene_common_models_756, NULL, NULL };
+EneKind g_ene_common_kind_756 = { g_ene_common_waves_756, g_ene_common_models_756, NULL, NULL };
 
-EneKind g_ene_common_kind_757 = { g_ene_common_files_757, g_ene_common_models_757, NULL, NULL };
+EneKind g_ene_common_kind_757 = { g_ene_common_waves_757, g_ene_common_models_757, NULL, NULL };
 
-EneKind g_ene_common_kind_758 = { g_ene_common_files_758, g_ene_common_models_758, NULL, NULL };
+EneKind g_ene_common_kind_758 = { g_ene_common_waves_758, g_ene_common_models_758, NULL, NULL };
 
-EneKind g_ene_common_kind_759 = { g_ene_common_files_759, g_ene_common_models_759, NULL, NULL };
+EneKind g_ene_common_kind_759 = { g_ene_common_waves_759, g_ene_common_models_759, NULL, NULL };
 
-EneKind g_ene_common_kind_760 = { g_ene_common_files_760, g_ene_common_models_760, NULL, NULL };
+EneKind g_ene_common_kind_760 = { g_ene_common_waves_760, g_ene_common_models_760, NULL, NULL };
 
-EneKind g_ene_common_kind_761 = { g_ene_common_files_761, g_ene_common_models_761, NULL, NULL };
+EneKind g_ene_common_kind_761 = { g_ene_common_waves_761, g_ene_common_models_761, NULL, NULL };
 
-EneKind g_ene_common_kind_762 = { g_ene_common_files_762, g_ene_common_models_762, NULL, NULL };
+EneKind g_ene_common_kind_762 = { g_ene_common_waves_762, g_ene_common_models_762, NULL, NULL };
 
-EneKind g_ene_common_kind_763 = { g_ene_common_files_763, g_ene_common_models_763, NULL, NULL };
+EneKind g_ene_common_kind_763 = { g_ene_common_waves_763, g_ene_common_models_763, NULL, NULL };
 
-EneKind g_ene_common_kind_764 = { g_ene_common_files_764, g_ene_common_models_764, NULL, NULL };
+EneKind g_ene_common_kind_764 = { g_ene_common_waves_764, g_ene_common_models_764, NULL, NULL };
 
-EneKind g_ene_common_kind_765 = { g_ene_common_files_765, g_ene_common_models_765, NULL, NULL };
+EneKind g_ene_common_kind_765 = { g_ene_common_waves_765, g_ene_common_models_765, NULL, NULL };
 
-EneKind g_ene_common_kind_766 = { g_ene_common_files_766, g_ene_common_models_766, NULL, NULL };
+EneKind g_ene_common_kind_766 = { g_ene_common_waves_766, g_ene_common_models_766, NULL, NULL };
 
-EneKind g_ene_common_kind_767 = { g_ene_common_files_767, g_ene_common_models_767, NULL, NULL };
+EneKind g_ene_common_kind_767 = { g_ene_common_waves_767, g_ene_common_models_767, NULL, NULL };
 
-EneKind g_ene_common_kind_768 = { g_ene_common_files_768, g_ene_common_models_768, NULL, NULL };
+EneKind g_ene_common_kind_768 = { g_ene_common_waves_768, g_ene_common_models_768, NULL, NULL };
 
-EneKind g_ene_common_kind_769 = { g_ene_common_files_769, g_ene_common_models_769, NULL, NULL };
+EneKind g_ene_common_kind_769 = { g_ene_common_waves_769, g_ene_common_models_769, NULL, NULL };
 
-EneKind g_ene_common_kind_770 = { g_ene_common_files_770, g_ene_common_models_770, NULL, NULL };
+EneKind g_ene_common_kind_770 = { g_ene_common_waves_770, g_ene_common_models_770, NULL, NULL };
 
-EneKind g_ene_common_kind_771 = { g_ene_common_files_771, g_ene_common_models_771, NULL, NULL };
+EneKind g_ene_common_kind_771 = { g_ene_common_waves_771, g_ene_common_models_771, NULL, NULL };
 
-EneKind g_ene_common_kind_772 = { g_ene_common_files_772, g_ene_common_models_772, NULL, NULL };
+EneKind g_ene_common_kind_772 = { g_ene_common_waves_772, g_ene_common_models_772, NULL, NULL };
 
-EneKind g_ene_common_kind_773 = { g_ene_common_files_773, g_ene_common_models_773, NULL, NULL };
+EneKind g_ene_common_kind_773 = { g_ene_common_waves_773, g_ene_common_models_773, NULL, NULL };
 
-EneKind g_ene_common_kind_774 = { g_ene_common_files_774, g_ene_common_models_774, NULL, NULL };
+EneKind g_ene_common_kind_774 = { g_ene_common_waves_774, g_ene_common_models_774, NULL, NULL };
 
-EneKind g_ene_common_kind_775 = { g_ene_common_files_775, g_ene_common_models_775, NULL, NULL };
+EneKind g_ene_common_kind_775 = { g_ene_common_waves_775, g_ene_common_models_775, NULL, NULL };
 
-EneKind g_ene_common_kind_778 = { g_ene_common_files_778, g_ene_common_models_778, NULL, g_ene_common_cols_778 };
+EneKind g_ene_common_kind_778 = { g_ene_common_waves_778, g_ene_common_models_778, NULL, g_ene_common_cols_778 };
 
-EneKind g_ene_common_kind_780 = { g_ene_common_files_780, g_ene_common_models_780, NULL, g_ene_common_cols_780 };
+EneKind g_ene_common_kind_780 = { g_ene_common_waves_780, g_ene_common_models_780, NULL, g_ene_common_cols_780 };
 
-EneKind g_ene_common_kind_781 = { g_ene_common_files_781, g_ene_common_models_781, NULL, g_ene_common_cols_781 };
+EneKind g_ene_common_kind_781 = { g_ene_common_waves_781, g_ene_common_models_781, NULL, g_ene_common_cols_781 };
 
-EneKind g_ene_common_kind_782 = { g_ene_common_files_782, g_ene_common_models_782, NULL, g_ene_common_cols_782 };
+EneKind g_ene_common_kind_782 = { g_ene_common_waves_782, g_ene_common_models_782, NULL, g_ene_common_cols_782 };
 
-EneKind g_ene_common_kind_783 = { g_ene_common_files_783, g_ene_common_models_783, NULL, NULL };
+EneKind g_ene_common_kind_783 = { g_ene_common_waves_783, g_ene_common_models_783, NULL, NULL };
 
-EneKind g_ene_common_kind_784 = { g_ene_common_files_784, g_ene_common_models_784, NULL, NULL };
+EneKind g_ene_common_kind_784 = { g_ene_common_waves_784, g_ene_common_models_784, NULL, NULL };
 
-EneKind g_ene_common_kind_785 = { g_ene_common_files_785, g_ene_common_models_785, NULL, g_ene_common_cols_785 };
+EneKind g_ene_common_kind_785 = { g_ene_common_waves_785, g_ene_common_models_785, NULL, g_ene_common_cols_785 };
 
-EneKind g_ene_common_kind_786 = { g_ene_common_files_786, g_ene_common_models_786, NULL, g_ene_common_cols_786 };
+EneKind g_ene_common_kind_786 = { g_ene_common_waves_786, g_ene_common_models_786, NULL, g_ene_common_cols_786 };
 
-EneKind g_ene_common_kind_788 = { g_ene_common_files_788, g_ene_common_models_788, NULL, NULL };
+EneKind g_ene_common_kind_788 = { g_ene_common_waves_788, g_ene_common_models_788, NULL, NULL };
 
-EneKind g_ene_common_kind_789 = { g_ene_common_files_789, g_ene_common_models_789, NULL, NULL };
+EneKind g_ene_common_kind_789 = { g_ene_common_waves_789, g_ene_common_models_789, NULL, NULL };
 
-EneKind g_ene_common_kind_791 = { g_ene_common_files_791, g_ene_common_models_791, NULL, NULL };
+EneKind g_ene_common_kind_791 = { g_ene_common_waves_791, g_ene_common_models_791, NULL, NULL };
 
-EneKind g_ene_common_kind_792 = { g_ene_common_files_792, g_ene_common_models_792, NULL, NULL };
+EneKind g_ene_common_kind_792 = { g_ene_common_waves_792, g_ene_common_models_792, NULL, NULL };
 
-EneKind g_ene_common_kind_794 = { g_ene_common_files_794, g_ene_common_models_794, NULL, NULL };
+EneKind g_ene_common_kind_794 = { g_ene_common_waves_794, g_ene_common_models_794, NULL, NULL };
 
-EneKind g_ene_common_kind_795 = { g_ene_common_files_795, g_ene_common_models_795, NULL, NULL };
+EneKind g_ene_common_kind_795 = { g_ene_common_waves_795, g_ene_common_models_795, NULL, NULL };
 
-EneKind g_ene_common_kind_799 = { g_ene_common_files_799, g_ene_common_models_799, NULL, g_ene_common_cols_799 };
+EneKind g_ene_common_kind_799 = { g_ene_common_waves_799, g_ene_common_models_799, NULL, g_ene_common_cols_799 };
 
-EneKind g_ene_common_kind_800 = { g_ene_common_files_800, g_ene_common_models_800, NULL, g_ene_common_cols_800 };
+EneKind g_ene_common_kind_800 = { g_ene_common_waves_800, g_ene_common_models_800, NULL, g_ene_common_cols_800 };
 
-EneKind g_ene_common_kind_801 = { g_ene_common_files_801, g_ene_common_models_801, NULL, g_ene_common_cols_801 };
+EneKind g_ene_common_kind_801 = { g_ene_common_waves_801, g_ene_common_models_801, NULL, g_ene_common_cols_801 };
 
-EneKind g_ene_common_kind_802 = { g_ene_common_files_802, g_ene_common_models_802, NULL, g_ene_common_cols_802 };
+EneKind g_ene_common_kind_802 = { g_ene_common_waves_802, g_ene_common_models_802, NULL, g_ene_common_cols_802 };
 
-EneKind g_ene_common_kind_803 = { g_ene_common_files_803, g_ene_common_models_803, NULL, g_ene_common_cols_803 };
+EneKind g_ene_common_kind_803 = { g_ene_common_waves_803, g_ene_common_models_803, NULL, g_ene_common_cols_803 };
 
-EneKind g_ene_common_kind_807 = { g_ene_common_files_807, g_ene_common_models_807, NULL, g_ene_common_cols_807 };
+EneKind g_ene_common_kind_807 = { g_ene_common_waves_807, g_ene_common_models_807, NULL, g_ene_common_cols_807 };
 
-EneKind g_ene_common_kind_808 = { g_ene_common_files_808, g_ene_common_models_808, NULL, g_ene_common_cols_808 };
+EneKind g_ene_common_kind_808 = { g_ene_common_waves_808, g_ene_common_models_808, NULL, g_ene_common_cols_808 };
 
-EneKind g_ene_common_kind_810 = { g_ene_common_files_810, g_ene_common_models_810, NULL, NULL };
+EneKind g_ene_common_kind_810 = { g_ene_common_waves_810, g_ene_common_models_810, NULL, NULL };
 
-EneKind g_ene_common_kind_811 = { g_ene_common_files_811, g_ene_common_models_811, NULL, g_ene_common_cols_811 };
+EneKind g_ene_common_kind_811 = { g_ene_common_waves_811, g_ene_common_models_811, NULL, g_ene_common_cols_811 };
 
-EneKind g_ene_common_kind_812 = { g_ene_common_files_812, g_ene_common_models_812, NULL, NULL };
+EneKind g_ene_common_kind_812 = { g_ene_common_waves_812, g_ene_common_models_812, NULL, NULL };
 
-EneKind g_ene_common_kind_815 = { g_ene_common_files_815, g_ene_common_models_815, NULL, g_ene_common_cols_815 };
+EneKind g_ene_common_kind_815 = { g_ene_common_waves_815, g_ene_common_models_815, NULL, g_ene_common_cols_815 };
 
-EneKind g_ene_common_kind_816 = { g_ene_common_files_816, g_ene_common_models_816, NULL, NULL };
+EneKind g_ene_common_kind_816 = { g_ene_common_waves_816, g_ene_common_models_816, NULL, NULL };
 
-EneKind g_ene_common_kind_817 = { g_ene_common_files_817, g_ene_common_models_817, NULL, g_ene_common_cols_817 };
+EneKind g_ene_common_kind_817 = { g_ene_common_waves_817, g_ene_common_models_817, NULL, g_ene_common_cols_817 };
 
-EneKind g_ene_common_kind_818 = { g_ene_common_files_818, g_ene_common_models_818, NULL, g_ene_common_cols_818 };
+EneKind g_ene_common_kind_818 = { g_ene_common_waves_818, g_ene_common_models_818, NULL, g_ene_common_cols_818 };
 
-EneKind g_ene_common_kind_819 = { g_ene_common_files_819, g_ene_common_models_819, NULL, g_ene_common_cols_819 };
+EneKind g_ene_common_kind_819 = { g_ene_common_waves_819, g_ene_common_models_819, NULL, g_ene_common_cols_819 };
 
-EneKind g_ene_common_kind_820 = { g_ene_common_files_820, g_ene_common_models_820, NULL, g_ene_common_cols_820 };
+EneKind g_ene_common_kind_820 = { g_ene_common_waves_820, g_ene_common_models_820, NULL, g_ene_common_cols_820 };
 
 EneKind g_ene_common_kind_822 = {
-    g_ene_common_files_822, g_ene_common_models_822, g_ene_common_tex_anims_822, g_ene_common_cols_822,
+    g_ene_common_waves_822, g_ene_common_models_822, g_ene_common_tex_anims_822, g_ene_common_cols_822,
 };
 
-EneKind g_ene_common_kind_824 = { g_ene_common_files_824, g_ene_common_models_824, NULL, NULL };
+EneKind g_ene_common_kind_824 = { g_ene_common_waves_824, g_ene_common_models_824, NULL, NULL };
 
-EneKind g_ene_common_kind_826 = { g_ene_common_files_826, g_ene_common_models_826, NULL, NULL };
+EneKind g_ene_common_kind_826 = { g_ene_common_waves_826, g_ene_common_models_826, NULL, NULL };
 
-EneKind g_ene_common_kind_827 = { g_ene_common_files_827, g_ene_common_models_827, NULL, g_ene_common_cols_827 };
+EneKind g_ene_common_kind_827 = { g_ene_common_waves_827, g_ene_common_models_827, NULL, g_ene_common_cols_827 };
 
-EneKind g_ene_common_kind_828 = { g_ene_common_files_828, g_ene_common_models_828, NULL, g_ene_common_cols_828 };
+EneKind g_ene_common_kind_828 = { g_ene_common_waves_828, g_ene_common_models_828, NULL, g_ene_common_cols_828 };
 
-EneKind g_ene_common_kind_831 = { g_ene_common_files_831, g_ene_common_models_831, NULL, NULL };
+EneKind g_ene_common_kind_831 = { g_ene_common_waves_831, g_ene_common_models_831, NULL, NULL };
 
-EneKind g_ene_common_kind_838 = { g_ene_common_files_838, g_ene_common_models_838, NULL, NULL };
+EneKind g_ene_common_kind_838 = { g_ene_common_waves_838, g_ene_common_models_838, NULL, NULL };
 
-EneKind g_ene_common_kind_839 = { g_ene_common_files_839, g_ene_common_models_839, NULL, NULL };
+EneKind g_ene_common_kind_839 = { g_ene_common_waves_839, g_ene_common_models_839, NULL, NULL };
 
-EneKind g_ene_common_kind_842 = { g_ene_common_files_842, g_ene_common_models_842, NULL, g_ene_common_cols_842 };
+EneKind g_ene_common_kind_842 = { g_ene_common_waves_842, g_ene_common_models_842, NULL, g_ene_common_cols_842 };
 
-EneKind g_ene_common_kind_848 = { g_ene_common_files_848, g_ene_common_models_848, NULL, NULL };
+EneKind g_ene_common_kind_848 = { g_ene_common_waves_848, g_ene_common_models_848, NULL, NULL };
 
-EneKind g_ene_common_kind_849 = { g_ene_common_files_849, g_ene_common_models_849, NULL, NULL };
+EneKind g_ene_common_kind_849 = { g_ene_common_waves_849, g_ene_common_models_849, NULL, NULL };
 
-EneKind g_ene_common_kind_850 = { g_ene_common_files_850, g_ene_common_models_850, NULL, NULL };
+EneKind g_ene_common_kind_850 = { g_ene_common_waves_850, g_ene_common_models_850, NULL, NULL };
 
-EneKind g_ene_common_kind_851 = { g_ene_common_files_851, g_ene_common_models_851, NULL, NULL };
+EneKind g_ene_common_kind_851 = { g_ene_common_waves_851, g_ene_common_models_851, NULL, NULL };
 
-EneKind g_ene_common_kind_853 = { g_ene_common_files_853, g_ene_common_models_853, NULL, NULL };
+EneKind g_ene_common_kind_853 = { g_ene_common_waves_853, g_ene_common_models_853, NULL, NULL };
 
-EneKind g_ene_common_kind_854 = { g_ene_common_files_854, g_ene_common_models_854, NULL, g_ene_common_cols_854 };
+EneKind g_ene_common_kind_854 = { g_ene_common_waves_854, g_ene_common_models_854, NULL, g_ene_common_cols_854 };
 
-EneKind g_ene_common_kind_857 = { g_ene_common_files_857, g_ene_common_models_857, g_ene_common_tex_anims_857, NULL };
+EneKind g_ene_common_kind_857 = { g_ene_common_waves_857, g_ene_common_models_857, g_ene_common_tex_anims_857, NULL };
 
-EneKind g_ene_common_kind_858 = { g_ene_common_files_858, g_ene_common_models_858, NULL, NULL };
+EneKind g_ene_common_kind_858 = { g_ene_common_waves_858, g_ene_common_models_858, NULL, NULL };
 
-EneKind g_ene_common_kind_859 = { g_ene_common_files_859, g_ene_common_models_859, NULL, NULL };
+EneKind g_ene_common_kind_859 = { g_ene_common_waves_859, g_ene_common_models_859, NULL, NULL };
 
-EneKind g_ene_common_kind_864 = { g_ene_common_files_864, g_ene_common_models_864, NULL, NULL };
+EneKind g_ene_common_kind_864 = { g_ene_common_waves_864, g_ene_common_models_864, NULL, NULL };
 
-EneKind g_ene_common_kind_865 = { g_ene_common_files_865, g_ene_common_models_865, NULL, NULL };
+EneKind g_ene_common_kind_865 = { g_ene_common_waves_865, g_ene_common_models_865, NULL, NULL };
 
-EneKind g_ene_common_kind_869 = { g_ene_common_files_869, g_ene_common_models_869, NULL, g_ene_common_cols_869 };
+EneKind g_ene_common_kind_869 = { g_ene_common_waves_869, g_ene_common_models_869, NULL, g_ene_common_cols_869 };
 
-EneKind g_ene_common_kind_870 = { g_ene_common_files_870, g_ene_common_models_870, NULL, g_ene_common_cols_870 };
+EneKind g_ene_common_kind_870 = { g_ene_common_waves_870, g_ene_common_models_870, NULL, g_ene_common_cols_870 };
 
-EneKind g_ene_common_kind_871 = { g_ene_common_files_871, g_ene_common_models_871, NULL, NULL };
+EneKind g_ene_common_kind_871 = { g_ene_common_waves_871, g_ene_common_models_871, NULL, NULL };
 
-EneKind g_ene_common_kind_872 = { g_ene_common_files_872, g_ene_common_models_872, NULL, NULL };
+EneKind g_ene_common_kind_872 = { g_ene_common_waves_872, g_ene_common_models_872, NULL, NULL };
 
-EneKind g_ene_common_kind_873 = { g_ene_common_files_873, g_ene_common_models_873, NULL, NULL };
+EneKind g_ene_common_kind_873 = { g_ene_common_waves_873, g_ene_common_models_873, NULL, NULL };
 
-EneKind g_ene_common_kind_874 = { g_ene_common_files_874, g_ene_common_models_874, NULL, NULL };
+EneKind g_ene_common_kind_874 = { g_ene_common_waves_874, g_ene_common_models_874, NULL, NULL };
 
-EneKind g_ene_common_kind_878 = { g_ene_common_files_878, g_ene_common_models_878, NULL, NULL };
+EneKind g_ene_common_kind_878 = { g_ene_common_waves_878, g_ene_common_models_878, NULL, NULL };
 
-EneKind g_ene_common_kind_879 = { g_ene_common_files_879, g_ene_common_models_879, NULL, NULL };
+EneKind g_ene_common_kind_879 = { g_ene_common_waves_879, g_ene_common_models_879, NULL, NULL };
 
-EneKind g_ene_common_kind_880 = { g_ene_common_files_880, g_ene_common_models_880, NULL, NULL };
+EneKind g_ene_common_kind_880 = { g_ene_common_waves_880, g_ene_common_models_880, NULL, NULL };
 
-EneKind g_ene_common_kind_881 = { g_ene_common_files_881, g_ene_common_models_881, NULL, NULL };
+EneKind g_ene_common_kind_881 = { g_ene_common_waves_881, g_ene_common_models_881, NULL, NULL };
 
-EneKind g_ene_common_kind_882 = { g_ene_common_files_882, g_ene_common_models_882, NULL, NULL };
+EneKind g_ene_common_kind_882 = { g_ene_common_waves_882, g_ene_common_models_882, NULL, NULL };
 
-EneKind g_ene_common_kind_883 = { g_ene_common_files_883, g_ene_common_models_883, NULL, NULL };
+EneKind g_ene_common_kind_883 = { g_ene_common_waves_883, g_ene_common_models_883, NULL, NULL };
 
-EneKind g_ene_common_kind_884 = { g_ene_common_files_884, g_ene_common_models_884, NULL, NULL };
+EneKind g_ene_common_kind_884 = { g_ene_common_waves_884, g_ene_common_models_884, NULL, NULL };
 
-EneKind g_ene_common_kind_885 = { g_ene_common_files_885, g_ene_common_models_885, NULL, NULL };
+EneKind g_ene_common_kind_885 = { g_ene_common_waves_885, g_ene_common_models_885, NULL, NULL };
 
-EneKind g_ene_common_kind_886 = { g_ene_common_files_886, g_ene_common_models_886, NULL, NULL };
+EneKind g_ene_common_kind_886 = { g_ene_common_waves_886, g_ene_common_models_886, NULL, NULL };
 
-EneKind g_ene_common_kind_887 = { g_ene_common_files_887, g_ene_common_models_887, NULL, NULL };
+EneKind g_ene_common_kind_887 = { g_ene_common_waves_887, g_ene_common_models_887, NULL, NULL };
 
-EneKind g_ene_common_kind_888 = { g_ene_common_files_888, g_ene_common_models_888, NULL, NULL };
+EneKind g_ene_common_kind_888 = { g_ene_common_waves_888, g_ene_common_models_888, NULL, NULL };
 
-EneKind g_ene_common_kind_889 = { g_ene_common_files_889, g_ene_common_models_889, NULL, NULL };
+EneKind g_ene_common_kind_889 = { g_ene_common_waves_889, g_ene_common_models_889, NULL, NULL };
 
-EneKind g_ene_common_kind_890 = { g_ene_common_files_890, g_ene_common_models_890, NULL, NULL };
+EneKind g_ene_common_kind_890 = { g_ene_common_waves_890, g_ene_common_models_890, NULL, NULL };
 
-EneKind g_ene_common_kind_891 = { g_ene_common_files_891, g_ene_common_models_891, NULL, NULL };
+EneKind g_ene_common_kind_891 = { g_ene_common_waves_891, g_ene_common_models_891, NULL, NULL };
 
-EneKind g_ene_common_kind_892 = { g_ene_common_files_892, g_ene_common_models_892, NULL, NULL };
+EneKind g_ene_common_kind_892 = { g_ene_common_waves_892, g_ene_common_models_892, NULL, NULL };
 
-EneKind g_ene_common_kind_893 = { g_ene_common_files_893, g_ene_common_models_893, NULL, NULL };
+EneKind g_ene_common_kind_893 = { g_ene_common_waves_893, g_ene_common_models_893, NULL, NULL };
 
-EneKind g_ene_common_kind_894 = { g_ene_common_files_894, g_ene_common_models_894, NULL, NULL };
+EneKind g_ene_common_kind_894 = { g_ene_common_waves_894, g_ene_common_models_894, NULL, NULL };
 
-EneKind g_ene_common_kind_895 = { g_ene_common_files_895, g_ene_common_models_895, NULL, NULL };
+EneKind g_ene_common_kind_895 = { g_ene_common_waves_895, g_ene_common_models_895, NULL, NULL };
 
-EneKind g_ene_common_kind_896 = { g_ene_common_files_896, g_ene_common_models_896, NULL, NULL };
+EneKind g_ene_common_kind_896 = { g_ene_common_waves_896, g_ene_common_models_896, NULL, NULL };
 
-EneKind g_ene_common_kind_897 = { g_ene_common_files_897, g_ene_common_models_897, NULL, NULL };
+EneKind g_ene_common_kind_897 = { g_ene_common_waves_897, g_ene_common_models_897, NULL, NULL };
 
-EneKind g_ene_common_kind_898 = { g_ene_common_files_898, g_ene_common_models_898, NULL, NULL };
+EneKind g_ene_common_kind_898 = { g_ene_common_waves_898, g_ene_common_models_898, NULL, NULL };
 
-EneKind g_ene_common_kind_899 = { g_ene_common_files_899, g_ene_common_models_899, NULL, NULL };
+EneKind g_ene_common_kind_899 = { g_ene_common_waves_899, g_ene_common_models_899, NULL, NULL };
 
-EneKind g_ene_common_kind_900 = { g_ene_common_files_900, g_ene_common_models_900, NULL, NULL };
+EneKind g_ene_common_kind_900 = { g_ene_common_waves_900, g_ene_common_models_900, NULL, NULL };
 
-EneKind g_ene_common_kind_901 = { g_ene_common_files_901, g_ene_common_models_901, NULL, NULL };
+EneKind g_ene_common_kind_901 = { g_ene_common_waves_901, g_ene_common_models_901, NULL, NULL };
 
-EneKind g_ene_common_kind_902 = { g_ene_common_files_902, g_ene_common_models_902, NULL, NULL };
+EneKind g_ene_common_kind_902 = { g_ene_common_waves_902, g_ene_common_models_902, NULL, NULL };
 
-EneKind g_ene_common_kind_903 = { g_ene_common_files_903, g_ene_common_models_903, NULL, NULL };
+EneKind g_ene_common_kind_903 = { g_ene_common_waves_903, g_ene_common_models_903, NULL, NULL };
 
-EneKind g_ene_common_kind_904 = { g_ene_common_files_904, g_ene_common_models_904, NULL, NULL };
+EneKind g_ene_common_kind_904 = { g_ene_common_waves_904, g_ene_common_models_904, NULL, NULL };
 
-EneKind g_ene_common_kind_905 = { g_ene_common_files_905, g_ene_common_models_905, NULL, NULL };
+EneKind g_ene_common_kind_905 = { g_ene_common_waves_905, g_ene_common_models_905, NULL, NULL };
 
-EneKind g_ene_common_kind_906 = { g_ene_common_files_906, g_ene_common_models_906, NULL, NULL };
+EneKind g_ene_common_kind_906 = { g_ene_common_waves_906, g_ene_common_models_906, NULL, NULL };
 
-EneKind g_ene_common_kind_907 = { g_ene_common_files_907, g_ene_common_models_907, NULL, NULL };
+EneKind g_ene_common_kind_907 = { g_ene_common_waves_907, g_ene_common_models_907, NULL, NULL };
 
-EneKind g_ene_common_kind_908 = { g_ene_common_files_908, g_ene_common_models_908, NULL, NULL };
+EneKind g_ene_common_kind_908 = { g_ene_common_waves_908, g_ene_common_models_908, NULL, NULL };
 
-EneKind g_ene_common_kind_909 = { g_ene_common_files_909, g_ene_common_models_909, NULL, NULL };
+EneKind g_ene_common_kind_909 = { g_ene_common_waves_909, g_ene_common_models_909, NULL, NULL };
 
-EneKind g_ene_common_kind_910 = { g_ene_common_files_910, g_ene_common_models_910, NULL, NULL };
+EneKind g_ene_common_kind_910 = { g_ene_common_waves_910, g_ene_common_models_910, NULL, NULL };
 
-EneKind g_ene_common_kind_911 = { g_ene_common_files_911, g_ene_common_models_911, NULL, NULL };
+EneKind g_ene_common_kind_911 = { g_ene_common_waves_911, g_ene_common_models_911, NULL, NULL };
 
-EneKind g_ene_common_kind_912 = { g_ene_common_files_912, g_ene_common_models_912, NULL, NULL };
+EneKind g_ene_common_kind_912 = { g_ene_common_waves_912, g_ene_common_models_912, NULL, NULL };
 
-EneKind g_ene_common_kind_913 = { g_ene_common_files_913, g_ene_common_models_913, NULL, NULL };
+EneKind g_ene_common_kind_913 = { g_ene_common_waves_913, g_ene_common_models_913, NULL, NULL };
 
-EneKind g_ene_common_kind_914 = { g_ene_common_files_914, g_ene_common_models_914, NULL, NULL };
+EneKind g_ene_common_kind_914 = { g_ene_common_waves_914, g_ene_common_models_914, NULL, NULL };
 
-EneKind g_ene_common_kind_915 = { g_ene_common_files_915, g_ene_common_models_915, NULL, NULL };
+EneKind g_ene_common_kind_915 = { g_ene_common_waves_915, g_ene_common_models_915, NULL, NULL };
 
-EneKind g_ene_common_kind_916 = { g_ene_common_files_916, g_ene_common_models_916, NULL, NULL };
+EneKind g_ene_common_kind_916 = { g_ene_common_waves_916, g_ene_common_models_916, NULL, NULL };
 
-EneKind g_ene_common_kind_917 = { g_ene_common_files_917, g_ene_common_models_917, NULL, NULL };
+EneKind g_ene_common_kind_917 = { g_ene_common_waves_917, g_ene_common_models_917, NULL, NULL };
 
-EneKind g_ene_common_kind_918 = { g_ene_common_files_918, g_ene_common_models_918, NULL, NULL };
+EneKind g_ene_common_kind_918 = { g_ene_common_waves_918, g_ene_common_models_918, NULL, NULL };
 
-EneKind g_ene_common_kind_919 = { g_ene_common_files_919, g_ene_common_models_919, NULL, NULL };
+EneKind g_ene_common_kind_919 = { g_ene_common_waves_919, g_ene_common_models_919, NULL, NULL };
 
-EneKind g_ene_common_kind_920 = { g_ene_common_files_920, g_ene_common_models_920, NULL, NULL };
+EneKind g_ene_common_kind_920 = { g_ene_common_waves_920, g_ene_common_models_920, NULL, NULL };
 
-EneKind g_ene_common_kind_921 = { g_ene_common_files_921, g_ene_common_models_921, NULL, NULL };
+EneKind g_ene_common_kind_921 = { g_ene_common_waves_921, g_ene_common_models_921, NULL, NULL };
 
-EneKind g_ene_common_kind_922 = { g_ene_common_files_922, g_ene_common_models_922, NULL, NULL };
+EneKind g_ene_common_kind_922 = { g_ene_common_waves_922, g_ene_common_models_922, NULL, NULL };
 
-EneKind g_ene_common_kind_923 = { g_ene_common_files_923, g_ene_common_models_923, NULL, NULL };
+EneKind g_ene_common_kind_923 = { g_ene_common_waves_923, g_ene_common_models_923, NULL, NULL };
 
-EneKind g_ene_common_kind_924 = { g_ene_common_files_924, g_ene_common_models_924, NULL, NULL };
+EneKind g_ene_common_kind_924 = { g_ene_common_waves_924, g_ene_common_models_924, NULL, NULL };
 
-EneKind g_ene_common_kind_925 = { g_ene_common_files_925, g_ene_common_models_925, NULL, NULL };
+EneKind g_ene_common_kind_925 = { g_ene_common_waves_925, g_ene_common_models_925, NULL, NULL };
 
-EneKind g_ene_common_kind_926 = { g_ene_common_files_926, g_ene_common_models_926, NULL, NULL };
+EneKind g_ene_common_kind_926 = { g_ene_common_waves_926, g_ene_common_models_926, NULL, NULL };
 
-EneKind g_ene_common_kind_927 = { g_ene_common_files_927, g_ene_common_models_927, NULL, NULL };
+EneKind g_ene_common_kind_927 = { g_ene_common_waves_927, g_ene_common_models_927, NULL, NULL };
 
-EneKind g_ene_common_kind_928 = { g_ene_common_files_928, g_ene_common_models_928, NULL, NULL };
+EneKind g_ene_common_kind_928 = { g_ene_common_waves_928, g_ene_common_models_928, NULL, NULL };
 
-EneKind g_ene_common_kind_929 = { g_ene_common_files_929, g_ene_common_models_929, NULL, NULL };
+EneKind g_ene_common_kind_929 = { g_ene_common_waves_929, g_ene_common_models_929, NULL, NULL };
 
-EneKind g_ene_common_kind_930 = { g_ene_common_files_930, g_ene_common_models_930, NULL, NULL };
+EneKind g_ene_common_kind_930 = { g_ene_common_waves_930, g_ene_common_models_930, NULL, NULL };
 
-EneKind g_ene_common_kind_931 = { g_ene_common_files_931, g_ene_common_models_931, NULL, NULL };
+EneKind g_ene_common_kind_931 = { g_ene_common_waves_931, g_ene_common_models_931, NULL, NULL };
 
-EneKind g_ene_common_kind_932 = { g_ene_common_files_932, g_ene_common_models_932, NULL, NULL };
+EneKind g_ene_common_kind_932 = { g_ene_common_waves_932, g_ene_common_models_932, NULL, NULL };
 
-EneKind g_ene_common_kind_933 = { g_ene_common_files_933, g_ene_common_models_933, NULL, NULL };
+EneKind g_ene_common_kind_933 = { g_ene_common_waves_933, g_ene_common_models_933, NULL, NULL };
 
-EneKind g_ene_common_kind_934 = { g_ene_common_files_934, g_ene_common_models_934, NULL, NULL };
+EneKind g_ene_common_kind_934 = { g_ene_common_waves_934, g_ene_common_models_934, NULL, NULL };
 
-EneKind g_ene_common_kind_935 = { g_ene_common_files_935, g_ene_common_models_935, NULL, NULL };
+EneKind g_ene_common_kind_935 = { g_ene_common_waves_935, g_ene_common_models_935, NULL, NULL };
 
-EneKind g_ene_common_kind_936 = { g_ene_common_files_936, g_ene_common_models_936, NULL, NULL };
+EneKind g_ene_common_kind_936 = { g_ene_common_waves_936, g_ene_common_models_936, NULL, NULL };
 
-EneKind g_ene_common_kind_937 = { g_ene_common_files_937, g_ene_common_models_937, NULL, NULL };
+EneKind g_ene_common_kind_937 = { g_ene_common_waves_937, g_ene_common_models_937, NULL, NULL };
 
-EneKind g_ene_common_kind_938 = { g_ene_common_files_938, g_ene_common_models_938, NULL, NULL };
+EneKind g_ene_common_kind_938 = { g_ene_common_waves_938, g_ene_common_models_938, NULL, NULL };
 
-EneKind g_ene_common_kind_939 = { g_ene_common_files_939, g_ene_common_models_939, NULL, NULL };
+EneKind g_ene_common_kind_939 = { g_ene_common_waves_939, g_ene_common_models_939, NULL, NULL };
 
-EneKind g_ene_common_kind_940 = { g_ene_common_files_940, g_ene_common_models_940, NULL, NULL };
+EneKind g_ene_common_kind_940 = { g_ene_common_waves_940, g_ene_common_models_940, NULL, NULL };
 
-EneKind g_ene_common_kind_941 = { g_ene_common_files_941, g_ene_common_models_941, NULL, NULL };
+EneKind g_ene_common_kind_941 = { g_ene_common_waves_941, g_ene_common_models_941, NULL, NULL };
 
-EneKind g_ene_common_kind_942 = { g_ene_common_files_942, g_ene_common_models_942, NULL, NULL };
+EneKind g_ene_common_kind_942 = { g_ene_common_waves_942, g_ene_common_models_942, NULL, NULL };
 
-EneKind g_ene_common_kind_943 = { g_ene_common_files_943, g_ene_common_models_943, NULL, NULL };
+EneKind g_ene_common_kind_943 = { g_ene_common_waves_943, g_ene_common_models_943, NULL, NULL };
 
-EneKind g_ene_common_kind_944 = { g_ene_common_files_944, g_ene_common_models_944, NULL, NULL };
+EneKind g_ene_common_kind_944 = { g_ene_common_waves_944, g_ene_common_models_944, NULL, NULL };
 
-EneKind g_ene_common_kind_945 = { g_ene_common_files_945, g_ene_common_models_945, NULL, NULL };
+EneKind g_ene_common_kind_945 = { g_ene_common_waves_945, g_ene_common_models_945, NULL, NULL };
 
-EneKind g_ene_common_kind_946 = { g_ene_common_files_946, g_ene_common_models_946, NULL, NULL };
+EneKind g_ene_common_kind_946 = { g_ene_common_waves_946, g_ene_common_models_946, NULL, NULL };
 
-EneKind g_ene_common_kind_948 = { g_ene_common_files_948, g_ene_common_models_948, NULL, g_ene_common_cols_948 };
+EneKind g_ene_common_kind_948 = { g_ene_common_waves_948, g_ene_common_models_948, NULL, g_ene_common_cols_948 };
 
-EneKind g_ene_common_kind_951 = { g_ene_common_files_951, g_ene_common_models_951, NULL, NULL };
+EneKind g_ene_common_kind_951 = { g_ene_common_waves_951, g_ene_common_models_951, NULL, NULL };
 
-EneKind g_ene_common_kind_952 = { g_ene_common_files_952, g_ene_common_models_952, NULL, NULL };
+EneKind g_ene_common_kind_952 = { g_ene_common_waves_952, g_ene_common_models_952, NULL, NULL };
 
-EneKind g_ene_common_kind_953 = { g_ene_common_files_953, g_ene_common_models_953, NULL, NULL };
+EneKind g_ene_common_kind_953 = { g_ene_common_waves_953, g_ene_common_models_953, NULL, NULL };
 
-EneKind g_ene_common_kind_954 = { g_ene_common_files_954, g_ene_common_models_954, NULL, NULL };
+EneKind g_ene_common_kind_954 = { g_ene_common_waves_954, g_ene_common_models_954, NULL, NULL };
 
-EneKind g_ene_common_kind_955 = { g_ene_common_files_955, g_ene_common_models_955, NULL, NULL };
+EneKind g_ene_common_kind_955 = { g_ene_common_waves_955, g_ene_common_models_955, NULL, NULL };
 
-EneKind g_ene_common_kind_956 = { g_ene_common_files_956, g_ene_common_models_956, NULL, NULL };
+EneKind g_ene_common_kind_956 = { g_ene_common_waves_956, g_ene_common_models_956, NULL, NULL };
 
-EneKind g_ene_common_kind_957 = { g_ene_common_files_957, g_ene_common_models_957, NULL, NULL };
+EneKind g_ene_common_kind_957 = { g_ene_common_waves_957, g_ene_common_models_957, NULL, NULL };
 
-EneKind g_ene_common_kind_958 = { g_ene_common_files_958, g_ene_common_models_958, NULL, NULL };
+EneKind g_ene_common_kind_958 = { g_ene_common_waves_958, g_ene_common_models_958, NULL, NULL };
 
-EneKind g_ene_common_kind_959 = { g_ene_common_files_959, g_ene_common_models_959, NULL, NULL };
+EneKind g_ene_common_kind_959 = { g_ene_common_waves_959, g_ene_common_models_959, NULL, NULL };
 
-EneKind g_ene_common_kind_960 = { g_ene_common_files_960, g_ene_common_models_960, NULL, NULL };
+EneKind g_ene_common_kind_960 = { g_ene_common_waves_960, g_ene_common_models_960, NULL, NULL };
 
-EneKind g_ene_common_kind_961 = { g_ene_common_files_961, g_ene_common_models_961, NULL, NULL };
+EneKind g_ene_common_kind_961 = { g_ene_common_waves_961, g_ene_common_models_961, NULL, NULL };
 
-EneKind g_ene_common_kind_962 = { g_ene_common_files_962, g_ene_common_models_962, NULL, NULL };
+EneKind g_ene_common_kind_962 = { g_ene_common_waves_962, g_ene_common_models_962, NULL, NULL };
 
-EneKind g_ene_common_kind_963 = { g_ene_common_files_963, g_ene_common_models_963, NULL, NULL };
+EneKind g_ene_common_kind_963 = { g_ene_common_waves_963, g_ene_common_models_963, NULL, NULL };
 
-EneKind g_ene_common_kind_964 = { g_ene_common_files_964, g_ene_common_models_964, NULL, NULL };
+EneKind g_ene_common_kind_964 = { g_ene_common_waves_964, g_ene_common_models_964, NULL, NULL };
 
-EneKind g_ene_common_kind_969 = { g_ene_common_files_969, g_ene_common_models_969, NULL, g_ene_common_cols_969 };
+EneKind g_ene_common_kind_969 = { g_ene_common_waves_969, g_ene_common_models_969, NULL, g_ene_common_cols_969 };
 
-EneKind g_ene_common_kind_970 = { g_ene_common_files_970, g_ene_common_models_970, NULL, NULL };
+EneKind g_ene_common_kind_970 = { g_ene_common_waves_970, g_ene_common_models_970, NULL, NULL };
 
-EneKind g_ene_common_kind_971 = { g_ene_common_files_971, g_ene_common_models_971, NULL, g_ene_common_cols_971 };
+EneKind g_ene_common_kind_971 = { g_ene_common_waves_971, g_ene_common_models_971, NULL, g_ene_common_cols_971 };
 
-EneKind g_ene_common_kind_973 = { g_ene_common_files_973, g_ene_common_models_973, NULL, NULL };
+EneKind g_ene_common_kind_973 = { g_ene_common_waves_973, g_ene_common_models_973, NULL, NULL };
 
-EneKind g_ene_common_kind_974 = { g_ene_common_files_974, g_ene_common_models_974, NULL, NULL };
+EneKind g_ene_common_kind_974 = { g_ene_common_waves_974, g_ene_common_models_974, NULL, NULL };
 
-EneKind g_ene_common_kind_975 = { g_ene_common_files_975, g_ene_common_models_975, NULL, NULL };
+EneKind g_ene_common_kind_975 = { g_ene_common_waves_975, g_ene_common_models_975, NULL, NULL };
 
-EneKind g_ene_common_kind_978 = { g_ene_common_files_978, g_ene_common_models_978, NULL, NULL };
+EneKind g_ene_common_kind_978 = { g_ene_common_waves_978, g_ene_common_models_978, NULL, NULL };
 
-EneKind g_ene_common_kind_979 = { g_ene_common_files_979, g_ene_common_models_979, NULL, NULL };
+EneKind g_ene_common_kind_979 = { g_ene_common_waves_979, g_ene_common_models_979, NULL, NULL };
 
-EneKind g_ene_common_kind_980 = { g_ene_common_files_980, g_ene_common_models_980, NULL, NULL };
+EneKind g_ene_common_kind_980 = { g_ene_common_waves_980, g_ene_common_models_980, NULL, NULL };
 
-EneKind g_ene_common_kind_981 = { g_ene_common_files_981, g_ene_common_models_981, NULL, NULL };
+EneKind g_ene_common_kind_981 = { g_ene_common_waves_981, g_ene_common_models_981, NULL, NULL };
 
-EneKind g_ene_common_kind_982 = { g_ene_common_files_982, g_ene_common_models_982, NULL, NULL };
+EneKind g_ene_common_kind_982 = { g_ene_common_waves_982, g_ene_common_models_982, NULL, NULL };
 
-EneKind g_ene_common_kind_983 = { g_ene_common_files_983, g_ene_common_models_983, NULL, g_ene_common_cols_983 };
+EneKind g_ene_common_kind_983 = { g_ene_common_waves_983, g_ene_common_models_983, NULL, g_ene_common_cols_983 };
 
-EneKind g_ene_common_kind_984 = { g_ene_common_files_984, g_ene_common_models_984, NULL, NULL };
+EneKind g_ene_common_kind_984 = { g_ene_common_waves_984, g_ene_common_models_984, NULL, NULL };
 
-EneKind g_ene_common_kind_994 = { g_ene_common_files_994, g_ene_common_models_994, NULL, g_ene_common_cols_994 };
+EneKind g_ene_common_kind_994 = { g_ene_common_waves_994, g_ene_common_models_994, NULL, g_ene_common_cols_994 };
 
-EneKind g_ene_common_kind_995 = { g_ene_common_files_995, g_ene_common_models_995, NULL, g_ene_common_cols_995 };
+EneKind g_ene_common_kind_995 = { g_ene_common_waves_995, g_ene_common_models_995, NULL, g_ene_common_cols_995 };
 
-EneKind g_ene_common_kind_996 = { g_ene_common_files_996, g_ene_common_models_996, NULL, g_ene_common_cols_996 };
+EneKind g_ene_common_kind_996 = { g_ene_common_waves_996, g_ene_common_models_996, NULL, g_ene_common_cols_996 };
 
-EneKind g_ene_common_kind_997 = { g_ene_common_files_997, g_ene_common_models_997, NULL, g_ene_common_cols_997 };
+EneKind g_ene_common_kind_997 = { g_ene_common_waves_997, g_ene_common_models_997, NULL, g_ene_common_cols_997 };
 
-EneKind g_ene_common_kind_998 = { g_ene_common_files_998, g_ene_common_models_998, NULL, g_ene_common_cols_998 };
+EneKind g_ene_common_kind_998 = { g_ene_common_waves_998, g_ene_common_models_998, NULL, g_ene_common_cols_998 };
 
-EneKind g_ene_common_kind_999 = { g_ene_common_files_999, g_ene_common_models_999, NULL, g_ene_common_cols_999 };
+EneKind g_ene_common_kind_999 = { g_ene_common_waves_999, g_ene_common_models_999, NULL, g_ene_common_cols_999 };
 
-EneKind g_ene_common_kind_1000 = { g_ene_common_files_1000, g_ene_common_models_1000, NULL, NULL };
+EneKind g_ene_common_kind_1000 = { g_ene_common_waves_1000, g_ene_common_models_1000, NULL, NULL };
 
-EneKind g_ene_common_kind_1001 = { g_ene_common_files_1001, g_ene_common_models_1001, NULL, NULL };
+EneKind g_ene_common_kind_1001 = { g_ene_common_waves_1001, g_ene_common_models_1001, NULL, NULL };
 
-EneKind g_ene_common_kind_1004 = { g_ene_common_files_1004, g_ene_common_models_1004, NULL, NULL };
+EneKind g_ene_common_kind_1004 = { g_ene_common_waves_1004, g_ene_common_models_1004, NULL, NULL };
 
-EneKind g_ene_common_kind_1005 = { g_ene_common_files_1005, g_ene_common_models_1005, NULL, NULL };
+EneKind g_ene_common_kind_1005 = { g_ene_common_waves_1005, g_ene_common_models_1005, NULL, NULL };
 
-EneKind g_ene_common_kind_1006 = { g_ene_common_files_1006, g_ene_common_models_1006, NULL, NULL };
+EneKind g_ene_common_kind_1006 = { g_ene_common_waves_1006, g_ene_common_models_1006, NULL, NULL };
 
-EneKind g_ene_common_kind_1009 = { g_ene_common_files_1009, g_ene_common_models_1009, NULL, NULL };
+EneKind g_ene_common_kind_1009 = { g_ene_common_waves_1009, g_ene_common_models_1009, NULL, NULL };
 
-EneKind g_ene_common_kind_1010 = { g_ene_common_files_1010, g_ene_common_models_1010, NULL, NULL };
+EneKind g_ene_common_kind_1010 = { g_ene_common_waves_1010, g_ene_common_models_1010, NULL, NULL };
 
-EneKind g_ene_common_kind_1011 = { g_ene_common_files_1011, g_ene_common_models_1011, NULL, NULL };
+EneKind g_ene_common_kind_1011 = { g_ene_common_waves_1011, g_ene_common_models_1011, NULL, NULL };
 
-EneKind g_ene_common_kind_1012 = { g_ene_common_files_1012, g_ene_common_models_1012, NULL, NULL };
+EneKind g_ene_common_kind_1012 = { g_ene_common_waves_1012, g_ene_common_models_1012, NULL, NULL };
 
-EneKind g_ene_common_kind_1013 = { g_ene_common_files_1013, g_ene_common_models_1013, NULL, NULL };
+EneKind g_ene_common_kind_1013 = { g_ene_common_waves_1013, g_ene_common_models_1013, NULL, NULL };
 
-EneKind g_ene_common_kind_1014 = { g_ene_common_files_1014, g_ene_common_models_1014, NULL, NULL };
+EneKind g_ene_common_kind_1014 = { g_ene_common_waves_1014, g_ene_common_models_1014, NULL, NULL };
 
-EneKind g_ene_common_kind_1015 = { g_ene_common_files_1015, g_ene_common_models_1015, NULL, NULL };
+EneKind g_ene_common_kind_1015 = { g_ene_common_waves_1015, g_ene_common_models_1015, NULL, NULL };
 
-EneKind g_ene_common_kind_1016 = { g_ene_common_files_1016, g_ene_common_models_1016, NULL, NULL };
+EneKind g_ene_common_kind_1016 = { g_ene_common_waves_1016, g_ene_common_models_1016, NULL, NULL };
 
-EneKind g_ene_common_kind_1017 = { g_ene_common_files_1017, g_ene_common_models_1017, NULL, NULL };
+EneKind g_ene_common_kind_1017 = { g_ene_common_waves_1017, g_ene_common_models_1017, NULL, NULL };
 
-EneKind g_ene_common_kind_1018 = { g_ene_common_files_1018, g_ene_common_models_1018, NULL, NULL };
+EneKind g_ene_common_kind_1018 = { g_ene_common_waves_1018, g_ene_common_models_1018, NULL, NULL };
 
-EneKind g_ene_common_kind_1019 = { g_ene_common_files_1019, g_ene_common_models_1019, NULL, NULL };
+EneKind g_ene_common_kind_1019 = { g_ene_common_waves_1019, g_ene_common_models_1019, NULL, NULL };
 
-EneKind g_ene_common_kind_1021 = { g_ene_common_files_1021, g_ene_common_models_1021, NULL, NULL };
+EneKind g_ene_common_kind_1021 = { g_ene_common_waves_1021, g_ene_common_models_1021, NULL, NULL };
 
-EneKind g_ene_common_kind_1022 = { g_ene_common_files_1022, g_ene_common_models_1022, NULL, g_ene_common_cols_1022 };
+EneKind g_ene_common_kind_1022 = { g_ene_common_waves_1022, g_ene_common_models_1022, NULL, g_ene_common_cols_1022 };
 
-EneKind g_ene_common_kind_1023 = { g_ene_common_files_1023, g_ene_common_models_1023, NULL, g_ene_common_cols_1023 };
+EneKind g_ene_common_kind_1023 = { g_ene_common_waves_1023, g_ene_common_models_1023, NULL, g_ene_common_cols_1023 };
 
-EneKind g_ene_common_kind_1026 = { g_ene_common_files_1026, g_ene_common_models_1026, NULL, NULL };
+EneKind g_ene_common_kind_1026 = { g_ene_common_waves_1026, g_ene_common_models_1026, NULL, NULL };
 
-EneKind g_ene_common_kind_1027 = { g_ene_common_files_1027, g_ene_common_models_1027, NULL, NULL };
+EneKind g_ene_common_kind_1027 = { g_ene_common_waves_1027, g_ene_common_models_1027, NULL, NULL };
 
-EneKind g_ene_common_kind_1028 = { g_ene_common_files_1028, g_ene_common_models_1028, NULL, NULL };
+EneKind g_ene_common_kind_1028 = { g_ene_common_waves_1028, g_ene_common_models_1028, NULL, NULL };
 
-EneKind g_ene_common_kind_1029 = { g_ene_common_files_1029, g_ene_common_models_1029, NULL, NULL };
+EneKind g_ene_common_kind_1029 = { g_ene_common_waves_1029, g_ene_common_models_1029, NULL, NULL };
 
-EneKind g_ene_common_kind_1030 = { g_ene_common_files_1030, g_ene_common_models_1030, NULL, NULL };
+EneKind g_ene_common_kind_1030 = { g_ene_common_waves_1030, g_ene_common_models_1030, NULL, NULL };
 
 EneKind *g_ene_common_kinds[1030] = {
     &g_ene_common_kind_1,
@@ -5700,7 +5700,7 @@ void kouka_bmb1_act2(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 126;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Eeffect_alpha = 0xF8;
     ene_util_set_model(task, 3);
     ene_util_face_cam(task);
@@ -5786,7 +5786,7 @@ void ene_common_big_explosion_air_start(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 126;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Eeffect_alpha = 0xFC;
     ene_util_set_model(task, 3);
     ene_util_face_cam(task);
@@ -5868,7 +5868,7 @@ void ene_common_sparkle_start(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Eeffect_alpha = 0xFC;
 
     if (task->Evy == 0.0f) {
@@ -5918,7 +5918,7 @@ void ene_common_smoke_start(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Eeffect_alpha = 0xF0;
     ene_util_set_model(task, 6);
     ene_util_face_cam(task);
@@ -6419,7 +6419,7 @@ void ene_common_still_smoke_init(Task *task, ObjSolid *obj)
     obj->init_glist = (Gfx *)((unsigned int)ene_util_env_color_dl(task, 180, 255, 255, 255)
                               | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     ene_util_set_model(task, 6);
     ene_util_face_cam(task);
     ocs_player_tex_anim_set(task, 2, 0.5f, 1);
@@ -6434,7 +6434,7 @@ void ene_common_item_sparkle_init(Task *task, ObjSolid *obj)
     obj->init_glist = (Gfx *)((unsigned int)ene_util_env_color_dl(task, 140, 255, 255, 0)
                               | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
 
     ene_util_set_model(task, 5);
     ene_util_face_cam(task);
@@ -6579,9 +6579,9 @@ void ene_common_tree_init(Task *task, ObjSolid *obj)
 {
     obj->sx = obj->sy = obj->sz = 10.0f;
     obj->AModel = (unsigned int)g_ene_common_tree_models[task->Etree_idx];
-    obj->SegWave[0].file_id = g_ene_common_tree_files[task->Etree_idx];
-    obj->SegWave[1].file_id = FILE_TREE;
-    obj->SegWave[2].file_id = FILE_ITEM_EFFECT;
+    obj->SegWave[0].wave_no = g_ene_common_tree_waves[task->Etree_idx];
+    obj->SegWave[1].wave_no = WAVE_TREE;
+    obj->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
     wave_uty_set_solid_segments(obj);
 
     if (task->Etree_tex_edge == 0) {
@@ -6638,7 +6638,7 @@ void ene_common_bouncing_dango_move(Task *task, ObjSolid *obj)
 void ene_common_bouncing_dango_init(Task *task, ObjSolid *obj)
 {
     PRINTF(("はねだんごをセットします。\n"));
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
                     | ENE_FLAG_UNK_80 | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT
                     | ENE_FLAG_NO_DMG | ENE_FLAG_GRAVITY | ENE_FLAG_STAGE_PUSH
                     | ENE_FLAG_RIDE_COLLIDE;
@@ -6668,7 +6668,7 @@ void ene_common_koban_init(Task *task, ObjSolid *obj)
 {
     PRINTF(("小判をセットします。\n"));
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
                     | ENE_FLAG_UNK_80 | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT
                     | ENE_FLAG_NO_DMG | ENE_FLAG_GRAVITY | ENE_FLAG_STAGE_PUSH
                     | ENE_FLAG_RIDE_COLLIDE;
@@ -6739,7 +6739,7 @@ void ene_common_large_koban_init(Task *task, ObjSolid *obj)
 {
     PRINTF(("ちょっと大きめの小判をセットします。\n"));
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
                     | ENE_FLAG_UNK_80 | ENE_FLAG_FALL_OUT | ENE_FLAG_NO_DMG;
     task->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
     task->hit_kind = HIT_KIND_PICKUP;
@@ -6771,7 +6771,7 @@ void ene_common_ride_koban_init(Task *task, ObjSolid *obj)
 {
     PRINTF(("乗り当たりを見る小判をセットします。\n"));
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_ATK
                     | ENE_FLAG_UNK_80 | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT
                     | ENE_FLAG_NO_DMG | ENE_FLAG_GRAVITY | ENE_FLAG_STAGE_PUSH
                     | ENE_FLAG_RIDE_COLLIDE;

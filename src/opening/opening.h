@@ -72,7 +72,7 @@ typedef struct OpeningBeamWork {
 
 typedef struct OpeningImgFrame {
     /* 0x00 */ unsigned char *image;
-    /* 0x04 */ unsigned short file_id;
+    /* 0x04 */ unsigned short wave_no;
     /* 0x06 */ unsigned char pad_06[0x2];
 } OpeningImgFrame;  // size = 0x8
 

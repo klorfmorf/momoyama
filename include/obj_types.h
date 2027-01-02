@@ -10,10 +10,10 @@
 #define ANI_FG_TALK_2 0x10
 #define ANI_FG_SHADOW 0x20
 
-typedef struct LoadedFile {
-    /* 0x00 */ unsigned short file_id;
+typedef struct Wave {
+    /* 0x00 */ unsigned short wave_no;
     /* 0x04 */ int data;
-} LoadedFile;  // size = 0x8
+} Wave;  // size = 0x8
 
 typedef struct Obj {
     /* 0x00 */ struct Obj *next;
@@ -65,7 +65,7 @@ typedef struct ObjSolid {
     /* 0x28 */ float time;
     /* 0x2C */ unsigned int AModel;
     /* 0x30 */ Gfx *init_glist;
-    /* 0x34 */ LoadedFile SegWave[6];
+    /* 0x34 */ Wave SegWave[6];
     /* 0x64 */ unsigned char hidden;
     /* 0x65 */ signed char cull;
     /* 0x68 */ float cull_size[2];

@@ -21,7 +21,7 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/atlas/atlas.h"
 
 // clang-format off
@@ -135,7 +135,7 @@ Task *koryuta_body_create(Task *task, int segment)
     }
 
     okutani_add_solid(body, id, g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.03f, 0.03f,
-                      0.03f, FILE_ATLAS, 0);
+                      0.03f, WAVE_ATLAS, 0);
 
     if (segment < 7) {
         KORYUTA_BODY_WORK(body)->next = koryuta_body_create(body, segment + 1);
@@ -173,7 +173,7 @@ Task *koryuta_head_create(Task *task)
     link3D_set_pos(head, 0.0f, 0.0f, -2.18f);
     link3D_update(head);
     okutani_add_solid(head, ANIME_MODEL(g_atlas_koryuta_head_dl), g_gfx_data_lit_opa_dl, 0.0f, 0.0f,
-                      0.0f, 0, 0, 0, 0.03f, 0.03f, 0.03f, FILE_ATLAS, 0);
+                      0.0f, 0, 0, 0, 0.03f, 0.03f, 0.03f, WAVE_ATLAS, 0);
 
     return head;
 }

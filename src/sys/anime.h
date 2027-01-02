@@ -39,10 +39,10 @@
 #define ANIME_REF_SOLID(solid, v)                                                             \
     ((g_anime_cur_ref = (v))                                                                  \
          ? ((g_anime_cur_ref & K0BASE) ? g_anime_cur_ref                                      \
-            : (g_anime_cur_ref > FILE_SEGMENT_ADDR)                                           \
-                ? (solid)->SegWave[((g_anime_cur_ref >> 24) & 0xF) - FILE_SEGMENT_FIRST].data \
-                      + (g_anime_cur_ref & FILE_OFFSET_MASK)                                  \
-                : (solid)->SegWave[0].data + (g_anime_cur_ref & FILE_OFFSET_MASK))            \
+            : (g_anime_cur_ref > WAVE_SEGMENT_ADDR)                                           \
+                ? (solid)->SegWave[((g_anime_cur_ref >> 24) & 0xF) - WAVE_SEGMENT_FIRST].data \
+                      + (g_anime_cur_ref & WAVE_OFFSET_MASK)                                  \
+                : (solid)->SegWave[0].data + (g_anime_cur_ref & WAVE_OFFSET_MASK))            \
          : 0)
 #define ANIME_REF(v)         ANIME_REF_SOLID(g_anime_cur_solid, v)
 #define ANIME_KEY(i)         (g_anime_cur_keys[i])
@@ -53,7 +53,7 @@
 typedef enum AnimeKind {
     ANIME_KIND_DEMO = 0x00000000,
     ANIME_KIND_ANIME = 0x10000000,
-    ANIME_KIND_CAM = 0x20000000,
+    ANIME_KIND_CAMERA = 0x20000000,
     ANIME_KIND_LIGHT = 0x30000000,
     ANIME_KIND_MODEL = 0x40000000,
     ANIME_KIND_AMBIENT = 0x50000000,
@@ -61,7 +61,7 @@ typedef enum AnimeKind {
     ANIME_KIND_JMODEL = 0x70000000
 } AnimeKind;
 
-typedef struct AnimeCam {
+typedef struct AnimeCamera {
     /* 0x00 */ Vec3f eye;
     /* 0x0C */ Vec3f at;
     /* 0x18 */ unsigned short roll;
@@ -83,16 +83,16 @@ typedef struct AnimeCam {
     /* 0x54 */ float top;
     /* 0x58 */ float right;
     /* 0x5C */ float bottom;
-} AnimeCam;  // size = 0x60
+} AnimeCamera;  // size = 0x60
 
-typedef struct AnimeCamKeys {
+typedef struct AnimeCameraKeys {
     /* 0x00 */ unsigned short eye[3];
     /* 0x06 */ unsigned short at[3];
     /* 0x0C */ unsigned short roll;
     /* 0x0E */ unsigned short fovy;
     /* 0x10 */ unsigned short near;
     /* 0x12 */ unsigned short far;
-} AnimeCamKeys;  // size = 0x14
+} AnimeCameraKeys;  // size = 0x14
 
 typedef struct AnimeAmbient {
     /* 0x00 */ unsigned char col[3];
@@ -128,8 +128,8 @@ typedef struct AnimeMtx {
 void anime_init_frame(void);
 void anime_commit_lights(void);
 int anime_draw(ObjSolid *solid);
-void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4]);
-void anime_set_cam(AnimeCam *camera, float (*mf)[4]);
+void anime_set_cam_from_keys(AnimeCameraKeys *keys, float (*mf)[4]);
+void anime_set_cam(AnimeCamera *camera, float (*mf)[4]);
 void anime_add_light_from_keys(AnimeLightKeys *keys);
 void anime_set_ambient(AnimeAmbient *ambient);
 void anime_add_light(AnimeLight *light);
@@ -154,7 +154,7 @@ void anime_get_key_rot(AnimeJoint *joint, unsigned short *rot);
 unsigned short anime_decode_key(unsigned short pos, int frame_a, short *out_a, int frame_b);
 float anime_get_frame_count(ObjSolid *solid);
 void anime_set_default_ambient(unsigned char r, unsigned char g, unsigned char b);
-void anime_set_view(AnimeCam *camera);
+void anime_set_view(AnimeCamera *camera);
 int anime_spawn_parts(void *task, ObjSolid *src);
 int anime_locate_joint(ObjSolid *out, ObjSolid *solid, int target);
 int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, float frame,

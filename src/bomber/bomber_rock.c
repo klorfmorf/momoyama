@@ -13,7 +13,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/rock/rock.h"
 
 // clang-format off
@@ -193,7 +193,7 @@ Task *bomber_rock_create(Task *task, unsigned char mode, float size, unsigned ch
     scale = size / 15.0;
     burst = tsk_create_model_last_from(parent, bomber_rock_init, ANIME_MODEL(g_rock_dl_100), NULL,
                                        0.0f, 0.0f, 0.0f, rot[0], rot[1], rot[2], scale * 0.1,
-                                       scale * 0.1, scale * 0.1, FILE_ROCK, 0);
+                                       scale * 0.1, scale * 0.1, WAVE_ROCK, 0);
     if (burst != NULL) {
         BOMBER_WORK(burst)->game = game;
         list = bomber_util_alloc_dl(burst);
@@ -320,7 +320,7 @@ ObjSolid *bomber_rock_add(Task *burst, float size, unsigned char alpha, short ti
         particle->rx = (okutani_rand(128) * 8) & 0xFFFF;
         particle->ry = (okutani_rand(128) * 8) & 0xFFFF;
         particle->rz = (okutani_rand(128) * 8) & 0xFFFF;
-        particle->SegWave[0].file_id = FILE_ROCK;
+        particle->SegWave[0].wave_no = WAVE_ROCK;
 
         wave_uty_set_solid_segments(particle);
         BOMBER_ROCK_SOLID_WORK(particle)->alpha = alpha;

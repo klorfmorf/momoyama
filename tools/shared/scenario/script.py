@@ -184,7 +184,7 @@ STRUCTS = {
 # Struct used for names without a prefix (#coins refers to g_stats.coins)
 DEFAULT_STRUCT = Struct("SaveStats", "g_stats", "sys/save.h")
 
-FILE_IDS = "g_scenario_file_ids"
+WAVE_NOS = "g_scenario_wave_nos"
 
 
 def script_lines(path: Path) -> Iterator[tuple[int, str]]:

@@ -78,7 +78,7 @@ void ryu_demo_init(Task *task, ObjSolid *obj)
     }
 
     work = RYU_DEMO_WORK(task)->work;
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     if ((*flag_test)(SAVE_FLAG_KORYUTA_FREED)) {
         PRINTF(("DEMO: 竜ステージクリアしているのでデモなし\n"));
@@ -119,7 +119,7 @@ void ryu_demo_init(Task *task, ObjSolid *obj)
 void ryu_demo_set_cam(Task *task, ObjSolid *obj)
 {
     RyuDemoSubWork *work = RYU_DEMO_WORK(task)->work;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     PRINTF(("DEMO: カメラセット\n"));
 
@@ -190,7 +190,7 @@ void ryu_demo_start(Task *header, ObjSolid *model)
     Task *head = RYU_HEAD;
     Task *dragon = RYU_DRAGON;
     int level;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (work->cam != NULL) {
         key = (*dracam_get_cam)(work->cam);
@@ -353,7 +353,7 @@ void ryu_demo_start(Task *header, ObjSolid *model)
 void ryu_demo_end(Task *task, ObjSolid *obj)
 {
     RyuDemoSubWork *work = RYU_DEMO_WORK(task)->work;
-    AnimeCam *key = (*dracam_get_cam)(work->cam);
+    AnimeCamera *key = (*dracam_get_cam)(work->cam);
     Task *head = RYU_HEAD;
     ObjSolid *node = (ObjSolid *)head->obj_head;
     Task *dragon = RYU_DRAGON;

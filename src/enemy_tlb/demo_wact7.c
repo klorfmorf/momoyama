@@ -20,7 +20,7 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -57,13 +57,13 @@ Vec3f g_demo_wact7_cam_pos[4] = {
 // clang-format on
 
 Task *demo_wact7_create_child(Task *parent, TaskFunc func, unsigned char category,
-                              unsigned short file_id)
+                              unsigned short wave_no)
 {
     Task *task = (*ene_util_create_child)(parent, func, category);
 
     if (task != NULL) {
-        task->file.file_id = file_id;
-        task->file.data = (*wave_uty_get_addr)(file_id);
+        task->wave.wave_no = wave_no;
+        task->wave.data = (*wave_uty_get_addr)(wave_no);
     }
 
     return task;
@@ -123,7 +123,7 @@ void demo_wact7_flash_main(Task *task, ObjSolid *obj)
 Task *demo_wact7_flash_create(Task *parent, int r, int g, int b, int alpha, int in_frames,
                               int hold_frames, int out_frames)
 {
-    Task *task = (*tsk_create_last_from)(parent, demo_wact7_flash_main, FILE_DEMO_WACT7_TLB);
+    Task *task = (*tsk_create_last_from)(parent, demo_wact7_flash_main, WAVE_DEMO_WACT7_TLB);
     DemoFlashWork *L;
 
     if (task == NULL) {
@@ -194,7 +194,7 @@ void demo_wact7_alarm_main(Task *task, ObjSolid *obj)
 
 Task *demo_wact7_alarm_create(Task *parent)
 {
-    Task *task = (*tsk_create_last_from)(parent, demo_wact7_alarm_main, FILE_DEMO_WACT7_TLB);
+    Task *task = (*tsk_create_last_from)(parent, demo_wact7_alarm_main, WAVE_DEMO_WACT7_TLB);
 
     if (task == NULL) {
         return NULL;
@@ -291,7 +291,7 @@ void demo_wact7_polon_set_pose(Task *task, int pose)
 Task *demo_wact7_polon_create(Task *parent, float x, float y, float z)
 {
     Task *task = (*demo_wact7_create_child)(parent, demo_wact7_polon_main, ENE_CATEGORY_MAIN,
-                                            FILE_DEMO_WACT7_TLB);
+                                            WAVE_DEMO_WACT7_TLB);
     DemoWact7PolonWork *L = DEMO_WACT7_POLON_WORK(task);
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
@@ -362,7 +362,7 @@ void demo_wact7_ranko_main(Task *task, ObjSolid *obj)
 
     gfx = L->dl;
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, FILE_DEMO_WACT7_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, WAVE_DEMO_WACT7_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);
@@ -447,7 +447,7 @@ void demo_wact7_ranko_set_pose(Task *task, int pose)
 Task *demo_wact7_ranko_create(Task *parent, float x, float y, float z)
 {
     Task *task = (*demo_wact7_create_child)(parent, demo_wact7_ranko_main, ENE_CATEGORY_MAIN,
-                                            FILE_DEMO_WACT7_TLB);
+                                            WAVE_DEMO_WACT7_TLB);
     DemoWact7HologramWork *L;
     ObjSolid *model;
 
@@ -515,7 +515,7 @@ void demo_wact7_danshin_main(Task *task, ObjSolid *obj)
 
     gfx = L->dl;
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, FILE_DEMO_WACT7_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, WAVE_DEMO_WACT7_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);
@@ -577,7 +577,7 @@ void demo_wact7_danshin_set_pose(Task *task, int pose)
 Task *demo_wact7_danshin_create(Task *parent, float x, float y, float z)
 {
     Task *task = (*demo_wact7_create_child)(parent, demo_wact7_danshin_main, ENE_CATEGORY_MAIN,
-                                            FILE_DEMO_WACT7_TLB);
+                                            WAVE_DEMO_WACT7_TLB);
     DemoWact7HologramWork *L;
     ObjSolid *model;
 
@@ -612,7 +612,7 @@ Task *demo_wact7_danshin_create(Task *parent, float x, float y, float z)
 void demo_wact7_main(Task *task, ObjSolid *obj)
 {
     DemoWact7Work *L = DEMO_WACT7_WORK(task);
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     switch (L->step) {
         case 0:

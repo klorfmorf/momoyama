@@ -16,7 +16,7 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/gnote/gnote.h"
 
 // clang-format off
@@ -37,7 +37,7 @@ unsigned char *g_gnote_no_pak_texts[2] = { "The Controller Pak\001   not connect
 unsigned char *g_gnote_pak_error_text = "   Problem with \001the Controller Pak.";
 #endif
 
-unsigned short g_gnote_files[] = { FILE_GNOTE, 0 };
+unsigned short g_gnote_waves[] = { WAVE_GNOTE, 0 };
 
 Gfx g_gnote_copy_mode_dl[] = {
     gsDPPipeSync(),
@@ -68,9 +68,9 @@ void gnote_load_tex(void)
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     wave_uty_init();
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(g_gnote_files);
-    g_gnote_back_left = yamamoto_alloc_tex(160, 240, 16, 0, g_gnote_tex_1, FILE_GNOTE);
-    g_gnote_back_right = yamamoto_alloc_tex(160, 240, 16, 0, g_gnote_tex_2, FILE_GNOTE);
+    wave_uty_load_list(g_gnote_waves);
+    g_gnote_back_left = yamamoto_alloc_tex(160, 240, 16, 0, g_gnote_tex_1, WAVE_GNOTE);
+    g_gnote_back_right = yamamoto_alloc_tex(160, 240, 16, 0, g_gnote_tex_2, WAVE_GNOTE);
 }
 
 Gfx *gnote_begin_copy(Gfx *gfx)
@@ -83,7 +83,7 @@ Gfx *gnote_begin_copy(Gfx *gfx)
 Gfx *gnote_draw_tile(Gfx *gfx, int x, int y, int width, int height, int sprite, int s, int t)
 {
     ObjSpriteTex *entry = &g_yamamoto_tex_table[sprite];
-    unsigned short *texels = (unsigned short *)GetAddress((int)entry->data, entry->file);
+    unsigned short *texels = (unsigned short *)GetAddress((int)entry->data, entry->wave);
     int right;
     int bottom;
 
@@ -187,7 +187,7 @@ Gfx *gnote_draw_note(Gfx *gfx, int x, int y, int file)
     int width = 200;
     int height = 10;
     int last_height = 2;
-    unsigned short *image = (unsigned short *)GetAddress((int)g_gnote_tex_3, FILE_GNOTE);
+    unsigned short *image = (unsigned short *)GetAddress((int)g_gnote_tex_3, WAVE_GNOTE);
     unsigned char *name = (unsigned char *)g_pak_mem_pak_ptr->files[file].game_name;
     unsigned char *ext = (unsigned char *)g_pak_mem_pak_ptr->files[file].ext_name;
     int pages = g_pak_mem_pak_ptr->files[file].file_size >> 8;

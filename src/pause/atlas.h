@@ -96,7 +96,7 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
 void atlas_fade_in(Task *atlas, ObjSolid *obj);
 void atlas_fade_out(Task *atlas, ObjSolid *obj);
 void atlas_control(Task *atlas, ObjSolid *obj);
-void atlas_load_files(void);
+void atlas_load_waves(void);
 void atlas_delete(Task *task);
 Task *atlas_create(Task *task, int mode, int count, int character, int stage, float stage_x,
                    float stage_y);

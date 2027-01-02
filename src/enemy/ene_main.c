@@ -23,24 +23,24 @@
 unsigned char g_ene_main_total_enemy_suu;
 // clang-format on
 
-int ene_main_files_changed(void)
+int ene_main_waves_changed(void)
 {
     StageDef *stage = g_ene_stage_defs[g_sys->stage_no];
 
-    if (g_sys->load_files_function != stage->load_files_function) {
+    if (g_sys->load_waves_function != stage->load_waves_function) {
         return 1;
     }
 
     return 0;
 }
 
-void ene_main_load_files(void)
+void ene_main_load_waves(void)
 {
     StageDef *stage = g_ene_stage_defs[g_sys->stage_no];
 
     PRINTF((" Enemy_wave1 %d\n", g_sys->stage_no));
-    g_sys->load_files_function = stage->load_files_function;
-    g_sys->load_files_function();
+    g_sys->load_waves_function = stage->load_waves_function;
+    g_sys->load_waves_function();
     PRINTF((" Enemy_wave2 \n"));
 }
 
@@ -124,7 +124,7 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
     g_ene_mgr.unk_28 = 0;
     g_ene_mgr.spawns = NULL;
     g_ene_mgr.spawn_source_text = NULL;
-    g_ene_mgr.file_spawns = NULL;
+    g_ene_mgr.wave_spawns = NULL;
     g_ene_mgr.cells = NULL;
     g_ene_mgr.grid_header = NULL;
 
@@ -132,11 +132,11 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
     if (stage != NULL) {
         g_ene_mgr.spawns = stage->spawns;
         g_ene_mgr.spawn_source_text = stage->spawn_source_text;
-        g_ene_mgr.file_id = stage->file_id;
-        g_ene_mgr.grid_header = grid = (EneGrid *)GetAddress((int)stage->grid, stage->file_id);
-        g_ene_mgr.file_spawns = (EneSpawn *)GetAddress((int)stage->file_spawns, stage->file_id);
+        g_ene_mgr.wave_no = stage->wave_no;
+        g_ene_mgr.grid_header = grid = (EneGrid *)GetAddress((int)stage->grid, stage->wave_no);
+        g_ene_mgr.wave_spawns = (EneSpawn *)GetAddress((int)stage->wave_spawns, stage->wave_no);
 
-        g_ene_mgr.cells = (EneSpawn **)GetAddress((int)stage->cells, stage->file_id);
+        g_ene_mgr.cells = (EneSpawn **)GetAddress((int)stage->cells, stage->wave_no);
         if (g_ene_mgr.cells != NULL) {
             g_ene_mgr.cell_x = grid->cell_x;
             g_ene_mgr.cell_y = grid->cell_y;
@@ -164,11 +164,11 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
 
                 holder = ene_util_get_parent(task, g_ene_spawn_categories[g_ene_def->type - 1]);
                 if (holder != NULL) {
-                    object = tsk_create_model_file_last_from(
+                    object = tsk_create_model_wave_last_from(
                         holder, g_ene_spawn_funcs[g_ene_def->type - 1], 0,
                         (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
                         0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
-                        g_ene_spawn_files[g_ene_def->type - 1]);
+                        g_ene_spawn_waves[g_ene_def->type - 1]);
                     if (object != NULL) {
                         ene_util_spawn_init(object, g_ene_spawn);
                     }
@@ -176,23 +176,23 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
             }
         }
 
-        if (g_ene_mgr.file_spawns != NULL) {
+        if (g_ene_mgr.wave_spawns != NULL) {
             for (g_ene_main_total_enemy_suu = 0;; g_ene_main_total_enemy_suu++) {
-                g_ene_spawn = (EneSpawn *)((unsigned char *)g_ene_mgr.file_spawns
+                g_ene_spawn = (EneSpawn *)((unsigned char *)g_ene_mgr.wave_spawns
                                            + g_ene_main_total_enemy_suu * sizeof(EneSpawn));
                 g_ene_def = g_ene_spawn->def;
-                g_ene_def = (EneDef *)GetAddress((int)g_ene_def, g_ene_mgr.file_id);
+                g_ene_def = (EneDef *)GetAddress((int)g_ene_def, g_ene_mgr.wave_no);
                 if (g_ene_def == NULL) {
                     break;
                 }
 
                 holder = ene_util_get_parent(task, g_ene_spawn_categories[g_ene_def->type - 1]);
                 if (holder != NULL) {
-                    object = tsk_create_model_file_last_from(
+                    object = tsk_create_model_wave_last_from(
                         holder, g_ene_spawn_funcs[g_ene_def->type - 1], 0,
                         (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
                         0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
-                        g_ene_spawn_files[g_ene_def->type - 1]);
+                        g_ene_spawn_waves[g_ene_def->type - 1]);
                     if (object != NULL) {
                         ene_util_spawn_init(object, g_ene_spawn);
                     }

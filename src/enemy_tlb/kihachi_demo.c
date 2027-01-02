@@ -25,7 +25,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 typedef enum KihachiDemoStep {
     CAMERA_SET_STEP = 0,
@@ -128,7 +128,7 @@ void kihachi_demo_set_cam(Task *task, ObjSolid *obj)
 {
     KihachiDemoSubWork *work = KIHACHI_DEMO_WORK(task)->work;
     Task *kihachi;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     kihachi = (*ene_util_2_effect_create)(task, kihachi_demo_kihachi_init, -149.0f, -14.0f, -53.0f,
                                           0x100);
@@ -136,12 +136,12 @@ void kihachi_demo_set_cam(Task *task, ObjSolid *obj)
     PRINTF(("DEMO: [FIRST CONTACT]位置固定!!!\n"));
 
     if (work->kihachi != NULL) {
-        work->kihachi->file.file_id = FILE_KIHACHI_DEMO_TLB;
-        work->kihachi->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+        work->kihachi->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+        work->kihachi->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
     }
 
     (*flag_clear_temp)(0);
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     KIHACHI_DEMO_WORK(task)->fov_angle = work->key->fovy;
     work->cam = (*dracam_create)(task, 0);
 
@@ -222,8 +222,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 work->bubbles = (*ene_util_2_effect_create)(
                     task, kihachi_demo_bubbles_init, kihachi->tx, -14.0f, kihachi->tz, 0x8000);
                 if (work->bubbles != NULL) {
-                    work->bubbles->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    work->bubbles->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    work->bubbles->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    work->bubbles->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
             }
 
@@ -276,8 +276,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
@@ -291,8 +291,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 work->mizuyura = (*ene_util_2_effect_create)(task, kihachi_demo_mizuyura_init,
                                                              kihachi->tx, 3.0f, kihachi->tz, 0);
                 if (work->mizuyura != NULL) {
-                    work->mizuyura->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    work->mizuyura->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    work->mizuyura->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    work->mizuyura->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
             }
 
@@ -424,8 +424,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
@@ -465,8 +465,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
@@ -488,8 +488,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 work->mizuyura = (*ene_util_2_effect_create)(task, kihachi_demo_mizuyura_init,
                                                              kihachi->tx, 3.0f, kihachi->tz, 0);
                 if (work->mizuyura != NULL) {
-                    work->mizuyura->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    work->mizuyura->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    work->mizuyura->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    work->mizuyura->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
             }
 
@@ -516,8 +516,8 @@ void kihachi_demo_first_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
@@ -615,16 +615,16 @@ void kihachi_demo_second_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
                 work->mizuyura = (*ene_util_2_effect_create)(task, kihachi_demo_mizuyura_init,
                                                              kihachi->tx, 3.0f, kihachi->tz, 0);
                 if (work->mizuyura != NULL) {
-                    work->mizuyura->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    work->mizuyura->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    work->mizuyura->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    work->mizuyura->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 if ((*flag_test)(SAVE_FLAG_KIHACHI_HINT_READY)) {
@@ -688,8 +688,8 @@ void kihachi_demo_second_contact(Task *task, ObjSolid *obj)
                 splash = (*ene_util_2_effect_create)(task, kihachi_demo_mizupasha_init, kihachi->tx,
                                                      3.0f, kihachi->tz, 0x8000);
                 if (splash != NULL) {
-                    splash->file.file_id = FILE_KIHACHI_DEMO_TLB;
-                    splash->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+                    splash->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+                    splash->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
                 }
 
                 (*SdSet2)(0x297);
@@ -732,7 +732,7 @@ void kihachi_demo_second_contact(Task *task, ObjSolid *obj)
 void kihachi_demo_end(Task *task, ObjSolid *obj)
 {
     KihachiDemoSubWork *work = KIHACHI_DEMO_WORK(task)->work;
-    AnimeCam *key = (*dracam_get_cam)(work->cam);
+    AnimeCamera *key = (*dracam_get_cam)(work->cam);
 
     PRINTF(("DEMO_END\n"));
     (*gauge_show)();
@@ -844,7 +844,7 @@ void kihachi_demo_mizupasha_main(Task *task, ObjSolid *obj)
 
 void kihachi_demo_mizuyura_init(Task *task, ObjSolid *obj)
 {
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE;
     PRINTF(("Set [Mizuyura]\n"));
     task->Etype2 = 1;
 
@@ -973,8 +973,8 @@ void kihachi_demo_sisiodosi_drop_ginneko(Task *task, ObjSolid *obj)
         child = (*ene_util_2_effect_create)(task, kihachi_demo_ginneko_init, -6.0f, 125.0f, -102.0f,
                                             0x8000);
         if (child != NULL) {
-            child->file.file_id = FILE_KIHACHI_DEMO_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_KIHACHI_DEMO_TLB);
+            child->wave.wave_no = WAVE_KIHACHI_DEMO_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_KIHACHI_DEMO_TLB);
         }
 
         (*tsk_chg)(kihachi_demo_sisiodosi_tip_back);
@@ -1002,8 +1002,8 @@ void kihachi_demo_ginneko_init(Task *task, ObjSolid *obj)
     if (object != NULL) {
         PRINTF(("銀猫落ちる\n"));
         (*flag_set_temp)(2);
-        object->file.file_id = FILE_PICKUPS_TLB;
-        object->file.data = (*wave_uty_get_addr)(FILE_PICKUPS_TLB);
+        object->wave.wave_no = WAVE_PICKUPS_TLB;
+        object->wave.data = (*wave_uty_get_addr)(WAVE_PICKUPS_TLB);
         object->Eid = g_ene_mgr.next_id;
         g_ene_mgr.next_id++;
         (*tsk_chg_before_for)(object, ene_util_before);

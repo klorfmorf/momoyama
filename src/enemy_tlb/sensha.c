@@ -15,7 +15,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/sensha/sensha.h"
 
 // clang-format off
@@ -61,8 +61,8 @@ void sensha_init(Task *task, ObjSolid *obj)
 
     rbelt = (*ene_util_create_child)(task, sensha_rbelt_init, ENE_CATEGORY_MAIN);
     if (rbelt != NULL) {
-        rbelt->file.file_id = FILE_SENSHA_TLB;
-        rbelt->file.data = (*wave_uty_get_addr)(FILE_SENSHA_TLB);
+        rbelt->wave.wave_no = WAVE_SENSHA_TLB;
+        rbelt->wave.data = (*wave_uty_get_addr)(WAVE_SENSHA_TLB);
         task->Esensha_rbelt = rbelt;
         rbelt->Ebelt_tank = task;
         (*ene_util_set_model)(rbelt, 1);
@@ -75,8 +75,8 @@ void sensha_init(Task *task, ObjSolid *obj)
 
     lbelt = (*ene_util_create_child)(task, sensha_lbelt_init, ENE_CATEGORY_MAIN);
     if (lbelt != NULL) {
-        lbelt->file.file_id = FILE_SENSHA_TLB;
-        lbelt->file.data = (*wave_uty_get_addr)(FILE_SENSHA_TLB);
+        lbelt->wave.wave_no = WAVE_SENSHA_TLB;
+        lbelt->wave.data = (*wave_uty_get_addr)(WAVE_SENSHA_TLB);
         task->Esensha_lbelt = lbelt;
         lbelt->Ebelt_tank = task;
         (*ene_util_set_model)(lbelt, 2);
@@ -155,7 +155,7 @@ void sensha_rest(Task *task, ObjSolid *obj)
 
 void sensha_aim(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *camera = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     float screen_x;
     float screen_y;
 
@@ -195,14 +195,14 @@ void sensha_aim_wait(Task *task, ObjSolid *obj)
 void sensha_fire(Task *task, ObjSolid *obj)
 {
     Task *bullet;
-    AnimeCam *camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *camera = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     PRINTF(("M Range B\n"));
     bullet = (*ene_move_bullet_create)(task, sensha_bullet_init, ENE_CATEGORY_BULLET, 0.0f, 45.0f,
                                        30.0f, 0);
     if (bullet != NULL) {
-        bullet->file.file_id = FILE_SENSHA_TLB;
-        bullet->file.data = (*wave_uty_get_addr)(FILE_SENSHA_TLB);
+        bullet->wave.wave_no = WAVE_SENSHA_TLB;
+        bullet->wave.data = (*wave_uty_get_addr)(WAVE_SENSHA_TLB);
         PRINTF(("M Range BULLET\n"));
     }
 
@@ -343,14 +343,14 @@ void sensha_bullet_fly(Task *task, ObjSolid *obj)
         || (task->Eflags_0c & ENE_STATE_TOUCHED)) {
         burst = (*ene_util_create_child)(task, sensha_blast_init, ENE_CATEGORY_TOUCH);
         if (burst != NULL) {
-            burst->file.file_id = FILE_SENSHA_TLB;
-            burst->file.data = (*wave_uty_get_addr)(FILE_SENSHA_TLB);
+            burst->wave.wave_no = WAVE_SENSHA_TLB;
+            burst->wave.data = (*wave_uty_get_addr)(WAVE_SENSHA_TLB);
         }
 
         burst = (*ene_util_create_child)(task, sensha_blast_init, ENE_CATEGORY_TOUCH);
         if (burst != NULL) {
-            burst->file.file_id = FILE_SENSHA_TLB;
-            burst->file.data = (*wave_uty_get_addr)(FILE_SENSHA_TLB);
+            burst->wave.wave_no = WAVE_SENSHA_TLB;
+            burst->wave.data = (*wave_uty_get_addr)(WAVE_SENSHA_TLB);
         }
 
         ((ObjSolid *)burst->obj_head)->rx = 0x200;
@@ -360,7 +360,7 @@ void sensha_bullet_fly(Task *task, ObjSolid *obj)
 
 void sensha_blast_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *camera = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     (*sd_location_play_pos_yaw_range)(0x106, camera, obj->tx, obj->ty, obj->tz, 200.0f);
     task->Eblast_alpha = 250;
@@ -395,7 +395,7 @@ void sensha_blast_fade(Task *task, ObjSolid *obj)
 
 void sensha_hit(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *camera = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     task->Eflags_04 |= ENE_FLAG_ANIMATE;
     task->Eflags_04 &= ~ENE_FLAG_ANIMATE_BACKWARDS;
@@ -530,7 +530,7 @@ void sensha_belt_scroll(Task *task, int scroll)
     task->Ebelt_scroll_t = (task->Ebelt_scroll_t + scroll) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
         1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Ebelt_gfx, 0,
-        model->SegWave[0].data - FILE_SEGMENT_ADDR + (unsigned int)g_sensha_tex_1, G_IM_FMT_RGBA,
+        model->SegWave[0].data - WAVE_SEGMENT_ADDR + (unsigned int)g_sensha_tex_1, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Ebelt_scroll_s, task->Ebelt_scroll_t, 0, 0, 2, 0, 5, 4, 0, 0);
 }
 

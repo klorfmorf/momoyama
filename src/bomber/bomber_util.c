@@ -29,23 +29,23 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_bomber_util_files_1[13] = { 
-    FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_BOMBER_HILL, FILE_HAIKEI_SUNSET, FILE_BOMBER_ENEMY, FILE_BOMBER_PROP, FILE_BOMBER_BIG, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, 0
+unsigned short g_bomber_util_waves_1[13] = { 
+    WAVE_IMPACT, WAVE_BOMBER_GAUGE, WAVE_BOMBER_HILL, WAVE_HAIKEI_SUNSET, WAVE_BOMBER_ENEMY, WAVE_BOMBER_PROP, WAVE_BOMBER_BIG, WAVE_MARBLE, WAVE_ROCK, WAVE_BURST, WAVE_BSPARK, WAVE_KSMOKE, 0
 };
 
-unsigned short g_bomber_util_files_2[14] = {
-    FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_BOMBER_WATER, FILE_HAIKEI_SKY, FILE_BOMBER_ENEMY2, FILE_BOMBER_PROP2, FILE_BOMBER_BIG2, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, FILE_SPRAY, 0,
+unsigned short g_bomber_util_waves_2[14] = {
+    WAVE_IMPACT, WAVE_BOMBER_GAUGE, WAVE_BOMBER_WATER, WAVE_HAIKEI_SKY, WAVE_BOMBER_ENEMY2, WAVE_BOMBER_PROP2, WAVE_BOMBER_BIG2, WAVE_MARBLE, WAVE_ROCK, WAVE_BURST, WAVE_BSPARK, WAVE_KSMOKE, WAVE_SPRAY, 0,
 };
 
-unsigned short g_bomber_util_files_3[13] = { 
-    FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_HAIKEI_HANGAR, FILE_HAIKEI_SPACE, FILE_BOMBER_ENEMY3, FILE_BOMBER_PROP3, FILE_BOMBER_BIG3, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, 0 };
+unsigned short g_bomber_util_waves_3[13] = { 
+    WAVE_IMPACT, WAVE_BOMBER_GAUGE, WAVE_HAIKEI_HANGAR, WAVE_HAIKEI_SPACE, WAVE_BOMBER_ENEMY3, WAVE_BOMBER_PROP3, WAVE_BOMBER_BIG3, WAVE_MARBLE, WAVE_ROCK, WAVE_BURST, WAVE_BSPARK, WAVE_KSMOKE, 0 };
 
-unsigned short *g_bomber_util_files[4] = { g_bomber_util_files_1, g_bomber_util_files_2, g_bomber_util_files_3, g_bomber_util_files_1 };
+unsigned short *g_bomber_util_waves[4] = { g_bomber_util_waves_1, g_bomber_util_waves_2, g_bomber_util_waves_3, g_bomber_util_waves_1 };
 // clang-format on
 
 void bomber_util_create_course(BomberGame *game)
@@ -56,7 +56,7 @@ void bomber_util_create_course(BomberGame *game)
     signed char *kinds;
     unsigned char tile;
     Task *course;
-    unsigned short file;
+    unsigned short wave;
 
     room = g_sys->stage_nai_no;
     z = game->scroll_z;
@@ -67,14 +67,14 @@ void bomber_util_create_course(BomberGame *game)
     tile = z / 50.0;
     z = tile * 50.0;
     models += kinds[tile];
-    file = g_bomber_util_files[room][2];
+    wave = g_bomber_util_waves[room][2];
     course =
         tsk_create_model_last(bomber_course_init, *models + ANIME_KIND_MODEL, g_bomber_dl_model,
-                              0.0f, 0.0f, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, file, 0);
+                              0.0f, 0.0f, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, wave, 0);
     BOMBER_COURSE_WORK(course)->game = game;
 }
 
-void bomber_util_add_tile(Task *task, unsigned int addr, float z, unsigned short file)
+void bomber_util_add_tile(Task *task, unsigned int addr, float z, unsigned short wave)
 {
     ObjSolid *model = (ObjSolid *)obj_alloc_back(task, 2, 1);
 
@@ -92,11 +92,11 @@ void bomber_util_add_tile(Task *task, unsigned int addr, float z, unsigned short
         model->sx = 0.1f;
         model->sy = 0.1f;
         model->sz = 0.1f;
-        model->SegWave[0].file_id = file;
-        model->SegWave[1].file_id = 0;
-        model->SegWave[3].file_id = 0;
-        model->SegWave[4].file_id = 0;
-        model->SegWave[5].file_id = 0;
+        model->SegWave[0].wave_no = wave;
+        model->SegWave[1].wave_no = 0;
+        model->SegWave[3].wave_no = 0;
+        model->SegWave[4].wave_no = 0;
+        model->SegWave[5].wave_no = 0;
         wave_uty_set_solid_segments(model);
     }
 }
@@ -244,7 +244,7 @@ void bomber_util_create_cam(BomberGame *game)
             game->camera.scissor3 = 224;
     }
 
-    view = tsk_create_model_last(bomber_cam_init, (unsigned int)&game->camera + ANIME_KIND_CAM,
+    view = tsk_create_model_last(bomber_cam_init, (unsigned int)&game->camera + ANIME_KIND_CAMERA,
                                  list, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     BOMBER_WORK(view)->game = game;
 }
@@ -819,7 +819,7 @@ void bomber_util_set_depth_pri(float z, Task *task)
 
 void bomber_util_seg_anim_start(ObjSolid *obj, unsigned int *images, unsigned char index,
                                 unsigned char count, unsigned char delay,
-                                unsigned char *default_delay, unsigned short file_id,
+                                unsigned char *default_delay, unsigned short wave_no,
                                 unsigned char seg)
 {
     unsigned char timer;
@@ -834,7 +834,7 @@ void bomber_util_seg_anim_start(ObjSolid *obj, unsigned int *images, unsigned ch
     }
 
     BOMBER_SEG_STEP_TIMER(obj, index) = timer;
-    bomber_util_seg_anim_load(obj, images[0], index, file_id, seg);
+    bomber_util_seg_anim_load(obj, images[0], index, wave_no, seg);
 }
 
 unsigned char bomber_util_seg_anim_step(ObjSolid *obj, unsigned int *images, short index,
@@ -876,12 +876,12 @@ unsigned char bomber_util_seg_anim_step(ObjSolid *obj, unsigned int *images, sho
 }
 
 void bomber_util_seg_anim_load(ObjSolid *obj, unsigned int image, unsigned char index,
-                               unsigned short file_id, unsigned char seg)
+                               unsigned short wave_no, unsigned char seg)
 {
     unsigned int base;
 
-    obj->SegWave[3 + index].file_id = file_id;
-    base = wave_uty_get_addr(file_id) & 0xBFFFFFFF;
+    obj->SegWave[3 + index].wave_no = wave_no;
+    base = wave_uty_get_addr(wave_no) & 0xBFFFFFFF;
     BOMBER_SEG_STEP_BASE(obj, index) = base;
     obj->SegWave[3 + index].data = (int)base + (int)(image - ((seg << 24) << 1));
 }

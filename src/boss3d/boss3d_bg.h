@@ -28,14 +28,14 @@ typedef struct Boss3dBgCube {
 
 typedef struct Boss3dBgCubeModel {
     /* 0x00 */ unsigned int model;
-    /* 0x04 */ unsigned short file_id;
+    /* 0x04 */ unsigned short wave_no;
     /* 0x08 */ float parallax;
 } Boss3dBgCubeModel;  // size = 0xC
 
 typedef struct Boss3dBgImg {
     /* 0x00 */ int texels;
     /* 0x04 */ int palette;
-    /* 0x08 */ unsigned short file_id;
+    /* 0x08 */ unsigned short wave_no;
     /* 0x0A */ unsigned char unk_0a[0x2];
 } Boss3dBgImg;  // size = 0xC
 

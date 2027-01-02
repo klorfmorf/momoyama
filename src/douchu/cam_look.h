@@ -25,11 +25,11 @@ typedef struct LookLimits {
 
 void cam_look_after(Task *task, ObjSolid *obj);
 void cam_look_key_orbit(Task *task, unsigned short angle, float offset, float depth);
-void cam_look_check_btns(Task *task, AnimeCam *key);
+void cam_look_check_btns(Task *task, AnimeCamera *key);
 int cam_look_joy_cam_is_allowed(Task *task);
 void cam_look_joy_cam_enter(Task *task);
 void cam_look_joy_cam_exit(Task *task);
-void cam_look_turn_pl_objs(Task *task, AnimeCam *key);
+void cam_look_turn_pl_objs(Task *task, AnimeCamera *key);
 void cam_look_joy_cam_show_model(void);
 void cam_look_joy_cam_get_angles(unsigned short *yaw, unsigned short *pitch);
 void cam_look_joy_cam_ease_angles(unsigned short yaw, unsigned short pitch);

@@ -52,7 +52,7 @@ void bomber_samurai_init(Task *task, ObjSolid *obj)
     obj->rz = 0;
     obj->time = 0.0f;
 
-    bomber_util_seg_anim_start(obj, g_bomber_samurai_imgs, 0, 2, 2, NULL, obj->SegWave[0].file_id,
+    bomber_util_seg_anim_start(obj, g_bomber_samurai_imgs, 0, 2, 2, NULL, obj->SegWave[0].wave_no,
                                8);
     BOMBER_WORK(task)->x = 400.0f;
     tsk_chg(bomber_samurai_main);

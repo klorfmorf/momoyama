@@ -16,7 +16,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/logo/logo.h"
 #include "gfx/ryo/ryo.h"
 
@@ -79,7 +79,7 @@ void boss3d_util_anim_set(ObjSolid *obj, Boss3dModelAnim *anim)
         obj->AModel = anim->anim;
         obj->time = 0.0f;
         obj->Oseg_frames = anim->frames;
-        obj->SegWave[0].file_id = anim->file;
+        obj->SegWave[0].wave_no = anim->wave;
         wave_uty_set_solid_segments(obj);
     }
 }
@@ -1337,7 +1337,7 @@ void boss3d_util_shake_model(ObjSolid *obj, float side, float up, float forward)
 
 int boss3d_util_cam_eye_to(float speed, float x, float y, float z)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (camera->eye.x < x) {
         camera->eye.x += speed;
@@ -1396,7 +1396,7 @@ int boss3d_util_cam_eye_to(float speed, float x, float y, float z)
 
 int boss3d_util_cam_at_to(float speed, float x, float y, float z)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (camera->at.x < x) {
         camera->at.x += speed;
@@ -1514,7 +1514,7 @@ void boss3d_util_cam_follow(ObjSolid *obj, float distance, float height, unsigne
     float x;
     float z;
     unsigned short angle;
-    AnimeCam *camera;
+    AnimeCamera *camera;
 
     if (obj != NULL && boss3D_all_work->demo_lock != 0) {
         camera = &boss3D_all_work->view;
@@ -1536,7 +1536,7 @@ void boss3d_util_cam_follow(ObjSolid *obj, float distance, float height, unsigne
 
 void boss3d_util_debug_cam(void)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (g_sys->controller[0].btn_held_down & U_JPAD) {
         camera->eye.y += 1.0f;
@@ -2264,7 +2264,7 @@ int boss3d_util_logo_create(Task *task, float scale, unsigned char pri, float x,
 {
     Task *piece = (Task *)tsk_create_model_last(boss3d_util_logo_main, ANIME_MODEL(g_logo_dl),
                                                 g_impact_atk_koban_dl, x, y, z, 0x8000, 0x8000,
-                                                0x8000, scale, scale, scale, FILE_LOGO, 0);
+                                                0x8000, scale, scale, scale, WAVE_LOGO, 0);
 
     if (piece != NULL) {
         Obj *head;
@@ -2317,11 +2317,11 @@ void boss3d_util_ryo_create(unsigned char kind, float x, float y, float z)
 
     task = tsk_create_model_last_from(boss3D_all_work->impact_task, boss3d_util_ryo_main, id, list,
                                       burst_x, burst_y, burst_z, 0x8000, 0x8000, 0x8000, 0.4f, 0.4f,
-                                      0.4f, FILE_RYO, 0);
+                                      0.4f, WAVE_RYO, 0);
     if (task != NULL) {
         if (kind == 20) {
             model = okutani_add_solid(task, id, list, burst_x, burst_y + 30.0f, burst_z, 0x8000,
-                                      0x8000, 0x8000, 0.4f, 0.4f, 0.4f, FILE_RYO, 0);
+                                      0x8000, 0x8000, 0.4f, 0.4f, 0.4f, WAVE_RYO, 0);
             if (model != NULL) {
                 model->header.pri = 8;
             }

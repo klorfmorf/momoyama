@@ -8,7 +8,7 @@
 #include "sys/anime.h"
 #include "sys/tsk.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_gauge/bomber_gauge.h"
 
 // clang-format off
@@ -38,9 +38,9 @@ void bomber_gauge_init(Task *task, ObjSolid *obj)
 
     init_sp_screen();
     BOMBER_GAUGE_WORK(task)->sheets[0] =
-        yamamoto_alloc_tex(0x40, 0x20, 0x10, 0, g_bomber_gauge_tex_1, FILE_BOMBER_GAUGE);
+        yamamoto_alloc_tex(0x40, 0x20, 0x10, 0, g_bomber_gauge_tex_1, WAVE_BOMBER_GAUGE);
     BOMBER_GAUGE_WORK(task)->sheets[1] =
-        yamamoto_alloc_tex(0x20, 0x20, 0x10, 0, g_bomber_gauge_tex_2, FILE_BOMBER_GAUGE);
+        yamamoto_alloc_tex(0x20, 0x20, 0x10, 0, g_bomber_gauge_tex_2, WAVE_BOMBER_GAUGE);
     BOMBER_GAUGE_WORK(task)->sprites = yamamoto_create_sp_screen(task, 10, 10);
     node = &obj->header;
 

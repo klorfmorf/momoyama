@@ -11,7 +11,7 @@
 #include "sys/anime.h"
 #include "sys/obj_alloc.h"
 #include "sys/tsk.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/item_effect/item_effect.h"
 
@@ -66,7 +66,7 @@ Task *effect_smoke_puff_make(Task *parent, unsigned char common_model, float x, 
 
     tsk_set_solid(solid, model, (Gfx *)((unsigned int)dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
                   scale, scale, scale, x, y, z, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD,
-                  0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+                  0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     solid->header.pri = 10;
     pl_act_build_tint_dl(0, dl, g_atk_main_xlu_env_dl, 0, 0, 0, 0xE0, 0xD0, 0xB0,
                          task->PAsmoke_life);

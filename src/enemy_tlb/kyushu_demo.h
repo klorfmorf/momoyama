@@ -38,7 +38,7 @@ typedef struct KyushuDemoCamWork {
     /* 0x08 */ unsigned char unk_08[8];
     /* 0x10 */ ObjSolid *target;
     /* 0x14 */ KyushuDemoWork *owner;
-    /* 0x18 */ AnimeCam *key;
+    /* 0x18 */ AnimeCamera *key;
     /* 0x1C */ Task *cam;
 } KyushuDemoCamWork;  // size = 0x20
 

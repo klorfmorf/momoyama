@@ -6,7 +6,7 @@
 #include "bomber/bomber.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/pause_uni/pause_uni.h"
 
 // clang-format off
@@ -148,9 +148,9 @@ int cmap_data_is_color(Gfx *gfx)
 Gfx *cmap_data_find_color(int castle, int floor, int room)
 {
     CmapFloorObj *obj =
-        (CmapFloorObj *)GetAddress(g_cmap_data_list[castle].floors[floor].obj, FILE_PAUSE_UNI);
-    int *item = (int *)GetAddress(obj->rooms[room], FILE_PAUSE_UNI);
-    Gfx *gfx = (Gfx *)GetAddress(*item, FILE_PAUSE_UNI);
+        (CmapFloorObj *)GetAddress(g_cmap_data_list[castle].floors[floor].obj, WAVE_PAUSE_UNI);
+    int *item = (int *)GetAddress(obj->rooms[room], WAVE_PAUSE_UNI);
+    Gfx *gfx = (Gfx *)GetAddress(*item, WAVE_PAUSE_UNI);
     int i = 0;
 
     while (!cmap_data_is_color(&gfx[i])) {
@@ -167,7 +167,7 @@ void cmap_data_hide_unvisited(int obj, int count, unsigned char *bits)
     int i;
     unsigned char bit = 1;
 
-    floor = (CmapFloorObj *)GetAddress(obj, FILE_PAUSE_UNI);
+    floor = (CmapFloorObj *)GetAddress(obj, WAVE_PAUSE_UNI);
     byte = 0;
 
     for (i = 0; i < count; i++) {

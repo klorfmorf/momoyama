@@ -17,7 +17,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/item_effect/item_effect.h"
 
@@ -81,7 +81,7 @@ void effect_crown_init(Task *task, unsigned char kind)
         task, tmpl->exec, ANIME_MODEL(g_item_effect_ripple_dl), 0, g_pl_sld->tx,
         g_pl_sld->ty + g_pl[0]->Pcontrol->water_height
             + (g_pl[0]->Pcontrol->body_height - 0x28) * g_pl_sld->sy,
-        g_pl_sld->tz, 0, 0, 0, g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, FILE_EFFECT_UNI);
+        g_pl_sld->tz, 0, 0, 0, g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, WAVE_EFFECT_UNI);
     if (effect == NULL || (solid = (ObjSolid *)effect->obj_head) == NULL) {
         PRINTF(("Error: not enough task work or solid work in effect_crown_init \n"));
         return;
@@ -92,7 +92,7 @@ void effect_crown_init(Task *task, unsigned char kind)
                          tmpl->prim_r, tmpl->prim_g, tmpl->prim_b, tmpl->env_r, tmpl->env_g,
                          tmpl->env_b, tmpl->env_a);
     solid->init_glist = (Gfx *)((unsigned int)&effect->PAwater_crown_list | ANIME_GLIST_COPY);
-    solid->SegWave[2].file_id = FILE_ITEM_EFFECT;
+    solid->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
     wave_uty_set_solid_segments(solid);
     atk_main_frames_start(solid, 0xA, g_effect_crown_anim);
     solid->header.pri = 7;
@@ -187,7 +187,7 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
     effect = tsk_create_model_last_from(
         task, effect_crown_splash_main, ANIME_MODEL(g_effect_uni_water_crown_dl), 0,
         (float)g_pl_move_head_move.x + g_pl_sld->tx, y, (float)g_pl_move_head_move.z + g_pl_sld->tz,
-        rot[0], rot[1], rot[2], g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, FILE_EFFECT_UNI);
+        rot[0], rot[1], rot[2], g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, WAVE_EFFECT_UNI);
     if (effect == NULL) {
         return;
     }
@@ -201,7 +201,7 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
     pl_act_build_tint_dl(0, (Gfx *)&effect->PAwater_crown_list, g_atk_main_xlu_env_dl, 0, 0, 0,
                          0xFF, 0xFF, 0xFF, 0x80);
     solid->init_glist = (Gfx *)((unsigned int)&effect->PAwater_crown_list | ANIME_GLIST_COPY);
-    solid->SegWave[2].file_id = FILE_ITEM_EFFECT;
+    solid->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
     wave_uty_set_solid_segments(solid);
     solid->header.pri = 7;
     solid->cull = 0;
@@ -209,10 +209,10 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
 
     if (g_sys_real.wait_frames == 0) {
         if (ABS(g_pl[0]->Pvertical_speed) < 7.0f) {
-            sd_location_play_pos_yaw_range_2(0x287, (AnimeCam *)model, solid->tx, solid->ty,
+            sd_location_play_pos_yaw_range_2(0x287, (AnimeCamera *)model, solid->tx, solid->ty,
                                              solid->tz, 600.0f);
         } else {
-            sd_location_play_pos_yaw_range_2(0x284, (AnimeCam *)model, solid->tx, solid->ty,
+            sd_location_play_pos_yaw_range_2(0x284, (AnimeCamera *)model, solid->tx, solid->ty,
                                              solid->tz, 600.0f);
         }
     } else {

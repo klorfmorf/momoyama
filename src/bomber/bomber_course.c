@@ -31,7 +31,7 @@ void bomber_course_init(Task *task, ObjSolid *obj)
     unsigned char count;
     unsigned int *models;
     unsigned char start;
-    unsigned short file;
+    unsigned short wave;
     signed char *kinds;
     int kind;
     TaskFunc ground;
@@ -50,7 +50,7 @@ void bomber_course_init(Task *task, ObjSolid *obj)
     obj->cull = 0;
     obj->header.pri = 7;
     models = game->tile_models;
-    file = obj->SegWave[0].file_id;
+    wave = obj->SegWave[0].wave_no;
     kinds = game->tile_kinds;
     count = 7;
 
@@ -58,7 +58,7 @@ void bomber_course_init(Task *task, ObjSolid *obj)
         z += 50.0;
         tile++;
         kind = kinds[tile];
-        bomber_util_add_tile(task, models[kind], z, file);
+        bomber_util_add_tile(task, models[kind], z, wave);
     } while (--count != 0);
 
     game->tile_models = models;

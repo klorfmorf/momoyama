@@ -15,7 +15,7 @@
 #include "sys/amem.h"
 #include "sys/demo.h"
 #include "sys/fade.h"
-#include "sys/file_queue.h"
+#include "sys/wave_queue.h"
 #include "sys/joypad.h"
 #include "sys/main.h"
 #include "sys/obj.h"
@@ -23,7 +23,7 @@
 #include "sys/pak.h"
 #include "sys/pic.h"
 #include "sys/play.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/save.h"
 #include "sys/sd_main.h"
 #include "sys/stage.h"
@@ -34,7 +34,7 @@
 #include "sys/wave_uty.h"
 #include "sys/window.h"
 #include "title/title.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -88,7 +88,7 @@ void game_step_boot(void)
 {
     string_clear_all();
     amem_init(g_sys->memory_blocks, g_amem_heap, 0xA000);
-    file_queue_add(&g_pic_ascii_req);
+    wave_queue_add(&g_pic_ascii_req);
     g_sys->default_pal = g_game_step_default_pal;
     window_init();
     obj_init_all();
@@ -102,7 +102,7 @@ void game_step_pakfiler(void)
     switch (g_sys->step_sub) {
         case 0:
             PRINTF(("ROM TENSO \n"));
-            rom_file_load(FILE_PAKFILER_OBJ, _pakfiler_objSegmentStart);
+            rom_wave_load(WAVE_PAKFILER_OBJ, _pakfiler_objSegmentStart);
             i = 0xFFFF;
 
             while (1) {
@@ -141,7 +141,7 @@ void game_step_pakfiler(void)
         case 2:
             g_sys_real.dont_process_draw_lists = 1;
 
-            if (pakfiler_main(&g_glistp, (unsigned char *)wave_uty_get_addr(FILE_PAKFILER_TEX))
+            if (pakfiler_main(&g_glistp, (unsigned char *)wave_uty_get_addr(WAVE_PAKFILER_TEX))
                 != 0) {
                 game_step_next_sub();
             }
@@ -191,7 +191,7 @@ void game_step_pak_check(void)
 
     switch (g_sys->step_sub) {
         case 0:
-            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
+            rom_wave_load(WAVE_DIARY_OBJ, _diary_objSegmentStart);
             i = 0xFFFF;
 
             while (1) {
@@ -228,7 +228,7 @@ void game_step_konami_logo(void)
     unsigned short i;
 
     if (g_sys->step_sub == 0) {
-        rom_file_load(FILE_KONAMI_OBJ, _konami_objSegmentStart);
+        rom_wave_load(WAVE_KONAMI_OBJ, _konami_objSegmentStart);
         i = 0xFFFF;
 
         while (1) {
@@ -262,7 +262,7 @@ void game_step_goemon_logo(void)
     switch (g_sys_real.step_sub) {
         case 0:
             g_sys->retraces_per_game_step = 1;
-            rom_file_load(FILE_GLOGO_OBJ, _glogo_objSegmentStart);
+            rom_wave_load(WAVE_GLOGO_OBJ, _glogo_objSegmentStart);
             i = 0x7FFF;
 
             while (1) {
@@ -336,8 +336,8 @@ void game_step_title(void)
             joypad_clear_demo_keys();
 
             if (g_sys->step_sub == 0) {
-                rom_file_load(FILE_DOUCHU_OBJ, _douchu_objSegmentStart);
-                rom_file_load(FILE_TITLE_OBJ, _title_objSegmentStart);
+                rom_wave_load(WAVE_DOUCHU_OBJ, _douchu_objSegmentStart);
+                rom_wave_load(WAVE_TITLE_OBJ, _title_objSegmentStart);
                 while (--delay) {
                 }
             }
@@ -441,7 +441,7 @@ void game_step_diary(void)
     switch (g_sys->step_sub) {
         case 0:
             game_step_reset_all();
-            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
+            rom_wave_load(WAVE_DIARY_OBJ, _diary_objSegmentStart);
             while (--delay) {
             }
             g_sys->step_sub++;
@@ -665,7 +665,7 @@ void game_step_options(void)
     switch (g_sys->step_sub) {
         case 0:
             game_step_reset_all();
-            rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
+            rom_wave_load(WAVE_DIARY_OBJ, _diary_objSegmentStart);
             while (--delay) {
             }
             g_sys->step_sub++;
@@ -724,7 +724,7 @@ void game_step_options(void)
         case 1:
             if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
-                rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
+                rom_wave_load(WAVE_DIARY_OBJ, _diary_objSegmentStart);
                 i = 0xFFFF;
 
                 while (1) {

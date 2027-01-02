@@ -19,7 +19,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/guard_tex/guard_tex.h"
 #include "gfx/suri/suri.h"
 #include "gfx/townsfolk_blue_man/townsfolk_blue_man.h"
@@ -408,8 +408,8 @@ void townsfolk_suri_chase(Task *task, ObjSolid *obj)
 
             child = (*ene_util_create_child)(task, townsfolk_suri_mark_init, ENE_CATEGORY_EFFECT);
             if (child != NULL) {
-                child->file.file_id = FILE_TOWNSFOLK_TLB;
-                child->file.data = (*wave_uty_get_addr)(FILE_TOWNSFOLK_TLB);
+                child->wave.wave_no = WAVE_TOWNSFOLK_TLB;
+                child->wave.data = (*wave_uty_get_addr)(WAVE_TOWNSFOLK_TLB);
             }
 
             (*tsk_chg)(townsfolk_suri_flee);

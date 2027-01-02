@@ -1709,10 +1709,10 @@ int ene_move_is_off_screen(Task *task)
 {
     float screen_x;
     float screen_y;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ObjSolid *model;
 
-    camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    camera = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     model = (ObjSolid *)task->obj_head;
     if (math_project_to_screen(camera, model->tx, model->ty, model->tz, &screen_x, &screen_y)
         >= 0.0f) {

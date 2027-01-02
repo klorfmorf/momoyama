@@ -185,7 +185,7 @@ SCRIPTS = {
 
 # Additional inputs of the scripts in each directory
 SCRIPT_INPUTS = {
-    "txt": ["include/files.h", "include/save_flags.h", f"{DATA}/txt/*.sc"],
+    "txt": ["include/waves.h", "include/save_flags.h", f"{DATA}/txt/*.sc"],
     "objects": ["include/stage_object_types.h"],
     "se": [SOUND_LIST],
     "bgm": [SOUND_LIST],
@@ -769,7 +769,7 @@ rule host_cc
         scripts = files_in("tools", "**/*.py")
         inputs = [
             "spec",
-            "include/files.h",
+            "include/waves.h",
             "include/bgm_files.h",
             *files_in("src", "*/files.txt"),
             *files_in(f"{DATA}/gfx", "*/*.ld"),

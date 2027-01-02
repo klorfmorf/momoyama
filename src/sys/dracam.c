@@ -305,7 +305,7 @@ void dracam_get_ipos(Task *task, float *x, float *y, float *z)
     *z = L->at_z;
 }
 
-void dracam_set_cam(Task *task, AnimeCam *key)
+void dracam_set_cam(Task *task, AnimeCamera *key)
 {
     DracamWork *L = DRACAM_WORK(task);
 
@@ -315,14 +315,14 @@ void dracam_set_cam(Task *task, AnimeCam *key)
     dracam_set_view(task, key->fovy);
 }
 
-void dracam_copy_cam(Task *task, AnimeCam *out)
+void dracam_copy_cam(Task *task, AnimeCamera *out)
 {
     DracamWork *L = DRACAM_WORK(task);
 
     *out = *L->camera;
 }
 
-AnimeCam *dracam_get_cam(Task *task)
+AnimeCamera *dracam_get_cam(Task *task)
 {
     DracamWork *L = DRACAM_WORK(task);
 
@@ -342,7 +342,7 @@ Task *dracam_create(Task *task, int priority)
     }
 
     L = DRACAM_WORK(camera);
-    L->camera = amem_alloc(g_sys->memory_blocks, sizeof(AnimeCam));
+    L->camera = amem_alloc(g_sys->memory_blocks, sizeof(AnimeCamera));
     if (L->camera == NULL) {
         PRINTF(("Error: out of memory in dracam_create\n"));
         dracam_destroy(camera);
@@ -364,7 +364,7 @@ Task *dracam_create(Task *task, int priority)
     }
 
     node->header.kind = OBJ_KIND_SOLID;
-    node->AModel = (unsigned int)L->camera + ANIME_KIND_CAM;
+    node->AModel = (unsigned int)L->camera + ANIME_KIND_CAMERA;
     node->sx = node->sy = node->sz = 1.0f;
     node->header.pri = priority;
 

@@ -10,7 +10,7 @@ typedef struct RyuDemoSubWork {
     /* 0x01 */ unsigned char phase;
     /* 0x02 */ unsigned char unk_02[2];
     /* 0x04 */ Task *cam;
-    /* 0x08 */ AnimeCam *key;
+    /* 0x08 */ AnimeCamera *key;
 } RyuDemoSubWork;  // size = 0xC
 
 typedef struct RyuDemoWork {

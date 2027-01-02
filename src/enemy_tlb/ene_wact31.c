@@ -25,7 +25,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/birriyard_ball/birriyard_ball.h"
 
 // clang-format off
@@ -715,8 +715,8 @@ void ryu_init(Task *task, ObjSolid *obj)
     task->Edragon_sway = 0x100;
     child = (*ene_util_create_child)(task, kumo_body, ENE_CATEGORY_MAIN);
     if (child != NULL) {
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
         child_model = (ObjSolid *)child->obj_head;
         child_model->tx = obj->tx;
         child_model->ty = obj->ty;
@@ -725,15 +725,15 @@ void ryu_init(Task *task, ObjSolid *obj)
 
     child = (*ene_util_create_child)(task, ryuteki_init, ENE_CATEGORY_ENEMY);
     if (child != NULL) {
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
         child->Eryuteki_dragon = task;
     }
 
     child = (*ene_util_create_child)(task, ryu_gene_init, ENE_CATEGORY_MAIN);
     if (child != NULL) {
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
     }
 
     task->Edragon_sway = 0x100;
@@ -944,8 +944,8 @@ void ryuteki_hang(Task *task)
         && g_ene_mgr.frame % 3 == 0) {
         object = (*ene_util_create_child)(task, ryuteki_bullet_init, ENE_CATEGORY_BULLET);
         if (object != NULL) {
-            object->file.file_id = FILE_ENE_WACT31_TLB;
-            object->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+            object->wave.wave_no = WAVE_ENE_WACT31_TLB;
+            object->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
             drop_head = (ObjSolid *)object->obj_head;
 
             offset[0] = (*trig_sin)(task->Eryuteki_bob_angle) * 10.0f;
@@ -990,8 +990,8 @@ void ryuteki_init(Task *task, ObjSolid *obj)
     child = (*ene_util_create_child)(task, ryu_cam_init, ENE_CATEGORY_ITEM);
     if (child != NULL) {
         child->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
     }
 
     (*ene_util_set_hit_cylinder)(task, 200, 200, 0);
@@ -1231,8 +1231,8 @@ void ryu_gene_main(Task *task, ObjSolid *obj)
             return;
         }
 
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
         RYU_ENEMY_COUNT++;
         child_model = (ObjSolid *)child->obj_head;
         child_model->tx = g_pl_1_sld->tx + (*ene_util_rand)(0x80) - 64.0f;
@@ -1244,8 +1244,8 @@ void ryu_gene_main(Task *task, ObjSolid *obj)
             return;
         }
 
-        child->file.file_id = FILE_ENE_WACT31_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+        child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
         RYU_ENEMY_COUNT++;
         child_model = (ObjSolid *)child->obj_head;
         child_model->tx = g_pl_1_sld->tx + (*ene_util_rand)(0x100) - 128.0f;
@@ -1441,8 +1441,8 @@ void syansyan_gene_main(Task *task, ObjSolid *obj)
     if (!(g_ene_mgr.frame & 0x7F) && RYU_ENEMY_COUNT < 4) {
         child = (*ene_util_create_child)(task, syansyan_2_init, ENE_CATEGORY_ENEMY);
         if (child != NULL) {
-            child->file.file_id = FILE_ENE_WACT31_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+            child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
             RYU_ENEMY_COUNT++;
             child_model = (ObjSolid *)child->obj_head;
             child_model->tx = g_pl_1_sld->tx + (*ene_util_rand)(256) - 128.0f;
@@ -1520,7 +1520,7 @@ void ryu_idle(Task *task, ObjSolid *obj) {}
 void ryu_cam_init(Task *task, ObjSolid *obj)
 {
     Task *child;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     Task *cam;
     EneWact31SwingCamWork *L;
 
@@ -1533,8 +1533,8 @@ void ryu_cam_init(Task *task, ObjSolid *obj)
         child = (*ene_util_create_child)(task, ryu_atari_init, ENE_CATEGORY_COL);
         if (child != NULL) {
             child->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
-            child->file.file_id = FILE_ENE_WACT31_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENE_WACT31_TLB);
+            child->wave.wave_no = WAVE_ENE_WACT31_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENE_WACT31_TLB);
         }
 
         L = ENE_WACT31_SWING_CAM_WORK(task);
@@ -1552,7 +1552,7 @@ void ryu_cam_main(Task *task, ObjSolid *obj)
     EneWact31SwingCamWork *L = ENE_WACT31_SWING_CAM_WORK(task);
     ObjSolid *ryuteki_model;
     float player_z;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     Task *ryuteki = RYU_RYUTEKI;
 
     ryuteki_model = (ObjSolid *)ryuteki->obj_head;

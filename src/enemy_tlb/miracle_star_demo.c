@@ -22,7 +22,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void demo113_init(Task *task, ObjSolid *obj)
 {
@@ -49,7 +49,7 @@ void demo113_main(Task *task, ObjSolid *obj)
                 (*gauge_hide)();
                 work->player = miracle_star_demo_pl_create(task);
                 work->cam = (*dracam_create)(task, 0);
-                work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+                work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
                 work->player_x = g_pl_1_sld->tx;
                 work->player_y = g_pl_1_sld->ty;
                 work->player_z = g_pl_1_sld->tz;
@@ -479,8 +479,8 @@ Task *mstar_new(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_MIRACLE_STAR_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_STAR_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_STAR_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_STAR_DEMO_TLB);
     model = (ObjSolid *)task->obj_head;
     PRINTF(("mstar_new\n"));
     task->Etype2 = 848;
@@ -556,8 +556,8 @@ Task *miracle_star_demo_shalon_create(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_MIRACLE_STAR_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_STAR_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_STAR_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_STAR_DEMO_TLB);
     work = task->Ebuf00P = (*amem_alloc)(g_sys->memory_blocks, sizeof(DemoCharaWork));
     PRINTF(("シャロン発生\n"));
     task->Etype2 = 850;
@@ -674,8 +674,8 @@ Task *miracle_star_demo_ranko_create(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_MIRACLE_STAR_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_STAR_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_STAR_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_STAR_DEMO_TLB);
     model = (ObjSolid *)task->obj_head;
     L = MIRACLE_STAR_DEMO_RANKO_WORK(task);
     task->Etype2 = 784;

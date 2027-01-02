@@ -32,4 +32,4 @@ I8_smoke_Utex = 0x3D6F0; // size:0x421
 I8_ring_Utex = 0x3DB20; // size:0x2A8
 I8_star_Utex = 0x3DDD0; // size:0x121
 I8_glow_dim_Utex = 0x3DF00; // size:0x10B
-file130_01_Utex = 0x3E010; // size:0x50
+wave130_01_Utex = 0x3E010; // size:0x50

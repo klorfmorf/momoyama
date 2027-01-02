@@ -7,7 +7,7 @@
 #include "sys/sd_main.h"
 #include "sys/sys.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -220,7 +220,7 @@ int pakfiler_init(void)
     g_pakfiler_damaged_shown = 0;
     pakfiler_read_keys();
     SdSet2(SD_ALL_OFF);
-    wave_uty_load(FILE_PAKFILER_TEX);
+    wave_uty_load(WAVE_PAKFILER_TEX);
     pakfiler_query(g_pakfiler_cont_status);
 
     for (channel = 0; channel < MAXCONTROLLERS; channel++) {

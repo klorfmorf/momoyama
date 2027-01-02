@@ -26,7 +26,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/benkei/benkei.h"
 #include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
 
@@ -80,26 +80,26 @@ typedef enum BenkeiState {
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_benkei_waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
+unsigned short g_benkei_waves[] = { WAVE_SHUGYO_UNI_TEX, 0 };
 // clang-format on
 
 int g_benkei_vram_tex_0;
 int g_benkei_vram_tex_1;
 int g_benkei_vram_tex_2;
 
-Task *benkei_start_task(Task *parent, TaskFunc func, unsigned char category, unsigned short file_id)
+Task *benkei_start_task(Task *parent, TaskFunc func, unsigned char category, unsigned short wave_no)
 {
     Task *task = (*ene_util_create_child)(parent, func, category);
 
     if (task != NULL) {
-        task->file.file_id = file_id;
-        task->file.data = (*wave_uty_get_addr)(file_id);
+        task->wave.wave_no = wave_no;
+        task->wave.data = (*wave_uty_get_addr)(wave_no);
     }
 
     return task;
 }
 
-void benkei_load_files(void)
+void benkei_load_waves(void)
 {
     (*wave_uty_load_list)(g_benkei_waves);
 }
@@ -107,11 +107,11 @@ void benkei_load_files(void)
 void benkei_tinfo_load_sprites(void)
 {
     g_benkei_vram_tex_0 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, WAVE_SHUGYO_UNI_TEX);
     g_benkei_vram_tex_1 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, WAVE_SHUGYO_UNI_TEX);
     g_benkei_vram_tex_2 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_3, FILE_SHUGYO_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_3, WAVE_SHUGYO_UNI_TEX);
 }
 
 void benkei_tinfo_free_sprites(void)
@@ -197,7 +197,7 @@ Task *benkei_tinfo_create(Task *parent, int x, int y, int draw_list)
     int sprite;
     ObjSprite *node;
 
-    task = (*tsk_create_last_from)(parent, benkei_tinfo_task, FILE_BENKEI_TLB);
+    task = (*tsk_create_last_from)(parent, benkei_tinfo_task, WAVE_BENKEI_TLB);
     if (task == NULL) {
         return NULL;
     }
@@ -384,7 +384,7 @@ void benkei_sasuke_main(Task *task, ObjSolid *obj)
 
     switch (L->step) {
         case 0:
-            (*wave_uty_load)(FILE_SASUKE_BATTERY);
+            (*wave_uty_load)(WAVE_SASUKE_BATTERY);
             task->Etype2 = 963;
             task->Eflags_04 = ENE_FLAG_VISIBLE;
             task->hit_kind = HIT_KIND_NONE;
@@ -430,7 +430,7 @@ void benkei_chara_main(Task *task, ObjSolid *obj)
         L->step = BENKEI_TALK_STEP;
     } else if (L->state == BENKEI_GIVE_SASUKE) {
         L->sasuke =
-            (*benkei_start_task)(task, benkei_sasuke_main, ENE_CATEGORY_MAIN, FILE_BENKEI_TLB);
+            (*benkei_start_task)(task, benkei_sasuke_main, ENE_CATEGORY_MAIN, WAVE_BENKEI_TLB);
         (*ene_util_set_anim)(task, 4, 0.125f, 0);
         L->timer = 0;
         L->step = BENKEI_GIVE_SASUKE_STEP;
@@ -681,10 +681,10 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
     float benkei_z;
     int i;
     Task *task = header;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     work = BENKEI_EBENKEI_WORK(task)->work;
-    key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     x = g_pl_1_sld->tx;
     y = g_pl_1_sld->ty;
     z = g_pl_1_sld->tz;
@@ -704,14 +704,14 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
         case BOWLING_INIT:
             if ((*flag_test)(SAVE_FLAG_BENKEI_GAME_WON)) {
                 work->benkei = (*benkei_start_task)(task, benkei_talker_init, ENE_CATEGORY_TOUCH,
-                                                    FILE_BENKEI_TLB);
+                                                    WAVE_BENKEI_TLB);
                 work->benkei->Earg00I = 0x23;
                 work->benkei->Earg01I = SC_GOJYO_780;
                 work->benkei->Earg02I = 0;
                 work->state = BOWLING_DONE;
             } else {
                 chara = (*benkei_start_task)(task, benkei_chara_main, ENE_CATEGORY_TARGET,
-                                             FILE_BENKEI_TLB);
+                                             WAVE_BENKEI_TLB);
                 work->benkei = chara;
                 PRINTF(("sasuke_parts start %x\n", chara));
                 work->timer = 0;
@@ -758,7 +758,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
             if ((*flag_test)(SAVE_FLAG_GOT_ACHILLES_HEEL)
                 && (*flag_test)(SAVE_FLAG_CHALLENGE_START)) {
                 PRINTF(("Set [弁慶ボーリング]\n"));
-                (*benkei_load_files)();
+                (*benkei_load_waves)();
                 g_sys->pl_event_mode = 1;
 
                 g_pl_1_sld->tx = 40.0f;
@@ -807,7 +807,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
 
         case BOWLING_SET:
             g_sys_real.pause_disabled = 1;
-            (*wave_uty_load)(FILE_KORO);
+            (*wave_uty_load)(WAVE_KORO);
             (*gauge_hide)();
 
             if (work->hud == NULL) {
@@ -823,7 +823,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
 
             if (work->atari == NULL) {
                 work->atari = (*benkei_start_task)(task, benkei_atari_main, ENE_CATEGORY_TARGET,
-                                                   FILE_BENKEI_TLB);
+                                                   WAVE_BENKEI_TLB);
             }
 
             work->state = BOWLING_HOLD;
@@ -841,7 +841,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 for (i = 0; i < 1; i++) {
                     if (work->koro[i] == NULL) {
                         work->koro[i] = (*benkei_start_task)(task, benkei_koro_main,
-                                                             ENE_CATEGORY_ATTACK, FILE_BENKEI_TLB);
+                                                             ENE_CATEGORY_ATTACK, WAVE_BENKEI_TLB);
                         (*benkei_koro_set_pos)(work->koro[i], 0, 0, 0);
                         (*pl_interact_lift_hold)(g_pl_1, work->koro[i]);
                         (*pl_act_set)(g_pl_1, PL_STATE_DEMO_PICK_UP);
@@ -870,7 +870,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
             if (work->hud != NULL) {
                 (*tsk_kill_with_children)(work->hud);
                 work->hud = NULL;
-                (*wave_uty_clear_file)(FILE_SHUGYO_UNI_TEX);
+                (*wave_uty_clear)(WAVE_SHUGYO_UNI_TEX);
             }
 
             for (i = 0; i < 1; i++) {
@@ -955,7 +955,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 (*tsk_kill_with_children)(work->benkei);
                 work->benkei = NULL;
                 work->benkei = (*benkei_start_task)(task, benkei_talker_init, ENE_CATEGORY_TOUCH,
-                                                    FILE_BENKEI_TLB);
+                                                    WAVE_BENKEI_TLB);
                 work->benkei->Earg00I = 0x23;
                 work->benkei->Earg01I = SC_GOJYO_780;
                 work->benkei->Earg02I = 0;
@@ -971,7 +971,7 @@ void benkei_bowling_main(Task *header, ObjSolid *model)
                 if (work->hud != NULL) {
                     (*tsk_kill_with_children)(work->hud);
                     work->hud = NULL;
-                    (*wave_uty_clear_file)(FILE_SHUGYO_UNI_TEX);
+                    (*wave_uty_clear)(WAVE_SHUGYO_UNI_TEX);
                 }
 
                 for (i = 0; i < 1; i++) {

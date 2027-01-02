@@ -28,7 +28,7 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ending_photo/ending_photo.h"
 #include "gfx/staff_0/staff_0.h"
 #include "gfx/staff_1/staff_1.h"
@@ -84,91 +84,91 @@ typedef enum KnekoState { KNEKO_COUNT = 0, KNEKO_COUNTED = 1, KNEKO_ALL_FOUND = 
 
 // <<<<< data >>>>>
 SceneEntry g_staff_roll_scenes[14] = {
-    { 0, 0, 0, 0, -84, 0, 0, -75, 68, 0x200, 0x200, { 0 }, FILE_RAM_START(demo_keys_84), FILE_DEMO_KEYS_84 },
-    { 3, 0, 2, 0, 345, 2, -72, 130, 186, 0x300, 0, { 0 }, FILE_RAM_START(demo_keys_345), FILE_DEMO_KEYS_345 },
-    { 2, 2, 2, 0, 389, 1, -161, 0, 210, 0x200, 0, { 0 }, FILE_RAM_START(demo_keys_389), FILE_DEMO_KEYS_389 },
-    { 1, 4, 2, 0, 89, 0, -12, -99, 191, 0x100, 0, { 0 }, FILE_RAM_START(demo_keys_89), FILE_DEMO_KEYS_89 },
+    { 0, 0, 0, 0, -84, 0, 0, -75, 68, 0x200, 0x200, { 0 }, WAVE_RAM_START(demo_keys_84), WAVE_DEMO_KEYS_84 },
+    { 3, 0, 2, 0, 345, 2, -72, 130, 186, 0x300, 0, { 0 }, WAVE_RAM_START(demo_keys_345), WAVE_DEMO_KEYS_345 },
+    { 2, 2, 2, 0, 389, 1, -161, 0, 210, 0x200, 0, { 0 }, WAVE_RAM_START(demo_keys_389), WAVE_DEMO_KEYS_389 },
+    { 1, 4, 2, 0, 89, 0, -12, -99, 191, 0x100, 0, { 0 }, WAVE_RAM_START(demo_keys_89), WAVE_DEMO_KEYS_89 },
     { 4, 6, 2, 0, -3 },
     { 3, 8, 2, 0, -4 },
-    { 2, 10, 2, 0, -85, 0, 34, -99, -20, 0x100, 0, { 0 }, FILE_RAM_START(demo_keys_85), FILE_DEMO_KEYS_85 },
-    { 1, 12, 2, 0, -344, 3, 0, -46, -553, 0, 0, { 0 }, FILE_RAM_START(demo_keys_344), FILE_DEMO_KEYS_344 },
-    { 3, 14, 2, 0, -383, 2, -160, 98, 167, 0x100, 0, { 0 }, FILE_RAM_START(demo_keys_383), FILE_DEMO_KEYS_383 },
-    { 4, 16, 2, 0, 197, 1, 24, -119, 410, 0x200, 0, { 0 }, FILE_RAM_START(demo_keys_197), FILE_DEMO_KEYS_197 },
-    { 0, 18, 1, 0, -387, 3, 63, 35, -7, 0x100, 0, { 0 }, FILE_RAM_START(demo_keys_387), FILE_DEMO_KEYS_387 },
-    { 5, 19, 3, 0, -483, 0, -25, -40, 13, 0, 0, { 0 }, FILE_RAM_START(demo_keys_483), FILE_DEMO_KEYS_483 },
+    { 2, 10, 2, 0, -85, 0, 34, -99, -20, 0x100, 0, { 0 }, WAVE_RAM_START(demo_keys_85), WAVE_DEMO_KEYS_85 },
+    { 1, 12, 2, 0, -344, 3, 0, -46, -553, 0, 0, { 0 }, WAVE_RAM_START(demo_keys_344), WAVE_DEMO_KEYS_344 },
+    { 3, 14, 2, 0, -383, 2, -160, 98, 167, 0x100, 0, { 0 }, WAVE_RAM_START(demo_keys_383), WAVE_DEMO_KEYS_383 },
+    { 4, 16, 2, 0, 197, 1, 24, -119, 410, 0x200, 0, { 0 }, WAVE_RAM_START(demo_keys_197), WAVE_DEMO_KEYS_197 },
+    { 0, 18, 1, 0, -387, 3, 63, 35, -7, 0x100, 0, { 0 }, WAVE_RAM_START(demo_keys_387), WAVE_DEMO_KEYS_387 },
+    { 5, 19, 3, 0, -483, 0, -25, -40, 13, 0, 0, { 0 }, WAVE_RAM_START(demo_keys_483), WAVE_DEMO_KEYS_483 },
     { 1, 22, 1, 0, -1 },
     { 0, 23, 10, 0, -2 },
 };
 
 PictureDesc g_staff_roll_pictures[33] = {
 #if defined(JAPAN_0) || defined(JAPAN_1)
-    { 160, 50, 134, 13, (int)g_staff_0_tex_1, 0, FILE_STAFF_0 },
-    { 160, 50, 116, 34, (int)g_staff_1_tex_1, 0, FILE_STAFF_1 },
-    { 30, 130, 98, 62, (int)g_staff_2_tex_1, 0, FILE_STAFF_2 },
-    { 30, 130, 98, 43, (int)g_staff_3_tex_1, 0, FILE_STAFF_3 },
-    { 80, 150, 138, 33, (int)g_staff_4_tex_1, 0, FILE_STAFF_4 },
-    { 80, 150, 132, 35, (int)g_staff_5_tex_1, 0, FILE_STAFF_5 },
-    { 80, 40, 148, 51, (int)g_staff_6_tex_1, 0, FILE_STAFF_6 },
-    { 80, 30, 138, 71, (int)g_staff_7_tex_1, 0, FILE_STAFF_7 },
-    { 150, 40, 146, 70, (int)g_staff_8_tex_1, 0, FILE_STAFF_8 },
-    { 160, 60, 130, 40, (int)g_staff_9_tex_1, 0, FILE_STAFF_9 },
-    { 30, 150, 134, 40, (int)g_staff_10_tex_1, 0, FILE_STAFF_10 },
-    { 30, 150, 112, 39, (int)g_staff_11_tex_1, 0, FILE_STAFF_11 },
-    { 80, 150, 124, 54, (int)g_staff_12_tex_1, 0, FILE_STAFF_12 },
-    { 80, 140, 136, 71, (int)g_staff_13_tex_1, 0, FILE_STAFF_13 },
-    { 150, 40, 146, 88, (int)g_staff_14_tex_1, 0, FILE_STAFF_14 },
-    { 150, 40, 146, 71, (int)g_staff_15_tex_1, 0, FILE_STAFF_15 },
-    { 40, 40, 234, 56, (int)g_staff_16_tex_1, 0, FILE_STAFF_16 },
-    { 80, 40, 132, 54, (int)g_staff_17_tex_1, 0, FILE_STAFF_17 },
-    { 150, 150, 146, 53, (int)g_staff_18_tex_1, 0, FILE_STAFF_18 },
-    { 30, 40, 152, 34, (int)g_staff_19_tex_1, 0, FILE_STAFF_19 },
-    { 30, 40, 100, 38, (int)g_staff_20_tex_1, 0, FILE_STAFF_20 },
-    { 30, 40, 106, 89, (int)g_staff_21_tex_1, 0, FILE_STAFF_21 },
-    { 50, 140, 224, 68, (int)g_staff_22_tex_1, 0, FILE_STAFF_22 },
-    { 40, 50, 206, 144, (int)g_staff_23_tex_1, 0, FILE_STAFF_23 },
-    { 40, 80, 260, 89, (int)g_staff_24_tex_1, 0, FILE_STAFF_24 },
-    { 100, 50, 108, 145, (int)g_staff_25_tex_1, 0, FILE_STAFF_25 },
-    { 50, 60, 232, 116, (int)g_staff_26_tex_1, 0, FILE_STAFF_26 },
-    { 100, 100, 122, 46, (int)g_staff_27_tex_1, 0, FILE_STAFF_27 },
-    { 120, 100, 78, 47, (int)g_staff_28_tex_1, 0, FILE_STAFF_28 },
-    { 80, 100, 156, 48, (int)g_staff_29_tex_1, 0, FILE_STAFF_29 },
-    { 90, 90, 136, 51, (int)g_staff_30_tex_1, 0, FILE_STAFF_30 },
-    { 70, 100, 184, 42, (int)g_staff_31_tex_1, 0, FILE_STAFF_31 },
-    { 70, 100, 196, 39, (int)g_staff_32_tex_1, 0, FILE_STAFF_32 },
+    { 160, 50, 134, 13, (int)g_staff_0_tex_1, 0, WAVE_STAFF_0 },
+    { 160, 50, 116, 34, (int)g_staff_1_tex_1, 0, WAVE_STAFF_1 },
+    { 30, 130, 98, 62, (int)g_staff_2_tex_1, 0, WAVE_STAFF_2 },
+    { 30, 130, 98, 43, (int)g_staff_3_tex_1, 0, WAVE_STAFF_3 },
+    { 80, 150, 138, 33, (int)g_staff_4_tex_1, 0, WAVE_STAFF_4 },
+    { 80, 150, 132, 35, (int)g_staff_5_tex_1, 0, WAVE_STAFF_5 },
+    { 80, 40, 148, 51, (int)g_staff_6_tex_1, 0, WAVE_STAFF_6 },
+    { 80, 30, 138, 71, (int)g_staff_7_tex_1, 0, WAVE_STAFF_7 },
+    { 150, 40, 146, 70, (int)g_staff_8_tex_1, 0, WAVE_STAFF_8 },
+    { 160, 60, 130, 40, (int)g_staff_9_tex_1, 0, WAVE_STAFF_9 },
+    { 30, 150, 134, 40, (int)g_staff_10_tex_1, 0, WAVE_STAFF_10 },
+    { 30, 150, 112, 39, (int)g_staff_11_tex_1, 0, WAVE_STAFF_11 },
+    { 80, 150, 124, 54, (int)g_staff_12_tex_1, 0, WAVE_STAFF_12 },
+    { 80, 140, 136, 71, (int)g_staff_13_tex_1, 0, WAVE_STAFF_13 },
+    { 150, 40, 146, 88, (int)g_staff_14_tex_1, 0, WAVE_STAFF_14 },
+    { 150, 40, 146, 71, (int)g_staff_15_tex_1, 0, WAVE_STAFF_15 },
+    { 40, 40, 234, 56, (int)g_staff_16_tex_1, 0, WAVE_STAFF_16 },
+    { 80, 40, 132, 54, (int)g_staff_17_tex_1, 0, WAVE_STAFF_17 },
+    { 150, 150, 146, 53, (int)g_staff_18_tex_1, 0, WAVE_STAFF_18 },
+    { 30, 40, 152, 34, (int)g_staff_19_tex_1, 0, WAVE_STAFF_19 },
+    { 30, 40, 100, 38, (int)g_staff_20_tex_1, 0, WAVE_STAFF_20 },
+    { 30, 40, 106, 89, (int)g_staff_21_tex_1, 0, WAVE_STAFF_21 },
+    { 50, 140, 224, 68, (int)g_staff_22_tex_1, 0, WAVE_STAFF_22 },
+    { 40, 50, 206, 144, (int)g_staff_23_tex_1, 0, WAVE_STAFF_23 },
+    { 40, 80, 260, 89, (int)g_staff_24_tex_1, 0, WAVE_STAFF_24 },
+    { 100, 50, 108, 145, (int)g_staff_25_tex_1, 0, WAVE_STAFF_25 },
+    { 50, 60, 232, 116, (int)g_staff_26_tex_1, 0, WAVE_STAFF_26 },
+    { 100, 100, 122, 46, (int)g_staff_27_tex_1, 0, WAVE_STAFF_27 },
+    { 120, 100, 78, 47, (int)g_staff_28_tex_1, 0, WAVE_STAFF_28 },
+    { 80, 100, 156, 48, (int)g_staff_29_tex_1, 0, WAVE_STAFF_29 },
+    { 90, 90, 136, 51, (int)g_staff_30_tex_1, 0, WAVE_STAFF_30 },
+    { 70, 100, 184, 42, (int)g_staff_31_tex_1, 0, WAVE_STAFF_31 },
+    { 70, 100, 196, 39, (int)g_staff_32_tex_1, 0, WAVE_STAFF_32 },
 #else
-    { 150, 50, 137, 8, (int)g_staff_0_tex_1, 0, FILE_STAFF_0 },
-    { 160, 50, 130, 27, (int)g_staff_1_tex_1, 0, FILE_STAFF_1 },
-    { 30, 150, 155, 40, (int)g_staff_2_tex_1, 0, FILE_STAFF_2 },
-    { 30, 150, 155, 26, (int)g_staff_3_tex_1, 0, FILE_STAFF_3 },
-    { 90, 150, 130, 27, (int)g_staff_4_tex_1, 0, FILE_STAFF_4 },
-    { 80, 150, 159, 27, (int)g_staff_5_tex_1, 0, FILE_STAFF_5 },
-    { 80, 40, 159, 42, (int)g_staff_6_tex_1, 0, FILE_STAFF_6 },
-    { 80, 30, 163, 57, (int)g_staff_7_tex_1, 0, FILE_STAFF_7 },
-    { 130, 40, 170, 54, (int)g_staff_8_tex_1, 0, FILE_STAFF_8 },
-    { 150, 50, 130, 27, (int)g_staff_9_tex_1, 0, FILE_STAFF_9 },
-    { 30, 160, 157, 27, (int)g_staff_10_tex_1, 0, FILE_STAFF_10 },
-    { 30, 160, 152, 27, (int)g_staff_11_tex_1, 0, FILE_STAFF_11 },
-    { 80, 150, 152, 42, (int)g_staff_12_tex_1, 0, FILE_STAFF_12 },
-    { 80, 150, 141, 56, (int)g_staff_13_tex_1, 0, FILE_STAFF_13 },
-    { 150, 20, 138, 73, (int)g_staff_14_tex_1, 0, FILE_STAFF_14 },
-    { 140, 30, 160, 57, (int)g_staff_15_tex_1, 0, FILE_STAFF_15 },
-    { 30, 40, 264, 42, (int)g_staff_16_tex_1, 0, FILE_STAFF_16 },
-    { 90, 40, 130, 42, (int)g_staff_17_tex_1, 0, FILE_STAFF_17 },
-    { 130, 150, 152, 42, (int)g_staff_18_tex_1, 0, FILE_STAFF_18 },
-    { 30, 40, 138, 29, (int)g_staff_19_tex_1, 0, FILE_STAFF_19 },
-    { 30, 40, 151, 29, (int)g_staff_20_tex_1, 0, FILE_STAFF_20 },
-    { 30, 20, 176, 74, (int)g_staff_21_tex_1, 0, FILE_STAFF_21 },
-    { 16, 150, 288, 58, (int)g_staff_22_tex_1, 0, FILE_STAFF_22 },
-    { 40, 50, 229, 118, (int)g_staff_23_tex_1, 0, FILE_STAFF_23 },
-    { 60, 100, 171, 29, (int)g_staff_24_tex_1, 0, FILE_STAFF_24 },
-    { 90, 60, 150, 118, (int)g_staff_25_tex_1, 0, FILE_STAFF_25 },
-    { 16, 60, 288, 126, (int)g_staff_26_tex_1, 0, FILE_STAFF_26 },
-    { 90, 90, 142, 46, (int)g_staff_27_tex_1, 0, FILE_STAFF_27 },
-    { 85, 90, 156, 47, (int)g_staff_28_tex_1, 0, FILE_STAFF_28 },
-    { 80, 100, 156, 48, (int)g_staff_29_tex_1, 0, FILE_STAFF_29 },
-    { 90, 90, 135, 51, (int)g_staff_30_tex_1, 0, FILE_STAFF_30 },
-    { 70, 100, 184, 42, (int)g_staff_31_tex_1, 0, FILE_STAFF_31 },
-    { 70, 100, 196, 39, (int)g_staff_32_tex_1, 0, FILE_STAFF_32 },
+    { 150, 50, 137, 8, (int)g_staff_0_tex_1, 0, WAVE_STAFF_0 },
+    { 160, 50, 130, 27, (int)g_staff_1_tex_1, 0, WAVE_STAFF_1 },
+    { 30, 150, 155, 40, (int)g_staff_2_tex_1, 0, WAVE_STAFF_2 },
+    { 30, 150, 155, 26, (int)g_staff_3_tex_1, 0, WAVE_STAFF_3 },
+    { 90, 150, 130, 27, (int)g_staff_4_tex_1, 0, WAVE_STAFF_4 },
+    { 80, 150, 159, 27, (int)g_staff_5_tex_1, 0, WAVE_STAFF_5 },
+    { 80, 40, 159, 42, (int)g_staff_6_tex_1, 0, WAVE_STAFF_6 },
+    { 80, 30, 163, 57, (int)g_staff_7_tex_1, 0, WAVE_STAFF_7 },
+    { 130, 40, 170, 54, (int)g_staff_8_tex_1, 0, WAVE_STAFF_8 },
+    { 150, 50, 130, 27, (int)g_staff_9_tex_1, 0, WAVE_STAFF_9 },
+    { 30, 160, 157, 27, (int)g_staff_10_tex_1, 0, WAVE_STAFF_10 },
+    { 30, 160, 152, 27, (int)g_staff_11_tex_1, 0, WAVE_STAFF_11 },
+    { 80, 150, 152, 42, (int)g_staff_12_tex_1, 0, WAVE_STAFF_12 },
+    { 80, 150, 141, 56, (int)g_staff_13_tex_1, 0, WAVE_STAFF_13 },
+    { 150, 20, 138, 73, (int)g_staff_14_tex_1, 0, WAVE_STAFF_14 },
+    { 140, 30, 160, 57, (int)g_staff_15_tex_1, 0, WAVE_STAFF_15 },
+    { 30, 40, 264, 42, (int)g_staff_16_tex_1, 0, WAVE_STAFF_16 },
+    { 90, 40, 130, 42, (int)g_staff_17_tex_1, 0, WAVE_STAFF_17 },
+    { 130, 150, 152, 42, (int)g_staff_18_tex_1, 0, WAVE_STAFF_18 },
+    { 30, 40, 138, 29, (int)g_staff_19_tex_1, 0, WAVE_STAFF_19 },
+    { 30, 40, 151, 29, (int)g_staff_20_tex_1, 0, WAVE_STAFF_20 },
+    { 30, 20, 176, 74, (int)g_staff_21_tex_1, 0, WAVE_STAFF_21 },
+    { 16, 150, 288, 58, (int)g_staff_22_tex_1, 0, WAVE_STAFF_22 },
+    { 40, 50, 229, 118, (int)g_staff_23_tex_1, 0, WAVE_STAFF_23 },
+    { 60, 100, 171, 29, (int)g_staff_24_tex_1, 0, WAVE_STAFF_24 },
+    { 90, 60, 150, 118, (int)g_staff_25_tex_1, 0, WAVE_STAFF_25 },
+    { 16, 60, 288, 126, (int)g_staff_26_tex_1, 0, WAVE_STAFF_26 },
+    { 90, 90, 142, 46, (int)g_staff_27_tex_1, 0, WAVE_STAFF_27 },
+    { 85, 90, 156, 47, (int)g_staff_28_tex_1, 0, WAVE_STAFF_28 },
+    { 80, 100, 156, 48, (int)g_staff_29_tex_1, 0, WAVE_STAFF_29 },
+    { 90, 90, 135, 51, (int)g_staff_30_tex_1, 0, WAVE_STAFF_30 },
+    { 70, 100, 184, 42, (int)g_staff_31_tex_1, 0, WAVE_STAFF_31 },
+    { 70, 100, 196, 39, (int)g_staff_32_tex_1, 0, WAVE_STAFF_32 },
 #endif
 };
 
@@ -211,7 +211,7 @@ Gfx g_staff_roll_monotone_dl[] = {
     gsSPEndDisplayList(),
 };
 
-unsigned short g_staff_roll_wave_ids[] = { FILE_STATUS_UNI_TEX, 0 };
+unsigned short g_staff_roll_wave_ids[] = { WAVE_STATUS_UNI_TEX, 0 };
 
 // clang-format on
 
@@ -237,10 +237,10 @@ Gfx *dispname_draw(Gfx *gfx, PictureDesc *desc, unsigned char alpha)
 
     cols = desc->width / 64 + 1;
     rows = desc->height / 64 + 1;
-    image = (*GetAddress)(desc->image, desc->file_id);
+    image = (*GetAddress)(desc->image, desc->wave_no);
     palette = (image + 7 + desc->width * desc->height / 2) & ~7;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, WAVE_STAFF_ROLL_TLB));
     gDPSetEnvColor(gfx++, 0, 0, 0, alpha);
 
     for (row = 0; row < rows; row++) {
@@ -295,10 +295,10 @@ Gfx *dispname_draw(Gfx *gfx, PictureDesc *desc, unsigned char alpha)
     height = desc->height;
     cols = width / 64 + 1;
     rows = height / 64 + 1;
-    image = (*GetAddress)(desc->image, desc->file_id);
+    image = (*GetAddress)(desc->image, desc->wave_no);
     palette = (image + 7 + width * height / 2) & ~7;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, WAVE_STAFF_ROLL_TLB));
     gDPSetEnvColor(gfx++, 0, 0, 0, alpha);
 
     set_timg = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_8b, 19, 2)
@@ -367,7 +367,7 @@ Task *dispname_delete(Task *task)
 {
     DispnameWork *L = DISPNAME_WORK(task);
 
-    (*wave_uty_clear_file)(g_staff_roll_pictures[L->index].file_id);
+    (*wave_uty_clear)(g_staff_roll_pictures[L->index].wave_no);
 
     if (L->dl != NULL) {
         (*amem_free)(g_sys->memory_blocks, L->dl);
@@ -394,7 +394,7 @@ void dispname_set_alpha(Task *task, float target)
 
 Task *dispname_create(Task *parent, int index)
 {
-    Task *task = (*tsk_create_last_from)(parent, dispname_task, FILE_STAFF_ROLL_TLB);
+    Task *task = (*tsk_create_last_from)(parent, dispname_task, WAVE_STAFF_ROLL_TLB);
     Gfx *dl;
     Task *header;
     DispnameWork *L;
@@ -405,7 +405,7 @@ Task *dispname_create(Task *parent, int index)
         return NULL;
     }
 
-    (*wave_uty_load)(g_staff_roll_pictures[index].file_id);
+    (*wave_uty_load)(g_staff_roll_pictures[index].wave_no);
     header = task;
     header->status = 0;
     L = DISPNAME_WORK(task);
@@ -475,7 +475,7 @@ Gfx *monotone_draw(Gfx *gfx, unsigned char prim_r, unsigned char prim_g, unsigne
     int row;
     unsigned short *image = g_staff_roll_screen_copy;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_monotone_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_monotone_dl, WAVE_STAFF_ROLL_TLB));
     gDPSetPrimColor(gfx++, 0, 0, prim_r, prim_g, prim_b, 255);
     gDPSetEnvColor(gfx++, env_r, env_g, env_b, (unsigned char)env_a);
 
@@ -625,7 +625,7 @@ Task *monotone_create(Task *parent, unsigned char colour0, unsigned char colour1
                       unsigned char colour2, unsigned char colour3, unsigned char colour4,
                       unsigned char colour5)
 {
-    Task *task = (*tsk_create_last_from)(parent, monotone_task, FILE_STAFF_ROLL_TLB);
+    Task *task = (*tsk_create_last_from)(parent, monotone_task, WAVE_STAFF_ROLL_TLB);
     MonotoneWork *L;
 
     PRINTF(("monotone_create: in \n"));
@@ -723,7 +723,7 @@ void tfade_set_alpha(Task *task, float target)
 
 Task *tfade_create(Task *parent)
 {
-    Task *task = (*tsk_create_last_from)(parent, tfade_task, FILE_STAFF_ROLL_TLB);
+    Task *task = (*tsk_create_last_from)(parent, tfade_task, WAVE_STAFF_ROLL_TLB);
     Gfx *dl;
     Task *header;
     TfadeWork *L;
@@ -754,7 +754,7 @@ void kneko_load(void)
 {
     (*wave_uty_load_list)(g_staff_roll_wave_ids);
     g_staff_roll_kneko_tex =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_maneki_neko, WAVE_STATUS_UNI_TEX);
 }
 
 // Defined here to match the order of .rodata
@@ -897,7 +897,7 @@ Task *kneko_create(Task *parent)
     int x;
     int y;
 
-    task = (*tsk_create_last_from)(parent, kneko_task, FILE_STAFF_ROLL_TLB);
+    task = (*tsk_create_last_from)(parent, kneko_task, WAVE_STAFF_ROLL_TLB);
     if (task == NULL) {
         PRINTF(("Error: not enough memory in kneko_create\n"));
         return NULL;
@@ -1156,7 +1156,7 @@ void magic_task(Task *task, ObjSolid *obj)
                     break;
 
                 case -3:
-                    (*demo_warp_to_bomber)(3, entry->file_id, entry->address);
+                    (*demo_warp_to_bomber)(3, entry->wave_no, entry->address);
                     (*tsk_kill_self_and_children)();
                     return;
 
@@ -1176,18 +1176,18 @@ void magic_task(Task *task, ObjSolid *obj)
                     g_stats.weapon = WEAPON_MAIN;
 
                     if (g_sys->controller[1].btn_held_down & A_BUTTON) {
-                        entry->file_id = 0xFFFF;
+                        entry->wave_no = 0xFFFF;
                         entry->address = 0;
                         g_joypad_demo_rec = 1;
                     }
 
                     if (entry->stage < 0) {
                         (*demo_start_staff_roll)(-entry->stage, entry->x, entry->y, entry->z,
-                                                 entry->angle, entry->cam_yaw_step, entry->file_id,
+                                                 entry->angle, entry->cam_yaw_step, entry->wave_no,
                                                  entry->address);
                     } else {
                         (*demo_change_stage)(entry->stage, entry->x, entry->y, entry->z,
-                                             entry->angle, entry->cam_yaw_step, entry->file_id,
+                                             entry->angle, entry->cam_yaw_step, entry->wave_no,
                                              entry->address);
                     }
 
@@ -1235,12 +1235,12 @@ Task *magic_create(Task *parent)
 
     PRINTF(("magic_create: in \n"));
     (*init_sp_screen)();
-    (*wave_uty_load)(FILE_ENDING_PHOTO);
+    (*wave_uty_load)(WAVE_ENDING_PHOTO);
     g_staff_roll_screen_copy =
-        (unsigned short *)(*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
+        (unsigned short *)(*GetAddress)((int)g_ending_photo_tex_1, WAVE_ENDING_PHOTO);
     PRINTF(("magicfix: gbuff=%08X \n", g_staff_roll_screen_copy));
 
-    task = (*tsk_create_last_from)(parent, magic_task, FILE_STAFF_ROLL_TLB);
+    task = (*tsk_create_last_from)(parent, magic_task, WAVE_STAFF_ROLL_TLB);
     if (task == NULL) {
         return NULL;
     }

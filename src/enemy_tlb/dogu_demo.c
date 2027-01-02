@@ -26,7 +26,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -76,7 +76,7 @@ void dogu_demo_main(Task *task, ObjSolid *obj)
             PRINTF(("遮光器土偶デモ突入\n"));
             work->player = dogu_demo_pl_create(header);
             dogu_demo_pl_walk(work->player, 0x66);
-            work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+            work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
             work->cam = (*dracam_create)(header, 0);
             (*dracam_set_cam)(work->cam, work->key);
             g_cam_obj->hidden = 1;
@@ -387,8 +387,8 @@ Task *dogu_demo_dogu_create(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_DOGU_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_DOGU_DEMO_TLB);
+    task->wave.wave_no = WAVE_DOGU_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_DOGU_DEMO_TLB);
     L = DOGU_DEMO_DOGU_WORK(task);
     model = (ObjSolid *)task->obj_head;
     task->Etype2 = 822;
@@ -479,8 +479,8 @@ Task *gring_create(Task *task, int r, int g, int b, int frames, float scale)
     }
 
     PRINTF(("gring: %.1f\n", scale));
-    ring->file.file_id = FILE_DOGU_DEMO_TLB;
-    ring->file.data = (*wave_uty_get_addr)(FILE_DOGU_DEMO_TLB);
+    ring->wave.wave_no = WAVE_DOGU_DEMO_TLB;
+    ring->wave.data = (*wave_uty_get_addr)(WAVE_DOGU_DEMO_TLB);
 
     GRING_WORK(ring)->dogu = task;
     GRING_WORK(ring)->dogu_model = (ObjSolid *)task->obj_head;

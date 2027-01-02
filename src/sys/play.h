@@ -17,7 +17,7 @@ typedef enum PauseState {
     PAUSE_END_DELETE = 9,
     PAUSE_RELOAD_OBJ = 10,
     PAUSE_RESTORE_SLOT = 11,
-    PAUSE_RELOAD_FILES = 12,
+    PAUSE_RELOAD_WAVES = 12,
     PAUSE_FADE_IN = 13
 } PauseState;
 
@@ -32,9 +32,9 @@ void play_init(void);
 void play_run(void);
 void play_end(void);
 void play_pause(void);
-void play_use_temp_file_slot(int data);
-void play_track_file_clobber(void);
-void play_load_overlays(unsigned short file_0, unsigned short file_1);
+void play_use_temp_wave_slot(int data);
+void play_track_wave_clobber(void);
+void play_load_overlays(unsigned short wave_0, unsigned short wave_1);
 void play_start_stage(void);
 void play_stop_game_update(void);
 void play_stop_game_draw(void);

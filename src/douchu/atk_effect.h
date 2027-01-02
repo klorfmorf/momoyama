@@ -17,9 +17,9 @@ typedef struct ObjSetup {
     /* 0x20 */ unsigned short rot_x;
     /* 0x22 */ unsigned short rot_y;
     /* 0x24 */ unsigned short rot_z;
-    /* 0x26 */ unsigned short file0;
-    /* 0x28 */ unsigned short file1;
-    /* 0x2A */ unsigned short file2;
+    /* 0x26 */ unsigned short wave0;
+    /* 0x28 */ unsigned short wave1;
+    /* 0x2A */ unsigned short wave2;
     /* 0x2C */ unsigned char draw_list;
     /* 0x2D */ unsigned char pad_2d[3];
 } ObjSetup;  // size = 0x30

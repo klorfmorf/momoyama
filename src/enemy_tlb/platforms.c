@@ -23,7 +23,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/asiba5_uni_tex/asiba5_uni_tex.h"
 
 // clang-format off
@@ -220,8 +220,8 @@ void platforms_wave5_source_main(Task *task, ObjSolid *obj)
     if (task->Ewave5_source_angle == 0) {
         wave = (*ene_util_create_child)(task, platforms_wave5_init, ENE_CATEGORY_TOUCH);
         if (wave != NULL) {
-            wave->file.file_id = FILE_PLATFORMS_TLB;
-            wave->file.data = (*wave_uty_get_addr)(FILE_PLATFORMS_TLB);
+            wave->wave.wave_no = WAVE_PLATFORMS_TLB;
+            wave->wave.data = (*wave_uty_get_addr)(WAVE_PLATFORMS_TLB);
             wave->Ewave5_lane = task->Eplatform_phase;
         }
     }
@@ -1167,8 +1167,8 @@ void platforms_fire_foot_init(Task *task, ObjSolid *obj)
 
     glow = (*ene_util_create_child)(task, platforms_fire_foot_target_init, ENE_CATEGORY_TARGET);
     if (glow != NULL) {
-        glow->file.file_id = FILE_PLATFORMS_TLB;
-        glow->file.data = (*wave_uty_get_addr)(FILE_PLATFORMS_TLB);
+        glow->wave.wave_no = WAVE_PLATFORMS_TLB;
+        glow->wave.data = (*wave_uty_get_addr)(WAVE_PLATFORMS_TLB);
         glow->Etype2 = 505;
 
         glow_model = (ObjSolid *)glow->obj_head;

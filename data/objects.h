@@ -11,7 +11,7 @@
     extern EneSpawn  g_##name##_spawns[]; \
     extern EneGrid   g_##name##_grid;     \
     extern EneSpawn *g_##name##_cells[];
-#include "files.h"
+#include "waves.h"
 // clang-format on
 
 #endif  // DATA_OBJECTS_H

@@ -22,7 +22,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void kyushu_demo_init(Task *task, ObjSolid *obj)
 {
@@ -412,7 +412,7 @@ void kyushu_demo_cam_main(Task *task, ObjSolid *obj)
     switch (L->step) {
         case 0:
             PRINTF(("カメラ発生\n"));
-            L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+            L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
             L->cam = (*dracam_create)(task, 0);
             if (L->cam == NULL) {
@@ -649,8 +649,8 @@ void kyushu_demo_bridge(Task *task, ObjSolid *obj)
             PRINTF(("関門橋発生\n"));
             task->Eflags_04 = ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
             task->Etype2 = 590;
-            task->file.file_id = FILE_KYUSHU_DEMO_TLB;
-            task->file.data = (*wave_uty_get_addr)(FILE_KYUSHU_DEMO_TLB);
+            task->wave.wave_no = WAVE_KYUSHU_DEMO_TLB;
+            task->wave.data = (*wave_uty_get_addr)(WAVE_KYUSHU_DEMO_TLB);
 
             (*ene_util_set_model)(task, 1);
             obj->tx = obj->ty = obj->tz = 0.0f;
@@ -1013,8 +1013,8 @@ Task *kyushu_demo_roadblock_create(Task *task)
         return NULL;
     }
 
-    roadblock->file.file_id = FILE_KYUSHU_DEMO_TLB;
-    roadblock->file.data = (*wave_uty_get_addr)(FILE_KYUSHU_DEMO_TLB);
+    roadblock->wave.wave_no = WAVE_KYUSHU_DEMO_TLB;
+    roadblock->wave.data = (*wave_uty_get_addr)(WAVE_KYUSHU_DEMO_TLB);
     roadblock->Etype2 = 831;
     roadblock->Eflags_04 = ENE_FLAG_VISIBLE;
 

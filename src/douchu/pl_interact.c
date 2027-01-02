@@ -23,7 +23,7 @@
 #include "sys/vram.h"
 #include "sys/vram_wall.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -1315,11 +1315,11 @@ void pl_interact_attach_parts(Task *task, PlPart *parts)
         }
 
         obj->init_glist = parts->dl;
-        obj->SegWave[1].file_id = FILE_EFFECT_UNI;
+        obj->SegWave[1].wave_no = WAVE_EFFECT_UNI;
         wave_uty_set_solid_segments(obj);
         obj->SegWave[5].data = obj->SegWave[1].data + parts->image - 0x9000000;
-        obj->SegWave[1].file_id = model->SegWave[1].file_id;
-        obj->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
+        obj->SegWave[1].wave_no = model->SegWave[1].wave_no;
+        obj->SegWave[1].data = g_pl_change_model_wave_addrs[task->Pjoypad];
         parts++;
     }
 }

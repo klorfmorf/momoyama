@@ -10,7 +10,7 @@ typedef struct KyosekiWork {
     /* 0x01 */ unsigned char unk_01[3];
     /* 0x04 */ Task *kyoseki_2;
     /* 0x08 */ Task *cam;
-    /* 0x0C */ AnimeCam *key;
+    /* 0x0C */ AnimeCamera *key;
 } KyosekiWork;  // size = 0x10
 
 #define KYOSEKI_WORK(task) ((KyosekiWork *)&(task)->work.E.buf[0])

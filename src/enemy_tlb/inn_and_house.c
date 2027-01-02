@@ -19,7 +19,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/otukitai/otukitai.h"
 
 void inn_sleep_main(Task *task, ObjSolid *obj)
@@ -31,7 +31,7 @@ void inn_sleep_main(Task *task, ObjSolid *obj)
         case 0:
             for (i = 0; i < 10000; i++) {
             }
-            L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+            L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
             g_cam_obj->hidden = 1;
             L->cam = (*dracam_create)(task, 0);
             (*dracam_set_cam)(L->cam, L->key);
@@ -108,8 +108,8 @@ Task *inn_sleeper_create(Task *task)
         return NULL;
     }
 
-    sleeper->file.file_id = FILE_INN_AND_HOUSE_TLB;
-    sleeper->file.data = (*wave_uty_get_addr)(FILE_INN_AND_HOUSE_TLB);
+    sleeper->wave.wave_no = WAVE_INN_AND_HOUSE_TLB;
+    sleeper->wave.data = (*wave_uty_get_addr)(WAVE_INN_AND_HOUSE_TLB);
     sleeper->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
     sleeper->Etype2 = 756;
     sleeper->Eid = g_ene_mgr.next_id++;
@@ -210,8 +210,8 @@ Task *inn_fan_woman_create(Task *task, float x, float y, float z, unsigned short
     Task *child = (*ene_util_create_child)(task, tsk_nop, ENE_CATEGORY_MAIN);
     ObjSolid *model;
 
-    child->file.file_id = FILE_INN_AND_HOUSE_TLB;
-    child->file.data = (*wave_uty_get_addr)(FILE_INN_AND_HOUSE_TLB);
+    child->wave.wave_no = WAVE_INN_AND_HOUSE_TLB;
+    child->wave.data = (*wave_uty_get_addr)(WAVE_INN_AND_HOUSE_TLB);
     child->Eid = g_ene_mgr.next_id++;
     child->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
     child->Etype2 = 763;
@@ -316,8 +316,8 @@ Task *house_bought_create(Task *task, int index)
     object = child;
     base = object;
     object->Eid = g_ene_mgr.next_id++;
-    base->file.file_id = FILE_INN_AND_HOUSE_TLB;
-    base->file.data = (*wave_uty_get_addr)(FILE_INN_AND_HOUSE_TLB);
+    base->wave.wave_no = WAVE_INN_AND_HOUSE_TLB;
+    base->wave.data = (*wave_uty_get_addr)(WAVE_INN_AND_HOUSE_TLB);
     child->Ebuf00I = index;
     child->Earg_msg = 0;
 

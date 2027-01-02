@@ -4,7 +4,7 @@
 
 #include "enemy/ocs_data.h"
 #include "enemy/ene_ctrl.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "ocs/ocs.h"
 
 // clang-format off
@@ -682,11 +682,11 @@ OCS_BUTTON_W *g_ocs_data_btns[110] = {
     g_ocs_data_btns_109,
 };
 
-unsigned short g_ocs_data_files[110] = {
-    FILE_OCS_1, 0, FILE_OCS_2, FILE_OCS_7, 0, 0, FILE_OCS_8, FILE_OCS_8, FILE_OCS_8, FILE_OCS_8,
-    FILE_OCS_8, FILE_OCS_9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, FILE_OCS_10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+unsigned short g_ocs_data_waves[110] = {
+    WAVE_OCS_1, 0, WAVE_OCS_2, WAVE_OCS_7, 0, 0, WAVE_OCS_8, WAVE_OCS_8, WAVE_OCS_8, WAVE_OCS_8,
+    WAVE_OCS_8, WAVE_OCS_9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, WAVE_OCS_10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, FILE_OCS_11, FILE_OCS_11, FILE_OCS_13, FILE_OCS_14, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, WAVE_OCS_11, WAVE_OCS_11, WAVE_OCS_13, WAVE_OCS_14, 0, 0, 0, 0, 0, 0,
 };
 // clang-format on

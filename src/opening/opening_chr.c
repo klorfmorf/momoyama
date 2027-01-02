@@ -14,7 +14,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/dango_plate/dango_plate.h"
 #include "gfx/opening_ebisumaru/opening_ebisumaru.h"
 #include "gfx/tombi/tombi.h"
@@ -247,11 +247,11 @@ void opening_chr_ebi_main(Task *ebisumaru, ObjSolid *obj)
     L->shadow->ty = L->y;
     L->shadow->tz = L->z;
     L->shadow->SegWave[0] = model->SegWave[0];
-    L->shadow->SegWave[1].file_id = FILE_EFFECT_UNI;
-    L->shadow->SegWave[2].file_id = g_sys->common_file_id;
-    L->shadow->SegWave[3].file_id = 0;
-    L->shadow->SegWave[4].file_id = 0;
-    L->shadow->SegWave[5].file_id = 0;
+    L->shadow->SegWave[1].wave_no = WAVE_EFFECT_UNI;
+    L->shadow->SegWave[2].wave_no = g_sys->common_wave_no;
+    L->shadow->SegWave[3].wave_no = 0;
+    L->shadow->SegWave[4].wave_no = 0;
+    L->shadow->SegWave[5].wave_no = 0;
 
     wave_uty_set_solid_segments(L->shadow);
     L->shadow->AModel = model->AModel + ANIME_SHADOW;
@@ -403,7 +403,7 @@ Task *opening_chr_ebi_create(Task *task, float x, float y, float z)
     L = OPENING_CHR_WORK(ebisumaru);
     okutani_add_solid(ebisumaru, (unsigned int)g_opening_ebisumaru_anim_B0C + ANIME_KIND_JCHAR,
                       (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
-                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_EBISUMARU, 0);
+                      0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_EBISUMARU, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -457,9 +457,9 @@ Task *opening_chr_red_woman_create(Task *task, float x, float y, float z)
     OPENING_CHR_RED_WOMAN_WORK(red_woman)->frames = 40.0f;
     model = okutani_add_solid(
         red_woman, (unsigned int)g_townsfolk_red_woman_anim_3EC + ANIME_KIND_ANIME,
-        g_gfx_data_lit_opa_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_TOWNSFOLK_RED_WOMAN, 0);
+        g_gfx_data_lit_opa_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_TOWNSFOLK_RED_WOMAN, 0);
     model->SegWave[3].data = model->SegWave[0].data + (unsigned int)g_townsfolk_red_woman_tex_1
-                           - FILE_SEGMENT_INDEX_ADDR(0);
+                           - WAVE_SEGMENT_INDEX_ADDR(0);
 
     return red_woman;
 }
@@ -491,12 +491,12 @@ Task *opening_chr_old_man_create(Task *task, float x, float y, float z)
     model =
         okutani_add_solid(old_man, (unsigned int)g_townsfolk_old_man_anim_960 + ANIME_KIND_ANIME,
                           g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                          FILE_TOWNSFOLK_OLD_MAN, 0);
+                          WAVE_TOWNSFOLK_OLD_MAN, 0);
     model->tx = x;
     model->ty = y;
     model->tz = z;
     model->SegWave[3].data = model->SegWave[0].data + (unsigned int)g_townsfolk_old_man_tex_1
-                           - FILE_SEGMENT_INDEX_ADDR(0);
+                           - WAVE_SEGMENT_INDEX_ADDR(0);
 
     return old_man;
 }
@@ -526,12 +526,12 @@ Task *opening_chr_blue_man_create(Task *task, float x, float y, float z)
     model =
         okutani_add_solid(blue_man, (unsigned int)g_townsfolk_blue_man_anim_B08 + ANIME_KIND_ANIME,
                           g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                          FILE_TOWNSFOLK_BLUE_MAN, 0);
+                          WAVE_TOWNSFOLK_BLUE_MAN, 0);
     model->tx = x;
     model->ty = y;
     model->tz = z;
     model->SegWave[3].data = model->SegWave[0].data + (unsigned int)g_townsfolk_blue_man_tex_1
-                           - FILE_SEGMENT_INDEX_ADDR(0);
+                           - WAVE_SEGMENT_INDEX_ADDR(0);
 
     return blue_man;
 }
@@ -562,12 +562,12 @@ Task *opening_chr_boy_create(Task *task, float x, float y, float z)
 
     model = okutani_add_solid(boy, (unsigned int)g_townsfolk_boy_anim_A68 + ANIME_KIND_ANIME,
                               g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f,
-                              0.1f, FILE_TOWNSFOLK_BOY, 0);
+                              0.1f, WAVE_TOWNSFOLK_BOY, 0);
     model->tx = x;
     model->ty = y;
     model->tz = z;
     model->SegWave[3].data =
-        model->SegWave[0].data + (unsigned int)g_townsfolk_boy_tex_1 - FILE_SEGMENT_INDEX_ADDR(0);
+        model->SegWave[0].data + (unsigned int)g_townsfolk_boy_tex_1 - WAVE_SEGMENT_INDEX_ADDR(0);
 
     return boy;
 }
@@ -625,7 +625,7 @@ Task *opening_chr_dango_plate_create(Task *task, int type, float x, float y, flo
     }
 
     model = okutani_add_solid(dango_plate, id, g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.1f,
-                              0.1f, 0.1f, FILE_DANGO_PLATE, 0);
+                              0.1f, 0.1f, WAVE_DANGO_PLATE, 0);
     L->vel_x = speed_x;
     L->vel_y = speed_y;
     L->vel_z = speed_z;
@@ -699,7 +699,7 @@ Task *opening_chr_tombi_create(Task *task, float x, float y, float z)
     L = OPENING_CHR_TOMBI_WORK(tombi);
     L->model = okutani_add_solid(tombi, (unsigned int)g_tombi_anim_1890 + ANIME_KIND_ANIME,
                                  g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                                 FILE_TOMBI, 0);
+                                 WAVE_TOMBI, 0);
     L->center_x = x;
     L->y = y;
     L->center_z = z;
@@ -747,21 +747,21 @@ void opening_chr_manager_set_anim(Task *manager, int type)
         case OPENING_MANAGER_IDLE:
             L->loop = 1;
             L->anim_speed = 0.2f;
-            model->SegWave[0].file_id = FILE_TOWNSFOLK_BROWN_MAN;
+            model->SegWave[0].wave_no = WAVE_TOWNSFOLK_BROWN_MAN;
             model->AModel = (unsigned int)g_townsfolk_brown_man_anim_9B4 + ANIME_KIND_ANIME;
             break;
 
         case OPENING_MANAGER_WALK:
             L->loop = 1;
             L->anim_speed = 0.3f;
-            model->SegWave[0].file_id = FILE_TOWNSFOLK_BROWN_MAN;
+            model->SegWave[0].wave_no = WAVE_TOWNSFOLK_BROWN_MAN;
             model->AModel = (unsigned int)g_townsfolk_brown_man_anim_554 + ANIME_KIND_ANIME;
             break;
 
         case OPENING_MANAGER_SCOLD:
             L->loop = 1;
             L->anim_speed = 0.2f;
-            model->SegWave[0].file_id = FILE_TOMBI;
+            model->SegWave[0].wave_no = WAVE_TOMBI;
             model->AModel = (unsigned int)g_tombi_anim_1A3C + ANIME_KIND_ANIME;
             break;
     }
@@ -802,12 +802,12 @@ Task *opening_chr_manager_create(Task *task, float x, float y, float z)
     model =
         okutani_add_solid(manager, (unsigned int)g_townsfolk_brown_man_anim_554 + ANIME_KIND_ANIME,
                           g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                          FILE_TOWNSFOLK_BROWN_MAN, 0);
+                          WAVE_TOWNSFOLK_BROWN_MAN, 0);
     L->x = x;
     L->y = y;
     L->z = z;
 
     model->SegWave[3].data = model->SegWave[0].data + (unsigned int)g_townsfolk_brown_man_tex_1
-                           - FILE_SEGMENT_INDEX_ADDR(0);
+                           - WAVE_SEGMENT_INDEX_ADDR(0);
     return manager;
 }

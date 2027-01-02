@@ -1,7 +1,7 @@
 """
-Generate headers that list all files of a kind, based on include/files.h and data/<version>/.
+Generate headers that list all files of a kind, based on include/waves.h and data/<version>/.
 
-Some of them consist of macro invocations, like include/files.h itself. The C code defines the
+Some of them consist of macro invocations, like include/waves.h itself. The C code defines the
 macros it requires, then includes the list.
 """
 
@@ -17,15 +17,15 @@ from tools.shared.paths import DATA, INCLUDE, ROOT, VERSION, shown
 from tools.shared.sound.banks import sound_list
 
 BUILD = ROOT / "build" / VERSION.name
-FILES_H = INCLUDE / "files.h"
+WAVES_H = INCLUDE / "waves.h"
 # The start of a macro definition with parameters, and of a macro invocation that defines a file
 MACRO_RE = re.compile(r"^#define (\w+)\(([^)]*)\)", re.MULTILINE | re.ASCII)
-FILE_RE = re.compile(r"(\w+)\((\w+), (FILE_\w+)(?:, ([\w./]+))?\)", re.ASCII)
+FILE_RE = re.compile(r"(\w+)\((\w+), (WAVE_\w+)(?:, ([\w./]+))?\)", re.ASCII)
 SEGMENT_RE = re.compile(r"SEGMENT\((\w+)\)", re.ASCII)
 
 
 class File(NamedTuple):
-    """An entry of include/files.h, such as WAVE(tree, FILE_TREE), and its group's RSP segment."""
+    """An entry of include/waves.h, such as MODEL(tree, WAVE_TREE), and its group's RSP segment."""
 
     kind: str
     name: str
@@ -34,52 +34,52 @@ class File(NamedTuple):
     segment: int
 
 
-def preprocess_files_h(host_cc: list[str]) -> str:
+def preprocess_waves_h(host_cc: list[str]) -> str:
     """
-    Evaluate the conditionals in include/files.h for the current version.
+    Evaluate the conditionals in include/waves.h for the current version.
 
     The header defines empty defaults for its macros. Defining each macro as itself first preserves
     the invocations.
     """
-    text = FILES_H.read_text(encoding="utf-8")
+    text = WAVES_H.read_text(encoding="utf-8")
     definitions = [
         f"-D{name}({parameters})={name}({parameters})"
         for name, parameters in MACRO_RE.findall(text)
     ]
-    return preprocess(host_cc, FILES_H, "-P", *definitions)
+    return preprocess(host_cc, WAVES_H, "-P", *definitions)
 
 
 def load_files(host_cc: list[str]) -> list[File]:
     """Return the current version's files in ROM order."""
     files = []
     segment = 0
-    for line in preprocess_files_h(host_cc).splitlines():
+    for line in preprocess_waves_h(host_cc).splitlines():
         if match := SEGMENT_RE.match(line):
             segment = int(match[1], 0)
         elif match := FILE_RE.match(line):
             kind, name, id, source = match.groups()
             files.append(File(kind, name, id, source, segment))
     if not files:
-        raise AssetError(f"{shown(FILES_H)}: no files found")
+        raise AssetError(f"{shown(WAVES_H)}: no files found")
 
     counts = Counter(file.name for file in files)
     if repeated := [name for name, count in counts.items() if count > 1]:
-        raise AssetError(f"{shown(FILES_H)}: listed more than once: {', '.join(repeated)}")
+        raise AssetError(f"{shown(WAVES_H)}: listed more than once: {', '.join(repeated)}")
     return files
 
 
 def write_file_lists(files: list[File]) -> None:
-    write_wave_headers(files)
+    write_model_headers(files)
     write_texture_buffers(files)
     write_pic_textures(files)
     write_sound_banks()
 
 
-def write_wave_headers(files: list[File]) -> None:
-    wave_kinds = ("WAVE", "TEX_WAVE", "TEX_BSS_WAVE")
-    waves = [file.name for file in files if file.kind in wave_kinds]
-    stages = [name for name in waves if name.startswith("stage_")]
-    for header, names in (("waves.h", waves), ("stages.h", stages)):
+def write_model_headers(files: list[File]) -> None:
+    model_kinds = ("MODEL", "TEX_MODEL", "TEX_BSS_MODEL")
+    models = [file.name for file in files if file.kind in model_kinds]
+    stages = [name for name in models if name.startswith("stage_")]
+    for header, names in (("models.h", models), ("stages.h", stages)):
         lines = [f'#include "gfx/{name}/{name}.h"' for name in names]
         write_if_changed(BUILD / "gfx" / header, lines)
 

@@ -16,18 +16,18 @@
 #include "sys/sd_main.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
-AnimeCam *g_kameisi_cam;
+AnimeCamera *g_kameisi_cam;
 
 Task *kameisi_create_child(Task *parent, TaskFunc func, unsigned char category,
-                           unsigned short file_id)
+                           unsigned short wave_no)
 {
     Task *task = (*ene_util_create_child)(parent, func, category);
 
     if (task != NULL) {
-        task->file.file_id = file_id;
-        task->file.data = (*wave_uty_get_addr)(file_id);
+        task->wave.wave_no = wave_no;
+        task->wave.data = (*wave_uty_get_addr)(wave_no);
     }
 
     return task;
@@ -160,8 +160,8 @@ void kameisi_init(Task *task, ObjSolid *obj)
     switch (L->step) {
         case 0:
             L->stone = (*kameisi_create_child)(task, kameisi_stone_main, ENE_CATEGORY_COL,
-                                               FILE_KAMEISI_TLB);
-            g_kameisi_cam = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+                                               WAVE_KAMEISI_TLB);
+            g_kameisi_cam = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
             L->step = 1;
             break;
 
@@ -175,7 +175,7 @@ void kameisi_init(Task *task, ObjSolid *obj)
             } else if (z < -155.0f && !(*flag_test)(SAVE_FLAG_TURTLE_STONE_CAT)) {
                 (*flag_set)(SAVE_FLAG_TURTLE_STONE_CAT);
                 object = (*kameisi_create_child)(task, kameisi_ginneko, ENE_CATEGORY_ITEM,
-                                                 FILE_KAMEISI_TLB);
+                                                 WAVE_KAMEISI_TLB);
                 head = (ObjSolid *)object->obj_head;
                 head->tx = 445.0f;
                 head->ty = 100.0f;
@@ -200,7 +200,7 @@ void kameisi_init(Task *task, ObjSolid *obj)
                 }
 
                 object = (*kameisi_create_child)(task, ene_common_koban_init, ENE_CATEGORY_ITEM,
-                                                 FILE_KAMEISI_TLB);
+                                                 WAVE_KAMEISI_TLB);
                 if (object == NULL) {
                     break;
                 }

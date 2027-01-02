@@ -12,7 +12,7 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ksmoke/ksmoke.h"
 
 // clang-format off
@@ -184,7 +184,7 @@ Task *bomber_smoke_create(Task *task, unsigned char step, float size, unsigned c
     scale = size * 0.1;
     puffs = tsk_create_model_last_from(game->effects, bomber_smoke_init,
                                        ANIME_MODEL(g_ksmoke_dl_40), NULL, 0.0f, 0.0f, 0.0f, 0x8000,
-                                       0x8000, 0x8000, scale, scale, scale, FILE_KSMOKE, 0);
+                                       0x8000, 0x8000, scale, scale, scale, WAVE_KSMOKE, 0);
     if (puffs != NULL) {
         BOMBER_WORK(puffs)->game = game;
         dl = bomber_util_alloc_dl(puffs);
@@ -210,7 +210,7 @@ Task *bomber_smoke_create(Task *task, unsigned char step, float size, unsigned c
         gDPSetEnvColor(dl++, r, g, b, a);
         gSPEndDisplayList(dl);
 
-        bomber_util_seg_anim_start(puff, g_bomber_smoke_imgs, 0, 0x10, period, NULL, FILE_KSMOKE,
+        bomber_util_seg_anim_start(puff, g_bomber_smoke_imgs, 0, 0x10, period, NULL, WAVE_KSMOKE,
                                    8);
         g_bomber_smoke_put_steps[step](puffs, puff);
     }
@@ -278,10 +278,10 @@ int bomber_smoke_add(Task *puffs, float size, unsigned char period, unsigned cha
         puff->rx = ANGLE_BILLBOARD;
         puff->ry = ANGLE_BILLBOARD;
         puff->rz = ANGLE_BILLBOARD;
-        puff->SegWave[0].file_id = FILE_KSMOKE;
+        puff->SegWave[0].wave_no = WAVE_KSMOKE;
 
         wave_uty_set_solid_segments(puff);
-        bomber_util_seg_anim_start(puff, g_bomber_smoke_imgs, 0, 0x10, period, NULL, FILE_KSMOKE,
+        bomber_util_seg_anim_start(puff, g_bomber_smoke_imgs, 0, 0x10, period, NULL, WAVE_KSMOKE,
                                    8);
         type = BOMBER_EFFECT_WORK(puffs)->move;
         g_bomber_smoke_put_steps[type](puffs, puff);

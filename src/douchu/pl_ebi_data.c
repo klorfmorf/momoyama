@@ -3,7 +3,7 @@
  */
 
 #include "douchu/pl_ebi_data.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ebisumaru/ebisumaru.h"
 #include "gfx/ebisumaru_motion/ebisumaru_motion.h"
 

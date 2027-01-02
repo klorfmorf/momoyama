@@ -19,7 +19,7 @@
 #include "sys/game_step.h"
 #include "sys/main.h"
 #include "sys/obj_alloc.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/save.h"
 #include "sys/scenario.h"
 #include "sys/sd_main.h"
@@ -30,7 +30,7 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "title/title.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -84,7 +84,7 @@ void play_pause(void)
 {
     unsigned short delay;
     unsigned short count;
-    LoadedFile *entry;
+    Wave *entry;
 
     switch (g_sys->pause_state) {
         case PAUSE_FADE_OUT:
@@ -113,7 +113,7 @@ void play_pause(void)
                 tsk_kill_with_children(g_sys_real.menu_tasks[6]);
                 tsk_kill_with_children(g_sys_real.menu_tasks[7]);
 
-                g_sys->pause_file_clobber_end = 0;
+                g_sys->pause_wave_clobber_end = 0;
                 g_sys->wait_frames = 3;
                 g_sys->pause_state++;
                 g_sys->retraces_per_game_step = 1;
@@ -122,14 +122,14 @@ void play_pause(void)
 
         case PAUSE_LOAD_OBJ:
             if (g_sys->wait_frames-- == 0) {
-                rom_file_load(FILE_PAUSE_OBJ, _pause_objSegmentStart);
+                rom_wave_load(WAVE_PAUSE_OBJ, _pause_objSegmentStart);
                 PRINTF(("ATLAS RAM %08x\n", _pause_objSegmentStart));
                 g_sys->pause_state++;
             }
             break;
 
         case PAUSE_CREATE:
-            play_use_temp_file_slot(WaveMem[g_sys->stage_file_base + 1].data);
+            play_use_temp_wave_slot(WaveMem[g_sys->stage_wave_base + 1].data);
             g_tsk_default_status[0] = TASK_STATUS_MENU_UPDATE | TASK_STATUS_MENU_DRAW;
             g_sys_real.disable_graphics_tasks = 0;
 
@@ -196,8 +196,8 @@ void play_pause(void)
                 tsk_kill_with_children(g_sys_real.menu_tasks[1]);
                 g_sys_real.menu_tasks[1] =
                     tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
-                play_track_file_clobber();
-                WaveMem[g_sys_real.temp_file_slot].file_id = 0;
+                play_track_wave_clobber();
+                WaveMem[g_sys_real.temp_wave_slot].wave_no = 0;
                 g_sys->pause_state = PAUSE_CREATE;
                 g_sys->pause_close_state = PAUSE_CLOSE_NONE;
             }
@@ -222,7 +222,7 @@ void play_pause(void)
             break;
 
         case PAUSE_RELOAD_OBJ:
-            rom_file_load(FILE_ENEMY_OBJ, _enemy_objSegmentStart);
+            rom_wave_load(WAVE_ENEMY_OBJ, _enemy_objSegmentStart);
             PRINTF(("DOUTHYU RAM %08x\n", _enemy_objSegmentStart));
 
             delay = 0x7FFF;
@@ -233,27 +233,27 @@ void play_pause(void)
             }
 
             stage_main_create_menu_tasks();
-            play_track_file_clobber();
+            play_track_wave_clobber();
             g_sys_real.pause_state++;
             break;
 
         case PAUSE_RESTORE_SLOT:
-            g_sys_real.pause_file_reload_idx = 1;
-            WaveMem[g_sys_real.temp_file_slot].file_id = 0;
-            WaveMem[g_sys_real.temp_file_slot].data = g_sys_real.temp_file_slot_addr;
+            g_sys_real.pause_wave_reload_idx = 1;
+            WaveMem[g_sys_real.temp_wave_slot].wave_no = 0;
+            WaveMem[g_sys_real.temp_wave_slot].data = g_sys_real.temp_wave_slot_addr;
             g_sys_real.pause_state++;
             break;
 
-        case PAUSE_RELOAD_FILES:
-            PRINTF(("WAVE_WRITE %d,%d \n", g_sys->stage_file_base, g_sys->pause_file_reload_idx));
-            wave_uty_redecode(g_sys->stage_file_base + g_sys_real.pause_file_reload_idx);
-            g_sys_real.pause_file_reload_idx++;
-            entry = &WaveMem[g_sys->stage_file_base + g_sys_real.pause_file_reload_idx];
-            PRINTF(("WRITE %p,%p,%d,%d \n", entry->data, g_sys->pause_file_clobber_end,
-                    g_sys->pause_file_reload_idx, entry->file_id));
+        case PAUSE_RELOAD_WAVES:
+            PRINTF(("WAVE_WRITE %d,%d \n", g_sys->stage_wave_base, g_sys->pause_wave_reload_idx));
+            wave_uty_redecode(g_sys->stage_wave_base + g_sys_real.pause_wave_reload_idx);
+            g_sys_real.pause_wave_reload_idx++;
+            entry = &WaveMem[g_sys->stage_wave_base + g_sys_real.pause_wave_reload_idx];
+            PRINTF(("WRITE %p,%p,%d,%d \n", entry->data, g_sys->pause_wave_clobber_end,
+                    g_sys->pause_wave_reload_idx, entry->wave_no));
 
-            if ((entry->data & ~LOADED_FILE_TLB) >= g_sys_real.pause_file_clobber_end
-                || entry->file_id == 0) {
+            if ((entry->data & ~LOADED_WAVE_TLB) >= g_sys_real.pause_wave_clobber_end
+                || entry->wave_no == 0) {
                 fade_create_black(g_tsk_list.head);
                 g_sys_real.task_disabled_status =
                     TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW | TASK_STATUS_GAME_UPDATE;
@@ -275,49 +275,49 @@ void play_pause(void)
     }
 }
 
-void play_use_temp_file_slot(int data)
+void play_use_temp_wave_slot(int data)
 {
     unsigned short i;
 
     i = 0;
-    while (WaveMem[i].file_id != 0) {
+    while (WaveMem[i].wave_no != 0) {
         i++;
     }
 
-    g_sys_real.temp_file_slot = i;
-    g_sys_real.temp_file_slot_addr = WaveMem[i].data;
+    g_sys_real.temp_wave_slot = i;
+    g_sys_real.temp_wave_slot_addr = WaveMem[i].data;
     WaveMem[i].data = data;
     PRINTF(("WAVE MEN1 %d,%p \n", i, data));
 }
 
-void play_track_file_clobber(void)
+void play_track_wave_clobber(void)
 {
     unsigned short i;
 
     i = 0;
-    while (WaveMem[i].file_id != 0) {
+    while (WaveMem[i].wave_no != 0) {
         i++;
     }
 
     PRINTF(("WAVE MEN2 %d,%p \n", i, WaveMem[i].data));
 
-    if (g_sys->pause_file_clobber_end < WaveMem[i].data) {
+    if (g_sys->pause_wave_clobber_end < WaveMem[i].data) {
         PRINTF(("CRASH WAVE %i %p \n", i, WaveMem[i].data));
-        g_sys->pause_file_clobber_end = WaveMem[i].data;
+        g_sys->pause_wave_clobber_end = WaveMem[i].data;
     }
 }
 
-void play_load_overlays(unsigned short file_0, unsigned short file_1)
+void play_load_overlays(unsigned short wave_0, unsigned short wave_1)
 {
     unsigned short i;
 
-    if (file_0 != 0) {
-        rom_file_load(file_0, _douchu_objSegmentStart);
+    if (wave_0 != 0) {
+        rom_wave_load(wave_0, _douchu_objSegmentStart);
         PRINTF(("CODE MAX1 %08x \n"));
     }
 
-    if (file_1 != 0) {
-        rom_file_load(file_1, _enemy_objSegmentStart);
+    if (wave_1 != 0) {
+        rom_wave_load(wave_1, _enemy_objSegmentStart);
         PRINTF(("CODE MAX2 %08x \n2"));
     }
 
@@ -336,19 +336,19 @@ void play_start_stage(void)
 {
     // clang-format off
     unsigned short overlays[27] = {
-        FILE_DOUCHU_OBJ, FILE_ENEMY_OBJ, // 0
-        FILE_DOUCHU_OBJ, FILE_ENEMY_OBJ, // 1
-        FILE_DOUCHU_OBJ, FILE_ENEMY_OBJ, // 2
-        FILE_DOUCHU_OBJ, FILE_ENEMY_OBJ, // 3
-        FILE_BOMBER_OBJ, 0,       // 4
-        FILE_BOSS3D_OBJ, 0,       // 5
-        0,       FILE_PAUSE_OBJ, // 6
-        FILE_DOUCHU_OBJ, FILE_OPENING_OBJ, // 7
-        FILE_DOUCHU_OBJ, FILE_TITLE_OBJ, // 8
-        FILE_BOSS3D_OBJ, 0,       // 9
-        FILE_DIARY_OBJ, 0,       // 10
-        FILE_DOUCHU_OBJ, FILE_ENEMY_OBJ, // 11
-        FILE_GAMEOVER_OBJ, 0,       // 12
+        WAVE_DOUCHU_OBJ, WAVE_ENEMY_OBJ, // 0
+        WAVE_DOUCHU_OBJ, WAVE_ENEMY_OBJ, // 1
+        WAVE_DOUCHU_OBJ, WAVE_ENEMY_OBJ, // 2
+        WAVE_DOUCHU_OBJ, WAVE_ENEMY_OBJ, // 3
+        WAVE_BOMBER_OBJ, 0,       // 4
+        WAVE_BOSS3D_OBJ, 0,       // 5
+        0,       WAVE_PAUSE_OBJ, // 6
+        WAVE_DOUCHU_OBJ, WAVE_OPENING_OBJ, // 7
+        WAVE_DOUCHU_OBJ, WAVE_TITLE_OBJ, // 8
+        WAVE_BOSS3D_OBJ, 0,       // 9
+        WAVE_DIARY_OBJ, 0,       // 10
+        WAVE_DOUCHU_OBJ, WAVE_ENEMY_OBJ, // 11
+        WAVE_GAMEOVER_OBJ, 0,       // 12
         0,
     };
     // clang-format on

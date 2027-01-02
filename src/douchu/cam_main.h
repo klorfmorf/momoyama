@@ -72,32 +72,32 @@ typedef struct CamRail {
 Task *cam_main_get_cam(Task *task);
 void cam_main_idle(Task *task, Obj *obj);
 void cam_main_create(void);
-void cam_main_get_stage_config(AnimeCam *camera);
+void cam_main_get_stage_config(AnimeCamera *camera);
 void cam_main_reset_to_stage(unsigned char mode);
-void cam_main_ease_fov(Task *task, AnimeCam *key);
+void cam_main_ease_fov(Task *task, AnimeCamera *key);
 void cam_main_reset(Task *task, ObjSolid *obj);
-void cam_main_shift_pl_near(Task *task, AnimeCam *key);
-void cam_main_shift_pl_far(Task *task, AnimeCam *key);
-void cam_main_key_fixed(Task *task, AnimeCam *key);
-void cam_main_key_behind(Task *task, AnimeCam *key);
-void cam_main_key_behind_offset(Task *task, AnimeCam *key);
-int cam_main_key_try_fixed(Task *task, AnimeCam *key);
+void cam_main_shift_pl_near(Task *task, AnimeCamera *key);
+void cam_main_shift_pl_far(Task *task, AnimeCamera *key);
+void cam_main_key_fixed(Task *task, AnimeCamera *key);
+void cam_main_key_behind(Task *task, AnimeCamera *key);
+void cam_main_key_behind_offset(Task *task, AnimeCamera *key);
+int cam_main_key_try_fixed(Task *task, AnimeCamera *key);
 void cam_main_shift_pl_objs(Task *task, float distance);
-unsigned short cam_main_point_facing(Task *task, AnimeCam *key, unsigned short step,
+unsigned short cam_main_point_facing(Task *task, AnimeCamera *key, unsigned short step,
                                      unsigned short offset);
-void cam_main_key_place_eye(Task *task, AnimeCam *key);
-void cam_main_rail_setup(Task *task, AnimeCam *key);
-signed char cam_main_rail_move(Task *task, AnimeCam *key);
+void cam_main_key_place_eye(Task *task, AnimeCamera *key);
+void cam_main_rail_setup(Task *task, AnimeCamera *key);
+signed char cam_main_rail_move(Task *task, AnimeCamera *key);
 int cam_main_rail_find_point(Task *task);
 float cam_main_rail_get_dist(unsigned char point, float distance);
-void cam_main_rail_find_near(Task *task, AnimeCam *key);
+void cam_main_rail_find_near(Task *task, AnimeCamera *key);
 void cam_main_rail_add_point(Vec3f *dir, unsigned char section, unsigned char key, float distance);
 void cam_main_rail_load(Task *task);
 void cam_main_set_mode(Task *task, unsigned char mode);
 
 extern unsigned char rail_no_max;
 extern CamMode g_cam_main_modes[18];
-extern AnimeCam g_cam_main_cam[];
-extern AnimeCam g_cam_main_head_cam;
+extern AnimeCamera g_cam_main_cam[];
+extern AnimeCamera g_cam_main_head_cam;
 
 #endif  // DOUCHU_CAM_MAIN_H

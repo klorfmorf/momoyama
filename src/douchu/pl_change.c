@@ -13,26 +13,26 @@
 #include "sys/amem.h"
 #include "sys/anime.h"
 #include "sys/main.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/save.h"
 #include "sys/sd_main.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/goemon/goemon.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_pl_change_model_file_ids[4] = { FILE_GOEMON, FILE_EBISUMARU, FILE_SASUKE, FILE_YAE };
+unsigned short g_pl_change_model_wave_nos[4] = { WAVE_GOEMON, WAVE_EBISUMARU, WAVE_SASUKE, WAVE_YAE };
 
 // <<<<< bss >>>>>
-int            g_pl_change_model_file_addrs[1];
-unsigned char *g_pl_change_act_file_bufs[1];
+int            g_pl_change_model_wave_addrs[1];
+unsigned char *g_pl_change_act_wave_bufs[1];
 unsigned int   g_pl_change_act_bufs[1][2][2];
 unsigned char  g_pl_change_act_buf_idx[1][2];
-unsigned int   g_pl_change_act_buf_files[1][2][2];
+unsigned int   g_pl_change_act_buf_waves[1][2][2];
 
 // clang-format on
 
@@ -46,7 +46,7 @@ void pl_change_init_memory(void)
     wave_uty_init();
 
     for (i = 0; i < 1; i++) {
-        g_pl_change_act_file_bufs[i] = g_wave_uty_buf;
+        g_pl_change_act_wave_bufs[i] = g_wave_uty_buf;
     }
 
     addr = (unsigned int)&g_wave_uty_buf[0x1500];
@@ -61,12 +61,12 @@ void pl_change_init_memory(void)
     }
 
     for (i = 0; i < 1; i++) {
-        g_pl_change_model_file_addrs[i] = addr;
+        g_pl_change_model_wave_addrs[i] = addr;
         addr += 98304;
     }
 
     WaveMem[0].data = addr;
-    WaveMem[0].file_id = 0;
+    WaveMem[0].wave_no = 0;
 }
 
 int pl_change_load_act_data(Task *task, unsigned char act)
@@ -75,8 +75,8 @@ int pl_change_load_act_data(Task *task, unsigned char act)
     unsigned char port = task->Pjoypad;
     unsigned char character = task->Pcharacter;
     unsigned char busy;
-    unsigned short files[4] = { FILE_GOEMON_MOTION, FILE_EBISUMARU_MOTION, FILE_SASUKE_MOTION,
-                                FILE_YAE_MOTION };
+    unsigned short waves[4] = { WAVE_GOEMON_MOTION, WAVE_EBISUMARU_MOTION, WAVE_SASUKE_MOTION,
+                                WAVE_YAE_MOTION };
     PlAct *action;
     unsigned int offset;
     int length;
@@ -89,19 +89,19 @@ int pl_change_load_act_data(Task *task, unsigned char act)
     length = action->data_end - action->data_start;
     busy = g_rom_busy;
     g_rom_busy = 1;
-    start = rom_file_get_start(files[character]);
+    start = rom_wave_get_start(waves[character]);
 
     // clang-format off
 #if defined(JAPAN_0) || defined(JAPAN_1)
-    if (action->data_end == 0) { end = rom_file_get_end(files[character]); size = end - rom_file_get_start(files[character]) + 0x07000000; } else { size = length; }
+    if (action->data_end == 0) { end = rom_wave_get_end(waves[character]); size = end - rom_wave_get_start(waves[character]) + 0x07000000; } else { size = length; }
 #else
-    if (action->data_end == 0) { end = rom_file_get_end(files[character]); size = end - rom_file_get_start(files[character]) - action->data_start + 0x07000000; } else { size = length; }
+    if (action->data_end == 0) { end = rom_wave_get_end(waves[character]); size = end - rom_wave_get_start(waves[character]) - action->data_start + 0x07000000; } else { size = length; }
 #endif
     // clang-format on
 
-    main_read_rom(start + offset, g_pl_change_act_file_bufs[port], size);
+    main_read_rom(start + offset, g_pl_change_act_wave_bufs[port], size);
     g_rom_busy = busy;
-    head->SegWave[0].data = (unsigned int)g_pl_change_act_file_bufs[port] - offset;
+    head->SegWave[0].data = (unsigned int)g_pl_change_act_wave_bufs[port] - offset;
 
     return 1;
 }
@@ -115,31 +115,31 @@ unsigned int g_pl_change_model_swap_off[3] = { (unsigned int) g_goemon_isshoku_h
 unsigned int *g_pl_change_model_swaps[6] = { NULL, g_pl_change_model_swap_on, g_pl_change_model_swap_off, NULL, NULL, NULL };
 // clang-format on
 
-int pl_change_load_act_file(Task *task, unsigned int file, unsigned char slot)
+int pl_change_load_act_wave(Task *task, unsigned int wave, unsigned char slot)
 {
     ObjSolid *head = (ObjSolid *)task->obj_head;
     unsigned char port = task->Pjoypad;
 
     unsigned char buffer;
 
-    if (file == 0) {
+    if (wave == 0) {
         return 0;
     }
 
     buffer = g_pl_change_act_buf_idx[port][slot - 3];
-    if (file == g_pl_change_act_buf_files[port][buffer][slot - 3]) {
+    if (wave == g_pl_change_act_buf_waves[port][buffer][slot - 3]) {
         return 0;
     }
 
     buffer = g_pl_change_act_buf_idx[port][slot - 3] ^= 1;
-    wave_uty_read_file(file, (unsigned char *)g_pl_change_act_bufs[port][buffer][slot - 3]);
+    wave_uty_read(wave, (unsigned char *)g_pl_change_act_bufs[port][buffer][slot - 3]);
     head->SegWave[slot].data = g_pl_change_act_bufs[port][buffer][slot - 3];
-    g_pl_change_act_buf_files[port][buffer][slot - 3] = file;
+    g_pl_change_act_buf_waves[port][buffer][slot - 3] = wave;
 
     return 1;
 }
 
-void pl_change_clear_file_bufs(void)
+void pl_change_clear_wave_bufs(void)
 {
     int i, j;
 
@@ -157,15 +157,15 @@ int pl_change_load_chr_model(Task *task, unsigned char character)
     unsigned int end;
     unsigned short delay = 16;
 
-    head->SegWave[1].file_id = g_pl_change_model_file_ids[character];
-    end = rom_file_load(g_pl_change_model_file_ids[character],
-                        (void *)g_pl_change_model_file_addrs[port]);
+    head->SegWave[1].wave_no = g_pl_change_model_wave_nos[character];
+    end = rom_wave_load(g_pl_change_model_wave_nos[character],
+                        (void *)g_pl_change_model_wave_addrs[port]);
     while (--delay) {
     }
 
-    if (g_pl_change_model_file_addrs[port] + 98304 < end) {
+    if (g_pl_change_model_wave_addrs[port] + 98304 < end) {
         PRINTF(("************* pl_uni_exp_buf over error!!:[%x]H bytes OVER \n",
-                end - (g_pl_change_model_file_addrs[port] + 98304)));
+                end - (g_pl_change_model_wave_addrs[port] + 98304)));
         return 0;
     }
 
@@ -177,27 +177,27 @@ int pl_change_load_model_resources(Task *task, unsigned char count, unsigned cha
     int i = 0;
     unsigned char *buf = NULL;
     int loaded = 0;
-    FileTex *res =
-        (FileTex *)((unsigned int *)
-                        g_wave_uty_textures[((ObjSolid *)task->obj_head)->SegWave[1].file_id - 1]
+    WaveTex *res =
+        (WaveTex *)((unsigned int *)
+                        g_wave_uty_textures[((ObjSolid *)task->obj_head)->SegWave[1].wave_no - 1]
                     + *entry);
     unsigned int addr = ((ObjSolid *)task->obj_head)->SegWave[1].data;
     unsigned int base;
 
-    while (((ObjSolid *)task->obj_head)->SegWave[1].file_id >= g_rom_file_segments[i]) {
+    while (((ObjSolid *)task->obj_head)->SegWave[1].wave_no >= g_rom_wave_segments[i]) {
         i += 2;
 
-        if (g_rom_file_segments[i] == 0) {
+        if (g_rom_wave_segments[i] == 0) {
             PRINTF(("************[%x] Wave No over setting error!!\n",
-                    ((ObjSolid *)task->obj_head)->SegWave[1].file_id));
+                    ((ObjSolid *)task->obj_head)->SegWave[1].wave_no));
             return 0;
         }
     }
 
-    base = addr - (g_rom_file_segments[i + 1] << 24);
+    base = addr - (g_rom_wave_segments[i + 1] << 24);
 
-    while (res->file_id != 0 && (count == 0 || loaded < count)) {
-        if (wave_uty_get_file_size(res->file_id, NULL) <= 8192) {
+    while (res->wave_no != 0 && (count == 0 || loaded < count)) {
+        if (wave_uty_get_size(res->wave_no, NULL) <= 8192) {
             if (buf == NULL || buf == (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf]) {
                 buf = amem_alloc(g_sys->memory_blocks, 8192);
             }
@@ -209,7 +209,7 @@ int pl_change_load_model_resources(Task *task, unsigned char count, unsigned cha
             buf = (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf];
         }
 
-        wave_uty_load_tex(res->file_id, buf, (unsigned char *)(res->dest_addr + base));
+        wave_uty_load_tex(res->wave_no, buf, (unsigned char *)(res->dest_addr + base));
         res++;
         loaded++;
         *entry += 2;
@@ -219,7 +219,7 @@ int pl_change_load_model_resources(Task *task, unsigned char count, unsigned cha
         amem_free(g_sys->memory_blocks, buf);
     }
 
-    return res->file_id == 0;
+    return res->wave_no == 0;
 }
 
 int pl_change_add_ryo(short amount)

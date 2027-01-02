@@ -3,7 +3,7 @@
  */
 
 #include "douchu/pl_sas_data.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/sasuke/sasuke.h"
 #include "gfx/sasuke_motion/sasuke_motion.h"
 

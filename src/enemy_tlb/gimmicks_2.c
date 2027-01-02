@@ -17,7 +17,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void gimmicks_2_idle(Task *task, ObjSolid *obj) {}
 
@@ -43,8 +43,8 @@ void taimatu_init(Task *task, ObjSolid *obj)
         task->Etaimatu_flame =
             (*ene_util_create_child)(task, taimatu_flame_init, ENE_CATEGORY_EFFECT);
         if (task->Etaimatu_flame != NULL) {
-            task->Etaimatu_flame->file.file_id = FILE_GIMMICKS_2_TLB;
-            task->Etaimatu_flame->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+            task->Etaimatu_flame->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+            task->Etaimatu_flame->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
             (*tsk_chg)(taimatu_lit);
         }
     }
@@ -60,8 +60,8 @@ void taimatu_wait_hit(Task *task, ObjSolid *obj)
             task->Etaimatu_flame =
                 (*ene_util_create_child)(task, taimatu_flame_init, ENE_CATEGORY_EFFECT);
             if (task->Etaimatu_flame != NULL) {
-                task->Etaimatu_flame->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Etaimatu_flame->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Etaimatu_flame->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Etaimatu_flame->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 (*tsk_chg)(taimatu_lit);
             }
         } else {
@@ -169,8 +169,8 @@ void fall_bomb_burst(Task *task, ObjSolid *obj)
 
     piece = (*ene_util_create_child)(task, fall_bomb_piece_init, ENE_CATEGORY_EFFECT);
     if (piece != NULL) {
-        piece->file.file_id = FILE_GIMMICKS_2_TLB;
-        piece->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        piece->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        piece->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         piece->Ebuf06U |= 0x1;
         ((ObjSolid *)piece->obj_head)->sx = obj->sx;
         ((ObjSolid *)piece->obj_head)->sy = obj->sy;
@@ -179,8 +179,8 @@ void fall_bomb_burst(Task *task, ObjSolid *obj)
 
     piece = (*ene_util_create_child)(task, fall_bomb_piece_init, ENE_CATEGORY_TOUCH);
     if (piece != NULL) {
-        piece->file.file_id = FILE_GIMMICKS_2_TLB;
-        piece->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        piece->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        piece->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         piece->Ebuf06U |= 0x4;
         ((ObjSolid *)piece->obj_head)->sx = obj->sx;
         ((ObjSolid *)piece->obj_head)->sy = obj->sy;
@@ -190,8 +190,8 @@ void fall_bomb_burst(Task *task, ObjSolid *obj)
     for (i = 0; i < 8; i++) {
         piece = (*ene_util_create_child)(task, fall_bomb_debris_init, ENE_CATEGORY_EFFECT);
         if (piece != NULL) {
-            piece->file.file_id = FILE_GIMMICKS_2_TLB;
-            piece->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+            piece->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+            piece->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
             ((ObjSolid *)piece->obj_head)->sx = obj->sx;
             ((ObjSolid *)piece->obj_head)->sy = obj->sy;
             ((ObjSolid *)piece->obj_head)->sz = obj->sz;
@@ -200,8 +200,8 @@ void fall_bomb_burst(Task *task, ObjSolid *obj)
 
     piece = (*ene_util_create_child)(task, fall_bomb_piece_init, ENE_CATEGORY_EFFECT);
     if (piece != NULL) {
-        piece->file.file_id = FILE_GIMMICKS_2_TLB;
-        piece->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        piece->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        piece->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         piece->Ebuf06U |= 0x2;
         ((ObjSolid *)piece->obj_head)->sx = obj->sx;
         ((ObjSolid *)piece->obj_head)->sy = obj->sy;
@@ -210,8 +210,8 @@ void fall_bomb_burst(Task *task, ObjSolid *obj)
 
     piece = (*ene_util_create_child)(task, fall_bomb_piece_init, ENE_CATEGORY_TOUCH);
     if (piece != NULL) {
-        piece->file.file_id = FILE_GIMMICKS_2_TLB;
-        piece->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        piece->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        piece->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         piece->Ebuf06U |= 0x8;
         ((ObjSolid *)piece->obj_head)->sx = obj->sx;
         ((ObjSolid *)piece->obj_head)->sy = obj->sy;
@@ -388,8 +388,8 @@ void sensu_parent_init(Task *task, ObjSolid *obj)
 
     task->Esensu_blades_0 = (*ene_util_create_child)(base, sensu_blade_init, ENE_CATEGORY_COL);
     if (task->Esensu_blades_0 != NULL) {
-        task->Esensu_blades_0->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Esensu_blades_0->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Esensu_blades_0->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Esensu_blades_0->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Esensu_blades_0->Esensu_prev = task;
         task->Esensu_blades_0->Esensu_pivot = task;
         task->Esensu_blades_0->Esensu_index = 1;
@@ -398,8 +398,8 @@ void sensu_parent_init(Task *task, ObjSolid *obj)
 
     task->Esensu_blades_1 = (*ene_util_create_child)(base, sensu_blade_init, ENE_CATEGORY_COL);
     if (task->Esensu_blades_1 != NULL) {
-        task->Esensu_blades_1->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Esensu_blades_1->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Esensu_blades_1->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Esensu_blades_1->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Esensu_blades_1->Esensu_prev = task->Esensu_blades_0;
         task->Esensu_blades_1->Esensu_pivot = task;
         task->Esensu_blades_1->Esensu_index = 2;
@@ -408,8 +408,8 @@ void sensu_parent_init(Task *task, ObjSolid *obj)
 
     task->Esensu_blades_2 = (*ene_util_create_child)(base, sensu_blade_init, ENE_CATEGORY_COL);
     if (task->Esensu_blades_2 != NULL) {
-        task->Esensu_blades_2->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Esensu_blades_2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Esensu_blades_2->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Esensu_blades_2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Esensu_blades_2->Esensu_prev = task->Esensu_blades_1;
         task->Esensu_blades_2->Esensu_pivot = task;
         task->Esensu_blades_2->Esensu_index = 3;
@@ -497,8 +497,8 @@ void koma_init(Task *task, ObjSolid *obj)
 
     task->Ekoma_rings_0 = (*ene_util_create_child)(base, koma_ring_init, ENE_CATEGORY_COL);
     if (task->Ekoma_rings_0 != NULL) {
-        task->Ekoma_rings_0->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Ekoma_rings_0->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Ekoma_rings_0->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Ekoma_rings_0->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Ekoma_rings_0->Ekoma_prev = task;
         task->Ekoma_rings_0->Ekoma_top = task;
         task->Ekoma_rings_0->Ekoma_index = 1;
@@ -507,8 +507,8 @@ void koma_init(Task *task, ObjSolid *obj)
 
     task->Ekoma_rings_1 = (*ene_util_create_child)(base, koma_ring_init, ENE_CATEGORY_COL);
     if (task->Ekoma_rings_1 != NULL) {
-        task->Ekoma_rings_1->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Ekoma_rings_1->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Ekoma_rings_1->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Ekoma_rings_1->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Ekoma_rings_1->Ekoma_prev = task->Ekoma_rings_0;
         task->Ekoma_rings_1->Ekoma_top = task;
         task->Ekoma_rings_1->Ekoma_index = 2;
@@ -517,8 +517,8 @@ void koma_init(Task *task, ObjSolid *obj)
 
     task->Ekoma_rings_2 = (*ene_util_create_child)(base, koma_ring_init, ENE_CATEGORY_COL);
     if (task->Ekoma_rings_2 != NULL) {
-        task->Ekoma_rings_2->file.file_id = FILE_GIMMICKS_2_TLB;
-        task->Ekoma_rings_2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        task->Ekoma_rings_2->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        task->Ekoma_rings_2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         task->Ekoma_rings_2->Ekoma_prev = task->Ekoma_rings_1;
         task->Ekoma_rings_2->Ekoma_top = task;
         task->Ekoma_rings_2->Ekoma_index = 3;
@@ -686,48 +686,48 @@ void hina_init(Task *task, ObjSolid *obj)
     hina_a = (*ene_util_create_child)(task, hina_a_init, ENE_CATEGORY_COL);
     if (hina_a != NULL) {
         PRINTF(("hina: apper hinaA\n"));
-        hina_a->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_a->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_a->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_a->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_a)->hina = task;
     }
 
     hina_b = (*ene_util_create_child)(task, hina_b_init, ENE_CATEGORY_COL);
     if (hina_b != NULL) {
         PRINTF(("hina: apper hinaB\n"));
-        hina_b->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_b->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_b->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_b->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_b)->hina = task;
     }
 
     hina_c = (*ene_util_create_child)(task, hina_c_init, ENE_CATEGORY_COL);
     if (hina_c != NULL) {
         PRINTF(("hina: apper hinaC\n"));
-        hina_c->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_c->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_c->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_c->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_c)->hina = task;
     }
 
     hina_d = (*ene_util_create_child)(task, hina_d_init, ENE_CATEGORY_COL);
     if (hina_d != NULL) {
         PRINTF(("hina: apper hinaD\n"));
-        hina_d->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_d->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_d->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_d->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_d)->hina = task;
     }
 
     hina_e = (*ene_util_create_child)(task, hina_e_init, ENE_CATEGORY_COL);
     if (hina_e != NULL) {
         PRINTF(("hina: apper hinaE\n"));
-        hina_e->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_e->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_e->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_e->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_e)->hina = task;
     }
 
     hina_f = (*ene_util_create_child)(task, hina_f_init, ENE_CATEGORY_COL);
     if (hina_f != NULL) {
         PRINTF(("hina: apper hinaF\n"));
-        hina_f->file.file_id = FILE_GIMMICKS_2_TLB;
-        hina_f->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        hina_f->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        hina_f->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         HINA_DOLL_WORK(hina_f)->hina = task;
     }
 
@@ -1141,8 +1141,8 @@ void st4_susi_init(Task *task, ObjSolid *obj)
         if (i % 150 == 0) {
             plate = (*ene_util_create_child)(task, susi_sara_init, ENE_CATEGORY_COL);
             if (plate != NULL) {
-                plate->file.file_id = FILE_GIMMICKS_2_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                plate->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
 
                 if (++task->Esusi_count >= 10) {
                     task->Esusi_count = 1;
@@ -1173,8 +1173,8 @@ void st4_susi_init(Task *task, ObjSolid *obj)
         if (i % 150 == 0) {
             plate = (*ene_util_create_child)(task, susi_sara_init, ENE_CATEGORY_COL);
             if (plate != NULL) {
-                plate->file.file_id = FILE_GIMMICKS_2_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                plate->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
 
                 if (++task->Esusi_count >= 10) {
                     task->Esusi_count = 1;
@@ -1208,8 +1208,8 @@ void st4_susi_init(Task *task, ObjSolid *obj)
         if (i % 150 == 0) {
             plate = (*ene_util_create_child)(task, susi_sara_init, ENE_CATEGORY_COL);
             if (plate != NULL) {
-                plate->file.file_id = FILE_GIMMICKS_2_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                plate->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
 
                 if (++task->Esusi_count >= 10) {
                     task->Esusi_count = 1;
@@ -1251,8 +1251,8 @@ void st4_susi_spawn_plates(Task *task, ObjSolid *obj)
             task->Esusi_count = 1;
         }
 
-        plate->file.file_id = FILE_GIMMICKS_2_TLB;
-        plate->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+        plate->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+        plate->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
         plate->Esusi_sara_index = task->Esusi_count;
 
         node = (ObjSolid *)plate->obj_head;
@@ -1283,8 +1283,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
             task->Esusi_sara_rider =
                 (*ene_util_create_child)(task, susi_neta_init, ENE_CATEGORY_COL);
             if (task->Esusi_sara_rider != NULL) {
-                task->Esusi_sara_rider->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider->Esusi_rider_plate = task;
                 ((ObjSolid *)task->Esusi_sara_rider->obj_head)->ty += 5.0f;
                 PRINTF(("susi_sara: appear susi 寿司\n"));
@@ -1294,8 +1294,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
         case 3:
             task->Esusi_sara_rider = (*ene_util_create_child)(task, jtoro_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider != NULL) {
-                task->Esusi_sara_rider->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider->Esusi_rider_plate = task;
                 node = (ObjSolid *)task->Esusi_sara_rider->obj_head;
                 node->tx += 5.5;
@@ -1306,8 +1306,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
             task->Esusi_sara_rider2 =
                 (*ene_util_create_child)(task, jtoro_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider2 != NULL) {
-                task->Esusi_sara_rider2->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider2->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider2->Esusi_rider_plate = task;
 
                 node = (ObjSolid *)task->Esusi_sara_rider2->obj_head;
@@ -1322,8 +1322,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
             task->Esusi_sara_rider =
                 (*ene_util_create_child)(task, jgyoku_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider != NULL) {
-                task->Esusi_sara_rider->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider->Esusi_rider_plate = task;
                 node = (ObjSolid *)task->Esusi_sara_rider->obj_head;
                 node->tx += 5.5;
@@ -1334,8 +1334,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
             task->Esusi_sara_rider2 =
                 (*ene_util_create_child)(task, jgyoku_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider2 != NULL) {
-                task->Esusi_sara_rider2->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider2->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider2->Esusi_rider_plate = task;
 
                 node = (ObjSolid *)task->Esusi_sara_rider2->obj_head;
@@ -1349,8 +1349,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
         case 9:
             task->Esusi_sara_rider = (*ene_util_create_child)(task, jebi_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider != NULL) {
-                task->Esusi_sara_rider->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider->Esusi_rider_plate = task;
                 node = (ObjSolid *)task->Esusi_sara_rider->obj_head;
                 node->tx += 5.5;
@@ -1360,8 +1360,8 @@ void susi_sara_init(Task *task, ObjSolid *obj)
 
             task->Esusi_sara_rider2 = (*ene_util_create_child)(task, jebi_init, ENE_CATEGORY_ENEMY);
             if (task->Esusi_sara_rider2 != NULL) {
-                task->Esusi_sara_rider2->file.file_id = FILE_GIMMICKS_2_TLB;
-                task->Esusi_sara_rider2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_2_TLB);
+                task->Esusi_sara_rider2->wave.wave_no = WAVE_GIMMICKS_2_TLB;
+                task->Esusi_sara_rider2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_2_TLB);
                 task->Esusi_sara_rider2->Esusi_rider_plate = task;
                 node = (ObjSolid *)task->Esusi_sara_rider2->obj_head;
                 node->tx -= 5.5;

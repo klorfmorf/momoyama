@@ -13,7 +13,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/glogo/glogo.h"
 
 // clang-format off
@@ -93,10 +93,10 @@ Task *glogo_new(void)
 {
     Task *task;
     GlogoWork *L;
-    AnimeCam *camera;
+    AnimeCamera *camera;
 
-    if (wave_uty_get_addr(FILE_GLOGO) == -1) {
-        wave_uty_load(FILE_GLOGO);
+    if (wave_uty_get_addr(WAVE_GLOGO) == -1) {
+        wave_uty_load(WAVE_GLOGO);
     }
 
     tsk_init(glogo_main);
@@ -182,7 +182,7 @@ Task *glogo_model_new(Task *task)
     L = GLOGO_MODEL_WORK(model_task);
     model = (unsigned int)g_glogo_anim_A28 + ANIME_KIND_ANIME;
     obj = okutani_add_solid(model_task, model, g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0,
-                            0, 0.1f, 0.1f, 0.1f, FILE_GLOGO, 0);
+                            0, 0.1f, 0.1f, 0.1f, WAVE_GLOGO, 0);
 
     L->loop = 0;
     L->z = 0.0f;
@@ -235,9 +235,9 @@ Task *glogo_tex_new(Task *task)
     L->image->flags = GBG_CLIP | GBG_RAW_DATA | GBG_XLU | GBG_8B | GBG_IA;
     L->image->u = 0.0f;
     L->image->v = 0.0f;
-    L->image->file_id = FILE_GLOGO;
+    L->image->wave_no = WAVE_GLOGO;
 
-    texels = GetAddress((int)g_glogo_tex_1, FILE_GLOGO);
+    texels = GetAddress((int)g_glogo_tex_1, WAVE_GLOGO);
 
     L->image->tex_data = (unsigned char *)texels;
     L->image->pal_data = NULL;
@@ -267,7 +267,7 @@ void glogo_tex_set_image(Task *task, unsigned char *image, int width, int height
 {
     GlogoTexWork *L = GLOGO_TEX_WORK(task);
 
-    L->image->tex_data = (unsigned char *)GetAddress((int)image, FILE_GLOGO);
+    L->image->tex_data = (unsigned char *)GetAddress((int)image, WAVE_GLOGO);
     L->image->tex_width = width;
     L->image->w = (short)width;
     L->image->tex_height = height;

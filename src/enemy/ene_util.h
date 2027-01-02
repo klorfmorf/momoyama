@@ -40,7 +40,7 @@ typedef enum EneCategory {
 #define Eellipse_x        work.E.buf[2].fl
 #define Eellipse_z        work.E.buf[3].fl
 
-void ene_util_file_error(unsigned short kind, unsigned short file_id);
+void ene_util_wave_error(unsigned short kind, unsigned short wave_no);
 void ene_util_set_anim(Task *task, int index, float scale, int loop);
 ObjSolid *ene_util_add_anim_model(Task *task, int index, float scale, int loop);
 void ene_util_animate(Task *task);

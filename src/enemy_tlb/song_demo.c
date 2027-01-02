@@ -21,7 +21,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/butai_light_tex/butai_light_tex.h"
 #include "gfx/otukitai/otukitai.h"
 
@@ -61,8 +61,8 @@ Vec3f g_song_demo_eye_path[4] = {
     { 284.0f, -39.0f, 211.0f },
 };
 
-unsigned short g_song_demo_files[] = {
-    FILE_BUTAI_LIGHT_1, FILE_BUTAI_LIGHT_2, FILE_DANSHIN_RANKO, FILE_COLON, FILE_BARON, FILE_POLON, FILE_SHALON, FILE_OTUKITAI, FILE_BUTAI, FILE_KAIDAN, FILE_DANSHIN_RANKO_TEX, FILE_BARON_TEX, FILE_OTUKITAI_UNI_TEX, FILE_BUTAI_LIGHT_TEX, 0,
+unsigned short g_song_demo_waves[] = {
+    WAVE_BUTAI_LIGHT_1, WAVE_BUTAI_LIGHT_2, WAVE_DANSHIN_RANKO, WAVE_COLON, WAVE_BARON, WAVE_POLON, WAVE_SHALON, WAVE_OTUKITAI, WAVE_BUTAI, WAVE_KAIDAN, WAVE_DANSHIN_RANKO_TEX, WAVE_BARON_TEX, WAVE_OTUKITAI_UNI_TEX, WAVE_BUTAI_LIGHT_TEX, 0,
 };
 // clang-format on
 
@@ -79,8 +79,8 @@ void song_demo_init(Task *task, ObjSolid *obj)
 
     PRINTF(("ウェーブ展開します\n"));
     work = task->Edemo_work;
-    song_demo_load_files();
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    song_demo_load_waves();
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     (*tsk_chg)(song_demo_set_stairs);
 }
 
@@ -91,8 +91,8 @@ void song_demo_set_stairs(Task *task, ObjSolid *obj)
     work->stairs =
         (*ene_util_2_effect_create)(task, song_demo_stairs_init, 440.0f, -20.0f, 0.0f, 0);
     if (work->stairs != NULL) {
-        work->stairs->file.file_id = FILE_SONG_DEMO_TLB;
-        work->stairs->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->stairs->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->stairs->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     (*tsk_chg)(song_demo_wait);
@@ -116,7 +116,7 @@ void song_demo_setup(Task *task, ObjSolid *obj)
 {
     SongDemoWork *work = task->Edemo_work;
     Task *light;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     PRINTF(("カメラ＆キャラセット\n"));
     task->Eplayer->tx = -395.0f;
@@ -126,152 +126,152 @@ void song_demo_setup(Task *task, ObjSolid *obj)
     work->danshin =
         (*ene_util_2_effect_create)(task, song_demo_danshin_init, 480.0f, -58.0f, 10.0f, 0x3F0);
     if (work->danshin != NULL) {
-        work->danshin->file.file_id = FILE_SONG_DEMO_TLB;
-        work->danshin->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->danshin->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->danshin->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->ranko =
         (*ene_util_2_effect_create)(task, song_demo_ranko_init, 472.0f, -58.0f, -2.0f, 0x58);
     if (work->ranko != NULL) {
-        work->ranko->file.file_id = FILE_SONG_DEMO_TLB;
-        work->ranko->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->ranko->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->ranko->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->colon =
         (*ene_util_2_effect_create)(task, song_demo_colon_init, 179.0f, -140.0f, -154.0f, 0x3B0);
     if (work->colon != NULL) {
-        work->colon->file.file_id = FILE_SONG_DEMO_TLB;
-        work->colon->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->colon->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->colon->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->baron =
         (*ene_util_2_effect_create)(task, song_demo_baron_init, 193.0f, -140.0f, -141.0f, 0x3B0);
     if (work->baron != NULL) {
-        work->baron->file.file_id = FILE_SONG_DEMO_TLB;
-        work->baron->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->baron->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->baron->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->polon =
         (*ene_util_2_effect_create)(task, song_demo_polon_init, 190.0f, -140.0f, 150.0f, 0x258);
     if (work->polon != NULL) {
-        work->polon->file.file_id = FILE_SONG_DEMO_TLB;
-        work->polon->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->polon->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->polon->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->shalon =
         (*ene_util_2_effect_create)(task, song_demo_shalon_init, 211.0f, -140.0f, 138.0f, 0x258);
     if (work->shalon != NULL) {
-        work->shalon->file.file_id = FILE_SONG_DEMO_TLB;
-        work->shalon->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->shalon->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->shalon->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[0] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 473.0f, -20.0f, -100.0f, 0);
     if (work->otukitai[0] != NULL) {
-        work->otukitai[0]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[0]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[0]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[0]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[1] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 473.0f, -20.0f, -120.0f, 0);
     if (work->otukitai[1] != NULL) {
-        work->otukitai[1]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[1]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[1]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[1]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[2] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 472.0f, -20.0f, -140.0f, 0);
     if (work->otukitai[2] != NULL) {
-        work->otukitai[2]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[2]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[2]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[2]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[3] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 481.0f, -20.0f, 104.0f, 0x200);
     if (work->otukitai[3] != NULL) {
-        work->otukitai[3]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[3]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[3]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[3]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[4] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 482.0f, -20.0f, 126.0f, 0x200);
     if (work->otukitai[4] != NULL) {
-        work->otukitai[4]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[4]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[4]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[4]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[5] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 482.0f, -20.0f, 149.0f, 0x200);
     if (work->otukitai[5] != NULL) {
-        work->otukitai[5]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[5]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[5]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[5]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[6] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 271.0f, -139.0f, -123.0f, 0x300);
     if (work->otukitai[6] != NULL) {
-        work->otukitai[6]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[6]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[6]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[6]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->otukitai[7] =
         (*ene_util_2_effect_create)(task, song_demo_otukitai_init, 271.0f, -139.0f, 130.0f, 0x300);
     if (work->otukitai[7] != NULL) {
-        work->otukitai[5]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->otukitai[5]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->otukitai[5]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->otukitai[5]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->spotlights[0] =
         (*ene_util_2_effect_create)(task, song_demo_spotlight_init, 483.0f, 48.0f, -38.0f, 0);
     if (work->spotlights[0] != NULL) {
-        work->spotlights[0]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->spotlights[0]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->spotlights[0]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->spotlights[0]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
         work->spotlights[0]->Espotlight_side = 0;
     }
 
     work->spotlights[1] =
         (*ene_util_2_effect_create)(task, song_demo_spotlight_init, 483.0f, 38.0f, 22.0f, 0);
     if (work->spotlights[1] != NULL) {
-        work->spotlights[1]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->spotlights[1]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->spotlights[1]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->spotlights[1]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
         work->spotlights[1]->Espotlight_side = 1;
     }
 
     work->yellow_light =
         (*ene_util_2_effect_create)(task, song_demo_yellow_light_init, 481.0f, -32.0f, 0.0f, 0);
     if (work->yellow_light != NULL) {
-        work->yellow_light->file.file_id = FILE_SONG_DEMO_TLB;
-        work->yellow_light->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->yellow_light->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->yellow_light->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->butai_lights[0] =
         (*ene_util_2_effect_create)(task, song_demo_butai_light_init, 415.0f, 0.0f, 0.0f, 0);
     if (work->butai_lights[0] != NULL) {
-        work->butai_lights[0]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->butai_lights[0]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->butai_lights[0]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->butai_lights[0]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
         work->butai_lights[0]->Ebutai_light_idx = 0;
     }
 
     work->butai_lights[1] =
         (*ene_util_2_effect_create)(task, song_demo_butai_light_init, 415.0f, 0.0f, 0.0f, 0);
     if (work->butai_lights[1] != NULL) {
-        work->butai_lights[1]->file.file_id = FILE_SONG_DEMO_TLB;
-        work->butai_lights[1]->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->butai_lights[1]->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->butai_lights[1]->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
         work->butai_lights[1]->Ebutai_light_idx = 1;
     }
 
     work->curtain =
         (*ene_util_2_effect_create)(task, song_demo_curtain_init, 233.0f, 110.0f, -5.0f, 0x300);
     if (work->curtain != NULL) {
-        work->curtain->file.file_id = FILE_SONG_DEMO_TLB;
-        work->curtain->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->curtain->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->curtain->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     work->decoration =
         (*ene_util_2_effect_create)(task, song_demo_decoration_init, 506.0f, 132.0f, -11.0f, 0);
     if (work->decoration != NULL) {
-        work->decoration->file.file_id = FILE_SONG_DEMO_TLB;
-        work->decoration->file.data = (*wave_uty_get_addr)(FILE_SONG_DEMO_TLB);
+        work->decoration->wave.wave_no = WAVE_SONG_DEMO_TLB;
+        work->decoration->wave.data = (*wave_uty_get_addr)(WAVE_SONG_DEMO_TLB);
     }
 
     light = (*dralig_create)(task, 0);
@@ -1121,7 +1121,7 @@ void song_demo_main(Task *task, ObjSolid *obj)
                 (*tsk_kill_with_children)(work->curtain);
                 (*tsk_kill_with_children)(work->decoration);
 
-                song_demo_clear_files();
+                song_demo_clear_waves();
                 PRINTF(("ライト消します\n"));
                 (*tsk_kill_with_children)(work->light);
 
@@ -1413,20 +1413,20 @@ void song_demo_butai_light_scroll_by(Task *task, int scroll)
 
     task->Ebutai_light_scroll_t = (task->Ebutai_light_scroll_t + scroll) & 0xFF;
     (*ene_util_2_scroll_dl_make)(1, 0, 0, 0, 0x60, g_ene_util_2_scroll_dl, task->Ebutai_light_dl, 0,
-                                 model->SegWave[1].data - FILE_SEGMENT_INDEX_ADDR(1)
+                                 model->SegWave[1].data - WAVE_SEGMENT_INDEX_ADDR(1)
                                      + (unsigned int)g_butai_light_tex_1,
                                  G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, task->Ebutai_light_scroll_s,
                                  task->Ebutai_light_scroll_t, 0, 0, 1, 0, 4, 5, 0, 0);
 }
 
-void song_demo_load_files(void)
+void song_demo_load_waves(void)
 {
     (*osViSetSpecialFeatures)(OS_VI_DITHER_FILTER_ON);
     (*SdSet2)(SD_ALL_OFF);
-    (*wave_uty_load_list)(g_song_demo_files);
+    (*wave_uty_load_list)(g_song_demo_waves);
 }
 
-void song_demo_clear_files(void)
+void song_demo_clear_waves(void)
 {
-    (*wave_uty_clear_file)(FILE_BUTAI_LIGHT_1);
+    (*wave_uty_clear)(WAVE_BUTAI_LIGHT_1);
 }

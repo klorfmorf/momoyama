@@ -11,7 +11,7 @@
 #include "sys/obj_alloc.h"
 #include "sys/sys.h"
 #include "sys/trig.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ebisumaru/ebisumaru.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/goemon/goemon.h"
@@ -24,7 +24,7 @@
 // <<<<< data >>>>>
 Vp g_anime_default_viewport = { { { 640, 480, G_MAXZ / 2, 0 }, { 640, 480, G_MAXZ / 2, 0 } } };
 
-AnimeCam g_anime_default_cam = {
+AnimeCamera g_anime_default_cam = {
     { 0.0f, 0.0f, 400.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -46,7 +46,7 @@ Gfx     g_anime_gfx_branch     = gsSPBranchList(NULL);
 
 // <<<<< bss >>>>>
 ObjSolid      *g_anime_cur_solid;
-AnimeCam       *g_anime_cam;
+AnimeCamera    *g_anime_cam;
 Lights7       *g_anime_lights;
 int            g_anime_unused;
 float          g_anime_cur_mtx[4][4];
@@ -218,7 +218,7 @@ int anime_draw(ObjSolid *solid)
                         return 0;
                     }
 
-                    anime_set_cam_from_keys((AnimeCamKeys *)cam_keys, g_anime_cur_mtx);
+                    anime_set_cam_from_keys((AnimeCameraKeys *)cam_keys, g_anime_cur_mtx);
                 }
             }
 
@@ -253,10 +253,10 @@ int anime_draw(ObjSolid *solid)
 
             break;
 
-        case ANIME_KIND_CAM:
+        case ANIME_KIND_CAMERA:
             math_solid_to_inverse_mtx(g_anime_cur_mtx, g_anime_cur_solid);
-            anime_set_cam((AnimeCam *)(script & ANIME_REF_MASK), g_anime_cur_mtx);
-            anime_set_view((AnimeCam *)ANIME_REF(script & ANIME_REF_MASK));
+            anime_set_cam((AnimeCamera *)(script & ANIME_REF_MASK), g_anime_cur_mtx);
+            anime_set_view((AnimeCamera *)ANIME_REF(script & ANIME_REF_MASK));
             break;
 
         case ANIME_KIND_AMBIENT:
@@ -317,7 +317,7 @@ int anime_draw(ObjSolid *solid)
     return 1;
 }
 
-void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4])
+void anime_set_cam_from_keys(AnimeCameraKeys *keys, float (*mf)[4])
 {
     unsigned short roll;
     unsigned short persp_norm;
@@ -398,7 +398,7 @@ void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4])
     }
 }
 
-void anime_set_cam(AnimeCam *camera, float (*mf)[4])
+void anime_set_cam(AnimeCamera *camera, float (*mf)[4])
 {
     unsigned short roll;
     unsigned short persp_norm;
@@ -1034,9 +1034,9 @@ void anime_draw_model(unsigned int dlist)
     seg = -1;
 
     if (g_anime_solid_ready == 0) {
-        while (++seg < FILE_SEGMENT_COUNT) {
+        while (++seg < WAVE_SEGMENT_COUNT) {
             if (g_anime_cur_solid->SegWave[seg].data != 0) {
-                gSPSegment(g_glistp++, seg + FILE_SEGMENT_FIRST,
+                gSPSegment(g_glistp++, seg + WAVE_SEGMENT_FIRST,
                            OS_K0_TO_PHYSICAL(g_anime_cur_solid->SegWave[seg].data));
             }
         }
@@ -1112,7 +1112,7 @@ void anime_draw_model(unsigned int dlist)
                  || (g_pl_1->Pcharacter == CHR_EBI && dlist == (unsigned int)g_ebisumaru_head_dl)
                  || (g_pl_1->Pcharacter == CHR_SAS && dlist == (unsigned int)g_sasuke_head_dl)
                  || (g_pl_1->Pcharacter == CHR_YAE && dlist == (unsigned int)g_yae_head_dl)))
-            || (g_anime_cur_solid->SegWave[0].file_id == FILE_OPENING_EBISUMARU
+            || (g_anime_cur_solid->SegWave[0].wave_no == WAVE_OPENING_EBISUMARU
                 && dlist == (unsigned int)g_opening_ebisumaru_head_dl)
             || dlist == (unsigned int)g_gfx_data_joy_cam_part_0_dl) {
             scale = 2.5f;
@@ -1673,7 +1673,7 @@ void anime_set_default_ambient(unsigned char r, unsigned char g, unsigned char b
     g_anime_default_lights.a.l.col[2] = g_anime_default_lights.a.l.colc[2] = b;
 }
 
-void anime_set_view(AnimeCam *camera)
+void anime_set_view(AnimeCamera *camera)
 {
     g_anime_view_x = camera->eye.x - camera->at.x;
     g_anime_view_y = camera->eye.y - camera->at.y;
@@ -1714,7 +1714,7 @@ int anime_spawn_parts(void *task, ObjSolid *src)
         part->header.pri = src->header.pri;
         part->init_glist = src->init_glist;
 
-        for (i = 0; i < FILE_SEGMENT_COUNT; i++) {
+        for (i = 0; i < WAVE_SEGMENT_COUNT; i++) {
             part->SegWave[i] = src->SegWave[i];
         }
 

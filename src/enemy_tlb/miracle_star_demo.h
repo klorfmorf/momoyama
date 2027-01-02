@@ -15,7 +15,7 @@ typedef struct MiracleStarDemoSubWork {
     /* 0x18 */ Task *wait;
     /* 0x1C */ Task *cam;
     /* 0x20 */ unsigned char unk_20[4];
-    /* 0x24 */ AnimeCam *key;
+    /* 0x24 */ AnimeCamera *key;
     /* 0x28 */ float player_x;
     /* 0x2C */ float player_y;
     /* 0x30 */ float player_z;

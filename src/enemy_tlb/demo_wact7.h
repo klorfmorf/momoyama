@@ -64,7 +64,7 @@ typedef struct DemoWact7Work {
 #define DEMO_WACT7_WORK(task) ((DemoWact7Work *)&(task)->work.E.buf[0])
 
 Task *demo_wact7_create_child(Task *parent, TaskFunc func, unsigned char category,
-                              unsigned short file_id);
+                              unsigned short wave_no);
 void demo_wact7_flash_main(Task *task, ObjSolid *obj);
 Task *demo_wact7_flash_create(Task *parent, int r, int g, int b, int alpha, int in_frames,
                               int hold_frames, int out_frames);

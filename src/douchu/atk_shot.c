@@ -20,7 +20,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/vram.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/goemon/goemon.h"
 #include "gfx/item_effect/item_effect.h"
@@ -30,13 +30,13 @@
 // clang-format off
 
 // <<<<< data >>>>>
-ObjSetup g_atk_shot_bazooka_shot_model = { ANIME_MODEL(g_yae_bazooka_shot_dl), g_gfx_data_lit_tex_edge_dl, 0.1f, 0.1f, 0.1f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_YAE, 0, 5 };
+ObjSetup g_atk_shot_bazooka_shot_model = { ANIME_MODEL(g_yae_bazooka_shot_dl), g_gfx_data_lit_tex_edge_dl, 0.1f, 0.1f, 0.1f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_YAE, 0, 5 };
 
-ObjSetup g_atk_shot_bazooka_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.03f, 0.03f, 0.03f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 10 };
+ObjSetup g_atk_shot_bazooka_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.03f, 0.03f, 0.03f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT, 10 };
 
-ObjSetup g_atk_shot_ice_kunai_model = { ANIME_MODEL(g_sasuke_gokkan_no_kunai_dl), g_gfx_data_lit_tex_edge_dl, 0.16f, 0.16f, 0.16f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_SASUKE, FILE_ITEM_EFFECT, 5 };
+ObjSetup g_atk_shot_ice_kunai_model = { ANIME_MODEL(g_sasuke_gokkan_no_kunai_dl), g_gfx_data_lit_tex_edge_dl, 0.16f, 0.16f, 0.16f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_SASUKE, WAVE_ITEM_EFFECT, 5 };
 
-ObjSetup g_atk_shot_lock_on_mark_model = { ANIME_MODEL(g_yae_lockon_mark_dl), g_gfx_data_lit_tex_edge_dl, 0.1f, 0.1f, 0.1f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_YAE, FILE_ITEM_EFFECT, 10 };
+ObjSetup g_atk_shot_lock_on_mark_model = { ANIME_MODEL(g_yae_lockon_mark_dl), g_gfx_data_lit_tex_edge_dl, 0.1f, 0.1f, 0.1f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_YAE, WAVE_ITEM_EFFECT, 10 };
 
 PlAnimFrame g_atk_shot_bazooka_puff_anim[9] = {
     { (unsigned int) g_item_effect_tex_smoke_3, 3 },
@@ -210,7 +210,7 @@ void atk_shot_bazooka_shot_set_model(Task *shot, Task *player, int pose)
     Vec3f *offset;
 
     atk_effect_setup_obj(model, &g_atk_shot_bazooka_shot_model, 0);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     offset = &g_atk_shot_bazooka_muzzle_offsets[pose];
     atk_effect_place_offset(pl_model, model, offset->x, offset->y, offset->z);
     atk_effect_shadow_set_model(next, 5);
@@ -386,9 +386,9 @@ void atk_shot_bazooka_shot_blast(Task *shot, Task *player)
 
     tsk_set_solid(model, (unsigned int)g_yae_bazooka_blast + ANIME_KIND_ANIME,
                   (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), 0.3f, 0.3f,
-                  0.3f, model->tx, model->ty, model->tz, 0, 0, 0, 0, FILE_YAE, FILE_ITEM_EFFECT);
+                  0.3f, model->tx, model->ty, model->tz, 0, 0, 0, 0, WAVE_YAE, WAVE_ITEM_EFFECT);
     atk_main_frames_start(model, 10, g_atk_shot_bazooka_puff_anim);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 10;
     *alpha = 0xFF;
     pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF, 0xFF, *alpha);
@@ -661,7 +661,7 @@ void atk_shot_ice_kunai_set_model(Task *attack, Task *player, int mode)
     Vec3f offsets[2] = { { 0.0f, 80.0f, 50.0f }, { 0.0f, 50.0f, 60.0f } };
 
     atk_effect_setup_obj(model, &g_atk_shot_ice_kunai_model, 0);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     atk_effect_place_offset(pl_model, model, offsets[mode].x, offsets[mode].y, offsets[mode].z);
     atk_effect_shadow_set_model(next, 5);
 }
@@ -802,9 +802,9 @@ void atk_shot_ice_kunai_set_fade_look(Task *task, ObjSolid *obj, int mode, Gfx *
 
     tsk_set_solid(obj, ids[mode] + ANIME_KIND_ANIME,
                   (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), 0.15f, 0.15f,
-                  0.15f, obj->tx, obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, 0, FILE_SASUKE,
-                  FILE_ITEM_EFFECT);
-    obj->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                  0.15f, obj->tx, obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, 0, WAVE_SASUKE,
+                  WAVE_ITEM_EFFECT);
+    obj->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     obj->header.pri = 10;
     color = colors[mode];
     *alpha = color[0];
@@ -832,11 +832,11 @@ void atk_shot_sparkle_set_model(Task *effect, Task *player, ObjSolid *base, int 
     tsk_set_solid(model, ids[index],
                   (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), 0.3f, 0.3f,
                   0.3f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0,
-                  FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+                  WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     atk_main_frames_start(model, 9, g_atk_effect_ring_anim);
 
-    model->SegWave[1].file_id = FILE_SASUKE;
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].wave_no = WAVE_SASUKE;
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 10;
 
     atk_effect_place_offset(base, model, 0.0f, -50.0f, 0.0f);
@@ -978,7 +978,7 @@ void atk_shot_ice_kunai_spread_set_model(Task *attack, Task *player, int mode, i
     float z;
 
     atk_effect_setup_obj(model, &g_atk_shot_ice_kunai_model, 0);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     x = offsets[mode].x * pl_model->sx;
     y = offsets[mode].y * pl_model->sy;
     z = offsets[mode].z * pl_model->sz;
@@ -1169,7 +1169,7 @@ void atk_shot_lock_on_set_marks(Task *lock_on, Task *target, Obj *marks, Task *p
             dl = (Gfx *)&lock_on->PAlock_on_list;
             color = lock_on->PAlock_on_color;
             atk_effect_setup_obj_list(mark, &g_atk_shot_lock_on_mark_model, 2, dl);
-            mark->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+            mark->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
             atk_effect_copy_pos(target_model, mark);
             mark->Omarker_target = target;
             mark->Omarker_shots++;
@@ -1329,7 +1329,7 @@ void atk_shot_magic_sparkle_set_model(Task *attack, Task *player, int index)
         model, ids[index],
         (Gfx *)((unsigned int)&attack->PAmagic_list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
         pl_model->sx, pl_model->sy, pl_model->sz, pl_model->tx, pl_model->ty, pl_model->tz,
-        pl_model->rx, pl_model->ry, pl_model->rz, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+        pl_model->rx, pl_model->ry, pl_model->rz, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     model->header.pri = 10;
 
     if (index == 3) {
@@ -1443,8 +1443,8 @@ void atk_shot_magic_aura_crown_set_model(Task *attack, Task *player)
         model, (unsigned int)g_goemon_aura_crown + ANIME_KIND_ANIME,
         (Gfx *)((unsigned int)&attack->PAaura_list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), 0.1f,
         0.1f, 0.1f, pl_model->tx, pl_model->ty, pl_model->tz, pl_model->rx, pl_model->ry,
-        pl_model->rz, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+        pl_model->rz, 0, WAVE_GOEMON, WAVE_ITEM_EFFECT);
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 10;
 }
 
@@ -1505,10 +1505,10 @@ void atk_shot_magic_aura_ring_set_model(Task *attack, Task *player)
         model, (unsigned int)g_goemon_aura_ring + ANIME_KIND_ANIME,
         (Gfx *)((unsigned int)&attack->PAaura_list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), 0.1f,
         0.1f, 0.1f, pl_model->tx, pl_model->ty, pl_model->tz, pl_model->rx, pl_model->ry,
-        pl_model->rz, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+        pl_model->rz, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     atk_main_frames_start(model, 9, g_atk_effect_ring_anim);
-    model->SegWave[1].file_id = FILE_GOEMON;
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].wave_no = WAVE_GOEMON;
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 10;
 }
 

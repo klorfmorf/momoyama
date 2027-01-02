@@ -14,7 +14,7 @@
 
 int ocs_obj_turn_and_walk(Task *task)
 {
-    unsigned short file_id;
+    unsigned short wave_no;
     OCS_W *step = task->Eocs_steps;
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
@@ -54,12 +54,12 @@ int ocs_obj_turn_and_walk(Task *task)
                 }
 
                 if (step->speed & OCS_NEXT) {
-                    file_id = g_ocs_data_files[task->Eocs_record_id];
-                    if (wave_uty_get_addr(file_id) != -1) {
+                    wave_no = g_ocs_data_waves[task->Eocs_record_id];
+                    if (wave_uty_get_addr(wave_no) != -1) {
                         task->Eocs_steps =
-                            ocs_record_get_data(g_ocs_data_steps[task->Eocs_record_id], file_id);
+                            ocs_record_get_data(g_ocs_data_steps[task->Eocs_record_id], wave_no);
                         task->Eocs_inputs =
-                            ocs_record_get_data(g_ocs_data_btns[task->Eocs_record_id], file_id);
+                            ocs_record_get_data(g_ocs_data_btns[task->Eocs_record_id], wave_no);
                         step = task->Eocs_steps;
                         task->Eocs_steps = ++step;
                         task->Eocs_time = ((OCS_BUTTON_W *)task->Eocs_inputs)->time;
@@ -87,7 +87,7 @@ int ocs_obj_steer(Task *task)
     float z = task->Eocs_pos_z + step->z;
     float dx;
     float dz;
-    unsigned int file_id;
+    unsigned int wave_no;
 
     speed = (float)(step->speed & OCS_SPEED) / 200.0;
     ene_move_steer_to_point(task, speed, 5, x, z);
@@ -102,10 +102,10 @@ int ocs_obj_steer(Task *task)
     }
 
     if (step->speed & OCS_NEXT) {
-        file_id = g_ocs_data_files[task->Eocs_record_id];
-        if (wave_uty_get_addr(file_id) != -1) {
-            task->Eocs_steps = ocs_record_get_data(g_ocs_data_steps[task->Eocs_record_id], file_id);
-            task->Eocs_inputs = ocs_record_get_data(g_ocs_data_btns[task->Eocs_record_id], file_id);
+        wave_no = g_ocs_data_waves[task->Eocs_record_id];
+        if (wave_uty_get_addr(wave_no) != -1) {
+            task->Eocs_steps = ocs_record_get_data(g_ocs_data_steps[task->Eocs_record_id], wave_no);
+            task->Eocs_inputs = ocs_record_get_data(g_ocs_data_btns[task->Eocs_record_id], wave_no);
             step = task->Eocs_steps;
             task->Eocs_steps = ++step;
             task->Eocs_time = ((OCS_BUTTON_W *)task->Eocs_inputs)->time;

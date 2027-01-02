@@ -24,7 +24,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -56,20 +56,20 @@ Vec3f g_opening_western_castle_eye_points[4] = {
 
 SplinePath g_opening_western_castle_eye_path = { 1, 2, 1.0f, g_opening_western_castle_eye_points };
 
-unsigned short g_opening_vram_files[] = { FILE_SC_OPING_TLB, FILE_OPENING_EBISUMARU, FILE_KSMOKE, FILE_LBALL, 0 };
+unsigned short g_opening_vram_waves[] = { WAVE_SC_OPING_TLB, WAVE_OPENING_EBISUMARU, WAVE_KSMOKE, WAVE_LBALL, 0 };
 
-unsigned short g_opening_battleship_files[] = { FILE_SENKAN, FILE_OPENING_SIRO, 0 };
+unsigned short g_opening_battleship_waves[] = { WAVE_SENKAN, WAVE_OPENING_SIRO, 0 };
 
-unsigned short g_opening_chr_files[] = { FILE_TOMBI, FILE_TOWNSFOLK_RED_WOMAN, FILE_TOWNSFOLK_OLD_MAN, FILE_TOWNSFOLK_BOY, FILE_TOWNSFOLK_BLUE_MAN, FILE_TOWNSFOLK_BROWN_MAN, FILE_DANGO_PLATE, FILE_DOOR_DOTYU_UNI_TEX, FILE_OOEDO_TOBIRA, FILE_EDO_TOBIRA, 0 };
+unsigned short g_opening_chr_waves[] = { WAVE_TOMBI, WAVE_TOWNSFOLK_RED_WOMAN, WAVE_TOWNSFOLK_OLD_MAN, WAVE_TOWNSFOLK_BOY, WAVE_TOWNSFOLK_BLUE_MAN, WAVE_TOWNSFOLK_BROWN_MAN, WAVE_DANGO_PLATE, WAVE_DOOR_DOTYU_UNI_TEX, WAVE_OOEDO_TOBIRA, WAVE_EDO_TOBIRA, 0 };
 
-unsigned short g_opening_battleship_interior_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
+unsigned short g_opening_battleship_interior_waves[] = { WAVE_OPENING_DANSHIN_RANKO, 0 };
 
-unsigned short g_opening_battleship_interior_step_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
+unsigned short g_opening_battleship_interior_step_waves[] = { WAVE_OPENING_DANSHIN_RANKO, 0 };
 
-unsigned short g_opening_castle_files[] = { FILE_OPENING_LORD_PRINCESS, FILE_362, 0 };
+unsigned short g_opening_castle_waves[] = { WAVE_OPENING_LORD_PRINCESS, WAVE_362, 0 };
 
 // <<<<< bss >>>>>
-AnimeCam g_opening_cam;
+AnimeCamera g_opening_cam;
 int g_opening_stage_nai_no;
 Gfx *g_opening_ldl;
 Gfx *g_opening_ldl_bufs[2];
@@ -257,17 +257,17 @@ void opening_load_vram(void)
     PRINTF(("opening: vram の展開 \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(g_opening_vram_files);
+    wave_uty_load_list(g_opening_vram_waves);
 }
 
 void opening_load_battleship(void)
 {
-    wave_uty_load_list(g_opening_battleship_files);
+    wave_uty_load_list(g_opening_battleship_waves);
 }
 
 void opening_clear_battleship(void)
 {
-    wave_uty_clear_file(FILE_SENKAN);
+    wave_uty_clear(WAVE_SENKAN);
 }
 
 void opening_load_chr(void)
@@ -278,41 +278,41 @@ void opening_load_chr(void)
     PRINTF(("opening: 町人 \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(g_opening_chr_files);
+    wave_uty_load_list(g_opening_chr_waves);
 }
 
 void opening_clear_tombi(void)
 {
-    wave_uty_clear_file(FILE_TOMBI);
+    wave_uty_clear(WAVE_TOMBI);
 }
 
 void opening_load_battleship_interior(void)
 {
     PRINTF(("桃戦艦内部: 分割転送 \n"));
-    wave_uty_load_list(g_opening_battleship_interior_files);
+    wave_uty_load_list(g_opening_battleship_interior_waves);
 }
 
 int opening_load_battleship_interior_step(void)
 {
     PRINTF(("桃戦艦内部:\n"));
-    return wave_uty_load_step(g_opening_battleship_interior_step_files);
+    return wave_uty_load_step(g_opening_battleship_interior_step_waves);
 }
 
 void opening_clear_battleship_interior(void)
 {
-    wave_uty_clear_file(FILE_OPENING_DANSHIN_RANKO);
+    wave_uty_clear(WAVE_OPENING_DANSHIN_RANKO);
 }
 
 void opening_load_castle(void)
 {
     PRINTF(("爆破光１: \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
-    wave_uty_load_list(g_opening_castle_files);
+    wave_uty_load_list(g_opening_castle_waves);
 }
 
 void opening_clear_castle(void)
 {
-    wave_uty_clear_file(FILE_OPENING_LORD_PRINCESS);
+    wave_uty_clear(WAVE_OPENING_LORD_PRINCESS);
 }
 
 void opening_main(Task *opening, ObjSolid *obj)
@@ -1524,7 +1524,7 @@ Task *opening_create(Task *task)
 {
     Task *opening = tsk_create_last_from(task, opening_main, 0);
     OpeningSeqWork *L;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (opening == NULL) {
         return NULL;

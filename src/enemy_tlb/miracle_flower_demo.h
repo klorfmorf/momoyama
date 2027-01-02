@@ -14,7 +14,7 @@ typedef struct MiracleFlowerDemoSubWork {
     /* 0x14 */ Task *danshin;
     /* 0x18 */ Task *cam;
     /* 0x1C */ Task *light;
-    /* 0x20 */ AnimeCam *key;
+    /* 0x20 */ AnimeCamera *key;
     /* 0x24 */ float at_x;
     /* 0x28 */ float at_y;
     /* 0x2C */ float at_z;

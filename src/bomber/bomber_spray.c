@@ -12,7 +12,7 @@
 #include "sys/obj_alloc.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/spray/spray.h"
 
 // clang-format off
@@ -152,7 +152,7 @@ Task *bomber_spray_create(Task *task, unsigned char mode, float size, float grow
     scale = size * 0.1;
     effect = tsk_create_model_last_from(
         game->effects, bomber_spray_init, (unsigned int)g_spray_anim_58 + ANIME_KIND_ANIME, NULL,
-        0.0f, 0.0f, 0.0f, 0, 0, 0, scale, scale, scale, FILE_SPRAY, 0);
+        0.0f, 0.0f, 0.0f, 0, 0, 0, scale, scale, scale, WAVE_SPRAY, 0);
     if (effect != NULL) {
         BOMBER_WORK(effect)->game = game;
         dl = bomber_util_alloc_dl(effect);
@@ -264,7 +264,7 @@ Task *bomber_spray_add(Task *effect, float size, float grow, unsigned char prim_
         spot->rx = ANGLE_BILLBOARD;
         spot->ry = ANGLE_BILLBOARD;
         spot->rz = ANGLE_BILLBOARD;
-        spot->SegWave[0].file_id = FILE_SPRAY;
+        spot->SegWave[0].wave_no = WAVE_SPRAY;
 
         wave_uty_set_solid_segments(spot);
         BOMBER_SPRAY_SOLID_WORK(spot)->grow = grow;

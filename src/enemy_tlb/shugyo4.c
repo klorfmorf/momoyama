@@ -31,7 +31,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/atlas_face/atlas_face.h"
 #include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
 #include "gfx/status_uni_tex/status_uni_tex.h"
@@ -99,10 +99,10 @@ Gfx g_shugyo4_tinfo_dl[] = {
     gsSPEndDisplayList(),
 };
 
-unsigned short g_shugyo4_waves[] = { FILE_SHUGYO_UNI_TEX, FILE_ATLAS_FACE, FILE_D_KTE_B_BOMB, 0 };
+unsigned short g_shugyo4_waves[] = { WAVE_SHUGYO_UNI_TEX, WAVE_ATLAS_FACE, WAVE_D_KTE_B_BOMB, 0 };
 // clang-format on
 
-AnimeCam *g_shugyo4_cam;
+AnimeCamera *g_shugyo4_cam;
 
 int g_shugyo4_tex_0;
 int g_shugyo4_tex_1;
@@ -118,14 +118,14 @@ Task *shugyo4_start_task(Task *parent, TaskFunc func, unsigned char category)
     Task *task = (*ene_util_create_child)(parent, func, category);
 
     if (task != NULL) {
-        task->file.file_id = FILE_SHUGYO4_TLB;
-        task->file.data = (*wave_uty_get_addr)(FILE_SHUGYO4_TLB);
+        task->wave.wave_no = WAVE_SHUGYO4_TLB;
+        task->wave.data = (*wave_uty_get_addr)(WAVE_SHUGYO4_TLB);
     }
 
     return task;
 }
 
-void shugyo4_load_files(void)
+void shugyo4_load_waves(void)
 {
     (*wave_uty_load_list)(g_shugyo4_waves);
 }
@@ -133,19 +133,19 @@ void shugyo4_load_files(void)
 void shugyo4_tinfo_load_sprites(void)
 {
     g_shugyo4_tex_0 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, WAVE_SHUGYO_UNI_TEX);
     g_shugyo4_tex_1 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, WAVE_SHUGYO_UNI_TEX);
     g_shugyo4_tex_2 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, WAVE_STATUS_UNI_TEX);
     g_shugyo4_tex_3 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    g_shugyo4_tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, WAVE_STATUS_UNI_TEX);
+    g_shugyo4_tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, WAVE_STATUS_UNI_TEX);
     g_shugyo4_tex_5 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, WAVE_STATUS_UNI_TEX);
     g_shugyo4_tex_6 =
-        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    g_shugyo4_tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, WAVE_STATUS_UNI_TEX);
+    g_shugyo4_tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, WAVE_STATUS_UNI_TEX);
 }
 
 void shugyo4_tinfo_free_sprites(void)
@@ -181,7 +181,7 @@ void shugyo4_tinfo_task(Task *task, ObjSolid *obj)
     y = link->y;
     gfx = L->dl;
     L->marker->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)g_shugyo4_tinfo_dl, FILE_SHUGYO4_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_shugyo4_tinfo_dl, WAVE_SHUGYO4_TLB));
     gSPEndDisplayList(gfx++);
     L->model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
 
@@ -246,7 +246,7 @@ Task *shugyo4_tinfo_create(Task *parent, int x, int y, int draw_list)
     int sprite;
     ObjSprite *node;
 
-    task = (*tsk_create_last_from)(parent, shugyo4_tinfo_task, FILE_SHUGYO4_TLB);
+    task = (*tsk_create_last_from)(parent, shugyo4_tinfo_task, WAVE_SHUGYO4_TLB);
     if (task == NULL) {
         return NULL;
     }
@@ -297,7 +297,7 @@ Task *shugyo4_tinfo_create(Task *parent, int x, int y, int draw_list)
     task->obj_tail->s_pri = 1;
     L->marker = (*okutani_add_solid)(task, ANIME_MODEL(g_atlas_face_yae_dl),
                                      g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0x8000, 0x8000,
-                                     0x8000, 3.0f, 3.0f, 3.0f, FILE_ATLAS_FACE, 0);
+                                     0x8000, 3.0f, 3.0f, 3.0f, WAVE_ATLAS_FACE, 0);
     L->marker->header.pri = 10;
     (*link2D_set_solid_pos)(L->marker, 30, 200);
     (*write_sprite)(L->frame_sprite, 0, 19, 32, 16, g_shugyo4_tex_1, 32, 0);
@@ -382,7 +382,7 @@ void shugyo4_tfade_start(Task *task, float target)
 
 Task *shugyo4_tfade_create(Task *parent)
 {
-    Task *task = (*tsk_create_last_from)(parent, shugyo4_tfade_main, FILE_SHUGYO4_TLB);
+    Task *task = (*tsk_create_last_from)(parent, shugyo4_tfade_main, WAVE_SHUGYO4_TLB);
     Gfx *dl;
     Task *header;
     TfadeWork *L;
@@ -723,7 +723,7 @@ void shugyo4_yaenin_stop(Task *task)
 void Egyonin_task(Task *task, ObjSolid *obj)
 {
     Shugyo4SubWork *work = SHUGYO4_TALK_WORK(task)->work;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     Task *talker;
     Task *roller;
     float player_x;
@@ -834,7 +834,7 @@ void Egyonin_task(Task *task, ObjSolid *obj)
                 shugyo4_tfade_set_alpha(work->fade, 0.0f);
                 shugyo4_tfade_start(work->fade, 255.0f);
             } else if (work->timer == 20) {
-                (*shugyo4_load_files)();
+                (*shugyo4_load_waves)();
                 g_sys->pl_event_mode = 1;
                 (*pl_act_set)(g_pl_1, PL_STATE_DEMO_STAND);
 

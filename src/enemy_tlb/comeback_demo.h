@@ -12,7 +12,7 @@ typedef struct ComebackDemoWork {
     /* 0x08 */ unsigned char unk_08;
     /* 0x09 */ unsigned char unk_09[7];
     /* 0x10 */ Task *cam;
-    /* 0x14 */ AnimeCam *key;
+    /* 0x14 */ AnimeCamera *key;
 } ComebackDemoWork;  // size = 0x18
 
 void comeback_demo_init(Task *task, ObjSolid *obj);

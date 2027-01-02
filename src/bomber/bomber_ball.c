@@ -12,7 +12,7 @@
 #include "bomber/bomber_util.h"
 #include "sys/anime.h"
 #include "sys/tsk.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/marble/marble.h"
 
 // clang-format off
@@ -130,7 +130,7 @@ int bomber_ball_create(Task *task, unsigned char kind, float size, float x, floa
     ball = tsk_create_model_last_from(game->balls, bomber_ball_init,
                                       g_bomber_ball_models[kind] + ANIME_KIND_MODEL,
                                       g_bomber_dl_lit, 0.0f, 0.0f, 0.0f, 0x8000, 0x8000, 0x8000,
-                                      scale, scale, scale, FILE_MARBLE, 0);
+                                      scale, scale, scale, WAVE_MARBLE, 0);
     if (ball != NULL) {
         BOMBER_WORK(ball)->game = game;
         BOMBER_BALL_WORK(ball)->vel_x = dx;

@@ -7,8 +7,8 @@
 #define ENE_FLAG_ANIMATE            0x00000001
 #define ENE_FLAG_TEX_ANIMATE        0x00000002
 #define ENE_FLAG_TEX_LOOP           0x00000004
-#define ENE_FLAG_TEX_FILE_2         0x00000008
-#define ENE_FLAG_TEX_FILE_1         0x00000010
+#define ENE_FLAG_TEX_WAVE_2         0x00000008
+#define ENE_FLAG_TEX_WAVE_1         0x00000010
 #define ENE_FLAG_VISIBLE            0x00000020
 #define ENE_FLAG_ATK                0x00000040
 #define ENE_FLAG_UNK_80             0x00000080

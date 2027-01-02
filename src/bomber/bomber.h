@@ -127,7 +127,7 @@ struct BomberGame {
     /* 0x35A */ unsigned short slope_pitch;
     /* 0x35C */ float cam_ground_y;
     /* 0x360 */ float cam_ground_z;
-    /* 0x364 */ AnimeCam camera;
+    /* 0x364 */ AnimeCamera camera;
     /* 0x3C4 */ BomberAmbient ambient;
     /* 0x3C8 */ BomberLight lights[4];
     /* 0x3E0 */ unsigned int dl_used[4];
@@ -241,7 +241,7 @@ typedef struct BomberCarWork {
 
 typedef struct BomberSpawnerWork {
     /* 0x00 */ BomberSpawn *spawn;
-    /* 0x04 */ unsigned short file_id;
+    /* 0x04 */ unsigned short wave_no;
     /* 0x06 */ unsigned char unk_06[0x8A];
     /* 0x90 */ BomberGame *game;
 } BomberSpawnerWork;  // size = 0x94

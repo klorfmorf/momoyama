@@ -28,7 +28,7 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -130,7 +130,7 @@ void shop_goods_wait(Task *task, ObjSolid *obj)
 
 void shop_goods_face_cam(Task *task)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     Vec3f dir;
     Vec3f up;
     Vec3f out;
@@ -354,8 +354,8 @@ void shop_prop_init(Task *task, ObjSolid *obj)
         task->Eflags_04 = ENE_FLAG_VISIBLE;
     }
 
-    task->file.file_id = FILE_SHOP_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_SHOP_TLB);
+    task->wave.wave_no = WAVE_SHOP_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_SHOP_TLB);
     (*tsk_chg)(shop_prop_idle);
 }
 
@@ -373,8 +373,8 @@ void shop_tensouki_receptionist(Task *task, ObjSolid *obj)
             (*ene_talk_set_anim)(task, 0, 0.25f, 1);
             (*ene_util_scale_by)(task, 1.2f);
             solid = (*ene_util_create_child)(task, shop_tensouki_block_init, ENE_CATEGORY_COL);
-            solid->file.file_id = FILE_SHOP_TLB;
-            solid->file.data = (*wave_uty_get_addr)(FILE_SHOP_TLB);
+            solid->wave.wave_no = WAVE_SHOP_TLB;
+            solid->wave.data = (*wave_uty_get_addr)(WAVE_SHOP_TLB);
             solid->Eid = g_ene_mgr.next_id++;
 
             if ((*flag_test)(SAVE_FLAG_TRANSFER_ARRIVING)) {
@@ -444,8 +444,8 @@ void shop_table_people_init(Task *task, TaskFunc func)
         return;
     }
 
-    part->file.file_id = FILE_SHOP_TLB;
-    part->file.data = (*wave_uty_get_addr)(FILE_SHOP_TLB);
+    part->wave.wave_no = WAVE_SHOP_TLB;
+    part->wave.data = (*wave_uty_get_addr)(WAVE_SHOP_TLB);
     part->Eid = g_ene_mgr.next_id++;
     part->Etable_owner = task;
     part->Ebuf01I = (unsigned short)task->Ebuf01I;
@@ -894,10 +894,10 @@ void shop_cam_delay(Task *task, ObjSolid *obj)
 
 void shop_camera(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     ShopSceneCamWork *L = SHOP_SCENE_CAM_WORK(task);
     ObjSolid *head = (ObjSolid *)task->obj_head;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     Task *cam;
     int value = SHOP_SCENE_CAMERA_SPAWN(task)->value;
     float at_height;
@@ -1013,7 +1013,7 @@ void set_talk_camera(Task *task, Task *pair, Task *cam)
     float eye_z;
     float pair_distance;
     ObjSolid *pair_model;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ShopSceneCamWork *L = SHOP_SCENE_CAM_WORK(task);
 
     pair_model = (ObjSolid *)g_pl_1->Pinteract_task->obj_head;
@@ -1264,8 +1264,8 @@ void shop_tensouki_puff_ring(Task *task, float x, float y, float z)
             return;
         }
 
-        puff->file.file_id = FILE_SHOP_TLB;
-        puff->file.data = (*wave_uty_get_addr)(FILE_SHOP_TLB);
+        puff->wave.wave_no = WAVE_SHOP_TLB;
+        puff->wave.data = (*wave_uty_get_addr)(WAVE_SHOP_TLB);
         node = (ObjSolid *)puff->obj_head;
         roll = (*ene_util_rand)(10);
         (*ene_util_scale_by)(puff, roll / 10.0 + 0.5);
@@ -1368,7 +1368,7 @@ void shop_white_puff_appear(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Epuff_alpha = 240;
 
     (*ene_util_set_model)(task, 6);

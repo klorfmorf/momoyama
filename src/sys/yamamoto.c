@@ -9,20 +9,20 @@
 #include "sys/anime.h"
 #include "sys/obj_alloc.h"
 #include "sys/pal.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/solid_atari.h"
 #include "sys/sprite.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 
-AnimeCam g_yamamoto_link2D_cam = {
+AnimeCamera g_yamamoto_link2D_cam = {
     { 0.0f, 0.0f, 100.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -162,14 +162,14 @@ void init_sp_screen(void)
 }
 
 int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned char fmt,
-                       unsigned char palette, void *data, unsigned short file)
+                       unsigned char palette, void *data, unsigned short wave)
 {
     unsigned int i;
     ObjSpriteTex *entry;
 
     for (i = 0; i < 40 && g_yamamoto_tex_table[i].data != 0; i++) {
     }
-    PRINTF(("w=%03d h=%03d %04X %04X %08X %d\n", width, height, fmt, palette, data, file));
+    PRINTF(("w=%03d h=%03d %04X %04X %08X %d\n", width, height, fmt, palette, data, wave));
 
     if (i == 40) {
         return -1;
@@ -181,7 +181,7 @@ int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned cha
     entry->fmt = fmt;
     entry->palette = palette;
     entry->data = data;
-    entry->file = file;
+    entry->wave = wave;
 
     return i;
 }
@@ -197,7 +197,7 @@ void yamamoto_free_tex(int index)
         e->fmt = 0;
         e->palette = 0;
         e->data = 0;
-        e->file = 0;
+        e->wave = 0;
     }
 }
 
@@ -747,7 +747,7 @@ int link2D_update(Task *task)
     }
 }
 
-AnimeCam *link2D_create_camera(Task *task, int count, int priority)
+AnimeCamera *link2D_create_camera(Task *task, int count, int priority)
 {
     ObjSolid *model;
 
@@ -782,7 +782,7 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)&g_yamamoto_link2D_cam + ANIME_KIND_CAM;
+            model->AModel = (unsigned int)&g_yamamoto_link2D_cam + ANIME_KIND_CAMERA;
             model->sx = model->sy = model->sz = 1.0f;
             model->header.pri = priority;
             break;
@@ -976,8 +976,8 @@ void link3D_set_parent(Task *task, Task *parent)
 void connect_magicfix(void)
 {
     PRINTF(("connect_magicfix: in \n"));
-    wave_uty_load(FILE_STAFF_ROLL_TLB);
-    rom_file_map_tlb(FILE_STAFF_ROLL_TLB, wave_uty_get_addr(FILE_STAFF_ROLL_TLB));
+    wave_uty_load(WAVE_STAFF_ROLL_TLB);
+    rom_wave_map_tlb(WAVE_STAFF_ROLL_TLB, wave_uty_get_addr(WAVE_STAFF_ROLL_TLB));
     (*magic_create)(g_tsk_list.head);
     PRINTF(("connect_magicfix: out \n"));
 }
@@ -1040,7 +1040,7 @@ void dbprint(void)
                     if (kind == ANIME_KIND_ANIME) {
                         PRINTF(("[Anime  ]"));
                     }
-                    if (kind == ANIME_KIND_CAM) {
+                    if (kind == ANIME_KIND_CAMERA) {
                         PRINTF(("[Camera ]"));
                     }
                     if (kind == ANIME_KIND_LIGHT) {
@@ -1069,7 +1069,7 @@ void dbprint(void)
                     }
 
                     PRINTF(("a[%08X]i[%08X]w[%d]", solid->init_glist, solid->AModel,
-                            task->file.file_id));
+                            task->wave.wave_no));
                     PRINTF(("\n"));
                 }
             } else {

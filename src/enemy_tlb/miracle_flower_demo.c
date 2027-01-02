@@ -22,7 +22,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 #ifdef EUROPE
 #define FRAMES(count) ((count) * 5 / 6)
@@ -82,7 +82,7 @@ void miracle_flower_demo_main(Task *task, ObjSolid *obj)
                 (*gauge_hide)();
                 work->player = miracle_flower_demo_pl_create(task);
                 work->cam = (*dracam_create)(task, 0);
-                work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+                work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
                 work->at_x = work->key->at.x;
                 work->at_y = work->key->at.y;
                 work->at_z = work->key->at.z;
@@ -518,8 +518,8 @@ Task *mf_new(Task *parent)
     }
 
     PRINTF(("mf_new success\n"));
-    task->file.file_id = FILE_MIRACLE_FLOWER_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_FLOWER_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_FLOWER_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_FLOWER_DEMO_TLB);
 
     model = (ObjSolid *)task->obj_head;
     task->Etype2 = 848;
@@ -596,8 +596,8 @@ Task *miracle_flower_demo_colon_create(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_MIRACLE_FLOWER_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_FLOWER_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_FLOWER_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_FLOWER_DEMO_TLB);
     work = task->Ebuf00P = (*amem_alloc)(g_sys->memory_blocks, sizeof(DemoCharaWork));
     PRINTF(("コロン発生\n"));
     task->Etype2 = 849;
@@ -704,7 +704,7 @@ void miracle_flower_demo_danshin_main(Task *task, ObjSolid *obj)
     gfx = L->gfx;
     model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
     gSPDisplayList(
-        gfx++, (*GetAddress)((int)g_miracle_flower_demo_hologram_dl, FILE_MIRACLE_FLOWER_DEMO_TLB));
+        gfx++, (*GetAddress)((int)g_miracle_flower_demo_hologram_dl, WAVE_MIRACLE_FLOWER_DEMO_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);
@@ -730,8 +730,8 @@ Task *miracle_flower_demo_danshin_create(Task *parent)
         return NULL;
     }
 
-    task->file.file_id = FILE_MIRACLE_FLOWER_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_MIRACLE_FLOWER_DEMO_TLB);
+    task->wave.wave_no = WAVE_MIRACLE_FLOWER_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_MIRACLE_FLOWER_DEMO_TLB);
     model = (ObjSolid *)task->obj_head;
     model->init_glist =
         (Gfx *)((unsigned int)(*ene_move_fade_dl)(task, 255, 0, 0, 0) | ANIME_GLIST_COPY);

@@ -34,7 +34,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -332,9 +332,9 @@ void pl_act_init_shadow(ObjSolid *obj)
 {
     Gfx *gfx;
 
-    obj->SegWave[1].file_id = FILE_EFFECT_UNI;
-    obj->SegWave[2].file_id = g_sys->common_file_id;
-    obj->SegWave[3].file_id = obj->SegWave[4].file_id = obj->SegWave[5].file_id = 0;
+    obj->SegWave[1].wave_no = WAVE_EFFECT_UNI;
+    obj->SegWave[2].wave_no = g_sys->common_wave_no;
+    obj->SegWave[3].wave_no = obj->SegWave[4].wave_no = obj->SegWave[5].wave_no = 0;
     wave_uty_set_solid_segments(obj);
     obj->Oshadow_dlist = 0;
     obj->header.pri = 3;
@@ -980,12 +980,12 @@ void pl_act_face_anim_start(Task *task)
     unsigned short slots[3] = { 3, 4, 5 };
     int i;
     int row;
-    unsigned int file;
+    unsigned int wave;
 
     for (i = 0; i < 2; i++) {
         row = pl_act_get_face_row(task, i);
-        file = (faces + row)->texture;
-        pl_change_load_act_file(task, file, slots[i]);
+        wave = (faces + row)->texture;
+        pl_change_load_act_wave(task, wave, slots[i]);
         g_pl_act_face_anim_started[task->Pjoypad][i] = 1;
         task->Pface_anim[i] = 0;
         task->Pface_anim[3 + i] = 0;
@@ -1036,7 +1036,7 @@ void pl_act_face_anim_advance(Task *task, unsigned char frames, unsigned char *s
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
     int end;
-    unsigned int file;
+    unsigned int wave;
 
     if (model->time == 0.0) {
         *step = 0;
@@ -1051,18 +1051,18 @@ void pl_act_face_anim_advance(Task *task, unsigned char frames, unsigned char *s
             (*step)++;
         }
 
-        file = (faces + *step + row)->texture;
-        if (file == 0) {
+        wave = (faces + *step + row)->texture;
+        if (wave == 0) {
             return;
         }
 
-        if (file == 0xFF) {
+        if (wave == 0xFF) {
             *step = 0;
             *start = 0;
-            file = (faces + *step + row)->texture;
+            wave = (faces + *step + row)->texture;
         }
 
-        pl_change_load_act_file(task, file, slot);
+        pl_change_load_act_wave(task, wave, slot);
     }
 }
 

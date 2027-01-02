@@ -77,7 +77,7 @@ int pl_move_update(Task *task, float max_speed, float speed)
     float dir[3];
     float out[3];
     float dist;
-    float file;
+    float wave;
     float bob;
     float sin;
     float length;
@@ -263,8 +263,8 @@ int pl_move_update(Task *task, float max_speed, float speed)
             g_pl_move_water_kind &= ~0x80;
         } else {
             if (!g_pl_move_ground_kind) {
-                file = trig_sin(g_sys_real.game_loops_count << 5);
-                bob = file * 7.0f;
+                wave = trig_sin(g_sys_real.game_loops_count << 5);
+                bob = wave * 7.0f;
                 task->Pvertical_speed =
                     (g_pl_move_water_height - 40.0f * g_pl_1_sld->sy * 0.5) + g_pl_1_sld->sy * bob;
             }
@@ -837,7 +837,7 @@ int pl_move_by_view(Task *task, float *move, float dir_x, float dir_y, float spe
 {
     Task *camera = task->Pcamera;
     ObjSolid *obj = (ObjSolid *)camera->obj_head;
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     Vec3f *view = &task->Pcontrol->held_dir;
     unsigned char timer;
     Vec3f front;

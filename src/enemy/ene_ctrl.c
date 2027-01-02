@@ -16,7 +16,7 @@
 #include "sys/sys.h"
 #include "sys/trig.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "ocs/ocs.h"
 
 // clang-format off
@@ -188,25 +188,25 @@ short *g_ene_ctrl_programs[163] = {
     g_ocs_program_162,
 };
 
-unsigned short g_ene_ctrl_files[163] = {
-    FILE_OCS_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, FILE_OCS_3, FILE_OCS_3, FILE_OCS_3, FILE_OCS_4, FILE_OCS_4, FILE_OCS_4,
-    FILE_OCS_4, FILE_OCS_4, FILE_OCS_4, FILE_OCS_5, FILE_OCS_5, FILE_OCS_5, FILE_OCS_6, FILE_OCS_6,
-    FILE_OCS_7, FILE_OCS_7, FILE_OCS_7, FILE_OCS_7, FILE_OCS_7, 0, FILE_OCS_8, 0, 0, 0, 0, 0, 0, 0,
-    FILE_OCS_12, 0, 0, FILE_OCS_15, FILE_OCS_15, FILE_OCS_16, FILE_OCS_16, FILE_OCS_16, FILE_OCS_16,
-    FILE_OCS_16, FILE_OCS_16, FILE_OCS_16, FILE_OCS_16, FILE_OCS_17, FILE_OCS_17, FILE_OCS_17,
-    FILE_OCS_17, FILE_OCS_17, FILE_OCS_17, FILE_OCS_17, FILE_OCS_18, FILE_OCS_18, FILE_OCS_18,
-    FILE_OCS_18, FILE_OCS_19, FILE_OCS_19, FILE_OCS_20, FILE_OCS_20, FILE_OCS_20, FILE_OCS_20, 0,
-    FILE_OCS_21, FILE_OCS_21, FILE_OCS_21, FILE_OCS_21, FILE_OCS_21, FILE_OCS_21, FILE_OCS_21,
-    FILE_OCS_22, FILE_OCS_22, FILE_OCS_22, FILE_OCS_22, FILE_OCS_22, FILE_OCS_22, FILE_OCS_22,
-    FILE_OCS_22, FILE_OCS_23, FILE_OCS_23, FILE_OCS_23, FILE_OCS_23, FILE_OCS_23, FILE_OCS_24,
-    FILE_OCS_25, FILE_OCS_26, 0, 0, FILE_OCS_27, FILE_OCS_27, FILE_OCS_27, FILE_OCS_27, FILE_OCS_28,
-    FILE_OCS_28, FILE_OCS_28, FILE_OCS_28, FILE_OCS_28, FILE_OCS_28, FILE_OCS_29, FILE_OCS_29,
-    FILE_OCS_29, FILE_OCS_29, FILE_OCS_29, FILE_OCS_29, FILE_OCS_30, FILE_OCS_30, FILE_OCS_31,
-    FILE_OCS_31, FILE_OCS_31, FILE_OCS_31, FILE_OCS_31, FILE_OCS_32, FILE_OCS_32, FILE_OCS_32,
-    FILE_OCS_32, FILE_OCS_32, FILE_OCS_32, FILE_OCS_32, FILE_OCS_32, FILE_OCS_32, FILE_OCS_33,
-    FILE_OCS_33, FILE_OCS_33, FILE_OCS_33, FILE_OCS_33, FILE_OCS_33, FILE_OCS_33, FILE_OCS_34,
-    FILE_OCS_34, FILE_OCS_34, FILE_OCS_34,
+unsigned short g_ene_ctrl_waves[163] = {
+    WAVE_OCS_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, WAVE_OCS_3, WAVE_OCS_3, WAVE_OCS_3, WAVE_OCS_4, WAVE_OCS_4, WAVE_OCS_4,
+    WAVE_OCS_4, WAVE_OCS_4, WAVE_OCS_4, WAVE_OCS_5, WAVE_OCS_5, WAVE_OCS_5, WAVE_OCS_6, WAVE_OCS_6,
+    WAVE_OCS_7, WAVE_OCS_7, WAVE_OCS_7, WAVE_OCS_7, WAVE_OCS_7, 0, WAVE_OCS_8, 0, 0, 0, 0, 0, 0, 0,
+    WAVE_OCS_12, 0, 0, WAVE_OCS_15, WAVE_OCS_15, WAVE_OCS_16, WAVE_OCS_16, WAVE_OCS_16, WAVE_OCS_16,
+    WAVE_OCS_16, WAVE_OCS_16, WAVE_OCS_16, WAVE_OCS_16, WAVE_OCS_17, WAVE_OCS_17, WAVE_OCS_17,
+    WAVE_OCS_17, WAVE_OCS_17, WAVE_OCS_17, WAVE_OCS_17, WAVE_OCS_18, WAVE_OCS_18, WAVE_OCS_18,
+    WAVE_OCS_18, WAVE_OCS_19, WAVE_OCS_19, WAVE_OCS_20, WAVE_OCS_20, WAVE_OCS_20, WAVE_OCS_20, 0,
+    WAVE_OCS_21, WAVE_OCS_21, WAVE_OCS_21, WAVE_OCS_21, WAVE_OCS_21, WAVE_OCS_21, WAVE_OCS_21,
+    WAVE_OCS_22, WAVE_OCS_22, WAVE_OCS_22, WAVE_OCS_22, WAVE_OCS_22, WAVE_OCS_22, WAVE_OCS_22,
+    WAVE_OCS_22, WAVE_OCS_23, WAVE_OCS_23, WAVE_OCS_23, WAVE_OCS_23, WAVE_OCS_23, WAVE_OCS_24,
+    WAVE_OCS_25, WAVE_OCS_26, 0, 0, WAVE_OCS_27, WAVE_OCS_27, WAVE_OCS_27, WAVE_OCS_27, WAVE_OCS_28,
+    WAVE_OCS_28, WAVE_OCS_28, WAVE_OCS_28, WAVE_OCS_28, WAVE_OCS_28, WAVE_OCS_29, WAVE_OCS_29,
+    WAVE_OCS_29, WAVE_OCS_29, WAVE_OCS_29, WAVE_OCS_29, WAVE_OCS_30, WAVE_OCS_30, WAVE_OCS_31,
+    WAVE_OCS_31, WAVE_OCS_31, WAVE_OCS_31, WAVE_OCS_31, WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_32,
+    WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_32, WAVE_OCS_33,
+    WAVE_OCS_33, WAVE_OCS_33, WAVE_OCS_33, WAVE_OCS_33, WAVE_OCS_33, WAVE_OCS_33, WAVE_OCS_34,
+    WAVE_OCS_34, WAVE_OCS_34, WAVE_OCS_34,
 };
 
 // <<<<< bss >>>>>
@@ -239,7 +239,7 @@ int enemy_control(Task *task)
     unsigned short program;
     unsigned short angle;
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    unsigned int file;
+    unsigned int wave;
     EneCtrlCmd *cmd;
     Task *target;
     int player;
@@ -251,19 +251,19 @@ int enemy_control(Task *task)
     program = task->Ectrl_prog;
     cmd = (EneCtrlCmd *)(g_ene_ctrl_programs[program] + task->Ectrl_pos);
 
-    file = g_ene_ctrl_files[program];
-    if (wave_uty_get_addr(file) == (unsigned int)-1) {
+    wave = g_ene_ctrl_waves[program];
+    if (wave_uty_get_addr(wave) == (unsigned int)-1) {
         PRINTF(("**********************************************\n"));
         PRINTF(
-            ("enemy_control: fatal: undecoded wave: %d (stage %d)\n", file, g_sys_real.stage_no));
-        PRINTF(("automatic decode: wave %d\n", file));
+            ("enemy_control: fatal: undecoded wave: %d (stage %d)\n", wave, g_sys_real.stage_no));
+        PRINTF(("automatic decode: wave %d\n", wave));
         PRINTF(("**********************************************\n"));
-        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys_real.stage_no, file));
-        wave_uty_load(file);
+        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys_real.stage_no, wave));
+        wave_uty_load(wave);
     }
 
-    if (file != 0) {
-        cmd = (EneCtrlCmd *)GetAddress((int)cmd, file);
+    if (wave != 0) {
+        cmd = (EneCtrlCmd *)GetAddress((int)cmd, wave);
     }
 
     switch (cmd->command) {

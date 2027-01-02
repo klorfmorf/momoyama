@@ -10,12 +10,12 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 
-void sd_location_play_solid(unsigned short id, AnimeCam *camera, ObjSolid *obj)
+void sd_location_play_solid(unsigned short id, AnimeCamera *camera, ObjSolid *obj)
 {
     sd_location_play_pos(id, camera, obj->tx, obj->ty, obj->tz);
 }
 
-void sd_location_play_pos(unsigned short id, AnimeCam *camera, float x, float y, float z)
+void sd_location_play_pos(unsigned short id, AnimeCamera *camera, float x, float y, float z)
 {
     float screen_x;
     float screen_y;
@@ -39,18 +39,19 @@ void sd_location_play_screen_x(unsigned short id, float screen_x)
     SdSetPos(id, pan);
 }
 
-void sd_location_play_solid_range(unsigned short id, AnimeCam *camera, ObjSolid *obj, float range)
+void sd_location_play_solid_range(unsigned short id, AnimeCamera *camera, ObjSolid *obj,
+                                  float range)
 {
     sd_location_play_pos_range(id, camera, obj->tx, obj->ty, obj->tz, range);
 }
 
-void sd_location_play_solid_yaw_range(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+void sd_location_play_solid_yaw_range(unsigned short id, AnimeCamera *camera, ObjSolid *obj,
                                       float range)
 {
     sd_location_play_pos_yaw_range(id, camera, obj->tx, obj->ty, obj->tz, range);
 }
 
-void sd_location_play_solid_on_screen(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+void sd_location_play_solid_on_screen(unsigned short id, AnimeCamera *camera, ObjSolid *obj,
                                       float range)
 {
     float screen_x;
@@ -64,7 +65,7 @@ void sd_location_play_solid_on_screen(unsigned short id, AnimeCam *camera, ObjSo
     }
 }
 
-void sd_location_play_solid_near_screen(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+void sd_location_play_solid_near_screen(unsigned short id, AnimeCamera *camera, ObjSolid *obj,
                                         float range)
 {
     float screen_x;
@@ -78,7 +79,7 @@ void sd_location_play_solid_near_screen(unsigned short id, AnimeCam *camera, Obj
     }
 }
 
-void sd_location_play_pos_range(unsigned short id, AnimeCam *camera, float x, float y, float z,
+void sd_location_play_pos_range(unsigned short id, AnimeCamera *camera, float x, float y, float z,
                                 float range)
 {
     float dx = x - camera->eye.x;
@@ -100,8 +101,8 @@ void sd_location_play_pos_range(unsigned short id, AnimeCam *camera, float x, fl
     }
 }
 
-void sd_location_play_pos_yaw_range(unsigned short id, AnimeCam *camera, float x, float y, float z,
-                                    float range)
+void sd_location_play_pos_yaw_range(unsigned short id, AnimeCamera *camera, float x, float y,
+                                    float z, float range)
 {
     sd_location_play_pos_yaw_range_2(id, camera, x, y, z, range);
 }
@@ -178,7 +179,7 @@ int sd_location_stop(Task *task)
     return 0;
 }
 
-Task *sd_location_create(Task *parent, unsigned short id, AnimeCam *camera, ObjSolid *obj,
+Task *sd_location_create(Task *parent, unsigned short id, AnimeCamera *camera, ObjSolid *obj,
                          float range)
 {
     Task *task = tsk_create_last_from(parent, sd_location_main, 0);
@@ -198,12 +199,12 @@ Task *sd_location_create(Task *parent, unsigned short id, AnimeCam *camera, ObjS
     return task;
 }
 
-void sd_location_play_solid_yaw(unsigned short id, AnimeCam *camera, ObjSolid *obj)
+void sd_location_play_solid_yaw(unsigned short id, AnimeCamera *camera, ObjSolid *obj)
 {
     sd_location_play_pos_yaw(id, camera, obj->tx, obj->ty, obj->tz);
 }
 
-void sd_location_play_pos_yaw(unsigned short id, AnimeCam *camera, float x, float y, float z)
+void sd_location_play_pos_yaw(unsigned short id, AnimeCamera *camera, float x, float y, float z)
 {
     int yaw;
     int diff;
@@ -229,13 +230,13 @@ void sd_location_play_pos_yaw(unsigned short id, AnimeCam *camera, float x, floa
     SdSetPos(id, pan);
 }
 
-void sd_location_play_solid_yaw_range_2(unsigned short id, AnimeCam *camera, ObjSolid *obj,
+void sd_location_play_solid_yaw_range_2(unsigned short id, AnimeCamera *camera, ObjSolid *obj,
                                         float range)
 {
     sd_location_play_pos_yaw_range_2(id, camera, obj->tx, obj->ty, obj->tz, range);
 }
 
-void sd_location_play_pos_yaw_range_2(unsigned short id, AnimeCam *camera, float x, float y,
+void sd_location_play_pos_yaw_range_2(unsigned short id, AnimeCamera *camera, float x, float y,
                                       float z, float range)
 {
     float dx = x - camera->eye.x;

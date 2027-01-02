@@ -6,7 +6,7 @@
 #include "sys/anime.h"
 #include "sys/gbg.h"
 #include "sys/gfx_data.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/sys.h"
 #include "sys/wave_uty.h"
 
@@ -457,9 +457,9 @@ void obj_load_sprite_tex(ObjSprite *sprite, ObjSpriteTex *tex)
     g_obj_tex_addr = (unsigned int)g_obj_tex_data;
     g_obj_pal_addr = (unsigned int)sprite->palette;
 
-    if (tex->file != 0) {
-        segment = rom_file_get_segment(tex->file);
-        base = wave_uty_get_addr(tex->file);
+    if (tex->wave != 0) {
+        segment = rom_wave_get_segment(tex->wave);
+        base = wave_uty_get_addr(tex->wave);
         g_obj_tex_addr = (unsigned int)tex->data + base - (segment << 24);
         gSPSegment(g_glistp++, segment, OS_K0_TO_PHYSICAL(base));
 
@@ -661,7 +661,7 @@ void obj_init_gbg(ObjGbg *background)
     background->unk_8 = 0;
     background->tex_data = 0;
     background->pal_data = 0;
-    background->file_id = 0;
+    background->wave_no = 0;
     background->flags = GBG_PANORAMA | GBG_8B | GBG_CI;
     background->tex_width = SCREEN_WIDTH;
     background->tex_height = SCREEN_HEIGHT;

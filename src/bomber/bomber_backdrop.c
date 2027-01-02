@@ -9,7 +9,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/haikei_sky/haikei_sky.h"
 #include "gfx/haikei_space/haikei_space.h"
 #include "gfx/haikei_sunset/haikei_sunset.h"
@@ -38,7 +38,7 @@ void bomber_backdrop_init(Task *task, ObjSolid *obj)
     int texels_offset;
     int palette_offset;
     unsigned char room = g_sys->stage_nai_no;
-    unsigned int file_id;
+    unsigned int wave_no;
 
     if (room == BOMBER_ROOM_HANGAR) {
         model = (ObjSolid *)obj_alloc_back(task, 2, 1);
@@ -49,7 +49,7 @@ void bomber_backdrop_init(Task *task, ObjSolid *obj)
 
     image = (ObjGbg *)obj_alloc_back(task, 5, 1);
     if (image != NULL) {
-        file_id = g_bomber_util_files[room][3];
+        wave_no = g_bomber_util_waves[room][3];
         texels_offset = g_bomber_backdrop_tex[room];
         palette_offset = g_bomber_backdrop_pals[room];
 
@@ -57,7 +57,7 @@ void bomber_backdrop_init(Task *task, ObjSolid *obj)
         image->flags = 0x8 | 0x1;
         image->tex_width = 640;
         image->tex_height = 240;
-        image->file_id = file_id;
+        image->wave_no = wave_no;
         image->u = 0.0f;
         image->x = 0.0f;
         image->y = 0.0f;
@@ -69,9 +69,9 @@ void bomber_backdrop_init(Task *task, ObjSolid *obj)
         image->min_y = 319;
         image->max_y = 239;
 
-        texels = (unsigned char *)GetAddress(texels_offset, file_id);
+        texels = (unsigned char *)GetAddress(texels_offset, wave_no);
         image->tex_data = texels;
-        image->pal_data = (unsigned char *)GetAddress(palette_offset, file_id);
+        image->pal_data = (unsigned char *)GetAddress(palette_offset, wave_no);
         tsk_chg(bomber_backdrop_scroll);
     }
 }
@@ -111,7 +111,7 @@ void bomber_backdrop_end_wait(Task *task, ObjSolid *obj)
         image = (ObjGbg *)obj_alloc_back(task, 5, 1);
         if (image != NULL) {
             image->header.pri = 0;
-            image->file_id = FILE_HAIKEI_SPACE;
+            image->wave_no = WAVE_HAIKEI_SPACE;
             image->flags = 0x10 | 0x8 | 0x1;
             image->tex_width = 640;
             image->tex_height = 240;
@@ -128,9 +128,9 @@ void bomber_backdrop_end_wait(Task *task, ObjSolid *obj)
             image->min_y = 319;
             image->max_y = 239;
             image->tex_data =
-                (unsigned char *)GetAddress((int)g_haikei_space_tex_1, FILE_HAIKEI_SPACE);
+                (unsigned char *)GetAddress((int)g_haikei_space_tex_1, WAVE_HAIKEI_SPACE);
             image->pal_data = (unsigned char *)GetAddress((int)(g_haikei_space_tex_1 + 640 * 240),
-                                                          FILE_HAIKEI_SPACE);
+                                                          WAVE_HAIKEI_SPACE);
             tsk_chg(bomber_backdrop_fade_in);
         }
     }

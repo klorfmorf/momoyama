@@ -16,7 +16,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/pause_uni/pause_uni.h"
 #include "gfx/status/status.h"
 #include "gfx/status_uni_tex/status_uni_tex.h"
@@ -24,7 +24,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_status_files[6] = { FILE_STATUS, FILE_STATUS_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
+unsigned short g_status_waves[6] = { WAVE_STATUS, WAVE_STATUS_UNI_TEX, WAVE_PAUSE_UNI, WAVE_DIARY_UNI, 0 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
 // いっしょくそくはつ
@@ -93,54 +93,54 @@ int g_status_panel_right;
 
 void status_load_tex(void)
 {
-    wave_uty_load_list(g_status_files);
-    g_status_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
-    g_status_fish = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_1, FILE_STATUS);
-    g_status_fish_yellow = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_2, FILE_STATUS);
-    g_status_cucumber = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_3, FILE_STATUS);
-    g_status_miracle_star = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_4, FILE_STATUS);
-    g_status_miracle_flower = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_5, FILE_STATUS);
-    g_status_lucky_cat = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_6, FILE_STATUS);
-    g_status_lucky_cat_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_7, FILE_STATUS);
-    g_status_item_title = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_8, FILE_STATUS);
-    g_status_miracle_frame = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_9, FILE_STATUS);
-    g_status_miracle_back = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_10, FILE_STATUS);
-    g_status_frame_top = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_11, FILE_STATUS);
-    g_status_frame_top_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_12, FILE_STATUS);
-    g_status_frame_bottom = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_13, FILE_STATUS);
-    g_status_frame_side = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_14, FILE_STATUS);
-    g_status_sasuke_waist = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_15, FILE_STATUS);
-    g_status_sasuke_legs = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_16, FILE_STATUS);
-    g_status_goemon = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_17, FILE_STATUS);
-    g_status_ebisumaru = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_18, FILE_STATUS);
-    g_status_sasuke = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_19, FILE_STATUS);
-    g_status_yae = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_20, FILE_STATUS);
-    g_status_pl_edges = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_21, FILE_STATUS);
-    g_status_hata = yamamoto_alloc_tex(64, 64, 0, 15, g_status_tex_22, FILE_STATUS);
+    wave_uty_load_list(g_status_waves);
+    g_status_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, WAVE_PAUSE_UNI);
+    g_status_fish = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_1, WAVE_STATUS);
+    g_status_fish_yellow = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_2, WAVE_STATUS);
+    g_status_cucumber = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_3, WAVE_STATUS);
+    g_status_miracle_star = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_4, WAVE_STATUS);
+    g_status_miracle_flower = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_5, WAVE_STATUS);
+    g_status_lucky_cat = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_6, WAVE_STATUS);
+    g_status_lucky_cat_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_7, WAVE_STATUS);
+    g_status_item_title = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_8, WAVE_STATUS);
+    g_status_miracle_frame = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_9, WAVE_STATUS);
+    g_status_miracle_back = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_10, WAVE_STATUS);
+    g_status_frame_top = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_11, WAVE_STATUS);
+    g_status_frame_top_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_12, WAVE_STATUS);
+    g_status_frame_bottom = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_13, WAVE_STATUS);
+    g_status_frame_side = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_14, WAVE_STATUS);
+    g_status_sasuke_waist = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_15, WAVE_STATUS);
+    g_status_sasuke_legs = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_16, WAVE_STATUS);
+    g_status_goemon = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_17, WAVE_STATUS);
+    g_status_ebisumaru = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_18, WAVE_STATUS);
+    g_status_sasuke = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_19, WAVE_STATUS);
+    g_status_yae = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_20, WAVE_STATUS);
+    g_status_pl_edges = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_21, WAVE_STATUS);
+    g_status_hata = yamamoto_alloc_tex(64, 64, 0, 15, g_status_tex_22, WAVE_STATUS);
     g_status_kiseru_silver =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_silver, WAVE_STATUS_UNI_TEX);
     g_status_kiseru_gold =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    g_status_koban = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    g_status_katana = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    g_status_bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    g_status_kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_gold, WAVE_STATUS_UNI_TEX);
+    g_status_koban = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_koban, WAVE_STATUS_UNI_TEX);
+    g_status_katana = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_katana, WAVE_STATUS_UNI_TEX);
+    g_status_bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bazooka, WAVE_STATUS_UNI_TEX);
+    g_status_kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai, WAVE_STATUS_UNI_TEX);
     g_status_kunai_gold =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX);
-    g_status_kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai_gold, WAVE_STATUS_UNI_TEX);
+    g_status_kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi, WAVE_STATUS_UNI_TEX);
     g_status_kozuchi_gold =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi_gold, FILE_STATUS_UNI_TEX);
-    g_status_bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi_gold, WAVE_STATUS_UNI_TEX);
+    g_status_bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bomb, WAVE_STATUS_UNI_TEX);
     g_status_maneki_neko =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
-    g_status_onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_maneki_neko, WAVE_STATUS_UNI_TEX);
+    g_status_onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri, WAVE_STATUS_UNI_TEX);
     g_status_onigiri_2 =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX);
-    g_status_camera = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX);
-    g_status_armor = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX);
-    g_status_helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri_2, WAVE_STATUS_UNI_TEX);
+    g_status_camera = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_camera, WAVE_STATUS_UNI_TEX);
+    g_status_armor = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_armor, WAVE_STATUS_UNI_TEX);
+    g_status_helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_helmet, WAVE_STATUS_UNI_TEX);
     g_status_panel_right =
-        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX);
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_panel_right, WAVE_STATUS_UNI_TEX);
 }
 
 void status_free_tex(void)
@@ -719,15 +719,15 @@ void Yripple_hata(Task *task, ObjSolid *obj)
     surface.depth = 2000;
     surface.flags = RIPPLE_CI4 | RIPPLE_STATIC_BUFFERS | RIPPLE_COPY_GLIST | RIPPLE_DOUBLE_BUF
                   | RIPPLE_NO_SIMULATE | RIPPLE_TEXTURED | RIPPLE_SMOOTH;
-    surface.texture = (unsigned short *)GetAddress(g_status_tex_22, FILE_STATUS);
-    surface.palette = (unsigned short *)GetAddress((g_status_tex_22 + 64 * 64 / 2), FILE_STATUS);
+    surface.texture = (unsigned short *)GetAddress(g_status_tex_22, WAVE_STATUS);
+    surface.palette = (unsigned short *)GetAddress((g_status_tex_22 + 64 * 64 / 2), WAVE_STATUS);
 
     if (surface.texture == NULL) {
         PRINTF(("*************************_status_wave が展開されていません\n"));
-        wave_uty_load(FILE_STATUS);
-        surface.texture = (unsigned short *)GetAddress(g_status_tex_22, FILE_STATUS);
+        wave_uty_load(WAVE_STATUS);
+        surface.texture = (unsigned short *)GetAddress(g_status_tex_22, WAVE_STATUS);
         surface.palette =
-            (unsigned short *)GetAddress((g_status_tex_22 + 64 * 64 / 2), FILE_STATUS);
+            (unsigned short *)GetAddress((g_status_tex_22 + 64 * 64 / 2), WAVE_STATUS);
     }
 
     surface.tex_scale_t = surface.tex_scale_s = 5.0f;

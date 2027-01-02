@@ -18,7 +18,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -113,8 +113,8 @@ void kadomatu_shoot_1(Task *task, ObjSolid *obj)
                                            10.0f, 8.0f, 0);
         if (bullet != NULL) {
             (*sd_location_play_solid_yaw_range)(0x259, g_cam_main_cam, obj, 400.0f);
-            bullet->file.file_id = FILE_ENEMIES_3_TLB;
-            bullet->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            bullet->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            bullet->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
 
         (*tsk_chg)(kadomatu_shoot_2);
@@ -132,8 +132,8 @@ void kadomatu_shoot_2(Task *task, ObjSolid *obj)
                                            10.0f, 8.0f, 0);
         if (bullet != NULL) {
             (*sd_location_play_solid_yaw_range)(0x259, g_cam_main_cam, obj, 400.0f);
-            bullet->file.file_id = FILE_ENEMIES_3_TLB;
-            bullet->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            bullet->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            bullet->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
 
         (*tsk_chg)(kadomatu_shoot_3);
@@ -151,8 +151,8 @@ void kadomatu_shoot_3(Task *task, ObjSolid *obj)
                                            14.0f, 8.0f, 0);
         if (bullet != NULL) {
             (*sd_location_play_solid_yaw_range)(0x259, g_cam_main_cam, obj, 400.0f);
-            bullet->file.file_id = FILE_ENEMIES_3_TLB;
-            bullet->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            bullet->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            bullet->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
 
         (*tsk_chg)(kadomatu_wait);
@@ -293,8 +293,8 @@ void syouyu_uo_shoot(Task *task, ObjSolid *obj)
     child = (*ene_move_bullet_create)(task, syouyu_uo_bullet_init, ENE_CATEGORY_BULLET, 0.0f, 0.0f,
                                       20.0f, 0);
     if (child != NULL) {
-        child->file.file_id = FILE_ENEMIES_3_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+        child->wave.wave_no = WAVE_ENEMIES_3_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
     }
 
     (*tsk_chg)(syouyu_uo_wait_anim);
@@ -404,8 +404,8 @@ void hadou_ninja_shoot(Task *task, ObjSolid *obj)
     child = (*ene_move_bullet_create)(task, hadou_ninja_ball_init, ENE_CATEGORY_BULLET, 0.0f, 15.0f,
                                       10.0f, 0);
     if (child != NULL) {
-        child->file.file_id = FILE_ENEMIES_3_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+        child->wave.wave_no = WAVE_ENEMIES_3_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
     }
 
     (*tsk_chg)(hadou_ninja_wait_anim);
@@ -589,8 +589,8 @@ void tenjou_ninja_throw_1(Task *task, ObjSolid *obj)
 
     child = (*ene_move_bullet_create)(task, syuriken_init, ENE_CATEGORY_ENEMY, 0.0f, 5.0f, 2.0f, 0);
     if (child != NULL) {
-        child->file.file_id = FILE_ENEMIES_3_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+        child->wave.wave_no = WAVE_ENEMIES_3_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         (*sd_location_play_solid_yaw_range)(0x268, g_cam_main_cam, obj, 400.0f);
     }
 
@@ -623,8 +623,8 @@ void tenjou_ninja_throw_2(Task *task, ObjSolid *obj)
 
     child = (*ene_move_bullet_create)(task, syuriken_init, ENE_CATEGORY_ENEMY, 0.0f, 5.0f, 2.0f, 0);
     if (child != NULL) {
-        child->file.file_id = FILE_ENEMIES_3_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+        child->wave.wave_no = WAVE_ENEMIES_3_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         (*sd_location_play_solid_yaw_range)(0x268, g_cam_main_cam, obj, 400.0f);
     }
 
@@ -657,8 +657,8 @@ void tenjou_ninja_throw_3(Task *task, ObjSolid *obj)
 
     child = (*ene_move_bullet_create)(task, syuriken_init, ENE_CATEGORY_ENEMY, 0.0f, 5.0f, 2.0f, 0);
     if (child != NULL) {
-        child->file.file_id = FILE_ENEMIES_3_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+        child->wave.wave_no = WAVE_ENEMIES_3_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         (*sd_location_play_solid_yaw_range)(0x268, g_cam_main_cam, obj, 400.0f);
     }
 
@@ -986,8 +986,8 @@ void kabukimono_blow(Task *task, ObjSolid *obj)
         flame = (*ene_move_bullet_create)(task, kabukimono_flame_init, ENE_CATEGORY_BULLET, 0.0f,
                                           3.0f, 3.0f, obj->ry);
         if (flame != NULL) {
-            flame->file.file_id = FILE_ENEMIES_3_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            flame->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
     }
 
@@ -1189,8 +1189,8 @@ void kabukimono_2_blow(Task *task, ObjSolid *obj)
         flame = (*ene_move_bullet_create)(task, kabukimono_flame_init, ENE_CATEGORY_BULLET, 0.0f,
                                           3.0f, 3.0f, obj->ry);
         if (flame != NULL) {
-            flame->file.file_id = FILE_ENEMIES_3_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            flame->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
     }
 
@@ -1300,8 +1300,8 @@ void musical_throw_roses(Task *task, ObjSolid *obj)
         piece = (*ene_move_bullet_create)(task, rose_init, ENE_CATEGORY_BULLET, 0.0f, 12.0f, 0.0f,
                                           (i * 204) & 0x3FF);
         if (piece != NULL) {
-            piece->file.file_id = FILE_ENEMIES_3_TLB;
-            piece->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            piece->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            piece->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
 
         i++;
@@ -1599,8 +1599,8 @@ void kitune_omen_blow(Task *task, ObjSolid *obj)
         flame = (*ene_move_bullet_create)(task, kitune_omen_flame_init, ENE_CATEGORY_BULLET, 0.0f,
                                           5.0f, 5.0f, obj->ry);
         if (flame != NULL) {
-            flame->file.file_id = FILE_ENEMIES_3_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            flame->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
     }
 
@@ -1608,8 +1608,8 @@ void kitune_omen_blow(Task *task, ObjSolid *obj)
         flame = (*ene_move_bullet_create)(task, kitune_omen_flame_init, ENE_CATEGORY_BULLET, 0.0f,
                                           5.0f, 5.0f, obj->ry);
         if (flame != NULL) {
-            flame->file.file_id = FILE_ENEMIES_3_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_3_TLB);
+            flame->wave.wave_no = WAVE_ENEMIES_3_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_3_TLB);
         }
     }
 

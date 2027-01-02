@@ -8,18 +8,18 @@
 #include "sys/amem.h"
 #include "sys/bit_reader.h"
 #include "sys/sys.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-FileReq g_pic_ascii_req = {
-    FILE_ASCII | FILE_REQ_LAST,
+WaveReq g_pic_ascii_req = {
+    WAVE_ASCII | WAVE_REQ_LAST,
     g_ascii_buf,
 };
 
-FileReq g_pic_sprite_req = {
-    FILE_SPRITE | FILE_REQ_LAST,
+WaveReq g_pic_sprite_req = {
+    WAVE_SPRITE | WAVE_REQ_LAST,
     g_wave_uty_buf,
 };
 

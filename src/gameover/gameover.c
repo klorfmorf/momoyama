@@ -12,13 +12,13 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/gameover/gameover.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-AnimeCam g_gameover_cam_start = {
+AnimeCamera g_gameover_cam_start = {
     { 0.0f, -30.0f, 40.0f }, { 0.0f, 8.0f, -110.0f }, 0, 0xF00, 10.0f, 5000.0f,
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -94,12 +94,12 @@ Gfx g_gameover_arrow_dl[] = {
     gsSPEndDisplayList(),
 };
 
-unsigned short g_gameover_files[4] = { FILE_GAMEOVER, 0, FILE_ASCII, 0 };
+unsigned short g_gameover_waves[4] = { WAVE_GAMEOVER, 0, WAVE_ASCII, 0 };
 
 // <<<<< bss >>>>>
 GameOverWork    g_gameover_work;
 GameOverDynamic g_gameover_dynamic;
-AnimeCam         g_gameover_cam;
+AnimeCamera      g_gameover_cam;
 int             g_gameover_img_1;
 int             g_gameover_img_2;
 int             g_gameover_img_3;
@@ -130,15 +130,15 @@ void GAMEOVER_INIT_tsk(Task *task, ObjSolid *obj)
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     wave_uty_init();
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(g_gameover_files);
+    wave_uty_load_list(g_gameover_waves);
     create_sp_screen(task);
     PRINTF(("after wave\n"));
     g_gameover_cam = g_gameover_cam_start;
 
-    tsk_create_model(gameover_cam_still, (unsigned int)&g_gameover_cam_start + ANIME_KIND_CAM, NULL,
-                     0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
-    tsk_create_model_last(gameover_cam, (unsigned int)&g_gameover_cam + ANIME_KIND_CAM, NULL, 0.0f,
-                          0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    tsk_create_model(gameover_cam_still, (unsigned int)&g_gameover_cam_start + ANIME_KIND_CAMERA,
+                     NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    tsk_create_model_last(gameover_cam, (unsigned int)&g_gameover_cam + ANIME_KIND_CAMERA, NULL,
+                          0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     PRINTF(("after camera\n"));
     tsk_create_model_last(gameover_a_light, (unsigned int)&g_gameover_a_light + ANIME_KIND_AMBIENT,
                           NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
@@ -162,7 +162,7 @@ void GAMEOVER_INIT_tsk(Task *task, ObjSolid *obj)
     g_gameover_work.red_oni_step = 1;
     g_gameover_red_oni_task = tsk_create_model_last(
         gameover_red_oni, (unsigned int)g_gameover_anim_C1C + ANIME_KIND_ANIME, g_gameover_model_dl,
-        0.0f, -40.0f, -70.0f, 0, 0, 0, 0.095f, 0.095f, 0.095f, FILE_GAMEOVER, 0);
+        0.0f, -40.0f, -70.0f, 0, 0, 0, 0.095f, 0.095f, 0.095f, WAVE_GAMEOVER, 0);
     g_gameover_work.red_oni_obj = (ObjSolid *)g_gameover_red_oni_task->obj_head;
     PRINTF(("after a_model1\n"));
     g_gameover_work.blue_oni_frames = 32;
@@ -171,7 +171,7 @@ void GAMEOVER_INIT_tsk(Task *task, ObjSolid *obj)
     g_gameover_blue_oni_task = tsk_create_model_last(
         gameover_blue_oni, (unsigned int)g_gameover_anim_2910 + ANIME_KIND_ANIME,
         g_gameover_model_dl, 0.0f, -40.0f, -150.0f, 0, 0x200, 0, 0.095f, 0.095f, 0.095f,
-        FILE_GAMEOVER, 0);
+        WAVE_GAMEOVER, 0);
     g_gameover_work.blue_oni_obj = (ObjSolid *)g_gameover_blue_oni_task->obj_head;
     PRINTF(("after a_model2\n"));
     g_gameover_work.red_oni_hoop_frames = 32;
@@ -180,7 +180,7 @@ void GAMEOVER_INIT_tsk(Task *task, ObjSolid *obj)
     tsk_create_model_last(gameover_red_oni_hoop,
                           (unsigned int)g_gameover_anim_1BC0 + ANIME_KIND_ANIME,
                           g_gameover_model_dl, 0.0f, -40.0f, -70.0f, 0, 0, 0, 0.095f, 0.095f,
-                          0.095f, FILE_GAMEOVER, 0);
+                          0.095f, WAVE_GAMEOVER, 0);
     PRINTF(("after a_model3\n"));
     g_gameover_work.blue_oni_hoop_frames = 32;
     g_gameover_work.blue_oni_hoop_step = 1;
@@ -188,24 +188,24 @@ void GAMEOVER_INIT_tsk(Task *task, ObjSolid *obj)
     tsk_create_model_last(gameover_blue_oni_hoop,
                           (unsigned int)g_gameover_anim_3720 + ANIME_KIND_ANIME,
                           g_gameover_model_dl, 0.0f, -40.0f, -150.0f, 0, 0x200, 0, 0.095f, 0.095f,
-                          0.095f, FILE_GAMEOVER, 0);
+                          0.095f, WAVE_GAMEOVER, 0);
     PRINTF(("after a_model4\n"));
     tsk_create_model_last(gameover_mirror_ball, (unsigned int)g_gameover_anim_18 + ANIME_KIND_ANIME,
                           g_gameover_mirror_ball_dl, 0.0f, 20.0f, -110.0f, 0, 0, 0, 0.3f, 0.3f,
-                          0.3f, FILE_GAMEOVER, 0);
+                          0.3f, WAVE_GAMEOVER, 0);
     PRINTF(("after a_model5\n"));
     tsk_create_model_last(gameover_arrow, ANIME_MODEL(g_gameover_dl_12E60), g_gameover_arrow_dl,
-                          -13.0f, -22.8f, -30.0f, 0, 0, 0, 0.02f, 0.02f, 0.02f, FILE_GAMEOVER, 0);
+                          -13.0f, -22.8f, -30.0f, 0, 0, 0, 0.02f, 0.02f, 0.02f, WAVE_GAMEOVER, 0);
     PRINTF(("after model4\n"));
     tsk_create_model_last(gameover_arrow, ANIME_MODEL(g_gameover_dl_12E60), g_gameover_arrow_dl,
-                          13.0f, -22.8f, -30.0f, 0, 0, 0, 0.02f, 0.02f, 0.02f, FILE_GAMEOVER, 0);
+                          13.0f, -22.8f, -30.0f, 0, 0, 0, 0.02f, 0.02f, 0.02f, WAVE_GAMEOVER, 0);
     PRINTF(("after model5\n"));
     tsk_create_model_last(gameover_floor_light, ANIME_MODEL(g_gameover_dl_12C40),
                           g_gameover_model_dl, 0.0f, -40.0f, -110.0f, 0x300, 0, 0, 12.0f, 12.0f,
-                          12.0f, FILE_GAMEOVER, 0);
+                          12.0f, WAVE_GAMEOVER, 0);
     PRINTF(("after beta1\n"));
     tsk_create_model_last(gameover_bar, ANIME_MODEL(g_gameover_bar_dl), NULL, 0.0f, 0.0f, 0.0f, 0,
-                          0, 0, 1.0f, 1.0f, 1.0f, FILE_GAMEOVER, 0);
+                          0, 0, 1.0f, 1.0f, 1.0f, WAVE_GAMEOVER, 0);
     tsk_create_last(gameover_spawn_spotlights, 0);
 
     SdSet2(0x43);
@@ -268,7 +268,7 @@ void gameover_cam_still(Task *task, ObjSolid *obj)
 
 void gameover_cam(Task *task, ObjSolid *obj)
 {
-    float file;
+    float wave;
 
     obj->header.pri = 1;
 
@@ -282,8 +282,8 @@ void gameover_cam(Task *task, ObjSolid *obj)
                     break;
 
                 case 1:
-                    file = trig_sin(task->Gangle);
-                    g_gameover_cam.eye.z = file * task->Gswing + 40.0f;
+                    wave = trig_sin(task->Gangle);
+                    g_gameover_cam.eye.z = wave * task->Gswing + 40.0f;
                     task->Gangle = (task->Gangle + 0x80) & 0x3FF;
                     task->Gswing -= 1.0;
 
@@ -388,7 +388,7 @@ void gameover_red_oni(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_GOOD_BYE) {
                 obj->AModel = (unsigned int)g_gameover_anim_1734 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.red_oni_step++;
                 g_gameover_work.red_oni_frames = 48;
@@ -451,7 +451,7 @@ void gameover_red_oni(Task *task, ObjSolid *obj)
 
             if (obj->time > g_gameover_work.red_oni_frames - 1) {
                 obj->AModel = (unsigned int)g_gameover_anim_1AAC + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.red_oni_step++;
                 g_gameover_work.red_oni_frames = 14;
@@ -492,7 +492,7 @@ void gameover_blue_oni(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_GOOD_BYE) {
                 obj->AModel = (unsigned int)g_gameover_anim_3298 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.blue_oni_step++;
                 g_gameover_work.blue_oni_frames = 48;
@@ -551,7 +551,7 @@ void gameover_blue_oni(Task *task, ObjSolid *obj)
 
             if (obj->time > g_gameover_work.blue_oni_frames - 1) {
                 obj->AModel = (unsigned int)g_gameover_anim_3610 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.blue_oni_step++;
                 g_gameover_work.blue_oni_frames = 14;
@@ -604,7 +604,7 @@ void gameover_red_oni_hoop(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_GOOD_BYE) {
                 obj->AModel = (unsigned int)g_gameover_anim_1CD8 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.red_oni_hoop_step = 2;
                 g_gameover_work.red_oni_hoop_frames = 48;
@@ -647,7 +647,7 @@ void gameover_red_oni_hoop(Task *task, ObjSolid *obj)
 
             if (obj->time > g_gameover_work.red_oni_hoop_frames - 1) {
                 obj->AModel = ANIME_MODEL(g_gameover_dl_136B0);
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.red_oni_hoop_step = 3;
                 g_gameover_work.red_oni_hoop_frames = 1;
@@ -660,7 +660,7 @@ void gameover_red_oni_hoop(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_TRY_AGAIN) {
                 obj->AModel = (unsigned int)g_gameover_anim_1BC0 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.red_oni_hoop_step = 1;
                 g_gameover_work.red_oni_hoop_frames = 32;
@@ -697,7 +697,7 @@ void gameover_blue_oni_hoop(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_GOOD_BYE) {
                 obj->AModel = (unsigned int)g_gameover_anim_3840 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.blue_oni_hoop_step = 2;
                 g_gameover_work.blue_oni_hoop_frames = 48;
@@ -741,7 +741,7 @@ void gameover_blue_oni_hoop(Task *task, ObjSolid *obj)
 
             if (obj->time > g_gameover_work.blue_oni_hoop_frames - 1) {
                 obj->AModel = ANIME_MODEL(g_gameover_dl_140F0);
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.blue_oni_hoop_step = 3;
                 g_gameover_work.blue_oni_hoop_frames = 1;
@@ -754,7 +754,7 @@ void gameover_blue_oni_hoop(Task *task, ObjSolid *obj)
 
             if (g_gameover_work.state == GAMEOVER_TRY_AGAIN) {
                 obj->AModel = (unsigned int)g_gameover_anim_3720 + ANIME_KIND_ANIME;
-                obj->SegWave[0].file_id = FILE_GAMEOVER;
+                obj->SegWave[0].wave_no = WAVE_GAMEOVER;
                 wave_uty_set_solid_segments(obj);
                 g_gameover_work.blue_oni_hoop_step = 1;
                 g_gameover_work.blue_oni_hoop_frames = 32;
@@ -898,37 +898,37 @@ void gameover_spawn_spotlights(Task *task, ObjSolid *obj)
                 case 1:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12C40),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 2:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_127E0),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 3:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12B60),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 4:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_129A0),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 5:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_128C0),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 6:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12A80),
                                           g_gameover_spotlight_dl, x, y, z, 0, rot_y, 0, 1.5f, 1.5f,
-                                          1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, WAVE_GAMEOVER, 0);
                     break;
             }
 
@@ -954,37 +954,37 @@ void gameover_spawn_spotlights(Task *task, ObjSolid *obj)
                 case 1:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12A80),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 2:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_128C0),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 3:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_129A0),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 4:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12B60),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 5:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_127E0),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 case 6:
                     tsk_create_model_last(gameover_spotlight, ANIME_MODEL(g_gameover_dl_12C40),
                                           g_gameover_spotlight_dl, -80.0f, y, -110.0f, 0, 0x100, 0,
-                                          1.5f, 1.5f, 1.5f, FILE_GAMEOVER, 0);
+                                          1.5f, 1.5f, 1.5f, WAVE_GAMEOVER, 0);
                     break;
 
                 default:
@@ -1090,14 +1090,14 @@ void gameover_flash(Task *task, ObjSolid *obj)
 void create_sp_screen(Task *task)
 {
     init_sp_screen();
-    g_gameover_img_1 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_1, FILE_GAMEOVER);
-    g_gameover_img_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_2, FILE_GAMEOVER);
-    g_gameover_img_3 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_3, FILE_GAMEOVER);
-    g_gameover_img_4 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_4, FILE_GAMEOVER);
-    g_gameover_img_5 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_5, FILE_GAMEOVER);
-    g_gameover_img_6 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_6, FILE_GAMEOVER);
-    g_gameover_img_7 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_7, FILE_GAMEOVER);
-    g_gameover_img_8 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_8, FILE_GAMEOVER);
+    g_gameover_img_1 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_1, WAVE_GAMEOVER);
+    g_gameover_img_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_2, WAVE_GAMEOVER);
+    g_gameover_img_3 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_3, WAVE_GAMEOVER);
+    g_gameover_img_4 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_4, WAVE_GAMEOVER);
+    g_gameover_img_5 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_5, WAVE_GAMEOVER);
+    g_gameover_img_6 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_6, WAVE_GAMEOVER);
+    g_gameover_img_7 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_7, WAVE_GAMEOVER);
+    g_gameover_img_8 = yamamoto_alloc_tex(64, 32, 16, 0, g_gameover_tex_8, WAVE_GAMEOVER);
 
     g_gameover_sp_screen = yamamoto_create_sp_screen(task, 50, 11);
     if (g_gameover_sp_screen == -1) {

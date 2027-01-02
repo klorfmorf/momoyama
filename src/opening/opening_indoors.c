@@ -9,7 +9,7 @@
 #include "sys/okutani.h"
 #include "sys/trig.h"
 #include "sys/tsk.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/opening_danshin_ranko/opening_danshin_ranko.h"
 #include "gfx/opening_lord_princess/opening_lord_princess.h"
 
@@ -85,7 +85,7 @@ Task *opening_indoors_dancin_create(Task *task, float x, float y, float z)
     okutani_add_solid(dancin,
                       (unsigned int)g_opening_danshin_ranko_danshin_1_anim + ANIME_KIND_ANIME,
                       g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_OPENING_DANSHIN_RANKO, 0);
+                      WAVE_OPENING_DANSHIN_RANKO, 0);
     return dancin;
 }
 
@@ -155,7 +155,7 @@ Task *opening_indoors_lily_create(Task *task, float x, float y, float z)
 
     okutani_add_solid(lily, (unsigned int)g_opening_danshin_ranko_ranko_1_anim + ANIME_KIND_ANIME,
                       g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_OPENING_DANSHIN_RANKO, 0);
+                      WAVE_OPENING_DANSHIN_RANKO, 0);
     return lily;
 }
 
@@ -231,7 +231,7 @@ Task *opening_indoors_baron_create(Task *task, float x, float y, float z)
 
     okutani_add_solid(baron, (unsigned int)g_opening_danshin_ranko_baron_1_anim + ANIME_KIND_ANIME,
                       g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_OPENING_DANSHIN_RANKO, 0);
+                      WAVE_OPENING_DANSHIN_RANKO, 0);
     return baron;
 }
 
@@ -293,7 +293,7 @@ Task *opening_indoors_princess_create(Task *task, float x, float y, float z)
     okutani_add_solid(princess,
                       (unsigned int)g_opening_lord_princess_princess_1_anim + ANIME_KIND_ANIME,
                       (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
-                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_LORD_PRINCESS, 0);
+                      0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_LORD_PRINCESS, 0);
     return princess;
 }
 
@@ -346,7 +346,7 @@ Task *opening_indoors_lord_create(Task *task, float x, float y, float z)
 
     okutani_add_solid(lord, (unsigned int)g_opening_lord_princess_lord_anim + ANIME_KIND_ANIME,
                       (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
-                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_LORD_PRINCESS, 0);
+                      0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_LORD_PRINCESS, 0);
     return lord;
 }
 
@@ -400,6 +400,6 @@ Task *opening_indoors_kurobei_create(Task *task, float x, float y, float z)
     okutani_add_solid(kurobei,
                       (unsigned int)g_opening_lord_princess_kurobei_anim + ANIME_KIND_ANIME,
                       (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
-                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_LORD_PRINCESS, 0);
+                      0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_LORD_PRINCESS, 0);
     return kurobei;
 }

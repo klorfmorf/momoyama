@@ -9,9 +9,9 @@
 typedef struct StageModel {
     /* 0x00 */ unsigned int id;
     /* 0x04 */ Gfx *list;
-    /* 0x08 */ unsigned int stage_file;
-    /* 0x0C */ unsigned int tex_file;
-    /* 0x10 */ unsigned int area_tex_file;
+    /* 0x08 */ unsigned int stage_wave;
+    /* 0x0C */ unsigned int tex_wave;
+    /* 0x10 */ unsigned int area_tex_wave;
 } StageModel;  // size = 0x14
 
 typedef struct StageExtraModel {
@@ -40,8 +40,8 @@ void stage_main_model_idle(Task *task, Obj *obj);
 void stage_main_backdrop_init(Task *task, Obj *obj);
 void stage_main_backdrop_main(Task *task, ObjGbg *image);
 void stage_main_backdrop_scroll(ObjGbg *image, unsigned short width, unsigned short height);
-void stage_main_find_file_base(void);
-int stage_main_load_files(unsigned char poll);
+void stage_main_find_wave_base(void);
+int stage_main_load_waves(unsigned char poll);
 void stage_main_set_vram(void);
 void stage_main_clear_flags(void);
 void stage_main_clear_tasks(void);
@@ -65,7 +65,7 @@ unsigned short stage_main_get_next_bgm(void);
 void stage_main_clear_frames(void);
 
 extern unsigned short *g_stage_main_backdrops[6];
-extern AnimeCam g_stage_main_cam;
+extern AnimeCamera g_stage_main_cam;
 extern AnimeLight g_stage_main_light;
 
 #endif  // DOUCHU_STAGE_MAIN_H

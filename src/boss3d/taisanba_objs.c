@@ -23,7 +23,7 @@
 #include "sys/vpak.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/boss3d_uni/boss3d_uni.h"
 #include "gfx/marble/marble.h"
 #include "gfx/taisanba/taisanba.h"
@@ -60,7 +60,7 @@ Vec3f g_taisanba_objs_marble_offsets[8] = {
 };
 
 Boss3dModelAnim g_taisanba_objs_defeat_fist_anim = {
-    (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME, 2, FILE_BOSS3D_UNI,
+    (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME, 2, WAVE_BOSS3D_UNI,
 };
 // clang-format on
 
@@ -83,7 +83,7 @@ void taisanba_objs_tai_create(Task *task)
     z = model->tz + z;
     tai = tsk_create_model_last(taisanba_objs_tai_bounce, ANIME_MODEL(g_taisanba_dl_F9A0),
                                 g_impact_atk_fog_dl, x, y, z, model->rx, model->ry, 0, model->sx,
-                                model->sy, model->sz, FILE_TAISANBA, 0);
+                                model->sy, model->sz, WAVE_TAISANBA, 0);
     if (tai != NULL) {
         impact_atk_effect_fly_create(tai, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK, model->sx * 3.0f, x,
                                      y, z);
@@ -212,7 +212,7 @@ void taisanba_objs_marble_create(Task *task, unsigned char variant)
     z = model->tz + z;
     marble = tsk_create_model_last(
         taisanba_objs_marble_launch, g_taisanba_objs_marble_models[variant], g_impact_atk_decal_dl,
-        x, y, z, 0x8000, 0x8000, 0x8000, model->sx, model->sy, model->sz, FILE_MARBLE, 0);
+        x, y, z, 0x8000, 0x8000, 0x8000, model->sx, model->sy, model->sz, WAVE_MARBLE, 0);
     if (marble != NULL) {
         impact_atk_effect_fly_create(marble, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK, model->sx * 3.0f,
                                      x, y, z);
@@ -326,7 +326,7 @@ int taisanba_objs_whirlpool_create(Task *task, float size)
 
     whirlpool = tsk_create_model_last(taisanba_objs_whirlpool_grow, ANIME_MODEL(g_taisanba_dl_FE90),
                                       g_impact_atk_glow_dl, task_model->tx, task_model->ty,
-                                      task_model->tz, 12, 0, 0, 0.0f, 0.6f, 0.0f, FILE_TAISANBA, 0);
+                                      task_model->tz, 12, 0, 0, 0.0f, 0.6f, 0.0f, WAVE_TAISANBA, 0);
     if (whirlpool != NULL) {
         model = (ObjSolid *)whirlpool->obj_head;
         whirlpool->BSwhirlpool_size = size;
@@ -440,7 +440,7 @@ int taisanba_objs_swirl_create(Task *task, float size)
     swirl = tsk_create_model_last(taisanba_objs_swirl_main, ANIME_MODEL(g_taisanba_dl_FE90),
                                   g_impact_atk_glow_dl, parent_model->tx, parent_model->ty,
                                   parent_model->tz, 12, okutani_rand(1000), 0, parent_model->sx,
-                                  parent_model->sy, parent_model->sz, FILE_TAISANBA, 0);
+                                  parent_model->sy, parent_model->sz, WAVE_TAISANBA, 0);
     if (swirl != NULL) {
         model = (ObjSolid *)swirl->obj_head;
         swirl->BSswirl_size = size;
@@ -487,7 +487,7 @@ int taisanba_objs_swirl_ring_create(Task *task, float size)
     swirl = tsk_create_model_last(taisanba_objs_swirl_ring_main, ANIME_MODEL(g_boss3d_uni_dl_BAB0),
                                   g_impact_atk_glow_dl, parent_model->tx, parent_model->ty,
                                   parent_model->tz, 0, 0, 0, 0.0f, parent_model->sy * 2, 0.0f,
-                                  FILE_BOSS3D_UNI, 0);
+                                  WAVE_BOSS3D_UNI, 0);
     if (swirl != NULL) {
         model = (ObjSolid *)swirl->obj_head;
         swirl->BSswirl_size = size;
@@ -544,7 +544,7 @@ Task *taisanba_objs_eye_create(Task *task)
 
     eye = tsk_create_model_last(taisanba_objs_eye_shoot, ANIME_MODEL(g_taisanba_dl_F5A0),
                                 g_impact_atk_decal_dl, x, y, z, head->rx, head->ry, head->rz,
-                                head->sx, head->sy, head->sz, FILE_TAISANBA, 0);
+                                head->sx, head->sy, head->sz, WAVE_TAISANBA, 0);
     if (eye != NULL) {
         header = eye;
         model = (ObjSolid *)header->obj_head;
@@ -637,7 +637,7 @@ void taisanba_objs_eye_end(Task *task, ObjSolid *obj)
 void taisanba_objs_intro_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Boss3dStage *stage = &boss3D_all_work->stage;
 
     work->demo_lock = 1;
@@ -674,7 +674,7 @@ void taisanba_objs_intro_init(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if ((warp_is_same_stage() && g_sys->stage_group == STAGE_GROUP_BOSS3D)
         || g_sys->demo_mode == DEMO_MODE_STAFF_ROLL) {
@@ -695,7 +695,7 @@ void taisanba_objs_intro_main(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_pan(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *boss_model = (ObjSolid *)boss3D_all_work->BOSS_MAIN->obj_head;
 
     camera->at.x += 0.5;
@@ -719,7 +719,7 @@ void taisanba_objs_intro_pan(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_follow(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *model = (ObjSolid *)boss3D_all_work->BOSS_MAIN->obj_head;
 
     camera->at.x = model->tx;
@@ -736,7 +736,7 @@ void taisanba_objs_intro_follow(Task *task, ObjSolid *obj)
 void taisanba_objs_intro_cut(Task *task, ObjSolid *obj)
 {
     Boss3dStage *state = &boss3D_all_work->stage;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     state->y = 0.0f;
     camera->at.x = 0.0f;
@@ -752,7 +752,7 @@ void taisanba_objs_intro_cut(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_dolly(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     camera->eye.x += 0.3;
 
@@ -764,7 +764,7 @@ void taisanba_objs_intro_dolly(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_tilt(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     unsigned char done = 0;
 
     if (boss3D_all_work->demo_phase == 4) {
@@ -790,7 +790,7 @@ void taisanba_objs_intro_tilt(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_turn(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     camera->eye.x -= 0.6;
 
@@ -805,7 +805,7 @@ void taisanba_objs_intro_turn(Task *task, ObjSolid *obj)
 
 void taisanba_objs_intro_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (--task->BStimer < 80 && task->BStimer2 != 0) {
         task->BStimer2--;
@@ -831,7 +831,7 @@ void taisanba_objs_intro_skip(Task *task, ObjSolid *obj)
 {
     Boss3dStage *state = &boss3D_all_work->stage;
     ObjSolid *boss_model;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     state->y = 0.0f;
     camera->eye.z = 0.0f;
@@ -868,7 +868,7 @@ void taisanba_objs_intro_skip(Task *task, ObjSolid *obj)
 void taisanba_objs_defeat_demo_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = work->BOSS_MAIN;
     ObjSolid *boss_model = (ObjSolid *)boss->obj_head;
 
@@ -900,7 +900,7 @@ void taisanba_objs_defeat_demo_start(void)
 
 void taisanba_objs_defeat_cam_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = boss3D_all_work->BOSS_MAIN;
     ObjSolid *boss_model = (ObjSolid *)boss->obj_head;
 
@@ -924,7 +924,7 @@ void taisanba_objs_defeat_cam_init(Task *task, ObjSolid *obj)
 void taisanba_objs_defeat_cam_start(Task *task, ObjSolid *obj)
 {
     int angle = 0xAB;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -949,7 +949,7 @@ void taisanba_objs_defeat_cam_start(Task *task, ObjSolid *obj)
 void taisanba_objs_defeat_cam_turn(Task *header, ObjSolid *nodes)
 {
     Task *task = header;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -981,7 +981,7 @@ void taisanba_objs_defeat_cam_turn(Task *header, ObjSolid *nodes)
 
 void taisanba_objs_defeat_cam_back(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     kashiwagi_defeat_smoke(task);
 
@@ -1074,7 +1074,7 @@ void taisanba_objs_defeat_fist_create(Task *task)
     end = tsk_create_model_last(taisanba_objs_defeat_fist_dive,
                                 (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME,
                                 g_impact_atk_fist_dl, 0.0f, -50.0f, -280.0f, 0, 0x200, 0, 0.27f,
-                                0.27f, 0.2f, FILE_BOSS3D_UNI, 0);
+                                0.27f, 0.2f, WAVE_BOSS3D_UNI, 0);
     if (end != NULL) {
         header = end;
         boss3d_util_task_anim_set(header, &g_taisanba_objs_defeat_fist_anim);
@@ -1141,7 +1141,7 @@ void taisanba_objs_victory_demo_start(void)
 
 void taisanba_objs_victory_cam_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     int settled;
 
     camera->eye.x = 0.0f;

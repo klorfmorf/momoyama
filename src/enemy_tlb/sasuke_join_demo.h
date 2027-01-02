@@ -15,7 +15,7 @@ typedef struct SasukeJoinDemoWork {
     /* 0x10 */ Task *battery_red;
     /* 0x14 */ Task *light;
     /* 0x18 */ Task *cam;
-    /* 0x1C */ AnimeCam *key;
+    /* 0x1C */ AnimeCamera *key;
 } SasukeJoinDemoWork;  // size = 0x20
 
 #define Epart_child    work.E.buf[3].task

@@ -23,7 +23,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ebisumaru_demo/ebisumaru_demo.h"
 #include "gfx/geton_machinery/geton_machinery.h"
 #include "gfx/goemon_demo/goemon_demo.h"
@@ -112,11 +112,11 @@ unsigned int g_title_epl_anims[6] = {
     (unsigned int)g_title_kashiwagi_anim_E64,
 };
 
-unsigned short g_title_epl_files[6] = {
-    FILE_GOEMON_DEMO, FILE_EBISUMARU_DEMO, FILE_SASUKE_DEMO, FILE_YAE_DEMO, FILE_IMPACT_DEMO, FILE_TITLE_KASHIWAGI,
+unsigned short g_title_epl_waves[6] = {
+    WAVE_GOEMON_DEMO, WAVE_EBISUMARU_DEMO, WAVE_SASUKE_DEMO, WAVE_YAE_DEMO, WAVE_IMPACT_DEMO, WAVE_TITLE_KASHIWAGI,
 };
 
-unsigned short g_title_epl_tex_files[6] = { FILE_METAL_TEX, FILE_CAMERA_TEX, FILE_KUNAI_TEX };
+unsigned short g_title_epl_tex_waves[6] = { WAVE_METAL_TEX, WAVE_CAMERA_TEX, WAVE_KUNAI_TEX };
 
 Gfx g_title_logo_opa_dl[] = {
     gsDPPipeSync(),
@@ -339,7 +339,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
     float x;
     float y;
     float z;
-    AnimeCam *key;
+    AnimeCamera *key;
     int width;
     int height;
     float bg_x;
@@ -396,14 +396,14 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
         case 3:
             PRINTF(("SCENE 1\n"));
-            title_demo_load_files(1);
+            title_demo_load_waves(1);
             scTalkStart(SC_KAGEYAMA_776);
 
             L->scene1_loaded = 1;
             L->bg = bg_new(task);
             L->follow_camera = 0;
 
-            bg_set_file(L->bg, FILE_BACKDROP_1);
+            bg_set_wave(L->bg, WAVE_BACKDROP_1);
             bg_set_base(L->bg, 0.0f, 200.0f);
             SdSet(0x20);
             L->fade = title_fade_new(task, 0, 0, 0, 255, 0, 0, TITLE_FRAMES(30));
@@ -416,21 +416,21 @@ void title_demo_main(Task *task, ObjSolid *obj)
             }
 
             for (i = 0; i < 1; i++) {
-                L->buildings1[i] = building_new(task, g_title_town_dl_A1B0, FILE_TITLE_TOWN);
+                L->buildings1[i] = building_new(task, g_title_town_dl_A1B0, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings1[i], i * 290, -50.0f, -250.0f);
                 building_scale(L->buildings1[i], 0.5f);
                 building_set_vel(L->buildings1[i], -0.2f, 0.0f, 0.0f);
             }
 
             for (i = 0; i < 2; i++) {
-                L->buildings2[i] = building_new(task, g_title_town_dl_E310, FILE_TITLE_TOWN);
+                L->buildings2[i] = building_new(task, g_title_town_dl_E310, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings2[i], i * 400, -50.0f, -500.0f);
                 building_scale(L->buildings2[i], 0.5f);
                 building_set_vel(L->buildings2[i], -0.2f, 0.0f, 0.0f);
             }
 
             for (i = 0; i < 1; i++) {
-                L->buildings3[i] = building_new(task, g_title_town_dl_E808, FILE_TITLE_TOWN);
+                L->buildings3[i] = building_new(task, g_title_town_dl_E808, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings3[i], i * 500, -50.0f, 40.0f);
                 building_scale(L->buildings3[i], 0.5f);
                 building_set_vel(L->buildings3[i], -0.2f, 0.0f, 0.0f);
@@ -503,7 +503,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
                 L->bg = bg_new(task);
             }
 
-            bg_set_file(L->bg, FILE_BACKDROP_1);
+            bg_set_wave(L->bg, WAVE_BACKDROP_1);
             bg_set_base(L->bg, 0.0f, 5.0f);
             L->charas[0] = epl_new(task, EPL_GOEMON);
             epl_ani_set(L->charas[0], EPL_ANIM_GOEMON_POSE, 0.0f);
@@ -515,7 +515,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
             epl_set_pos(L->charas[1], 12.8f, -72.0f, 41.3f);
             epl_set_rot(L->charas[1], 0x3F5);
-            L->objects[0] = building_new(task, g_title_house_dl_520, FILE_TITLE_HOUSE);
+            L->objects[0] = building_new(task, g_title_house_dl_520, WAVE_TITLE_HOUSE);
             building_set_pos(L->objects[0], -23.0f, -72.0f, 118.4f);
             dracam_set_pos(L->camera, 60.0f, 4.0f, 4.0f);
             dracam_set_ipos(L->camera, 0.0f, 8.0f, 4.0f);
@@ -569,7 +569,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 12:
-            if (!title_demo_load_files(3)) {
+            if (!title_demo_load_waves(3)) {
                 L->scene3_loaded = 1;
                 L->state++;
             }
@@ -590,12 +590,12 @@ void title_demo_main(Task *task, ObjSolid *obj)
             epl_ani_set(L->charas[3], EPL_ANIM_YAE_HOLD_SPIRE, 0.0f);
             epl_set_pos(L->charas[3], 9.6f, -7.0f, 2.8f);
             epl_set_rot(L->charas[3], 0);
-            L->objects[0] = building_new(task, g_title_house_dl_1D48, FILE_TITLE_HOUSE);
+            L->objects[0] = building_new(task, g_title_house_dl_1D48, WAVE_TITLE_HOUSE);
             building_set_pos(L->objects[0], 0.0f, -180.0f, 0.0f);
             dracam_set_pos(L->camera, 400.0f, -12.0f, -512.0f);
             dracam_set_ipos(L->camera, 24.0f, 0.0f, 0.0f);
             L->bg = bg_new(task);
-            bg_set_file(L->bg, FILE_BACKDROP_3);
+            bg_set_wave(L->bg, WAVE_BACKDROP_3);
             bg_set_base(L->bg, 210.0f, -48.0f);
             L->timer = 0;
             L->state++;
@@ -623,7 +623,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             epl_set_rot(L->charas[2], 0xD4);
 
             for (i = 0; i < 2; i++) {
-                L->objects[i] = building_new(task, g_title_house_dl_E78, FILE_TITLE_HOUSE);
+                L->objects[i] = building_new(task, g_title_house_dl_E78, WAVE_TITLE_HOUSE);
                 building_set_pos(L->objects[i], i * 330 - 50, -81.5f, 0.0f);
                 building_set_vel(L->objects[i], -1.1f, 0.0f, 0.0f);
             }
@@ -634,7 +634,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
             L->bg = bgn_new(task);
             L->hold_y = 1;
-            bg_set_file(L->bg, FILE_TITLE_BACK_TEX);
+            bg_set_wave(L->bg, WAVE_TITLE_BACK_TEX);
             bg_set_base(L->bg, 260.0f, 0.0f);
 
             dracam_set_pos(L->camera, 58.0f, -6.0f, 2.0f);
@@ -799,7 +799,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 27:
-            if (!title_demo_load_files(7)) {
+            if (!title_demo_load_waves(7)) {
                 g_sys->disable_graphics_tasks = 0;
                 L->state++;
             }
@@ -999,7 +999,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 37:
-            if (!title_demo_load_files(8)) {
+            if (!title_demo_load_waves(8)) {
 #ifdef EUROPE
                 PRINTF(("NO6_WAVE: %d\n", L->timer));
                 g_sys->disable_graphics_tasks = 0;
@@ -1018,7 +1018,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
                 L->bg = bg_new(task);
             }
 
-            bg_set_file(L->bg, FILE_BACKDROP_3);
+            bg_set_wave(L->bg, WAVE_BACKDROP_3);
             L->prop = epl_new(task, EPL_IMPACT);
             epl_scale(L->prop, 0.8f);
             epl_ani_set(L->prop, EPL_ANIM_IMPACT_FIGHT, 0.0f);
@@ -1037,7 +1037,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_steps(L->camera, TITLE_FRAMES(5.0f));
             dracam_move_pos_path(L->camera, 2, g_title_demo_cam_path_4, 1.0f, TITLE_FRAMES(120));
 
-            L->building = building_new(task, g_title_field_dl_50B0, FILE_TITLE_FIELD);
+            L->building = building_new(task, g_title_field_dl_50B0, WAVE_TITLE_FIELD);
             building_scale(L->building, 0.1f);
             L->timer = 0;
             L->state++;
@@ -1081,7 +1081,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             break;
 
         case 42:
-            if (L->scene9_loaded == 0 && !title_demo_load_files(9)) {
+            if (L->scene9_loaded == 0 && !title_demo_load_waves(9)) {
                 L->scene9_loaded = 1;
             }
             if (L->timer < TITLE_FRAMES(69.0)) {
@@ -1207,10 +1207,10 @@ void title_demo_main(Task *task, ObjSolid *obj)
             impact_set_frame(L->impact, 4.0f);
             impact_set_pos(L->impact, 0.0f, 20.0f, -90.0f);
 
-            L->objects[0] = building_new(task, g_title_house_dl_520, FILE_TITLE_HOUSE);
+            L->objects[0] = building_new(task, g_title_house_dl_520, WAVE_TITLE_HOUSE);
             building_set_pos(L->objects[0], -2.0f, -66.0f, 118.4f);
             L->bg = bg_new(task);
-            bg_set_file(L->bg, FILE_BACKDROP_1);
+            bg_set_wave(L->bg, WAVE_BACKDROP_1);
             L->timer = 0;
             L->state++;
             break;
@@ -1262,7 +1262,7 @@ Task *title_demo_new(Task *task)
 {
     Task *title = tsk_create_last_from(task, title_demo_main, 0);
     TitleDemoWork *L;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (title == NULL) {
         return NULL;
@@ -1359,8 +1359,8 @@ Task *epl_new(Task *task, int type)
 
     L = TITLE_EPL_WORK(chara);
     model = okutani_add_solid(chara, g_title_epl_anims[type] + ANIME_KIND_JCHAR, g_title_edge_dl,
-                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, g_title_epl_files[type],
-                              g_title_epl_tex_files[type]);
+                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, g_title_epl_waves[type],
+                              g_title_epl_tex_waves[type]);
     L->x = L->y = L->z = 0.0f;
     L->model = yamamoto_alloc_solid_back(chara, 9);
     PRINTF(("epl_new success (%08x)\n", model));
@@ -1674,7 +1674,7 @@ Task *impact_new(Task *task)
     L = TITLE_IMPACT_WORK(impact);
     model = okutani_add_solid(impact, (unsigned int)g_impact_demo_anim_123C + ANIME_KIND_JCHAR,
                               g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                              FILE_IMPACT_DEMO, 0);
+                              WAVE_IMPACT_DEMO, 0);
     L->x = L->y = L->z = 0.0f;
     L->model = yamamoto_alloc_solid_back(impact, 9);
     PRINTF(("impact_new success (%08x)\n", model));
@@ -1757,7 +1757,7 @@ void building_main(Task *task, ObjSolid *obj)
     model->tz = L->z;
 }
 
-Task *building_new(Task *task, Gfx *model_dl, unsigned short file_id)
+Task *building_new(Task *task, Gfx *model_dl, unsigned short wave_no)
 {
     Task *building = tsk_create_last_from(task, building_main, 0);
     TitleBuildingWork *L;
@@ -1769,7 +1769,7 @@ Task *building_new(Task *task, Gfx *model_dl, unsigned short file_id)
 
     L = TITLE_BUILDING_WORK(building);
     model = okutani_add_solid(building, ANIME_MODEL(model_dl), g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0,
-                              0, 0, 0.1f, 0.1f, 0.1f, file_id, 0);
+                              0, 0, 0.1f, 0.1f, 0.1f, wave_no, 0);
     L->x = L->y = L->z = 0.0f;
     model->sx = model->sy = model->sz = 1.0f;
     PRINTF(("building_new success\n"));
@@ -1845,7 +1845,7 @@ Task *building2_new(Task *task)
     L = TITLE_BUILDING_WORK(building);
     model = okutani_add_solid(building, (unsigned int)g_title_town_anim_BB8 + ANIME_KIND_ANIME,
                               g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                              FILE_TITLE_TOWN, 0);
+                              WAVE_TITLE_TOWN, 0);
     L->x = L->y = L->z = 0.0f;
     model->sx = model->sy = model->sz = 0.5f;
     L->vel_x -= 0.2;
@@ -1941,7 +1941,7 @@ Task *logo_new(Task *task)
         okutani_add_solid(logo, ANIME_MODEL(g_logo_dl),
                           (Gfx *)((unsigned int)logo_make_inter_dl((Gfx *)L->dl, 0, 0, 0, L->alpha)
                                   | ANIME_GLIST_COPY),
-                          0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_LOGO, 0);
+                          0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_LOGO, 0);
     model->header.pri = 7;
     L->x = L->y = L->z = L->vel_x = L->vel_y = L->vel_z = 0.0f;
     model->sx = model->sy = model->sz = 0.1f;
@@ -2090,7 +2090,7 @@ Task *title_tube_new(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(tube, ANIME_MODEL(g_geton_machinery_tube_dl), g_title_fog_dl, x, y, z, 0, 0,
-                      0, 0.3f, 0.3f, 0.3f, FILE_GETON_MACHINERY, 0);
+                      0, 0.3f, 0.3f, 0.3f, WAVE_GETON_MACHINERY, 0);
     return tube;
 }
 
@@ -2192,7 +2192,7 @@ Task *title_foot_new(Task *task, float x, float y, float z)
     // clang-format on
     TITLE_FOOT_WORK(foot)->model = okutani_add_solid(
         foot, (unsigned int)g_geton_machinery_foot_anim + ANIME_KIND_ANIME, g_title_scroll_dl, x, y,
-        z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+        z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
     return foot;
 }
 
@@ -2257,12 +2257,12 @@ Task *title_arm_new(Task *task, float x, float y, float z)
     L = TITLE_ARM_WORK(arm);
     L->models[0] = okutani_add_solid(
         arm, (unsigned int)g_geton_machinery_arm_1_anim + ANIME_KIND_ANIME, (Gfx *)dl, x, y, z, 0,
-        0x300, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+        0x300, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
 
     for (i = 1; i < 5; i++) {
         model = okutani_add_solid(
             arm, (unsigned int)g_geton_machinery_arm_2_anim + ANIME_KIND_ANIME, (Gfx *)dl, x,
-            y + (i - 1) * 18.0, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+            y + (i - 1) * 18.0, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
         L->models[i] = model;
         model->time = i * (float)2;
     }
@@ -2356,7 +2356,7 @@ Task *title_body_new(Task *task, float x, float y, float z)
     L = TITLE_BODY_WORK(body);
     model = okutani_add_solid(body, (unsigned int)g_geton_machinery_body_anim + ANIME_KIND_ANIME,
                               g_title_scroll_dl, x, y, z, 0, 0, 0, 0.08f, 0.08f, 0.08f,
-                              FILE_GETON_MACHINERY, 0);
+                              WAVE_GETON_MACHINERY, 0);
     L->model = model;
     L->alpha = 255.0f;
     model = (ObjSolid *)body->obj_head;
@@ -2619,10 +2619,10 @@ Task *title_bust_new(Task *task, float x, float y, float z)
     TITLE_BUST_WORK(bust) = work;
     work->model =
         okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_37C + ANIME_KIND_ANIME,
-                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
+                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, WAVE_IMPACT_BUST, 0);
     work->eyes =
         okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_3C8 + ANIME_KIND_ANIME,
-                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
+                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, WAVE_IMPACT_BUST, 0);
     work->x = x;
     work->y = y;
     work->z = z;
@@ -2672,7 +2672,7 @@ Task *bg_new(Task *task)
     L->image->u = 0.0f;
     L->scroll_y = 0.0f;
     L->image->v = 0.0f;
-    L->image->file_id = FILE_BACKDROP_1;
+    L->image->wave_no = WAVE_BACKDROP_1;
     L->image->header.pri = 1;
     L->image->tex_width = 640;
     L->image->tex_height = 240;
@@ -2711,11 +2711,11 @@ void bg_set_base(Task *task, float x, float y)
     L->base_y = y;
 }
 
-void bg_set_file(Task *task, int file_id)
+void bg_set_wave(Task *task, int wave_no)
 {
     TitleBgWork *L = TITLE_BG_WORK(task);
 
-    L->image->file_id = file_id;
+    L->image->wave_no = wave_no;
 }
 
 void bg_get_size(Task *task, int *width, int *height)
@@ -2755,7 +2755,7 @@ Task *bgn_new(Task *task)
     L->image->u = 0.0f;
     L->scroll_y = 0.0f;
     L->image->v = 0.0f;
-    L->image->file_id = FILE_TITLE_BACK_TEX;
+    L->image->wave_no = WAVE_TITLE_BACK_TEX;
     L->image->header.pri = 1;
     L->image->tex_width = 320;
     L->image->tex_height = 240;
@@ -2883,21 +2883,21 @@ void title_fade_auto_delete(Task *task)
     L->destroy = 1;
 }
 
-int title_demo_load_files(int scene)
+int title_demo_load_waves(int scene)
 {
-    static unsigned short demo_files_1[] = {
-        FILE_SC_KAGEYAMA_TLB, FILE_BACKDROP_3, FILE_GOEMON_DEMO,    FILE_METAL_TEX,
-        FILE_EBISUMARU_DEMO,  FILE_CAMERA_TEX, FILE_TITLE_BACK_TEX, FILE_TITLE_TOWN,
-        FILE_TITLE_HOUSE,     FILE_BACKDROP_1, FILE_LOGO,           0
+    static unsigned short demo_waves_1[] = {
+        WAVE_SC_KAGEYAMA_TLB, WAVE_BACKDROP_3, WAVE_GOEMON_DEMO,    WAVE_METAL_TEX,
+        WAVE_EBISUMARU_DEMO,  WAVE_CAMERA_TEX, WAVE_TITLE_BACK_TEX, WAVE_TITLE_TOWN,
+        WAVE_TITLE_HOUSE,     WAVE_BACKDROP_1, WAVE_LOGO,           0
     };
-    static unsigned short demo_files_2[] = {
-        FILE_IMPACT_DEMO, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KUNAI_TEX, 0, 0, 0, 0
+    static unsigned short demo_waves_2[] = {
+        WAVE_IMPACT_DEMO, WAVE_YAE_DEMO, WAVE_SASUKE_DEMO, WAVE_KUNAI_TEX, 0, 0, 0, 0
     };
-    static unsigned short demo_files_7[] = { FILE_IMPACT_BUST, FILE_GETON_MACHINERY, 0, 0 };
-    static unsigned short demo_files_8[] = { FILE_BACKDROP_3,      FILE_TITLE_FIELD,
-                                             FILE_TITLE_KASHIWAGI, FILE_IMPACT_DEMO,
-                                             FILE_BACKDROP_1,      0 };
-    static unsigned short demo_files_9[] = { FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_TITLE_HOUSE, 0 };
+    static unsigned short demo_waves_7[] = { WAVE_IMPACT_BUST, WAVE_GETON_MACHINERY, 0, 0 };
+    static unsigned short demo_waves_8[] = { WAVE_BACKDROP_3,      WAVE_TITLE_FIELD,
+                                             WAVE_TITLE_KASHIWAGI, WAVE_IMPACT_DEMO,
+                                             WAVE_BACKDROP_1,      0 };
+    static unsigned short demo_waves_9[] = { WAVE_YAE_DEMO, WAVE_SASUKE_DEMO, WAVE_TITLE_HOUSE, 0 };
     static unsigned short *demo_loading = NULL;
     static int demo_load_step = 1;
     int done = 1;
@@ -2917,31 +2917,31 @@ int title_demo_load_files(int scene)
 
     switch (scene) {
         case 1:
-            wave_uty_load_list(demo_files_1);
+            wave_uty_load_list(demo_waves_1);
             break;
 
         case 2:
         case 3:
-            wave_uty_clear_file(FILE_BACKDROP_1);
+            wave_uty_clear(WAVE_BACKDROP_1);
             demo_load_step = 1;
-            done = wave_uty_load_step_by(demo_loading = demo_files_2, demo_load_step);
+            done = wave_uty_load_step_by(demo_loading = demo_waves_2, demo_load_step);
             break;
 
         case 7:
-            wave_uty_clear_file(FILE_IMPACT_DEMO);
+            wave_uty_clear(WAVE_IMPACT_DEMO);
             demo_load_step = 1;
-            done = wave_uty_load_step_by(demo_loading = demo_files_7, demo_load_step);
+            done = wave_uty_load_step_by(demo_loading = demo_waves_7, demo_load_step);
             break;
 
         case 8:
-            wave_uty_clear_file(FILE_TITLE_BACK_TEX);
+            wave_uty_clear(WAVE_TITLE_BACK_TEX);
             demo_load_step = 2;
-            done = wave_uty_load_step_by(demo_loading = demo_files_8, demo_load_step);
+            done = wave_uty_load_step_by(demo_loading = demo_waves_8, demo_load_step);
             break;
 
         case 9:
             demo_load_step = 1;
-            done = wave_uty_load_step_by(demo_loading = demo_files_9, demo_load_step);
+            done = wave_uty_load_step_by(demo_loading = demo_waves_9, demo_load_step);
             break;
 
         case 10:
@@ -2957,9 +2957,9 @@ int title_demo_load_files(int scene)
 }
 
 // Defined here to match the order of .data
-unsigned short g_title_files[] = {
-    FILE_TITLE_TOWN,      FILE_BACKDROP_1, FILE_LOGO, FILE_START_OPTION,
-    FILE_GETON_MACHINERY, FILE_GLOGO,      0
+unsigned short g_title_waves[] = {
+    WAVE_TITLE_TOWN,      WAVE_BACKDROP_1, WAVE_LOGO, WAVE_START_OPTION,
+    WAVE_GETON_MACHINERY, WAVE_GLOGO,      0
 };
 
 Vtx g_title_cursor_vtx[] = {
@@ -3012,21 +3012,21 @@ void title_scene_main(Task *task, ObjSolid *obj)
             }
 
             for (i = 0; i < 2; i++) {
-                L->buildings1[i] = building_new(task, g_title_town_dl_A1B0, FILE_TITLE_TOWN);
+                L->buildings1[i] = building_new(task, g_title_town_dl_A1B0, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings1[i], i * 290, -50.0f, -250.0f);
                 building_scale(L->buildings1[i], 0.5f);
                 building_set_vel(L->buildings1[i], -0.2f, 0.0f, 0.0f);
             }
 
             for (i = 0; i < 3; i++) {
-                L->buildings2[i] = building_new(task, g_title_town_dl_E310, FILE_TITLE_TOWN);
+                L->buildings2[i] = building_new(task, g_title_town_dl_E310, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings2[i], i * 400 - 50, -50.0f, -500.0f);
                 building_scale(L->buildings2[i], 0.5f);
                 building_set_vel(L->buildings2[i], -0.2f, 0.0f, 0.0f);
             }
 
             for (i = 0; i < 2; i++) {
-                L->buildings3[i] = building_new(task, g_title_town_dl_E808, FILE_TITLE_TOWN);
+                L->buildings3[i] = building_new(task, g_title_town_dl_E808, WAVE_TITLE_TOWN);
                 building_set_pos(L->buildings3[i], i * 500, -50.0f, 40.0f);
                 building_scale(L->buildings3[i], 0.5f);
                 building_set_vel(L->buildings3[i], -0.2f, 0.0f, 0.0f);
@@ -3090,7 +3090,7 @@ Task *title_new(Task *task)
 {
     Task *scene = tsk_create_last_from(task, title_scene_main, 0);
     TitleSceneWork *L;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     PRINTF(("title_new start\n"));
 
@@ -3098,7 +3098,7 @@ Task *title_new(Task *task)
         return NULL;
     }
 
-    wave_uty_load_list(g_title_files);
+    wave_uty_load_list(g_title_waves);
     g_sys->retraces_per_game_step = 1;
     anime_set_default_ambient(255, 255, 255);
     L = TITLE_SCENE_WORK(scene);
@@ -3175,7 +3175,7 @@ Task *title_copyright_new(Task *task)
     image->flags = GBG_CLIP | GBG_RAW_DATA | GBG_CUTOUT;
     image->u = 0.0f;
     image->v = 0.0f;
-    image->tex_data = (unsigned char *)GetAddress((int)g_start_option_tex_1, FILE_START_OPTION);
+    image->tex_data = (unsigned char *)GetAddress((int)g_start_option_tex_1, WAVE_START_OPTION);
     image->pal_data = 0;
     image->tex_width = 221;
 
@@ -3334,7 +3334,7 @@ Task *start_select_new(Task *task)
 
     L = TITLE_START_SELECT_WORK(start_select);
     model = okutani_add_solid(start_select, ANIME_MODEL(g_start_option_dl_40), g_title_edge_dl,
-                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_START_OPTION, 0);
+                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_START_OPTION, 0);
     model->header.pri = 9;
     model->sx = model->sy = model->sz = 1.6f;
     L->rot_y = 0x200;
@@ -3385,6 +3385,6 @@ Task *title_sun_new(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(sun, ANIME_MODEL(g_geton_machinery_rising_sun_dl), g_gfx_data_lit_opa_dl, x,
-                      y, z, 0x100, 0, 0, 1.0f, 1.0f, 1.0f, FILE_GETON_MACHINERY, 0);
+                      y, z, 0x100, 0, 0, 1.0f, 1.0f, 1.0f, WAVE_GETON_MACHINERY, 0);
     return sun;
 }

@@ -21,7 +21,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ebisumaru/ebisumaru.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/goemon/goemon.h"
@@ -80,11 +80,11 @@ unsigned int g_atk_effect_glist_flags[] = {
     ANIME_GLIST_LOOKAT | ANIME_GLIST_COPY | ANIME_GLIST_RELOAD,
 };
 
-ObjSetup g_atk_effect_cam_flash_model = { ANIME_MODEL(g_ebisumaru_camera_flash_dl), 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EBISUMARU, 0, 7 };
+ObjSetup g_atk_effect_cam_flash_model = { ANIME_MODEL(g_ebisumaru_camera_flash_dl), 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_EBISUMARU, 0, 7 };
 
-ObjSetup g_atk_effect_unused_model = { (unsigned int) g_effect_uni_unused_anim + ANIME_KIND_ANIME, g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 5 };
+ObjSetup g_atk_effect_unused_model = { (unsigned int) g_effect_uni_unused_anim + ANIME_KIND_ANIME, g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT, 5 };
 
-ObjSetup g_atk_effect_backpack_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.02f, 0.02f, 0.02f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 10 };
+ObjSetup g_atk_effect_backpack_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.02f, 0.02f, 0.02f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT, 10 };
 
 Gfx g_atk_effect_xlu_prim_dl[] = {
     gsDPPipeSync(),
@@ -247,8 +247,8 @@ void atk_effect_kunai_slash_set_part(ObjSolid *obj, Task *task)
     tsk_set_solid(obj, ANIME_MODEL(g_sasuke_kunai_slash_dl),
                   (Gfx *)((unsigned int)(Gfx *)obj->work | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f,
                   0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0,
-                  FILE_SASUKE, g_sys->common_file_id);
-    obj->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
+                  WAVE_SASUKE, g_sys->common_wave_no);
+    obj->SegWave[1].data = g_pl_change_model_wave_addrs[task->Pjoypad];
     obj->header.pri = 7;
 }
 
@@ -410,7 +410,7 @@ void atk_effect_cam_flash_set_model(Task *attack, Task *player)
 
     atk_effect_setup_obj_list(model, &g_atk_effect_cam_flash_model, 2,
                               (Gfx *)&attack->PAwindup_cam_list);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
 }
 
 // clang-format off
@@ -525,8 +525,8 @@ void atk_effect_bomb_set_model(Task *attack, Task *player)
     tsk_set_solid(model, (unsigned int)g_sasuke_hanabi_bakudan + ANIME_KIND_ANIME,
                   (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
                   0.0f, 0.0f, 0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0,
-                  FILE_SASUKE, g_sys->common_file_id);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                  WAVE_SASUKE, g_sys->common_wave_no);
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 7;
     atk_effect_shadow_set_model((ObjSolid *)model->header.next->next, 3);
 }
@@ -624,7 +624,8 @@ void atk_effect_bomb_step(Task *task, float x, float y, float z)
             break;
 
         case 2:
-            sd_location_play_solid_yaw_range(0x104, (AnimeCam *)g_cam_obj->AModel, model, 500.0f);
+            sd_location_play_solid_yaw_range(0x104, (AnimeCamera *)g_cam_obj->AModel, model,
+                                             500.0f);
             atk_effect_bomb_burst(task);
             third->hidden = 1;
             base->atk_radius = 100;
@@ -688,12 +689,12 @@ void atk_effect_bomb_burst(Task *task)
     model = head;
 
     for (i = 0; i < 2; i++) {
-        model->SegWave[1].file_id = FILE_SASUKE;
-        model->SegWave[0].file_id = 0;
-        model->SegWave[2].file_id = g_sys_real.common_file_id;
+        model->SegWave[1].wave_no = WAVE_SASUKE;
+        model->SegWave[0].wave_no = 0;
+        model->SegWave[2].wave_no = g_sys_real.common_wave_no;
 
         wave_uty_set_solid_segments(model);
-        model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+        model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
         model->AModel = ANIME_MODEL(g_sasuke_hanabi_bakudan_blast_dl);
         model->init_glist = (Gfx *)((unsigned int)&task->PAbomb_list | ANIME_GLIST_COPY);
         model->sx = model->sy = model->sz = 0.025f;
@@ -767,7 +768,7 @@ void atk_effect_charge_sparkle_set_model(Task *attack, Task *player, int index)
                   (Gfx *)((unsigned int)&attack->PAcharge_sparkle_list | ANIME_GLIST_RELOAD
                           | ANIME_GLIST_COPY),
                   0.0f, 0.0f, 0.0f, pl_model->tx, pl_model->ty, pl_model->tz, pl_model->rx,
-                  pl_model->ry, pl_model->rz, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+                  pl_model->ry, pl_model->rz, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     model->header.pri = 7;
 }
 
@@ -950,7 +951,7 @@ void atk_effect_flame_koban_burst(Task *attack, Task *player)
     tsk_set_solid(model, ANIME_MODEL(g_effect_uni_explosion_dl),
                   (Gfx *)((unsigned int)&attack->PAfire_list | ANIME_GLIST_COPY), 0.2f, 0.2f, 0.2f,
                   model->tx, model->ty, model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD,
-                  ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+                  ANGLE_BILLBOARD, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     atk_main_frames_start(model, 10, g_atk_effect_flame_koban_burst_anim);
     model->header.pri = 7;
     *alpha = 0xFF;
@@ -994,8 +995,8 @@ void atk_effect_fire_glow_set_model(Task *attack, Task *player, ObjSolid *glow)
 {
     tsk_set_solid(glow, ANIME_MODEL(g_goemon_fire_ring_dl),
                   (Gfx *)((unsigned int)&attack->PAfire_list | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f,
-                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
-    glow->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_GOEMON, WAVE_ITEM_EFFECT);
+    glow->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     glow->header.pri = 7;
     glow->sx = glow->sz = glow->sy = 0.125f;
 }
@@ -1061,10 +1062,10 @@ void atk_effect_fire_ring_main(Task *task, ObjSolid *obj)
     model->header.pri = 10;
     tsk_set_solid(model, ANIME_MODEL(g_goemon_fire_effect_dl),
                   (Gfx *)((unsigned int)(Gfx *)model->work | ANIME_GLIST_COPY), 0.25f, 0.25f, 0.25f,
-                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
     atk_main_frames_start(model, 9, g_atk_effect_ring_anim);
-    model->SegWave[1].file_id = FILE_GOEMON;
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].wave_no = WAVE_GOEMON;
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     atk_effect_copy_pos(parent_model, model);
     atk_effect_copy_rot(parent_model, model);
     alpha[i] = 0xF0;
@@ -1185,14 +1186,14 @@ void atk_effect_sword_shield_set_model(Task *attack, Task *player, int index, in
         model, ids[index],
         (Gfx *)((unsigned int)&attack->PAshield_list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
         pl_model->sx, pl_model->sy, pl_model->sz, pl_model->tx, pl_model->ty, pl_model->tz,
-        pl_model->rx, pl_model->ry, pl_model->rz, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
+        pl_model->rx, pl_model->ry, pl_model->rz, 0, WAVE_EFFECT_UNI, WAVE_ITEM_EFFECT);
 
     if (index == 1) {
         atk_main_frames_start(model, 9, g_atk_effect_sword_shield_anim);
     }
 
-    model->SegWave[1].file_id = FILE_YAE;
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].wave_no = WAVE_YAE;
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     color = model->Oshield_color;
     atk_effect_copy_bytes_7(color, tints[!tint][index]);
     pl_act_build_tint_dl(
@@ -1433,7 +1434,7 @@ void atk_effect_shadow_set_model(ObjSolid *obj, int draw_list)
 {
     tsk_set_solid(obj, ANIME_MODEL(g_effect_uni_shadow_dl),
                   (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
-                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, g_sys->common_file_id);
+                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_EFFECT_UNI, g_sys->common_wave_no);
     obj->header.pri = draw_list;
 }
 
@@ -1632,7 +1633,7 @@ void atk_effect_setup_obj(ObjSolid *obj, ObjSetup *setup, int mode)
 {
     tsk_set_solid(obj, setup->id, setup->list, setup->scale_x, setup->scale_y, setup->scale_z,
                   setup->x, setup->y, setup->z, setup->rot_x, setup->rot_y, setup->rot_z,
-                  setup->file0, setup->file1, setup->file2 ? setup->file2 : g_sys->common_file_id);
+                  setup->wave0, setup->wave1, setup->wave2 ? setup->wave2 : g_sys->common_wave_no);
     obj->header.pri = setup->draw_list;
 }
 

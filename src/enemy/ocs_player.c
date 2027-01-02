@@ -37,7 +37,7 @@ Task *ocs_player_set(Task *task, int recording, unsigned char *done)
     }
 
     walk =
-        tsk_create_model_file_from(g_scenario_task, ocs_player_main, 0, g_gfx_data_lit_tex_edge_dl,
+        tsk_create_model_wave_from(g_scenario_task, ocs_player_main, 0, g_gfx_data_lit_tex_edge_dl,
                                    0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
     if (walk == NULL) {
         PRINTF(("ocs_player_set failed\n"));
@@ -79,7 +79,7 @@ Task *ocs_player_set_abs(Task *task, int recording, unsigned char *done)
         return NULL;
     }
 
-    walk = tsk_create_model_file_from(g_scenario_task, ocs_player_go_to_start, 0,
+    walk = tsk_create_model_wave_from(g_scenario_task, ocs_player_go_to_start, 0,
                                       g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f,
                                       0.1f, 0.1f, 0, 0, 0);
     if (walk == NULL) {
@@ -288,15 +288,15 @@ void ocs_player_tex_anim_start(Task *task, int anim, float speed, int loop, unsi
 
     *anim_out = anim + 1;
 
-    if ((task->Eflags_04 & (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1))
-        == (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1)) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_2) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_1) {
-        model->SegWave[node].data = model->SegWave[1].data + image - FILE_SEGMENT_INDEX_ADDR(1);
+    if ((task->Eflags_04 & (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1))
+        == (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1)) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_2) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_1) {
+        model->SegWave[node].data = model->SegWave[1].data + image - WAVE_SEGMENT_INDEX_ADDR(1);
     } else {
-        model->SegWave[node].data = model->SegWave[0].data + image - FILE_SEGMENT_INDEX_ADDR(0);
+        model->SegWave[node].data = model->SegWave[0].data + image - WAVE_SEGMENT_INDEX_ADDR(0);
     }
 }
 
@@ -337,15 +337,15 @@ void ocs_player_tex_anim_step(Task *task, unsigned char *anim, unsigned char *fr
     image = (unsigned int)g_ene_common_kinds[kind - 1]->tex_anims[index][*frame].image;
     model = (ObjSolid *)task->obj_head;
 
-    if ((task->Eflags_04 & (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1))
-        == (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1)) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_2) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_1) {
-        model->SegWave[node].data = model->SegWave[1].data + image - FILE_SEGMENT_INDEX_ADDR(1);
+    if ((task->Eflags_04 & (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1))
+        == (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1)) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_2) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_1) {
+        model->SegWave[node].data = model->SegWave[1].data + image - WAVE_SEGMENT_INDEX_ADDR(1);
     } else {
-        model->SegWave[node].data = model->SegWave[0].data + image - FILE_SEGMENT_INDEX_ADDR(0);
+        model->SegWave[node].data = model->SegWave[0].data + image - WAVE_SEGMENT_INDEX_ADDR(0);
     }
 }
 
@@ -385,15 +385,15 @@ void ocs_player_tex_set_frame(Task *task, int anim, unsigned char frame, int nod
     ObjSolid *model = (ObjSolid *)task->obj_head;
     unsigned int image = (unsigned int)g_ene_common_kinds[kind - 1]->tex_anims[anim][frame].image;
 
-    if ((task->Eflags_04 & (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1))
-        == (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1)) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_2) {
-        model->SegWave[node].data = model->SegWave[2].data + image - FILE_SEGMENT_INDEX_ADDR(2);
-    } else if (task->Eflags_04 & ENE_FLAG_TEX_FILE_1) {
-        model->SegWave[node].data = model->SegWave[1].data + image - FILE_SEGMENT_INDEX_ADDR(1);
+    if ((task->Eflags_04 & (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1))
+        == (ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_TEX_WAVE_1)) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_2) {
+        model->SegWave[node].data = model->SegWave[2].data + image - WAVE_SEGMENT_INDEX_ADDR(2);
+    } else if (task->Eflags_04 & ENE_FLAG_TEX_WAVE_1) {
+        model->SegWave[node].data = model->SegWave[1].data + image - WAVE_SEGMENT_INDEX_ADDR(1);
     } else {
-        model->SegWave[node].data = model->SegWave[0].data + image - FILE_SEGMENT_INDEX_ADDR(0);
+        model->SegWave[node].data = model->SegWave[0].data + image - WAVE_SEGMENT_INDEX_ADDR(0);
     }
 }
 

@@ -16,7 +16,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -90,18 +90,18 @@ Gfx g_pl_init_render_xlu_dl[] = {
 
 // clang-format on
 
-void pl_init_rebind_files(void)
+void pl_init_rebind_waves(void)
 {
     Task *task = g_pl_1;
     ObjSolid *solid;
 
     if (task != NULL) {
-        task->file.data = wave_uty_get_addr(task->file.file_id);
+        task->wave.data = wave_uty_get_addr(task->wave.wave_no);
         solid = task->obj_head;
 
-        solid->SegWave[2].file_id = g_sys->common_file_id;
-        solid->SegWave[1].file_id = g_pl_change_model_file_ids[task->Pcharacter];
-        solid->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
+        solid->SegWave[2].wave_no = g_sys->common_wave_no;
+        solid->SegWave[1].wave_no = g_pl_change_model_wave_nos[task->Pcharacter];
+        solid->SegWave[1].data = g_pl_change_model_wave_addrs[task->Pjoypad];
         pl_change_load_chr_model(task, task->Pcharacter);
         pl_change_load_model_resources(task, 0, g_pl_state_res_load_entry);
     } else {
@@ -109,9 +109,9 @@ void pl_init_rebind_files(void)
     }
 }
 
-void pl_init_load_file_list(void)
+void pl_init_load_wave_list(void)
 {
-    unsigned short list[] = { FILE_EFFECT_UNI, 0 };
+    unsigned short list[] = { WAVE_EFFECT_UNI, 0 };
 
     wave_uty_load_list(list);
 }
@@ -129,7 +129,7 @@ void pl_init_clear_globals(void)
     g_pl_shadow_obj = NULL;
     g_cam_task = NULL;
     g_cam_obj = 0;
-    pl_change_clear_file_bufs();
+    pl_change_clear_wave_bufs();
 }
 
 void pl_init_reset_to_entry(void)
@@ -137,7 +137,7 @@ void pl_init_reset_to_entry(void)
     Task *task = g_pl_1;
 
     if (task != NULL) {
-        pl_change_clear_file_bufs();
+        pl_change_clear_wave_bufs();
         PRINTF(("PL_DEBUG1\n"));
         pl_interact_clear_pad(task);
 

@@ -12,7 +12,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/kirakira/kirakira.h"
 
 // clang-format off
@@ -43,8 +43,8 @@ int g_okutani_rand_state[4];
 
 ObjSolid *okutani_add_solid(Task *task, unsigned int id, Gfx *gfx, float x, float y, float z,
                             unsigned short rot_x, unsigned short rot_y, unsigned short rot_z,
-                            float scale_x, float scale_y, float scale_z, unsigned short file0,
-                            unsigned short file1)
+                            float scale_x, float scale_y, float scale_z, unsigned short wave0,
+                            unsigned short wave1)
 {
     ObjSolid *obj = (ObjSolid *)obj_alloc_back(task, OBJ_KIND_SOLID, 1);
 
@@ -67,12 +67,12 @@ ObjSolid *okutani_add_solid(Task *task, unsigned int id, Gfx *gfx, float x, floa
         obj->ani_fg = 0;
         obj->ani_tm = 0;
         obj->time = obj->cull_size[0] = obj->cull_size[1] = obj->blend = 0.0f;
-        obj->SegWave[0].file_id = file0;
-        obj->SegWave[1].file_id = file1;
-        obj->SegWave[2].file_id = g_sys->common_file_id;
-        obj->SegWave[3].file_id = 0;
-        obj->SegWave[4].file_id = 0;
-        obj->SegWave[5].file_id = 0;
+        obj->SegWave[0].wave_no = wave0;
+        obj->SegWave[1].wave_no = wave1;
+        obj->SegWave[2].wave_no = g_sys->common_wave_no;
+        obj->SegWave[3].wave_no = 0;
+        obj->SegWave[4].wave_no = 0;
+        obj->SegWave[5].wave_no = 0;
 
         wave_uty_set_solid_segments(obj);
         return obj;
@@ -181,12 +181,12 @@ Gfx *okutani_set_prim_env_color(Task *task, Gfx *dl, int prim_r, int prim_g, int
 }
 
 void okutani_set_anim(ObjSolid *obj, unsigned int id, unsigned char frame_count,
-                      unsigned short file_id)
+                      unsigned short wave_no)
 {
     obj->AModel = id;
     obj->time = 0.0f;
     obj->Oseg_frames = frame_count;
-    obj->SegWave[0].file_id = file_id;
+    obj->SegWave[0].wave_no = wave_no;
     wave_uty_set_solid_segments(obj);
 }
 
@@ -196,7 +196,7 @@ void okutani_init_tex_anim(ObjSolid *obj, unsigned int *images, int i)
 
     obj->Oseg_timer[i] = 0;
     obj->Oseg_index[i] = 0;
-    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
 }
 
 int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned char count,
@@ -216,7 +216,7 @@ int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned c
         image = images[frame];
         obj->Oseg_timer[i] = 0;
         obj->SegWave[g_okutani_tex_segments[i]].data =
-            obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+            obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
     }
 
     return wrapped;
@@ -229,7 +229,7 @@ void okutani_set_tex_anim_frame(ObjSolid *obj, unsigned int *images, int i, unsi
     obj->Oseg_timer[i] = 0;
     obj->Oseg_index[i] = frame;
     image = images[obj->Oseg_index[i]];
-    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - WAVE_SEGMENT_ADDR;
 }
 
 unsigned short okutani_angle_to(float x1, float y1, float x2, float y2)
@@ -519,7 +519,7 @@ int okutani_create_kiran(Task *parent, float x, float y, float z, float growth, 
 
     task = tsk_create_model_last_from(
         parent, okutani_kiran_main, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME,
-        g_okutani_kiran_dl, x, y, z, 0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
+        g_okutani_kiran_dl, x, y, z, 0, 0, 0, scale, scale, scale, WAVE_KIRAKIRA, 0);
     if (task != NULL) {
         head = task->obj_head;
         task->BSbuf00_fl = growth;
@@ -527,7 +527,7 @@ int okutani_create_kiran(Task *parent, float x, float y, float z, float growth, 
 
         second = okutani_add_solid(task, ANIME_MODEL(g_kirakira_dl_170), g_okutani_kiran_dl, x, y,
                                    z, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, scale,
-                                   scale, scale, FILE_KIRAKIRA, 0);
+                                   scale, scale, WAVE_KIRAKIRA, 0);
         if (second != NULL) {
             second->header.pri = priority_2;
         }

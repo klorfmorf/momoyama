@@ -27,7 +27,7 @@ void ene_spawn_near_pl(Task *task);
 void ene_spawn_around_cell(Task *task, int cell_x, int cell_y, int cell_z);
 
 extern TaskFunc g_ene_spawn_funcs[];
-extern unsigned short g_ene_spawn_files[];
+extern unsigned short g_ene_spawn_waves[];
 extern unsigned char g_ene_spawn_categories[];
 
 #endif  // ENEMY_ENE_SPAWN_H

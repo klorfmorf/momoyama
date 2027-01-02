@@ -20,7 +20,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/hanataba_otukitai/hanataba_otukitai.h"
 #include "gfx/otukitai/otukitai.h"
 #include "gfx/otukitai_jump/otukitai_jump.h"
@@ -355,8 +355,8 @@ void d_kte_b_shoot(Task *task, ObjSolid *obj)
     bomb =
         (*ene_move_bullet_create)(task, d_kte_b_bomb, ENE_CATEGORY_BULLET, 0.0f, 12.0f, 10.0f, 0);
     if (bomb != NULL) {
-        bomb->file.file_id = FILE_POWER_OTUKITAI_TLB;
-        bomb->file.data = (*wave_uty_get_addr)(FILE_POWER_OTUKITAI_TLB);
+        bomb->wave.wave_no = WAVE_POWER_OTUKITAI_TLB;
+        bomb->wave.data = (*wave_uty_get_addr)(WAVE_POWER_OTUKITAI_TLB);
     }
 
     (*tsk_chg)(d_kte_b_shoot_end);
@@ -462,16 +462,16 @@ void d_kte_b_bomb_explode(Task *task, ObjSolid *obj)
         fire = (*ene_move_bullet_create)(base, d_kte_b_fire_init, ENE_CATEGORY_EFFECT, 0.0f, 0.0f,
                                          0.0f, 0);
         if (fire != NULL) {
-            fire->file.file_id = FILE_POWER_OTUKITAI_TLB;
-            fire->file.data = (*wave_uty_get_addr)(FILE_POWER_OTUKITAI_TLB);
+            fire->wave.wave_no = WAVE_POWER_OTUKITAI_TLB;
+            fire->wave.data = (*wave_uty_get_addr)(WAVE_POWER_OTUKITAI_TLB);
             fire->Efire_kind = 0;
         }
 
         fire = (*ene_move_bullet_create)(base, d_kte_b_fire_init, ENE_CATEGORY_EFFECT, 0.0f, 0.0f,
                                          0.0f, 0);
         if (fire != NULL) {
-            fire->file.file_id = FILE_POWER_OTUKITAI_TLB;
-            fire->file.data = (*wave_uty_get_addr)(FILE_POWER_OTUKITAI_TLB);
+            fire->wave.wave_no = WAVE_POWER_OTUKITAI_TLB;
+            fire->wave.data = (*wave_uty_get_addr)(WAVE_POWER_OTUKITAI_TLB);
             fire->Efire_kind = 1;
         }
     }
@@ -599,8 +599,8 @@ void d_kte_b_ocs_shoot(Task *task, ObjSolid *obj)
     bomb =
         (*ene_move_bullet_create)(task, d_kte_b_bomb, ENE_CATEGORY_BULLET, 0.0f, 12.0f, 10.0f, 0);
     if (bomb != NULL) {
-        bomb->file.file_id = FILE_POWER_OTUKITAI_TLB;
-        bomb->file.data = (*wave_uty_get_addr)(FILE_POWER_OTUKITAI_TLB);
+        bomb->wave.wave_no = WAVE_POWER_OTUKITAI_TLB;
+        bomb->wave.data = (*wave_uty_get_addr)(WAVE_POWER_OTUKITAI_TLB);
     }
 
     (*tsk_chg)(d_kte_b_ocs_shoot_end);
@@ -715,8 +715,8 @@ void d_kte_c_dash(Task *task, ObjSolid *obj)
         shadow =
             (*ene_move_bullet_create)(task, d_kte_c_shadow, ENE_CATEGORY_MAIN, 0.0f, 0.0f, 0.0f, 0);
         if (shadow != NULL) {
-            shadow->file.file_id = FILE_POWER_OTUKITAI_TLB;
-            shadow->file.data = (*wave_uty_get_addr)(FILE_POWER_OTUKITAI_TLB);
+            shadow->wave.wave_no = WAVE_POWER_OTUKITAI_TLB;
+            shadow->wave.data = (*wave_uty_get_addr)(WAVE_POWER_OTUKITAI_TLB);
         }
     }
 

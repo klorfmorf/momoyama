@@ -71,7 +71,7 @@ void Bomber_game(Task *task, ObjSolid *obj)
 
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     wave_uty_init();
-    wave_uty_load_list(g_bomber_util_files[room]);
+    wave_uty_load_list(g_bomber_util_waves[room]);
 
     if (room == BOMBER_ROOM_DEMO) {
         g_sys->disable_graphics_tasks = 0;

@@ -5,7 +5,7 @@
 #include "sys/main.h"
 #include "memory_map.h"
 #include "sys/anime.h"
-#include "sys/file_queue.h"
+#include "sys/wave_queue.h"
 #include "sys/game_step.h"
 #include "sys/gfx_data.h"
 #include "sys/gfx_stack.h"
@@ -14,7 +14,7 @@
 #include "sys/obj_sort.h"
 #include "sys/pak.h"
 #include "sys/profiler.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/scenario.h"
 #include "sys/sched.h"
 #include "sys/sd_main.h"
@@ -22,7 +22,7 @@
 #include "sys/sys.h"
 #include "sys/vpak.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 #ifdef EUROPE
 extern s32 osViClock;
@@ -119,7 +119,7 @@ void main_event_thread(void *arg)
 #endif
 
 #ifndef JAPAN_0
-    rom_file_unmap_all();
+    rom_wave_unmap_all();
 
 #endif
 
@@ -130,8 +130,8 @@ void main_event_thread(void *arg)
     osCreateMesgQueue(&g_main_sched_queue, g_main_sched_msgs, 8);
     osCreateMesgQueue(&g_main_step_queue, g_main_step_msgs, 1);
 
-    rom_file_load(FILE_FRAME_BUFS, g_frame_bufs);
-    rom_file_load(FILE_WAVE_UTY_BUF, g_wave_uty_buf);
+    rom_wave_load(WAVE_FRAME_BUFS, g_frame_bufs);
+    rom_wave_load(WAVE_WAVE_UTY_BUF, g_wave_uty_buf);
 #ifndef EUROPE
     PRINTF(("DEBUG code[%p]-[%p]\n", g_frame_bufs, g_wave_uty_buf));
 #endif
@@ -318,7 +318,7 @@ void main_game_thread(void *arg)
         main_end_frame();
         g_main_building_frame = 0;
         g_rom_busy = 1;
-        file_queue_run();
+        wave_queue_run();
         g_rom_busy = 0;
         g_sys->game_loops_count++;
         g_main_stepping = 0;

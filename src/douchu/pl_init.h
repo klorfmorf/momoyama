@@ -17,8 +17,8 @@ typedef enum Character { CHR_GOE = 0, CHR_EBI = 1, CHR_SAS = 2, CHR_YAE = 3 } Ch
 #define g_atk_holder      g_pl_init_atk_holders[0]
 #define g_atk_holder_2    g_pl_init_atk_holders[1]
 
-void pl_init_rebind_files(void);
-void pl_init_load_file_list(void);
+void pl_init_rebind_waves(void);
+void pl_init_load_wave_list(void);
 void pl_init_clear_globals(void);
 void pl_init_reset_to_entry(void);
 void pl_init_respawn(Task *task);

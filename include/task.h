@@ -82,7 +82,7 @@ struct Task {
     /* 0x20 */ unsigned short level;
     /* 0x22 */ unsigned short status;
     /* 0x24 */ short timer;
-    /* 0x28 */ LoadedFile file;
+    /* 0x28 */ Wave wave;
     /* 0x30 */ unsigned char hit_flags;
     /* 0x31 */ unsigned char pad_31;
     /* 0x32 */ unsigned char pad_32;

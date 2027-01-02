@@ -23,44 +23,44 @@
 #include "sys/tsk.h"
 #include "sys/vpak.h"
 #include "sys/warp.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/momo/momo.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-Boss3dModelAnim g_momo_anim_stand = { (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_stand = { (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME, 20, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_hurt = { (unsigned int)g_momo_anim_1C10 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt = { (unsigned int)g_momo_anim_1C10 + ANIME_KIND_ANIME, 20, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_hurt2 = { (unsigned int)g_momo_anim_29F0 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt2 = { (unsigned int)g_momo_anim_29F0 + ANIME_KIND_ANIME, 20, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_hurt_hard = { (unsigned int)g_momo_anim_3778 + ANIME_KIND_ANIME, 19, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt_hard = { (unsigned int)g_momo_anim_3778 + ANIME_KIND_ANIME, 19, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_swing = { (unsigned int)g_momo_anim_7060 + ANIME_KIND_ANIME, 15, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_swing = { (unsigned int)g_momo_anim_7060 + ANIME_KIND_ANIME, 15, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_fly = { (unsigned int)g_momo_anim_403C + ANIME_KIND_ANIME, 9, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_fly = { (unsigned int)g_momo_anim_403C + ANIME_KIND_ANIME, 9, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_spin = { (unsigned int)g_momo_anim_47DC + ANIME_KIND_ANIME, 8, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_spin = { (unsigned int)g_momo_anim_47DC + ANIME_KIND_ANIME, 8, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_tail = { (unsigned int)g_momo_anim_57DC + ANIME_KIND_ANIME, 31, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_tail = { (unsigned int)g_momo_anim_57DC + ANIME_KIND_ANIME, 31, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_dodge = { (unsigned int)g_momo_anim_6444 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_dodge = { (unsigned int)g_momo_anim_6444 + ANIME_KIND_ANIME, 20, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_tossed = { (unsigned int)g_momo_anim_7A9C + ANIME_KIND_ANIME, 12, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_tossed = { (unsigned int)g_momo_anim_7A9C + ANIME_KIND_ANIME, 12, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_spin_fly = { (unsigned int)g_momo_anim_8558 + ANIME_KIND_ANIME, 13, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_spin_fly = { (unsigned int)g_momo_anim_8558 + ANIME_KIND_ANIME, 13, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_barge = { (unsigned int)g_momo_anim_8EF8 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_barge = { (unsigned int)g_momo_anim_8EF8 + ANIME_KIND_ANIME, 11, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_barge_back = { (unsigned int)g_momo_anim_9AF0 + ANIME_KIND_ANIME, 21, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_barge_back = { (unsigned int)g_momo_anim_9AF0 + ANIME_KIND_ANIME, 21, WAVE_MOMO };
 
-Boss3dModelAnim g_momo_anim_pull = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_pull = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, WAVE_MOMO };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A6E4 + ANIME_KIND_ANIME, 21, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A6E4 + ANIME_KIND_ANIME, 21, WAVE_MOMO };
 #else
-Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, WAVE_MOMO };
 #endif
 
 // <<<<< bss >>>>>
@@ -86,7 +86,7 @@ void momo_init(Task *task, ObjSolid *obj)
     tsk_reset(task);
     model = okutani_add_solid(task, (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME,
                               g_impact_atk_fog_dl, 0.0f, -200.0f, -500.0f, 0, 0, 0, 0.4f, 0.4f,
-                              0.4f, FILE_MOMO, 0);
+                              0.4f, WAVE_MOMO, 0);
     model->cull = 0;
     boss3D_all_work->boss_model = model;
 

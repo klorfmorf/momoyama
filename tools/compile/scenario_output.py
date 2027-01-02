@@ -18,7 +18,7 @@ from typing import NamedTuple
 from tools.shared.binary import align_up
 from tools.shared.scenario.script import (
     DEFAULT_STRUCT,
-    FILE_IDS,
+    WAVE_NOS,
     PAK_HEADER,
     STRUCTS,
     TEXT_END,
@@ -84,7 +84,7 @@ def scenario_c(path: Path, units: list[Unit], externs: Iterable[str]) -> list[st
         "",
         *(f"extern {struct.ctype} {struct.variable};" for struct in structs),
         f"extern unsigned char {PAK_HEADER[1]}[];",
-        f"extern unsigned int {FILE_IDS}[];",
+        f"extern unsigned int {WAVE_NOS}[];",
         *sorted({*externs, *(f"extern int {block.name}[];" for block in messages)}),
         "",
         *(f"static int {block.name}[{block.size}];" for block in labels),

@@ -14,7 +14,7 @@ typedef struct DemoWact6Work {
     /* 0x1C */ Task *alarm;
     /* 0x20 */ Task *camera;
     /* 0x24 */ unsigned char unk_24[4];
-    /* 0x28 */ AnimeCam *key;
+    /* 0x28 */ AnimeCamera *key;
     /* 0x2C */ unsigned char unk_2c[0xC];
 } DemoWact6Work;  // size = 0x38
 

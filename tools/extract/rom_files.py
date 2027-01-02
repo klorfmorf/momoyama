@@ -2,7 +2,7 @@
 Read the ROM files. config/<version>/rom_files.txt lists the name and kind of each file, in ROM
 order:
 
-    tree wave refs:tree_tex             refs: files loaded together with this file
+    tree model refs:tree_tex            refs: files loaded together with this file
     kai scenario source:m.kai           source: base name of the extracted file, if different
 """
 

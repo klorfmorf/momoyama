@@ -18,7 +18,7 @@
 #include "sys/tsk.h"
 #include "sys/vpak.h"
 #include "sys/vram.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/boss3d_uni/boss3d_uni.h"
 #include "gfx/bspark/bspark.h"
 #include "gfx/burst/burst.h"
@@ -652,7 +652,7 @@ int impact_atk_punch_create(int kind, float scale, float grow, float shrink, flo
 
     id = (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME;
     shot = tsk_create_model_last(impact_atk_punch_init, id, g_impact_atk_fist_dl, x, 0.0f, 0.0f, 0,
-                                 0x200, 0, scale, scale, scale * 0.8, FILE_BOSS3D_UNI, 0);
+                                 0x200, 0, scale, scale, scale * 0.8, WAVE_BOSS3D_UNI, 0);
     if (shot != NULL) {
         shot->hit_flags = HIT_FLAG_ATK;
         shot->hit_ref = (unsigned int)&g_boss3d_uni_hit_1D5C;
@@ -660,7 +660,7 @@ int impact_atk_punch_create(int kind, float scale, float grow, float shrink, flo
         shot->contact = &shot->BSarm_hit_x;
 
         model = (ObjSolid *)shot->obj_head;
-        okutani_set_anim(model, id, 2, FILE_BOSS3D_UNI);
+        okutani_set_anim(model, id, 2, WAVE_BOSS3D_UNI);
         model->cull = 0;
         shot->BSpunch_grow = grow;
         shot->BSpunch_shrink = shrink;
@@ -921,18 +921,18 @@ int impact_atk_pipe_create(int kind, int port, float scale, float grow)
 
     id = (unsigned int)g_boss3d_uni_anim_40C + ANIME_KIND_ANIME;
     hook = tsk_create_model_last(impact_atk_pipe_init, id, g_impact_atk_fist_dl, x, 0.0f, 0.0f, 0,
-                                 0, 0, scale * 2, scale * 2, scale * 0.8 * 2, FILE_BOSS3D_UNI, 0);
+                                 0, 0, scale * 2, scale * 2, scale * 0.8 * 2, WAVE_BOSS3D_UNI, 0);
     if (hook != NULL) {
         head = tsk_create_model_last_from(
             hook, impact_atk_pipe_head_hide, (unsigned int)g_boss3d_uni_anim_488 + ANIME_KIND_ANIME,
-            g_impact_atk_fist_dl, x, 0.0f, 0.0f, 0, 0, 0, 0.0f, 0.0f, 0.0f, FILE_BOSS3D_UNI, 0);
+            g_impact_atk_fist_dl, x, 0.0f, 0.0f, 0, 0, 0, 0.0f, 0.0f, 0.0f, WAVE_BOSS3D_UNI, 0);
         if (head == NULL) {
             tsk_kill_with_children(hook);
             return 0;
         }
 
         model = (ObjSolid *)hook->obj_head;
-        okutani_set_anim(model, id, 4, FILE_BOSS3D_UNI);
+        okutani_set_anim(model, id, 4, WAVE_BOSS3D_UNI);
         model->cull = 0;
 
         hook->BSpipe_state = 0;
@@ -978,7 +978,7 @@ void impact_atk_pipe_out(Task *task, ObjSolid *obj)
     if (obj->time > 3.0f) {
         impact_atk_arm_aim(task);
         okutani_set_anim(obj, (unsigned int)g_boss3d_uni_anim_248 + ANIME_KIND_ANIME, 0,
-                         FILE_BOSS3D_UNI);
+                         WAVE_BOSS3D_UNI);
         obj->sx /= 2;
         obj->sy /= 2;
         obj->sz /= 2;
@@ -1060,7 +1060,7 @@ void impact_atk_pipe_main(Task *task, ObjSolid *obj)
             boss->BStimer = 10;
 
             okutani_set_anim(model, (unsigned int)g_boss3d_uni_anim_40C + ANIME_KIND_ANIME, 4,
-                             FILE_BOSS3D_UNI);
+                             WAVE_BOSS3D_UNI);
             model->time = 3.0f;
             model->sx *= 2;
             model->sy *= 2;
@@ -1391,7 +1391,7 @@ float impact_atk_pipe_head_links(Task *head, Task *hook)
                               x + link_x + hook_model->tx, y + link_y + hook_model->ty,
                               z + link_z + hook_model->tz, head_model->rx, head_model->ry,
                               head_model->rz, hook_model->sx, hook_model->sy, hook_model->sz,
-                              FILE_BOSS3D_UNI, 0);
+                              WAVE_BOSS3D_UNI, 0);
         }
 
         return dist;
@@ -1420,11 +1420,11 @@ int impact_atk_pipe_swing_create(int kind, int port, float scale, float grow)
     id = (unsigned int)g_boss3d_uni_anim_40C + ANIME_KIND_ANIME;
     chain =
         tsk_create_model_last(impact_atk_pipe_swing_out, id, g_impact_atk_fist_dl, x, 0.0f, 0.0f, 0,
-                              0, 0, scale * 2, scale * 2, scale * 0.8 * 2, FILE_BOSS3D_UNI, 0);
+                              0, 0, scale * 2, scale * 2, scale * 0.8 * 2, WAVE_BOSS3D_UNI, 0);
     if (chain != NULL) {
         model = (ObjSolid *)chain->obj_head;
         model->cull = 0;
-        okutani_set_anim(model, id, 4, FILE_BOSS3D_UNI);
+        okutani_set_anim(model, id, 4, WAVE_BOSS3D_UNI);
 
         chain->hit_flags = 0;
         chain->hit_ref = (unsigned int)&g_boss3d_uni_hit_1E1C;
@@ -1651,7 +1651,7 @@ int impact_atk_koban_create(int side, float size)
 
     coin = tsk_create_model_last(impact_atk_koban_fly, ANIME_MODEL(g_boss3d_uni_dl_9AC0),
                                  g_impact_atk_decal_dl, x, -10.0f, z - 18.0f, 0x8000, 0x8000,
-                                 0x8000, size, size, size, FILE_BOSS3D_UNI, 0);
+                                 0x8000, size, size, size, WAVE_BOSS3D_UNI, 0);
     if (coin != NULL) {
         model = (ObjSolid *)coin->obj_head;
         coin->BSkoban_x = x;
@@ -1840,7 +1840,7 @@ int impact_atk_missile_create(int radius, int kind)
 
     beam = tsk_create_model_last(impact_atk_missile_init, ANIME_MODEL(g_boss3d_uni_dl_9BA0),
                                  g_impact_atk_missile_dl, x, -4.5f, z - 15.0f, 0x8000, 0x8000,
-                                 0x8000, 0.2f, 0.2f, 0.2f, FILE_BOSS3D_UNI, 0);
+                                 0x8000, 0.2f, 0.2f, 0.2f, WAVE_BOSS3D_UNI, 0);
     if (beam != NULL) {
         beam->BSmissile_trail = NULL;
         beam->BSmissile_trail_len = 0;
@@ -1999,7 +1999,7 @@ ObjSolid *impact_atk_missile_add_trail(Task *task)
     ObjSolid *head = (ObjSolid *)task->obj_head;
     ObjSolid *model = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_AA80),
                                         g_impact_atk_missile_trail_dl, head->tx, head->ty, head->tz,
-                                        0x100, 0, 0, 3.0f, 3.0f, 0.0f, FILE_BOSS3D_UNI, 0);
+                                        0x100, 0, 0, 3.0f, 3.0f, 0.0f, WAVE_BOSS3D_UNI, 0);
 
     if (model != NULL) {
         model->header.pri = 6;
@@ -2221,7 +2221,7 @@ ImpactAtkNgaHouView g_impact_atk_nga_hou_views[8] = {
 };
 
 Boss3dModelAnim g_impact_atk_hit_mark_anim = {
-    (unsigned int)g_boss3d_uni_anim_1C50 + ANIME_KIND_ANIME, 20, FILE_BOSS3D_UNI,
+    (unsigned int)g_boss3d_uni_anim_1C50 + ANIME_KIND_ANIME, 20, WAVE_BOSS3D_UNI,
 };
 
 Vec3f g_impact_atk_effect_directions[37] = {
@@ -2272,9 +2272,9 @@ ImpactAtkSwellKind g_impact_atk_swell_kinds[5] = {
     { 0.1f, 10.0f, 0.1f, 2.0f, 255, 0, 0, 32, 32, 32 },
 };
 
-Boss3dModelAnim g_impact_atk_burst_anim = { (unsigned int)g_burst_anim_224 + ANIME_KIND_ANIME, 11, FILE_BURST };
+Boss3dModelAnim g_impact_atk_burst_anim = { (unsigned int)g_burst_anim_224 + ANIME_KIND_ANIME, 11, WAVE_BURST };
 
-Boss3dModelAnim g_impact_atk_spray_anim = { (unsigned int)g_spray_anim_58 + ANIME_KIND_ANIME, 15, FILE_SPRAY };
+Boss3dModelAnim g_impact_atk_spray_anim = { (unsigned int)g_spray_anim_58 + ANIME_KIND_ANIME, 15, WAVE_SPRAY };
 
 Gfx g_impact_atk_clear_dl[] = {
     gsDPPipeSync(),
@@ -2890,7 +2890,7 @@ int impact_atk_rush_fist_create(Task *task, int index, int kind, float scale, in
     okutani_rotate_xyz(yaw, pitch - 0x100, 0, &x, &y, &z);
     shot = tsk_create_model_last(
         impact_atk_rush_fist_init, (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME,
-        g_impact_atk_fist_dl, x, y, z, 0, 0x200, 0, scale, scale, scale * 0.8, FILE_BOSS3D_UNI, 0);
+        g_impact_atk_fist_dl, x, y, z, 0, 0x200, 0, scale, scale, scale * 0.8, WAVE_BOSS3D_UNI, 0);
     if (shot == NULL) {
         return 0;
     }
@@ -3009,7 +3009,7 @@ int impact_atk_afterimage_create(Task *task)
                                        (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME,
                                        g_impact_atk_xlu_dl, head->tx, head->ty, head->tz, head->rx,
                                        head->ry, head->rz, head->sx, head->sy, head->sz,
-                                       FILE_BOSS3D_UNI, 0);
+                                       WAVE_BOSS3D_UNI, 0);
     if (trail == NULL) {
         return 0;
     }
@@ -3104,7 +3104,7 @@ Task *impact_atk_guard_create(int kind, int port, float scale)
     id = (unsigned int)g_boss3d_uni_anim_154 + ANIME_KIND_ANIME;
     list = g_impact_atk_guard_dl;
     guard = tsk_create_model_last(impact_atk_guard_raise, id, list, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                                  scale, scale, scale, FILE_BOSS3D_UNI, 0);
+                                  scale, scale, scale, WAVE_BOSS3D_UNI, 0);
     if (guard != NULL) {
         guard->BSguard_port = port;
         guard->BSguard_released = 0;
@@ -3370,7 +3370,7 @@ int impact_atk_kick_create(float size, int side)
     okutani_rotate_xyz(0, angle, 0, &x, &y, &z);
 
     grow = tsk_create_model_last(impact_atk_kick_main, list, g_impact_atk_decal_dl, x, y, z, 0, yaw,
-                                 0, scale, scale, scale, FILE_BOSS3D_UNI, 0);
+                                 0, scale, scale, scale, WAVE_BOSS3D_UNI, 0);
     if (grow == NULL) {
         PRINTF(("HYAKU ZAN SLD OVER\n"));
     } else {
@@ -3471,7 +3471,7 @@ int impact_atk_nga_hou_create(float size, int player, int hold_time)
     blast = tsk_create_model_last_from(boss3D_all_work->effect_task, impact_atk_nga_hou_launch,
                                        ANIME_MODEL(g_boss3d_uni_dl_AD60), g_impact_atk_glow_dl, x,
                                        size * -21.0, z, 0, head->ry, 0, 0.0f, 0.0f, 0.0f,
-                                       FILE_BOSS3D_UNI, 0);
+                                       WAVE_BOSS3D_UNI, 0);
     if (blast != NULL) {
         blast->BSnga_hou_yaw = head->ry;
         blast->BSnga_hou_roll = 0;
@@ -4188,7 +4188,7 @@ int impact_atk_echo_create(Task *task)
 
     echo = tsk_create_model(impact_atk_echo_main, id, g_impact_atk_glow_dl, model->tx, model->ty,
                             model->tz, model->rx, model->ry, model->rz, model->sx, model->sy,
-                            model->sz, FILE_BOSS3D_UNI, 0);
+                            model->sz, WAVE_BOSS3D_UNI, 0);
     if (echo != NULL) {
         echo->BSvx = task->BSvx / 5;
         echo->BSvy = task->BSvy / 5;
@@ -4199,7 +4199,7 @@ int impact_atk_echo_create(Task *task)
 
         copy = okutani_add_solid(echo, id, g_impact_atk_double_dl, model->tx, model->ty, model->tz,
                                  model->rx, model->ry, model->rz, model->sx / 2, model->sy / 2,
-                                 model->sz / 2, FILE_BOSS3D_UNI, 0);
+                                 model->sz / 2, WAVE_BOSS3D_UNI, 0);
         if (copy != NULL) {
             copy->header.pri = 6;
             return 1;
@@ -4242,7 +4242,7 @@ int impact_atk_hit_mark_create(Task *task, float x, float y, float z, float scal
     if ((puff = tsk_create_model_from(task, impact_atk_hit_mark_main,
                                       (unsigned int)g_boss3d_uni_anim_1C50 + ANIME_KIND_ANIME, NULL,
                                       x, y, z, 0x8000, 0x8000, 0x8000, scale, scale, scale,
-                                      FILE_BOSS3D_UNI, 0))
+                                      WAVE_BOSS3D_UNI, 0))
         != NULL) {
         model = (ObjSolid *)puff->obj_head;
         puff->BShit_mark_alpha = 255;
@@ -4415,7 +4415,7 @@ Task *impact_atk_aura_create(Task *task, float offset_y)
 
     aura = tsk_create_model_last_from(task, impact_atk_aura_grow, id, NULL, head->tx,
                                       head->ty + offset_y, head->tz, 0, 0, 0, 0.0f, 0.0f, 0.0f,
-                                      FILE_BOSS3D_UNI, 0);
+                                      WAVE_BOSS3D_UNI, 0);
     if (aura != NULL) {
         model = (ObjSolid *)aura->obj_head;
         model->header.pri = 6;
@@ -4424,7 +4424,7 @@ Task *impact_atk_aura_create(Task *task, float offset_y)
         aura->BSaura_y = offset_y;
 
         if (okutani_add_solid(aura, id, g_impact_atk_double_dl, model->tx, model->ty, model->tz,
-                              model->rx, model->ry, model->rz, 0.0f, 0.0f, 0.0f, FILE_BOSS3D_UNI, 0)
+                              model->rx, model->ry, model->rz, 0.0f, 0.0f, 0.0f, WAVE_BOSS3D_UNI, 0)
             == NULL) {
             tsk_kill_with_children(aura);
             return NULL;
@@ -4588,7 +4588,7 @@ Task *impact_atk_swell_create(unsigned char kind, float x, float y, float z)
 
     swell =
         tsk_create_model_last_from(boss3D_all_work->effect_task, impact_atk_swell_main, id, NULL, x,
-                                   y, z, 0, 0, 0, 0.0f, 0.0f, 0.0f, FILE_BOSS3D_UNI, 0);
+                                   y, z, 0, 0, 0, 0.0f, 0.0f, 0.0f, WAVE_BOSS3D_UNI, 0);
     if (swell != NULL) {
         model = (ObjSolid *)swell->obj_head;
         model->header.pri = 6;
@@ -4596,7 +4596,7 @@ Task *impact_atk_swell_create(unsigned char kind, float x, float y, float z)
         swell->BSswell_alpha = 255.0f;
 
         if (okutani_add_solid(swell, id, g_impact_atk_double_dl, x, y, z, 0, 0, 0, 0.0f, 0.0f, 0.0f,
-                              FILE_BOSS3D_UNI, 0)
+                              WAVE_BOSS3D_UNI, 0)
             == NULL) {
             tsk_kill_with_children(swell);
             return NULL;
@@ -4701,7 +4701,7 @@ int impact_atk_wake_create(Task *task)
     Task *wake = (Task *)tsk_create_model_last(
         impact_atk_wake_main, ANIME_MODEL(g_boss3d_uni_dl_BAB0), g_impact_atk_glow_dl, head->tx,
         head->ty, head->tz, head->rx, head->ry, head->rz, 0.0f, head->sx / 3.0f, 0.0f,
-        FILE_BOSS3D_UNI, 0);
+        WAVE_BOSS3D_UNI, 0);
     ObjSolid *model;
 
     if (wake != NULL) {
@@ -4741,7 +4741,7 @@ int impact_atk_ring_create(Task *task, float x, float y, float z)
 {
     Task *ring = (Task *)tsk_create_model_last(
         impact_atk_ring_main, ANIME_MODEL(g_boss3d_uni_dl_B770), g_impact_atk_glow_dl, x, y, z, 0,
-        0, 0, 0.0f, 1.0f, 0.0f, FILE_BOSS3D_UNI, 0);
+        0, 0, 0.0f, 1.0f, 0.0f, WAVE_BOSS3D_UNI, 0);
     ObjSolid *model;
 
     if (ring != NULL) {
@@ -4783,7 +4783,7 @@ Task *impact_atk_bubble_create(Task *task, float scale, float x, float y, float 
 {
     Task *bubble = (Task *)tsk_create_model_last_from(
         task, impact_atk_bubble_main, ANIME_MODEL(g_taisanba_dl_FBD0), g_impact_atk_fog_dl, x, y, z,
-        0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_TAISANBA, 0);
+        0x8000, 0x8000, 0x8000, scale, scale, scale, WAVE_TAISANBA, 0);
 
     if (bubble != NULL) {
         bubble->BSvx = vel_x;
@@ -4803,7 +4803,7 @@ Task *impact_atk_bubble_2_create(Task *task, float scale, float x, float y, floa
 {
     Task *bubble = (Task *)tsk_create_model_last_from(
         task, impact_atk_bubble_main, ANIME_MODEL(g_taisanba_dl_FCB0), g_impact_atk_fog_dl, x, y, z,
-        0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_TAISANBA, 0);
+        0x8000, 0x8000, 0x8000, scale, scale, scale, WAVE_TAISANBA, 0);
 
     if (bubble != NULL) {
         bubble->BSvx = vel_x;
@@ -4880,7 +4880,7 @@ Task *impact_atk_debris_create(Task *task, float scale, float x, float y, float 
 {
     Task *smoke = (Task *)tsk_create_model_last_from(
         task, impact_atk_debris_main, ANIME_MODEL(g_rock_dl_100), g_impact_atk_debris_dl, x, y, z,
-        0, 0, 0, scale, scale, scale, FILE_ROCK, 0);
+        0, 0, 0, scale, scale, scale, WAVE_ROCK, 0);
 
     if (smoke != NULL) {
         smoke->BSvx = 0.0f;
@@ -4933,7 +4933,7 @@ Task *impact_atk_explosion_create(Task *task, float scale, float x, float y, flo
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_bspark_dl_40), NULL, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_BSPARK, 0);
+        0x8000, scale, scale, scale, WAVE_BSPARK, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -4957,7 +4957,7 @@ Task *impact_atk_explosion_front_create(Task *task, float scale, float x, float 
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_bspark_dl_40), NULL, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_BSPARK, 0);
+        0x8000, scale, scale, scale, WAVE_BSPARK, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -4984,7 +4984,7 @@ Task *impact_atk_explosion_set(Task *task, float scale, float x, float y, float 
     obj_alloc_free_all(task);
 
     if (okutani_add_solid(task, ANIME_MODEL(g_bspark_dl_40), NULL, x, y, z, 0x8000, 0x8000, 0x8000,
-                          scale, scale, scale, FILE_BSPARK, 0)
+                          scale, scale, scale, WAVE_BSPARK, 0)
         != NULL) {
         task->hit_flags = 0;
         effect->BSvx = vel_x;
@@ -5012,7 +5012,7 @@ Task *impact_atk_explosion_fall_create(Task *task, float scale, float x, float y
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_fall_main, ANIME_MODEL(g_bspark_dl_40), NULL, x, y, z, 0x8000,
-        0x8000, 0x8000, scale, scale, scale, FILE_BSPARK, 0);
+        0x8000, 0x8000, scale, scale, scale, WAVE_BSPARK, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5036,7 +5036,7 @@ Task *impact_atk_explosion_2_fall_create(Task *task, float scale, float x, float
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_fall_main, ANIME_MODEL(g_bspark_dl_40), NULL, x, y, z, 0x8000,
-        0x8000, 0x8000, scale, scale, scale, FILE_BSPARK, 0);
+        0x8000, 0x8000, scale, scale, scale, WAVE_BSPARK, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5061,7 +5061,7 @@ Task *impact_atk_smoke_create(Task *task, float scale, float x, float y, float z
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_ksmoke_dl_40), NULL, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_KSMOKE, 0);
+        0x8000, scale, scale, scale, WAVE_KSMOKE, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5086,7 +5086,7 @@ Task *impact_atk_smoke_front_create(Task *task, float scale, float x, float y, f
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_ksmoke_dl_40), NULL, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_KSMOKE, 0);
+        0x8000, scale, scale, scale, WAVE_KSMOKE, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5111,7 +5111,7 @@ Task *impact_atk_smoke_speed_create(Task *task, float scale, unsigned char speed
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_ksmoke_dl_40), NULL, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_KSMOKE, 0);
+        0x8000, scale, scale, scale, WAVE_KSMOKE, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5139,7 +5139,7 @@ Task *impact_atk_smoke_set(Task *task, float scale, float x, float y, float z, f
     obj_alloc_free_all(task);
 
     if (okutani_add_solid(task, ANIME_MODEL(g_ksmoke_dl_40), NULL, x, y, z, 0x8000, 0x8000, 0x8000,
-                          scale, scale, scale, FILE_KSMOKE, 0)
+                          scale, scale, scale, WAVE_KSMOKE, 0)
         != NULL) {
         task->hit_flags = 0;
         effect->BSvx = vel_x;
@@ -5167,7 +5167,7 @@ Task *impact_atk_flash_create(Task *task, float scale, float x, float y, float z
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_boss3d_uni_dl_C2A0), NULL, x, y, z, 0x8000,
-        0x8000, 0x8000, scale, scale, scale, FILE_BOSS3D_UNI, 0);
+        0x8000, 0x8000, scale, scale, scale, WAVE_BOSS3D_UNI, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5191,7 +5191,7 @@ Task *impact_atk_flash_fall_create(Task *task, float scale, float x, float y, fl
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_fall_main, ANIME_MODEL(g_boss3d_uni_dl_C2A0), NULL, x, y, z, 0x8000,
-        0x8000, 0x8000, scale, scale, scale, FILE_BOSS3D_UNI, 0);
+        0x8000, 0x8000, scale, scale, scale, WAVE_BOSS3D_UNI, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5215,7 +5215,7 @@ Task *impact_atk_flash_front_create(Task *task, float scale, float x, float y, f
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_effect_main, ANIME_MODEL(g_boss3d_uni_dl_C2A0), NULL, x, y, z, 0x8000,
-        0x8000, 0x8000, scale, scale, scale, FILE_BOSS3D_UNI, 0);
+        0x8000, 0x8000, scale, scale, scale, WAVE_BOSS3D_UNI, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5239,7 +5239,7 @@ Task *impact_atk_burst_create(Task *task, float scale, float x, float y, float z
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_anim_effect_main, 0, g_impact_atk_decal_dl, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_BOSS3D_UNI, 0);
+        0x8000, scale, scale, scale, WAVE_BOSS3D_UNI, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5258,7 +5258,7 @@ Task *impact_atk_burst_set(Task *task, float scale, float x, float y, float z)
     obj_alloc_free_all(task);
 
     if (okutani_add_solid(task, 0, g_impact_atk_decal_dl, x, y, z, 0x8000, 0x8000, 0x8000, scale,
-                          scale, scale, FILE_BOSS3D_UNI, 0)
+                          scale, scale, WAVE_BOSS3D_UNI, 0)
         != NULL) {
         task->hit_flags = 0;
         task->BSeffect_priority = 5;
@@ -5278,7 +5278,7 @@ Task *impact_atk_spray_create(Task *task, float scale, unsigned char speed, floa
 {
     Task *effect = (Task *)tsk_create_model_last_from(task, impact_atk_fade_effect_main, 0, NULL, x,
                                                       y, z, 0x8000, 0x8000, 0x8000, scale, scale,
-                                                      scale, FILE_SPRAY, 0);
+                                                      scale, WAVE_SPRAY, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5304,7 +5304,7 @@ Task *impact_atk_spray_2_create(Task *task, float scale, unsigned char speed, fl
 {
     Task *effect = (Task *)tsk_create_model_last_from(
         task, impact_atk_anim_effect_main, 0, g_impact_atk_spray2_dl, x, y, z, 0x8000, 0x8000,
-        0x8000, scale, scale, scale, FILE_SPRAY, 0);
+        0x8000, scale, scale, scale, WAVE_SPRAY, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;

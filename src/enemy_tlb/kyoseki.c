@@ -17,7 +17,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 typedef enum KyosekiDemoStep {
     CAMERA_PAN_STEP = 0,
@@ -62,8 +62,8 @@ void kyoseki_init(Task *task, ObjSolid *obj)
     L->kyoseki_2 =
         (*ene_util_2_effect_create)(task, kyoseki_2_init, obj->tx, obj->ty, obj->tz, obj->ry);
     if (L->kyoseki_2 != NULL) {
-        L->kyoseki_2->file.file_id = FILE_KYOSEKI_TLB;
-        L->kyoseki_2->file.data = (*wave_uty_get_addr)(FILE_KYOSEKI_TLB);
+        L->kyoseki_2->wave.wave_no = WAVE_KYOSEKI_TLB;
+        L->kyoseki_2->wave.data = (*wave_uty_get_addr)(WAVE_KYOSEKI_TLB);
     }
 
     kyoseki_2_model = (ObjSolid *)L->kyoseki_2->obj_head;
@@ -132,7 +132,7 @@ void kyoseki_demo_wait(Task *task, ObjSolid *obj)
     }
 
     PRINTF(("DESTROY!! START\n"));
-    L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     cam = (*dracam_create)(task, 0);
     L->cam = cam;
     (*dracam_set_cam)(cam, L->key);
@@ -337,7 +337,7 @@ void kyoseki_demo(Task *self, ObjSolid *model)
 void kyoseki_demo_end(Task *task, ObjSolid *obj)
 {
     KyosekiWork *L = KYOSEKI_WORK(task);
-    AnimeCam *key = (*dracam_get_cam)(L->cam);
+    AnimeCamera *key = (*dracam_get_cam)(L->cam);
     int i;
 
     (*flag_set)(SAVE_FLAG_MEGALITH_DEMO_DONE);

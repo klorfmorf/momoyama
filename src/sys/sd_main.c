@@ -90,12 +90,12 @@ void          *g_sd_main_fx_ref;
 // clang-format off
 // <<<<< data >>>>>
 unsigned int g_sd_main_bank_rom_starts[SD_BANK_COUNT] = {
-#define SOUND_BANK(name) FILE_ROM_START(sound_##name##_ctl),
+#define SOUND_BANK(name) WAVE_ROM_START(sound_##name##_ctl),
 #include "files/sound_banks.h"
 };
 
 unsigned int g_sd_main_bank_rom_ends[SD_BANK_COUNT] = {
-#define SOUND_BANK(name) FILE_ROM_END(sound_##name##_ctl),
+#define SOUND_BANK(name) WAVE_ROM_END(sound_##name##_ctl),
 #include "files/sound_banks.h"
 };
 
@@ -118,43 +118,43 @@ s32 g_sd_main_fx_params[10] = {
 };
 
 unsigned int g_sd_main_bgm_rom_starts[95] = {
-#define BGM(name) FILE_ROM_START(name),
+#define BGM(name) WAVE_ROM_START(name),
 #include "bgm_files.h"
 };
 
 unsigned int g_sd_main_bgm_rom_ends[95] = {
-    FILE_ROM_END(bgm_10), FILE_ROM_END(bgm_11), FILE_ROM_END(bgm_12),
-    FILE_ROM_END(bgm_13), FILE_ROM_END(bgm_14), FILE_ROM_END(bgm_15),
-    FILE_ROM_END(bgm_16), FILE_ROM_END(bgm_17), FILE_ROM_END(bgm_18),
-    FILE_ROM_END(bgm_19), FILE_ROM_END(bgm_1a), FILE_ROM_END(bgm_1b),
-    FILE_ROM_END(bgm_1c), FILE_ROM_END(bgm_1d), FILE_ROM_END(bgm_1e),
-    FILE_ROM_END(bgm_1f), FILE_ROM_END(bgm_20), FILE_ROM_END(bgm_21),
-    FILE_ROM_END(bgm_22), FILE_ROM_END(bgm_23), FILE_ROM_END(bgm_24),
-    FILE_ROM_END(bgm_25), FILE_ROM_END(bgm_26), FILE_ROM_END(bgm_27),
-    FILE_ROM_END(bgm_28), FILE_ROM_END(bgm_29), FILE_ROM_END(bgm_2a),
-    FILE_ROM_END(bgm_2b), FILE_ROM_END(bgm_2c), FILE_ROM_END(bgm_2d),
-    FILE_ROM_END(bgm_2e), FILE_ROM_END(bgm_2f), FILE_ROM_END(bgm_30),
-    FILE_ROM_END(bgm_31), FILE_ROM_END(bgm_32), FILE_ROM_END(bgm_33),
-    FILE_ROM_END(bgm_34), FILE_ROM_END(bgm_35), FILE_ROM_END(bgm_36),
-    FILE_ROM_END(bgm_37), FILE_ROM_END(bgm_38), FILE_ROM_END(bgm_39),
-    FILE_ROM_END(bgm_3a), FILE_ROM_END(bgm_3b), FILE_ROM_END(bgm_3c),
-    FILE_ROM_END(bgm_3d), FILE_ROM_END(bgm_3e), FILE_ROM_END(bgm_3f),
-    FILE_ROM_END(bgm_40), FILE_ROM_END(bgm_41), FILE_ROM_END(bgm_42),
-    FILE_ROM_END(bgm_43), FILE_ROM_END(bgm_44), FILE_ROM_END(bgm_45),
-    FILE_ROM_END(bgm_46), FILE_ROM_END(bgm_47), FILE_ROM_END(bgm_48),
-    FILE_ROM_END(bgm_49), FILE_ROM_END(bgm_4a), FILE_ROM_END(bgm_4b),
-    FILE_ROM_END(bgm_4c), FILE_ROM_END(bgm_4d), FILE_ROM_END(bgm_4e),
-    FILE_ROM_END(bgm_4f), FILE_ROM_END(bgm_50), FILE_ROM_END(bgm_51),
-    FILE_ROM_END(bgm_52), FILE_ROM_END(bgm_53), FILE_ROM_END(bgm_54),
-    FILE_ROM_END(bgm_55), FILE_ROM_END(bgm_56), FILE_ROM_END(bgm_57),
-    FILE_ROM_END(bgm_58), FILE_ROM_END(bgm_59), FILE_ROM_END(bgm_5a),
-    FILE_ROM_END(bgm_5b), FILE_ROM_END(bgm_5c), FILE_ROM_END(bgm_5d),
-    FILE_ROM_END(bgm_5e), FILE_ROM_END(bgm_5f), FILE_ROM_END(bgm_60),
-    FILE_ROM_END(bgm_61), FILE_ROM_END(bgm_62), FILE_ROM_END(bgm_63),
-    FILE_ROM_END(bgm_64), FILE_ROM_END(bgm_65), FILE_ROM_END(bgm_66),
-    FILE_ROM_END(bgm_67), FILE_ROM_END(bgm_68), FILE_ROM_END(bgm_69),
-    FILE_ROM_END(bgm_6a), FILE_ROM_END(bgm_6b), FILE_ROM_END(bgm_6c),
-    FILE_ROM_END(bgm_6d), FILE_ROM_END(bgm_6e),
+    WAVE_ROM_END(bgm_10), WAVE_ROM_END(bgm_11), WAVE_ROM_END(bgm_12),
+    WAVE_ROM_END(bgm_13), WAVE_ROM_END(bgm_14), WAVE_ROM_END(bgm_15),
+    WAVE_ROM_END(bgm_16), WAVE_ROM_END(bgm_17), WAVE_ROM_END(bgm_18),
+    WAVE_ROM_END(bgm_19), WAVE_ROM_END(bgm_1a), WAVE_ROM_END(bgm_1b),
+    WAVE_ROM_END(bgm_1c), WAVE_ROM_END(bgm_1d), WAVE_ROM_END(bgm_1e),
+    WAVE_ROM_END(bgm_1f), WAVE_ROM_END(bgm_20), WAVE_ROM_END(bgm_21),
+    WAVE_ROM_END(bgm_22), WAVE_ROM_END(bgm_23), WAVE_ROM_END(bgm_24),
+    WAVE_ROM_END(bgm_25), WAVE_ROM_END(bgm_26), WAVE_ROM_END(bgm_27),
+    WAVE_ROM_END(bgm_28), WAVE_ROM_END(bgm_29), WAVE_ROM_END(bgm_2a),
+    WAVE_ROM_END(bgm_2b), WAVE_ROM_END(bgm_2c), WAVE_ROM_END(bgm_2d),
+    WAVE_ROM_END(bgm_2e), WAVE_ROM_END(bgm_2f), WAVE_ROM_END(bgm_30),
+    WAVE_ROM_END(bgm_31), WAVE_ROM_END(bgm_32), WAVE_ROM_END(bgm_33),
+    WAVE_ROM_END(bgm_34), WAVE_ROM_END(bgm_35), WAVE_ROM_END(bgm_36),
+    WAVE_ROM_END(bgm_37), WAVE_ROM_END(bgm_38), WAVE_ROM_END(bgm_39),
+    WAVE_ROM_END(bgm_3a), WAVE_ROM_END(bgm_3b), WAVE_ROM_END(bgm_3c),
+    WAVE_ROM_END(bgm_3d), WAVE_ROM_END(bgm_3e), WAVE_ROM_END(bgm_3f),
+    WAVE_ROM_END(bgm_40), WAVE_ROM_END(bgm_41), WAVE_ROM_END(bgm_42),
+    WAVE_ROM_END(bgm_43), WAVE_ROM_END(bgm_44), WAVE_ROM_END(bgm_45),
+    WAVE_ROM_END(bgm_46), WAVE_ROM_END(bgm_47), WAVE_ROM_END(bgm_48),
+    WAVE_ROM_END(bgm_49), WAVE_ROM_END(bgm_4a), WAVE_ROM_END(bgm_4b),
+    WAVE_ROM_END(bgm_4c), WAVE_ROM_END(bgm_4d), WAVE_ROM_END(bgm_4e),
+    WAVE_ROM_END(bgm_4f), WAVE_ROM_END(bgm_50), WAVE_ROM_END(bgm_51),
+    WAVE_ROM_END(bgm_52), WAVE_ROM_END(bgm_53), WAVE_ROM_END(bgm_54),
+    WAVE_ROM_END(bgm_55), WAVE_ROM_END(bgm_56), WAVE_ROM_END(bgm_57),
+    WAVE_ROM_END(bgm_58), WAVE_ROM_END(bgm_59), WAVE_ROM_END(bgm_5a),
+    WAVE_ROM_END(bgm_5b), WAVE_ROM_END(bgm_5c), WAVE_ROM_END(bgm_5d),
+    WAVE_ROM_END(bgm_5e), WAVE_ROM_END(bgm_5f), WAVE_ROM_END(bgm_60),
+    WAVE_ROM_END(bgm_61), WAVE_ROM_END(bgm_62), WAVE_ROM_END(bgm_63),
+    WAVE_ROM_END(bgm_64), WAVE_ROM_END(bgm_65), WAVE_ROM_END(bgm_66),
+    WAVE_ROM_END(bgm_67), WAVE_ROM_END(bgm_68), WAVE_ROM_END(bgm_69),
+    WAVE_ROM_END(bgm_6a), WAVE_ROM_END(bgm_6b), WAVE_ROM_END(bgm_6c),
+    WAVE_ROM_END(bgm_6d), WAVE_ROM_END(bgm_6e),
 };
 
 void (*g_sd_main_cmds[14])(void) = {

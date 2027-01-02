@@ -59,8 +59,8 @@ typedef struct Shugyo1Work {
 #define SHUGYO1_WORK(task) ((Shugyo1Work *)&(task)->work.E.buf[0])
 
 Task *shugyo1_start_task(Task *parent, TaskFunc func, unsigned char category,
-                         unsigned short file_id);
-void shugyo1_load_files(void);
+                         unsigned short wave_no);
+void shugyo1_load_waves(void);
 void shugyo1_tinfo_load_sprites(void);
 void shugyo1_tinfo_free_sprites(void);
 void shugyo1_tfade_main(Task *task, ObjSolid *obj);

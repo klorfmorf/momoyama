@@ -1,0 +1,3 @@
+// Wave 510 (0x1FE)
+g_wave_510_anim_keys = 0x08000000; // type:keys size:0x1 source:anim.anim
+g_wave_510_anim = 0x08000004; // type:anim size:0x8 source:anim.anim

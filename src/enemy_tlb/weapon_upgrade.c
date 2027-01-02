@@ -18,7 +18,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -73,8 +73,8 @@ void weapon_upgrade_demo(Task *task, ObjSolid *obj)
 
                 L->weapon->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
                 L->weapon->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-                L->weapon->file.file_id = FILE_WEAPON_UPGRADE_TLB;
-                L->weapon->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                L->weapon->wave.wave_no = WAVE_WEAPON_UPGRADE_TLB;
+                L->weapon->wave.data = (*wave_uty_get_addr)(WAVE_WEAPON_UPGRADE_TLB);
                 L->weapon->Eid = g_ene_mgr.next_id++;
                 L->light = (*ene_util_sparkle_create)(task, 1);
 
@@ -203,8 +203,8 @@ void mmimic_main(Task *task, ObjSolid *obj)
             L->event = (*ene_util_create_child)(task, mmimic_event_start, ENE_CATEGORY_MAIN);
             if (L->event != NULL) {
                 event_head = (ObjSolid *)L->event->obj_head;
-                L->event->file.file_id = FILE_WEAPON_UPGRADE_TLB;
-                L->event->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                L->event->wave.wave_no = WAVE_WEAPON_UPGRADE_TLB;
+                L->event->wave.data = (*wave_uty_get_addr)(WAVE_WEAPON_UPGRADE_TLB);
                 MMIMIC_EVENT_WORK(L->event)->owner = task;
 
                 L->event->Eflags_04 = 0;
@@ -237,8 +237,8 @@ void mmimic_event_start(Task *task, ObjSolid *obj)
     L->owner = owner;
     L->done = (*flag_test)(SAVE_FLAG_WEAPON_GOLD);
 
-    if ((*wave_uty_get_addr)(FILE_D_UNI) == -1) {
-        (*wave_uty_load)(FILE_D_UNI);
+    if ((*wave_uty_get_addr)(WAVE_D_UNI) == -1) {
+        (*wave_uty_load)(WAVE_D_UNI);
     }
 
     (*tsk_chg)(mmimic_event_main);
@@ -259,8 +259,8 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
 #ifndef JAPAN_0
                 task->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
                 task->Etype2 = 984;
-                task->file.file_id = FILE_WEAPON_UPGRADE_TLB;
-                task->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                task->wave.wave_no = WAVE_WEAPON_UPGRADE_TLB;
+                task->wave.data = (*wave_uty_get_addr)(WAVE_WEAPON_UPGRADE_TLB);
 #endif
 
                 (*ene_util_set_anim)(task, 1, 0.5f, 1);
@@ -312,8 +312,8 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
 
                 L->weapon->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
                 L->weapon->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-                L->weapon->file.file_id = FILE_WEAPON_UPGRADE_TLB;
-                L->weapon->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                L->weapon->wave.wave_no = WAVE_WEAPON_UPGRADE_TLB;
+                L->weapon->wave.data = (*wave_uty_get_addr)(WAVE_WEAPON_UPGRADE_TLB);
                 L->weapon->Eid = g_ene_mgr.next_id++;
                 L->light = (*ene_util_sparkle_create)(task, 1);
 

@@ -26,7 +26,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/effect_uni/effect_uni.h"
 #include "gfx/goemon/goemon.h"
 #include "gfx/item_effect/item_effect.h"
@@ -583,8 +583,8 @@ void atk_main_koban_setup_model(Task *task, Task *player)
 
     tsk_set_solid(model, ANIME_MODEL(g_goemon_koban_dl),
                   (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.165f,
-                  0.165f, 0.165f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                  0.165f, 0.165f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, WAVE_GOEMON, WAVE_ITEM_EFFECT);
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     atk_main_frames_start(model, 10, g_atk_main_koban_anim);
     model->header.pri = 2;
 }
@@ -717,8 +717,8 @@ void atk_main_koban_trail_add(Task *task, ObjSolid *obj)
     list = (Gfx *)&task->PAkoban_list;
     tsk_set_solid(puff, ANIME_MODEL(g_effect_uni_koban_puff_dl),
                   (Gfx *)((unsigned int)list | ANIME_GLIST_COPY), 0.075f, 0.075f, 0.075f, 0.0f,
-                  1.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI,
-                  FILE_ITEM_EFFECT);
+                  1.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_EFFECT_UNI,
+                  WAVE_ITEM_EFFECT);
 
     if (task->PAindex == 1) {
         pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, 0xFF, 0xFA, 0x57, 0xD0);
@@ -857,8 +857,8 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
         tsk_set_solid(second, ANIME_MODEL(g_goemon_chain_kiseru_2_dl),
                       (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f,
                       0.09f, 0.09f, model->tx, model->ty, model->tz, ANGLE_BILLBOARD,
-                      ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_GOEMON, g_sys->common_file_id);
-        second->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                      ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, WAVE_GOEMON, g_sys->common_wave_no);
+        second->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
         pipe->PAchain_model2 = second;
     }
 
@@ -871,7 +871,7 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
             pipe, atk_main_chain_pipe_part_main, ANIME_MODEL(g_goemon_chain_kiseru_link_dl),
             (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), model->tx,
             model->ty, model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.045f, 0.045f,
-            0.045f, 0, FILE_GOEMON);
+            0.045f, 0, WAVE_GOEMON);
         if (part == NULL) {
             PRINTF(("**** C-KISERU PARTS DELETE 00 ****\n"));
             return;
@@ -887,7 +887,7 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
         part->PAlink_pipe = pipe;
         part->PAlink_idx = i;
 
-        part_model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+        part_model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
         atk_effect_set_col(part, HIT_FLAG_ATK, -1, HIT_KIND_PL_BLUNT_1, 30, 0, 0);
         part->PAlink_sag_x = sag_x;
         part->PAlink_sag_y = sag_y;
@@ -903,8 +903,8 @@ void atk_main_chain_pipe_setup_model(Task *attack, Task *player)
     tsk_set_solid(model, ANIME_MODEL(g_goemon_chain_kiseru_dl),
                   (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f,
                   0.09f, 0.09f, 0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0,
-                  FILE_GOEMON, 0);
-    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+                  WAVE_GOEMON, 0);
+    model->SegWave[1].data = g_pl_change_model_wave_addrs[player->Pjoypad];
     model->header.pri = 10;
 }
 
@@ -1155,7 +1155,7 @@ void atk_main_change_smoke_start(Task *task, unsigned char kind)
             task, g_atk_main_funcs[kind], ANIME_MODEL(g_effect_uni_flash_dl),
             (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 1.0f,
             0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.03f, 0.03f, 0.03f, 0,
-            FILE_EFFECT_UNI);
+            WAVE_EFFECT_UNI);
         if (smoke == NULL) {
             return;
         }
@@ -1177,7 +1177,7 @@ void atk_main_change_smoke_start(Task *task, unsigned char kind)
             return;
         }
 
-        model->SegWave[2].file_id = FILE_ITEM_EFFECT;
+        model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
         wave_uty_set_solid_segments(model);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_COPY);
         atk_main_frames_start(model, 10, frames[i]);
@@ -1276,7 +1276,7 @@ void atk_main_change_smoke_place(Task *task)
 unsigned short atk_main_get_cam_angle(Task *task, float *x, float *y, float *z)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     unsigned short angle;
     float dx;
     float dy;

@@ -104,6 +104,6 @@ void diary_nop(Task *task, ObjSolid *obj);
 void Dtsk_start_diary(Task *diary, ObjSolid *obj);
 
 extern Gfx *g_diary_dl;
-extern AnimeCam *g_diary_cam;
+extern AnimeCamera *g_diary_cam;
 
 #endif  // DIARY_DIARY_H

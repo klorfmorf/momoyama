@@ -13,7 +13,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bspark/bspark.h"
 #include "gfx/edo_tobira/edo_tobira.h"
 #include "gfx/ksmoke/ksmoke.h"
@@ -106,42 +106,42 @@ Gfx g_opening_objs_barrier_dl[] = {
 int g_opening_objs_img_segments[3] = { 3, 4, 5 };
 
 OpeningImgFrame g_opening_objs_ksmoke_imgs[] = {
-    { g_ksmoke_tex_16, FILE_KSMOKE },
-    { g_ksmoke_tex_1, FILE_KSMOKE },
-    { g_ksmoke_tex_2, FILE_KSMOKE },
-    { g_ksmoke_tex_3, FILE_KSMOKE },
-    { g_ksmoke_tex_4, FILE_KSMOKE },
-    { g_ksmoke_tex_5, FILE_KSMOKE },
-    { g_ksmoke_tex_6, FILE_KSMOKE },
-    { g_ksmoke_tex_7, FILE_KSMOKE },
-    { g_ksmoke_tex_8, FILE_KSMOKE },
-    { g_ksmoke_tex_9, FILE_KSMOKE },
-    { g_ksmoke_tex_10, FILE_KSMOKE },
-    { g_ksmoke_tex_11, FILE_KSMOKE },
-    { g_ksmoke_tex_12, FILE_KSMOKE },
-    { g_ksmoke_tex_13, FILE_KSMOKE },
-    { g_ksmoke_tex_14, FILE_KSMOKE },
-    { g_ksmoke_tex_15, FILE_KSMOKE },
+    { g_ksmoke_tex_16, WAVE_KSMOKE },
+    { g_ksmoke_tex_1, WAVE_KSMOKE },
+    { g_ksmoke_tex_2, WAVE_KSMOKE },
+    { g_ksmoke_tex_3, WAVE_KSMOKE },
+    { g_ksmoke_tex_4, WAVE_KSMOKE },
+    { g_ksmoke_tex_5, WAVE_KSMOKE },
+    { g_ksmoke_tex_6, WAVE_KSMOKE },
+    { g_ksmoke_tex_7, WAVE_KSMOKE },
+    { g_ksmoke_tex_8, WAVE_KSMOKE },
+    { g_ksmoke_tex_9, WAVE_KSMOKE },
+    { g_ksmoke_tex_10, WAVE_KSMOKE },
+    { g_ksmoke_tex_11, WAVE_KSMOKE },
+    { g_ksmoke_tex_12, WAVE_KSMOKE },
+    { g_ksmoke_tex_13, WAVE_KSMOKE },
+    { g_ksmoke_tex_14, WAVE_KSMOKE },
+    { g_ksmoke_tex_15, WAVE_KSMOKE },
     { NULL, 0 },
 };
 
 OpeningImgFrame g_opening_objs_explosion_imgs[] = {
-    { g_bspark_tex_16, FILE_BSPARK },
-    { g_bspark_tex_1, FILE_BSPARK },
-    { g_bspark_tex_2, FILE_BSPARK },
-    { g_bspark_tex_3, FILE_BSPARK },
-    { g_bspark_tex_4, FILE_BSPARK },
-    { g_bspark_tex_5, FILE_BSPARK },
-    { g_bspark_tex_6, FILE_BSPARK },
-    { g_bspark_tex_7, FILE_BSPARK },
-    { g_bspark_tex_8, FILE_BSPARK },
-    { g_bspark_tex_9, FILE_BSPARK },
-    { g_bspark_tex_10, FILE_BSPARK },
-    { g_bspark_tex_11, FILE_BSPARK },
-    { g_bspark_tex_12, FILE_BSPARK },
-    { g_bspark_tex_13, FILE_BSPARK },
-    { g_bspark_tex_14, FILE_BSPARK },
-    { g_bspark_tex_15, FILE_BSPARK },
+    { g_bspark_tex_16, WAVE_BSPARK },
+    { g_bspark_tex_1, WAVE_BSPARK },
+    { g_bspark_tex_2, WAVE_BSPARK },
+    { g_bspark_tex_3, WAVE_BSPARK },
+    { g_bspark_tex_4, WAVE_BSPARK },
+    { g_bspark_tex_5, WAVE_BSPARK },
+    { g_bspark_tex_6, WAVE_BSPARK },
+    { g_bspark_tex_7, WAVE_BSPARK },
+    { g_bspark_tex_8, WAVE_BSPARK },
+    { g_bspark_tex_9, WAVE_BSPARK },
+    { g_bspark_tex_10, WAVE_BSPARK },
+    { g_bspark_tex_11, WAVE_BSPARK },
+    { g_bspark_tex_12, WAVE_BSPARK },
+    { g_bspark_tex_13, WAVE_BSPARK },
+    { g_bspark_tex_14, WAVE_BSPARK },
+    { g_bspark_tex_15, WAVE_BSPARK },
     { NULL, 0 },
 };
 // clang-format on
@@ -155,7 +155,7 @@ void opening_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned cha
         anim->index = 0;
         anim->frames = frames;
         obj->SegWave[g_opening_objs_img_segments[index]].data =
-            GetAddress((int)frames->image, frames->file_id);
+            GetAddress((int)frames->image, frames->wave_no);
     }
 }
 
@@ -165,7 +165,7 @@ int opening_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char peri
     OpeningImgFrame *frames;
     unsigned char *image;
     unsigned char next;
-    unsigned int file;
+    unsigned int wave;
 
     if (obj == NULL) {
         return 0;
@@ -181,10 +181,10 @@ int opening_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char peri
         next = anim->index + 1;
         image = frames[next].image;
 
-        file = frames[next].file_id;
-        if (file != 0) {
+        wave = frames[next].wave_no;
+        if (wave != 0) {
             anim->index++;
-            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
+            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, wave);
             return 1;
         }
 
@@ -201,7 +201,7 @@ int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char
     OpeningImgFrame *frames;
     unsigned char *image;
     unsigned char next;
-    unsigned short file;
+    unsigned short wave;
 
     if (obj == NULL) {
         return 0;
@@ -218,17 +218,17 @@ int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char
         next = anim->index + 1;
         image = frames[next].image;
 
-        if (file = frames[next].file_id) {
+        if (wave = frames[next].wave_no) {
             anim->index++;
-            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
+            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, wave);
             return 1;
         }
 
         anim->index = 0;
         next = anim->index;
         image = frames[next].image;
-        file = frames[next].file_id;
-        obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
+        wave = frames[next].wave_no;
+        obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, wave);
 
         return 0;
     }
@@ -342,9 +342,9 @@ Task *opening_objs_battleship_create(Task *task, float x, float y, float z)
     L = OPENING_MOVE_WORK(battleship);
     L->model =
         okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_4260), g_opening_objs_battleship_dl,
-                          x, y, z, 0, 0, 0, 2.0f, 2.0f, 2.0f, FILE_SENKAN, 0);
+                          x, y, z, 0, 0, 0, 2.0f, 2.0f, 2.0f, WAVE_SENKAN, 0);
     model = okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_51A0), g_opening_objs_barrier_dl,
-                              x, y, z, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_SENKAN, 0);
+                              x, y, z, 0, 0, 0, 1.0f, 1.0f, 1.0f, WAVE_SENKAN, 0);
     L->barrier = model;
     model->hidden = 1;
 
@@ -366,10 +366,10 @@ Task *opening_objs_doors_create(Task *task)
 
     okutani_add_solid(door, (unsigned int)g_ooedo_tobira_anim_38 + ANIME_KIND_ANIME,
                       g_gfx_data_lit_opa_dl, -281.0f, 0.0f, 85.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_OOEDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX);
+                      WAVE_OOEDO_TOBIRA, WAVE_DOOR_DOTYU_UNI_TEX);
     okutani_add_solid(door, (unsigned int)g_edo_tobira_anim_58 + ANIME_KIND_ANIME,
                       g_gfx_data_lit_opa_dl, -162.0f, 0.0f, 297.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_EDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX);
+                      WAVE_EDO_TOBIRA, WAVE_DOOR_DOTYU_UNI_TEX);
     return door;
 }
 
@@ -391,7 +391,7 @@ Task *opening_objs_castle_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(castle, ANIME_MODEL(g_opening_siro_dl_1870), g_gfx_data_lit_opa_dl, x, y, z,
-                      0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
+                      0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_SIRO, 0);
     return castle;
 }
 
@@ -452,7 +452,7 @@ Task *opening_objs_western_castle_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(western_castle, ANIME_MODEL(g_opening_siro_dl_4570), g_gfx_data_lit_opa_dl, x,
-                      y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
+                      y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_OPENING_SIRO, 0);
     return western_castle;
 }
 
@@ -556,7 +556,7 @@ Task *lball_create(Task *task, float x, float y, float z, float scale, unsigned 
 
     model = okutani_add_solid(light_ball, ANIME_MODEL(g_lball_dl_120),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                              0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_LBALL, 0);
+                              0x8000, 0x8000, 0x8000, scale, scale, scale, WAVE_LBALL, 0);
     model->header.pri++;
     gSPDisplayList(g_opening_ldl++, LBALL_WORK(light_ball)->gfx);
     gDPSetEnvColor(g_opening_ldl++, r, g, b, a);
@@ -613,10 +613,10 @@ Task *opening_objs_monitor_create(Task *task, float x, float y, float z, float t
     L = OPENING_OBJS_MONITOR_WORK(monitor);
     L->screen = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_screen_dl),
                                   g_gfx_data_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f,
-                                  0.1f, FILE_OPENING_DANSHIN_RANKO, 0);
+                                  0.1f, WAVE_OPENING_DANSHIN_RANKO, 0);
     L->frame = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_frame_dl),
                                  g_gfx_data_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
-                                 FILE_OPENING_DANSHIN_RANKO, 0);
+                                 WAVE_OPENING_DANSHIN_RANKO, 0);
 
     return monitor;
 }
@@ -711,7 +711,7 @@ Task *opening_objs_beam_create(Task *task, float x, float y, float z, unsigned c
     L = OPENING_BEAM_WORK(beam);
     L->model = okutani_add_solid(beam, ANIME_MODEL(g_lball_dl_40),
                                  (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                                 0x8000, 0x8000, 0x8000, 0.1f, 0.0f, 0.1f, FILE_LBALL, 0);
+                                 0x8000, 0x8000, 0x8000, 0.1f, 0.0f, 0.1f, WAVE_LBALL, 0);
     L->model->header.pri++;
 
     gSPDisplayList(g_opening_ldl++, g_opening_objs_xlu_dl);
@@ -831,7 +831,7 @@ Task *ksmoke_create(Task *task, float x, float y, float z, float scale, unsigned
 
     model = okutani_add_solid(smoke, ANIME_MODEL(g_ksmoke_dl_40),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                              0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_KSMOKE, 0);
+                              0x8000, 0x8000, 0x8000, scale, scale, scale, WAVE_KSMOKE, 0);
     model->header.pri++;
     gSPDisplayList(g_opening_ldl++, KSMOKE_WORK(smoke)->gfx);
     gDPSetEnvColor(g_opening_ldl++, r, g, b, a);
@@ -961,7 +961,7 @@ Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned
     model = okutani_add_solid(explosion, ANIME_MODEL(g_bspark_dl_40),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), L->link.x,
                               L->link.y, L->link.z, 0x8000, 0x8000, 0x8000, scale, scale, scale,
-                              FILE_BSPARK, 0);
+                              WAVE_BSPARK, 0);
     model->header.pri++;
     gSPDisplayList(g_opening_ldl++, L->gfx);
     gDPSetEnvColor(g_opening_ldl++, 0, 0, 0, alpha);

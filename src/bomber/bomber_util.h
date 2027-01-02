@@ -24,7 +24,7 @@ typedef struct BomberSegStepSolidWork {
 #define BOMBER_SEG_STEP_DELAY(obj, index) (((WorkBuf *)(obj)->work)[(index) * 2 + 1].b3)
 
 void bomber_util_create_course(BomberGame *game);
-void bomber_util_add_tile(Task *task, unsigned int addr, float z, unsigned short file);
+void bomber_util_add_tile(Task *task, unsigned int addr, float z, unsigned short wave);
 float bomber_util_get_ground_y(float z, float margin);
 float bomber_util_get_ground_y_scaled(float z, float margin);
 void bomber_util_create_cam(BomberGame *game);
@@ -68,12 +68,12 @@ unsigned char bomber_util_get_depth_pri(float z, Task *task);
 void bomber_util_set_depth_pri(float z, Task *task);
 void bomber_util_seg_anim_start(ObjSolid *obj, unsigned int *images, unsigned char index,
                                 unsigned char count, unsigned char delay,
-                                unsigned char *default_delay, unsigned short file_id,
+                                unsigned char *default_delay, unsigned short wave_no,
                                 unsigned char seg);
 unsigned char bomber_util_seg_anim_step(ObjSolid *obj, unsigned int *images, short index,
                                         unsigned char *delay, unsigned char seg);
 void bomber_util_seg_anim_load(ObjSolid *obj, unsigned int image, unsigned char index,
-                               unsigned short file_id, unsigned char seg);
+                               unsigned short wave_no, unsigned char seg);
 float bomber_util_get_pl_dist(Task *task, unsigned char along_z);
 unsigned char bomber_util_get_pl_lane(Task *task);
 float bomber_util_get_dist_to_front(Task *task);
@@ -86,6 +86,6 @@ Gfx *bomber_util_alloc_dl(Task *task);
 void bomber_util_free_dl(Task *task, ObjSolid *obj);
 void bomber_util_set_water_pri(Task *task, ObjSolid *obj);
 
-extern unsigned short *g_bomber_util_files[4];
+extern unsigned short *g_bomber_util_waves[4];
 
 #endif  // BOMBER_BOMBER_UTIL_H

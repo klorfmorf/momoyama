@@ -85,12 +85,12 @@ int gbg_set_panorama_rect(int x0, int y0, int x1, int y1)
 void gbgDraw(ObjGbg *background)
 {
     if (!(background->flags & GBG_RAW_DATA)) {
-        gSPSegment(g_glistp++, FILE_SEGMENT_FIRST, wave_uty_get_addr(background->file_id));
-        background->tex_data = (unsigned char *)FILE_SEGMENT_ADDR;
+        gSPSegment(g_glistp++, WAVE_SEGMENT_FIRST, wave_uty_get_addr(background->wave_no));
+        background->tex_data = (unsigned char *)WAVE_SEGMENT_ADDR;
     }
 
     if (background->tex_data == (unsigned char *)-1) {
-        PRINTF(("gbgDraw: undecoded wave %d\n", background->file_id));
+        PRINTF(("gbgDraw: undecoded wave %d\n", background->wave_no));
         *(volatile int *)-1 = 0;
     }
 

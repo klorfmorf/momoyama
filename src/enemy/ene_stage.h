@@ -6,11 +6,11 @@
 typedef struct StageDef {
     /* 0x00 */ struct EneSpawn *spawns;
     /* 0x04 */ char **spawn_source_text;
-    /* 0x08 */ struct EneSpawn *file_spawns;
+    /* 0x08 */ struct EneSpawn *wave_spawns;
     /* 0x0C */ struct EneSpawn **cells;
     /* 0x10 */ struct EneGrid *grid;
-    /* 0x14 */ unsigned short file_id;
-    /* 0x18 */ void (*load_files_function)(void);
+    /* 0x14 */ unsigned short wave_no;
+    /* 0x18 */ void (*load_waves_function)(void);
 } StageDef;
 
 void ene_stage_load_0(void);

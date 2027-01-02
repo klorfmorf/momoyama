@@ -15,7 +15,7 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_gauge/bomber_gauge.h"
 #include "gfx/burst/burst.h"
 #include "gfx/impact/impact.h"
@@ -149,7 +149,7 @@ void bomber_shot_burst_init(Task *task, ObjSolid *obj)
     obj->rx = ANGLE_BILLBOARD;
     obj->ry = ANGLE_BILLBOARD;
     obj->rz = ANGLE_BILLBOARD;
-    obj->SegWave[0].file_id = FILE_BURST;
+    obj->SegWave[0].wave_no = WAVE_BURST;
     obj->sx = obj->sy = obj->sz = 0.4f;
     obj->time = 0.0f;
     wave_uty_set_solid_segments(obj);
@@ -184,7 +184,7 @@ int bomber_shot_create(Task *task, ObjSolid *obj)
 
     shot = tsk_create_model_last_from(game->shots, bomber_shot_init,
                                       ANIME_MODEL(g_bomber_gauge_shot_dl), g_bomber_dl_model, 0.0f,
-                                      0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_BOMBER_GAUGE, 0);
+                                      0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_BOMBER_GAUGE, 0);
     if (shot != NULL) {
         shot_model = (ObjSolid *)shot->obj_head;
         BOMBER_WORK(shot)->game = game;

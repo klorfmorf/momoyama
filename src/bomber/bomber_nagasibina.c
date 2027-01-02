@@ -18,7 +18,7 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_enemy3/bomber_enemy3.h"
 
 void bomber_nagasibina_init(Task *task, ObjSolid *obj)
@@ -41,7 +41,7 @@ void bomber_nagasibina_init(Task *task, ObjSolid *obj)
     gSPEndDisplayList(dl++);
 
     second->init_glist = (Gfx *)((unsigned int)BOMBER_CAR_WORK(task)->dl | ANIME_GLIST_COPY);
-    second->SegWave[0].file_id = FILE_BOMBER_ENEMY3;
+    second->SegWave[0].wave_no = WAVE_BOMBER_ENEMY3;
     second->sx = second->sy = second->sz = 0.1f;
 
     wave_uty_set_solid_segments(second);

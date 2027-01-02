@@ -15,7 +15,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/item_effect/item_effect.h"
 
 // clang-format off
@@ -108,8 +108,8 @@ void steam_hot_spring_init(Task *task, ObjSolid *obj)
     for (i = 0; i < 3; i++) {
         steam = (*ene_util_create_child)(task, steam_init, ENE_CATEGORY_EFFECT);
         if (steam != NULL) {
-            steam->file.file_id = FILE_STEAM_TLB;
-            steam->file.data = (*wave_uty_get_addr)(FILE_STEAM_TLB);
+            steam->wave.wave_no = WAVE_STEAM_TLB;
+            steam->wave.data = (*wave_uty_get_addr)(WAVE_STEAM_TLB);
         }
     }
 
@@ -141,7 +141,7 @@ void steam_hot_spring_heal(Task *task, ObjSolid *obj)
 
 void steam_init(Task *task, ObjSolid *obj)
 {
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Etype2 = 1;
     (*ene_util_set_model_scaled)(task, 6);
     (*ocs_player_tex_anim_set)(task, 2, 1.0f, 1);
@@ -213,9 +213,9 @@ void steam_fsmoke_init(Task *task, ObjSolid *obj)
         node = (*ene_util_add_model)(task, 6);
         if (node != NULL) {
             node->AModel = ANIME_MODEL(g_item_effect_smoke_dl);
-            node->SegWave[0].file_id = 0;
-            node->SegWave[1].file_id = 0;
-            node->SegWave[2].file_id = FILE_ITEM_EFFECT;
+            node->SegWave[0].wave_no = 0;
+            node->SegWave[1].wave_no = 0;
+            node->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
             node->SegWave[3].data =
                 node->SegWave[2].data - 0x0A000000 + (unsigned int)g_item_effect_tex_smoke_1;
             node->SegWave[4].data = 0;

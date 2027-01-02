@@ -54,6 +54,6 @@ extern short g_ocs_data_program_118[];
 extern short g_ocs_data_program_119[];
 extern OCS_W *g_ocs_data_steps[];
 extern OCS_BUTTON_W *g_ocs_data_btns[];
-extern unsigned short g_ocs_data_files[];
+extern unsigned short g_ocs_data_waves[];
 
 #endif  // ENEMY_OCS_DATA_H

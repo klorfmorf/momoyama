@@ -22,7 +22,7 @@ typedef struct GetonSeqWork {
 
 #define GETON_SEQ_WORK(task) ((GetonSeqWork *)(task)->work.words)
 
-void geton_load_files(void);
+void geton_load_waves(void);
 void geton_nop(void);
 void geton_main(Task *task, ObjSolid *obj);
 void geton_delete(Task *task);

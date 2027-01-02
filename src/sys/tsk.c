@@ -37,8 +37,8 @@ Task          *g_tsk;
 
 void tsk_set_solid(ObjSolid *solid, unsigned int model, Gfx *glist, float sx, float sy, float sz,
                    float tx, float ty, float tz, unsigned short rx, unsigned short ry,
-                   unsigned short rz, unsigned short file0, unsigned short file1,
-                   unsigned short file2)
+                   unsigned short rz, unsigned short wave0, unsigned short wave1,
+                   unsigned short wave2)
 {
     solid->init_glist = glist;
     solid->AModel = model;
@@ -51,12 +51,12 @@ void tsk_set_solid(ObjSolid *solid, unsigned int model, Gfx *glist, float sx, fl
     solid->rx = rx;
     solid->ry = ry;
     solid->rz = rz;
-    solid->SegWave[0].file_id = file0;
-    solid->SegWave[1].file_id = file1;
-    solid->SegWave[2].file_id = file2;
-    solid->SegWave[3].file_id = 0;
-    solid->SegWave[4].file_id = 0;
-    solid->SegWave[5].file_id = 0;
+    solid->SegWave[0].wave_no = wave0;
+    solid->SegWave[1].wave_no = wave1;
+    solid->SegWave[2].wave_no = wave2;
+    solid->SegWave[3].wave_no = 0;
+    solid->SegWave[4].wave_no = 0;
+    solid->SegWave[5].wave_no = 0;
     wave_uty_set_solid_segments(solid);
 }
 
@@ -112,8 +112,8 @@ void dispatcher(void)
         PRINTF(("LEVEL[%4x] TSK[%8x] EXEC[%8x,%8x,%8x]", g_tsk->level, g_tsk, g_tsk->exec[0],
                 g_tsk->exec[1], g_tsk->exec[2]));
         PRINTF(("AMODEL[%8x] WAVE_NO[%4x]", ((ObjSolid *)g_tsk->obj_head)->AModel,
-                g_tsk->file.file_id));
-        wave_uty_map_task_file(g_tsk);
+                g_tsk->wave.wave_no));
+        wave_uty_map_task(g_tsk);
 
         if (g_tsk->exec[0] != NULL && !((unsigned int)g_tsk->exec[0] & TASK_EXEC_OFF)) {
             (*g_tsk->exec[0])(g_tsk, g_tsk->obj_head);
@@ -197,8 +197,8 @@ Task *tsk_clear(Task *task)
     task->obj_head = NULL;
     task->obj_tail = NULL;
     task->level = 0;
-    task->file.file_id = 0;
-    task->file.data = 0;
+    task->wave.wave_no = 0;
+    task->wave.data = 0;
     task->hit_ref = 0;
     task->width = 0;
     task->height = 0;
@@ -245,11 +245,11 @@ Task *tsk_create_net_solid(Task *prev, TaskFunc exec, unsigned char count)
 }
 
 // clang-format off
-Task *tsk_create(TaskFunc exec, unsigned short code_file) { return tsk_create_from(g_tsk, exec, code_file); }
+Task *tsk_create(TaskFunc exec, unsigned short code_wave) { return tsk_create_from(g_tsk, exec, code_wave); }
 
 // clang-format on
 
-Task *tsk_create_from(Task *prev, TaskFunc exec, unsigned short code_file)
+Task *tsk_create_from(Task *prev, TaskFunc exec, unsigned short code_wave)
 {
     Task *next;
     Task *after;
@@ -275,8 +275,8 @@ Task *tsk_create_from(Task *prev, TaskFunc exec, unsigned short code_file)
         prev->next->level = prev->level + 1;
         prev->next->exec[1] = exec;
 
-        prev->next->file.file_id = code_file;
-        prev->next->file.data = wave_uty_get_addr(code_file);
+        prev->next->wave.wave_no = code_wave;
+        prev->next->wave.data = wave_uty_get_addr(code_wave);
         prev->next->status = g_tsk_default_status[0];
 
         return prev->next;
@@ -285,19 +285,19 @@ Task *tsk_create_from(Task *prev, TaskFunc exec, unsigned short code_file)
     return NULL;
 }
 
-Task *tsk_create_2d(TaskFunc exec, unsigned short code_file)
+Task *tsk_create_2d(TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_create_obj_from(g_tsk, exec, OBJ_KIND_2D, code_file);
+    return tsk_create_obj_from(g_tsk, exec, OBJ_KIND_2D, code_wave);
 }
 
-Task *tsk_create_solid(TaskFunc exec, unsigned short code_file)
+Task *tsk_create_solid(TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_create_obj_from(g_tsk, exec, OBJ_KIND_SOLID, code_file);
+    return tsk_create_obj_from(g_tsk, exec, OBJ_KIND_SOLID, code_wave);
 }
 
-Task *tsk_create_obj_from(Task *prev, TaskFunc exec, short kind, unsigned short code_file)
+Task *tsk_create_obj_from(Task *prev, TaskFunc exec, short kind, unsigned short code_wave)
 {
-    Task *task = tsk_create_from(prev, exec, code_file);
+    Task *task = tsk_create_from(prev, exec, code_wave);
 
     if (task == NULL) {
         return NULL;
@@ -360,29 +360,29 @@ Task *tsk_move_last(Task *task)
     return task;
 }
 
-Task *tsk_create_last(TaskFunc exec, unsigned short code_file)
+Task *tsk_create_last(TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_move_last(tsk_create(exec, code_file));
+    return tsk_move_last(tsk_create(exec, code_wave));
 }
 
-Task *tsk_create_last_from(Task *prev, TaskFunc exec, unsigned short code_file)
+Task *tsk_create_last_from(Task *prev, TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_move_last(tsk_create_from(prev, exec, code_file));
+    return tsk_move_last(tsk_create_from(prev, exec, code_wave));
 }
 
-Task *tsk_create_2d_last(TaskFunc exec, unsigned short code_file)
+Task *tsk_create_2d_last(TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_move_last(tsk_create_2d(exec, code_file));
+    return tsk_move_last(tsk_create_2d(exec, code_wave));
 }
 
-Task *tsk_create_solid_last(TaskFunc exec, unsigned short code_file)
+Task *tsk_create_solid_last(TaskFunc exec, unsigned short code_wave)
 {
-    return tsk_move_last(tsk_create_solid(exec, code_file));
+    return tsk_move_last(tsk_create_solid(exec, code_wave));
 }
 
-Task *tsk_create_obj_last_from(Task *prev, TaskFunc exec, short kind, unsigned short code_file)
+Task *tsk_create_obj_last_from(Task *prev, TaskFunc exec, short kind, unsigned short code_wave)
 {
-    return tsk_move_last(tsk_create_obj_from(prev, exec, kind, code_file));
+    return tsk_move_last(tsk_create_obj_from(prev, exec, kind, code_wave));
 }
 
 void tsk_kill_self_and_children(void)
@@ -630,88 +630,88 @@ void tsk_stop(Task *task)
 
 void tsk_nop(Task *task, Obj *obj) {}
 
-Task *tsk_create_model_file_last(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty,
+Task *tsk_create_model_wave_last(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty,
                                  float tz, unsigned short rx, unsigned short ry, unsigned short rz,
-                                 float sx, float sy, float sz, unsigned short file0,
-                                 unsigned short file1, unsigned short code_file)
+                                 float sx, float sy, float sz, unsigned short wave0,
+                                 unsigned short wave1, unsigned short code_wave)
 {
-    return tsk_create_model_file_last_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx,
-                                           sy, sz, file0, file1, code_file);
+    return tsk_create_model_wave_last_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx,
+                                           sy, sz, wave0, wave1, code_wave);
 }
 
-Task *tsk_create_model_file_last_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist,
+Task *tsk_create_model_wave_last_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist,
                                       float tx, float ty, float tz, unsigned short rx,
                                       unsigned short ry, unsigned short rz, float sx, float sy,
-                                      float sz, unsigned short file0, unsigned short file1,
-                                      unsigned short code_file)
+                                      float sz, unsigned short wave0, unsigned short wave1,
+                                      unsigned short code_wave)
 {
-    Task *task = tsk_create_obj_last_from(prev, exec, OBJ_KIND_SOLID, code_file);
+    Task *task = tsk_create_obj_last_from(prev, exec, OBJ_KIND_SOLID, code_wave);
 
-    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, file0, file1);
+    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, wave0, wave1);
     return task;
 }
 
-Task *tsk_create_model_file(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty,
+Task *tsk_create_model_wave(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty,
                             float tz, unsigned short rx, unsigned short ry, unsigned short rz,
-                            float sx, float sy, float sz, unsigned short file0,
-                            unsigned short file1, unsigned short code_file)
+                            float sx, float sy, float sz, unsigned short wave0,
+                            unsigned short wave1, unsigned short code_wave)
 {
-    return tsk_create_model_file_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz,
-                                      file0, file1, code_file);
+    return tsk_create_model_wave_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz,
+                                      wave0, wave1, code_wave);
 }
 
-Task *tsk_create_model_file_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist,
+Task *tsk_create_model_wave_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist,
                                  float tx, float ty, float tz, unsigned short rx, unsigned short ry,
                                  unsigned short rz, float sx, float sy, float sz,
-                                 unsigned short file0, unsigned short file1,
-                                 unsigned short code_file)
+                                 unsigned short wave0, unsigned short wave1,
+                                 unsigned short code_wave)
 {
-    Task *task = tsk_create_obj_from(prev, exec, OBJ_KIND_SOLID, code_file);
+    Task *task = tsk_create_obj_from(prev, exec, OBJ_KIND_SOLID, code_wave);
 
-    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, file0, file1);
+    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, wave0, wave1);
     return task;
 }
 
 Task *tsk_create_model(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty, float tz,
                        unsigned short rx, unsigned short ry, unsigned short rz, float sx, float sy,
-                       float sz, unsigned short file0, unsigned short file1)
+                       float sz, unsigned short wave0, unsigned short wave1)
 {
     return tsk_create_model_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz,
-                                 file0, file1);
+                                 wave0, wave1);
 }
 
 Task *tsk_create_model_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist, float tx,
                             float ty, float tz, unsigned short rx, unsigned short ry,
-                            unsigned short rz, float sx, float sy, float sz, unsigned short file0,
-                            unsigned short file1)
+                            unsigned short rz, float sx, float sy, float sz, unsigned short wave0,
+                            unsigned short wave1)
 {
-    Task *task = tsk_create_obj_from(prev, exec, OBJ_KIND_SOLID, file0);
+    Task *task = tsk_create_obj_from(prev, exec, OBJ_KIND_SOLID, wave0);
 
-    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, file0, file1);
+    tsk_set_model(task, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz, wave0, wave1);
     return task;
 }
 
 Task *tsk_create_model_last(TaskFunc exec, unsigned int model, Gfx *glist, float tx, float ty,
                             float tz, unsigned short rx, unsigned short ry, unsigned short rz,
-                            float sx, float sy, float sz, unsigned short file0,
-                            unsigned short file1)
+                            float sx, float sy, float sz, unsigned short wave0,
+                            unsigned short wave1)
 {
     return tsk_create_model_last_from(g_tsk, exec, model, glist, tx, ty, tz, rx, ry, rz, sx, sy, sz,
-                                      file0, file1);
+                                      wave0, wave1);
 }
 
 Task *tsk_create_model_last_from(Task *prev, TaskFunc exec, unsigned int model, Gfx *glist,
                                  float tx, float ty, float tz, unsigned short rx, unsigned short ry,
                                  unsigned short rz, float sx, float sy, float sz,
-                                 unsigned short file0, unsigned short file1)
+                                 unsigned short wave0, unsigned short wave1)
 {
     return tsk_move_last(tsk_create_model_from(prev, exec, model, glist, tx, ty, tz, rx, ry, rz, sx,
-                                               sy, sz, file0, file1));
+                                               sy, sz, wave0, wave1));
 }
 
 Task *tsk_set_model(Task *task, unsigned int model, Gfx *glist, float tx, float ty, float tz,
                     unsigned short rx, unsigned short ry, unsigned short rz, float sx, float sy,
-                    float sz, unsigned short file0, unsigned short file1)
+                    float sz, unsigned short wave0, unsigned short wave1)
 {
     ObjSolid *solid;
 
@@ -730,12 +730,12 @@ Task *tsk_set_model(Task *task, unsigned int model, Gfx *glist, float tx, float 
             solid->sx = sx;
             solid->sy = sy;
             solid->sz = sz;
-            solid->SegWave[0].file_id = file0;
-            solid->SegWave[1].file_id = file1;
-            solid->SegWave[2].file_id = g_sys->common_file_id;
-            solid->SegWave[3].file_id = 0;
-            solid->SegWave[4].file_id = 0;
-            solid->SegWave[5].file_id = 0;
+            solid->SegWave[0].wave_no = wave0;
+            solid->SegWave[1].wave_no = wave1;
+            solid->SegWave[2].wave_no = g_sys->common_wave_no;
+            solid->SegWave[3].wave_no = 0;
+            solid->SegWave[4].wave_no = 0;
+            solid->SegWave[5].wave_no = 0;
 
             wave_uty_set_solid_segments(solid);
             solid->hidden = 0;
@@ -754,10 +754,10 @@ Task *tsk_set_model(Task *task, unsigned int model, Gfx *glist, float tx, float 
     return task;
 }
 
-Task *tsk_set_model_files(Task *task, unsigned int model, Gfx *glist, float tx, float ty, float tz,
+Task *tsk_set_model_waves(Task *task, unsigned int model, Gfx *glist, float tx, float ty, float tz,
                           unsigned short rx, unsigned short ry, unsigned short rz, float sx,
-                          float sy, float sz, unsigned short file0, unsigned short file2,
-                          unsigned short file1)
+                          float sy, float sz, unsigned short wave0, unsigned short wave2,
+                          unsigned short wave1)
 {
     ObjSolid *solid;
 
@@ -776,12 +776,12 @@ Task *tsk_set_model_files(Task *task, unsigned int model, Gfx *glist, float tx, 
             solid->sx = sx;
             solid->sy = sy;
             solid->sz = sz;
-            solid->SegWave[0].file_id = file0;
-            solid->SegWave[1].file_id = file1;
-            solid->SegWave[2].file_id = file2;
-            solid->SegWave[3].file_id = 0;
-            solid->SegWave[4].file_id = 0;
-            solid->SegWave[5].file_id = 0;
+            solid->SegWave[0].wave_no = wave0;
+            solid->SegWave[1].wave_no = wave1;
+            solid->SegWave[2].wave_no = wave2;
+            solid->SegWave[3].wave_no = 0;
+            solid->SegWave[4].wave_no = 0;
+            solid->SegWave[5].wave_no = 0;
 
             wave_uty_set_solid_segments(solid);
             solid->hidden = 0;

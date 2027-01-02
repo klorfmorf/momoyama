@@ -10,9 +10,9 @@ void math_copy_transform(ObjSolid *dst, ObjSolid *src);
 void math_copy_pos(ObjSolid *dst, ObjSolid *src);
 void math_add_pos(ObjSolid *dst, ObjSolid *src);
 unsigned short math_atan2(float y, float x);
-float math_project_to_view(AnimeCam *camera, float x, float y, float z, float *view_x,
+float math_project_to_view(AnimeCamera *camera, float x, float y, float z, float *view_x,
                            float *view_y);
-float math_project_to_screen(AnimeCam *camera, float x, float y, float z, float *screen_x,
+float math_project_to_screen(AnimeCamera *camera, float x, float y, float z, float *screen_x,
                              float *screen_y);
 unsigned short math_slide_along(Vec3f *out, Vec3f *v, Vec3f *dir, Vec3f *target, float scale);
 int math_move_onto_plane(Vec3f *out, Vec3f *v, Vec3f *dir, Vec3f *target, float scale);

@@ -13,14 +13,14 @@
 #include "sys/gfx_data.h"
 #include "sys/math.h"
 #include "sys/obj_alloc.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/stage.h"
 #include "sys/sys.h"
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/xvram.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -29,7 +29,7 @@ unsigned char rail_no_max = 0;
 
 Vp g_cam_main_viewport = { { { 770, 578, 511, 0 }, { 640, 382, 511, 0 } } };
 
-AnimeCam g_cam_main_config_siro = {
+AnimeCamera g_cam_main_config_siro = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -50,7 +50,7 @@ AnimeCam g_cam_main_config_siro = {
     120.0f,
 };
 
-AnimeCam g_cam_main_config_machi = {
+AnimeCamera g_cam_main_config_machi = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -71,7 +71,7 @@ AnimeCam g_cam_main_config_machi = {
     120.0f,
 };
 
-AnimeCam g_cam_main_config_other = {
+AnimeCamera g_cam_main_config_other = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -93,8 +93,8 @@ AnimeCam g_cam_main_config_other = {
 };
 
 // <<<<< bss >>>>>
-AnimeCam      g_cam_main_cam[1];
-AnimeCam      g_cam_main_head_cam;
+AnimeCamera   g_cam_main_cam[1];
+AnimeCamera   g_cam_main_head_cam;
 CamRail       g_cam_main_rail_keys[RAIL_MAX];
 float         g_cam_main_rail_lengths[30];
 float         g_cam_main_rail_len;
@@ -122,17 +122,17 @@ void cam_main_create(void)
     g_cam_main_head_cam = g_cam_main_cam[0];
 #endif
 
-    g_cam_task = tsk_create_model_last(cam_main_idle, (unsigned int)g_cam_main_cam + ANIME_KIND_CAM,
-                                       g_gfx_data_lit_tex_edge_dl, 250.0f, 15.0f, 250.0f, 0, 0, 0,
-                                       1.0f, 1.0f, 1.0f, 0, 0);
+    g_cam_task = tsk_create_model_last(
+        cam_main_idle, (unsigned int)g_cam_main_cam + ANIME_KIND_CAMERA, g_gfx_data_lit_tex_edge_dl,
+        250.0f, 15.0f, 250.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     g_cam_obj = (ObjSolid *)g_cam_task->obj_head;
     g_pl_init_head_cam_objs[0] = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
-    tsk_set_model_files(g_cam_task, (unsigned int)&g_cam_main_head_cam + ANIME_KIND_CAM,
+    tsk_set_model_waves(g_cam_task, (unsigned int)&g_cam_main_head_cam + ANIME_KIND_CAMERA,
                         g_gfx_data_clear_depth_branch_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f,
                         1.0f, 0, 0, 0);
     g_pl_init_head_cam_objs[0]->hidden = 1;
     g_pl_init_joy_cam_model = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
-    tsk_set_model_files(g_cam_task, 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0, 0);
+    tsk_set_model_waves(g_cam_task, 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0, 0);
     g_pl_init_joy_cam_model->hidden = 1;
     g_pl_1->Pcamera = g_cam_task;
     g_pl_1->Pjoypad = 0;
@@ -140,7 +140,7 @@ void cam_main_create(void)
     g_sys_real.culling_disabled = 1;
 }
 
-void cam_main_get_stage_config(AnimeCam *camera)
+void cam_main_get_stage_config(AnimeCamera *camera)
 {
     float joy_dist;
     float swim_dist;
@@ -169,9 +169,9 @@ void cam_main_reset_to_stage(unsigned char mode)
     cam_main_reset(g_cam_task, (ObjSolid *)g_cam_task->obj_head);
 }
 
-void cam_main_ease_fov(Task *task, AnimeCam *key)
+void cam_main_ease_fov(Task *task, AnimeCamera *key)
 {
-    AnimeCam config;
+    AnimeCamera config;
     unsigned short step;
 
     cam_main_get_stage_config(&config);
@@ -188,7 +188,7 @@ void cam_main_ease_fov(Task *task, AnimeCam *key)
 
 void cam_main_reset(Task *task, ObjSolid *obj)
 {
-    void (*steps[])(Task *, AnimeCam *) = {
+    void (*steps[])(Task *, AnimeCamera *) = {
         cam_main_shift_pl_near, cam_main_shift_pl_far,      cam_main_key_fixed,
         cam_main_key_behind,    cam_main_key_behind_offset,
     };
@@ -196,7 +196,7 @@ void cam_main_reset(Task *task, ObjSolid *obj)
     float move[3];
     float sin;
     float cos;
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     ObjSolid *model = obj;
     float distance;
     unsigned char mode = task->Cmode;
@@ -276,38 +276,38 @@ void cam_main_reset(Task *task, ObjSolid *obj)
     }
 }
 
-void cam_main_shift_pl_near(Task *task, AnimeCam *key)
+void cam_main_shift_pl_near(Task *task, AnimeCamera *key)
 {
     cam_main_shift_pl_objs(task, 20.0f);
     cam_main_key_try_fixed(task, key);
 }
 
-void cam_main_shift_pl_far(Task *task, AnimeCam *key)
+void cam_main_shift_pl_far(Task *task, AnimeCamera *key)
 {
     cam_main_shift_pl_objs(task, trig_cosf(task->Cpitch) * task->Ctarget_dist);
     cam_main_key_try_fixed(task, key);
 }
 
-void cam_main_key_fixed(Task *task, AnimeCam *key)
+void cam_main_key_fixed(Task *task, AnimeCamera *key)
 {
     cam_main_key_try_fixed(task, key);
 }
 
-void cam_main_key_behind(Task *task, AnimeCam *key)
+void cam_main_key_behind(Task *task, AnimeCamera *key)
 {
     if (!cam_main_key_try_fixed(task, key)) {
         cam_main_point_facing(task, key, 0, (task->Centry_param & 7) << 7);
     }
 }
 
-void cam_main_key_behind_offset(Task *task, AnimeCam *key)
+void cam_main_key_behind_offset(Task *task, AnimeCamera *key)
 {
     if (!cam_main_key_try_fixed(task, key)) {
         cam_main_point_facing(task, key, task->Cyaw_shift, (task->Centry_param & 7) << 7);
     }
 }
 
-int cam_main_key_try_fixed(Task *task, AnimeCam *key)
+int cam_main_key_try_fixed(Task *task, AnimeCamera *key)
 {
     if (task->exec[1] == cam_mode_update_rail) {
         cam_main_rail_setup(task, key);
@@ -343,10 +343,10 @@ void cam_main_shift_pl_objs(Task *task, float distance)
         g_pl_1_sld->tz + move[2] * distance;
 }
 
-unsigned short cam_main_point_facing(Task *task, AnimeCam *key, unsigned short step,
+unsigned short cam_main_point_facing(Task *task, AnimeCamera *key, unsigned short step,
                                      unsigned short offset)
 {
-    AnimeCam config;
+    AnimeCamera config;
     Vec3f dir;
     Vec3f view;
     float speed;
@@ -379,7 +379,7 @@ unsigned short cam_main_point_facing(Task *task, AnimeCam *key, unsigned short s
     return task->Cyaw;
 }
 
-void cam_main_key_place_eye(Task *task, AnimeCam *key)
+void cam_main_key_place_eye(Task *task, AnimeCamera *key)
 {
     ColHit ray;
     float scale;
@@ -415,7 +415,7 @@ void cam_main_key_place_eye(Task *task, AnimeCam *key)
     key->eye.z = offset->z + key->at.z;
 }
 
-void cam_main_rail_setup(Task *task, AnimeCam *key)
+void cam_main_rail_setup(Task *task, AnimeCamera *key)
 {
     unsigned char i;
     unsigned char next;
@@ -492,7 +492,7 @@ void cam_main_rail_setup(Task *task, AnimeCam *key)
     }
 }
 
-signed char cam_main_rail_move(Task *task, AnimeCam *key)
+signed char cam_main_rail_move(Task *task, AnimeCamera *key)
 {
     float limit = 6.0f;
     unsigned char i;
@@ -760,7 +760,7 @@ float cam_main_rail_get_dist(unsigned char point, float distance)
     return result;
 }
 
-void cam_main_rail_find_near(Task *task, AnimeCam *key)
+void cam_main_rail_find_near(Task *task, AnimeCamera *key)
 {
     float radius_sq;
     float rel[3];
@@ -901,17 +901,17 @@ void cam_main_rail_add_point(Vec3f *dir, unsigned char section, unsigned char ke
 
 void cam_main_rail_load(Task *task)
 {
-    unsigned char *file = amem_alloc(g_sys->memory_blocks, FILE_RAM_SIZE(rail_data));
+    unsigned char *wave = amem_alloc(g_sys->memory_blocks, WAVE_RAM_SIZE(rail_data));
     unsigned int *offsets;
     CamRail *key;
     CamRail *end;
 
-    rom_file_load(FILE_RAIL_DATA, file);
-    offsets = (unsigned int *)(file + (unsigned int)g_rail_data_rails);
-    key = (CamRail *)(offsets[task->Crail_idx] - FILE_RAM_START(rail_data) + (unsigned int)file);
+    rom_wave_load(WAVE_RAIL_DATA, wave);
+    offsets = (unsigned int *)(wave + (unsigned int)g_rail_data_rails);
+    key = (CamRail *)(offsets[task->Crail_idx] - WAVE_RAM_START(rail_data) + (unsigned int)wave);
 
     end =
-        (CamRail *)(offsets[task->Crail_idx + 1] - FILE_RAM_START(rail_data) + (unsigned int)file);
+        (CamRail *)(offsets[task->Crail_idx + 1] - WAVE_RAM_START(rail_data) + (unsigned int)wave);
     if (end - key >= RAIL_MAX) {
         PRINTF(("ERROR!! rail_no_max が RAIL_MAX を超えてます。\n"));
         end = key + RAIL_MAX;
@@ -924,7 +924,7 @@ void cam_main_rail_load(Task *task)
         key++;
     }
 
-    amem_free(g_sys->memory_blocks, file);
+    amem_free(g_sys->memory_blocks, wave);
 }
 
 // clang-format off

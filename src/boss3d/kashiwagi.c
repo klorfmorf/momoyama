@@ -25,42 +25,42 @@
 #include "sys/vram.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/boss3d_uni/boss3d_uni.h"
 #include "gfx/kashiwagi/kashiwagi.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-Boss3dModelAnim g_kashiwagi_anim_stand = { (unsigned int)g_kashiwagi_anim_EEC + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_stand = { (unsigned int)g_kashiwagi_anim_EEC + ANIME_KIND_ANIME, 5, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_dodge = { (unsigned int)g_kashiwagi_anim_22DC + ANIME_KIND_ANIME, 13, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_dodge = { (unsigned int)g_kashiwagi_anim_22DC + ANIME_KIND_ANIME, 13, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_hurt = { (unsigned int)g_kashiwagi_anim_3700 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_hurt = { (unsigned int)g_kashiwagi_anim_3700 + ANIME_KIND_ANIME, 25, WAVE_KASHIWAGI };
 
 Boss3dModelAnim g_kashiwagi_anim_tossed = {
-    (unsigned int)g_kashiwagi_anim_42AC + ANIME_KIND_ANIME, 40, FILE_KASHIWAGI,
+    (unsigned int)g_kashiwagi_anim_42AC + ANIME_KIND_ANIME, 40, WAVE_KASHIWAGI,
 };
 
 Boss3dModelAnim g_kashiwagi_anim_flinch = {
-    (unsigned int)g_kashiwagi_anim_4A80 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI,
+    (unsigned int)g_kashiwagi_anim_4A80 + ANIME_KIND_ANIME, 25, WAVE_KASHIWAGI,
 };
 
-Boss3dModelAnim g_kashiwagi_anim_jump = { (unsigned int)g_kashiwagi_anim_51C4 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_jump = { (unsigned int)g_kashiwagi_anim_51C4 + ANIME_KIND_ANIME, 25, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_fly = { (unsigned int)g_kashiwagi_anim_58E8 + ANIME_KIND_ANIME, 30, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_fly = { (unsigned int)g_kashiwagi_anim_58E8 + ANIME_KIND_ANIME, 30, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_swing = { (unsigned int)g_kashiwagi_anim_1CDC + ANIME_KIND_ANIME, 34, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_swing = { (unsigned int)g_kashiwagi_anim_1CDC + ANIME_KIND_ANIME, 34, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_sakura = { (unsigned int)g_kashiwagi_anim_6080 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_sakura = { (unsigned int)g_kashiwagi_anim_6080 + ANIME_KIND_ANIME, 25, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_ready = { (unsigned int)g_kashiwagi_anim_28F4 + ANIME_KIND_ANIME, 15, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_ready = { (unsigned int)g_kashiwagi_anim_28F4 + ANIME_KIND_ANIME, 15, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_pose = { (unsigned int)g_kashiwagi_anim_2B3C + ANIME_KIND_ANIME, 33, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_pose = { (unsigned int)g_kashiwagi_anim_2B3C + ANIME_KIND_ANIME, 33, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_rush = { (unsigned int)g_kashiwagi_anim_2F34 + ANIME_KIND_ANIME, 7, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_rush = { (unsigned int)g_kashiwagi_anim_2F34 + ANIME_KIND_ANIME, 7, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_defeat = { (unsigned int)g_kashiwagi_anim_633C + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_defeat = { (unsigned int)g_kashiwagi_anim_633C + ANIME_KIND_ANIME, 5, WAVE_KASHIWAGI };
 
 Vec3f g_kashiwagi_umbrella_offsets[4] = {
     { -200.0f, 410.0f, 150.0f },
@@ -76,9 +76,9 @@ Boss3dShotSpec g_kashiwagi_umbrella_specs[4] = {
     { { 4.5f, 2.5f, 5.0f }, 10, { 0, 0 } },
 };
 
-Boss3dModelAnim g_kashiwagi_petals_anim = { (unsigned int)g_kashiwagi_anim_BEC + ANIME_KIND_ANIME, 19, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_petals_anim = { (unsigned int)g_kashiwagi_anim_BEC + ANIME_KIND_ANIME, 19, WAVE_KASHIWAGI };
 
-Boss3dModelAnim g_kashiwagi_anim_unused = { (unsigned int)g_kashiwagi_anim_C34 + ANIME_KIND_ANIME, 20, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_unused = { (unsigned int)g_kashiwagi_anim_C34 + ANIME_KIND_ANIME, 20, WAVE_KASHIWAGI };
 
 // <<<<< bss >>>>>
 unsigned char *g_kashiwagi_buf;
@@ -88,7 +88,7 @@ void kashiwagi_init(Task *task, ObjSolid *obj)
 {
     ObjSolid *model = okutani_add_solid(task, (unsigned int)g_kashiwagi_anim_EEC + ANIME_KIND_ANIME,
                                         g_impact_atk_decal_dl, 0.0f, 100.0f, -500.0f, 0, 0, 0, 0.3f,
-                                        0.3f, 0.3f, FILE_KASHIWAGI, 0);
+                                        0.3f, 0.3f, WAVE_KASHIWAGI, 0);
 
     model->cull = 0;
     boss3D_all_work->boss_model = model;
@@ -2180,7 +2180,7 @@ int kashiwagi_umbrella_create(unsigned char index)
     umbrella = tsk_create_model_last(kashiwagi_umbrella_rise, ANIME_MODEL(g_kashiwagi_dl_F7C0),
                                      g_impact_atk_decal_dl, x, y, z, boss_model->rx, boss_model->ry,
                                      boss_model->rz, boss_model->sx, boss_model->sy, boss_model->sz,
-                                     FILE_KASHIWAGI, 0);
+                                     WAVE_KASHIWAGI, 0);
     if (umbrella != NULL) {
         impact_atk_effect_fly_create(umbrella, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK,
                                      boss_model->sx * 3.0f, x, y, z);
@@ -2300,7 +2300,7 @@ int kashiwagi_open_umbrella_create(Task *task)
     z = model->tz + z;
     umbrella = tsk_create_model_last(kashiwagi_open_umbrella_main, ANIME_MODEL(g_kashiwagi_dl_FE80),
                                      g_impact_atk_decal_dl, x, y, z, 0, 0, 0, model->sx, model->sy,
-                                     model->sz, FILE_KASHIWAGI, 0);
+                                     model->sz, WAVE_KASHIWAGI, 0);
     if (umbrella != NULL) {
         impact_atk_effect_fly_create(umbrella, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK, model->sx * 3.0f,
                                      x, y, z);
@@ -2372,7 +2372,7 @@ Task *kashiwagi_palm_create(Task *task)
     hand =
         tsk_create_model_last(kashiwagi_palm_main, ANIME_MODEL(g_kashiwagi_dl_F3B0),
                               g_impact_atk_glow_dl, head->tx, head->ty, head->tz, head->rx,
-                              head->ry, head->rz, head->sx, head->sy, head->sz, FILE_KASHIWAGI, 0);
+                              head->ry, head->rz, head->sx, head->sy, head->sz, WAVE_KASHIWAGI, 0);
     if (hand != NULL) {
         model = (ObjSolid *)hand->obj_head;
         hand->hit_flags = HIT_FLAG_ATK;
@@ -2471,7 +2471,7 @@ Task *kashiwagi_palm_glow_create(Task *task)
     glow =
         tsk_create_model_last(kashiwagi_palm_glow_main, ANIME_MODEL(g_kashiwagi_dl_F3B0),
                               g_impact_atk_glow_dl, head->tx, head->ty, head->tz, head->rx,
-                              head->ry, head->rz, head->sx, head->sy, head->sz, FILE_KASHIWAGI, 0);
+                              head->ry, head->rz, head->sx, head->sy, head->sz, WAVE_KASHIWAGI, 0);
     if (glow != NULL) {
         model = (ObjSolid *)glow->obj_head;
         glow->BSpalm_source = head;
@@ -2519,7 +2519,7 @@ int kashiwagi_palm_print_create(Task *task)
     flash = tsk_create_model_last_from(boss3D_all_work->BOSS_MAIN, kashiwagi_palm_print_main,
                                        ANIME_MODEL(g_kashiwagi_dl_F3B0), g_impact_atk_glow_dl, x, y,
                                        z, 0x8000, 0x8000, 0x8000, head->sx, head->sy, head->sz,
-                                       FILE_KASHIWAGI, 0);
+                                       WAVE_KASHIWAGI, 0);
     if (flash != NULL) {
         model = (ObjSolid *)flash->obj_head;
         flash->BSpalm_print_alpha = 230;
@@ -2644,7 +2644,7 @@ int kashiwagi_geta_print_create(Task *task, unsigned char variant)
 
     print = tsk_create_model_last(kashiwagi_geta_print_main, id, NULL, x, y, z, 0x8000, 0x8000,
                                   0x8000, boss_head->sx * 0.7, boss_head->sy * 0.7,
-                                  boss_head->sz * 0.7, FILE_KASHIWAGI, 0);
+                                  boss_head->sz * 0.7, WAVE_KASHIWAGI, 0);
     if (print != NULL) {
         model = (ObjSolid *)print->obj_head;
         print->BSgeta_print_alpha = 255;
@@ -2682,7 +2682,7 @@ void kashiwagi_geta_print_main(Task *task, ObjSolid *obj)
         task->BStimer = 8;
         copy = tsk_create_model_last(kashiwagi_geta_print_fade, obj->AModel, NULL, obj->tx, obj->ty,
                                      obj->tz, 0x8000, 0x8000, 0x8000, obj->sx, obj->sy, obj->sz,
-                                     FILE_KASHIWAGI, 0);
+                                     WAVE_KASHIWAGI, 0);
         if (copy != NULL) {
             copy_model = (ObjSolid *)copy->obj_head;
             copy->BSgeta_print_alpha = 180;
@@ -2724,7 +2724,7 @@ Task *kashiwagi_petals_create(Task *task, float size, unsigned char kind)
 
     piece = tsk_create_model_last(kashiwagi_petals_grow,
                                   (unsigned int)g_kashiwagi_anim_BEC + ANIME_KIND_ANIME, NULL, 0, 0,
-                                  0, model->rx, model->ry, model->rz, 0, 0, 0, FILE_KASHIWAGI, 0);
+                                  0, model->rx, model->ry, model->rz, 0, 0, 0, WAVE_KASHIWAGI, 0);
     if (piece == NULL) {
         return NULL;
     }
@@ -2872,7 +2872,7 @@ Task *kashiwagi_sakura_ring_create(Task *task, float size)
 
     ring = tsk_create_model_last(kashiwagi_sakura_ring_main, ANIME_MODEL(g_boss3d_uni_dl_BAB0),
                                  NULL, model->tx + x, model->ty + y, model->tz + z, model->sx,
-                                 model->sy, model->sz, 0, 0, 0, FILE_BOSS3D_UNI, 0);
+                                 model->sy, model->sz, 0, 0, 0, WAVE_BOSS3D_UNI, 0);
     if (ring != NULL) {
         ring->BSbuf00_fl = size;
         okutani_set_vel_to(4.0f, 0, 0, -20.0f, ring);
@@ -2939,7 +2939,7 @@ Task *kashiwagi_double_create(Task *task)
     ObjSolid *boss_model = (ObjSolid *)boss3D_all_work->BOSS_MAIN->obj_head;
     Task *copy = (Task *)tsk_create_model_last(kashiwagi_double_appear, 0, NULL, 0.0f, -100.0f,
                                                -300.0f, 0, 0, 0, boss_model->sx, boss_model->sy,
-                                               boss_model->sz, FILE_KASHIWAGI, 0);
+                                               boss_model->sz, WAVE_KASHIWAGI, 0);
     ObjSolid *model;
     Gfx *list;
 
@@ -3303,13 +3303,13 @@ void kashiwagi_hover_main(Task *task, ObjSolid *obj)
             id = ANIME_MODEL(g_boss3d_uni_dl_BAB0);
             tsk_create_model_last(kashiwagi_hover_init, id, g_impact_atk_decal_dl, model->tx + x,
                                   model->ty - 100.0f, model->tz + z, model->rx, model->ry,
-                                  model->rz, 0.0f, model->sy, 0.0f, FILE_BOSS3D_UNI, 0);
+                                  model->rz, 0.0f, model->sy, 0.0f, WAVE_BOSS3D_UNI, 0);
         } else if (task->BStimer == 1) {
             okutani_polar_to_xy(-30.0f, 0x400 - model->ry, &x, &z);
             id = ANIME_MODEL(g_boss3d_uni_dl_BAB0);
             tsk_create_model_last(kashiwagi_hover_init, id, g_impact_atk_decal_dl, model->tx + x,
                                   model->ty - 100.0f, model->tz + z, model->rx, model->ry,
-                                  model->rz, 0.0f, model->sy, 0.0f, FILE_BOSS3D_UNI, 0);
+                                  model->rz, 0.0f, model->sy, 0.0f, WAVE_BOSS3D_UNI, 0);
         }
     }
 
@@ -3438,7 +3438,7 @@ void kashiwagi_intro_wait(Task *task, ObjSolid *obj)
 
 void kashiwagi_intro_pan(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (task->BStimer != 0) {
         task->BStimer--;
@@ -3459,7 +3459,7 @@ void kashiwagi_intro_pan(Task *task, ObjSolid *obj)
 
 void kashiwagi_intro_dolly(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (task->BStimer != 0) {
         task->BStimer--;
@@ -3482,7 +3482,7 @@ void kashiwagi_intro_dolly(Task *task, ObjSolid *obj)
 
 void kashiwagi_intro_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (boss3D_all_work->demo_phase == 0) {
         if (task->BStimer > 0) {
@@ -3506,7 +3506,7 @@ void kashiwagi_intro_end(Task *task, ObjSolid *obj)
 
 void kashiwagi_intro_skip(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *boss_model;
 
     camera->eye.z = 0.0f;
@@ -3536,7 +3536,7 @@ void kashiwagi_intro_skip(Task *task, ObjSolid *obj)
 
 void kashiwagi_defeat_cam_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = boss3D_all_work->BOSS_MAIN;
     ObjSolid *boss_model = (ObjSolid *)boss->obj_head;
 
@@ -3560,7 +3560,7 @@ void kashiwagi_defeat_cam_init(Task *task, ObjSolid *obj)
 void kashiwagi_defeat_cam_start(Task *task, ObjSolid *obj)
 {
     int angle = 0xAB;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -3585,7 +3585,7 @@ void kashiwagi_defeat_cam_start(Task *task, ObjSolid *obj)
 void kashiwagi_defeat_cam_turn(Task *header, ObjSolid *nodes)
 {
     Task *task = header;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -3770,7 +3770,7 @@ void kashiwagi_defeat_smoke(Task *task)
 
 void kashiwagi_victory_cam_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     camera->eye.x = 0.0f;
     camera->eye.y = 0.0f;
@@ -3901,7 +3901,7 @@ Task *kashiwagi_create(void)
 void kashiwagi_intro_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     work->demo_lock = 1;
     work->demo_phase = 0;
@@ -3926,7 +3926,7 @@ void kashiwagi_intro_start(void)
 void kashiwagi_defeat_demo_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = work->BOSS_MAIN;
     ObjSolid *model = (ObjSolid *)boss->obj_head;
 

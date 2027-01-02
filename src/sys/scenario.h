@@ -66,7 +66,7 @@ typedef struct ScenarioProgress {
     /* 0x0A */ unsigned short hurry;
     /* 0x0C */ int choice_state;
     /* 0x10 */ int wait_frames;
-    /* 0x14 */ unsigned int file_addr;
+    /* 0x14 */ unsigned int wave_addr;
 } ScenarioProgress;  // size = 0x18
 
 typedef struct ScenarioButton {
@@ -91,7 +91,7 @@ typedef struct ScenarioWork {
 
 #define SCENARIO_WORK(task) ((ScenarioWork *)(task)->work.words)
 
-char *scenario_get_file_name(int id);
+char *scenario_get_wave_name(int id);
 void scenario_task_main(Task *task, Obj *obj);
 void scenario_task_init(Task *task, Obj *obj);
 void scenario_create_task(void);

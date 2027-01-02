@@ -18,7 +18,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/takosanba/takosanba.h"
 #include "gfx/tatunootosigo/tatunootosigo.h"
 
@@ -274,8 +274,8 @@ void tatunootosigo_shoot(Task *task, ObjSolid *obj)
                                      12.0f, 12.0f, 0);
     if (fire != NULL) {
         (*sd_location_play_solid_yaw_range)(0x259, g_cam_main_cam, obj, 400.0f);
-        fire->file.file_id = FILE_ENEMIES_5_TLB;
-        fire->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_5_TLB);
+        fire->wave.wave_no = WAVE_ENEMIES_5_TLB;
+        fire->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_5_TLB);
     }
 
     (*tsk_chg)(tatunootosigo_wait_anim);
@@ -436,8 +436,8 @@ void takosanba_shoot(Task *task, ObjSolid *obj)
                                      5.0f, 0);
     if (fire != NULL) {
         (*sd_location_play_solid_yaw_range)(0x259, g_cam_main_cam, obj, 400.0f);
-        fire->file.file_id = FILE_ENEMIES_5_TLB;
-        fire->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_5_TLB);
+        fire->wave.wave_no = WAVE_ENEMIES_5_TLB;
+        fire->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_5_TLB);
     }
 
     task->Etimer = 60;
@@ -605,8 +605,8 @@ void flamejet_main(Task *task, ObjSolid *obj)
                 flame = (*ene_move_bullet_create)(task, flamejet_flame_init, ENE_CATEGORY_BULLET,
                                                   0.0f, 1.0f, 0.0f, 0);
                 if (flame != NULL) {
-                    flame->file.file_id = FILE_ENEMIES_5_TLB;
-                    flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_5_TLB);
+                    flame->wave.wave_no = WAVE_ENEMIES_5_TLB;
+                    flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_5_TLB);
                     flame->Eflame_jet = task;
                     flame->Eflame_kind = 0x10;
                 }
@@ -616,8 +616,8 @@ void flamejet_main(Task *task, ObjSolid *obj)
                 flame = (*ene_move_bullet_create)(task, flamejet_flame_init, ENE_CATEGORY_BULLET,
                                                   0.0f, 1.0f, 0.0f, 0);
                 if (flame != NULL) {
-                    flame->file.file_id = FILE_ENEMIES_5_TLB;
-                    flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_5_TLB);
+                    flame->wave.wave_no = WAVE_ENEMIES_5_TLB;
+                    flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_5_TLB);
                     flame->Eflame_jet = task;
                     flame->Eflame_kind = 0x20;
                 }
@@ -627,8 +627,8 @@ void flamejet_main(Task *task, ObjSolid *obj)
                 flame = (*ene_move_bullet_create)(task, flamejet_flame_init, ENE_CATEGORY_BULLET,
                                                   0.0f, 1.0f, 0.0f, 0);
                 if (flame != NULL) {
-                    flame->file.file_id = FILE_ENEMIES_5_TLB;
-                    flame->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_5_TLB);
+                    flame->wave.wave_no = WAVE_ENEMIES_5_TLB;
+                    flame->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_5_TLB);
                     flame->Eflame_jet = task;
                     flame->Eflame_kind = 0x40;
                 }

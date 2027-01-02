@@ -49,7 +49,7 @@ typedef struct ShopDepartureWork {
 typedef struct ShopSceneCamWork {
     /* 0x00 */ Task *cam;
     /* 0x04 */ int value;
-    /* 0x08 */ AnimeCam *key;
+    /* 0x08 */ AnimeCamera *key;
     /* 0x0C */ float at_height;
     /* 0x10 */ float pair_at_height;
     /* 0x14 */ float pair_eye_height;

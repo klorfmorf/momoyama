@@ -10,7 +10,7 @@ typedef struct UshiwakaSubWork {
     /* 0x04 */ Task *koro;
     /* 0x08 */ Task *cam;
     /* 0x0C */ Task *light;
-    /* 0x10 */ AnimeCam *key;
+    /* 0x10 */ AnimeCamera *key;
 } UshiwakaSubWork;  // size = 0x14
 
 typedef struct UshiwakaWork {

@@ -12,7 +12,7 @@ typedef struct RyuOchiDemoWork {
     /* 0x08 */ Task *flute;
     /* 0x0C */ unsigned char unk_0c[4];
     /* 0x10 */ Task *cam;
-    /* 0x14 */ AnimeCam *key;
+    /* 0x14 */ AnimeCamera *key;
 } RyuOchiDemoWork;  // size = 0x18
 
 #define Eryu_ochi_demo_work  work.E.buf[0].p

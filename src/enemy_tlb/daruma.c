@@ -26,7 +26,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/daruma/daruma.h"
 
 void Daruma_wait_pl(Task *task, ObjSolid *obj)
@@ -69,8 +69,8 @@ void Daruma_entry(Task *task, ObjSolid *obj)
 
         task->Edaruma_core = (*ene_util_create_child)(task, Daruma_core_start, ENE_CATEGORY_CHILD);
         if (task->Edaruma_core != NULL) {
-            task->Edaruma_core->file.file_id = FILE_DARUMA_TLB;
-            task->Edaruma_core->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+            task->Edaruma_core->wave.wave_no = WAVE_DARUMA_TLB;
+            task->Edaruma_core->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
             task->Edaruma_core->Ecore_body = task;
         }
 
@@ -763,8 +763,8 @@ void Daruma_bom_throw(Task *task, ObjSolid *obj)
         ball = (*ene_move_bullet_create)(task, Daruma_tama1, ENE_CATEGORY_BULLET, -19.0f, 33.5f,
                                          50.0f, 0);
         if (ball != NULL) {
-            ball->file.file_id = FILE_DARUMA_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+            ball->wave.wave_no = WAVE_DARUMA_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
             ball->Etama_thrower = task;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
@@ -842,8 +842,8 @@ void Daruma_tama1(Task *task, ObjSolid *obj)
 
     puff = (*ene_util_create_child)(task, ene_common_smoke_init, ENE_CATEGORY_EFFECT);
     if (puff != NULL) {
-        puff->file.file_id = FILE_DARUMA_TLB;
-        puff->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+        puff->wave.wave_no = WAVE_DARUMA_TLB;
+        puff->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
         puff->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_VISIBLE;
         node = (ObjSolid *)puff->obj_head;
         node->ty -= 3.0f;
@@ -862,8 +862,8 @@ void Daruma_tama_fly(Task *task, ObjSolid *obj)
                     | ENE_FLAG_FALL_OUT | ENE_FLAG_NO_DMG;
     trail = (*ene_util_create_child)(task, Daruma_tama_eff0, ENE_CATEGORY_EFFECT);
     if (trail != NULL) {
-        trail->file.file_id = FILE_DARUMA_TLB;
-        trail->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+        trail->wave.wave_no = WAVE_DARUMA_TLB;
+        trail->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
         node = (ObjSolid *)trail->obj_head;
         node->tx = task->Etama_prev_x;
         node->ty = task->Etama_prev_y;
@@ -880,16 +880,16 @@ void Daruma_tama_fly(Task *task, ObjSolid *obj)
         burst = (*ene_move_bullet_create)(task, Daruma_burst_start, ENE_CATEGORY_TOUCH, 0.0f, 0.0f,
                                           0.0f, 0);
         if (burst != NULL) {
-            burst->file.file_id = FILE_DARUMA_TLB;
-            burst->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+            burst->wave.wave_no = WAVE_DARUMA_TLB;
+            burst->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
             burst->Eburst_flags |= 0x80;
         }
 
         burst = (*ene_move_bullet_create)(task, Daruma_burst_start, ENE_CATEGORY_TOUCH, 0.0f, 0.0f,
                                           0.0f, 0);
         if (burst != NULL) {
-            burst->file.file_id = FILE_DARUMA_TLB;
-            burst->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+            burst->wave.wave_no = WAVE_DARUMA_TLB;
+            burst->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
             burst->Eburst_flags |= 0x100;
         }
 
@@ -1470,9 +1470,9 @@ void Daruma_life_cheak(Task *task)
 
             flash = (*ene_util_create_child)(task, Daruma_flash_start, ENE_CATEGORY_EFFECT);
             if (flash != NULL) {
-                flash->file.file_id = FILE_DARUMA_TLB;
+                flash->wave.wave_no = WAVE_DARUMA_TLB;
                 PRINTF(("ビ\n"));
-                flash->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                flash->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
 
                 flash_model = (ObjSolid *)flash->obj_head;
                 flash->Eflash_core = task;
@@ -1490,9 +1490,9 @@ void Daruma_life_cheak(Task *task)
 
             flash = (*ene_util_create_child)(task, Daruma_color_flash_start, ENE_CATEGORY_EFFECT);
             if (flash != NULL) {
-                flash->file.file_id = FILE_DARUMA_TLB;
+                flash->wave.wave_no = WAVE_DARUMA_TLB;
                 PRINTF(("カッ\n"));
-                flash->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                flash->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
 
                 flash_model = (ObjSolid *)flash->obj_head;
                 flash->Eflash_core = task;
@@ -1513,8 +1513,8 @@ void Daruma_life_cheak(Task *task)
                 for (i = 1; i < 7; i++) {
                     shard = (*ene_util_create_child)(task, Daruma_shard_start, ENE_CATEGORY_EFFECT);
                     if (shard != NULL) {
-                        shard->file.file_id = FILE_DARUMA_TLB;
-                        shard->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                        shard->wave.wave_no = WAVE_DARUMA_TLB;
+                        shard->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
                         shard->Eshard_core = task;
                     }
                 }
@@ -1529,8 +1529,8 @@ void Daruma_life_cheak(Task *task)
                 for (i = 1; i < 7; i++) {
                     shard = (*ene_util_create_child)(task, Daruma_shard_start, ENE_CATEGORY_EFFECT);
                     if (shard != NULL) {
-                        shard->file.file_id = FILE_DARUMA_TLB;
-                        shard->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                        shard->wave.wave_no = WAVE_DARUMA_TLB;
+                        shard->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
                         shard->Eshard_core = task;
                     }
                 }
@@ -1550,8 +1550,8 @@ void Daruma_life_cheak(Task *task)
                         shard =
                             (*ene_util_create_child)(task, Daruma_shard_start, ENE_CATEGORY_EFFECT);
                         if (shard != NULL) {
-                            shard->file.file_id = FILE_DARUMA_TLB;
-                            shard->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                            shard->wave.wave_no = WAVE_DARUMA_TLB;
+                            shard->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
                             shard->Eshard_core = task;
                         }
                     }
@@ -1567,8 +1567,8 @@ void Daruma_life_cheak(Task *task)
                 for (i = 1; i < 7; i++) {
                     shard = (*ene_util_create_child)(task, Daruma_shard_start, ENE_CATEGORY_EFFECT);
                     if (shard != NULL) {
-                        shard->file.file_id = FILE_DARUMA_TLB;
-                        shard->file.data = (*wave_uty_get_addr)(FILE_DARUMA_TLB);
+                        shard->wave.wave_no = WAVE_DARUMA_TLB;
+                        shard->wave.data = (*wave_uty_get_addr)(WAVE_DARUMA_TLB);
                         shard->Eshard_core = task;
                     }
                 }
@@ -1608,7 +1608,7 @@ void Daruma_life_cheak(Task *task)
 void Daruma_color_flash_start(Task *task, ObjSolid *obj)
 {
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE;
     PRINTF(("煙が、もくっ！\n"));
     task->Eflash_alpha = 0xFF;
     obj->init_glist =
@@ -1729,7 +1729,7 @@ void Daruma_shard(Task *task, ObjSolid *obj)
 
 void EBcamera_start(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key;
+    AnimeCamera *key;
     float dir_x;
     float dir_y;
     float dir_z;
@@ -1750,7 +1750,7 @@ void EBcamera_start(Task *task, ObjSolid *obj)
         (*dracam_set_view)(task->Ebcamera_cam, 0xB00);
         (*dracam_set_pos)(task->Ebcamera_cam, -154.0f, 420.0f, 42.0f);
         (*dracam_set_ipos)(task->Ebcamera_cam, -174.0f, 310.0f, -3.0f);
-        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
         task->Ebcamera_light = (*dralig_create)(task, 0);
         (*dralig_set_color)(task->Ebcamera_light, 0xFF, 0xFF, 0xFF);
@@ -1784,11 +1784,11 @@ void EBcamera_rise(Task *task, ObjSolid *obj)
     g_pl_1->Pangle = 0;
 
     if (!(task->Eplayer->ty < 300.0f)) {
-        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
         (*dracam_set_steps)(task->Ebcamera_cam, 50.0f);
         (*dracam_move_pos)(task->Ebcamera_cam, -154.0f, 322.0f, 42.0f);
         (*dracam_move_ipos)(task->Ebcamera_cam, -199.0f, 327.0f, -38.0f);
-        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
         task->Etimer = 0;
         (*tsk_chg)(EBcamera01);
@@ -1826,7 +1826,7 @@ void EBcamera_shot1(Task *task, ObjSolid *obj)
     (*dracam_set_steps)(task->Ebcamera_cam, 30.0f);
     (*dracam_move_pos)(task->Ebcamera_cam, -149.0f, 325.0f, -13.0f);
     (*dracam_move_ipos)(task->Ebcamera_cam, -344.0f, 330.0f, 147.0f);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     if (task->Etimer++ < 120) {
         return;
@@ -1841,7 +1841,7 @@ void EBcamera_shot2(Task *task, ObjSolid *obj)
 {
     (*dracam_set_pos)(task->Ebcamera_cam, -224.0f, 320.0f, 97.0f);
     (*dracam_set_ipos)(task->Ebcamera_cam, -334.0f, 335.0f, 157.0f);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     if ((*flag_test)(SAVE_FLAG_DARUMA_TURNED_RED)) {
         (*flag_clear)(SAVE_FLAG_DARUMA_TURNED_RED);
@@ -1853,7 +1853,7 @@ void EBcamera_shot3(Task *task, ObjSolid *obj)
 {
     (*dracam_set_steps)(task->Ebcamera_cam, 10.0f);
     (*dracam_move_ipos)(task->Ebcamera_cam, -334.0f, 410.0f, 157.0f);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     if ((*flag_test)(SAVE_FLAG_DARUMA_CHANGED)) {
         (*flag_clear)(SAVE_FLAG_DARUMA_CHANGED);
@@ -1865,7 +1865,7 @@ void EBcamera_shot4(Task *task, ObjSolid *obj)
 {
     (*dracam_set_steps)(task->Ebcamera_cam, 10.0f);
     (*dracam_move_ipos)(task->Ebcamera_cam, -334.0f, 325.0f, 157.0f);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     if ((*flag_test)(SAVE_FLAG_DARUMA_CHANGE_LANDED)) {
         (*flag_clear)(SAVE_FLAG_DARUMA_CHANGE_LANDED);
@@ -1878,13 +1878,13 @@ void EBcamera_shot5(Task *task, ObjSolid *obj)
 {
     (*dracam_set_pos)(task->Ebcamera_cam, -254.0f, 310.0f, 37.0f);
     (*dracam_set_ipos)(task->Ebcamera_cam, -334.0f, 350.0f, 177.0f);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
     (*tsk_chg)(EBcamera_close_bars);
 }
 
 void EBcamera_close_bars(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (task->Etimer++ < 80) {
         return;
@@ -1898,7 +1898,7 @@ void EBcamera_close_bars(Task *task, ObjSolid *obj)
     key->scissor1 = task->Ebcamera_cut_width;
     key->scissor2 = 320;
     key->scissor3 = 240 - task->Ebcamera_cut_width;
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     if (task->Ebcamera_cut_width == 0) {
         g_ene_mgr.lift_lock = 1;
@@ -1986,7 +1986,7 @@ void EBcamera_fight(Task *task, ObjSolid *obj)
         (*tsk_chg)(EBcamera_death);
     }
 
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
     dir_x = eye_x - g_ene_mgr.boss_x;
     dir_z = eye_z - g_ene_mgr.boss_z;
     dir_y = (*_nsqrtf)(dir_x * dir_x + dir_z * dir_z);
@@ -2011,7 +2011,7 @@ void EBcamera_close_up(Task *task, ObjSolid *obj)
     (*dracam_set_pos)(task->Ebcamera_cam, eye_x, eye_y, eye_z);
     (*dracam_set_ipos)(task->Ebcamera_cam, g_ene_mgr.boss_x, g_ene_mgr.boss_y + 35.0f,
                        g_ene_mgr.boss_z);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 
     dir_x = eye_x - g_ene_mgr.boss_x;
     dir_z = eye_z - g_ene_mgr.boss_z;
@@ -2046,7 +2046,7 @@ void EBcamera_return(Task *task, ObjSolid *obj)
 
     (*dracam_move_ipos)(task->Ebcamera_cam, g_ene_mgr.boss_x, 335.0f, g_ene_mgr.boss_z);
     (*dracam_move_pos)(task->Ebcamera_cam, eye_x, task->Ebcamera_back / 10 + 310, eye_z);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
     (*dracam_get_pos)(task->Ebcamera_cam, &eye_x, &eye_y, &eye_z);
 
     dir_x = eye_x - g_ene_mgr.boss_x;
@@ -2068,7 +2068,7 @@ void EBcamera_return(Task *task, ObjSolid *obj)
 
 void EBcamera_death(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key;
+    AnimeCamera *key;
     float dist;
     float eye_x;
     float eye_y;
@@ -2087,7 +2087,7 @@ void EBcamera_death(Task *task, ObjSolid *obj)
     (*dracam_move_ipos)(task->Ebcamera_cam,
                         (*trig_sin)(g_ene_mgr.boss_ry) * 10.0f + g_ene_mgr.boss_x, 355.0f,
                         (*trig_cos)(g_ene_mgr.boss_ry) * 10.0f + g_ene_mgr.boss_z);
-    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
     (*dracam_get_pos)(task->Ebcamera_cam, &eye_x, &eye_y, &eye_z);
 
     PRINTF(("cam_x %f, cam_y %f, cam_z %f\n", eye_x, eye_y, eye_z));
@@ -2116,7 +2116,7 @@ void EBcamera_death(Task *task, ObjSolid *obj)
 
 void EBcamera_death_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (*dracam_get_cam)(task->Ebcamera_cam);
+    AnimeCamera *key = (*dracam_get_cam)(task->Ebcamera_cam);
 
     task->Ebcamera_cut_width -= 2;
     PRINTF(("CUT_WIDTH %d", task->Ebcamera_cut_width));
@@ -2126,7 +2126,7 @@ void EBcamera_death_end(Task *task, ObjSolid *obj)
     key->scissor3 = 240 - task->Ebcamera_cut_width;
 
     if (task->Ebcamera_cut_width == 0) {
-        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+        (*dracam_copy_cam)(task->Ebcamera_cam, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
         (*flag_set)(SAVE_FLAG_DARUMA_CAM_DONE);
         (*ene_talk_unlock_input)();
         (*dracam_show_pl_cam)();

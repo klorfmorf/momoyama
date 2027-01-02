@@ -24,7 +24,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -655,9 +655,9 @@ void ene_talk_cam_to_world(ObjSolid *obj, float x, float y, float z, float *out_
     float dir[3];
     float out[3];
     float in[3];
-    AnimeCam *camera;
+    AnimeCamera *camera;
 
-    camera = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    camera = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     dir[0] = camera->eye.x - camera->at.x;
     dir[1] = camera->eye.y - camera->at.y;
     dir[2] = camera->eye.z - camera->at.z;
@@ -856,13 +856,13 @@ void ene_talk_set_anim_start(Task *task, int index, float scale, int loop)
 
     model->AModel = (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index];
     model->time = 0.0f;
-    model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
-    model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
+    model->SegWave[0].wave_no = *g_ene_common_kinds[task->Etype2 - 1]->wave_no;
+    model->SegWave[1].wave_no = g_ene_common_kinds[task->Etype2 - 1]->wave_no[1];
 
-    model->SegWave[2].file_id = FILE_ITEM_EFFECT;
-    if (model->SegWave[0].file_id == model->SegWave[1].file_id
-        || model->SegWave[0].file_id == model->SegWave[2].file_id) {
-        model->SegWave[0].file_id = 0;
+    model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
+    if (model->SegWave[0].wave_no == model->SegWave[1].wave_no
+        || model->SegWave[0].wave_no == model->SegWave[2].wave_no) {
+        model->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(model);
@@ -1107,13 +1107,13 @@ ObjSolid *ene_talk_add_model(Task *task, int index, float scale, int loop)
         model->AModel =
             (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
         model->time = 0.0f;
-        model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
-        model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
-        model->SegWave[2].file_id = FILE_ITEM_EFFECT;
+        model->SegWave[0].wave_no = *g_ene_common_kinds[task->Etype2 - 1]->wave_no;
+        model->SegWave[1].wave_no = g_ene_common_kinds[task->Etype2 - 1]->wave_no[1];
+        model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
 
-        if (prev->SegWave[0].file_id == prev->SegWave[1].file_id
-            || prev->SegWave[0].file_id == prev->SegWave[2].file_id) {
-            prev->SegWave[0].file_id = 0;
+        if (prev->SegWave[0].wave_no == prev->SegWave[1].wave_no
+            || prev->SegWave[0].wave_no == prev->SegWave[2].wave_no) {
+            prev->SegWave[0].wave_no = 0;
         }
 
         model->init_glist = prev->init_glist;

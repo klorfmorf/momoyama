@@ -26,7 +26,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -42,29 +42,29 @@ Vec3f g_ending_escape_pod_points[6] = {
 
 SplinePath g_ending_escape_pod_path = { 1, 4, 0.6f, g_ending_escape_pod_points };
 
-unsigned short g_ending_chr_files[] = { FILE_SC_EDING_TLB, FILE_EBISUMARU_DEMO, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KSMOKE, 0 };
+unsigned short g_ending_chr_waves[] = { WAVE_SC_EDING_TLB, WAVE_EBISUMARU_DEMO, WAVE_YAE_DEMO, WAVE_SASUKE_DEMO, WAVE_KSMOKE, 0 };
 
-unsigned short g_ending_impact_files[] = { FILE_IMPACT, 0 };
+unsigned short g_ending_impact_waves[] = { WAVE_IMPACT, 0 };
 
-unsigned short g_ending_space_files[] = { FILE_ENDING_SPACE, FILE_HAIKEI_SPACE, FILE_KIRAKIRA, FILE_IMPACT_BUST, FILE_BSPARK, 0 };
+unsigned short g_ending_space_waves[] = { WAVE_ENDING_SPACE, WAVE_HAIKEI_SPACE, WAVE_KIRAKIRA, WAVE_IMPACT_BUST, WAVE_BSPARK, 0 };
 
-unsigned short g_ending_mountains_files[] = { FILE_ENDING_YAMA, FILE_HAIKEI_SUNSET, 0 };
+unsigned short g_ending_mountains_waves[] = { WAVE_ENDING_YAMA, WAVE_HAIKEI_SUNSET, 0 };
 
-unsigned short g_ending_town_files[] = { FILE_ENDING_MATI, FILE_ENDING_PHOTO, 0 };
+unsigned short g_ending_town_waves[] = { WAVE_ENDING_MATI, WAVE_ENDING_PHOTO, 0 };
 // clang-format on
 
 void ending_load_chr(void)
 {
     PRINTF(("インパクト乗り込みデモ: vram の展開 \n"));
     g_rom_busy = 1;
-    wave_uty_load_list(g_ending_chr_files);
+    wave_uty_load_list(g_ending_chr_waves);
     g_rom_busy = 0;
 }
 
 void ending_load_impact(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(g_ending_impact_files);
+    wave_uty_load_list(g_ending_impact_waves);
     g_rom_busy = 0;
 }
 
@@ -73,19 +73,19 @@ void ending_clear_impact(void) {}
 void ending_load_space(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(g_ending_space_files);
+    wave_uty_load_list(g_ending_space_waves);
     g_rom_busy = 0;
 }
 
 void ending_clear_space(void)
 {
-    wave_uty_clear_file(FILE_ENDING_SPACE);
+    wave_uty_clear(WAVE_ENDING_SPACE);
 }
 
 void ending_load_mountains(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(g_ending_mountains_files);
+    wave_uty_load_list(g_ending_mountains_waves);
     g_rom_busy = 0;
 }
 
@@ -93,7 +93,7 @@ void ending_clear_mountains(void) {}
 
 void ending_load_town(void)
 {
-    wave_uty_load_list(g_ending_town_files);
+    wave_uty_load_list(g_ending_town_waves);
 }
 
 void ending_clear_town(void) {}
@@ -1336,7 +1336,7 @@ void ending_main(Task *ending, ObjSolid *obj)
     }
 
     if (L->camera != NULL && g_cam_obj != NULL) {
-        dracam_copy_cam(L->camera, (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+        dracam_copy_cam(L->camera, (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
     }
 
     L->timer++;
@@ -1351,7 +1351,7 @@ Task *ending_create(Task *task)
 {
     Task *ending = tsk_create_last_from(task, ending_main, 0);
     EndingSeqWork *L;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (ending == NULL) {
         PRINTF(("warning: not enough task work! \n"));

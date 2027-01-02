@@ -62,8 +62,8 @@ typedef struct BenkeiEbenkeiWork {
 #define BENKEI_EBENKEI_WORK(task) ((BenkeiEbenkeiWork *)&(task)->work.E.buf[0])
 
 Task *benkei_start_task(Task *parent, TaskFunc func, unsigned char category,
-                        unsigned short file_id);
-void benkei_load_files(void);
+                        unsigned short wave_no);
+void benkei_load_waves(void);
 void benkei_tinfo_load_sprites(void);
 void benkei_tinfo_free_sprites(void);
 void benkei_tinfo_task(Task *task, ObjSolid *obj);

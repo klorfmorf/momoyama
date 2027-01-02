@@ -12,7 +12,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/item_effect/item_effect.h"
 #include "gfx/water_tex/water_tex.h"
 
@@ -163,7 +163,7 @@ void ripple_sample_wave_init(Task *task, ObjSolid *obj)
     surface->flags = RIPPLE_SMOOTH | RIPPLE_TEXTURED | RIPPLE_XLU | RIPPLE_NO_SIMULATE
                    | RIPPLE_DOUBLE_BUF | RIPPLE_COPY_GLIST | RIPPLE_SCROLL;
 
-    texture = (unsigned short *)(*GetAddress)((int)g_water_tex_1, FILE_WATER_TEX);
+    texture = (unsigned short *)(*GetAddress)((int)g_water_tex_1, WAVE_WATER_TEX);
     surface->texture = texture;
     surface->r = 0x20;
     surface->g = 0x20;
@@ -441,7 +441,7 @@ void ripple_sample_uni_init(Task *task, ObjSolid *obj)
 
 unsigned short *ripple_sample_get_texture(void)
 {
-    unsigned int texture = (*GetAddress)((int)g_item_effect_tex_explosion_5, FILE_ITEM_EFFECT);
+    unsigned int texture = (*GetAddress)((int)g_item_effect_tex_explosion_5, WAVE_ITEM_EFFECT);
 
     if (texture == (unsigned int)-1) {
         PRINTF(("**** Ene_uni1 wave is not decoded ****\n"));

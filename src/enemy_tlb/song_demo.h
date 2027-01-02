@@ -22,7 +22,7 @@ typedef struct SongDemoWork {
     /* 0x54 */ Task *curtain;
     /* 0x58 */ Task *decoration;
     /* 0x5C */ Task *light;
-    /* 0x60 */ AnimeCam *key;
+    /* 0x60 */ AnimeCamera *key;
     /* 0x64 */ Vp *viewport;
 } SongDemoWork;  // size = 0x68
 
@@ -64,7 +64,7 @@ void song_demo_polon_idle(Task *task, ObjSolid *obj);
 void song_demo_otukitai_init(Task *task, ObjSolid *obj);
 void song_demo_otukitai_idle(Task *task, ObjSolid *obj);
 void song_demo_butai_light_scroll_by(Task *task, int scroll);
-void song_demo_load_files(void);
-void song_demo_clear_files(void);
+void song_demo_load_waves(void);
+void song_demo_clear_waves(void);
 
 #endif  // ENEMY_TLB_SONG_DEMO_H

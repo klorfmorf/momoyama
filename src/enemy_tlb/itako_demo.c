@@ -14,7 +14,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void itako_demo_main(Task *task, ObjSolid *obj)
 {
@@ -178,8 +178,8 @@ Task *itako_demo_mmimic_create(Task *demo)
     task->Etype2 = 984;
     task->Eflags_04 = ENE_FLAG_VISIBLE;
     task->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-    task->file.file_id = FILE_ITAKO_DEMO_TLB;
-    task->file.data = (*wave_uty_get_addr)(FILE_ITAKO_DEMO_TLB);
+    task->wave.wave_no = WAVE_ITAKO_DEMO_TLB;
+    task->wave.data = (*wave_uty_get_addr)(WAVE_ITAKO_DEMO_TLB);
     task->Eid = g_ene_mgr.next_id;
     g_ene_mgr.next_id++;
     itako_demo_mmimic_set_anim(task, 0, 0.5f);

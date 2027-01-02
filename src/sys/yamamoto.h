@@ -63,7 +63,7 @@ void yamamoto_nop(int a, int b);
 void yamamoto_print_sp_screens(int a);
 void init_sp_screen(void);
 int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned char fmt,
-                       unsigned char palette, void *data, unsigned short file);
+                       unsigned char palette, void *data, unsigned short wave);
 void yamamoto_free_tex(int index);
 void yamamoto_free_all_tex(void);
 void yamamoto_clear_sp_screen(int list);
@@ -90,7 +90,7 @@ Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned char *text);
 #endif
 Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place);
 int link2D_update(Task *task);
-AnimeCam *link2D_create_camera(Task *task, int count, int priority);
+AnimeCamera *link2D_create_camera(Task *task, int count, int priority);
 void link2D_move(Task *task, int dx, int dy);
 void link2D_set_solid_pos(ObjSolid *obj, int x, int y);
 void link2D_set_pos(Task *task, int x, int y);
@@ -109,7 +109,7 @@ ObjSolid *yamamoto_alloc_solid_back(void *task, int priority);
 void dbprint(void);
 void yamamoto_print_solid(ObjSolid *obj);
 
-extern AnimeCam g_yamamoto_link2D_cam;
+extern AnimeCamera g_yamamoto_link2D_cam;
 extern int g_yamamoto_font_width;
 extern int g_yamamoto_font_space_x;
 extern Gfx g_yamamoto_fill_dl[];

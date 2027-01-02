@@ -29,7 +29,7 @@
 #include "sys/vram.h"
 #include "sys/water.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/asiba5_uni_tex/asiba5_uni_tex.h"
 #include "gfx/belcon4/belcon4.h"
 #include "gfx/metal_tex/metal_tex.h"
@@ -332,29 +332,29 @@ void ufo_game_init(Task *task, ObjSolid *obj)
     PRINTF(("▽▲ミューティレートゲーム開始▼△\n"));
     arm = (*ene_util_create_child)(header, ufo_arm_init, ENE_CATEGORY_COL);
     if (arm != NULL) {
-        arm->file.file_id = FILE_GIMMICKS_1_TLB;
-        arm->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        arm->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        arm->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         arm->Efollower_parent = task;
     }
 
     pole = (*ene_util_create_child)(header, ufo_glass_init, ENE_CATEGORY_MAIN);
     if (pole != NULL) {
-        pole->file.file_id = FILE_GIMMICKS_1_TLB;
-        pole->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        pole->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        pole->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         pole->Efollower_parent = task;
     }
 
     conveyor = (*ene_util_create_child)(header, ufo_belcon_init, ENE_CATEGORY_COL);
     if (conveyor != NULL) {
-        conveyor->file.file_id = FILE_GIMMICKS_1_TLB;
-        conveyor->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        conveyor->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        conveyor->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         conveyor->Escroll_parent = task;
     }
 
     last = (*ene_util_create_child)(header, ufo_part_idle, ENE_CATEGORY_COL);
     if (last != NULL) {
-        last->file.file_id = FILE_GIMMICKS_1_TLB;
-        last->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        last->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        last->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         last->Efollower_parent = task;
     }
 
@@ -386,8 +386,8 @@ void ufo_arm_init(Task *task, ObjSolid *obj)
 
     child = (*ene_util_create_child)(task, ufo_pole_init, ENE_CATEGORY_MAIN);
     if (child != NULL) {
-        child->file.file_id = FILE_GIMMICKS_1_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        child->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         child->Efollower_parent = task;
     }
 
@@ -902,8 +902,8 @@ void ufo_belcon_init(Task *task, ObjSolid *obj)
 
     child = (*ene_util_create_child)(task, ufo_belcon_side_init, ENE_CATEGORY_COL);
     if (child != NULL) {
-        child->file.file_id = FILE_GIMMICKS_1_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        child->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         child->Efollower_parent = task;
     }
 
@@ -1062,15 +1062,15 @@ void ufo_panel_init(Task *task, ObjSolid *obj)
     part = (*ene_util_create_child)(task, ufo_right_switch_init, ENE_CATEGORY_COL);
     if (part != NULL) {
         part->Efollower_parent = task;
-        part->file.file_id = FILE_GIMMICKS_1_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
     }
 
     part2 = (*ene_util_create_child)(task, ufo_back_switch_init, ENE_CATEGORY_COL);
     if (part2 != NULL) {
         part2->Efollower_parent = task;
-        part2->file.file_id = FILE_GIMMICKS_1_TLB;
-        part2->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        part2->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        part2->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
     }
 
     (*tsk_chg)(ufo_panel_main);
@@ -1258,7 +1258,7 @@ void ufo_back_switch_rearm(Task *task, ObjSolid *obj)
 
 void ufo_cam_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     UfoCamWork *L;
     Task *cam;
 
@@ -1277,7 +1277,7 @@ void ufo_cam_init(Task *task, ObjSolid *obj)
 
 void ufo_cam_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     UfoCamWork *L = UFO_CAM_WORK(task);
     Task *cam;
 
@@ -1323,7 +1323,7 @@ void gimmicks_1_nop_12(void) {}
 
 void ufo_cam_explain(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     UfoCamWork *L = UFO_CAM_WORK(task);
     Task *cam;
 
@@ -1349,7 +1349,7 @@ void ufo_cam_explain_end(Task *task, ObjSolid *obj)
 
 void ufo_cam_play_view(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     UfoCamWork *L = UFO_CAM_WORK(task);
     int done;
 
@@ -1739,8 +1739,8 @@ void blade_launch(Task *task, ObjSolid *obj)
 
     if (child != NULL) {
         (*sd_location_play_solid_yaw_range)(0x271, g_cam_main_cam, obj, 400.0f);
-        child->file.file_id = FILE_GIMMICKS_1_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        child->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         child->Efollower_parent = task;
     }
 
@@ -1854,8 +1854,8 @@ void propeller_init(Task *task, ObjSolid *obj)
         part_model = (ObjSolid *)part->obj_head;
         part->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_ATK | ENE_FLAG_UNK_80
                         | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT | ENE_FLAG_HITTABLE;
-        part->file.file_id = FILE_GIMMICKS_1_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+        part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
         (*ene_util_set_model)(part, 0);
         part_model->init_glist = list;
     }
@@ -2514,8 +2514,8 @@ void belcon4_init(Task *task, ObjSolid *obj)
 
         part = (*ene_util_create_child)(task, belcon4_part_init, ENE_CATEGORY_MAIN);
         if (part != NULL) {
-            part->file.file_id = FILE_GIMMICKS_1_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             part->Econveyor_part_conveyor = task;
         }
     }
@@ -2533,8 +2533,8 @@ void belcon4_init(Task *task, ObjSolid *obj)
 
         part = (*ene_util_create_child)(task, belcon4_part_init, ENE_CATEGORY_MAIN);
         if (part != NULL) {
-            part->file.file_id = FILE_GIMMICKS_1_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             part->Econveyor_part_conveyor = task;
         }
     }
@@ -2552,8 +2552,8 @@ void belcon4_init(Task *task, ObjSolid *obj)
 
         part = (*ene_util_create_child)(task, belcon4_part_init, ENE_CATEGORY_MAIN);
         if (part != NULL) {
-            part->file.file_id = FILE_GIMMICKS_1_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             part->Econveyor_part_conveyor = task;
         }
     }
@@ -2571,8 +2571,8 @@ void belcon4_init(Task *task, ObjSolid *obj)
 
         part = (*ene_util_create_child)(task, belcon4_part_init, ENE_CATEGORY_MAIN);
         if (part != NULL) {
-            part->file.file_id = FILE_GIMMICKS_1_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             part->Econveyor_part_conveyor = task;
         }
     }
@@ -2590,8 +2590,8 @@ void belcon4_init(Task *task, ObjSolid *obj)
 
         part = (*ene_util_create_child)(task, belcon4_part_init, ENE_CATEGORY_MAIN);
         if (part != NULL) {
-            part->file.file_id = FILE_GIMMICKS_1_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            part->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             part->Econveyor_part_conveyor = task;
         }
     }
@@ -3104,8 +3104,8 @@ void uni_spawner(Task *task, ObjSolid *obj)
     if (g_sys->game_loops_count % ((*ene_util_rand)(20) + 30) == 0) {
         child = (*ene_util_create_child)(task, uni_init, ENE_CATEGORY_TOUCH);
         if (child != NULL) {
-            child->file.file_id = FILE_GIMMICKS_1_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_GIMMICKS_1_TLB);
+            child->wave.wave_no = WAVE_GIMMICKS_1_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_GIMMICKS_1_TLB);
             child_model = (ObjSolid *)child->obj_head;
             child_model->tx = 280.0f;
             child_model->ty = (*ene_util_rand)(50) - 780;

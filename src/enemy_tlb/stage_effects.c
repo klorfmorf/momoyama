@@ -21,7 +21,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/water_341/water_341.h"
 #include "gfx/water_tex/water_tex.h"
 
@@ -389,7 +389,7 @@ void stage_effects_wfsnd_volume_pan(Task *task, unsigned short sound, float rang
     float dist;
     float volume;
     float pan;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     ObjSolid *model = (ObjSolid *)task->obj_head;
     unsigned short side;
     unsigned short view;
@@ -431,7 +431,7 @@ void stage_effects_wfsnd_volume_pan(Task *task, unsigned short sound, float rang
 
 int stage_effects_wfsnd_is_cam_in_range(Task *task, float range)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     ObjSolid *model = (ObjSolid *)task->obj_head;
     float dx = model->tx - key->eye.x;
     float dy = model->ty - key->eye.y;
@@ -564,7 +564,7 @@ void stage_effects_sand_gen_wait_front(Task *task, ObjSolid *obj)
 
 void stage_effects_sand_smoke_init(Task *task, ObjSolid *obj)
 {
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_STAGE_COLLIDE
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_STAGE_COLLIDE
                     | ENE_FLAG_MOVE | ENE_FLAG_GRAVITY | ENE_FLAG_STAGE_PUSH;
     task->Ecol_mask = ENE_COL_GROUND | ENE_COL_EDGE_FRONT | ENE_COL_EDGE_BACK;
     task->Etype2 = 1;
@@ -878,7 +878,7 @@ void stage_effects_snow_centre(Task *task)
 
 void stage_effects_cam_view_point(Vec3f *out, float dist)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     Vec3f dir;
 
     PRINTF(("err: enemy_vram_add_set\n"));
@@ -909,12 +909,12 @@ void stage_effects_water_smoke_init(Task *task, ObjSolid *obj)
             break;
         }
 
-        puff->file.file_id = FILE_STAGE_EFFECTS_TLB;
-        puff->file.data = (*wave_uty_get_addr)(FILE_STAGE_EFFECTS_TLB);
+        puff->wave.wave_no = WAVE_STAGE_EFFECTS_TLB;
+        puff->wave.data = (*wave_uty_get_addr)(WAVE_STAGE_EFFECTS_TLB);
         node = (ObjSolid *)puff->obj_head;
 
         puff->Eflags_04 =
-            ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+            ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
         puff->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
         puff->Etype2 = 1;
 
@@ -1255,11 +1255,11 @@ void stage_effects_swing_head(Task *task, unsigned short max, unsigned short ste
 
 void stage_effects_follow_view(Task *task, float dist, Vec3f *dir)
 {
-    AnimeCam *key;
+    AnimeCamera *key;
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
     if (g_sys->pl_exists == 1 && g_pl_1 != NULL) {
-        key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+        key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
         dir->x = key->at.x - key->eye.x;
         dir->y = key->at.y - key->eye.y;
         dir->z = key->at.z - key->eye.z;

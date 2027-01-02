@@ -22,7 +22,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_enemy/bomber_enemy.h"
 
 // clang-format off
@@ -53,7 +53,7 @@ void bomber_tatuguruma_init(Task *task, ObjSolid *obj)
 
     obj->AModel = (unsigned int)g_bomber_enemy_tatuguruma_anim + ANIME_KIND_ANIME;
     node->AModel = (unsigned int)g_bomber_enemy_tatuguruma_2_anim + ANIME_KIND_ANIME;
-    node->SegWave[0].file_id = FILE_BOMBER_ENEMY;
+    node->SegWave[0].wave_no = WAVE_BOMBER_ENEMY;
     node->sx = 0.1f;
     node->sy = 0.1f;
     node->sz = 0.1f;

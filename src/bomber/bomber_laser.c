@@ -18,7 +18,7 @@
 #include "sys/solid_atari.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_big3/bomber_big3.h"
 
 // clang-format off
@@ -54,7 +54,7 @@ void bomber_laser_init(Task *task, ObjSolid *obj)
     node->init_glist = (Gfx *)((unsigned int)BOMBER_LASER_WORK(task)->dl | ANIME_GLIST_COPY);
     BOMBER_LASER_WORK(task)->prim_alpha = 0;
     BOMBER_LASER_WORK(task)->env_alpha = 0;
-    node->SegWave[0].file_id = FILE_BOMBER_BIG3;
+    node->SegWave[0].wave_no = WAVE_BOMBER_BIG3;
     wave_uty_set_solid_segments(node);
     node = obj;
 

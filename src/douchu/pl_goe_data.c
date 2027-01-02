@@ -3,7 +3,7 @@
  */
 
 #include "douchu/pl_goe_data.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/goemon/goemon.h"
 #include "gfx/goemon_motion/goemon_motion.h"
 

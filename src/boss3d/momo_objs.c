@@ -23,7 +23,7 @@
 #include "sys/vpak.h"
 #include "sys/warp.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/impact/impact.h"
 #include "gfx/kirakira/kirakira.h"
 #include "gfx/momo/momo.h"
@@ -51,10 +51,10 @@ MomoObjsSmallPeachStart g_momo_objs_small_peach_starts[6] = {
     { { 0.0f, -9.24f, 3.83f }, 30.0f },
 };
 
-Boss3dModelAnim g_momo_objs_impact_anim = { (unsigned int)g_impact_anim_42A0 + ANIME_KIND_ANIME, 11, FILE_IMPACT };
+Boss3dModelAnim g_momo_objs_impact_anim = { (unsigned int)g_impact_anim_42A0 + ANIME_KIND_ANIME, 11, WAVE_IMPACT };
 
 Boss3dModelAnim g_momo_objs_impact_turn_anim = {
-    (unsigned int)g_impact_anim_48F0 + ANIME_KIND_ANIME, 14, FILE_IMPACT,
+    (unsigned int)g_impact_anim_48F0 + ANIME_KIND_ANIME, 14, WAVE_IMPACT,
 };
 // clang-format on
 
@@ -70,7 +70,7 @@ Task *momo_objs_engine_glow_create(Task *task, float x, float y, float z, unsign
 
     glow = tsk_create_model_last_from(
         task, momo_objs_engine_glow_main, ANIME_MODEL(g_momo_dl_19430), g_impact_atk_aura_dl, 0.0f,
-        0.0f, 0.0f, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, FILE_MOMO, 0);
+        0.0f, 0.0f, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, WAVE_MOMO, 0);
     if (glow != NULL) {
         glow->BStimer = 0;
         glow->BSglow_owner = task;
@@ -153,7 +153,7 @@ int momo_objs_charged_fire_create(Task *task, float x, float y, float z, unsigne
 
     glow = tsk_create_model_last_from(
         task, momo_objs_charged_fire_charge, ANIME_MODEL(g_momo_dl_19430), g_impact_atk_aura_dl,
-        0.0f, 0.0f, 0.0f, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, FILE_MOMO, 0);
+        0.0f, 0.0f, 0.0f, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, WAVE_MOMO, 0);
     if (glow != NULL) {
         glow->BStimer = 0;
         glow->BSglow_owner = task;
@@ -302,7 +302,7 @@ int momo_objs_spark_gather_create(Task *task, float scale, float x, float y, flo
 
     spark = tsk_create_model_last_from(task, momo_objs_spark_main, ANIME_MODEL(g_kirakira_dl_170),
                                        g_impact_atk_aura_dl, x, y, z, 0x8000, 0x8000, 0x8000, scale,
-                                       scale, scale, FILE_KIRAKIRA, 0);
+                                       scale, scale, WAVE_KIRAKIRA, 0);
     if (spark != NULL) {
         spark->BStimer = 20;
         spark->BSspark_owner = task;
@@ -330,7 +330,7 @@ int momo_objs_spark_create(Task *task, float scale)
 
     spark = tsk_create_model_last_from(task, momo_objs_spark_main, ANIME_MODEL(g_momo_dl_19430),
                                        g_impact_atk_aura_dl, head->tx, head->ty, head->tz, 0x8000,
-                                       0x8000, 0x8000, scale, scale, scale, FILE_MOMO, 0);
+                                       0x8000, 0x8000, scale, scale, scale, WAVE_MOMO, 0);
     if (spark != NULL) {
         spark->BStimer = 20;
         model = (ObjSolid *)spark->obj_head;
@@ -360,7 +360,7 @@ Task *momo_objs_small_peach_create(Task *task, float x, float y, float z, unsign
 
     piece = tsk_create_model_last_from(
         task, momo_objs_small_peach_fly, ANIME_MODEL(g_momo_dl_19010), g_impact_atk_fog_dl, 0.0f,
-        0.0f, 0.0f, 0, 0, 0, head->sx / 3, head->sy / 3, head->sz / 3, FILE_MOMO, 0);
+        0.0f, 0.0f, 0, 0, 0, head->sx / 3, head->sy / 3, head->sz / 3, WAVE_MOMO, 0);
     if (piece != NULL) {
         model = (ObjSolid *)piece->obj_head;
         piece->BStimer = g_momo_objs_small_peach_starts[index].timer;
@@ -558,7 +558,7 @@ int momo_objs_eye_glow_create(Task *task, float x, float y, float z, int unused)
 {
     Task *glow = (Task *)tsk_create_model_last_from(
         task, momo_objs_eye_glow_main, ANIME_MODEL(g_kirakira_dl_170), g_impact_atk_aura_dl, x, y,
-        z, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, FILE_KIRAKIRA, 0);
+        z, 0x8000, 0x8000, 0x8000, 0.0f, 0.0f, 0.0f, WAVE_KIRAKIRA, 0);
     Gfx *list;
     ObjSolid *model;
 
@@ -616,7 +616,7 @@ int momo_objs_afterimage_create(Task *task, unsigned char delay, unsigned char a
 
     head = (ObjSolid *)boss3D_all_work->BOSS_MAIN->obj_head;
     image = tsk_create_model_last_from(task, momo_objs_afterimage_main, 0, NULL, 0.0f, 0.0f, 0.0f,
-                                       0, 0, 0, head->sx, head->sy, head->sz, FILE_MOMO, 0);
+                                       0, 0, 0, head->sx, head->sy, head->sz, WAVE_MOMO, 0);
     if (image != NULL) {
         model = (ObjSolid *)image->obj_head;
         image->BSafterimage_delay = delay;
@@ -669,7 +669,7 @@ int momo_objs_shield_create(void)
 
     part = tsk_create_model_last_from(boss, momo_objs_shield_main, ANIME_MODEL(g_momo_dl_199E0),
                                       g_impact_atk_shield_dl, 0.0f, 0.0f, 100.0f, 0, 0, 0, head->sx,
-                                      head->sy, head->sz, FILE_MOMO, 0);
+                                      head->sy, head->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         balberra_part_attach(part, boss, -156.0f, 81.0f, 255.0f);
         balberra_part_place(part);
@@ -788,7 +788,7 @@ int momo_objs_body_create(Task *task)
     Task *body = tsk_create_model_last_from(
         task, momo_objs_body_idle, (unsigned int)BODY_ANIM + ANIME_KIND_ANIME,
         g_impact_atk_decal_dl, head->tx, head->ty, head->tz, head->rx, head->ry, head->rz, head->sx,
-        head->sy, head->sz, FILE_MOMO, 0);
+        head->sy, head->sz, WAVE_MOMO, 0);
     ObjSolid *model;
 
     if (body != NULL) {
@@ -816,7 +816,7 @@ int momo_objs_halo_create(Task *task)
 
     halo = tsk_create_model_last_from(task, momo_objs_halo_main, ANIME_MODEL(g_momo_ef_dl_8B0),
                                       g_impact_atk_aura_dl, 0.0f, 0.0f, -1010.0f, 0x8000, 0x8000,
-                                      0x8000, 50.0f, 30.0f, 1.0f, FILE_MOMO_EF, 0);
+                                      0x8000, 50.0f, 30.0f, 1.0f, WAVE_MOMO_EF, 0);
     if (halo != NULL) {
         model = (ObjSolid *)halo->obj_head;
         model->header.pri = 6;
@@ -870,7 +870,7 @@ int momo_objs_aura_create(Task *task, unsigned short angle)
     okutani_polar_to_xy(400.0f, angle, &x, &z);
     glow = tsk_create_model_last_from(task, momo_objs_aura_main, ANIME_MODEL(g_kirakira_dl_170),
                                       g_impact_atk_aura_dl, x, z, 1000.0f, 0x8000, 0x8000, 0x8000,
-                                      0.0f, 0.0f, 0.0f, FILE_KIRAKIRA, 0);
+                                      0.0f, 0.0f, 0.0f, WAVE_KIRAKIRA, 0);
     if (glow != NULL) {
         glow->BShalo_alpha = 0;
         model = (ObjSolid *)glow->obj_head;
@@ -950,7 +950,7 @@ int momo_objs_meteor_create(Task *task, float radius, float scale)
         id = ANIME_MODEL(g_momo_ef_dl_5C0);
         list = g_impact_atk_metal_dl;
         model = okutani_add_solid(bomb, id, list, x, y, z, 0, 0, 0, scale, scale, scale,
-                                  FILE_MOMO_EF, 0);
+                                  WAVE_MOMO_EF, 0);
         if (model == NULL) {
             tsk_kill_with_children(bomb);
             return 0;
@@ -1125,7 +1125,7 @@ void momo_objs_rock_create(Task *parent, float scale, float x, float y, float z,
 {
     Task *task = (Task *)tsk_create_model_last_from(
         parent, momo_objs_rock_main, ANIME_MODEL(g_momo_ef_dl_5C0), g_impact_atk_decal_dl, x, y, z,
-        0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_MOMO_EF, 0);
+        0x8000, 0x8000, 0x8000, scale, scale, scale, WAVE_MOMO_EF, 0);
 
     if (task != NULL) {
         task->BSvx = vel_x;
@@ -1156,7 +1156,7 @@ void momo_objs_rock_main(Task *task, ObjSolid *obj)
 void ZUKA_DEMO_set(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     PRINTF(("ZUKA_DEMO_set  START\n"));
 
@@ -1202,7 +1202,7 @@ void momo_objs_balberra_intro_main(Task *task, ObjSolid *obj)
 
 void momo_objs_balberra_intro_dolly(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (camera->eye.z < -500.0f) {
         camera->eye.z += 0.5;
@@ -1235,7 +1235,7 @@ void momo_objs_balberra_intro_flash(Task *task, ObjSolid *obj)
 
 void momo_objs_balberra_intro_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (--task->BStimer <= 0) {
         boss3d_util_cam_at_to(0.5f, 0.0f, 0.0f, camera->at.z);
@@ -1253,7 +1253,7 @@ void momo_objs_balberra_intro_end(Task *task, ObjSolid *obj)
 
 void momo_objs_balberra_intro_skip(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *boss_model;
 
     camera->eye.z = 0.0f;
@@ -1288,7 +1288,7 @@ void momo_objs_balberra_intro_skip(Task *task, ObjSolid *obj)
 void momo_objs_balberra_defeat_demo_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     work->demo_lock = 1;
     work->demo_phase = 0;
@@ -1386,7 +1386,7 @@ void momo_objs_balberra_victory_demo_start(void)
 
 void momo_objs_balberra_victory_cam_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     int settled;
 
     camera->eye.x = 0.0f;
@@ -1463,7 +1463,7 @@ void momo_objs_nop(Task *task, ObjSolid *obj) {}
 void momo_objs_intro_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     PRINTF(("ZUKA OUT DEMO START\n"));
     work->demo_lock = 1;
@@ -1488,7 +1488,7 @@ void momo_objs_intro_start(void)
 void momo_objs_intro_start_after_balberra(void)
 {
     Boss3d *all = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *model;
     Task *parent;
     Task *owner;
@@ -1546,7 +1546,7 @@ void momo_objs_intro_wait(Task *task, ObjSolid *obj)
 
 void momo_objs_intro_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (--task->BStimer <= 0) {
         boss3d_util_cam_at_to(0.5f, 0.0f, 0.0f, camera->at.z);
@@ -1564,7 +1564,7 @@ void momo_objs_intro_end(Task *task, ObjSolid *obj)
 
 void momo_objs_intro_skip(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     ObjSolid *boss_model;
 
     camera->eye.z = 0.0f;
@@ -1599,7 +1599,7 @@ void momo_objs_intro_skip(Task *task, ObjSolid *obj)
 void momo_objs_defeat_demo_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = work->BOSS_MAIN;
     ObjSolid *model = (ObjSolid *)boss->obj_head;
 
@@ -1629,7 +1629,7 @@ void momo_objs_defeat_demo_start(void)
 
 void momo_objs_defeat_cam_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Task *boss = boss3D_all_work->BOSS_MAIN;
     ObjSolid *boss_model = (ObjSolid *)boss->obj_head;
 
@@ -1658,7 +1658,7 @@ void momo_objs_defeat_cam_init(Task *task, ObjSolid *obj)
 void momo_objs_defeat_cam_start(Task *task, ObjSolid *obj)
 {
     int angle = 0xAB;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -1683,7 +1683,7 @@ void momo_objs_defeat_cam_start(Task *task, ObjSolid *obj)
 void momo_objs_defeat_cam_turn(Task *task, ObjSolid *obj)
 {
     int angle;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     float x;
     float z;
 
@@ -1718,7 +1718,7 @@ void momo_objs_defeat_cam_turn(Task *task, ObjSolid *obj)
 
 void momo_objs_defeat_cam_talk(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     unsigned char ready = 0;
 
     kashiwagi_defeat_smoke(task);
@@ -1850,7 +1850,7 @@ void momo_objs_victory_demo_start(void)
 
 void momo_objs_victory_cam_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     int settled;
 
     camera->eye.x = 0.0f;
@@ -1928,7 +1928,7 @@ void momo_objs_impact_init(Task *task, ObjSolid *obj)
 {
     ObjSolid *model = okutani_add_solid(task, (unsigned int)g_impact_anim_42A0 + ANIME_KIND_ANIME,
                                         g_impact_atk_decal_dl, 0.0f, -71.0f, -460.0f, 0, 0x200, 0,
-                                        0.3f, 0.3f, 0.3f, FILE_IMPACT, 0);
+                                        0.3f, 0.3f, 0.3f, WAVE_IMPACT, 0);
 
     if (model != NULL) {
         model->header.pri = 5;

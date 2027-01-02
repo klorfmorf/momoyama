@@ -52,8 +52,8 @@ typedef struct PlAct {
 
 void pl_change_init_memory(void);
 int pl_change_load_act_data(Task *task, unsigned char act);
-int pl_change_load_act_file(Task *task, unsigned int file, unsigned char slot);
-void pl_change_clear_file_bufs(void);
+int pl_change_load_act_wave(Task *task, unsigned int wave, unsigned char slot);
+void pl_change_clear_wave_bufs(void);
 int pl_change_load_chr_model(Task *task, unsigned char character);
 int pl_change_load_model_resources(Task *task, unsigned char count, unsigned char *entry);
 int pl_change_add_ryo(short amount);
@@ -72,7 +72,7 @@ int pl_change_switch_next_chr(Task *task);
 void Pl_chr_change(Task *task, unsigned char character);
 void pl_change_start_as_chr(Task *task, unsigned char character);
 
-extern unsigned short g_pl_change_model_file_ids[];
-extern int g_pl_change_model_file_addrs[];
+extern unsigned short g_pl_change_model_wave_nos[];
+extern int g_pl_change_model_wave_addrs[];
 
 #endif  // DOUCHU_PL_CHANGE_H

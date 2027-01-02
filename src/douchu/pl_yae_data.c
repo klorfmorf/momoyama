@@ -3,7 +3,7 @@
  */
 
 #include "douchu/pl_yae_data.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/yae/yae.h"
 #include "gfx/yae_motion/yae_motion.h"
 

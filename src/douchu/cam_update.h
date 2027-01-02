@@ -8,9 +8,9 @@
 #define Opl_dist work[2].fl
 
 void cam_update_main(Task *task, ObjSolid *obj);
-int cam_update_place_key(Task *task, AnimeCam *motion);
-void cam_update_ease_look_scale(Task *task, AnimeCam *motion);
-void cam_update_set_pitch(Task *task, AnimeCam *motion);
+int cam_update_place_key(Task *task, AnimeCamera *motion);
+void cam_update_ease_look_scale(Task *task, AnimeCamera *motion);
+void cam_update_set_pitch(Task *task, AnimeCamera *motion);
 #ifndef JAPAN_0
 void cam_update_clamp_pitch(unsigned short *angle);
 #endif

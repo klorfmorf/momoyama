@@ -46,7 +46,7 @@ int solid_atari_check_se(Task *task, unsigned char *out, float a, float b, int c
     }
 
     g_solid_atari_cur_ref = (unsigned int)data & ANIME_REF_MASK;
-    data = (unsigned int *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+    data = (unsigned int *)SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
     header = *data;
     if (header != 0) {
         count = ANIME_HDR_ROOTS(header);
@@ -54,10 +54,10 @@ int solid_atari_check_se(Task *task, unsigned char *out, float a, float b, int c
         g_solid_atari_time = solid->time;
         data++;
         g_solid_atari_cur_ref = *data;
-        g_solid_atari_tracks = (unsigned char *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+        g_solid_atari_tracks = (unsigned char *)SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
         data++;
         g_solid_atari_cur_ref = *data;
-        keys = (unsigned short *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+        keys = (unsigned short *)SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
 
         for (i = 0; i < count; i++) {
             if (!(*keys & ANIME_TRACK_FIXED)) {
@@ -147,8 +147,8 @@ void solid_atari_check_hits(Task *list, Task *other)
                 }
             } else {
                 g_solid_atari_cur_ref = ref & ANIME_REF_MASK;
-                ref = SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
-                if (ref < FILE_SEGMENT_ADDR) {
+                ref = SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
+                if (ref < WAVE_SEGMENT_ADDR) {
                     PRINTF(("**** WARNING in solid_atari.c : solid_init error ****\n"));
                     list = list->next;
                     if (list == NULL || key >= list->level) {
@@ -165,9 +165,9 @@ void solid_atari_check_hits(Task *list, Task *other)
                         g_solid_atari_time = solid->time;
                         g_solid_atari_cur_ref = *(unsigned int *)(ref += 4);
                         g_solid_atari_tracks =
-                            (unsigned char *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+                            (unsigned char *)SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
                         g_solid_atari_cur_ref = *(unsigned int *)(ref += 4);
-                        shapes = SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+                        shapes = SOLID_WAVE_ADDR(solid, g_solid_atari_cur_ref);
 
                         for (i = 0; i < count; i++) {
                             solid_atari_load_shape((ColShape *)shapes);

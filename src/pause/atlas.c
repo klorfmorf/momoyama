@@ -19,7 +19,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/atlas/atlas.h"
 #include "gfx/atlas_face/atlas_face.h"
 #include "gfx/backdrop_1/backdrop_1.h"
@@ -75,7 +75,7 @@ Gfx g_atlas_tex_edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-AnimeCam g_atlas_map_cam = {
+AnimeCamera g_atlas_map_cam = {
     { 0.0f, 0.0f, 100.0f }, { 0.0f, 0.0f, 0.0f }, 0, 0xA00, 50.0f, 2000.0f, { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f,
 };
@@ -89,11 +89,11 @@ float g_atlas_cam_height_3 = 1124.0f;
 int g_atlas_last_zoom = 1;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_BACKDROP_1, 0 };
+unsigned short g_atlas_waves[] = { WAVE_ATLAS, WAVE_ATLAS_FACE, WAVE_BACKDROP_1, 0 };
 #elif defined(EUROPE)
-unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_ATLAS, 0 };
+unsigned short g_atlas_waves[] = { WAVE_ATLAS, WAVE_ATLAS_FACE, WAVE_ATLAS, 0 };
 #else
-unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, 0 };
+unsigned short g_atlas_waves[] = { WAVE_ATLAS, WAVE_ATLAS_FACE, 0 };
 #endif
 
 // <<<<< bss >>>>>
@@ -204,7 +204,7 @@ void atlas_fade_to(Task *fade, float target)
 
 Task *atlas_fade_create(Task *task)
 {
-    Task *fade = (*tsk_create_last_from)(task, atlas_fade_main, FILE_STAFF_ROLL_TLB);
+    Task *fade = (*tsk_create_last_from)(task, atlas_fade_main, WAVE_STAFF_ROLL_TLB);
     AtlasFadeWork *L;
 
     if (fade == NULL) {
@@ -342,7 +342,7 @@ Task *atlas_cam_create(Task *task)
     }
 
     model->header.kind = 2;
-    model->AModel = (unsigned int)&g_atlas_map_cam + ANIME_KIND_CAM;
+    model->AModel = (unsigned int)&g_atlas_map_cam + ANIME_KIND_CAMERA;
     model->header.pri = 0;
 
     L->saved = 0;
@@ -363,7 +363,7 @@ void atlas_map_main(Task *map, ObjSolid *obj)
     Gfx *dl;
     Gfx *list;
 
-    image = (void *)GetAddress((int)g_atlas_tex_12, FILE_ATLAS);
+    image = (void *)GetAddress((int)g_atlas_tex_12, WAVE_ATLAS);
     dl = atlas_make_scroll_dl(255, g_gfx_data_water_dl, 2, 0x100, image, 64, 32, scroll = L->scroll,
                               L->scroll + 5, 30 - L->scroll, scroll, 6, 5);
     list = (Gfx *)((unsigned int)dl | ANIME_GLIST_COPY);
@@ -463,24 +463,24 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
 
     model = okutani_add_solid(map, (unsigned int)g_atlas_anim_F0 + ANIME_KIND_ANIME,
                               (Gfx *)((unsigned int)g_atlas_opa_dl | ANIME_GLIST_COPY), 0.0f, 0.0f,
-                              0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
+                              0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_ATLAS, 0);
     model->header.pri = 8;
     model = okutani_add_solid(map, ANIME_MODEL(g_atlas_map_dl),
                               (Gfx *)((unsigned int)atlas_make_fog_dl(970) | ANIME_GLIST_COPY),
-                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
+                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_ATLAS, 0);
     model->header.pri = 8;
 
     if (g_save.seen_time_bomb_scene == 0) {
         model = okutani_add_solid(map, ANIME_MODEL(g_atlas_dl_D1E0),
                                   (Gfx *)((unsigned int)atlas_make_fog_dl(970) | ANIME_GLIST_COPY),
-                                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
+                                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_ATLAS, 0);
         model->header.pri = 8;
     }
 
     L = ATLAS_MAP_WORK(map);
     L->ground = okutani_add_solid(map, ANIME_MODEL(g_atlas_ground_dl),
                                   (Gfx *)((unsigned int)atlas_make_fog_dl(970) | ANIME_GLIST_COPY),
-                                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
+                                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_ATLAS, 0);
     L->ground->header.pri = 8;
 
     image = (ObjGbg *)obj_alloc_back(map, 5, 1);
@@ -490,12 +490,12 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
     }
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-    image->tex_data = (unsigned char *)GetAddress((int)g_backdrop_1_tex_1, FILE_BACKDROP_1);
+    image->tex_data = (unsigned char *)GetAddress((int)g_backdrop_1_tex_1, WAVE_BACKDROP_1);
     image->pal_data =
-        (unsigned char *)GetAddress((int)(g_backdrop_1_tex_1 + 640 * 240), FILE_BACKDROP_1);
+        (unsigned char *)GetAddress((int)(g_backdrop_1_tex_1 + 640 * 240), WAVE_BACKDROP_1);
 #else
-    image->tex_data = (unsigned char *)GetAddress((int)g_atlas_tex_1, FILE_ATLAS);
-    image->pal_data = (unsigned char *)GetAddress((int)(g_atlas_tex_1 + 640 * 240), FILE_ATLAS);
+    image->tex_data = (unsigned char *)GetAddress((int)g_atlas_tex_1, WAVE_ATLAS);
+    image->pal_data = (unsigned char *)GetAddress((int)(g_atlas_tex_1 + 640 * 240), WAVE_ATLAS);
 #endif
 
     image->u = 0.0f;
@@ -520,14 +520,14 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
     }
 
     L->cursor = okutani_add_solid(map, ANIME_MODEL(g_atlas_cursor_dl), g_gfx_data_lit_opa_dl, 0.0f,
-                                  -10.0f, 0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_ATLAS, 0);
+                                  -10.0f, 0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f, WAVE_ATLAS, 0);
     L->cursor->header.pri = 8;
     L->cursor->hidden = 1;
 
     atlas_place_get_stage_pos(stage, stage_x, stage_y, &x, &y, &z);
     L->places[0] =
         okutani_add_solid(map, id, (Gfx *)((unsigned int)g_atlas_tex_edge_dl | ANIME_GLIST_COPY), x,
-                          y, z, 0x8000, 0x8000, 0x8000, 0.2f, 0.2f, 0.2f, FILE_ATLAS_FACE, 0);
+                          y, z, 0x8000, 0x8000, 0x8000, 0.2f, 0.2f, 0.2f, WAVE_ATLAS_FACE, 0);
     L->places[0]->header.pri = 9;
 
     for (i = 0; i < 15; i++) {
@@ -535,7 +535,7 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
             L->places[i + 1] = okutani_add_solid(
                 map, ANIME_MODEL(g_atlas_face_place_dl),
                 (Gfx *)((unsigned int)g_atlas_tex_edge_dl | ANIME_GLIST_COPY), x, y, z, 0x8000,
-                0x8000, 0x8000, 0.2f, 0.2f, 0.2f, FILE_ATLAS_FACE, 0);
+                0x8000, 0x8000, 0.2f, 0.2f, 0.2f, WAVE_ATLAS_FACE, 0);
             L->places[i + 1]->hidden ^= 1;
             L->places[i + 1]->header.pri = 9;
         }
@@ -617,9 +617,9 @@ void atlas_control(Task *atlas, ObjSolid *obj)
                       -g_sys->controller[0].stick_raw_y / 30.0);
 }
 
-void atlas_load_files(void)
+void atlas_load_waves(void)
 {
-    wave_uty_load_list(g_atlas_files);
+    wave_uty_load_list(g_atlas_waves);
 }
 
 void atlas_delete(Task *task)
@@ -652,7 +652,7 @@ Task *atlas_create(Task *task, int mode, int count, int character, int stage, fl
         return NULL;
     }
 
-    atlas_load_files();
+    atlas_load_waves();
     g_sys->retraces_per_game_step = 1;
 
     node = (ObjSolid *)obj_alloc_back(atlas, 2, 1);
@@ -728,7 +728,7 @@ Task *atlas_create_flight(Task *task, int which)
         return NULL;
     }
 
-    atlas_load_files();
+    atlas_load_waves();
     g_sys->retraces_per_game_step = 1;
 
     node = (ObjSolid *)obj_alloc_back(atlas, 2, 1);

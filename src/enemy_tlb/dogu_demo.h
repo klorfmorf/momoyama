@@ -11,7 +11,7 @@ typedef struct DoguDemoSubWork {
     /* 0x08 */ Task *player;
     /* 0x0C */ Task *dogu;
     /* 0x10 */ Task *cam;
-    /* 0x14 */ AnimeCam *key;
+    /* 0x14 */ AnimeCamera *key;
 } DoguDemoSubWork;  // size = 0x18
 
 typedef struct DoguDemoDoguWork {

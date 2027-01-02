@@ -43,7 +43,7 @@ typedef struct MonoshiriHouseDemoCamWork {
     /* 0x04 */ int timer;
     /* 0x08 */ float unk_08;
     /* 0x0C */ float eye_x;
-    /* 0x10 */ AnimeCam *key;
+    /* 0x10 */ AnimeCamera *key;
     /* 0x14 */ Task *cam;
 } MonoshiriHouseDemoCamWork;  // size = 0x18
 

@@ -36,7 +36,7 @@ void bomber_enes_init(Task *task, ObjSolid *obj)
     }
 
     BOMBER_SPAWNER_WORK(task)->spawn = spawn;
-    BOMBER_SPAWNER_WORK(task)->file_id = g_bomber_util_files[room][4];
+    BOMBER_SPAWNER_WORK(task)->wave_no = g_bomber_util_waves[room][4];
     tsk_chg_run(bomber_enes_main);
 }
 
@@ -44,7 +44,7 @@ void bomber_enes_main(Task *task, ObjSolid *obj)
 {
     BomberGame *game = BOMBER_SPAWNER_WORK(task)->game;
     BomberSpawn *spawn = BOMBER_SPAWNER_WORK(task)->spawn;
-    unsigned short file_id = BOMBER_SPAWNER_WORK(task)->file_id;
+    unsigned short wave_no = BOMBER_SPAWNER_WORK(task)->wave_no;
     unsigned char count = game->ene_count;
     unsigned char i = count;
     Task **list = game->enes;
@@ -62,7 +62,7 @@ void bomber_enes_main(Task *task, ObjSolid *obj)
     distance = game->distance / 1000.0f;
     while (spawn->kind >= 0 && spawn->z <= distance) {
         actor = tsk_create_model_last(g_bomber_ene_data_kinds[spawn->kind], 0, NULL, 0.0f, 0.0f,
-                                      0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, file_id, 0);
+                                      0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, wave_no, 0);
         if (actor != NULL) {
             game->enes[count] = actor;
             count++;

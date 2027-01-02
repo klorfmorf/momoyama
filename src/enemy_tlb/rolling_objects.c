@@ -16,7 +16,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void rolling_objects_rock_fall(Task *task, ObjSolid *obj)
 {
@@ -150,8 +150,8 @@ void rolling_objects_runcher_cyoutin(Task *task, ObjSolid *obj)
     rock = (*ene_util_create_child)(task, rolling_objects_cyoutin_init, ENE_CATEGORY_ROCK);
     if (rock != NULL) {
         PRINTF(("rock on\n"));
-        rock->file.file_id = FILE_ROLLING_OBJECTS_TLB;
-        rock->file.data = (*wave_uty_get_addr)(FILE_ROLLING_OBJECTS_TLB);
+        rock->wave.wave_no = WAVE_ROLLING_OBJECTS_TLB;
+        rock->wave.data = (*wave_uty_get_addr)(WAVE_ROLLING_OBJECTS_TLB);
         rolling_objects_model = (ObjSolid *)rock->obj_head;
         rolling_objects_model->ry = task->Edropper_yaw;
     }
@@ -174,8 +174,8 @@ void rolling_objects_runcher_taikon(Task *task, ObjSolid *obj)
     rock = (*ene_util_create_child)(task, rolling_objects_taikon_init, ENE_CATEGORY_ROCK);
     if (rock != NULL) {
         PRINTF(("taiko on\n"));
-        rock->file.file_id = FILE_ROLLING_OBJECTS_TLB;
-        rock->file.data = (*wave_uty_get_addr)(FILE_ROLLING_OBJECTS_TLB);
+        rock->wave.wave_no = WAVE_ROLLING_OBJECTS_TLB;
+        rock->wave.data = (*wave_uty_get_addr)(WAVE_ROLLING_OBJECTS_TLB);
         rolling_objects_model = (ObjSolid *)rock->obj_head;
         rolling_objects_model->ry = task->Edropper_yaw;
     }

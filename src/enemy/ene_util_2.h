@@ -27,7 +27,7 @@ int ene_util_2_fade_out_by(Task *task, unsigned char amount);
 void ene_util_2_fade_create(Task *task, unsigned char r, unsigned char g, unsigned char b);
 void ene_util_2_fade_set_color(Task *task, unsigned char r, unsigned char g, unsigned char b,
                                unsigned char a);
-void ene_util_2_cam_debug(AnimeCam *key);
+void ene_util_2_cam_debug(AnimeCamera *key);
 void ene_util_2_cam_debug_main(Task *task, Obj *obj);
 Task *ene_util_2_effect_create(Task *parent, TaskFunc func, float x, float y, float z,
                                unsigned short rot_y);

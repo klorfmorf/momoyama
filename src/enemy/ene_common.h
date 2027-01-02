@@ -6,7 +6,7 @@
 #include "sys/vram.h"
 
 typedef struct EneKind {
-    /* 0x00 */ unsigned short *file_id;
+    /* 0x00 */ unsigned short *wave_no;
     /* 0x04 */ void **models;
     /* 0x08 */ struct EneTexAnimFrame **tex_anims;
     /* 0x0C */ ColEntry *cols;

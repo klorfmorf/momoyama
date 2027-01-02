@@ -9,7 +9,7 @@
 #include "sys/game_step.h"
 #include "sys/joypad.h"
 #include "sys/math.h"
-#include "sys/rom_file.h"
+#include "sys/rom_wave.h"
 #include "sys/save.h"
 #include "sys/sd_main.h"
 #include "sys/stage.h"
@@ -17,23 +17,23 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 DemoStart g_demo_starts[4] = {
 #ifdef EUROPE
-    {   325,         0, -560, -20, -790, 0x049,      750, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
-    {   312,         0, -197, 125, -471, 0x300,     1000, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
-    {     9,         0, -420, 105,  -40, 0x000,     1450, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+    {   325,         0, -560, -20, -790, 0x049,      750, WAVE_DEMO_KEYS_325, WAVE_RAM_START(demo_keys_325) },
+    {   312,         0, -197, 125, -471, 0x300,     1000, WAVE_DEMO_KEYS_312, WAVE_RAM_START(demo_keys_312) },
+    {     9,         0, -420, 105,  -40, 0x000,     1450, WAVE_DEMO_KEYS_9, WAVE_RAM_START(demo_keys_9) },
 #else
-    {   325,         0, -560, -20, -790, 0x049,      570, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
-    {   312,         0, -197, 125, -471, 0x300,      960, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
+    {   325,         0, -560, -20, -790, 0x049,      570, WAVE_DEMO_KEYS_325, WAVE_RAM_START(demo_keys_325) },
+    {   312,         0, -197, 125, -471, 0x300,      960, WAVE_DEMO_KEYS_312, WAVE_RAM_START(demo_keys_312) },
 #if defined(JAPAN_0) || defined(JAPAN_1)
-    {     9,         0, -420, 105,  -40, 0x000,     1320, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+    {     9,         0, -420, 105,  -40, 0x000,     1320, WAVE_DEMO_KEYS_9, WAVE_RAM_START(demo_keys_9) },
 #else
-    {     9,         0, -420, 105,  -40, 0x000,     1600, FILE_DEMO_KEYS_9, FILE_RAM_START(demo_keys_9) },
+    {     9,         0, -420, 105,  -40, 0x000,     1600, WAVE_DEMO_KEYS_9, WAVE_RAM_START(demo_keys_9) },
 #endif
 #endif
     {   545,         0,    0,   0,    0, 0x000,     3240, 0,         0                         },
@@ -52,7 +52,7 @@ void demo_main(void)
             demo_start();
 
             if (g_sys->controller[1].btn_held_down & A_BUTTON) {
-                g_sys_real.demo_file = 0xFFFF;
+                g_sys_real.demo_wave = 0xFFFF;
             }
 
             g_sys_real.demo_frame_count = 0;
@@ -62,7 +62,7 @@ void demo_main(void)
         case 1:
             demo_play();
 
-            if (g_sys_real.demo_file != 0xFFFF && g_sys_real.disable_graphics_tasks == 0) {
+            if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.disable_graphics_tasks == 0) {
                 if ((g_joypad_btns_1p & (A_BUTTON | B_BUTTON | START_BUTTON))
                     || g_demo_starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
                     SdSet2(SD_FADE_OUT_FAST);
@@ -129,7 +129,7 @@ void demo_start(void)
         g_demo_starts[g_sys_real.demo_id].stage_no, g_demo_starts[g_sys_real.demo_id].x,
         g_demo_starts[g_sys_real.demo_id].y, g_demo_starts[g_sys_real.demo_id].z,
         g_demo_starts[g_sys_real.demo_id].angle, g_demo_starts[g_sys_real.demo_id].cam_yaw_step,
-        g_demo_starts[g_sys_real.demo_id].keys_file, g_demo_starts[g_sys_real.demo_id].keys_addr);
+        g_demo_starts[g_sys_real.demo_id].keys_wave, g_demo_starts[g_sys_real.demo_id].keys_addr);
     g_sys_real.demo_mode = DEMO_MODE_PLAY;
     string_clear_all();
     stage_init_next();
@@ -145,15 +145,15 @@ void demo_play(void)
 }
 
 void demo_start_staff_roll(unsigned short stage, short x, short y, short z, unsigned short angle,
-                           unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
+                           unsigned short cam_yaw_step, unsigned short keys_wave, int keys_addr)
 {
-    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_file, keys_addr);
+    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_wave, keys_addr);
     g_sys_real.demo_mode = DEMO_MODE_STAFF_ROLL;
     game_step_set(GAME_STEP_STAFF_ROLL_START);
 }
 
 void demo_set_start(unsigned short stage, short x, short y, short z, unsigned short angle,
-                    unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
+                    unsigned short cam_yaw_step, unsigned short keys_wave, int keys_addr)
 {
     g_sys_real.next_stage_no = stage;
     g_sys_real.next_pos.cam_yaw_step = cam_yaw_step;
@@ -161,44 +161,44 @@ void demo_set_start(unsigned short stage, short x, short y, short z, unsigned sh
     g_sys_real.next_pos.y = y;
     g_sys_real.next_pos.z = z;
     g_sys_real.next_pos.direction = angle;
-    g_sys_real.demo_file = keys_file;
+    g_sys_real.demo_wave = keys_wave;
     g_sys_real.demo_offset = keys_addr;
     g_sys_real.stage_change_flags = STAGE_CHANGE_START;
 }
 
 void demo_change_stage(unsigned short stage, short x, short y, short z, unsigned short angle,
-                       unsigned short cam_yaw_step, unsigned short keys_file, int keys_addr)
+                       unsigned short cam_yaw_step, unsigned short keys_wave, int keys_addr)
 {
-    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_file, keys_addr);
+    demo_set_start(stage, x, y, z, angle, cam_yaw_step, keys_wave, keys_addr);
 }
 
-void demo_warp_to_bomber(unsigned char index, unsigned short keys_file, int keys_addr)
+void demo_warp_to_bomber(unsigned char index, unsigned short keys_wave, int keys_addr)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    demo_set_keys(keys_file, keys_addr);
+    demo_set_keys(keys_wave, keys_addr);
     g_sys->stage_change_flags = STAGE_CHANGE_WARP;
     g_sys->next_stage_no = index + STAGE_FIRST_BOMBER;
 }
 
-void demo_warp_to_boss3d(unsigned char index, unsigned short keys_file, int keys_addr)
+void demo_warp_to_boss3d(unsigned char index, unsigned short keys_wave, int keys_addr)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    demo_set_keys(keys_file, keys_addr);
+    demo_set_keys(keys_wave, keys_addr);
     g_sys->stage_change_flags = STAGE_CHANGE_WARP;
     g_sys->next_stage_no = index + STAGE_FIRST_BOSS3D;
 }
 
-void demo_start_boss3d(unsigned char index, unsigned short keys_file, int keys_addr)
+void demo_start_boss3d(unsigned char index, unsigned short keys_wave, int keys_addr)
 {
-    demo_set_keys(keys_file, keys_addr);
+    demo_set_keys(keys_wave, keys_addr);
     g_sys->next_stage_no = index + STAGE_FIRST_BOSS3D;
     game_step_set(GAME_STEP_START_NEXT);
 }
 
-void demo_set_keys(unsigned short keys_file, int keys_addr)
+void demo_set_keys(unsigned short keys_wave, int keys_addr)
 {
     g_sys_real.disable_graphics_tasks = 1;
-    g_sys_real.demo_file = keys_file;
+    g_sys_real.demo_wave = keys_wave;
     g_sys_real.demo_offset = keys_addr;
 }
 
@@ -207,10 +207,10 @@ void demo_load_keys(void)
     int bank;
     int offset;
 
-    if (g_sys_real.demo_file != 0 && g_sys_real.demo_offset != 0) {
-        wave_uty_load(g_sys_real.demo_file);
-        bank = rom_file_get_segment(g_sys_real.demo_file);
-        offset = wave_uty_get_addr(g_sys_real.demo_file);
+    if (g_sys_real.demo_wave != 0 && g_sys_real.demo_offset != 0) {
+        wave_uty_load(g_sys_real.demo_wave);
+        bank = rom_wave_get_segment(g_sys_real.demo_wave);
+        offset = wave_uty_get_addr(g_sys_real.demo_wave);
         joypad_set_demo_keys(0, (DemoKey *)(g_sys_real.demo_offset + offset - (bank << 24)));
     }
 }

@@ -11,7 +11,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/bomber_water/bomber_water.h"
 
 // clang-format off
@@ -49,11 +49,11 @@ void bomber_water_init(Task *task, ObjSolid *obj)
             tile->sx = 0.3f;
             tile->sy = 0.1f;
             tile->sz = 0.1f;
-            tile->SegWave[0].file_id = FILE_BOMBER_WATER;
-            tile->SegWave[1].file_id = 0;
-            tile->SegWave[3].file_id = 0;
-            tile->SegWave[4].file_id = 0;
-            tile->SegWave[5].file_id = 0;
+            tile->SegWave[0].wave_no = WAVE_BOMBER_WATER;
+            tile->SegWave[1].wave_no = 0;
+            tile->SegWave[3].wave_no = 0;
+            tile->SegWave[4].wave_no = 0;
+            tile->SegWave[5].wave_no = 0;
             wave_uty_set_solid_segments(tile);
         }
 

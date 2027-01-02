@@ -17,16 +17,16 @@
 #include "sys/sd_main.h"
 #include "sys/tsk.h"
 #include "sys/vpak.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/marble/marble.h"
 #include "gfx/momo/momo.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-Boss3dModelAnim g_balberra_right_launcher_anim = { (unsigned int)g_momo_anim_A4 + ANIME_KIND_ANIME, 3, FILE_MOMO };
+Boss3dModelAnim g_balberra_right_launcher_anim = { (unsigned int)g_momo_anim_A4 + ANIME_KIND_ANIME, 3, WAVE_MOMO };
 
-Boss3dModelAnim g_balberra_left_launcher_anim = { (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME, 3, FILE_MOMO };
+Boss3dModelAnim g_balberra_left_launcher_anim = { (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME, 3, WAVE_MOMO };
 
 BalberraPartSpec g_balberra_main_gun_specs[6] = {
     { { 24.0f, 334.9f, 330.0f }, ANIME_MODEL(g_momo_dl_183E0), 110, { 0, 0, 0 } },
@@ -123,7 +123,7 @@ void balberra_init(Task *task, ObjSolid *obj)
     Boss3dStage *stage = &boss3D_all_work->stage;
 
     model = okutani_add_solid(task, ANIME_MODEL(g_momo_dl_16730), g_impact_atk_metal_dl, 0.0f,
-                              500.0f, -1000.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_MOMO, 0);
+                              500.0f, -1000.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, WAVE_MOMO, 0);
     model->cull = 0;
     boss3D_all_work->boss_model = model;
 
@@ -935,7 +935,7 @@ int balberra_core_create(Task *task)
     part = tsk_create_model_last_from(task, balberra_core_main, ANIME_MODEL(g_momo_dl_159B0),
                                       g_impact_atk_metal_dl, anchor->tx, anchor->ty, anchor->tz,
                                       anchor->rx, anchor->ry, anchor->rz, anchor->sx, anchor->sy,
-                                      anchor->sz, FILE_MOMO, 0);
+                                      anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -968,7 +968,7 @@ int balberra_bottom_launcher_create(Task *task)
     part = tsk_create_model_last_from(task, balberra_bottom_launcher_main,
                                       ANIME_MODEL(g_momo_dl_17330), g_impact_atk_metal_dl,
                                       anchor->tx, anchor->ty, anchor->tz, anchor->rx, anchor->ry,
-                                      anchor->rz, anchor->sx, anchor->sy, anchor->sz, FILE_MOMO, 0);
+                                      anchor->rz, anchor->sx, anchor->sy, anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1062,7 +1062,7 @@ int balberra_wave_cannon_create(Task *task)
     part = tsk_create_model_last_from(task, balberra_wave_cannon_main, ANIME_MODEL(g_momo_dl_17870),
                                       g_impact_atk_metal_dl, anchor->tx, anchor->ty, anchor->tz,
                                       anchor->rx, anchor->ry, anchor->rz, anchor->sx, anchor->sy,
-                                      anchor->sz, FILE_MOMO, 0);
+                                      anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1143,7 +1143,7 @@ Task *balberra_right_half_create(Task *task)
     part = tsk_create_model_last_from(task, balberra_right_half_main, ANIME_MODEL(g_momo_dl_137C0),
                                       g_impact_atk_fog_dl, anchor->tx, anchor->ty, anchor->tz,
                                       anchor->rx, anchor->ry, anchor->rz, anchor->sx, anchor->sy,
-                                      anchor->sz, FILE_MOMO, 0);
+                                      anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1217,7 +1217,7 @@ Task *balberra_left_half_create(Task *task)
     part = tsk_create_model_last_from(task, balberra_left_half_main, ANIME_MODEL(g_momo_dl_14540),
                                       g_impact_atk_fog_dl, anchor->tx, anchor->ty, anchor->tz,
                                       anchor->rx, anchor->ry, anchor->rz, anchor->sx, anchor->sy,
-                                      anchor->sz, FILE_MOMO, 0);
+                                      anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1289,7 +1289,7 @@ Task *balberra_right_launcher_create(Task *task)
     part = tsk_create_model_last_from(
         task, balberra_right_launcher_main, (unsigned int)g_momo_anim_A4 + ANIME_KIND_ANIME,
         g_impact_atk_metal_dl, anchor->tx, anchor->ty, anchor->tz, anchor->rx, anchor->ry,
-        anchor->rz, anchor->sx, anchor->sy, anchor->sz, FILE_MOMO, 0);
+        anchor->rz, anchor->sx, anchor->sy, anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1360,7 +1360,7 @@ Task *balberra_left_launcher_create(Task *task)
     part = tsk_create_model_last_from(
         task, balberra_left_launcher_main, (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME,
         g_impact_atk_metal_dl, anchor->tx, anchor->ty, anchor->tz, anchor->rx, anchor->ry,
-        anchor->rz, anchor->sx, anchor->sy, anchor->sz, FILE_MOMO, 0);
+        anchor->rz, anchor->sx, anchor->sy, anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1430,7 +1430,7 @@ Task *balberra_main_gun_create(Task *task, unsigned char index)
     part = tsk_create_model_last_from(task, balberra_main_gun_main,
                                       g_balberra_main_gun_specs[index].model, g_impact_atk_metal_dl,
                                       anchor->tx, anchor->ty, anchor->tz, anchor->rx, anchor->ry,
-                                      anchor->rz, anchor->sx, anchor->sy, anchor->sz, FILE_MOMO, 0);
+                                      anchor->rz, anchor->sx, anchor->sy, anchor->sz, WAVE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
@@ -1515,7 +1515,7 @@ void balberra_mace_create(Task *task, unsigned char index)
     z = anchor->tz + z;
     shot = tsk_create_model_last(balberra_mace_fly, ANIME_MODEL(g_momo_dl_19350),
                                  g_impact_atk_decal_dl, x, y, z, 0x8000, 0x8000, 0x8000, model->sx,
-                                 model->sy, model->sz, FILE_MOMO, 0);
+                                 model->sy, model->sz, WAVE_MOMO, 0);
     if (shot != NULL) {
         impact_atk_effect_fly_create(shot, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK, model->sx * 4.0f, x,
                                      y, z);
@@ -1639,7 +1639,7 @@ void MARBLE_set_sub(Task *task, unsigned char index)
     list = g_impact_atk_decal_dl;
     shot = tsk_create_model_last(balberra_marble_main, g_balberra_marble_models[index], list, x, y,
                                  z, 0x8000, 0x8000, 0x8000, model->sx / 2, model->sy / 2,
-                                 model->sz / 2, FILE_MARBLE, 0);
+                                 model->sz / 2, WAVE_MARBLE, 0);
     if (shot != NULL) {
         impact_atk_effect_fly_create(shot, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_WHITE, model->sx, x, y, z);
         shot_model = (ObjSolid *)shot->obj_head;

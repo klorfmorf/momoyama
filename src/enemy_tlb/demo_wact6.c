@@ -22,12 +22,12 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_demo_wact6_files[] = { FILE_EBISUMARU_DEMO, FILE_CAMERA_TEX, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KUNAI_TEX, FILE_SC_FACE_DANSHIN, FILE_SC_FACE_RANKO, FILE_SC_FACE_PLAYER, 0 };
+unsigned short g_demo_wact6_waves[] = { WAVE_EBISUMARU_DEMO, WAVE_CAMERA_TEX, WAVE_YAE_DEMO, WAVE_SASUKE_DEMO, WAVE_KUNAI_TEX, WAVE_SC_FACE_DANSHIN, WAVE_SC_FACE_RANKO, WAVE_SC_FACE_PLAYER, 0 };
 int g_demo_wact6_chara_types[4] = { 0, 730, 812, 726 };
 int g_demo_wact6_chara_shadows[4] = { 7, 9, 5, 7 };
 // clang-format on
@@ -52,7 +52,7 @@ void demo193_main(Task *task, ObjSolid *obj)
                 PRINTF(("demo193_main INIT\n"));
                 work->camera = (*dracam_create)(task, 0);
                 DEMO_DRACAM = work->camera;
-                work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+                work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
                 (*dracam_set_cam)(work->camera, work->key);
                 PRINTF(("demo193_main INIT 1\n"));
                 g_cam_obj->hidden = 1;
@@ -136,7 +136,7 @@ void demo193_main(Task *task, ObjSolid *obj)
             break;
 
         case 5:
-            if ((*wave_uty_load_step)(g_demo_wact6_files)) {
+            if ((*wave_uty_load_step)(g_demo_wact6_waves)) {
                 work->step++;
             }
             break;
@@ -165,7 +165,7 @@ void demo193_main(Task *task, ObjSolid *obj)
             demo_wact6_chara_set_pos(work->charas[2], 9.0f, -140.0f, -25.0f, 0xB0);
 
             PRINTF(("==== 3\n"));
-            work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+            work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
             (*dracam_set_pos)(work->camera, 143.3f, -67.0f, 99.3f);
             (*dracam_set_ipos)(work->camera, -10.9f, -117.2f, 1.5f);
             work->timer = 60;
@@ -398,8 +398,8 @@ Task *demo_wact6_chara_create(Task *parent, int kind)
     }
 
     base = task;
-    base->file.file_id = FILE_DEMO_WACT6_TLB;
-    base->file.data = (*wave_uty_get_addr)(FILE_DEMO_WACT6_TLB);
+    base->wave.wave_no = WAVE_DEMO_WACT6_TLB;
+    base->wave.data = (*wave_uty_get_addr)(WAVE_DEMO_WACT6_TLB);
 
     work = task->Edemo_work = (*amem_alloc)(g_sys->memory_blocks, sizeof(DemoWact6CharaWork));
     base->Etype2 = g_demo_wact6_chara_types[kind];

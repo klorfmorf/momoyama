@@ -24,7 +24,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/tonosama/tonosama.h"
 
 typedef enum TonosamaDemoStep {
@@ -83,15 +83,15 @@ void tonosama_demo_init(Task *task, ObjSolid *obj)
     work->tonosama = (*ene_util_2_effect_create)(task, tonosama_demo_tonosama_init, 123.0f, -70.0f,
                                                  13.0f, 0x300);
     if (work->tonosama != NULL) {
-        work->tonosama->file.file_id = FILE_TONOSAMA_DEMO_TLB;
-        work->tonosama->file.data = (*wave_uty_get_addr)(FILE_TONOSAMA_DEMO_TLB);
+        work->tonosama->wave.wave_no = WAVE_TONOSAMA_DEMO_TLB;
+        work->tonosama->wave.data = (*wave_uty_get_addr)(WAVE_TONOSAMA_DEMO_TLB);
     }
 
     work->yukihime = (*ene_util_2_effect_create)(task, tonosama_demo_yukihime_init, 123.0f, -70.0f,
                                                  -6.0f, 0x358);
     if (work->yukihime != NULL) {
-        work->yukihime->file.file_id = FILE_TONOSAMA_DEMO_TLB;
-        work->yukihime->file.data = (*wave_uty_get_addr)(FILE_TONOSAMA_DEMO_TLB);
+        work->yukihime->wave.wave_no = WAVE_TONOSAMA_DEMO_TLB;
+        work->yukihime->wave.data = (*wave_uty_get_addr)(WAVE_TONOSAMA_DEMO_TLB);
     }
 
     (*tsk_chg_before_for)(task, ene_util_before);
@@ -139,7 +139,7 @@ void tonosama_demo_set_dracam(Task *task, ObjSolid *obj)
     TonosamaDemoSubWork *work = TONOSAMA_DEMO_WORK(task)->work;
 
     PRINTF(("ドラカムセット\n"));
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     cam = (*dracam_create)(task, 0);
     work->cam = cam;
     (*dracam_set_cam)(work->cam, work->key);
@@ -292,8 +292,8 @@ void tonosama_demo_main(Task *task, ObjSolid *obj)
                 work->tegata = (*ene_util_2_effect_create)(task, tonosama_demo_tegata_init, 101.0f,
                                                            -64.0f, 20.0f, 0x8000);
                 if (work->tegata != NULL) {
-                    work->tegata->file.file_id = FILE_TONOSAMA_DEMO_TLB;
-                    work->tegata->file.data = (*wave_uty_get_addr)(FILE_TONOSAMA_DEMO_TLB);
+                    work->tegata->wave.wave_no = WAVE_TONOSAMA_DEMO_TLB;
+                    work->tegata->wave.data = (*wave_uty_get_addr)(WAVE_TONOSAMA_DEMO_TLB);
                 }
             }
 

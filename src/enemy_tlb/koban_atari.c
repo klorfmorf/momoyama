@@ -53,7 +53,7 @@ void koban_atari_dracam_set(Task *task, ObjSolid *obj)
 {
     KobanAtariWork *L = KOBAN_ATARI_WORK(task);
 
-    L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     L->cam = (*dracam_create)(task, 0);
     (*dracam_set_cam)(L->cam, L->key);
     PRINTF(("DRACAM_SET\n"));

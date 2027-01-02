@@ -16,7 +16,7 @@
 #include "sys/vram.h"
 #include "sys/water.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -68,9 +68,9 @@ void trap_dango_gene(Task *task, ObjSolid *obj)
         PRINTF(("Set gene dango\n"));
         child = (*ene_util_create_child)(task, trap_dango_init, ENE_CATEGORY_ENEMY);
         if (child != NULL) {
-            child->file.file_id = FILE_TRAP_TLB;
-            addr = (*wave_uty_get_addr)(FILE_TRAP_TLB);
-            child->file.data = addr;
+            child->wave.wave_no = WAVE_TRAP_TLB;
+            addr = (*wave_uty_get_addr)(WAVE_TRAP_TLB);
+            child->wave.data = addr;
             TRAP_DANGO_COUNT++;
         }
     }
@@ -233,7 +233,7 @@ void trap_lance_init(Task *task, ObjSolid *obj)
 
 void trap_yari_sound_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     TrapYariSoundWork *L;
 
     PRINTF(("yari_call_sound: in \n"));
@@ -260,7 +260,7 @@ void trap_yari_sound_main(Task *task, ObjSolid *obj)
 void trap_yari_report(ObjSolid *obj)
 {
     TrapYariSoundWork *L = TRAP_YARI_SOUND_WORK(g_trap_yari_sound);
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     float dx;
     float dy;
     float dz;
@@ -287,7 +287,7 @@ void trap_yari_report(ObjSolid *obj)
 void trap_yari_main(Task *task, ObjSolid *obj)
 {
     TrapYariStateWork *work = &TRAP_YARI_WORK(task)->work;
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     switch (work->state) {
         case 0:

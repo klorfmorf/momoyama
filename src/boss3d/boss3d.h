@@ -186,7 +186,7 @@ typedef struct Boss3dStatus {
 
 typedef struct Boss3d {
     /* 0x000 */ Boss3dStatus status;
-    /* 0x0A0 */ AnimeCam view;
+    /* 0x0A0 */ AnimeCamera view;
     /* 0x100 */ AnimeLight lights[4];
     /* 0x118 */ AnimeLight light_goals[4];
     /* 0x130 */ AnimeAmbient ambients[2];
@@ -232,7 +232,7 @@ typedef struct Boss3d {
 typedef struct Boss3dModelAnim {
     /* 0x00 */ unsigned int anim;
     /* 0x04 */ unsigned char frames;
-    /* 0x06 */ unsigned short file;
+    /* 0x06 */ unsigned short wave;
 } Boss3dModelAnim;  // size = 0x8
 
 typedef struct Boss3dShotSpec {

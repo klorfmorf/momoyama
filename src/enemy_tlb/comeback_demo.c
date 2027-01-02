@@ -101,7 +101,7 @@ void comeback_demo_setup(Task *task, ObjSolid *obj)
     work = task->Edemo_work;
     PRINTF(("D->Ebuf07U[%d]\n", task->Ebuf07U));
     (*SdSet2)(SD_BGM_OFF);
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     work->cam = (*dracam_create)(task, 0);
     (*dracam_set_cam)(work->cam, work->key);
     task->Etimer = 0;

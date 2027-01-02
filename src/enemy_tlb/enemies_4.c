@@ -17,7 +17,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/kakasi/kakasi.h"
 #include "gfx/otukitai/otukitai.h"
 #include "gfx/otukitai_jump/otukitai_jump.h"
@@ -233,8 +233,8 @@ void sikaodori_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x10;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -243,8 +243,8 @@ void sikaodori_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x4;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -253,8 +253,8 @@ void sikaodori_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x1;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -464,8 +464,8 @@ void sikaodori_ocs_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x10;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -474,8 +474,8 @@ void sikaodori_ocs_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x4;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -484,8 +484,8 @@ void sikaodori_ocs_shoot(Task *task, ObjSolid *obj)
                                          3.0f, 8.0f, 0);
         if (ball != NULL) {
             ball->Esikaodori_bullet_kind |= 0x1;
-            ball->file.file_id = FILE_ENEMIES_4_TLB;
-            ball->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+            ball->wave.wave_no = WAVE_ENEMIES_4_TLB;
+            ball->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
         }
     }
 
@@ -815,8 +815,8 @@ void otukitai_present_shoot(Task *task, ObjSolid *obj)
     bomb = (*ene_move_bullet_create)(task, otukitai_present_bullet_init, ENE_CATEGORY_BULLET, 0.0f,
                                      12.0f, 10.0f, 0);
     if (bomb != NULL) {
-        bomb->file.file_id = FILE_ENEMIES_4_TLB;
-        bomb->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+        bomb->wave.wave_no = WAVE_ENEMIES_4_TLB;
+        bomb->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
     }
 
     (*tsk_chg)(otukitai_present_shoot_end);
@@ -968,8 +968,8 @@ void otukitai_present_ocs_shoot(Task *task, ObjSolid *obj)
     bomb = (*ene_move_bullet_create)(task, otukitai_present_bullet_init, ENE_CATEGORY_BULLET, 0.0f,
                                      12.0f, 10.0f, 0);
     if (bomb != NULL) {
-        bomb->file.file_id = FILE_ENEMIES_4_TLB;
-        bomb->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_4_TLB);
+        bomb->wave.wave_no = WAVE_ENEMIES_4_TLB;
+        bomb->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_4_TLB);
     }
 
     (*tsk_chg)(otukitai_present_ocs_shoot_end);

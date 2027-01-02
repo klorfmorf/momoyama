@@ -28,7 +28,7 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ushiwaka/ushiwaka.h"
 
 void ushiwaka_init(Task *task, ObjSolid *obj)
@@ -215,8 +215,8 @@ void ushiwaka_koro_set(Task *task, ObjSolid *obj)
 
     work->koro = (*ene_util_2_effect_create)(task, ushiwaka_koro_init, -27.0f, 6.0f, 20.0f, 0);
     if (work->koro != NULL) {
-        work->koro->file.file_id = FILE_USHIWAKA_TLB;
-        work->koro->file.data = (*wave_uty_get_addr)(FILE_USHIWAKA_TLB);
+        work->koro->wave.wave_no = WAVE_USHIWAKA_TLB;
+        work->koro->wave.data = (*wave_uty_get_addr)(WAVE_USHIWAKA_TLB);
         work->koro->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
     }
 
@@ -463,7 +463,7 @@ void ushiwaka_demo2_init(Task *task, ObjSolid *obj)
     obj->sx = obj->sy = obj->sz = 0.03f;
     (*ene_util_set_atk_sphere)(task, 4000, 100, 0);
     task->Eshadow_size = 2;
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     if ((*flag_test)(SAVE_FLAG_MINI_EBISU_TRAINING_LATER)) {
         PRINTF(("DEMO: 休憩フラグたっている\n"));
@@ -663,7 +663,7 @@ int ushiwaka_talk_start(Task *task, int talk)
     (*ene_talk_save_model)(task);
     task->Evx = task->Evy = task->Evz = 0.0f;
     (*ene_talk_set_anim)(task, 0, 0.5f, 1);
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     if (talk == 1) {
         work->cam = (*dracam_create)(task, 0);
@@ -833,8 +833,8 @@ void ushiwaka_fish_set(Task *task)
         task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
         -138.0f, -45.0f, 66.0f, 0, 0x310, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
-        fish->file.file_id = FILE_FISH_TLB;
-        fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+        fish->wave.wave_no = WAVE_FISH_TLB;
+        fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
         fish->Ebuf00I = SAVE_FLAG_FISH_14;
         fish->Ebuf01I = 1;
         fish->Ebuf02I = 0;
@@ -844,8 +844,8 @@ void ushiwaka_fish_set(Task *task)
         task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
         96.0f, -45.0f, 79.0f, 0, 0x120, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
-        fish->file.file_id = FILE_FISH_TLB;
-        fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+        fish->wave.wave_no = WAVE_FISH_TLB;
+        fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
         fish->Ebuf00I = SAVE_FLAG_FISH_15;
         fish->Ebuf01I = 2;
         fish->Ebuf02I = 0;
@@ -855,8 +855,8 @@ void ushiwaka_fish_set(Task *task)
         task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
         187.0f, -45.0f, 211.0f, 0, 0x220, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
-        fish->file.file_id = FILE_FISH_TLB;
-        fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+        fish->wave.wave_no = WAVE_FISH_TLB;
+        fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
         fish->Ebuf00I = SAVE_FLAG_FISH_16;
         fish->Ebuf01I = 2;
         fish->Ebuf02I = 0;
@@ -866,8 +866,8 @@ void ushiwaka_fish_set(Task *task)
         task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
         -161.0f, -45.0f, -85.0f, 0, 0x210, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
-        fish->file.file_id = FILE_FISH_TLB;
-        fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+        fish->wave.wave_no = WAVE_FISH_TLB;
+        fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
         fish->Ebuf00I = SAVE_FLAG_FISH_17;
         fish->Ebuf01I = 0;
         fish->Ebuf02I = 0;
@@ -888,8 +888,8 @@ void ushiwaka_ikesu_fish_set(Task *task)
         PRINTF(("FISH: いけす内青色セット\n"));
 
         if (fish != NULL) {
-            fish->file.file_id = FILE_FISH_TLB;
-            fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+            fish->wave.wave_no = WAVE_FISH_TLB;
+            fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
             fish->Ebuf00I = SAVE_FLAG_IKESU_FISH_BLUE;
             fish->Ebuf01I = 2;
             fish->Ebuf02I = 1;
@@ -904,8 +904,8 @@ void ushiwaka_ikesu_fish_set(Task *task)
         PRINTF(("FISH: いけす内黄色セット\n"));
 
         if (fish != NULL) {
-            fish->file.file_id = FILE_FISH_TLB;
-            fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+            fish->wave.wave_no = WAVE_FISH_TLB;
+            fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
             fish->Ebuf00I = SAVE_FLAG_IKESU_FISH_YELLOW_1;
             fish->Ebuf01I = 1;
             fish->Ebuf02I = 1;
@@ -916,8 +916,8 @@ void ushiwaka_ikesu_fish_set(Task *task)
             (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 38.0f, -19.0f,
             -143.0f, 0, 0x230, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         if (fish != NULL) {
-            fish->file.file_id = FILE_FISH_TLB;
-            fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+            fish->wave.wave_no = WAVE_FISH_TLB;
+            fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
             fish->Ebuf00I = SAVE_FLAG_IKESU_FISH_YELLOW_2;
             fish->Ebuf01I = 1;
             fish->Ebuf02I = 1;
@@ -932,8 +932,8 @@ void ushiwaka_ikesu_fish_set(Task *task)
         PRINTF(("FISH: いけす内赤色セット\n"));
 
         if (fish != NULL) {
-            fish->file.file_id = FILE_FISH_TLB;
-            fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
+            fish->wave.wave_no = WAVE_FISH_TLB;
+            fish->wave.data = (*wave_uty_get_addr)(WAVE_FISH_TLB);
             fish->Ebuf00I = SAVE_FLAG_IKESU_FISH_RED;
             fish->Ebuf01I = 0;
             fish->Ebuf02I = 1;

@@ -3,13 +3,13 @@
 ascii tex
 pakfiler_tex tex
 sprite tex
-file_4 bss_wave
-file_5 bss_wave
-file_6 bss_wave
+wave_4 bss_model
+wave_5 bss_model
+wave_6 bss_model
 rail_data code
-frame_bufs bss_wave
-amem_heap bss_wave
-wave_uty_buf bss_wave
+frame_bufs bss_model
+amem_heap bss_model
+wave_uty_buf bss_model
 douchu_obj code
 enemy_obj code
 boss3d_obj code
@@ -122,269 +122,269 @@ sc_kageyama_tlb scenario source:m.kageyama
 sc_danshin_tlb scenario source:m.danshin
 sc_gojyo_tlb scenario source:m.gojyo
 sc_meoto_tlb scenario source:m.meoto
-backdrop_1 tex_bss_wave
-backdrop_2 tex_bss_wave
-backdrop_3 tex_bss_wave
-backdrop_4 tex_bss_wave
-status_uni_tex tex_bss_wave
-effect_uni wave
+backdrop_1 tex_bss_model
+backdrop_2 tex_bss_model
+backdrop_3 tex_bss_model
+backdrop_4 tex_bss_model
+status_uni_tex tex_bss_model
+effect_uni model
 nuni_Uptx pic
-file_130 wave
-siro_0_tex tex_bss_wave
-siro_1_tex tex_bss_wave
-siro_0_area_tex tex_bss_wave
-siro_1_area_tex_0 tex_bss_wave
-siro_1_area_tex_1 tex_bss_wave
-siro_1_area_tex_2 tex_bss_wave
+wave_130 model
+siro_0_tex tex_bss_model
+siro_1_tex tex_bss_model
+siro_0_area_tex tex_bss_model
+siro_1_area_tex_0 tex_bss_model
+siro_1_area_tex_1 tex_bss_model
+siro_1_area_tex_2 tex_bss_model
 nsiro_Cptx pic
-stage_siro_0 wave refs:siro_0_area_tex,siro_0_tex
-stage_siro_10 wave refs:siro_0_area_tex,siro_0_tex
-stage_siro_22 wave refs:siro_0_area_tex,siro_0_tex
-stage_siro_47 wave refs:siro_1_area_tex_0,siro_1_tex
-stage_siro_52 wave refs:siro_1_area_tex_0,siro_1_tex
-stage_siro_61 wave refs:siro_1_area_tex_1
-stage_siro_73 wave refs:siro_1_area_tex_2
-douchu_tex tex_bss_wave
-file_146 tex_bss_wave
-douchu_area_tex_0 tex_bss_wave
-douchu_area_tex_1 tex_bss_wave
-douchu_area_tex_2 tex_bss_wave
-douchu_area_tex_3 tex_bss_wave
-douchu_area_tex_4 tex_bss_wave
-douchu_area_tex_5 tex_bss_wave
-douchu_area_tex_6 tex_bss_wave
-douchu_area_tex_7 tex_bss_wave
-douchu_area_tex_8 tex_bss_wave
-douchu_area_tex_9 tex_bss_wave
-douchu_area_tex_10 tex_bss_wave
-douchu_area_tex_11 tex_bss_wave
-file_159 tex_bss_wave
+stage_siro_0 model refs:siro_0_area_tex,siro_0_tex
+stage_siro_10 model refs:siro_0_area_tex,siro_0_tex
+stage_siro_22 model refs:siro_0_area_tex,siro_0_tex
+stage_siro_47 model refs:siro_1_area_tex_0,siro_1_tex
+stage_siro_52 model refs:siro_1_area_tex_0,siro_1_tex
+stage_siro_61 model refs:siro_1_area_tex_1
+stage_siro_73 model refs:siro_1_area_tex_2
+douchu_tex tex_bss_model
+wave_146 tex_bss_model
+douchu_area_tex_0 tex_bss_model
+douchu_area_tex_1 tex_bss_model
+douchu_area_tex_2 tex_bss_model
+douchu_area_tex_3 tex_bss_model
+douchu_area_tex_4 tex_bss_model
+douchu_area_tex_5 tex_bss_model
+douchu_area_tex_6 tex_bss_model
+douchu_area_tex_7 tex_bss_model
+douchu_area_tex_8 tex_bss_model
+douchu_area_tex_9 tex_bss_model
+douchu_area_tex_10 tex_bss_model
+douchu_area_tex_11 tex_bss_model
+wave_159 tex_bss_model
 ndouchu_Dptx pic
 ndouchu2_Dptx pic
-stage_douchu_0 wave refs:douchu_area_tex_0,douchu_tex
-stage_douchu_1 wave refs:douchu_area_tex_1,douchu_tex
-stage_douchu_2 wave refs:douchu_area_tex_1
-stage_douchu_3 wave refs:douchu_area_tex_1,douchu_tex
-stage_douchu_4 wave refs:douchu_area_tex_2,douchu_tex
-stage_douchu_5 wave refs:douchu_area_tex_2,douchu_tex
-stage_douchu_6 wave refs:douchu_area_tex_2,douchu_tex
-stage_douchu_7 wave refs:douchu_area_tex_3,douchu_tex
-stage_douchu_8 wave refs:douchu_area_tex_4,douchu_tex
-stage_douchu_9 wave refs:douchu_area_tex_3
-stage_douchu_10 wave refs:douchu_area_tex_3,douchu_tex
-stage_douchu_11 wave refs:douchu_area_tex_3,douchu_tex
-stage_douchu_12 wave refs:douchu_area_tex_3,douchu_tex
-stage_douchu_13 wave refs:douchu_area_tex_3,douchu_tex
-stage_douchu_14 wave refs:douchu_area_tex_6,douchu_tex
-stage_douchu_15 wave refs:douchu_area_tex_6,douchu_tex
-stage_douchu_16 wave refs:douchu_area_tex_5,douchu_tex
-stage_douchu_17 wave refs:douchu_area_tex_5,douchu_tex
-stage_douchu_18 wave refs:douchu_area_tex_5,douchu_tex
-stage_douchu_19 wave refs:douchu_area_tex_5,douchu_tex
-stage_douchu_20 wave refs:douchu_area_tex_5,douchu_tex
-stage_douchu_21 wave refs:douchu_area_tex_6,douchu_tex
-stage_douchu_22 wave refs:douchu_area_tex_6,douchu_tex
-stage_douchu_23 wave refs:douchu_area_tex_7,douchu_tex
-stage_douchu_24 wave refs:douchu_area_tex_8,douchu_tex
-stage_douchu_25 wave refs:douchu_area_tex_7,douchu_tex
-stage_douchu_26 wave refs:douchu_area_tex_8,douchu_tex
-stage_douchu_27 wave refs:douchu_area_tex_9
-stage_douchu_28 wave refs:douchu_area_tex_8,douchu_tex
-stage_douchu_29 wave refs:douchu_area_tex_8,douchu_tex
-stage_douchu_30 wave refs:douchu_area_tex_7,douchu_tex
-stage_douchu_31 wave refs:douchu_area_tex_10,douchu_tex
-stage_douchu_32 wave refs:douchu_area_tex_10,douchu_tex
-stage_douchu_33 wave refs:douchu_area_tex_10,douchu_tex
-stage_douchu_34 wave refs:douchu_area_tex_10
-stage_douchu_35 wave refs:douchu_area_tex_11
-stage_douchu_36 wave refs:douchu_area_tex_11
-stage_douchu_37 wave refs:douchu_area_tex_11,douchu_tex
-stage_douchu_38 wave refs:douchu_area_tex_11,douchu_tex
-stage_douchu_39 wave refs:douchu_area_tex_8,douchu_tex
-stage_douchu_40 wave refs:douchu_area_tex_11,douchu_tex
-machi_tex tex_bss_wave
-machi_area_tex_0 tex_bss_wave
-machi_area_tex_1 tex_bss_wave
-machi_area_tex_2 tex_bss_wave
-machi_area_tex_3 tex_bss_wave
+stage_douchu_0 model refs:douchu_area_tex_0,douchu_tex
+stage_douchu_1 model refs:douchu_area_tex_1,douchu_tex
+stage_douchu_2 model refs:douchu_area_tex_1
+stage_douchu_3 model refs:douchu_area_tex_1,douchu_tex
+stage_douchu_4 model refs:douchu_area_tex_2,douchu_tex
+stage_douchu_5 model refs:douchu_area_tex_2,douchu_tex
+stage_douchu_6 model refs:douchu_area_tex_2,douchu_tex
+stage_douchu_7 model refs:douchu_area_tex_3,douchu_tex
+stage_douchu_8 model refs:douchu_area_tex_4,douchu_tex
+stage_douchu_9 model refs:douchu_area_tex_3
+stage_douchu_10 model refs:douchu_area_tex_3,douchu_tex
+stage_douchu_11 model refs:douchu_area_tex_3,douchu_tex
+stage_douchu_12 model refs:douchu_area_tex_3,douchu_tex
+stage_douchu_13 model refs:douchu_area_tex_3,douchu_tex
+stage_douchu_14 model refs:douchu_area_tex_6,douchu_tex
+stage_douchu_15 model refs:douchu_area_tex_6,douchu_tex
+stage_douchu_16 model refs:douchu_area_tex_5,douchu_tex
+stage_douchu_17 model refs:douchu_area_tex_5,douchu_tex
+stage_douchu_18 model refs:douchu_area_tex_5,douchu_tex
+stage_douchu_19 model refs:douchu_area_tex_5,douchu_tex
+stage_douchu_20 model refs:douchu_area_tex_5,douchu_tex
+stage_douchu_21 model refs:douchu_area_tex_6,douchu_tex
+stage_douchu_22 model refs:douchu_area_tex_6,douchu_tex
+stage_douchu_23 model refs:douchu_area_tex_7,douchu_tex
+stage_douchu_24 model refs:douchu_area_tex_8,douchu_tex
+stage_douchu_25 model refs:douchu_area_tex_7,douchu_tex
+stage_douchu_26 model refs:douchu_area_tex_8,douchu_tex
+stage_douchu_27 model refs:douchu_area_tex_9
+stage_douchu_28 model refs:douchu_area_tex_8,douchu_tex
+stage_douchu_29 model refs:douchu_area_tex_8,douchu_tex
+stage_douchu_30 model refs:douchu_area_tex_7,douchu_tex
+stage_douchu_31 model refs:douchu_area_tex_10,douchu_tex
+stage_douchu_32 model refs:douchu_area_tex_10,douchu_tex
+stage_douchu_33 model refs:douchu_area_tex_10,douchu_tex
+stage_douchu_34 model refs:douchu_area_tex_10
+stage_douchu_35 model refs:douchu_area_tex_11
+stage_douchu_36 model refs:douchu_area_tex_11
+stage_douchu_37 model refs:douchu_area_tex_11,douchu_tex
+stage_douchu_38 model refs:douchu_area_tex_11,douchu_tex
+stage_douchu_39 model refs:douchu_area_tex_8,douchu_tex
+stage_douchu_40 model refs:douchu_area_tex_11,douchu_tex
+machi_tex tex_bss_model
+machi_area_tex_0 tex_bss_model
+machi_area_tex_1 tex_bss_model
+machi_area_tex_2 tex_bss_model
+machi_area_tex_3 tex_bss_model
 nmachi_Mptx pic
-stage_machi_0 wave refs:machi_tex
-stage_machi_1 wave refs:machi_area_tex_0,machi_tex
-stage_machi_2 wave refs:machi_area_tex_0,machi_tex
-stage_machi_3 wave refs:machi_area_tex_0,machi_tex
-stage_machi_4 wave refs:machi_tex
-stage_machi_5 wave refs:machi_tex
-stage_machi_6 wave refs:machi_tex
-stage_machi_7 wave refs:machi_tex
-stage_machi_8 wave refs:machi_tex
-stage_machi_9 wave refs:machi_area_tex_1,machi_tex
-stage_machi_10 wave refs:machi_area_tex_1,machi_tex
-stage_machi_11 wave refs:machi_area_tex_1,machi_tex
-stage_machi_12 wave refs:machi_area_tex_1,machi_tex
-stage_machi_13 wave refs:machi_area_tex_1,machi_tex
-stage_machi_14 wave refs:machi_area_tex_1,machi_tex
-stage_machi_15 wave refs:machi_area_tex_1,machi_tex
-stage_machi_16 wave refs:machi_area_tex_1,machi_tex
-stage_machi_17 wave refs:machi_area_tex_1,machi_tex
-stage_machi_18 wave refs:machi_area_tex_1,machi_tex
-stage_machi_19 wave refs:machi_area_tex_1,machi_tex
-stage_machi_20 wave refs:machi_area_tex_1,machi_tex
-stage_machi_21 wave refs:machi_area_tex_1,machi_tex
-stage_machi_23 wave refs:machi_area_tex_2,machi_tex
-stage_machi_24 wave refs:machi_area_tex_2,machi_tex
-stage_machi_25 wave refs:machi_area_tex_2,machi_tex
-stage_machi_26 wave refs:machi_area_tex_2,machi_tex
-stage_machi_27 wave refs:machi_area_tex_3,machi_tex
-stage_machi_28 wave refs:machi_area_tex_3,machi_tex
-stage_machi_29 wave refs:machi_area_tex_3,machi_tex
-stage_machi_30 wave refs:machi_area_tex_3,machi_tex
-stage_machi_31 wave refs:machi_area_tex_3,machi_tex
-shop_tex tex_bss_wave
-shop_area_tex tex_bss_wave
+stage_machi_0 model refs:machi_tex
+stage_machi_1 model refs:machi_area_tex_0,machi_tex
+stage_machi_2 model refs:machi_area_tex_0,machi_tex
+stage_machi_3 model refs:machi_area_tex_0,machi_tex
+stage_machi_4 model refs:machi_tex
+stage_machi_5 model refs:machi_tex
+stage_machi_6 model refs:machi_tex
+stage_machi_7 model refs:machi_tex
+stage_machi_8 model refs:machi_tex
+stage_machi_9 model refs:machi_area_tex_1,machi_tex
+stage_machi_10 model refs:machi_area_tex_1,machi_tex
+stage_machi_11 model refs:machi_area_tex_1,machi_tex
+stage_machi_12 model refs:machi_area_tex_1,machi_tex
+stage_machi_13 model refs:machi_area_tex_1,machi_tex
+stage_machi_14 model refs:machi_area_tex_1,machi_tex
+stage_machi_15 model refs:machi_area_tex_1,machi_tex
+stage_machi_16 model refs:machi_area_tex_1,machi_tex
+stage_machi_17 model refs:machi_area_tex_1,machi_tex
+stage_machi_18 model refs:machi_area_tex_1,machi_tex
+stage_machi_19 model refs:machi_area_tex_1,machi_tex
+stage_machi_20 model refs:machi_area_tex_1,machi_tex
+stage_machi_21 model refs:machi_area_tex_1,machi_tex
+stage_machi_23 model refs:machi_area_tex_2,machi_tex
+stage_machi_24 model refs:machi_area_tex_2,machi_tex
+stage_machi_25 model refs:machi_area_tex_2,machi_tex
+stage_machi_26 model refs:machi_area_tex_2,machi_tex
+stage_machi_27 model refs:machi_area_tex_3,machi_tex
+stage_machi_28 model refs:machi_area_tex_3,machi_tex
+stage_machi_29 model refs:machi_area_tex_3,machi_tex
+stage_machi_30 model refs:machi_area_tex_3,machi_tex
+stage_machi_31 model refs:machi_area_tex_3,machi_tex
+shop_tex tex_bss_model
+shop_area_tex tex_bss_model
 nshop_Hptx pic
-stage_shop_0 wave refs:shop_area_tex,shop_tex
-stage_shop_6 wave refs:shop_tex
-stage_shop_17 wave refs:shop_tex
-stage_shop_23 wave refs:shop_tex
-stage_shop_29 wave refs:shop_tex
-stage_shop_32 wave refs:shop_area_tex,shop_tex
-stage_shop_40 wave refs:shop_tex
-stage_shop_43 wave refs:shop_area_tex,shop_tex
-stage_shop_49 wave refs:shop_area_tex,shop_tex
-stage_shop_63 wave refs:shop_area_tex,shop_tex
-stage_shop_65 wave refs:shop_area_tex,shop_tex
-stage_shop_74 wave refs:shop_area_tex,shop_tex
-stage_shop_80 wave
-siro_2_tex tex_bss_wave
-siro_2_area_tex_0 tex_bss_wave
-siro_2_area_tex_1 tex_bss_wave
-siro_2_area_tex_2 tex_bss_wave
+stage_shop_0 model refs:shop_area_tex,shop_tex
+stage_shop_6 model refs:shop_tex
+stage_shop_17 model refs:shop_tex
+stage_shop_23 model refs:shop_tex
+stage_shop_29 model refs:shop_tex
+stage_shop_32 model refs:shop_area_tex,shop_tex
+stage_shop_40 model refs:shop_tex
+stage_shop_43 model refs:shop_area_tex,shop_tex
+stage_shop_49 model refs:shop_area_tex,shop_tex
+stage_shop_63 model refs:shop_area_tex,shop_tex
+stage_shop_65 model refs:shop_area_tex,shop_tex
+stage_shop_74 model refs:shop_area_tex,shop_tex
+stage_shop_80 model
+siro_2_tex tex_bss_model
+siro_2_area_tex_0 tex_bss_model
+siro_2_area_tex_1 tex_bss_model
+siro_2_area_tex_2 tex_bss_model
 nsiro2_Cptx pic
-stage_siro_90 wave refs:siro_2_area_tex_0,siro_2_tex
-stage_siro_96 wave refs:siro_2_area_tex_1,siro_2_tex
-stage_siro_104 wave refs:siro_2_area_tex_2,siro_2_tex
-stage_siro_111 wave refs:siro_2_area_tex_0,siro_2_tex
-stage_siro_113 wave refs:siro_2_area_tex_2,siro_2_tex
-siro_3_tex tex_bss_wave
-siro_4_tex tex_bss_wave
-siro_193_tex tex_bss_wave
-siro_3_area_tex_0 tex_bss_wave
-siro_3_area_tex_1 tex_bss_wave
-siro_3_area_tex_2 tex_bss_wave
-siro_3_area_tex_3 tex_bss_wave
-siro_4_area_tex_0 tex_bss_wave
-siro_4_area_tex_1 tex_bss_wave
+stage_siro_90 model refs:siro_2_area_tex_0,siro_2_tex
+stage_siro_96 model refs:siro_2_area_tex_1,siro_2_tex
+stage_siro_104 model refs:siro_2_area_tex_2,siro_2_tex
+stage_siro_111 model refs:siro_2_area_tex_0,siro_2_tex
+stage_siro_113 model refs:siro_2_area_tex_2,siro_2_tex
+siro_3_tex tex_bss_model
+siro_4_tex tex_bss_model
+siro_193_tex tex_bss_model
+siro_3_area_tex_0 tex_bss_model
+siro_3_area_tex_1 tex_bss_model
+siro_3_area_tex_2 tex_bss_model
+siro_3_area_tex_3 tex_bss_model
+siro_4_area_tex_0 tex_bss_model
+siro_4_area_tex_1 tex_bss_model
 nsiro3_Cptx pic
-stage_siro_128 wave refs:siro_3_area_tex_0,siro_3_tex
-stage_siro_138 wave refs:siro_3_area_tex_1,siro_3_tex
-stage_siro_145 wave refs:siro_3_area_tex_3,siro_3_tex
-stage_siro_148 wave refs:siro_3_area_tex_1,siro_3_tex
-stage_siro_156 wave refs:siro_3_area_tex_2,siro_3_tex
-stage_siro_168 wave refs:siro_4_area_tex_0,siro_4_tex
-stage_siro_176 wave refs:siro_4_area_tex_0,siro_4_tex
-stage_siro_183 wave refs:siro_4_area_tex_1,siro_4_tex
-stage_siro_184 wave refs:siro_4_area_tex_1,siro_4_tex
-stage_siro_187 wave refs:siro_4_area_tex_1,siro_4_tex
-stage_siro_190 wave refs:siro_4_area_tex_1,siro_4_tex
-stage_siro_193 wave refs:siro_4_area_tex_0,siro_193_tex
-goemon wave
+stage_siro_128 model refs:siro_3_area_tex_0,siro_3_tex
+stage_siro_138 model refs:siro_3_area_tex_1,siro_3_tex
+stage_siro_145 model refs:siro_3_area_tex_3,siro_3_tex
+stage_siro_148 model refs:siro_3_area_tex_1,siro_3_tex
+stage_siro_156 model refs:siro_3_area_tex_2,siro_3_tex
+stage_siro_168 model refs:siro_4_area_tex_0,siro_4_tex
+stage_siro_176 model refs:siro_4_area_tex_0,siro_4_tex
+stage_siro_183 model refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_184 model refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_187 model refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_190 model refs:siro_4_area_tex_1,siro_4_tex
+stage_siro_193 model refs:siro_4_area_tex_0,siro_193_tex
+goemon model
 ngoemon_face_Gptx pic
 ngoemon_Gptx pic
-goemon_motion wave refs:goemon
-ebisumaru wave
+goemon_motion model refs:goemon
+ebisumaru model
 nebisumaru_face_Eptx pic
 nebisumaru_Eptx pic
-ebisumaru_motion wave refs:ebisumaru
-sasuke wave
+ebisumaru_motion model refs:ebisumaru
+sasuke model
 nsasuke_face_Sptx pic
 nsasuke_Sptx pic
-sasuke_motion wave refs:sasuke
-yae wave
+sasuke_motion model refs:sasuke
+yae model
 nyae_face_Yptx pic
 nyae_Yptx pic
-yae_motion wave refs:yae
-tree_douchu_0 wave refs:tree
-tree_douchu_6 wave refs:tree
-tree_douchu_7 wave refs:tree
-tree_douchu_12 wave refs:tree
-tree_douchu_16 wave refs:tree
-tree_douchu_17 wave refs:tree
-tree_douchu_18 wave refs:tree
-tree_douchu_19 wave refs:tree
-tree_douchu_20 wave refs:tree
-tree_douchu_14 wave refs:tree
-tree_douchu_15 wave refs:tree
-tree_douchu_21 wave refs:tree
-tree_douchu_22 wave refs:tree
-tree_douchu_23 wave refs:tree
-tree_douchu_28 wave refs:tree
-tree_douchu_25 wave refs:tree
-tree_douchu_37 wave refs:tree
-tree_douchu_32 wave refs:tree
-tree_douchu_33 wave refs:tree
-tree_douchu_31 wave refs:tree
-tree_douchu_10 wave refs:tree
-tree_douchu_11 wave refs:tree
-tree_machi_1 wave refs:tree
-tree_machi_2 wave refs:tree
-tree_machi_3 wave refs:tree
-tree_machi_4 wave refs:tree
-tree_machi_5 wave refs:tree
-tree_machi_10 wave refs:tree
-tree_machi_15 wave refs:tree
-tree_machi_19 wave refs:tree
-tree_machi_21 wave refs:tree
-tree_machi_27 wave refs:tree
-tree_machi_28 wave refs:tree
-tree_machi_30 wave refs:tree
-item_effect wave
-husuma_tex tex_bss_wave
-kabutogani_uni_tex tex_bss_wave
-tatami_uni_tex tex_bss_wave
-box_tex tex_bss_wave
-niou_tex tex_bss_wave
-guard_tex tex_bss_wave
-otukitai_uni_tex tex_bss_wave
-toge_uni_tex tex_bss_wave
-susi_tex tex_bss_wave
-tobira5_uni_tex tex_bss_wave
-asiba5_uni_tex tex_bss_wave
-water_st2_tex tex_bss_wave
-magma5_tex tex_bss_wave
-st3_tex tex_bss_wave
-water_tex tex_bss_wave
-water_machi_tex tex_bss_wave
-waterfall_tex tex_bss_wave
-water_st1_tex tex_bss_wave
-water_st1_2_tex tex_bss_wave
-file_358 tex_bss_wave
-water_st3_tex tex_bss_wave
-taimatu_uni_tex tex_bss_wave
-ufo_tex tex_bss_wave
-file_362 tex_bss_wave
-sakura_uni_tex tex_bss_wave
-tonosama_uni_tex tex_bss_wave
-danshin_ranko_tex tex_bss_wave
-snow_uni_tex tex_bss_wave
-door_dotyu_uni_tex tex_bss_wave
-water_ring_uni_tex tex_bss_wave
-baron_tex tex_bss_wave
-chara_uni_tex tex_bss_wave
-oyakata_uni_tex tex_bss_wave
-water_st2_2_tex tex_bss_wave
-lift_uni_tex tex_bss_wave
-butai_light_tex tex_bss_wave
-rotating_room_uni_tex tex_bss_wave
-water_st4_tex tex_bss_wave
-file_377 tex_bss_wave
-soup_tex tex_bss_wave
-water_ef_tex tex_bss_wave
-kunai_tex tex_bss_wave
-camera_tex tex_bss_wave
-shop_chara_tex tex_bss_wave
-wave_tex tex_bss_wave
-metal_tex tex_bss_wave
-tree wave
+yae_motion model refs:yae
+tree_douchu_0 model refs:tree
+tree_douchu_6 model refs:tree
+tree_douchu_7 model refs:tree
+tree_douchu_12 model refs:tree
+tree_douchu_16 model refs:tree
+tree_douchu_17 model refs:tree
+tree_douchu_18 model refs:tree
+tree_douchu_19 model refs:tree
+tree_douchu_20 model refs:tree
+tree_douchu_14 model refs:tree
+tree_douchu_15 model refs:tree
+tree_douchu_21 model refs:tree
+tree_douchu_22 model refs:tree
+tree_douchu_23 model refs:tree
+tree_douchu_28 model refs:tree
+tree_douchu_25 model refs:tree
+tree_douchu_37 model refs:tree
+tree_douchu_32 model refs:tree
+tree_douchu_33 model refs:tree
+tree_douchu_31 model refs:tree
+tree_douchu_10 model refs:tree
+tree_douchu_11 model refs:tree
+tree_machi_1 model refs:tree
+tree_machi_2 model refs:tree
+tree_machi_3 model refs:tree
+tree_machi_4 model refs:tree
+tree_machi_5 model refs:tree
+tree_machi_10 model refs:tree
+tree_machi_15 model refs:tree
+tree_machi_19 model refs:tree
+tree_machi_21 model refs:tree
+tree_machi_27 model refs:tree
+tree_machi_28 model refs:tree
+tree_machi_30 model refs:tree
+item_effect model
+husuma_tex tex_bss_model
+kabutogani_uni_tex tex_bss_model
+tatami_uni_tex tex_bss_model
+box_tex tex_bss_model
+niou_tex tex_bss_model
+guard_tex tex_bss_model
+otukitai_uni_tex tex_bss_model
+toge_uni_tex tex_bss_model
+susi_tex tex_bss_model
+tobira5_uni_tex tex_bss_model
+asiba5_uni_tex tex_bss_model
+water_st2_tex tex_bss_model
+magma5_tex tex_bss_model
+st3_tex tex_bss_model
+water_tex tex_bss_model
+water_machi_tex tex_bss_model
+waterfall_tex tex_bss_model
+water_st1_tex tex_bss_model
+water_st1_2_tex tex_bss_model
+wave_358 tex_bss_model
+water_st3_tex tex_bss_model
+taimatu_uni_tex tex_bss_model
+ufo_tex tex_bss_model
+wave_362 tex_bss_model
+sakura_uni_tex tex_bss_model
+tonosama_uni_tex tex_bss_model
+danshin_ranko_tex tex_bss_model
+snow_uni_tex tex_bss_model
+door_dotyu_uni_tex tex_bss_model
+water_ring_uni_tex tex_bss_model
+baron_tex tex_bss_model
+chara_uni_tex tex_bss_model
+oyakata_uni_tex tex_bss_model
+water_st2_2_tex tex_bss_model
+lift_uni_tex tex_bss_model
+butai_light_tex tex_bss_model
+rotating_room_uni_tex tex_bss_model
+water_st4_tex tex_bss_model
+wave_377 tex_bss_model
+soup_tex tex_bss_model
+water_ef_tex tex_bss_model
+kunai_tex tex_bss_model
+camera_tex tex_bss_model
+shop_chara_tex tex_bss_model
+wave_tex tex_bss_model
+metal_tex tex_bss_model
+tree model
 nitem_effect_Iptx pic
 nenemy_uni_Nptx pic
 ntree_Tptx pic
@@ -398,429 +398,429 @@ nenemy7_Nptx pic
 nenemy8_Nptx pic
 nenemy9_Nptx pic
 nenemy10_Nptx pic
-d_uni wave
-tegata wave
-bakuhatu wave refs:item_effect
-dango2 wave refs:item_effect
-korezou wave refs:item_effect
-yajirushi wave refs:item_effect
-signboard wave
-ooiri wave
-otukitai wave refs:otukitai_uni_tex,item_effect
-otukitai_present wave refs:otukitai_uni_tex,item_effect
-hanataba_otukitai wave refs:item_effect
-otukitai_jump wave refs:otukitai_uni_tex,item_effect
-d_kte_b_bomb wave
-d_kte_c_shadow wave
-kubideko wave
-sisigasira wave
-sikaodori wave refs:item_effect
-tatami wave refs:tatami_uni_tex
-rolling_rock wave
-tubo wave refs:item_effect
-kagi wave refs:item_effect
-zyoumae wave refs:item_effect
-taimatu wave refs:taimatu_uni_tex
-manji_block wave
-hanging_ceiling wave refs:toge_uni_tex
-toge wave refs:toge_uni_tex
-bomb wave refs:item_effect
-wood_asiba wave
-kabutogani wave refs:kabutogani_uni_tex
-log_asiba wave
-switch wave
-niou wave refs:niou_tex
-signboard_two_legs wave
-stone_pillar wave
-dogu wave
-mmimic wave refs:chara_uni_tex
-daibutu_hand wave refs:niou_tex
-yuurei wave refs:tonosama_uni_tex,item_effect
-daruma wave
-syansyan wave
-syaku wave
-kakasi wave
-danser_legs wave
-burikin wave
-hikeshi wave
-kadomatu wave
-wagashi wave
-tatunootosigo wave
-hanafuda wave
-daruma_san wave
-oba wave
-sansyoku_dango wave
-hadou_ninja_uni_tex tex_bss_wave
-syouyu_uo wave
-jtoro wave refs:susi_tex
-jgyoku wave refs:susi_tex
-jebi wave refs:susi_tex
-sensha wave
-kani wave
-yoroi wave
-musical wave
-hannya wave
-kabukimono wave
-tenjou_ninja wave
-oyakata wave refs:oyakata_uni_tex
-bamboo_mask wave refs:item_effect
-takosanba wave
-sumotako wave
-turu_bomber wave refs:item_effect
-take_hebi wave
-wave5 wave refs:asiba5_uni_tex
-blade wave
-sensu wave refs:asiba5_uni_tex
-zabuton wave refs:asiba5_uni_tex
-drum wave refs:asiba5_uni_tex
-mirror wave
-belcon5 wave
-cyoutin wave refs:st3_tex
-kitune_omen wave refs:st3_tex
-fall_bomb wave refs:st3_tex
-skipping wave
-toge_chain wave
-oyakata_bomb wave
-oyakata_manjuu wave
-oyakata_door wave
-monoshiri wave
-ryu wave
-mizuya_shadow wave
-shugyo3_asiba wave
-ufo_game wave refs:ufo_tex
-udon wave refs:taimatu_uni_tex
-turner wave
-hina wave refs:st3_tex
-ufo_power wave refs:ufo_tex
-ufo_panel wave refs:ufo_tex
-egoe_angry wave
-birriyard_ball wave
-benkei wave refs:chara_uni_tex
-ufo_seed wave refs:ufo_tex
-koro wave
-st3_asiba wave refs:st3_tex
-asiba5 wave refs:asiba5_uni_tex
-lift wave refs:lift_uni_tex
-syougi wave refs:taimatu_uni_tex
-husuma wave refs:husuma_tex
-normal_tobira wave refs:kabutogani_uni_tex
-tobira5 wave refs:tobira5_uni_tex
-edo_tobira wave refs:door_dotyu_uni_tex
-door_dotyu wave refs:door_dotyu_uni_tex
-carry_box wave refs:box_tex
-iron_box wave
-file_510 wave
-ooedo_tobira wave refs:door_dotyu_uni_tex
-kyushu_bridge wave
-vram_stone wave
-vram_telepo wave
-tennai_tobira wave
-water_300 wave
-water_300_2 wave
-water_304 wave
-water_304_2 wave
-water_307 wave
-water_309 wave
-water_312 wave
-water_314 wave
-water_315 wave
-water_323 wave
-water_unused wave
-water_329 wave
-water_330 wave
-water_333 wave
-water_335 wave
-water_338 wave
-water_338_2 wave
-water_338_3 wave
-water_339 wave
-water_350 wave
-water_353 wave
-water_354 wave
-water_356 wave
-water_360 wave
-water_322 wave
-water_363 wave
-water_51 wave
-water_52 wave
-water_54 wave
-water_57 wave
-water_59 wave
-water_62 wave
-water_58 wave
-water_48 wave
-water_63 wave
-water_182 wave
-water_170 wave
-water_179 wave
-water_12 wave
-water_145 wave
-water_131 wave
-water_134 wave
-water_148 wave
-water_145_2 wave
-soup_152 wave
-water_153 wave
-soup_145 wave
-soup_136 wave
-soup_135 wave
-water_unused_2 wave
-water_67 wave
-water_70 wave
-water_137 wave
-water_313 wave
-water_334 wave
-water_73 wave refs:water_st2_2_tex
-kaidan wave
-butai_light_1 wave
-butai_light_2 wave
-butai wave
-danshin_ranko wave refs:danshin_ranko_tex
-water_ef_51 wave refs:water_ef_tex
-water_ef_52 wave refs:water_ef_tex
-water_ef_54 wave refs:water_ef_tex
-water_ef_57 wave refs:water_ef_tex
-water_ef_59 wave refs:water_ef_tex
-water_ef_62 wave refs:water_ef_tex
-water_ef_unused wave refs:water_ef_tex
-water_ef_67 wave refs:water_ef_tex
-water_ef_70 wave refs:water_ef_tex
-water_ef_48 wave refs:water_ef_tex
-water_ef_58 wave refs:water_ef_tex
-water_ef_63 wave refs:water_ef_tex
-sasuke_battery wave
-suimon wave
-yari wave
-sisiodosi wave
-st5_bomb_door wave refs:asiba5_uni_tex
-bridge_asiba wave
-st4_asiba wave
-koryuuta_flute wave
-water_ef_73 wave refs:water_ef_tex
-water_365 wave
-water_366 wave
-water_369 wave
-water_370 wave
-water_371 wave
-waterfall_340 wave
-water_340 wave
-water_9 wave
-water_9_2 wave
-water_338_4 wave
-water_97 wave
-water_98 wave
-water_105 wave
-water_112 wave
-water_111 wave
-water_111_2 wave
-water_378 wave
-water_381 wave
-water_ring wave refs:water_ring_uni_tex
-sakura wave refs:sakura_uni_tex
-snow wave refs:snow_uni_tex
-water_341 wave
-ushiwaka wave refs:chara_uni_tex
-water_95 wave
-water_95_2 wave
-water_100 wave
-water_110 wave
-water_110_2 wave
-dog wave
-townsfolk_old_man wave
-townsfolk_boy wave
-townsfolk_purple_woman wave
-townsfolk_girl wave
-townsfolk_brown_man wave
-suri wave
-townsfolk_hiker wave
-townsfolk_middle_aged_man wave
-townsfolk_blue_man wave
-townsfolk_red_woman wave
-townsfolk_running_man wave
-townsfolk_farmer wave
-townsfolk_ronin wave
-townsfolk_guard wave refs:guard_tex
-townsfolk_lantern_guard wave refs:guard_tex
-townsfolk_young_woman wave
-tonosama wave refs:tonosama_uni_tex
-yukihime wave
-yae_demo wave
-ebisumaru_demo wave refs:camera_tex
-goemon_demo wave refs:metal_tex
-dango_plate wave
-dango_glow wave
-shop_yorozuya_table wave
-shop_part_oyaji wave
-shop_restaurant_table wave
-title_town wave
-impact_demo wave
-title_kashiwagi wave
-title_field wave
-title_back_tex tex_bss_wave
-title_house wave
-yusou_asiba wave
-inn_sleep wave
-shop_uranai_dancer wave refs:shop_chara_tex
-shop_restaurant wave refs:shop_chara_tex
-shop_tourism_woman wave refs:shop_chara_tex
-shop_drunk wave refs:shop_chara_tex
-shop_sleeping_woman wave refs:shop_chara_tex
-shop_kneeling_woman wave refs:shop_chara_tex
-shop_fan_woman wave refs:shop_chara_tex
-shop_yorozuya wave refs:shop_chara_tex
-shop_old_woman wave refs:shop_chara_tex
-tensouki_receptionist wave refs:shop_chara_tex
-shop_blue_kimono_man wave refs:shop_chara_tex
-shop_priest wave refs:shop_chara_tex
-shop_hostess wave refs:shop_chara_tex
-yadoya_oyaji wave refs:shop_chara_tex
-shop_idle wave refs:shop_chara_tex
-shop_guard wave refs:shop_chara_tex
-shop_mokubei wave refs:shop_chara_tex
-shop_uranai wave refs:shop_chara_tex
-shop_gym_trainer wave refs:shop_chara_tex
-tensouki wave
-shop_part_6 wave
-tensouki_block wave
-shop_signboard wave
-danshin wave refs:danshin_ranko_tex
-ranko wave refs:danshin_ranko_tex
-edo_tobira_wall wave
-show_atari wave
-shop_basket wave refs:metal_tex
-kihachi wave refs:chara_uni_tex
-debris wave
-soyakata wave refs:oyakata_uni_tex
-kyushu_signboard wave
-shop_witch wave refs:shop_chara_tex
-shop_eboshi_priest wave refs:shop_chara_tex
-miracle_item wave
-baron wave refs:baron_tex
-sc_face_player tex_bss_wave
-omitchan wave
-st3_door wave
-koi wave
-st2_door wave
-ladder wave refs:door_dotyu_uni_tex
-glass5 wave
-tofu wave
-sasuke_demo wave refs:kunai_tex
-st4_door wave
-entrance_sign wave
-propeller wave
-belcon4 wave
-appear_asiba wave
-st4_susi wave
-fish wave
-ladder_mid wave refs:door_dotyu_uni_tex
-ladder_long wave refs:door_dotyu_uni_tex
-pillar5 wave
-colon wave
-shalon wave
-polon wave
-koryuuta wave refs:chara_uni_tex
-rotating_room wave refs:rotating_room_uni_tex
-minimap_300 tex_bss_wave
-minimap_304 tex_bss_wave
-minimap_305 tex_bss_wave
-minimap_306 tex_bss_wave
-minimap_307 tex_bss_wave
-minimap_310 tex_bss_wave
-minimap_311 tex_bss_wave
-minimap_312 tex_bss_wave
-minimap_313 tex_bss_wave
-minimap_314 tex_bss_wave
-minimap_315 tex_bss_wave
-minimap_316 tex_bss_wave
-minimap_317 tex_bss_wave
-minimap_318 tex_bss_wave
-minimap_319 tex_bss_wave
-minimap_320 tex_bss_wave
-minimap_321 tex_bss_wave
-minimap_322 tex_bss_wave
-minimap_323 tex_bss_wave
-minimap_324 tex_bss_wave
-minimap_325 tex_bss_wave
-minimap_326 tex_bss_wave
-minimap_327 tex_bss_wave
-minimap_328 tex_bss_wave
-minimap_329 tex_bss_wave
-minimap_330 tex_bss_wave
-minimap_331 tex_bss_wave
-minimap_332 tex_bss_wave
-minimap_333 tex_bss_wave
-minimap_334 tex_bss_wave
-minimap_335 tex_bss_wave
-minimap_336 tex_bss_wave
-minimap_337 tex_bss_wave
-minimap_338 tex_bss_wave
-minimap_339 tex_bss_wave
-minimap_340 tex_bss_wave
-minimap_350 tex_bss_wave
-minimap_351 tex_bss_wave
-minimap_352 tex_bss_wave
-minimap_353 tex_bss_wave
-minimap_354 tex_bss_wave
-minimap_355 tex_bss_wave
-minimap_356 tex_bss_wave
-minimap_357 tex_bss_wave
-minimap_358 tex_bss_wave
-minimap_359 tex_bss_wave
-minimap_360 tex_bss_wave
-minimap_361 tex_bss_wave
-minimap_362 tex_bss_wave
-minimap_363 tex_bss_wave
-minimap_364 tex_bss_wave
-minimap_365 tex_bss_wave
-minimap_366 tex_bss_wave
-minimap_367 tex_bss_wave
-minimap_368 tex_bss_wave
-minimap_369 tex_bss_wave
-minimap_370 tex_bss_wave
-minimap_371 tex_bss_wave
-minimap_373 tex_bss_wave
-minimap_374 tex_bss_wave
-minimap_375 tex_bss_wave
-minimap_376 tex_bss_wave
-minimap_377 tex_bss_wave
-minimap_378 tex_bss_wave
-minimap_379 tex_bss_wave
-minimap_380 tex_bss_wave
-minimap_381 tex_bss_wave
-uso_asiba wave
-minimap_301 tex_bss_wave
-minimap_302 tex_bss_wave
-minimap_303 tex_bss_wave
-meat_hammer wave
-ebisu_camera wave refs:camera_tex
-ice_kunai wave refs:kunai_tex
-yae_bazooka wave
-wave_174 wave
-wave_175 wave
-wave_177 wave
-wave_181 wave
-magma_173 wave
-st4_shade wave
-minimap_308 tex_bss_wave
-minimap_309 tex_bss_wave
-sc_face_shalon tex_bss_wave
-sc_face_baron tex_bss_wave
-sc_face_colon tex_bss_wave
-sc_face_danshin tex_bss_wave
-sc_face_polon tex_bss_wave
-sc_face_impact tex_bss_wave
-sc_face_korezou tex_bss_wave
-sc_face_koryuta tex_bss_wave
-sc_face_monoshiri tex_bss_wave
-sc_face_omitsu tex_bss_wave
-sc_face_ranko tex_bss_wave
-shop_glass wave
-wave_181_2 wave
-wave_181_3 wave
-metal_kiseru wave refs:metal_tex
-metal_kozuchi wave refs:metal_tex
-metal_kunai wave refs:metal_tex
-metal_katana wave refs:metal_tex
+d_uni model
+tegata model
+bakuhatu model refs:item_effect
+dango2 model refs:item_effect
+korezou model refs:item_effect
+yajirushi model refs:item_effect
+signboard model
+ooiri model
+otukitai model refs:otukitai_uni_tex,item_effect
+otukitai_present model refs:otukitai_uni_tex,item_effect
+hanataba_otukitai model refs:item_effect
+otukitai_jump model refs:otukitai_uni_tex,item_effect
+d_kte_b_bomb model
+d_kte_c_shadow model
+kubideko model
+sisigasira model
+sikaodori model refs:item_effect
+tatami model refs:tatami_uni_tex
+rolling_rock model
+tubo model refs:item_effect
+kagi model refs:item_effect
+zyoumae model refs:item_effect
+taimatu model refs:taimatu_uni_tex
+manji_block model
+hanging_ceiling model refs:toge_uni_tex
+toge model refs:toge_uni_tex
+bomb model refs:item_effect
+wood_asiba model
+kabutogani model refs:kabutogani_uni_tex
+log_asiba model
+switch model
+niou model refs:niou_tex
+signboard_two_legs model
+stone_pillar model
+dogu model
+mmimic model refs:chara_uni_tex
+daibutu_hand model refs:niou_tex
+yuurei model refs:tonosama_uni_tex,item_effect
+daruma model
+syansyan model
+syaku model
+kakasi model
+danser_legs model
+burikin model
+hikeshi model
+kadomatu model
+wagashi model
+tatunootosigo model
+hanafuda model
+daruma_san model
+oba model
+sansyoku_dango model
+hadou_ninja_uni_tex tex_bss_model
+syouyu_uo model
+jtoro model refs:susi_tex
+jgyoku model refs:susi_tex
+jebi model refs:susi_tex
+sensha model
+kani model
+yoroi model
+musical model
+hannya model
+kabukimono model
+tenjou_ninja model
+oyakata model refs:oyakata_uni_tex
+bamboo_mask model refs:item_effect
+takosanba model
+sumotako model
+turu_bomber model refs:item_effect
+take_hebi model
+wave5 model refs:asiba5_uni_tex
+blade model
+sensu model refs:asiba5_uni_tex
+zabuton model refs:asiba5_uni_tex
+drum model refs:asiba5_uni_tex
+mirror model
+belcon5 model
+cyoutin model refs:st3_tex
+kitune_omen model refs:st3_tex
+fall_bomb model refs:st3_tex
+skipping model
+toge_chain model
+oyakata_bomb model
+oyakata_manjuu model
+oyakata_door model
+monoshiri model
+ryu model
+mizuya_shadow model
+shugyo3_asiba model
+ufo_game model refs:ufo_tex
+udon model refs:taimatu_uni_tex
+turner model
+hina model refs:st3_tex
+ufo_power model refs:ufo_tex
+ufo_panel model refs:ufo_tex
+egoe_angry model
+birriyard_ball model
+benkei model refs:chara_uni_tex
+ufo_seed model refs:ufo_tex
+koro model
+st3_asiba model refs:st3_tex
+asiba5 model refs:asiba5_uni_tex
+lift model refs:lift_uni_tex
+syougi model refs:taimatu_uni_tex
+husuma model refs:husuma_tex
+normal_tobira model refs:kabutogani_uni_tex
+tobira5 model refs:tobira5_uni_tex
+edo_tobira model refs:door_dotyu_uni_tex
+door_dotyu model refs:door_dotyu_uni_tex
+carry_box model refs:box_tex
+iron_box model
+wave_510 model
+ooedo_tobira model refs:door_dotyu_uni_tex
+kyushu_bridge model
+vram_stone model
+vram_telepo model
+tennai_tobira model
+water_300 model
+water_300_2 model
+water_304 model
+water_304_2 model
+water_307 model
+water_309 model
+water_312 model
+water_314 model
+water_315 model
+water_323 model
+water_unused model
+water_329 model
+water_330 model
+water_333 model
+water_335 model
+water_338 model
+water_338_2 model
+water_338_3 model
+water_339 model
+water_350 model
+water_353 model
+water_354 model
+water_356 model
+water_360 model
+water_322 model
+water_363 model
+water_51 model
+water_52 model
+water_54 model
+water_57 model
+water_59 model
+water_62 model
+water_58 model
+water_48 model
+water_63 model
+water_182 model
+water_170 model
+water_179 model
+water_12 model
+water_145 model
+water_131 model
+water_134 model
+water_148 model
+water_145_2 model
+soup_152 model
+water_153 model
+soup_145 model
+soup_136 model
+soup_135 model
+water_unused_2 model
+water_67 model
+water_70 model
+water_137 model
+water_313 model
+water_334 model
+water_73 model refs:water_st2_2_tex
+kaidan model
+butai_light_1 model
+butai_light_2 model
+butai model
+danshin_ranko model refs:danshin_ranko_tex
+water_ef_51 model refs:water_ef_tex
+water_ef_52 model refs:water_ef_tex
+water_ef_54 model refs:water_ef_tex
+water_ef_57 model refs:water_ef_tex
+water_ef_59 model refs:water_ef_tex
+water_ef_62 model refs:water_ef_tex
+water_ef_unused model refs:water_ef_tex
+water_ef_67 model refs:water_ef_tex
+water_ef_70 model refs:water_ef_tex
+water_ef_48 model refs:water_ef_tex
+water_ef_58 model refs:water_ef_tex
+water_ef_63 model refs:water_ef_tex
+sasuke_battery model
+suimon model
+yari model
+sisiodosi model
+st5_bomb_door model refs:asiba5_uni_tex
+bridge_asiba model
+st4_asiba model
+koryuuta_flute model
+water_ef_73 model refs:water_ef_tex
+water_365 model
+water_366 model
+water_369 model
+water_370 model
+water_371 model
+waterfall_340 model
+water_340 model
+water_9 model
+water_9_2 model
+water_338_4 model
+water_97 model
+water_98 model
+water_105 model
+water_112 model
+water_111 model
+water_111_2 model
+water_378 model
+water_381 model
+water_ring model refs:water_ring_uni_tex
+sakura model refs:sakura_uni_tex
+snow model refs:snow_uni_tex
+water_341 model
+ushiwaka model refs:chara_uni_tex
+water_95 model
+water_95_2 model
+water_100 model
+water_110 model
+water_110_2 model
+dog model
+townsfolk_old_man model
+townsfolk_boy model
+townsfolk_purple_woman model
+townsfolk_girl model
+townsfolk_brown_man model
+suri model
+townsfolk_hiker model
+townsfolk_middle_aged_man model
+townsfolk_blue_man model
+townsfolk_red_woman model
+townsfolk_running_man model
+townsfolk_farmer model
+townsfolk_ronin model
+townsfolk_guard model refs:guard_tex
+townsfolk_lantern_guard model refs:guard_tex
+townsfolk_young_woman model
+tonosama model refs:tonosama_uni_tex
+yukihime model
+yae_demo model
+ebisumaru_demo model refs:camera_tex
+goemon_demo model refs:metal_tex
+dango_plate model
+dango_glow model
+shop_yorozuya_table model
+shop_part_oyaji model
+shop_restaurant_table model
+title_town model
+impact_demo model
+title_kashiwagi model
+title_field model
+title_back_tex tex_bss_model
+title_house model
+yusou_asiba model
+inn_sleep model
+shop_uranai_dancer model refs:shop_chara_tex
+shop_restaurant model refs:shop_chara_tex
+shop_tourism_woman model refs:shop_chara_tex
+shop_drunk model refs:shop_chara_tex
+shop_sleeping_woman model refs:shop_chara_tex
+shop_kneeling_woman model refs:shop_chara_tex
+shop_fan_woman model refs:shop_chara_tex
+shop_yorozuya model refs:shop_chara_tex
+shop_old_woman model refs:shop_chara_tex
+tensouki_receptionist model refs:shop_chara_tex
+shop_blue_kimono_man model refs:shop_chara_tex
+shop_priest model refs:shop_chara_tex
+shop_hostess model refs:shop_chara_tex
+yadoya_oyaji model refs:shop_chara_tex
+shop_idle model refs:shop_chara_tex
+shop_guard model refs:shop_chara_tex
+shop_mokubei model refs:shop_chara_tex
+shop_uranai model refs:shop_chara_tex
+shop_gym_trainer model refs:shop_chara_tex
+tensouki model
+shop_part_6 model
+tensouki_block model
+shop_signboard model
+danshin model refs:danshin_ranko_tex
+ranko model refs:danshin_ranko_tex
+edo_tobira_wall model
+show_atari model
+shop_basket model refs:metal_tex
+kihachi model refs:chara_uni_tex
+debris model
+soyakata model refs:oyakata_uni_tex
+kyushu_signboard model
+shop_witch model refs:shop_chara_tex
+shop_eboshi_priest model refs:shop_chara_tex
+miracle_item model
+baron model refs:baron_tex
+sc_face_player tex_bss_model
+omitchan model
+st3_door model
+koi model
+st2_door model
+ladder model refs:door_dotyu_uni_tex
+glass5 model
+tofu model
+sasuke_demo model refs:kunai_tex
+st4_door model
+entrance_sign model
+propeller model
+belcon4 model
+appear_asiba model
+st4_susi model
+fish model
+ladder_mid model refs:door_dotyu_uni_tex
+ladder_long model refs:door_dotyu_uni_tex
+pillar5 model
+colon model
+shalon model
+polon model
+koryuuta model refs:chara_uni_tex
+rotating_room model refs:rotating_room_uni_tex
+minimap_300 tex_bss_model
+minimap_304 tex_bss_model
+minimap_305 tex_bss_model
+minimap_306 tex_bss_model
+minimap_307 tex_bss_model
+minimap_310 tex_bss_model
+minimap_311 tex_bss_model
+minimap_312 tex_bss_model
+minimap_313 tex_bss_model
+minimap_314 tex_bss_model
+minimap_315 tex_bss_model
+minimap_316 tex_bss_model
+minimap_317 tex_bss_model
+minimap_318 tex_bss_model
+minimap_319 tex_bss_model
+minimap_320 tex_bss_model
+minimap_321 tex_bss_model
+minimap_322 tex_bss_model
+minimap_323 tex_bss_model
+minimap_324 tex_bss_model
+minimap_325 tex_bss_model
+minimap_326 tex_bss_model
+minimap_327 tex_bss_model
+minimap_328 tex_bss_model
+minimap_329 tex_bss_model
+minimap_330 tex_bss_model
+minimap_331 tex_bss_model
+minimap_332 tex_bss_model
+minimap_333 tex_bss_model
+minimap_334 tex_bss_model
+minimap_335 tex_bss_model
+minimap_336 tex_bss_model
+minimap_337 tex_bss_model
+minimap_338 tex_bss_model
+minimap_339 tex_bss_model
+minimap_340 tex_bss_model
+minimap_350 tex_bss_model
+minimap_351 tex_bss_model
+minimap_352 tex_bss_model
+minimap_353 tex_bss_model
+minimap_354 tex_bss_model
+minimap_355 tex_bss_model
+minimap_356 tex_bss_model
+minimap_357 tex_bss_model
+minimap_358 tex_bss_model
+minimap_359 tex_bss_model
+minimap_360 tex_bss_model
+minimap_361 tex_bss_model
+minimap_362 tex_bss_model
+minimap_363 tex_bss_model
+minimap_364 tex_bss_model
+minimap_365 tex_bss_model
+minimap_366 tex_bss_model
+minimap_367 tex_bss_model
+minimap_368 tex_bss_model
+minimap_369 tex_bss_model
+minimap_370 tex_bss_model
+minimap_371 tex_bss_model
+minimap_373 tex_bss_model
+minimap_374 tex_bss_model
+minimap_375 tex_bss_model
+minimap_376 tex_bss_model
+minimap_377 tex_bss_model
+minimap_378 tex_bss_model
+minimap_379 tex_bss_model
+minimap_380 tex_bss_model
+minimap_381 tex_bss_model
+uso_asiba model
+minimap_301 tex_bss_model
+minimap_302 tex_bss_model
+minimap_303 tex_bss_model
+meat_hammer model
+ebisu_camera model refs:camera_tex
+ice_kunai model refs:kunai_tex
+yae_bazooka model
+wave_174 model
+wave_175 model
+wave_177 model
+wave_181 model
+magma_173 model
+st4_shade model
+minimap_308 tex_bss_model
+minimap_309 tex_bss_model
+sc_face_shalon tex_bss_model
+sc_face_baron tex_bss_model
+sc_face_colon tex_bss_model
+sc_face_danshin tex_bss_model
+sc_face_polon tex_bss_model
+sc_face_impact tex_bss_model
+sc_face_korezou tex_bss_model
+sc_face_koryuta tex_bss_model
+sc_face_monoshiri tex_bss_model
+sc_face_omitsu tex_bss_model
+sc_face_ranko tex_bss_model
+shop_glass model
+wave_181_2 model
+wave_181_3 model
+metal_kiseru model refs:metal_tex
+metal_kozuchi model refs:metal_tex
+metal_kunai model refs:metal_tex
+metal_katana model refs:metal_tex
 objects_0 objects
 objects_1 objects
 objects_2 objects
@@ -1191,106 +1191,106 @@ ocs_32 ocs
 ocs_33 ocs
 ocs_34 ocs
 nboss3d_Bptx pic
-boss3d_uni wave
-bspark wave
-burst wave
-ksmoke wave
-spray wave
-impact_bust wave
-kirakira wave
-ryo wave
-kashiwagi wave
-stage_road wave
-taisanba wave
-marble wave
-stage_sea wave
-momo wave
-momo_ef wave
-impact_glow wave
-haikei_congratulations tex_bss_wave
-haikei_sunset tex_bss_wave
-haikei_space tex_bss_wave
+boss3d_uni model
+bspark model
+burst model
+ksmoke model
+spray model
+impact_bust model
+kirakira model
+ryo model
+kashiwagi model
+stage_road model
+taisanba model
+marble model
+stage_sea model
+momo model
+momo_ef model
+impact_glow model
+haikei_congratulations tex_bss_model
+haikei_sunset tex_bss_model
+haikei_space tex_bss_model
 nbomber_Rptx pic
-impact wave
-bomber_gauge wave
-rock wave
-bomber_hill wave
-bomber_enemy wave
-bomber_prop wave
-bomber_big wave
-bomber_water wave
-bomber_enemy2 wave
-bomber_prop2 wave
-bomber_big2 wave
-haikei_sky tex_bss_wave
-haikei_hangar wave
-bomber_enemy3 wave
-bomber_prop3 wave
-bomber_big3 wave
+impact model
+bomber_gauge model
+rock model
+bomber_hill model
+bomber_enemy model
+bomber_prop model
+bomber_big model
+bomber_water model
+bomber_enemy2 model
+bomber_prop2 model
+bomber_big2 model
+haikei_sky tex_bss_model
+haikei_hangar model
+bomber_enemy3 model
+bomber_prop3 model
+bomber_big3 model
 ndiary_Aptx pic
-diary_uni wave
-gnote tex_bss_wave
+diary_uni model
+gnote tex_bss_model
 npause_Pptx pic
-atlas wave
-atlas_face wave
-pause_uni wave
-status tex_bss_wave
-shugyo_uni_tex tex_bss_wave
+atlas model
+atlas_face model
+pause_uni model
+status tex_bss_model
+shugyo_uni_tex tex_bss_model
 ngameover_Vptx pic
-gameover wave
+gameover model
 nopening_Optx pic
-tombi wave
-opening_ebisumaru wave
-lball wave
-opening_lord_princess wave
-opening_danshin_ranko wave
-senkan wave
-opening_siro wave
-goemon_wink tex_bss_wave
-geton_beam wave
-geton_machinery wave
-ending_space wave
-ending_yama wave
-ending_mati wave
-ending_photo tex_bss_wave
-staff_0 tex_bss_wave
-staff_1 tex_bss_wave
-staff_2 tex_bss_wave
-staff_3 tex_bss_wave
-staff_4 tex_bss_wave
-staff_5 tex_bss_wave
-staff_6 tex_bss_wave
-staff_7 tex_bss_wave
-staff_8 tex_bss_wave
-staff_9 tex_bss_wave
-staff_10 tex_bss_wave
-staff_11 tex_bss_wave
-staff_12 tex_bss_wave
-staff_13 tex_bss_wave
-staff_14 tex_bss_wave
-staff_15 tex_bss_wave
-staff_16 tex_bss_wave
-staff_17 tex_bss_wave
-staff_18 tex_bss_wave
-staff_19 tex_bss_wave
-staff_20 tex_bss_wave
-staff_21 tex_bss_wave
-staff_22 tex_bss_wave
-staff_23 tex_bss_wave
-staff_24 tex_bss_wave
-staff_25 tex_bss_wave
-staff_26 tex_bss_wave
-staff_27 tex_bss_wave
-staff_28 tex_bss_wave
-staff_29 tex_bss_wave
-staff_30 tex_bss_wave
-staff_31 tex_bss_wave
-staff_32 tex_bss_wave
-showtitle_tex tex_bss_wave
+tombi model
+opening_ebisumaru model
+lball model
+opening_lord_princess model
+opening_danshin_ranko model
+senkan model
+opening_siro model
+goemon_wink tex_bss_model
+geton_beam model
+geton_machinery model
+ending_space model
+ending_yama model
+ending_mati model
+ending_photo tex_bss_model
+staff_0 tex_bss_model
+staff_1 tex_bss_model
+staff_2 tex_bss_model
+staff_3 tex_bss_model
+staff_4 tex_bss_model
+staff_5 tex_bss_model
+staff_6 tex_bss_model
+staff_7 tex_bss_model
+staff_8 tex_bss_model
+staff_9 tex_bss_model
+staff_10 tex_bss_model
+staff_11 tex_bss_model
+staff_12 tex_bss_model
+staff_13 tex_bss_model
+staff_14 tex_bss_model
+staff_15 tex_bss_model
+staff_16 tex_bss_model
+staff_17 tex_bss_model
+staff_18 tex_bss_model
+staff_19 tex_bss_model
+staff_20 tex_bss_model
+staff_21 tex_bss_model
+staff_22 tex_bss_model
+staff_23 tex_bss_model
+staff_24 tex_bss_model
+staff_25 tex_bss_model
+staff_26 tex_bss_model
+staff_27 tex_bss_model
+staff_28 tex_bss_model
+staff_29 tex_bss_model
+staff_30 tex_bss_model
+staff_31 tex_bss_model
+staff_32 tex_bss_model
+showtitle_tex tex_bss_model
 ntitle_Lptx pic
-logo wave
-start_option wave
-glogo wave
+logo model
+start_option model
+glogo model
 demo_keys_unused_1 demo_keys
 demo_keys_325 demo_keys
 demo_keys_312 demo_keys

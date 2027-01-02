@@ -27,11 +27,11 @@ typedef struct EneMgr {
     /* 0x28 */ int unk_28;
     /* 0x2C */ EneSpawn *spawns;
     /* 0x30 */ char **spawn_source_text;
-    /* 0x34 */ EneSpawn *file_spawns;
+    /* 0x34 */ EneSpawn *wave_spawns;
     /* 0x38 */ EneSpawn **cells;
     /* 0x3C */ struct EneGrid *grid_header;
 
-    /* 0x40 */ unsigned short file_id;
+    /* 0x40 */ unsigned short wave_no;
     /* 0x44 */ int spawn_radius;
     /* 0x48 */ int rand_state;
     /* 0x4C */ unsigned int ground_hit;
@@ -116,8 +116,8 @@ typedef struct EneMgr {
     /* 0x1A8 */ unsigned char unk_1a8[4];
 } EneMgr;  // size = 0x1AC
 
-int ene_main_files_changed(void);
-void ene_main_load_files(void);
+int ene_main_waves_changed(void);
+void ene_main_load_waves(void);
 void Enemy_main(Task *task, ObjSolid *obj);
 void ene_main_setup_stage(Task *task, ObjSolid *obj);
 int ene_main_search_id(Task *task, int step);

@@ -37,9 +37,9 @@ unsigned short g_cam_mode_pitch_floor;
 
 // clang-format on
 
-void cam_mode_key_move(Task *task, AnimeCam *key)
+void cam_mode_key_move(Task *task, AnimeCamera *key)
 {
-    AnimeCam from = *key;
+    AnimeCamera from = *key;
 
     cam_mode_update_view(key);
     g_cam_mode_near_limit = g_cam_main_cam[0].near * 70.0f / 35.0f;
@@ -57,7 +57,7 @@ void cam_mode_key_move(Task *task, AnimeCam *key)
     cam_mode_key_take_copy(task, key, &from);
 }
 
-void cam_mode_update_view(AnimeCam *key)
+void cam_mode_update_view(AnimeCamera *key)
 {
     float diff;
 
@@ -80,7 +80,7 @@ void cam_mode_update_view(AnimeCam *key)
     math_normalize(&g_cam_mode_view_dir);
 }
 
-unsigned short cam_mode_key_shift_view(Task *task, AnimeCam *key, Vec3f *move, Vec3f *offset,
+unsigned short cam_mode_key_shift_view(Task *task, AnimeCamera *key, Vec3f *move, Vec3f *offset,
                                        unsigned short unused)
 {
     unsigned short moved = cam_mode_key_shift(task, key, move, offset, unused);
@@ -89,9 +89,10 @@ unsigned short cam_mode_key_shift_view(Task *task, AnimeCam *key, Vec3f *move, V
     return moved;
 }
 
-int cam_mode_key_shift(Task *task, AnimeCam *key, Vec3f *move, Vec3f *offset, unsigned short unused)
+int cam_mode_key_shift(Task *task, AnimeCamera *key, Vec3f *move, Vec3f *offset,
+                       unsigned short unused)
 {
-    AnimeCam to = *key;
+    AnimeCamera to = *key;
     ColHit ray;
     float length;
     float dist;
@@ -156,7 +157,7 @@ int cam_mode_key_shift(Task *task, AnimeCam *key, Vec3f *move, Vec3f *offset, un
     return 1;
 }
 
-signed char cam_mode_clip_to_cone(AnimeCam *key, Vec3f *move)
+signed char cam_mode_clip_to_cone(AnimeCamera *key, Vec3f *move)
 {
     float rel[3];
     float tangent;
@@ -219,7 +220,7 @@ signed char cam_mode_clip_to_cone(AnimeCam *key, Vec3f *move)
     return result;
 }
 
-unsigned short cam_mode_key_clamp_far(Task *task, AnimeCam *key)
+unsigned short cam_mode_key_clamp_far(Task *task, AnimeCamera *key)
 {
     float step[3];
     float move[3];
@@ -243,7 +244,7 @@ unsigned short cam_mode_key_clamp_far(Task *task, AnimeCam *key)
     return moved;
 }
 
-unsigned short cam_mode_key_clamp_near(Task *task, AnimeCam *key)
+unsigned short cam_mode_key_clamp_near(Task *task, AnimeCamera *key)
 {
     float step[3];
     float move[3];
@@ -266,7 +267,7 @@ unsigned short cam_mode_key_clamp_near(Task *task, AnimeCam *key)
     return moved;
 }
 
-unsigned short cam_mode_key_seek_dist(Task *task, AnimeCam *key)
+unsigned short cam_mode_key_seek_dist(Task *task, AnimeCamera *key)
 {
     float step[3];
     float move[3];
@@ -292,7 +293,7 @@ unsigned short cam_mode_key_seek_dist(Task *task, AnimeCam *key)
     return moved;
 }
 
-unsigned short cam_mode_key_clamp_min(Task *task, AnimeCam *key)
+unsigned short cam_mode_key_clamp_min(Task *task, AnimeCamera *key)
 {
     float step[3];
     float move[3];
@@ -317,7 +318,7 @@ unsigned short cam_mode_key_clamp_min(Task *task, AnimeCam *key)
 
 void cam_mode_update_follow(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     if (task->Coccluded_sides) {
         task->Cyaw = task->Clook_angle;
@@ -342,7 +343,7 @@ void cam_mode_update_follow(Task *task, ObjSolid *obj)
 
 void cam_mode_update_siro(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     if (task->Coccluded_sides) {
         task->Cyaw = task->Clook_angle;
@@ -381,7 +382,7 @@ void cam_mode_update_siro(Task *task, ObjSolid *obj)
 
 void cam_mode_update_heikou(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     if (task->Coccluded_sides) {
         task->Cswing_away = 0;
@@ -406,7 +407,7 @@ void cam_mode_update_heikou(Task *task, ObjSolid *obj)
 
 void cam_mode_update_tou(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     task->Cyaw = g_cam_mode_point_yaw;
 
@@ -427,7 +428,7 @@ void cam_mode_update_tou(Task *task, ObjSolid *obj)
 
 void cam_mode_update_g_tou(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     task->Cyaw = g_cam_mode_point_yaw + 0x8000;
 
@@ -453,12 +454,12 @@ void cam_mode_update_kotei(Task *task, ObjSolid *obj)
 {
     ObjSolid *cam_obj = obj;
     float move[3];
-    AnimeCam *key;
+    AnimeCamera *key;
     float dist;
     float half;
 
-    key = (AnimeCam *)cam_obj->AModel;
-    key = (AnimeCam *)((unsigned int)key & ANIME_REF_MASK);
+    key = (AnimeCamera *)cam_obj->AModel;
+    key = (AnimeCamera *)((unsigned int)key & ANIME_REF_MASK);
 
     if (task->Cmode_flags & 2) {
         dist = g_cam_mode_point_dist;
@@ -481,8 +482,8 @@ void cam_mode_update_kotei(Task *task, ObjSolid *obj)
 
 void cam_mode_update_rail(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
-    AnimeCam saved = *key;
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera saved = *key;
     unsigned short angle;
     float saved_d8;
     Vec3f point;
@@ -557,7 +558,7 @@ void cam_mode_update_rail(Task *task, ObjSolid *obj)
 
 void cam_mode_update_swim(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     task->Cyaw = -0x4000 - g_pl_1->Pcontrol->swim_yaw;
     if (task->Cyaw_speed != 0
@@ -581,7 +582,7 @@ void cam_mode_update_swim(Task *task, ObjSolid *obj)
 
 void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     unsigned short turn;
     unsigned short yaw;
     unsigned short tilt;
@@ -732,7 +733,7 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
     }
 }
 
-int cam_mode_joy_cam_settle(Task *task, AnimeCam *key)
+int cam_mode_joy_cam_settle(Task *task, AnimeCamera *key)
 {
 #ifdef JAPAN_0
     unsigned short settle;
@@ -785,7 +786,7 @@ int cam_mode_joy_cam_settle(Task *task, AnimeCam *key)
 #endif
 }
 
-void cam_mode_move_to_point(Task *task, AnimeCam *key, Vec3f *move)
+void cam_mode_move_to_point(Task *task, AnimeCamera *key, Vec3f *move)
 {
     float dx;
     float dy;
@@ -828,7 +829,7 @@ void cam_mode_move_to_point(Task *task, AnimeCam *key, Vec3f *move)
     move->z = z - key->eye.z;
 }
 
-void cam_mode_limit_pitch(Task *task, AnimeCam *key)
+void cam_mode_limit_pitch(Task *task, AnimeCamera *key)
 {
     float move[3];
     ColHit above;
@@ -929,7 +930,7 @@ void cam_mode_limit_pitch(Task *task, AnimeCam *key)
     }
 }
 
-unsigned char cam_mode_key_tou_angle(Task *task, AnimeCam *key)
+unsigned char cam_mode_key_tou_angle(Task *task, AnimeCamera *key)
 {
     Vec3f move;
     float sin;
@@ -957,7 +958,7 @@ unsigned char cam_mode_key_tou_angle(Task *task, AnimeCam *key)
     return moved;
 }
 
-unsigned short cam_mode_get_point_angle(Task *task, AnimeCam *key)
+unsigned short cam_mode_get_point_angle(Task *task, AnimeCamera *key)
 {
     float dx = key->at.x - task->Cpoint_x;
     float dz = key->at.z - task->Cpoint_z;
@@ -966,7 +967,7 @@ unsigned short cam_mode_get_point_angle(Task *task, AnimeCam *key)
     return trig_atan2f(dz, dx);
 }
 
-void cam_mode_turn_side_speed(Task *task, AnimeCam *key, unsigned short dir, unsigned short step,
+void cam_mode_turn_side_speed(Task *task, AnimeCamera *key, unsigned short dir, unsigned short step,
                               unsigned short limit)
 {
 #ifdef JAPAN_0
@@ -1022,7 +1023,7 @@ void cam_mode_turn_side_speed(Task *task, AnimeCam *key, unsigned short dir, uns
 #endif
 }
 
-unsigned short cam_mode_key_turn(Task *task, AnimeCam *key)
+unsigned short cam_mode_key_turn(Task *task, AnimeCamera *key)
 {
     Vec3f move;
     float sin;
@@ -1092,9 +1093,10 @@ unsigned short cam_mode_key_turn(Task *task, AnimeCam *key)
     return moved;
 }
 
-void cam_mode_key_turn_blend(Task *task, AnimeCam *key, unsigned short step, unsigned short limit)
+void cam_mode_key_turn_blend(Task *task, AnimeCamera *key, unsigned short step,
+                             unsigned short limit)
 {
-    AnimeCam copy = *key;
+    AnimeCamera copy = *key;
     unsigned short turned;
 
     if (g_cam_mode_view_turned == 0) {
@@ -1109,7 +1111,7 @@ void cam_mode_key_turn_blend(Task *task, AnimeCam *key, unsigned short step, uns
     }
 }
 
-unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCam *key, unsigned short range,
+unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCamera *key, unsigned short range,
                                     unsigned short step, unsigned short limit)
 {
     Vec3f move;
@@ -1147,7 +1149,7 @@ unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCam *key, unsigned short ra
     return cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
 }
 
-unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short step,
+unsigned short cam_mode_get_next_pitch(Task *task, AnimeCamera *key, unsigned short step,
                                        unsigned short limit)
 {
     unsigned short angle = g_cam_mode_eye_pitch;
@@ -1201,7 +1203,7 @@ unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short
     return angle;
 }
 
-void cam_mode_key_pitch_follow(Task *task, AnimeCam *key)
+void cam_mode_key_pitch_follow(Task *task, AnimeCamera *key)
 {
     float dist;
     float cosine;
@@ -1234,9 +1236,9 @@ void cam_mode_key_pitch_follow(Task *task, AnimeCam *key)
 }
 
 #ifdef JAPAN_0
-void cam_mode_key_pitch(Task *task, AnimeCam *key, unsigned short step, unsigned short limit)
+void cam_mode_key_pitch(Task *task, AnimeCamera *key, unsigned short step, unsigned short limit)
 #else
-unsigned char cam_mode_key_pitch(Task *task, AnimeCam *key, unsigned short step,
+unsigned char cam_mode_key_pitch(Task *task, AnimeCamera *key, unsigned short step,
                                  unsigned short limit)
 #endif
 {
@@ -1262,7 +1264,7 @@ unsigned char cam_mode_key_pitch(Task *task, AnimeCam *key, unsigned short step,
 #endif
 }
 
-void cam_mode_key_take_copy(Task *task, AnimeCam *key, AnimeCam *from)
+void cam_mode_key_take_copy(Task *task, AnimeCamera *key, AnimeCamera *from)
 {
     ColHit ray;
     unsigned short side;
@@ -1304,7 +1306,7 @@ void cam_mode_key_take_copy(Task *task, AnimeCam *key, AnimeCam *from)
     *key = *from;
 }
 
-signed char cam_mode_check_wall(Task *task, AnimeCam *key)
+signed char cam_mode_check_wall(Task *task, AnimeCamera *key)
 {
     Vec3f dir;
     Vec3f side;

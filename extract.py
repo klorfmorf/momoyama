@@ -110,7 +110,7 @@ def extract_file(name: str) -> Files:
     file = load_rom().files[name]
     source, data = file.listed.source, file.data
     match file.listed.kind:
-        case "wave" | "tex_bss_wave":
+        case "model" | "tex_bss_model":
             references = [load_layout(reference) for reference in file.listed.refs]
             return in_folder(f"gfx/{name}", extract_wave(load_layout(name), references))
         case "pic" | "tex":
@@ -125,7 +125,7 @@ def extract_file(name: str) -> Files:
             return {f"demo_keys/{name}.c": extract_demo_keys(name, data)}
         case "code":
             return extract_code_textures(name, file.address, data)
-        case "bss_wave":
+        case "bss_model":
             return {}
         case kind:
             raise AssetError(f"unknown file kind {kind!r}")

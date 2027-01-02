@@ -90,7 +90,7 @@ Edit the files in `src/` and `data/usa/`, then run `uv run ninja`.
 | Apply a texture to a model | Add a buffer for the texture to `textures.h` in the model's subdirectory under `data/usa/gfx/`. |
 | Add a model or animation | Place its `.c` or `.anim` file in a subdirectory of `data/usa/gfx/` and add it to that directory's `.ld` file. |
 | Add a `.c` file | Place it in a subdirectory of `src/` and add it to that directory's `files.txt`. |
-| Add a file | Register it in `include/files.h` and place its contents in `data/usa/` or `src/`. |
+| Add a wave (a file in the ROM) | Register it in `include/waves.h` and place its contents in `data/usa/` or `src/`. |
 | Replace an audio sample | Replace its `.aiff` file in `data/usa/sound/` and delete the accompanying `.table` file. |
 | Add an instrument | Add it to `data/usa/sound/sound.txt` and place its `.aiff` file alongside the other samples in its bank. |
 
@@ -101,7 +101,7 @@ Extraction and building are separate processes that share only the assets in `da
 | Directory | Used by | Purpose |
 | --- | --- | --- |
 | `tools/extract/` | `extract.py` | Converts ROM files into the assets in `data/usa/` |
-| `tools/configure/` | `configure.py` | Reads `spec` and `include/files.h` to generate the linker script |
+| `tools/configure/` | `configure.py` | Reads `spec` and `include/waves.h` to generate the linker script |
 | `tools/compile/` | `ninja` | Compiles C source files and assets in `data/usa/` |
 | `tools/link/` | `ninja` | Combines each segment's code before the final link |
 | `tools/shared/` | All | File formats, ROM compression, and checksums |
@@ -121,4 +121,4 @@ endseg
 
 This places the `douchu_obj` segment in memory immediately after `main`. `douchu_obj.o` is linked from the files listed in `src/douchu/files.txt`.
 
-`configure.py` reads `spec` to generate the linker script `build/usa/mnsg.ld`. It also generates the segment definitions for audio data and most entries in `include/files.h`, which `spec` includes from `build/usa/spec/`. The build fails if the file ordering in `spec` does not match `include/files.h`.
+`configure.py` reads `spec` to generate the linker script `build/usa/mnsg.ld`. It also generates the segment definitions for audio data and most entries in `include/waves.h`, which `spec` includes from `build/usa/spec/`. The build fails if the file ordering in `spec` does not match `include/waves.h`.

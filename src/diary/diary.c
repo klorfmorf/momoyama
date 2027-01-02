@@ -19,7 +19,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/diary_uni/diary_uni.h"
 
 extern Vtx g_diary_uni_vtx_1F0[];
@@ -33,7 +33,7 @@ extern Vtx g_diary_uni_vtx_BB0[];
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_diary_files[] = { FILE_DIARY_UNI, 0 };
+unsigned short g_diary_waves[] = { WAVE_DIARY_UNI, 0 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
 // 旅日記
@@ -57,7 +57,7 @@ Gfx      *g_diary_dl;
 Gfx       g_diary_dl_buf_0[DIARY_LOCAL_DL_LENGTH];
 Gfx       g_diary_dl_buf_1[DIARY_LOCAL_DL_LENGTH];
 Gfx       g_diary_panel_buf[0x800];
-AnimeCam *g_diary_cam;
+AnimeCamera *g_diary_cam;
 int       g_diary_unused;
 int       g_diary_unused_2;
 int       g_diary_icons;
@@ -68,10 +68,10 @@ Gfx      *g_diary_dl_start;
 
 void diary_load_tex(void)
 {
-    wave_uty_load_list(g_diary_files);
-    PRINTF(("wave decode = %08XU \n", g_diary_files));
-    g_diary_icons = yamamoto_alloc_tex(32, 64, 16, 0, g_diary_uni_tex_1, FILE_DIARY_UNI);
-    g_diary_hata_tex = yamamoto_alloc_tex(64, 32, 16, 0, g_diary_uni_tex_2, FILE_DIARY_UNI);
+    wave_uty_load_list(g_diary_waves);
+    PRINTF(("wave decode = %08XU \n", g_diary_waves));
+    g_diary_icons = yamamoto_alloc_tex(32, 64, 16, 0, g_diary_uni_tex_1, WAVE_DIARY_UNI);
+    g_diary_hata_tex = yamamoto_alloc_tex(64, 32, 16, 0, g_diary_uni_tex_2, WAVE_DIARY_UNI);
 }
 
 void diary_put_health(int sprite, int x, int y, int count)
@@ -353,7 +353,7 @@ Task *diary_arrow_create(Task *parent, int x, int y, int draw_list)
 {
     Task *task = tsk_create_model_last_from(
         parent, diary_arrow_main, ANIME_MODEL(g_diary_uni_arrow_dl), g_gfx_data_lit_opa_dl, 0.0f,
-        0.0f, 0.0f, 0, 0, 0, 0.06f, 0.06f, 0.06f, FILE_DIARY_UNI, 0);
+        0.0f, 0.0f, 0, 0, 0, 0.06f, 0.06f, 0.06f, WAVE_DIARY_UNI, 0);
     Obj *model;
 
     if (task == NULL) {
@@ -383,7 +383,7 @@ Task *diary_cube_create(Task *parent, int x, int y, int draw_list)
 {
     Task *task = tsk_create_model_last_from(
         parent, diary_cube_main, ANIME_MODEL(g_diary_uni_cube_dl), g_gfx_data_lit_opa_dl, 0.0f,
-        0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
+        0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, WAVE_DIARY_UNI, 0);
     Obj *model;
 
     if (task == NULL) {
@@ -469,7 +469,7 @@ int diary_panel_measure(Task *panel, int *width, int *height)
     float y1;
     DiaryPanelWork *L = DIARY_PANEL_WORK(panel);
     ObjSolid *model = (ObjSolid *)panel->obj_head;
-    AnimeCam *camera;
+    AnimeCamera *camera;
 
     link2D_update(panel);
 
@@ -576,7 +576,7 @@ Task *diary_panel_create(Task *parent, int x, int y, int draw_list, int type)
     }
 
     task = tsk_create_model_last_from(parent, diary_panel_main, id, g_gfx_data_lit_opa_dl, 0.0f,
-                                      0.0f, 0.0f, 0, 0, 0, 0.61f, 0.61f, 0.61f, FILE_DIARY_UNI, 0);
+                                      0.0f, 0.0f, 0, 0, 0, 0.61f, 0.61f, 0.61f, WAVE_DIARY_UNI, 0);
     panel = task;
     if (panel == NULL) {
         return NULL;
@@ -663,7 +663,7 @@ Task *diary_rect_create(Task *task, int x, int y, int draw_list, int type)
 {
     Task *rect =
         tsk_create_model_last_from(task, diary_rect_main, ANIME_MODEL(g_yamamoto_empty_dl), NULL,
-                                   0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
+                                   0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, WAVE_DIARY_UNI, 0);
     int width;
     int height;
     Obj *node;
@@ -746,7 +746,7 @@ void Eripple_hata(Task *task, ObjSolid *obj)
     surface->depth = 2000;
     surface->flags = RIPPLE_COPY_GLIST | RIPPLE_DOUBLE_BUF | RIPPLE_NO_SIMULATE | RIPPLE_TEXTURED
                    | RIPPLE_SMOOTH;
-    surface->texture = (unsigned short *)GetAddress((int)g_diary_uni_tex_2, FILE_DIARY_UNI);
+    surface->texture = (unsigned short *)GetAddress((int)g_diary_uni_tex_2, WAVE_DIARY_UNI);
     surface->tex_scale_s = 5.0f;
     surface->damping = 0.02f;
     surface->time_step = 0.04f;

@@ -59,7 +59,7 @@ typedef struct PictureDesc {
     /* 0x06 */ short height;
     /* 0x08 */ int image;
     /* 0x0C */ int unk_0c;
-    /* 0x10 */ unsigned short file_id;
+    /* 0x10 */ unsigned short wave_no;
 } PictureDesc;  // size = 0x14
 
 typedef struct SceneEntry {
@@ -76,7 +76,7 @@ typedef struct SceneEntry {
     /* 0x10 */ unsigned short cam_yaw_step;
     /* 0x12 */ unsigned char unk_12[2];
     /* 0x14 */ int address;
-    /* 0x18 */ unsigned short file_id;
+    /* 0x18 */ unsigned short wave_no;
     /* 0x1A */ unsigned char unk_1a[2];
 } SceneEntry;  // size = 0x1C
 

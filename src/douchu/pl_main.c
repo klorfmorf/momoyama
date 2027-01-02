@@ -96,7 +96,7 @@ void pl_main_starter_init(Task *parent, ObjSolid *obj)
     g_pl_1->Pcharacter = g_stats.character;
     pl_act_init_shadow(g_pl_shadow_obj);
     g_pl_1->contact = g_pl_init_hit_vector;
-    pl_init_rebind_files();
+    pl_init_rebind_waves();
     cam_main_create();
     g_pl_1->Pcamera = g_cam_task;
     g_pl_1->Pjoypad = 0;

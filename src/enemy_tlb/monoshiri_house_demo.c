@@ -28,7 +28,7 @@
 #include "sys/tsk.h"
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -56,11 +56,11 @@ void monoshiri_house_demo_init(Task *task, ObjSolid *obj)
 
         if (!(*flag_test)(SAVE_FLAG_KASHIWAGI_RETURN_DONE)) {
             PRINTF(("帰還デモに"));
-            demo = (*tsk_create_last_from)(task, comeback_demo_init, FILE_COMEBACK_DEMO_TLB);
+            demo = (*tsk_create_last_from)(task, comeback_demo_init, WAVE_COMEBACK_DEMO_TLB);
             if (demo != NULL) {
                 PRINTF(("突入します\n"));
-                demo->file.file_id = FILE_COMEBACK_DEMO_TLB;
-                demo->file.data = (*wave_uty_get_addr)(FILE_COMEBACK_DEMO_TLB);
+                demo->wave.wave_no = WAVE_COMEBACK_DEMO_TLB;
+                demo->wave.data = (*wave_uty_get_addr)(WAVE_COMEBACK_DEMO_TLB);
                 demo->Ebuf00I = 1;
             } else {
                 PRINTF(("突入できませんでした\n"));
@@ -74,16 +74,16 @@ void monoshiri_house_demo_init(Task *task, ObjSolid *obj)
     PRINTF(("じじいの家は壊れていません\n"));
     house = (*ene_util_create_child)(task, monoshiri_house_demo_house_init, ENE_CATEGORY_MAIN);
     if (house != NULL) {
-        house->file.file_id = FILE_MONOSHIRI_HOUSE_DEMO_TLB;
-        house->file.data = (*wave_uty_get_addr)(FILE_MONOSHIRI_HOUSE_DEMO_TLB);
+        house->wave.wave_no = WAVE_MONOSHIRI_HOUSE_DEMO_TLB;
+        house->wave.data = (*wave_uty_get_addr)(WAVE_MONOSHIRI_HOUSE_DEMO_TLB);
     }
 
     L->house = house;
     L->horagai = (struct Task *)(*ene_util_create_child)(task, monoshiri_house_demo_horagai,
                                                          ENE_CATEGORY_MAIN);
     if (L->horagai != NULL) {
-        L->horagai->file.file_id = FILE_MONOSHIRI_HOUSE_DEMO_TLB;
-        L->horagai->file.data = (*wave_uty_get_addr)(FILE_MONOSHIRI_HOUSE_DEMO_TLB);
+        L->horagai->wave.wave_no = WAVE_MONOSHIRI_HOUSE_DEMO_TLB;
+        L->horagai->wave.data = (*wave_uty_get_addr)(WAVE_MONOSHIRI_HOUSE_DEMO_TLB);
     }
 
     L->step = 0;
@@ -128,8 +128,8 @@ void demo306_hit(Task *task, ObjSolid *obj)
                     (*ene_util_create_child)(header, monoshiri_house_demo_baron, ENE_CATEGORY_MAIN);
                 L->baron = baron;
                 if (L->baron != NULL) {
-                    L->baron->file.file_id = FILE_MONOSHIRI_HOUSE_DEMO_TLB;
-                    L->baron->file.data = (*wave_uty_get_addr)(FILE_MONOSHIRI_HOUSE_DEMO_TLB);
+                    L->baron->wave.wave_no = WAVE_MONOSHIRI_HOUSE_DEMO_TLB;
+                    L->baron->wave.data = (*wave_uty_get_addr)(WAVE_MONOSHIRI_HOUSE_DEMO_TLB);
                 }
 
                 L->step++;
@@ -150,7 +150,7 @@ void monoshiri_house_demo_house_init(Task *task, ObjSolid *obj)
     MonoshiriHouseDemoHouseWork *L = MONOSHIRI_HOUSE_DEMO_HOUSE_WORK(task);
 
     PRINTF(("monoshiri\n"));
-    (*wave_uty_load)(FILE_MONOSHIRI);
+    (*wave_uty_load)(WAVE_MONOSHIRI);
     task->Eflags_04 = ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Etype2 = 431;
     (*ene_util_set_anim)(task, 0, 0.0f, 0);
@@ -486,7 +486,7 @@ void monoshiri_house_demo_cam_init(Task *task, ObjSolid *obj)
 {
     MonoshiriHouseDemoCamWork *L = MONOSHIRI_HOUSE_DEMO_CAM_WORK(task);
 
-    L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     PRINTF(("デモカメラ発生します\n"));
 
     L->cam = (*dracam_create)(task, 0);
@@ -675,8 +675,8 @@ void monoshiri_house_demo_baron(Task *task, ObjSolid *obj)
     switch (L->step) {
         case 0:
             PRINTF(("バロン\n"));
-            (*wave_uty_clear_file)(FILE_MONOSHIRI);
-            (*wave_uty_load)(FILE_BARON);
+            (*wave_uty_clear)(WAVE_MONOSHIRI);
+            (*wave_uty_load)(WAVE_BARON);
 
             task->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
             task->Etype2 = 792;
@@ -739,8 +739,8 @@ void monoshiri_house_demo_explosion(Task *task, ObjSolid *obj)
                     L->blast =
                         (*ene_util_create_child)(task, mbomb_shock_main, ENE_CATEGORY_EFFECT);
                     if (L->blast != NULL) {
-                        L->blast->file.file_id = FILE_MONOSHIRI_HOUSE_DEMO_TLB;
-                        L->blast->file.data = (*wave_uty_get_addr)(FILE_MONOSHIRI_HOUSE_DEMO_TLB);
+                        L->blast->wave.wave_no = WAVE_MONOSHIRI_HOUSE_DEMO_TLB;
+                        L->blast->wave.data = (*wave_uty_get_addr)(WAVE_MONOSHIRI_HOUSE_DEMO_TLB);
                         head = (ObjSolid *)L->blast->obj_head;
                         head->tx = 1337.0f;
                         head->ty = 166.0f;
@@ -810,8 +810,8 @@ void mbomb_hahen(Task *task, float vel_y, float lift)
         return;
     }
 
-    shard->file.file_id = FILE_MONOSHIRI_HOUSE_DEMO_TLB;
-    shard->file.data = (*wave_uty_get_addr)(FILE_MONOSHIRI_HOUSE_DEMO_TLB);
+    shard->wave.wave_no = WAVE_MONOSHIRI_HOUSE_DEMO_TLB;
+    shard->wave.data = (*wave_uty_get_addr)(WAVE_MONOSHIRI_HOUSE_DEMO_TLB);
     head = (ObjSolid *)shard->obj_head;
     (*ene_util_scale_by)(shard, (float)(*ene_util_rand)(10) / 3.0 + 1.0);
     angle = (*ene_util_rand)(0x200) + 0x100;
@@ -892,7 +892,7 @@ void mbomb_hahen_main(Task *task, ObjSolid *obj)
         case 0:
             task->Etype2 = 1;
             task->Eflags_04 =
-                ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+                ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
             obj->header.pri = 7;
             L->alpha = 240;
             (*ene_util_set_model)(task, 6);

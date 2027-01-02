@@ -10,12 +10,12 @@ typedef struct ColShape {
     /* 0x02 */ unsigned short x, y, z;
 } ColShape;  // size = 0x8
 
-#define SOLID_FILE_ADDR(solid, v)                                                        \
+#define SOLID_WAVE_ADDR(solid, v)                                                        \
     (((v) != 0) ? (((v) & K0BASE) ? (v)                                                  \
-                   : ((v) > FILE_SEGMENT_ADDR)                                           \
-                       ? (solid)->SegWave[(((v) >> 24) & 0xF) - FILE_SEGMENT_FIRST].data \
-                             + ((v) & FILE_OFFSET_MASK)                                  \
-                       : (solid)->SegWave[0].data + ((v) & FILE_OFFSET_MASK))            \
+                   : ((v) > WAVE_SEGMENT_ADDR)                                           \
+                       ? (solid)->SegWave[(((v) >> 24) & 0xF) - WAVE_SEGMENT_FIRST].data \
+                             + ((v) & WAVE_OFFSET_MASK)                                  \
+                       : (solid)->SegWave[0].data + ((v) & WAVE_OFFSET_MASK))            \
                 : 0)
 
 int solid_atari_check_se(Task *task, unsigned char *out, float a, float b, int c);

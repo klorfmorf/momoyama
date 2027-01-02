@@ -22,7 +22,7 @@
 #include "sys/vram.h"
 #include "sys/water.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -165,8 +165,8 @@ void turu_bomber_init(Task *task, ObjSolid *obj)
 
         task->Eturu_bomber_spark = (*ene_util_create_child)(task, chirobi_init, ENE_CATEGORY_CHILD);
         if (task->Eturu_bomber_spark != NULL) {
-            task->Eturu_bomber_spark->file.file_id = FILE_ENEMIES_2_TLB;
-            task->Eturu_bomber_spark->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            task->Eturu_bomber_spark->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            task->Eturu_bomber_spark->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             task->Eturu_bomber_spark->Echirobi_owner = task;
             task->Eturu_bomber_spark->Echirobi_mode = 1;
 
@@ -225,8 +225,8 @@ void turu_bomber_drop(Task *task, ObjSolid *obj)
     task->Eturu_bomber_bomb =
         (*ene_util_create_child)(task, turu_bomber_bomb_init, ENE_CATEGORY_BULLET);
     if (task->Eturu_bomber_bomb != NULL) {
-        task->Eturu_bomber_bomb->file.file_id = FILE_ENEMIES_2_TLB;
-        task->Eturu_bomber_bomb->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+        task->Eturu_bomber_bomb->wave.wave_no = WAVE_ENEMIES_2_TLB;
+        task->Eturu_bomber_bomb->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         task->Eturu_bomber_bomb->Evy = task->Evy;
         task->Eturu_bomber_bomb->Evx = task->Evx;
         task->Eturu_bomber_bomb->Evz = task->Evz;
@@ -285,8 +285,8 @@ void turu_bomber_bomb_init(Task *task, ObjSolid *obj)
     task->Eturu_bomber_bomb_spark =
         (*ene_util_create_child)(task, chirobi_init, ENE_CATEGORY_CHILD);
     if (task->Eturu_bomber_bomb_spark != NULL) {
-        task->Eturu_bomber_bomb_spark->file.file_id = FILE_ENEMIES_2_TLB;
-        task->Eturu_bomber_bomb_spark->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+        task->Eturu_bomber_bomb_spark->wave.wave_no = WAVE_ENEMIES_2_TLB;
+        task->Eturu_bomber_bomb_spark->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         task->Eturu_bomber_bomb_spark->Echirobi_owner = task;
         task->Eturu_bomber_bomb_spark->Echirobi_mode = 2;
 
@@ -312,8 +312,8 @@ void turu_bomber_bomb_main(Task *task, ObjSolid *obj)
         (*sd_location_play_solid_on_screen)(0x106, g_cam_main_cam, obj, 400.0f);
         piece = (*ene_util_create_child)(task, turu_bomber_explosion_init, ENE_CATEGORY_EFFECT);
         if (piece != NULL) {
-            piece->file.file_id = FILE_ENEMIES_2_TLB;
-            piece->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            piece->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            piece->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             piece->Ebuf06U |= 0x1;
             piece_model = (ObjSolid *)piece->obj_head;
             piece_model->sx = 0.15f;
@@ -323,8 +323,8 @@ void turu_bomber_bomb_main(Task *task, ObjSolid *obj)
 
         piece = (*ene_util_create_child)(task, turu_bomber_explosion_init, ENE_CATEGORY_BULLET);
         if (piece != NULL) {
-            piece->file.file_id = FILE_ENEMIES_2_TLB;
-            piece->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            piece->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            piece->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             piece->Ebuf06U |= 0x4;
             piece_model = (ObjSolid *)piece->obj_head;
             piece_model->sx = 0.15f;
@@ -335,8 +335,8 @@ void turu_bomber_bomb_main(Task *task, ObjSolid *obj)
         if (task->Eflags_0c & ENE_STATE_TOUCHED) {
             piece = (*ene_util_create_child)(task, turu_bomber_explosion_init, ENE_CATEGORY_EFFECT);
             if (piece != NULL) {
-                piece->file.file_id = FILE_ENEMIES_2_TLB;
-                piece->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                piece->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                piece->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
                 piece->Ebuf06U |= 0x2;
                 piece_model = (ObjSolid *)piece->obj_head;
                 piece_model->sx = 0.15f;
@@ -346,8 +346,8 @@ void turu_bomber_bomb_main(Task *task, ObjSolid *obj)
 
             piece = (*ene_util_create_child)(task, turu_bomber_explosion_init, ENE_CATEGORY_BULLET);
             if (piece != NULL) {
-                piece->file.file_id = FILE_ENEMIES_2_TLB;
-                piece->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                piece->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                piece->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
                 piece->Ebuf06U |= 0x8;
                 piece_model = (ObjSolid *)piece->obj_head;
                 piece_model->sx = 0.15f;
@@ -749,8 +749,8 @@ void jyoroi_dmg2(Task *task, ObjSolid *obj)
                     item = (*ene_util_create_child)(task, ene_common_bouncing_dango_init,
                                                     ENE_CATEGORY_ITEM);
                     if (item != NULL) {
-                        item->file.file_id = FILE_ENEMIES_2_TLB;
-                        item->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                        item->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                        item->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
                     }
 #endif
                 }
@@ -760,8 +760,8 @@ void jyoroi_dmg2(Task *task, ObjSolid *obj)
 #else
                 item = (*ene_util_create_child)(task, ene_common_koban_init, ENE_CATEGORY_ITEM);
                 if (item != NULL) {
-                    item->file.file_id = FILE_ENEMIES_2_TLB;
-                    item->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                    item->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                    item->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
                 }
 #endif
             } else if ((*ene_util_rand)(1000) > 800) {
@@ -771,8 +771,8 @@ void jyoroi_dmg2(Task *task, ObjSolid *obj)
                 item = (*ene_util_create_child)(task, ene_common_bouncing_dango_init,
                                                 ENE_CATEGORY_ITEM);
                 if (item != NULL) {
-                    item->file.file_id = FILE_ENEMIES_2_TLB;
-                    item->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                    item->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                    item->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
                 }
 #endif
             }
@@ -1116,8 +1116,8 @@ void wagashi_get_up(Task *task, ObjSolid *obj)
 
         smoke = (*ene_util_create_child)(task, wagashi_smoke_init, ENE_CATEGORY_EFFECT);
         if (smoke != NULL) {
-            smoke->file.file_id = FILE_ENEMIES_2_TLB;
-            smoke->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            smoke->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            smoke->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         }
 
         (*sd_location_play_solid_yaw_range)(0x2A3, g_cam_main_cam, obj, 400.0f);
@@ -1162,7 +1162,7 @@ void wagashi_smoke_init(Task *task, ObjSolid *obj)
     obj->init_glist = (Gfx *)((unsigned int)(*ene_util_env_color_dl)(task, 100, 255, 255, 255)
                               | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE;
     (*ene_util_set_model)(task, 6);
     (*ocs_player_tex_anim_set)(task, 2, 1.0f, 1);
 
@@ -1319,8 +1319,8 @@ void kani_defeat(Task *task, ObjSolid *obj)
             item =
                 (*ene_util_create_child)(task, ene_common_bouncing_dango_init, ENE_CATEGORY_ITEM);
             if (item != NULL) {
-                item->file.file_id = FILE_ENEMIES_2_TLB;
-                item->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+                item->wave.wave_no = WAVE_ENEMIES_2_TLB;
+                item->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             }
 #endif
 
@@ -1371,7 +1371,7 @@ void kani_smoke_init(Task *task, ObjSolid *obj)
     }
 
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE;
     (*ene_util_set_model)(task, 6);
     (*ocs_player_tex_anim_set)(task, 2, 2.0f, 1);
 
@@ -1411,8 +1411,8 @@ void kani_emit_smoke(Task *task)
     if ((*ene_util_rand)(20) == 0) {
         child = (*ene_util_create_child)(task, kani_smoke_init, ENE_CATEGORY_EFFECT);
         if (child != NULL) {
-            child->file.file_id = FILE_ENEMIES_2_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            child->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             child->Eflags_08 = task->Eflags_08;
         }
     }
@@ -1462,8 +1462,8 @@ void hannya_throw(Task *task, ObjSolid *obj)
         child = (*ene_move_bullet_create)(task, hannya_hammer_init, ENE_CATEGORY_BULLET, 0.0f,
                                           12.0f, 10.0f, 0);
         if (child != NULL) {
-            child->file.file_id = FILE_ENEMIES_2_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            child->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         }
 
         (*ene_util_set_anim)(task, 2, 0.25f, 4);
@@ -1523,8 +1523,8 @@ void hannya_patrol_throw(Task *task, ObjSolid *obj)
         child = (*ene_move_bullet_create)(task, hannya_hammer_init, ENE_CATEGORY_BULLET, 0.0f,
                                           12.0f, 10.0f, 0);
         if (child != NULL) {
-            child->file.file_id = FILE_ENEMIES_2_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            child->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
             task->Ehannya_legs++;
         }
 
@@ -1591,8 +1591,8 @@ void hannya_near_throw(Task *task, ObjSolid *obj)
         child = (*ene_move_bullet_create)(task, hannya_hammer_init, ENE_CATEGORY_BULLET, 0.0f,
                                           12.0f, 10.0f, 0);
         if (child != NULL) {
-            child->file.file_id = FILE_ENEMIES_2_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            child->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         }
 
         (*ene_util_set_anim)(task, 2, 0.25f, 4);
@@ -1672,8 +1672,8 @@ void hannya_mid_throw(Task *task, ObjSolid *obj)
         child = (*ene_move_bullet_create)(task, hannya_hammer_init, ENE_CATEGORY_BULLET, 0.0f,
                                           12.0f, 10.0f, 0);
         if (child != NULL) {
-            child->file.file_id = FILE_ENEMIES_2_TLB;
-            child->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            child->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            child->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
         }
 
         (*ene_util_set_anim)(task, 2, 0.25f, 4);
@@ -1781,8 +1781,8 @@ void hannya_hammer_main(Task *task, ObjSolid *obj)
         puff = (*ene_util_create_child)(task, ene_common_smoke_init, ENE_CATEGORY_EFFECT);
         if (puff != NULL) {
 #ifndef JAPAN_0
-            puff->file.file_id = FILE_ENEMIES_2_TLB;
-            puff->file.data = (*wave_uty_get_addr)(FILE_ENEMIES_2_TLB);
+            puff->wave.wave_no = WAVE_ENEMIES_2_TLB;
+            puff->wave.data = (*wave_uty_get_addr)(WAVE_ENEMIES_2_TLB);
 #endif
 
             (*ene_util_scale_by)(puff, 0.5f);

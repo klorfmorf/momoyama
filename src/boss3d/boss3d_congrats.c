@@ -14,16 +14,16 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/warp.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/gameover/gameover.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
 Boss3dModelAnim g_boss3d_congrats_oni_anims[3] = {
-    { (unsigned int)g_gameover_anim_C1C + ANIME_KIND_ANIME, 32, FILE_GAMEOVER },
-    { (unsigned int)g_gameover_anim_1734 + ANIME_KIND_ANIME, 48, FILE_GAMEOVER },
-    { (unsigned int)g_gameover_anim_1AAC + ANIME_KIND_ANIME, 14, FILE_GAMEOVER },
+    { (unsigned int)g_gameover_anim_C1C + ANIME_KIND_ANIME, 32, WAVE_GAMEOVER },
+    { (unsigned int)g_gameover_anim_1734 + ANIME_KIND_ANIME, 48, WAVE_GAMEOVER },
+    { (unsigned int)g_gameover_anim_1AAC + ANIME_KIND_ANIME, 14, WAVE_GAMEOVER },
 };
 
 int g_boss3d_congrats_unused = 0;
@@ -39,7 +39,7 @@ void boss3d_congrats_oni_init(Task *task, ObjSolid *obj)
 
     model = okutani_add_solid(task, (unsigned int)g_gameover_anim_C1C + ANIME_KIND_ANIME,
                               g_impact_atk_decal_dl, 0.0f, -160.0f, -600.0f, 0, 0, 0, 0.4f, 0.4f,
-                              0.4f, FILE_GAMEOVER, 0);
+                              0.4f, WAVE_GAMEOVER, 0);
     model->cull = 0;
     boss3D_all_work->boss_model = model;
     work->status.boss_hp = 0;
@@ -134,7 +134,7 @@ Task *boss3d_congrats_oni_create(void)
 void boss3d_congrats_start(void)
 {
     Boss3d *work = boss3D_all_work;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     work->demo_lock = 1;
     work->demo_phase = 0;

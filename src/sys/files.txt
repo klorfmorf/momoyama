@@ -1,13 +1,13 @@
 main.o
 is_debug.o
-rom_file.o
+rom_wave.o
 game_step.o
 trig.o
 sys.o
 string.o
 joypad.o
 decode.o
-file_queue.o
+wave_queue.o
 scenario_flags.o
 unused_data_1.o
 unused_data_2.o

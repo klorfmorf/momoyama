@@ -207,7 +207,7 @@ void obj_sort_cull_solids(void)
     int j;
     int count = 0;
     unsigned char size;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ObjSolid *solid;
     unsigned int kind;
 
@@ -219,8 +219,8 @@ void obj_sort_cull_solids(void)
                 if (solid->header.kind == OBJ_KIND_SOLID) {
                     kind = solid->AModel & ANIME_KIND_MASK;
                     switch (kind) {
-                        case ANIME_KIND_CAM:
-                            camera = (AnimeCam *)(solid->AModel & ANIME_REF_MASK);
+                        case ANIME_KIND_CAMERA:
+                            camera = (AnimeCamera *)(solid->AModel & ANIME_REF_MASK);
                             count++;
                             break;
 
@@ -250,7 +250,7 @@ void obj_sort_cull_solids(void)
     int j;
     int size;
     int count;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ObjSolid *solid;
     int pad;
 
@@ -262,9 +262,9 @@ void obj_sort_cull_solids(void)
                 solid = (ObjSolid *)g_sys_real.layers[i].objects[j];
                 if (solid->header.kind == OBJ_KIND_SOLID) {
                     switch (solid->AModel & ANIME_KIND_MASK) {
-                        case ANIME_KIND_CAM:
+                        case ANIME_KIND_CAMERA:
                             if (solid->hidden == 0) {
-                                camera = (AnimeCam *)(solid->AModel & ANIME_REF_MASK);
+                                camera = (AnimeCamera *)(solid->AModel & ANIME_REF_MASK);
                                 count++;
                             }
                             break;
@@ -291,7 +291,7 @@ void obj_sort_cull_solids(void)
 #endif
 
 #ifdef JAPAN_0
-void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCamera *camera)
 {
     float tx;
     float ty;
@@ -354,7 +354,7 @@ void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
     }
 }
 #else
-void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCamera *camera)
 {
     float tx = solid->tx;
     float ty = solid->ty;
@@ -409,8 +409,8 @@ void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera)
 }
 #endif
 
-unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCam *camera, float dir_x, float dir_y,
-                                      float dir_z, float scale, float radius)
+unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCamera *camera, float dir_x,
+                                      float dir_y, float dir_z, float scale, float radius)
 {
     float px;
     float py;

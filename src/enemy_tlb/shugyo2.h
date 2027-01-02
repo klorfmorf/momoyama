@@ -89,7 +89,7 @@ typedef struct Shugyo2ShadowWork {
 #define SHUGYO2_SHADOW_WORK(task) ((Shugyo2ShadowWork *)&(task)->work.E.buf[0])
 
 void shugyo2_nop(void);
-void shugyo2_load_files(void);
+void shugyo2_load_waves(void);
 void shugyo2_tinfo_load_sprites(void);
 void shugyo2_tinfo_free_sprites(void);
 int shugyo2_count_kind_tasks(unsigned char category, unsigned short model);

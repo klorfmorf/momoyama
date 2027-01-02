@@ -10,7 +10,7 @@ typedef struct InnWork {
     /* 0x04 */ unsigned char step;
     /* 0x05 */ unsigned char unk_05[1];
     /* 0x06 */ short timer;
-    /* 0x08 */ AnimeCam *key;
+    /* 0x08 */ AnimeCamera *key;
     /* 0x0C */ Task *cam;
     /* 0x10 */ int heal;
     /* 0x14 */ Task *sleeper;

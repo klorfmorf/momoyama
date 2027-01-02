@@ -17,7 +17,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/butai/butai.h"
 #include "gfx/debris/debris.h"
 #include "gfx/ebisumaru_demo/ebisumaru_demo.h"
@@ -106,20 +106,20 @@ Gfx g_geton_objs_eye_dl[] = {
     gsSPEndDisplayList(),
 };
 
-unsigned short g_geton_objs_pl_files[4] = { FILE_GOEMON_DEMO, FILE_EBISUMARU_DEMO, FILE_SASUKE_DEMO, FILE_YAE_DEMO };
+unsigned short g_geton_objs_pl_waves[4] = { WAVE_GOEMON_DEMO, WAVE_EBISUMARU_DEMO, WAVE_SASUKE_DEMO, WAVE_YAE_DEMO };
 
-OpeningImgFrame g_geton_objs_goe_imgs[] = { { g_goemon_demo_tex_6, FILE_GOEMON_DEMO }, { NULL, 0 } };
+OpeningImgFrame g_geton_objs_goe_imgs[] = { { g_goemon_demo_tex_6, WAVE_GOEMON_DEMO }, { NULL, 0 } };
 
 OpeningImgFrame g_geton_objs_goe_wink_imgs[] = {
-    { g_goemon_wink_tex_1, FILE_GOEMON_WINK },
-    { g_goemon_demo_tex_6, FILE_GOEMON_DEMO },
+    { g_goemon_wink_tex_1, WAVE_GOEMON_WINK },
+    { g_goemon_demo_tex_6, WAVE_GOEMON_DEMO },
     { NULL, 0 },
 };
 
-unsigned short g_geton_objs_haikei_files[][10] = {
-    { FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2, FILE_STAGE_DOUCHU_6, FILE_HAIKEI_SUNSET, 0 },
-    { FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, FILE_STAGE_SIRO_156, FILE_HAIKEI_SKY, 0 },
-    { FILE_SIRO_193_TEX, FILE_SIRO_4_AREA_TEX_0, FILE_STAGE_SIRO_193, FILE_HAIKEI_HANGAR, FILE_BUTAI, 0 },
+unsigned short g_geton_objs_haikei_waves[][10] = {
+    { WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2, WAVE_STAGE_DOUCHU_6, WAVE_HAIKEI_SUNSET, 0 },
+    { WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, WAVE_STAGE_SIRO_156, WAVE_HAIKEI_SKY, 0 },
+    { WAVE_SIRO_193_TEX, WAVE_SIRO_4_AREA_TEX_0, WAVE_STAGE_SIRO_193, WAVE_HAIKEI_HANGAR, WAVE_BUTAI, 0 },
 };
 // clang-format on
 
@@ -170,7 +170,7 @@ Task *geton_objs_triton_shell_create(Task *task, int character, float x, float y
     }
 
     okutani_add_solid(triton_shell, id, g_gfx_data_lit_opa_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                      FILE_DEBRIS, 0);
+                      WAVE_DEBRIS, 0);
     return triton_shell;
 }
 
@@ -386,10 +386,10 @@ Task *geton_objs_impact_bust_create(Task *task, float x, float y, float z)
     L = GETON_OBJS_IMPACT_BUST_WORK(impact);
     L->model = okutani_add_solid(impact, (unsigned int)g_impact_bust_anim_37C + ANIME_KIND_ANIME,
                                  g_geton_objs_eye_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f,
-                                 FILE_IMPACT_BUST, 0);
+                                 WAVE_IMPACT_BUST, 0);
     L->eyes = okutani_add_solid(impact, (unsigned int)g_impact_bust_anim_3C8 + ANIME_KIND_ANIME,
                                 g_geton_objs_eye_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f,
-                                FILE_IMPACT_BUST, 0);
+                                WAVE_IMPACT_BUST, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -479,7 +479,7 @@ Task *geton_objs_beam_create(Task *task, float x, float y, float z, unsigned cha
     L = OPENING_BEAM_WORK(beam);
     L->model = okutani_add_solid(beam, ANIME_MODEL(g_geton_beam_dl_90),
                                  (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                                 0, 0, 0, 0.0f, 0.0f, 0.0f, FILE_GETON_BEAM, 0);
+                                 0, 0, 0, 0.0f, 0.0f, 0.0f, WAVE_GETON_BEAM, 0);
     if (L->model == NULL) {
         PRINTF(("Error: solid work が確保できませんでした \n"));
         return NULL;
@@ -522,7 +522,7 @@ Task *geton_objs_tube_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(tube, ANIME_MODEL(g_geton_machinery_tube_dl), g_geton_objs_fog_dl, x, y, z, 0,
-                      0, 0, 0.3f, 0.3f, 0.3f, FILE_GETON_MACHINERY, 0);
+                      0, 0, 0.3f, 0.3f, 0.3f, WAVE_GETON_MACHINERY, 0);
     return tube;
 }
 
@@ -619,7 +619,7 @@ Task *geton_objs_foot_machinery_create(Task *task, float x, float y, float z)
     GETON_OBJS_FOOT_MACHINERY_WORK(foot_machinery)->model = okutani_add_solid(
         foot_machinery, (unsigned int)g_geton_machinery_foot_anim + ANIME_KIND_ANIME,
         (Gfx *)((unsigned int)g_geton_objs_metal_dl | ANIME_GLIST_LOOKAT), x, y, z, 0, 0, 0, 0.1f,
-        0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+        0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
     return foot_machinery;
 }
 
@@ -725,7 +725,7 @@ Task *geton_objs_foot_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(foot, ANIME_MODEL(g_geton_machinery_foot_dl), g_opening_objs_xlu_zupd_dl, x,
-                      y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+                      y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
     return foot;
 }
 
@@ -788,12 +788,12 @@ Task *geton_objs_arm_machinery_create(Task *task, float x, float y, float z)
     L = GETON_OBJS_ARM_MACHINERY_WORK(arm_machinery);
     L->models[0] = okutani_add_solid(
         arm_machinery, (unsigned int)g_geton_machinery_arm_1_anim + ANIME_KIND_ANIME, (Gfx *)dl, x,
-        y, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+        y, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
 
     for (i = 1; i < 5; i++) {
         model = okutani_add_solid(
             arm_machinery, (unsigned int)g_geton_machinery_arm_2_anim + ANIME_KIND_ANIME, (Gfx *)dl,
-            x, y + (i - 1) * 18.0, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+            x, y + (i - 1) * 18.0, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
         L->models[i] = model;
         model->time = i * (float)2;
     }
@@ -889,7 +889,7 @@ Task *geton_objs_arm_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(arm, ANIME_MODEL(g_geton_machinery_arm_dl), g_opening_objs_xlu_zupd_dl, x,
-                      y + 2.0f, z, 0x8000, 0x8000, 0x8000, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY,
+                      y + 2.0f, z, 0x8000, 0x8000, 0x8000, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY,
                       0);
     return arm;
 }
@@ -942,7 +942,7 @@ Task *geton_objs_head_machinery_create(Task *task, float x, float y, float z)
 
     GETON_OBJS_HEAD_MACHINERY_WORK(head_machinery)->model = okutani_add_solid(
         head_machinery, (unsigned int)g_geton_machinery_head_anim + ANIME_KIND_ANIME,
-        g_geton_objs_metal_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+        g_geton_objs_metal_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_GETON_MACHINERY, 0);
     return head_machinery;
 }
 
@@ -1017,7 +1017,7 @@ Task *geton_objs_body_machinery_create(Task *task, float x, float y, float z)
     L->model = okutani_add_solid(body_machinery,
                                  (unsigned int)g_geton_machinery_body_anim + ANIME_KIND_ANIME,
                                  (Gfx *)((unsigned int)g_geton_objs_metal_dl | ANIME_GLIST_LOOKAT),
-                                 x, y, z, 0, 0, 0, 0.08f, 0.08f, 0.08f, FILE_GETON_MACHINERY, 0);
+                                 x, y, z, 0, 0, 0, 0.08f, 0.08f, 0.08f, WAVE_GETON_MACHINERY, 0);
     L->alpha = 255.0f;
     return body_machinery;
 }
@@ -1119,13 +1119,13 @@ Task *geton_objs_impact_create(Task *task, float x, float y, float z)
     L = GETON_OBJS_IMPACT_WORK(impact);
     L->models[0] = okutani_add_solid(impact, (unsigned int)g_impact_anim_32C4 + ANIME_KIND_ANIME,
                                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f,
-                                     FILE_IMPACT, 0);
+                                     WAVE_IMPACT, 0);
     L->models[1] = okutani_add_solid(impact, (unsigned int)g_impact_anim_3654 + ANIME_KIND_ANIME,
                                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f,
-                                     FILE_IMPACT, 0);
+                                     WAVE_IMPACT, 0);
     L->models[2] = okutani_add_solid(impact, (unsigned int)g_impact_anim_36B0 + ANIME_KIND_ANIME,
                                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f,
-                                     FILE_IMPACT, 0);
+                                     WAVE_IMPACT, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -1149,7 +1149,7 @@ Task *geton_objs_rising_sun_create(Task *task, float x, float y, float z)
 
     okutani_add_solid(rising_sun, ANIME_MODEL(g_geton_machinery_rising_sun_dl),
                       g_gfx_data_lit_opa_dl, x, y, z, 0x100, 0, 0, 0.6f, 0.6f, 0.6f,
-                      FILE_GETON_MACHINERY, 0);
+                      WAVE_GETON_MACHINERY, 0);
     return rising_sun;
 }
 
@@ -1189,7 +1189,7 @@ Task *geton_objs_seat_create(Task *task, float x, float y, float z)
 
     L = GETON_OBJS_SEAT_WORK(seat);
     okutani_add_solid(seat, ANIME_MODEL(g_geton_machinery_seat_dl), g_gfx_data_lit_opa_dl, x, y, z,
-                      0, 0, 0, 0.03f, 0.03f, 0.03f, FILE_GETON_MACHINERY, 0);
+                      0, 0, 0, 0.03f, 0.03f, 0.03f, WAVE_GETON_MACHINERY, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -1232,7 +1232,7 @@ Task *geton_objs_petals_create(Task *task, float x, float y, float z, int rot_x)
     L = GETON_OBJS_PETALS_WORK(petals);
     okutani_add_solid(petals, (unsigned int)g_sakura_anim_164 + ANIME_KIND_ANIME,
                       g_gfx_data_lit_tex_edge_dl, x, y, z, rot_x & ANGLE_MASK, 0, 0, 0.1f, 0.1f,
-                      0.1f, FILE_SAKURA, FILE_SAKURA_UNI_TEX);
+                      0.1f, WAVE_SAKURA, WAVE_SAKURA_UNI_TEX);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -1596,7 +1596,7 @@ Task *geton_objs_pl_create(Task *task, int character, float x, float y, float z)
 
     okutani_add_solid(player, ANIME_MODEL(g_yamamoto_empty_dl),
                       (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), x, y,
-                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, g_geton_objs_pl_files[character], 0);
+                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, g_geton_objs_pl_waves[character], 0);
     L->shadow = yamamoto_alloc_solid_back(player, 9);
     geton_objs_pl_set_anim(player, 0, 0.0f);
 
@@ -1605,7 +1605,7 @@ Task *geton_objs_pl_create(Task *task, int character, float x, float y, float z)
 
 void geton_objs_pl_load(int index)
 {
-    wave_uty_load(g_geton_objs_pl_files[index]);
+    wave_uty_load(g_geton_objs_pl_waves[index]);
 }
 
 void haikei_main(Task *task, ObjSolid *obj) {}
@@ -1636,38 +1636,38 @@ Task *haikei_create(Task *task, int kind, float x, float y, float z)
 
     switch (kind) {
         case HAIKEI_SUNSET:
-            g_sys->common_file_id = FILE_DOUCHU_TEX;
+            g_sys->common_wave_no = WAVE_DOUCHU_TEX;
             HAIKEI_WORK(background)->models[0] = okutani_add_solid(
                 background, ANIME_MODEL(g_stage_douchu_6_dl),
                 (Gfx *)((unsigned int)g_geton_objs_fog_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
-                1.0f, 1.0f, 1.0f, FILE_STAGE_DOUCHU_6, FILE_DOUCHU_AREA_TEX_2);
+                1.0f, 1.0f, 1.0f, WAVE_STAGE_DOUCHU_6, WAVE_DOUCHU_AREA_TEX_2);
             break;
 
         case HAIKEI_SKY:
-            g_sys->common_file_id = FILE_SIRO_3_TEX;
+            g_sys->common_wave_no = WAVE_SIRO_3_TEX;
             HAIKEI_WORK(background)->models[0] = okutani_add_solid(
                 background, ANIME_MODEL(g_stage_siro_156_dl),
                 (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
-                1.0f, 1.0f, 1.0f, FILE_STAGE_SIRO_156, FILE_SIRO_3_AREA_TEX_2);
+                1.0f, 1.0f, 1.0f, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_AREA_TEX_2);
             break;
 
         case HAIKEI_HANGAR:
-            g_sys->common_file_id = FILE_SIRO_193_TEX;
+            g_sys->common_wave_no = WAVE_SIRO_193_TEX;
             L = HAIKEI_WORK(background);
             L->models[0] = okutani_add_solid(
                 background, ANIME_MODEL(g_stage_siro_193_dl),
                 (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
-                1.0f, 1.0f, 1.0f, FILE_STAGE_SIRO_193, FILE_SIRO_4_AREA_TEX_0);
+                1.0f, 1.0f, 1.0f, WAVE_STAGE_SIRO_193, WAVE_SIRO_4_AREA_TEX_0);
             L->models[1] = okutani_add_solid(
                 background, ANIME_MODEL(g_butai_dl_D68),
                 (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x + 233.0f,
-                y - 140.0f, z - 5.0f, 0, 0x300, 0, 1.0f, 1.0f, 1.0f, FILE_BUTAI, 0);
+                y - 140.0f, z - 5.0f, 0, 0x300, 0, 1.0f, 1.0f, 1.0f, WAVE_BUTAI, 0);
 
             for (i = 0; i < 1500; i += 500) {
                 okutani_add_solid(background, ANIME_MODEL(g_haikei_hangar_dl_280),
                                   (Gfx *)((unsigned int)g_geton_objs_fog_dl | ANIME_GLIST_RELOAD),
                                   x, y - 200.0f, z - 500.0f + i, 0, 0, 0, 1.0f, 1.5f, 1.0f,
-                                  FILE_HAIKEI_HANGAR, 0);
+                                  WAVE_HAIKEI_HANGAR, 0);
             }
             break;
 
@@ -1699,18 +1699,18 @@ Task *haikei_create(Task *task, int kind, float x, float y, float z)
             case HAIKEI_SUNSET:
             default:
                 L->image->tex_data =
-                    (unsigned char *)GetAddress((int)g_haikei_sunset_tex_1, FILE_HAIKEI_SUNSET);
+                    (unsigned char *)GetAddress((int)g_haikei_sunset_tex_1, WAVE_HAIKEI_SUNSET);
                 L->image->pal_data = (unsigned char *)GetAddress(
-                    (int)(g_haikei_sunset_tex_1 + 640 * 240), FILE_HAIKEI_SUNSET);
-                L->image->file_id = FILE_HAIKEI_SUNSET;
+                    (int)(g_haikei_sunset_tex_1 + 640 * 240), WAVE_HAIKEI_SUNSET);
+                L->image->wave_no = WAVE_HAIKEI_SUNSET;
                 break;
 
             case HAIKEI_SKY:
                 L->image->tex_data =
-                    (unsigned char *)GetAddress((int)g_haikei_sky_tex_1, FILE_HAIKEI_SKY);
+                    (unsigned char *)GetAddress((int)g_haikei_sky_tex_1, WAVE_HAIKEI_SKY);
                 L->image->pal_data = (unsigned char *)GetAddress(
-                    (int)(g_haikei_sky_tex_1 + 640 * 240), FILE_HAIKEI_SKY);
-                L->image->file_id = FILE_HAIKEI_SKY;
+                    (int)(g_haikei_sky_tex_1 + 640 * 240), WAVE_HAIKEI_SKY);
+                L->image->wave_no = WAVE_HAIKEI_SKY;
                 break;
         }
     }
@@ -1720,5 +1720,5 @@ Task *haikei_create(Task *task, int kind, float x, float y, float z)
 
 void haikei_load(int index)
 {
-    wave_uty_load_list(g_geton_objs_haikei_files[index]);
+    wave_uty_load_list(g_geton_objs_haikei_waves[index]);
 }

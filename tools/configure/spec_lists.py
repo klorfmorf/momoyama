@@ -2,7 +2,7 @@
 Generate the segment definitions that the spec file includes from build/<version>/spec/.
 
     sound, sound_wave    sound banks and music
-    assets, assets_wave  entries in include/files.h after the last CODE file
+    assets, assets_wave  entries in include/waves.h after the last CODE file
 
 The _wave lists add the segments to the wave.
 """
@@ -66,11 +66,11 @@ def asset_segment(file: File) -> Segment:
 def objects_of(file: File) -> list[str]:
     textures = f"gfx/{file.name}/textures.o"
     match file.kind:
-        case "WAVE":
-            return wave_objects(file.name)
-        case "TEX_WAVE":
-            return [*wave_objects(file.name), textures]
-        case "TEX_BSS_WAVE":
+        case "MODEL":
+            return model_objects(file.name)
+        case "TEX_MODEL":
+            return [*model_objects(file.name), textures]
+        case "TEX_BSS_MODEL":
             return [textures]
         case "SCENARIO" | "TEMP_SCENARIO":
             return [f"txt/{file.source}.o"]
@@ -79,11 +79,11 @@ def objects_of(file: File) -> list[str]:
         case kind if kind in FOLDERS:
             return [f"{FOLDERS[kind]}/{file.name}.o"]
         case kind:
-            raise AssetError(f"include/files.h: {kind}({file.name}) is after the last CODE")
+            raise AssetError(f"include/waves.h: {kind}({file.name}) is after the last CODE")
 
 
-def wave_objects(name: str) -> list[str]:
-    """Return the objects in a wave's .ld file, which has lines such as gfx/tree/pine_1.o(.data)."""
+def model_objects(name: str) -> list[str]:
+    """Return the objects in a model's .ld file, which has lines such as gfx/tree/pine_1.o(.data)."""
     lines = (DATA / f"gfx/{name}/{name}.ld").read_text(encoding="utf-8").split()
     return [line.removesuffix("(.data)") for line in lines]
 
@@ -111,18 +111,18 @@ def segment_lines(segment: Segment) -> list[str]:
 
 
 def check_files(spec: Spec, files: list[File]) -> None:
-    """Compare the segments with include/files.h, whose order determines the file numbers."""
+    """Compare the segments with include/waves.h, whose order determines the file numbers."""
     file_names = {file.name for file in files}
     segments = [segment for segment in spec.segments if segment.name in file_names]
     segment_names = {segment.name for segment in segments}
     for file in files:
         if file.name not in segment_names:
-            raise AssetError(f"spec: segment {file.name!r} is missing (see include/files.h)")
+            raise AssetError(f"spec: segment {file.name!r} is missing (see include/waves.h)")
 
     for segment, file in zip(segments, files, strict=True):
         if segment.name != file.name:
             message = f"expected segment {file.name!r}, but found {segment.name!r}"
-            raise AssetError(f"spec: {message} (see include/files.h)")
+            raise AssetError(f"spec: {message} (see include/waves.h)")
         if file.segment != NO_SEGMENT and segment.address != file.segment << 24:
             message = f"segment {file.name!r} must have the number {file.segment}"
-            raise AssetError(f"spec: {message} (see include/files.h)")
+            raise AssetError(f"spec: {message} (see include/waves.h)")

@@ -40,7 +40,7 @@
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
 #include "sys/window.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/backdrop_1/backdrop_1.h"
 #include "gfx/backdrop_2/backdrop_2.h"
 #include "gfx/backdrop_3/backdrop_3.h"
@@ -52,189 +52,189 @@
 // <<<<< data >>>>>
 
 StageModel g_stage_main_siro_0_1_models[90] = {
-    { ANIME_MODEL(g_stage_siro_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_2_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_3_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_4_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_5_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_7_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_8_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_9_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_10_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_11_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_12_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_13_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_14_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_15_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_16_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_18_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_18_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_20_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_21_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_26_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_47_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_48_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_50_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_51_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_52_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_53_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_57_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_58_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_59_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_60_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_61_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_61_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_64_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_65_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_66_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_67_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_68_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_69_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_7_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_47_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_12_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_13_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX },
-    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_69_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_2_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_3_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_4_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_5_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_7_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_8_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_9_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_10_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_11_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_12_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_13_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_14_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_15_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_16_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_18_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_18_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_20_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_21_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_22_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_26_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_47_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_48_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_50_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_51_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_52_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_53_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_57_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_58_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_59_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_60_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_61_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_61_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_64_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_65_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_66_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_67_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_68_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_69_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_70_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_73_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_7_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_47_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_12_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_13_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX },
+    { ANIME_MODEL(g_stage_siro_54_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_69_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1 },
 };
 
-unsigned short g_stage_main_siro_0_1_files[90][4] = {
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_22, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_73, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_0, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_47, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_10, FILE_SIRO_0_TEX, FILE_SIRO_0_AREA_TEX, 0 },
-    { FILE_STAGE_SIRO_52, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_61, FILE_SIRO_1_TEX, FILE_SIRO_1_AREA_TEX_1, 0 },
+unsigned short g_stage_main_siro_0_1_waves[90][4] = {
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_22, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_73, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_0, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_47, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_10, WAVE_SIRO_0_TEX, WAVE_SIRO_0_AREA_TEX, 0 },
+    { WAVE_STAGE_SIRO_52, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_61, WAVE_SIRO_1_TEX, WAVE_SIRO_1_AREA_TEX_1, 0 },
 };
 
 unsigned short g_stage_main_siro_0_1_backdrops[90] = {
@@ -340,107 +340,107 @@ StageExtraModel g_stage_main_siro_0_1_extra_models[90] = {
 };
 
 StageModel g_stage_main_douchu_models[49] = {
-    { ANIME_MODEL(g_stage_douchu_0_dl), g_gfx_data_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_0, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_douchu_1_dl), g_gfx_data_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_1, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_2_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_3_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_3, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_4_dl), g_gfx_data_stage_fog_light_blue_dl, FILE_STAGE_DOUCHU_4, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_5_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_5, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_6_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_6, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_douchu_7_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_7, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_8_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_8, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_4 },
-    { ANIME_MODEL(g_stage_douchu_9_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_9, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_10_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_10, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_11_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_11, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_12_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_12, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_13_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_13, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_douchu_14_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_14, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_15_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_15, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_16_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_16, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_17_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_17, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_18_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_18, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_19_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_19, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_20_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_21_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_21, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_22_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_22, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6 },
-    { ANIME_MODEL(g_stage_douchu_23_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_23, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_24_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_24, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_25_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_25, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_26_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_26, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_27_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_27, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_9 },
-    { ANIME_MODEL(g_stage_douchu_28_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_28, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_29_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_30_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_30, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7 },
-    { ANIME_MODEL(g_stage_douchu_31_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_31, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_32_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_33_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_33, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_34_dl), g_gfx_data_stage_fog_blue_dl, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_35_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_35, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_36_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_36, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_37_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_37, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_38_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_38, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_39_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_39, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_40_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_0_dl), g_gfx_data_stage_fog_light_blue_dl, WAVE_STAGE_DOUCHU_0, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_douchu_1_dl), g_gfx_data_stage_fog_light_blue_dl, WAVE_STAGE_DOUCHU_1, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_2_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_2, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_3_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_3, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_4_dl), g_gfx_data_stage_fog_light_blue_dl, WAVE_STAGE_DOUCHU_4, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_5_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_5, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_6_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_6, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_douchu_7_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_7, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_8_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_8, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_4 },
+    { ANIME_MODEL(g_stage_douchu_9_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_9, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_10_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_10, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_11_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_11, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_12_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_12, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_13_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_13, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_douchu_14_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_14, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_15_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_15, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_16_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_16, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_17_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_17, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_18_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_18, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_19_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_19, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_20_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_20, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_21_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_21, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_22_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_22, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6 },
+    { ANIME_MODEL(g_stage_douchu_23_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_23, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_24_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_24, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_25_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_25, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_26_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_26, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_27_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_27, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_9 },
+    { ANIME_MODEL(g_stage_douchu_28_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_28, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_29_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_29, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_30_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_30, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7 },
+    { ANIME_MODEL(g_stage_douchu_31_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_31, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_32_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_32, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_33_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_33, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_34_dl), g_gfx_data_stage_fog_blue_dl, WAVE_STAGE_DOUCHU_34, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_35_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_35, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_36_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_36, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_37_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_37, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_38_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_38, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_39_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_39, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_40_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
     { ANIME_MODEL(NULL), NULL, 0, 0, 0 },
     { ANIME_MODEL(NULL), NULL, 0, 0, 0 },
-    { ANIME_MODEL(g_stage_douchu_40_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11 },
-    { ANIME_MODEL(g_stage_douchu_32_dl), g_gfx_data_stage_fog_night_dl, FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
-    { ANIME_MODEL(g_stage_douchu_2_dl), g_gfx_data_stage_dl, FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_douchu_20_dl), g_gfx_data_stage_fog_orange_dl, FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5 },
-    { ANIME_MODEL(g_stage_douchu_29_dl), g_gfx_data_stage_fog_sky_dl, FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8 },
-    { ANIME_MODEL(g_stage_douchu_34_dl), g_gfx_data_stage_fog_blue_dl, FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_40_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11 },
+    { ANIME_MODEL(g_stage_douchu_32_dl), g_gfx_data_stage_fog_night_dl, WAVE_STAGE_DOUCHU_32, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
+    { ANIME_MODEL(g_stage_douchu_2_dl), g_gfx_data_stage_dl, WAVE_STAGE_DOUCHU_2, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_douchu_20_dl), g_gfx_data_stage_fog_orange_dl, WAVE_STAGE_DOUCHU_20, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5 },
+    { ANIME_MODEL(g_stage_douchu_29_dl), g_gfx_data_stage_fog_sky_dl, WAVE_STAGE_DOUCHU_29, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8 },
+    { ANIME_MODEL(g_stage_douchu_34_dl), g_gfx_data_stage_fog_blue_dl, WAVE_STAGE_DOUCHU_34, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10 },
 };
 
-unsigned short g_stage_main_douchu_files[49][4] = {
-    { FILE_STAGE_DOUCHU_0, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_0, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_1, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_3, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_4, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_5, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2, 0 },
-    { FILE_STAGE_DOUCHU_6, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_2, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_7, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_8, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_4, 0 },
-    { FILE_STAGE_DOUCHU_9, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_10, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_11, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_12, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_13, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_3, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_14, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_15, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_16, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_17, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_18, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_19, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_21, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_22, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_6, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_23, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_24, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_25, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_26, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_27, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_9, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_28, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_30, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_7, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_31, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_33, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_35, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, 0 },
-    { FILE_STAGE_DOUCHU_36, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, 0 },
-    { FILE_STAGE_DOUCHU_37, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_38, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, 0 },
-    { FILE_STAGE_DOUCHU_39, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_40, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_11, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_32, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
-    { FILE_STAGE_DOUCHU_2, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_1, FILE_BACKDROP_2 },
-    { FILE_STAGE_DOUCHU_20, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_5, FILE_BACKDROP_3 },
-    { FILE_STAGE_DOUCHU_29, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_8, FILE_BACKDROP_1 },
-    { FILE_STAGE_DOUCHU_34, FILE_DOUCHU_TEX, FILE_DOUCHU_AREA_TEX_10, FILE_BACKDROP_4 },
+unsigned short g_stage_main_douchu_waves[49][4] = {
+    { WAVE_STAGE_DOUCHU_0, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_0, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_1, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_2, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_3, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_4, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_5, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2, 0 },
+    { WAVE_STAGE_DOUCHU_6, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_2, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_7, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_8, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_4, 0 },
+    { WAVE_STAGE_DOUCHU_9, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_10, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_11, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_12, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_13, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_3, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_14, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_15, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_16, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_17, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_18, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_19, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_20, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_21, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_22, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_6, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_23, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_24, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_25, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_26, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_27, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_9, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_28, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_29, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_30, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_7, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_31, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_32, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_33, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_34, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_35, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, 0 },
+    { WAVE_STAGE_DOUCHU_36, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, 0 },
+    { WAVE_STAGE_DOUCHU_37, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_38, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, 0 },
+    { WAVE_STAGE_DOUCHU_39, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_40, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_11, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_32, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_DOUCHU_2, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_1, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_DOUCHU_20, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_5, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_DOUCHU_29, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_8, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_DOUCHU_34, WAVE_DOUCHU_TEX, WAVE_DOUCHU_AREA_TEX_10, WAVE_BACKDROP_4 },
 };
 
 unsigned short g_stage_main_douchu_backdrops[49] = {
@@ -503,89 +503,89 @@ StageExtraModel g_stage_main_douchu_extra_models[49] = {
 };
 
 StageModel g_stage_main_machi_models[40] = {
-    { ANIME_MODEL(g_stage_machi_0_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_0, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_1_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_2_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_2, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_3_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_3, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_4_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_4, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_5_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_5, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_6_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_6, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_7_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_7, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_8_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_8, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_machi_9_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_9, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_10_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_11_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_11, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_12_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_13_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_14_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_15_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_15, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_16_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_16, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_17_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_17, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_18_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_18, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_19_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_19, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_20_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_20, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_21_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_21_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_23_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_23, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_24_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_24, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_25_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_25, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_26_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_27_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_27, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_28_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_29_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_30_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_30, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_31_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_31, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_10_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_26_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_machi_13_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_29_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_12_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_14_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_machi_28_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_machi_1_dl), g_gfx_data_stage_dl, FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_0, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_1_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_1, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_2_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_2, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_3_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_3, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_4_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_4, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_5_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_5, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_6, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_7_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_7, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_8_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_8, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_machi_9_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_9, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_10_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_10, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_11_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_11, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_12_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_12, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_13_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_13, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_14_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_14, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_15_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_15, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_16_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_16, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_17, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_18_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_18, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_19_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_19, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_20_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_20, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_21_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_21, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_21_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_21, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_23, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_24_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_24, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_25_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_25, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_26_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_26, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_27_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_27, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_28_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_28, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_29, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_30_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_30, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_31_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_31, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_10_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_10, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_26_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_26, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_machi_13_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_13, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_29, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_12_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_12, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_14_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_14, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_machi_28_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_28, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_machi_1_dl), g_gfx_data_stage_dl, WAVE_STAGE_MACHI_1, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0 },
 };
 
-unsigned short g_stage_main_machi_files[40][4] = {
-    { FILE_STAGE_MACHI_0, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_2 },
-    { FILE_STAGE_MACHI_2, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_3, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_4, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_5, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_6, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_7, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_8, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_9, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_11, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_15, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_16, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_17, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_18, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_19, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_20, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_21, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_23, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_24, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_25, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_27, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_30, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_31, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_10, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_26, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_2, FILE_BACKDROP_1 },
-    { FILE_STAGE_MACHI_13, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_29, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_12, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_14, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_1, FILE_BACKDROP_3 },
-    { FILE_STAGE_MACHI_28, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_3, FILE_BACKDROP_4 },
-    { FILE_STAGE_MACHI_1, FILE_MACHI_TEX, FILE_MACHI_AREA_TEX_0, FILE_BACKDROP_2 },
+unsigned short g_stage_main_machi_waves[40][4] = {
+    { WAVE_STAGE_MACHI_0, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_1, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_2 },
+    { WAVE_STAGE_MACHI_2, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_3, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_4, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_5, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_6, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_7, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_8, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_9, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_10, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_11, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_12, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_13, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_14, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_15, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_16, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_17, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_18, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_19, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_20, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_21, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_21, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_23, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_24, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_25, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_26, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_27, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_28, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_29, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_30, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_31, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_10, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_26, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_2, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_MACHI_13, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_29, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_12, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_14, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_1, WAVE_BACKDROP_3 },
+    { WAVE_STAGE_MACHI_28, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_3, WAVE_BACKDROP_4 },
+    { WAVE_STAGE_MACHI_1, WAVE_MACHI_TEX, WAVE_MACHI_AREA_TEX_0, WAVE_BACKDROP_2 },
 };
 
 unsigned short g_stage_main_machi_backdrops[40] = {
@@ -638,177 +638,177 @@ StageExtraModel g_stage_main_machi_extra_models[40] = {
 };
 
 StageModel g_stage_main_shop_models[84] = {
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_40_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_40_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_65_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_66_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_67_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_68_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_66_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_74_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_75_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_80_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_81_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_82_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
-    { ANIME_MODEL(g_stage_shop_65_dl), g_gfx_data_stage_dl, FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_0_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_6_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_17_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_23_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_32_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_40_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_40, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_40_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_40, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_29_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_43_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_49_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_65_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_66_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_67_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_68_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_66_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_63_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_74_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_75_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_76_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_80_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_81_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_82_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
+    { ANIME_MODEL(g_stage_shop_65_dl), g_gfx_data_stage_dl, WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX },
 };
 
-unsigned short g_stage_main_shop_files[84][4] = {
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_0, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_6, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_17, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_23, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_32, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_40, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_29, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_43, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_49, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_63, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_74, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_80, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
-    { FILE_STAGE_SHOP_65, FILE_SHOP_TEX, FILE_SHOP_AREA_TEX, 0 },
+unsigned short g_stage_main_shop_waves[84][4] = {
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_0, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_6, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_17, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_23, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_32, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_40, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_40, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_29, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_43, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_49, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_63, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_74, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_80, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
+    { WAVE_STAGE_SHOP_65, WAVE_SHOP_TEX, WAVE_SHOP_AREA_TEX, 0 },
 };
 
 StageExtraModel g_stage_main_shop_extra_models[84] = {
@@ -899,85 +899,85 @@ StageExtraModel g_stage_main_shop_extra_models[84] = {
 };
 
 StageModel g_stage_main_siro_2_models[38] = {
-    { ANIME_MODEL(g_stage_siro_90_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_91_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_92_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_93_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_94_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_95_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_96_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_97_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_98_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_99_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_100_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_101_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_102_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_103_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_104_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_105_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_106_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_107_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_108_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_109_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_110_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_111_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_112_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_92_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_98_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_90_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_91_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_92_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_93_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_94_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_95_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_96_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_97_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_98_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_99_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_100_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_101_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_102_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_103_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_104_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_105_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_106_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_107_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_108_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_109_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_110_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_111_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_111, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_112_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_111, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_113_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_92_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_98_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1 },
 };
 
-unsigned short g_stage_main_siro_2_files[38][4] = {
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_104, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_111, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_113, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_90, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_96, FILE_SIRO_2_TEX, FILE_SIRO_2_AREA_TEX_1, 0 },
+unsigned short g_stage_main_siro_2_waves[38][4] = {
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_104, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_111, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_111, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_113, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_90, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_96, WAVE_SIRO_2_TEX, WAVE_SIRO_2_AREA_TEX_1, 0 },
 };
 
 unsigned short g_stage_main_siro_2_backdrops[38] = {
@@ -1028,149 +1028,149 @@ StageExtraModel g_stage_main_siro_2_extra_models[38] = {
 };
 
 StageModel g_stage_main_siro_3_4_models[70] = {
-    { ANIME_MODEL(g_stage_siro_128_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_128_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_130_dl), g_gfx_data_stage_fog_siro_yellow_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_131_dl), g_gfx_data_stage_fog_siro_blue_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_131_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_133_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_134_dl), g_gfx_data_stage_fog_siro_blue_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_135_dl), g_gfx_data_stage_fog_siro_red_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_135_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_137_dl), g_gfx_data_stage_fog_siro_teal_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_138_dl), g_gfx_data_stage_fog_siro_white_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_139_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_140_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_141_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_144_dl), g_gfx_data_stage_fog_siro_teal_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_fog_siro_white_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3 },
-    { ANIME_MODEL(g_stage_siro_148_dl), g_gfx_data_stage_fog_siro_blue_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_149_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_150_dl), g_gfx_data_stage_fog_siro_teal_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_151_dl), g_gfx_data_stage_fog_siro_white_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_152_dl), g_gfx_data_stage_fog_siro_red_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_153_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_153_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_151_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2 },
-    { ANIME_MODEL(g_stage_siro_168_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_169_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_170_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_171_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_172_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_173_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_174_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_175_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_176_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_177_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_178_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_179_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_180_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_181_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_182_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_183_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_183, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_184_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_185_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_186_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_187_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_188_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_189_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_190_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_191_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_192_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_193_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_193, FILE_SIRO_193_TEX, FILE_SIRO_4_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_130_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0 },
-    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_184_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
-    { ANIME_MODEL(g_stage_siro_192_dl), g_gfx_data_stage_dl, FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_128_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_128_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_130_dl), g_gfx_data_stage_fog_siro_yellow_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_131_dl), g_gfx_data_stage_fog_siro_blue_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_131_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_133_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_134_dl), g_gfx_data_stage_fog_siro_blue_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_135_dl), g_gfx_data_stage_fog_siro_red_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_135_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_137_dl), g_gfx_data_stage_fog_siro_teal_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_138_dl), g_gfx_data_stage_fog_siro_white_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_139_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_140_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_141_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_144_dl), g_gfx_data_stage_fog_siro_teal_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_fog_siro_white_dl, WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_145_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3 },
+    { ANIME_MODEL(g_stage_siro_148_dl), g_gfx_data_stage_fog_siro_blue_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_149_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_150_dl), g_gfx_data_stage_fog_siro_teal_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_151_dl), g_gfx_data_stage_fog_siro_white_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_152_dl), g_gfx_data_stage_fog_siro_red_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_153_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_153_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_151_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_156_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2 },
+    { ANIME_MODEL(g_stage_siro_168_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_169_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_170_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_171_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_172_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_173_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_174_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_175_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_176_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_177_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_178_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_179_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_180_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_181_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_182_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_183_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_183, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_184_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_185_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_186_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_187_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_188_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_189_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_190_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_191_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_192_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_193_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_193, WAVE_SIRO_193_TEX, WAVE_SIRO_4_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_130_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0 },
+    { ANIME_MODEL(g_stage_siro_142_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_184_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
+    { ANIME_MODEL(g_stage_siro_192_dl), g_gfx_data_stage_dl, WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1 },
 };
 
-unsigned short g_stage_main_siro_3_4_files[70][4] = {
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3, 0 },
-    { FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3, 0 },
-    { FILE_STAGE_SIRO_145, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_3, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_148, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_156, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_2, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_168, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_176, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_183, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, FILE_BACKDROP_1 },
-    { FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_187, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_193, FILE_SIRO_193_TEX, FILE_SIRO_4_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_128, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_0, 0 },
-    { FILE_STAGE_SIRO_138, FILE_SIRO_3_TEX, FILE_SIRO_3_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_184, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
-    { FILE_STAGE_SIRO_190, FILE_SIRO_4_TEX, FILE_SIRO_4_AREA_TEX_1, 0 },
+unsigned short g_stage_main_siro_3_4_waves[70][4] = {
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3, 0 },
+    { WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3, 0 },
+    { WAVE_STAGE_SIRO_145, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_3, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_148, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_156, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_2, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_168, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_176, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_183, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, WAVE_BACKDROP_1 },
+    { WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_187, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_193, WAVE_SIRO_193_TEX, WAVE_SIRO_4_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_128, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_0, 0 },
+    { WAVE_STAGE_SIRO_138, WAVE_SIRO_3_TEX, WAVE_SIRO_3_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_184, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
+    { WAVE_STAGE_SIRO_190, WAVE_SIRO_4_TEX, WAVE_SIRO_4_AREA_TEX_1, 0 },
 };
 
 unsigned short g_stage_main_siro_3_4_backdrops[70] = {
@@ -2107,13 +2107,13 @@ StageExtraModel *g_stage_main_extra_models[6] = {
     g_stage_main_siro_3_4_extra_models,
 };
 
-unsigned short (*g_stage_main_files[6])[4] = {
-    g_stage_main_siro_0_1_files,
-    g_stage_main_douchu_files,
-    g_stage_main_machi_files,
-    g_stage_main_shop_files,
-    g_stage_main_siro_2_files,
-    g_stage_main_siro_3_4_files,
+unsigned short (*g_stage_main_waves[6])[4] = {
+    g_stage_main_siro_0_1_waves,
+    g_stage_main_douchu_waves,
+    g_stage_main_machi_waves,
+    g_stage_main_shop_waves,
+    g_stage_main_siro_2_waves,
+    g_stage_main_siro_3_4_waves,
 };
 
 ColPlane **g_stage_main_planes[6] = {
@@ -2152,7 +2152,7 @@ unsigned short *g_stage_main_backdrops[6] = {
     g_stage_main_siro_3_4_backdrops,
 };
 
-AnimeCam g_stage_main_cam = {
+AnimeCamera g_stage_main_cam = {
     { 650.0f, 15.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -2187,7 +2187,7 @@ void stage_main_init_step_1(Task *task, Obj *obj)
     g_sys_real.task_disabled_status = TASK_STATUS_SUSPEND_UPDATE | TASK_STATUS_SUSPEND_DRAW;
     g_sys_real.paused = 0;
     g_sys_real.pl_input_locked = 0;
-    g_sys_real.load_files_function = NULL;
+    g_sys_real.load_waves_function = NULL;
     g_sys_real.prev_bgm = 0;
 
     stage_main_set_stage();
@@ -2222,16 +2222,16 @@ void stage_main_init_step_2(Task *task, Obj *obj)
     g_sys_real.exit_trigger = 0;
 
     pl_init_clear_globals();
-    pl_init_load_file_list();
-    stage_main_find_file_base();
-    stage_main_load_files(0);
-    ene_main_load_files();
+    pl_init_load_wave_list();
+    stage_main_find_wave_base();
+    stage_main_load_waves(0);
+    ene_main_load_waves();
     g_sys_real.unk_3b054 = 0x80;
     g_sys_real.stage_lighting_task = tsk_create_model_last(
         stage_setup_light_init, (unsigned int)&g_stage_main_light + ANIME_KIND_LIGHT,
         g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
 
-    if (g_stage_main_files[g_sys_real.table_stage_group][g_sys_real.table_stage_nai_no][3]) {
+    if (g_stage_main_waves[g_sys_real.table_stage_group][g_sys_real.table_stage_nai_no][3]) {
         g_sys_real.skybox_mgr_task = tsk_create_last(stage_main_backdrop_init, 0);
     }
 
@@ -2257,12 +2257,12 @@ void stage_main_init_step_3(Task *task, Obj *obj)
     stage_setup_clear_pad();
     PRINTF(("DOUCHU INIT 3 \n"));
 
-    if (g_sys_real.demo_file != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
+    if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
         stage_main_clear_frames();
         demo_load_keys();
     }
 
-    if ((g_sys_real.controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_file == 0xFFFF) {
+    if ((g_sys_real.controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_wave == 0xFFFF) {
         joypad_clear_demo_keys();
         g_joypad_demo_rec = 1;
         stage_main_clear_frames();
@@ -2331,7 +2331,7 @@ void stage_main_run(Task *task, Obj *obj)
 {
     Task *camera;
     ObjSolid *cam_obj;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     stage_main_update_cam_area();
     g_sys->trigger_id = 0;
@@ -2359,7 +2359,7 @@ void stage_main_run(Task *task, Obj *obj)
     if (g_sys_real.cam_type != CAM_MODE_KOTEI && g_pl_1_sld->ty < g_sys_real.kill_plane_y + 200) {
         camera = cam_main_get_cam(g_pl_1);
         cam_obj = (ObjSolid *)camera->obj_head;
-        key = (AnimeCam *)(cam_obj->AModel & ANIME_REF_MASK);
+        key = (AnimeCamera *)(cam_obj->AModel & ANIME_REF_MASK);
 
         g_sys_real.cam_type = CAM_MODE_KOTEI;
         g_sys_real.cam_rail_x = key->eye.x;
@@ -2491,9 +2491,9 @@ void stage_main_change_stage(Task *task, Obj *obj)
     stage_main_set_stage();
 
     if (g_sys->stage_exit_sd_count && !g_sys_real.demo_mode) {
-        stage_main_load_files(0);
+        stage_main_load_waves(0);
         tsk_chg(stage_main_change_load);
-    } else if (stage_main_load_files(1)) {
+    } else if (stage_main_load_waves(1)) {
         tsk_chg(stage_main_change_load);
     } else {
         tsk_chg(KIRIKAE4);
@@ -2502,7 +2502,7 @@ void stage_main_change_stage(Task *task, Obj *obj)
 
 void KIRIKAE4(Task *task, Obj *obj)
 {
-    if (wave_uty_load_step(g_sys->stage_file_list)) {
+    if (wave_uty_load_step(g_sys->stage_wave_list)) {
         PRINTF(("KIRIKAE4_end\n"));
         tsk_chg(stage_main_change_load);
         PRINTF(("KIRIKAE5\n"));
@@ -2511,16 +2511,16 @@ void KIRIKAE4(Task *task, Obj *obj)
 
 void stage_main_change_load(Task *task, Obj *obj)
 {
-    if (g_sys->pl_dead || ene_main_files_changed()) {
+    if (g_sys->pl_dead || ene_main_waves_changed()) {
         PRINTF(("ENEMY_WAVE_TRANS_CHK \n"));
-        wave_uty_clear_from(g_sys->stage_file_end);
+        wave_uty_clear_from(g_sys->stage_wave_end);
         PRINTF(("ENEMY_WAVE_TRANS \n"));
-        ene_main_load_files();
+        ene_main_load_waves();
     }
 
     g_sys->skybox_mgr_task = NULL;
 
-    if (g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3]) {
+    if (g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3]) {
         g_sys->skybox_mgr_task = tsk_create_last(stage_main_backdrop_init, 0);
     }
 
@@ -2548,12 +2548,12 @@ void stage_main_change_load(Task *task, Obj *obj)
         g_cam_obj->hidden |= 1;
     }
 
-    if (g_sys_real.demo_file != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
+    if (g_sys_real.demo_wave != 0xFFFF && g_sys_real.demo_mode != DEMO_MODE_OFF) {
         stage_main_clear_frames();
         demo_load_keys();
     }
 
-    if ((g_sys->controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_file == 0xFFFF) {
+    if ((g_sys->controller[1].btn_held_down & A_BUTTON) || g_sys_real.demo_wave == 0xFFFF) {
         stage_main_clear_frames();
         joypad_clear_demo_keys();
         g_joypad_demo_rec = 1;
@@ -2641,11 +2641,11 @@ void stage_main_backdrop_init(Task *task, Obj *obj)
     pal_offset = g_stage_main_backdrop_pals[backdrop];
 
     texels = wave_uty_get_addr(
-                 g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
-           + texels_offset - FILE_SEGMENT_INDEX_ADDR(2);
+                 g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
+           + texels_offset - WAVE_SEGMENT_INDEX_ADDR(2);
     palette = wave_uty_get_addr(
-                  g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
-            + pal_offset - FILE_SEGMENT_INDEX_ADDR(2);
+                  g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3])
+            + pal_offset - WAVE_SEGMENT_INDEX_ADDR(2);
 
     if (obj_alloc_front(task, 5, 1) == NULL) {
         tsk_kill(task);
@@ -2682,12 +2682,12 @@ void stage_main_backdrop_scroll(ObjGbg *image, unsigned short width, unsigned sh
     float src[2];
     Vec3f dir;
     ObjSolid *obj;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (g_sys->pl_exists == 1 && g_pl_1 != NULL) {
         camera = cam_main_get_cam(g_pl_1);
         obj = (ObjSolid *)camera->obj_head;
-        key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+        key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     } else {
         key = g_sys_real.skybox_fallback_view;
     }
@@ -2702,21 +2702,21 @@ void stage_main_backdrop_scroll(ObjGbg *image, unsigned short width, unsigned sh
     }
 }
 
-void stage_main_find_file_base(void)
+void stage_main_find_wave_base(void)
 {
     unsigned short i;
 
-    g_sys->stage_file_base = 0;
+    g_sys->stage_wave_base = 0;
 
     for (i = WAVE_DECODE_MAX - 1; i >= 0; i--) {
-        if (WaveMem[i].file_id != 0) {
-            g_sys->stage_file_base = i + 1;
+        if (WaveMem[i].wave_no != 0) {
+            g_sys->stage_wave_base = i + 1;
             return;
         }
     }
 }
 
-int stage_main_load_files(unsigned char poll)
+int stage_main_load_waves(unsigned char poll)
 {
     unsigned short n;
     unsigned short count;
@@ -2727,91 +2727,91 @@ int stage_main_load_files(unsigned char poll)
     ids[2] = 0;
     ids[3] = 0;
     ids[4] = 0;
-    ids[0] = FILE_STATUS_UNI_TEX;
+    ids[0] = WAVE_STATUS_UNI_TEX;
 
     n = 0;
     first = 10;
     count = 1;
 
-    if (g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1] != 0) {
-        ids[count++] = g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
+    if (g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][1] != 0) {
+        ids[count++] = g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
     }
-    if (g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2] != 0) {
-        ids[count++] = g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
+    if (g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][2] != 0) {
+        ids[count++] = g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
     }
-    if (g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0] != 0) {
-        ids[count++] = g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
+    if (g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][0] != 0) {
+        ids[count++] = g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
     }
-    if (g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3] != 0) {
-        ids[count++] = g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
+    if (g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3] != 0) {
+        ids[count++] = g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
     }
-    if (ids[4] && WaveMem[g_sys->stage_file_base + 4].file_id != ids[4]) {
+    if (ids[4] && WaveMem[g_sys->stage_wave_base + 4].wave_no != ids[4]) {
         first = 4;
     }
-    if (ids[3] && WaveMem[g_sys->stage_file_base + 3].file_id != ids[3]) {
+    if (ids[3] && WaveMem[g_sys->stage_wave_base + 3].wave_no != ids[3]) {
         first = 3;
     }
-    if (WaveMem[g_sys->stage_file_base + 2].file_id != ids[2]) {
+    if (WaveMem[g_sys->stage_wave_base + 2].wave_no != ids[2]) {
         first = 2;
     }
-    if (WaveMem[g_sys->stage_file_base + 1].file_id != ids[1]) {
+    if (WaveMem[g_sys->stage_wave_base + 1].wave_no != ids[1]) {
         first = 1;
     }
-    if (WaveMem[g_sys->stage_file_base + 0].file_id != ids[0]) {
+    if (WaveMem[g_sys->stage_wave_base + 0].wave_no != ids[0]) {
         first = 0;
     }
     if (first != 10) {
-        wave_uty_clear_from(g_sys->stage_file_base + first);
+        wave_uty_clear_from(g_sys->stage_wave_base + first);
     }
 
     PRINTF(("TENNKAI %d %d\n", first, count));
 
     switch (first) {
         case 0:
-            g_sys->stage_file_list[0] = FILE_STATUS_UNI_TEX;
+            g_sys->stage_wave_list[0] = WAVE_STATUS_UNI_TEX;
             n = 1;
 
         case 1:
-            g_sys->stage_file_list[n] =
-                g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
-            if (g_sys->stage_file_list[n] != 0) {
+            g_sys->stage_wave_list[n] =
+                g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][1];
+            if (g_sys->stage_wave_list[n] != 0) {
                 n++;
             }
 
         case 2:
-            g_sys->stage_file_list[n] =
-                g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
-            if (g_sys->stage_file_list[n] != 0) {
+            g_sys->stage_wave_list[n] =
+                g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][2];
+            if (g_sys->stage_wave_list[n] != 0) {
                 n++;
             }
 
         case 3:
-            g_sys->stage_file_list[n] =
-                g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
-            if (g_sys->stage_file_list[n] != 0) {
+            g_sys->stage_wave_list[n] =
+                g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][0];
+            if (g_sys->stage_wave_list[n] != 0) {
                 n++;
             }
 
         case 4:
-            g_sys->stage_file_list[n] =
-                g_stage_main_files[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
-            if (g_sys->stage_file_list[n] != 0) {
+            g_sys->stage_wave_list[n] =
+                g_stage_main_waves[g_sys->table_stage_group][g_sys->table_stage_nai_no][3];
+            if (g_sys->stage_wave_list[n] != 0) {
                 n++;
             }
 
-            g_sys->stage_file_list[n] = 0;
-            g_sys->stage_file_end = g_sys->stage_file_base + count;
+            g_sys->stage_wave_list[n] = 0;
+            g_sys->stage_wave_end = g_sys->stage_wave_base + count;
 
-            if (g_sys->stage_file_list[0] == 0) {
+            if (g_sys->stage_wave_list[0] == 0) {
                 return 1;
             }
 
             if (!poll) {
-                wave_uty_load_list(g_sys->stage_file_list);
+                wave_uty_load_list(g_sys->stage_wave_list);
                 return 1;
             }
 
-            return wave_uty_load_step(g_sys->stage_file_list);
+            return wave_uty_load_step(g_sys->stage_wave_list);
     }
 
     return 1;
@@ -2829,16 +2829,16 @@ void stage_main_set_vram(void)
         g_vram_planes =
             (ColPlane *)(wave_uty_get_addr(g_stage_main_models[g_sys->table_stage_group]
                                                               [g_sys->table_stage_nai_no]
-                                                                  .stage_file)
-                         + (unsigned int)g_vram_planes - FILE_SEGMENT_ADDR);
+                                                                  .stage_wave)
+                         + (unsigned int)g_vram_planes - WAVE_SEGMENT_ADDR);
 
         PRINTF(("vram tenkai bunkatu !! \n"));
         g_vram_nodes = g_stage_main_trees[g_sys->table_stage_group][g_sys->table_stage_nai_no];
         g_vram_nodes =
             (ColNode *)(wave_uty_get_addr(
                             g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no]
-                                .stage_file)
-                        + (unsigned int)g_vram_nodes - FILE_SEGMENT_ADDR);
+                                .stage_wave)
+                        + (unsigned int)g_vram_nodes - WAVE_SEGMENT_ADDR);
     }
 }
 
@@ -2902,7 +2902,7 @@ void stage_main_set_table(void)
 
 void stage_main_place_cam(void)
 {
-    AnimeCam *key;
+    AnimeCamera *key;
     Task *camera;
     ObjSolid *obj;
     float x;
@@ -2914,7 +2914,7 @@ void stage_main_place_cam(void)
     z = 0.0f;
     camera = cam_main_get_cam(g_pl_1);
     obj = (ObjSolid *)camera->obj_head;
-    key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     if (g_sys_real.stage_change_cam_dist != 0) {
         z = g_sys_real.stage_change_cam_dist;
@@ -3044,16 +3044,16 @@ void DOUCHU_CAMERA_INIT(unsigned char mode)
 
 void stage_main_set_model(Task *task, ObjSolid *obj)
 {
-    tsk_set_model_files(
+    tsk_set_model_waves(
         task, g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].id,
         (Gfx *)((unsigned int)
                     g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no]
                         .list
                 | ANIME_GLIST_RELOAD),
         0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file,
-        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_file,
-        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_file);
+        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_wave,
+        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_wave,
+        g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_wave);
     obj->header.pri = 1;
     obj->cull = 0;
 
@@ -3064,13 +3064,13 @@ void stage_main_set_model(Task *task, ObjSolid *obj)
         }
 
         obj = (ObjSolid *)task->obj_tail;
-        tsk_set_model_files(
+        tsk_set_model_waves(
             task, g_stage_main_extra_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].id,
             g_stage_main_extra_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].list,
             0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
-            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_file,
-            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_file,
-            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_file);
+            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].stage_wave,
+            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].tex_wave,
+            g_stage_main_models[g_sys->table_stage_group][g_sys->table_stage_nai_no].area_tex_wave);
         obj->header.pri = 1;
         obj->cull = 0;
     }

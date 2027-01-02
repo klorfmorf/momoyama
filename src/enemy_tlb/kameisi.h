@@ -32,7 +32,7 @@ typedef struct KameisiGinnekoWork {
 #define KAMEISI_GINNEKO_WORK(task) ((KameisiGinnekoWork *)&(task)->work.E.buf[0])
 
 Task *kameisi_create_child(Task *parent, TaskFunc func, unsigned char category,
-                           unsigned short file_id);
+                           unsigned short wave_no);
 void kameisi_ginneko(Task *task, ObjSolid *obj);
 void kameisi_stone_main(Task *task, ObjSolid *obj);
 void kameisi_get_pos(Task *task, float *x, float *y, float *z);

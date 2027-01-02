@@ -54,7 +54,7 @@ typedef struct Shugyo3Shugyo3Work {
 #define SHUGYO3_SHUGYO3_WORK(task) ((Shugyo3Shugyo3Work *)&(task)->work.E.buf[0])
 
 Task *shugyo3_start_task(Task *parent, TaskFunc func, unsigned char category);
-void shugyo3_load_files(void);
+void shugyo3_load_waves(void);
 void shugyo3_tinfo_load_sprites(void);
 void shugyo3_tinfo_free_sprites(void);
 void shugyo3_nop(void);

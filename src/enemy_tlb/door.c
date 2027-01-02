@@ -24,7 +24,7 @@
 #include "sys/vram.h"
 #include "sys/water.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void door_nop(Task *task, ObjSolid *obj) {}
 
@@ -94,8 +94,8 @@ void door_key_set(Task *task, ObjSolid *obj)
         camera = (*ene_util_create_child)(task, door_key_cam_init, ENE_CATEGORY_ITEM);
         if (camera != NULL) {
             camera->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
-            camera->file.file_id = FILE_DOOR_TLB;
-            camera->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            camera->wave.wave_no = WAVE_DOOR_TLB;
+            camera->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             camera->Etarget_x = obj->tx;
             camera->Etarget_y = obj->ty;
             camera->Etarget_z = obj->tz;
@@ -104,8 +104,8 @@ void door_key_set(Task *task, ObjSolid *obj)
 
         glow = (*ene_util_create_child)(task, kouka_kagi, ENE_CATEGORY_ITEM);
         if (glow != NULL) {
-            glow->file.file_id = FILE_DOOR_TLB;
-            glow->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            glow->wave.wave_no = WAVE_DOOR_TLB;
+            glow->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             glow->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
             glow_model = (ObjSolid *)glow->obj_head;
             glow_model->ty += 10.0f;
@@ -114,8 +114,8 @@ void door_key_set(Task *task, ObjSolid *obj)
 
             flipped = (*ene_util_create_child)(task, kouka_kagi, ENE_CATEGORY_MAIN);
             if (flipped != NULL) {
-                flipped->file.file_id = FILE_DOOR_TLB;
-                flipped->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                flipped->wave.wave_no = WAVE_DOOR_TLB;
+                flipped->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 flipped->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
                 flipped->Ekey_glow_flipped = 1;
                 flipped_model = (ObjSolid *)flipped->obj_head;
@@ -365,8 +365,8 @@ void door_locked_init(Task *task, ObjSolid *obj)
         lock = (*ene_move_bullet_create)(base, door_diamond_padlock_init, ENE_CATEGORY_COL, 0.0f,
                                          8.0f, 5.0f, 0);
         if (lock != NULL) {
-            lock->file.file_id = FILE_DOOR_TLB;
-            lock->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            lock->wave.wave_no = WAVE_DOOR_TLB;
+            lock->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             lock->Epadlock_door = task;
         }
     } else if (task->Edoor_lock_kind == 1) {
@@ -380,8 +380,8 @@ void door_locked_init(Task *task, ObjSolid *obj)
         lock = (*ene_move_bullet_create)(base, door_gold_padlock_init, ENE_CATEGORY_COL, 0.0f, 8.0f,
                                          5.0f, 0);
         if (lock != NULL) {
-            lock->file.file_id = FILE_DOOR_TLB;
-            lock->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            lock->wave.wave_no = WAVE_DOOR_TLB;
+            lock->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             lock->Epadlock_door = task;
         }
     } else if (task->Edoor_lock_kind == 2) {
@@ -395,8 +395,8 @@ void door_locked_init(Task *task, ObjSolid *obj)
         lock = (*ene_move_bullet_create)(base, door_silver_padlock_init, ENE_CATEGORY_COL, 0.0f,
                                          8.0f, 5.0f, 0);
         if (lock != NULL) {
-            lock->file.file_id = FILE_DOOR_TLB;
-            lock->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            lock->wave.wave_no = WAVE_DOOR_TLB;
+            lock->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             lock->Epadlock_door = task;
         }
     } else if (task->Edoor_lock_kind == 3) {
@@ -410,8 +410,8 @@ void door_locked_init(Task *task, ObjSolid *obj)
         lock = (*ene_move_bullet_create)(base, door_gold_padlock_init, ENE_CATEGORY_COL, 0.0f,
                                          15.0f, 5.0f, 0);
         if (lock != NULL) {
-            lock->file.file_id = FILE_DOOR_TLB;
-            lock->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            lock->wave.wave_no = WAVE_DOOR_TLB;
+            lock->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             lock->Epadlock_door = task;
         }
     }
@@ -532,8 +532,8 @@ void door_diamond_padlock_init(Task *task, ObjSolid *obj)
     part = (*ene_move_bullet_create)(task, door_diamond_inner_init, ENE_CATEGORY_COL, 0.0f, 0.0f,
                                      0.0f, 0);
     if (part != NULL) {
-        part->file.file_id = FILE_DOOR_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+        part->wave.wave_no = WAVE_DOOR_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
         part->Einner_padlock = task;
         part->Einner_door = gate;
     }
@@ -923,8 +923,8 @@ void door_blast_break(Task *task, ObjSolid *obj)
     burst = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                       0.0f, 0);
     if (burst != NULL) {
-        burst->file.file_id = FILE_DOOR_TLB;
-        burst->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+        burst->wave.wave_no = WAVE_DOOR_TLB;
+        burst->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
         burst->Eexplosion_kind |= DOOR_EXPLOSION_DOOR;
     }
 
@@ -970,24 +970,24 @@ void door_bomb_wait(Task *task, ObjSolid *obj)
         spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                           0.0f, 0);
         if (spark != NULL) {
-            spark->file.file_id = FILE_DOOR_TLB;
-            spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            spark->wave.wave_no = WAVE_DOOR_TLB;
+            spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             spark->Eexplosion_kind |= DOOR_EXPLOSION_LARGE;
         }
 
         spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                           0.0f, 0);
         if (spark != NULL) {
-            spark->file.file_id = FILE_DOOR_TLB;
-            spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            spark->wave.wave_no = WAVE_DOOR_TLB;
+            spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             spark->Eexplosion_kind |= DOOR_EXPLOSION_SMALL;
         }
 
         spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_TOUCH, 0.0f, 0.0f,
                                           0.0f, 0);
         if (spark != NULL) {
-            spark->file.file_id = FILE_DOOR_TLB;
-            spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            spark->wave.wave_no = WAVE_DOOR_TLB;
+            spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
             spark->Eexplosion_kind |= DOOR_EXPLOSION_DMG;
         }
 
@@ -1345,24 +1345,24 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_LARGE;
             }
 
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_SMALL;
             }
 
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_DMG;
             }
 
@@ -1391,22 +1391,22 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_LARGE;
             }
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_SMALL;
             }
             spark = (*ene_move_bullet_create)(task, door_explosion_init, ENE_CATEGORY_MAIN, 0.0f,
                                               0.0f, 0.0f, 0);
             if (spark != NULL) {
-                spark->file.file_id = FILE_DOOR_TLB;
-                spark->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+                spark->wave.wave_no = WAVE_DOOR_TLB;
+                spark->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
                 spark->Eexplosion_kind |= DOOR_EXPLOSION_DMG;
             }
             task->Eflags_0c |= ENE_STATE_DEAD;
@@ -1633,8 +1633,8 @@ void door_st2_init(Task *task, ObjSolid *obj)
             part_model = (ObjSolid *)part->obj_head;
             part->Ecol_entry = 5;
             part_model->sx = part_model->sy = part_model->sz = 1.0f;
-            part->file.file_id = FILE_DOOR_TLB;
-            part->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+            part->wave.wave_no = WAVE_DOOR_TLB;
+            part->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
         }
 
         (*tsk_chg)(door_face_touch);
@@ -1939,8 +1939,8 @@ void door_appearing_torii_init(Task *task, ObjSolid *obj)
         child->Ecol_entry = 0;
         child_model->sx = child_model->sy = child_model->sz = 1.0f;
         child_model->ty = 783.0f;
-        child->file.file_id = FILE_DOOR_TLB;
-        child->file.data = (*wave_uty_get_addr)(FILE_DOOR_TLB);
+        child->wave.wave_no = WAVE_DOOR_TLB;
+        child->wave.data = (*wave_uty_get_addr)(WAVE_DOOR_TLB);
     }
 
     PRINTF(("出現鳥居をセットします。[vram_telepo]\n"));
@@ -2123,7 +2123,7 @@ void door_key_cam_main(Task *task, ObjSolid *obj)
 {
     Task *base = task;
     EneDoorKeyCam *L = DOOR_KEY_CAM(task);
-    AnimeCam *key = g_cam_main_cam;
+    AnimeCamera *key = g_cam_main_cam;
 
     (*dracam_move_ipos)(L->camera, task->Etarget_x, task->Etarget_y, task->Etarget_z);
     (*dracam_copy_cam)(L->camera, key);

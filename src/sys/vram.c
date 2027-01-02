@@ -20,7 +20,7 @@ ColNode  *g_vram_nodes;
 
 float vram_cast_task(ColHit *hit, Task *task, unsigned char nearest, float length)
 {
-    int file_base;
+    int wave_base;
     ColEntry *entry;
     float x;
     float y;
@@ -40,12 +40,12 @@ float vram_cast_task(ColHit *hit, Task *task, unsigned char nearest, float lengt
         length = 0.0f;
     }
 
-    file_base = wave_uty_get_addr(*g_ene_common_kinds[task->Etype2 - 1]->file_id);
+    wave_base = wave_uty_get_addr(*g_ene_common_kinds[task->Etype2 - 1]->wave_no);
     entry = &g_ene_common_kinds[task->Etype2 - 1]->cols[task->Ecol_entry];
     head = (ColHead *)entry->tree;
     planes = entry->planes;
-    planes = (void *)((unsigned int)planes - FILE_SEGMENT_ADDR + file_base);
-    head = (ColHead *)((unsigned int)head - FILE_SEGMENT_ADDR + file_base);
+    planes = (void *)((unsigned int)planes - WAVE_SEGMENT_ADDR + wave_base);
+    head = (ColHead *)((unsigned int)head - WAVE_SEGMENT_ADDR + wave_base);
     range = head->range;
 
     hit->obj = task;
@@ -104,12 +104,12 @@ unsigned short vram_is_inside_task(float x, float y, float z, Task *task)
     ColHead *obj;
     ObjSolid *model;
 
-    base = wave_uty_get_addr(*g_ene_common_kinds[task->Etype2 - 1]->file_id);
+    base = wave_uty_get_addr(*g_ene_common_kinds[task->Etype2 - 1]->wave_no);
     entry = &g_ene_common_kinds[task->Etype2 - 1]->cols[task->Ecol_entry];
     obj = (ColHead *)entry->tree;
     planes = entry->planes;
-    planes = (void *)((unsigned int)planes - FILE_SEGMENT_ADDR + base);
-    obj = (ColHead *)((unsigned int)obj - FILE_SEGMENT_ADDR + base);
+    planes = (void *)((unsigned int)planes - WAVE_SEGMENT_ADDR + base);
+    obj = (ColHead *)((unsigned int)obj - WAVE_SEGMENT_ADDR + base);
     reach = obj->range;
     model = (ObjSolid *)task->obj_head;
     scale = model->sx;

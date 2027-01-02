@@ -21,17 +21,17 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
-void ene_util_file_error(unsigned short kind, unsigned short file_id)
+void ene_util_wave_error(unsigned short kind, unsigned short wave_no)
 {
-    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, file_id));
-    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, file_id));
-    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, file_id));
-    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, file_id));
-    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, file_id));
+    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, wave_no));
+    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, wave_no));
+    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, wave_no));
+    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, wave_no));
+    PRINTF(("ENEMY wave set  error kind %d stage %d wave %d\n", kind, g_sys->stage_no, wave_no));
     PRINTF(
-        ("echo \"stage %d kind %d  wave %d\" | mail usr00751\n", g_sys->stage_no, kind, file_id));
+        ("echo \"stage %d kind %d  wave %d\" | mail usr00751\n", g_sys->stage_no, kind, wave_no));
 }
 
 void ene_util_set_anim(Task *task, int index, float scale, int loop)
@@ -43,22 +43,22 @@ void ene_util_set_anim(Task *task, int index, float scale, int loop)
     model->AModel =
         (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
 
-    model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
-    if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[0].file_id);
-        wave_uty_load(model->SegWave[0].file_id);
+    model->SegWave[0].wave_no = *g_ene_common_kinds[task->Etype2 - 1]->wave_no;
+    if (wave_uty_get_addr(model->SegWave[0].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[0].wave_no);
+        wave_uty_load(model->SegWave[0].wave_no);
     }
 
-    model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
-    if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[1].file_id);
-        wave_uty_load(model->SegWave[1].file_id);
+    model->SegWave[1].wave_no = g_ene_common_kinds[task->Etype2 - 1]->wave_no[1];
+    if (wave_uty_get_addr(model->SegWave[1].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[1].wave_no);
+        wave_uty_load(model->SegWave[1].wave_no);
     }
 
-    model->SegWave[2].file_id = FILE_ITEM_EFFECT;
-    if (model->SegWave[0].file_id == model->SegWave[1].file_id
-        || model->SegWave[0].file_id == model->SegWave[2].file_id) {
-        model->SegWave[0].file_id = 0;
+    model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
+    if (model->SegWave[0].wave_no == model->SegWave[1].wave_no
+        || model->SegWave[0].wave_no == model->SegWave[2].wave_no) {
+        model->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(model);
@@ -81,23 +81,23 @@ ObjSolid *ene_util_add_anim_model(Task *task, int index, float scale, int loop)
         model->AModel =
             (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
 
-        model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
-        if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
-            ene_util_file_error(task->Etype, model->SegWave[0].file_id);
-            wave_uty_load(model->SegWave[0].file_id);
+        model->SegWave[0].wave_no = *g_ene_common_kinds[task->Etype2 - 1]->wave_no;
+        if (wave_uty_get_addr(model->SegWave[0].wave_no) == (unsigned int)-1) {
+            ene_util_wave_error(task->Etype, model->SegWave[0].wave_no);
+            wave_uty_load(model->SegWave[0].wave_no);
         }
 
-        model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
-        if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
-            ene_util_file_error(task->Etype, model->SegWave[1].file_id);
-            wave_uty_load(model->SegWave[1].file_id);
+        model->SegWave[1].wave_no = g_ene_common_kinds[task->Etype2 - 1]->wave_no[1];
+        if (wave_uty_get_addr(model->SegWave[1].wave_no) == (unsigned int)-1) {
+            ene_util_wave_error(task->Etype, model->SegWave[1].wave_no);
+            wave_uty_load(model->SegWave[1].wave_no);
         }
 
-        model->SegWave[2].file_id = FILE_ITEM_EFFECT;
+        model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
 
-        if (head->SegWave[0].file_id == head->SegWave[1].file_id
-            || head->SegWave[0].file_id == head->SegWave[2].file_id) {
-            head->SegWave[0].file_id = 0;
+        if (head->SegWave[0].wave_no == head->SegWave[1].wave_no
+            || head->SegWave[0].wave_no == head->SegWave[2].wave_no) {
+            head->SegWave[0].wave_no = 0;
         }
 
         model->init_glist = head->init_glist;
@@ -186,22 +186,22 @@ void ene_util_animate(Task *task)
 void ene_util_set_solid_model(Task *task, ObjSolid *obj, int index)
 {
     obj->AModel = ANIME_MODEL(g_ene_common_kinds[task->Etype2 - 1]->models[index]);
-    obj->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
-    if (wave_uty_get_addr(obj->SegWave[0].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, obj->SegWave[0].file_id);
-        wave_uty_load(obj->SegWave[0].file_id);
+    obj->SegWave[0].wave_no = *g_ene_common_kinds[task->Etype2 - 1]->wave_no;
+    if (wave_uty_get_addr(obj->SegWave[0].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, obj->SegWave[0].wave_no);
+        wave_uty_load(obj->SegWave[0].wave_no);
     }
 
-    obj->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
-    if (wave_uty_get_addr(obj->SegWave[1].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, obj->SegWave[1].file_id);
-        wave_uty_load(obj->SegWave[1].file_id);
+    obj->SegWave[1].wave_no = g_ene_common_kinds[task->Etype2 - 1]->wave_no[1];
+    if (wave_uty_get_addr(obj->SegWave[1].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, obj->SegWave[1].wave_no);
+        wave_uty_load(obj->SegWave[1].wave_no);
     }
 
-    obj->SegWave[2].file_id = FILE_ITEM_EFFECT;
-    if (obj->SegWave[0].file_id == obj->SegWave[1].file_id
-        || obj->SegWave[0].file_id == obj->SegWave[2].file_id) {
-        obj->SegWave[0].file_id = 0;
+    obj->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
+    if (obj->SegWave[0].wave_no == obj->SegWave[1].wave_no
+        || obj->SegWave[0].wave_no == obj->SegWave[2].wave_no) {
+        obj->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(obj);
@@ -253,22 +253,22 @@ void ene_util_set_parts_model(Task *task, int index)
     model->sz = 0.1f;
     model->AModel = ANIME_MODEL(g_ene_common_kinds[object->Eparts_set - 1]->models[index]);
 
-    model->SegWave[0].file_id = *g_ene_common_kinds[object->Eparts_set - 1]->file_id;
-    if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[0].file_id);
-        wave_uty_load(model->SegWave[0].file_id);
+    model->SegWave[0].wave_no = *g_ene_common_kinds[object->Eparts_set - 1]->wave_no;
+    if (wave_uty_get_addr(model->SegWave[0].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[0].wave_no);
+        wave_uty_load(model->SegWave[0].wave_no);
     }
 
-    model->SegWave[1].file_id = g_ene_common_kinds[object->Eparts_set - 1]->file_id[1];
-    if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[1].file_id);
-        wave_uty_load(model->SegWave[1].file_id);
+    model->SegWave[1].wave_no = g_ene_common_kinds[object->Eparts_set - 1]->wave_no[1];
+    if (wave_uty_get_addr(model->SegWave[1].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[1].wave_no);
+        wave_uty_load(model->SegWave[1].wave_no);
     }
 
-    model->SegWave[2].file_id = FILE_ITEM_EFFECT;
-    if (model->SegWave[0].file_id == model->SegWave[1].file_id
-        || model->SegWave[0].file_id == model->SegWave[2].file_id) {
-        model->SegWave[0].file_id = 0;
+    model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
+    if (model->SegWave[0].wave_no == model->SegWave[1].wave_no
+        || model->SegWave[0].wave_no == model->SegWave[2].wave_no) {
+        model->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(model);
@@ -283,22 +283,22 @@ void ene_util_set_model_of(Task *task, int kind, unsigned char index)
     model->sz = 0.1f;
     model->AModel = ANIME_MODEL(g_ene_common_kinds[kind - 1]->models[index]);
 
-    model->SegWave[0].file_id = *g_ene_common_kinds[kind - 1]->file_id;
-    if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[0].file_id);
-        wave_uty_load(model->SegWave[0].file_id);
+    model->SegWave[0].wave_no = *g_ene_common_kinds[kind - 1]->wave_no;
+    if (wave_uty_get_addr(model->SegWave[0].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[0].wave_no);
+        wave_uty_load(model->SegWave[0].wave_no);
     }
 
-    model->SegWave[1].file_id = g_ene_common_kinds[kind - 1]->file_id[1];
-    if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
-        ene_util_file_error(task->Etype, model->SegWave[1].file_id);
-        wave_uty_load(model->SegWave[1].file_id);
+    model->SegWave[1].wave_no = g_ene_common_kinds[kind - 1]->wave_no[1];
+    if (wave_uty_get_addr(model->SegWave[1].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(task->Etype, model->SegWave[1].wave_no);
+        wave_uty_load(model->SegWave[1].wave_no);
     }
 
-    model->SegWave[2].file_id = FILE_ITEM_EFFECT;
-    if (model->SegWave[0].file_id == model->SegWave[1].file_id
-        || model->SegWave[0].file_id == model->SegWave[2].file_id) {
-        model->SegWave[0].file_id = 0;
+    model->SegWave[2].wave_no = WAVE_ITEM_EFFECT;
+    if (model->SegWave[0].wave_no == model->SegWave[1].wave_no
+        || model->SegWave[0].wave_no == model->SegWave[2].wave_no) {
+        model->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(model);
@@ -352,8 +352,8 @@ Task *ene_util_create_child(Task *parent, TaskFunc func, unsigned char category)
                 head->ty, head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0);
             if (task != NULL) {
                 ene_util_child_init(parent, task);
-                task->file.file_id = 0xFFFE;
-                task->file.data = -1;
+                task->wave.wave_no = 0xFFFE;
+                task->wave.data = -1;
                 g_ene_mgr.spawn_count++;
 
                 return task;
@@ -370,8 +370,8 @@ Task *ene_util_create_child(Task *parent, TaskFunc func, unsigned char category)
             0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         if (task != NULL) {
             ene_util_child_init(parent, task);
-            task->file.file_id = 0xFFFE;
-            task->file.data = -1;
+            task->wave.wave_no = 0xFFFE;
+            task->wave.data = -1;
             g_ene_mgr.spawn_count++;
 
             return task;
@@ -393,11 +393,11 @@ Task *apper_set(Task *task, unsigned short model, unsigned char category)
     if (head != NULL) {
         holder = ene_util_get_parent(task, category);
         if (holder != NULL) {
-            child = tsk_create_model_file_last_from(
+            child = tsk_create_model_wave_last_from(
                 holder, g_ene_spawn_funcs[index - 1], 0,
                 (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), head->tx,
                 head->ty, head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0,
-                g_ene_spawn_files[index - 1]);
+                g_ene_spawn_waves[index - 1]);
             if (child != NULL) {
                 ene_util_child_init(task, child);
                 child->Etype2 = model;
@@ -413,10 +413,10 @@ Task *apper_set(Task *task, unsigned short model, unsigned char category)
 
     holder = ene_util_get_parent(task, category);
     if (holder != NULL) {
-        child = tsk_create_model_file_last_from(
+        child = tsk_create_model_wave_last_from(
             holder, g_ene_spawn_funcs[index - 1], 0,
             (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f,
-            0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, g_ene_spawn_files[index - 1]);
+            0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, g_ene_spawn_waves[index - 1]);
         if (child != NULL) {
             ene_util_child_init(task, child);
             child->Etype2 = model;
@@ -433,23 +433,23 @@ Task *apper_set(Task *task, unsigned short model, unsigned char category)
 
 void ene_util_copy_model(ObjSolid *from, ObjSolid *to)
 {
-    to->SegWave[0].file_id = from->SegWave[0].file_id;
-    if (wave_uty_get_addr(to->SegWave[0].file_id) == (unsigned int)-1) {
-        ene_util_file_error(0, to->SegWave[0].file_id);
-        wave_uty_load(to->SegWave[0].file_id);
+    to->SegWave[0].wave_no = from->SegWave[0].wave_no;
+    if (wave_uty_get_addr(to->SegWave[0].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(0, to->SegWave[0].wave_no);
+        wave_uty_load(to->SegWave[0].wave_no);
     }
 
-    to->SegWave[1].file_id = from->SegWave[1].file_id;
-    if (wave_uty_get_addr(to->SegWave[1].file_id) == (unsigned int)-1) {
-        ene_util_file_error(0, to->SegWave[1].file_id);
-        wave_uty_load(to->SegWave[1].file_id);
+    to->SegWave[1].wave_no = from->SegWave[1].wave_no;
+    if (wave_uty_get_addr(to->SegWave[1].wave_no) == (unsigned int)-1) {
+        ene_util_wave_error(0, to->SegWave[1].wave_no);
+        wave_uty_load(to->SegWave[1].wave_no);
     }
 
-    to->SegWave[2].file_id = from->SegWave[2].file_id;
+    to->SegWave[2].wave_no = from->SegWave[2].wave_no;
 
-    if (from->SegWave[0].file_id == from->SegWave[1].file_id
-        || from->SegWave[0].file_id == from->SegWave[2].file_id) {
-        from->SegWave[0].file_id = 0;
+    if (from->SegWave[0].wave_no == from->SegWave[1].wave_no
+        || from->SegWave[0].wave_no == from->SegWave[2].wave_no) {
+        from->SegWave[0].wave_no = 0;
     }
 
     wave_uty_set_solid_segments(to);
@@ -1015,7 +1015,7 @@ void ene_util_spawn_init(Task *task, EneSpawn *spawn)
     ObjSolid *solid;
 
     g_ene_def = spawn->def;
-    g_ene_def = (EneDef *)GetAddress((int)g_ene_def, g_ene_mgr.file_id);
+    g_ene_def = (EneDef *)GetAddress((int)g_ene_def, g_ene_mgr.wave_no);
     task->Etype = g_ene_def->type;
     task->Etype2 = g_ene_def->type;
     task->Ecategory = g_ene_spawn_categories[task->Etype];
@@ -1848,15 +1848,15 @@ void ene_util_set_tex(Task *task, unsigned int texture, int index, int segment)
     switch (segment) {
         case 0:
             model->SegWave[index].data =
-                model->SegWave[2].data + texture - FILE_SEGMENT_INDEX_ADDR(2);
+                model->SegWave[2].data + texture - WAVE_SEGMENT_INDEX_ADDR(2);
             break;
         case 1:
             model->SegWave[index].data =
-                model->SegWave[1].data + texture - FILE_SEGMENT_INDEX_ADDR(1);
+                model->SegWave[1].data + texture - WAVE_SEGMENT_INDEX_ADDR(1);
             break;
         case 2:
             model->SegWave[index].data =
-                model->SegWave[0].data + texture - FILE_SEGMENT_INDEX_ADDR(0);
+                model->SegWave[0].data + texture - WAVE_SEGMENT_INDEX_ADDR(0);
             break;
     }
 }

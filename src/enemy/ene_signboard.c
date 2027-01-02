@@ -17,7 +17,7 @@
 
 void ene_signboard_sc_fovy_set(void)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     key->fovy = g_scenario_arg_1 * 4;
 }

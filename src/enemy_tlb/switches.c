@@ -14,7 +14,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 void switches_init(Task *task, ObjSolid *obj)
 {
@@ -280,8 +280,8 @@ void switches_sparkles_create(Task *task, ObjSolid *obj)
     while (i < 6) {
         sparkle = (*apper_set)(task, 0x227, ENE_CATEGORY_EFFECT);
         if (sparkle != NULL) {
-            sparkle->file.file_id = FILE_SWITCHES_TLB;
-            sparkle->file.data = (*wave_uty_get_addr)(FILE_SWITCHES_TLB);
+            sparkle->wave.wave_no = WAVE_SWITCHES_TLB;
+            sparkle->wave.data = (*wave_uty_get_addr)(WAVE_SWITCHES_TLB);
             sparkle->Eheading = i * 170;
         }
 
@@ -297,7 +297,7 @@ void switches_sparkle_init(Task *task, ObjSolid *obj)
     obj->init_glist = (Gfx *)((unsigned int)(*ene_util_env_color_dl)(task, 0xB4, 0xFA, 0xFA, 0)
                               | ANIME_GLIST_COPY);
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE
                     | ENE_FLAG_GRAVITY;
     task->Esparkle_alpha = 0xF6;
     task->Evy = 0.6f;

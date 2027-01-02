@@ -20,43 +20,43 @@
 #include "sys/trig.h"
 #include "sys/tsk.h"
 #include "sys/vpak.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/taisanba/taisanba.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-Boss3dModelAnim g_taisanba_anim_swim = { (unsigned int)g_taisanba_anim_E28 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_swim = { (unsigned int)g_taisanba_anim_E28 + ANIME_KIND_ANIME, 19, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_turn = { (unsigned int)g_taisanba_anim_14D8 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_turn = { (unsigned int)g_taisanba_anim_14D8 + ANIME_KIND_ANIME, 7, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_dash = { (unsigned int)g_taisanba_anim_1B88 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_dash = { (unsigned int)g_taisanba_anim_1B88 + ANIME_KIND_ANIME, 7, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_idle = { (unsigned int)g_taisanba_anim_2578 + ANIME_KIND_ANIME, 24, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_idle = { (unsigned int)g_taisanba_anim_2578 + ANIME_KIND_ANIME, 24, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_surface = { (unsigned int)g_taisanba_anim_2E54 + ANIME_KIND_ANIME, 12, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_surface = { (unsigned int)g_taisanba_anim_2E54 + ANIME_KIND_ANIME, 12, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_breach = { (unsigned int)g_taisanba_anim_3B44 + ANIME_KIND_ANIME, 25, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_breach = { (unsigned int)g_taisanba_anim_3B44 + ANIME_KIND_ANIME, 25, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_club = { (unsigned int)g_taisanba_anim_42CC + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_club = { (unsigned int)g_taisanba_anim_42CC + ANIME_KIND_ANIME, 9, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_fire = { (unsigned int)g_taisanba_anim_4844 + ANIME_KIND_ANIME, 6, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_fire = { (unsigned int)g_taisanba_anim_4844 + ANIME_KIND_ANIME, 6, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_eye = { (unsigned int)g_taisanba_anim_4A8 + ANIME_KIND_ANIME, 8, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_eye = { (unsigned int)g_taisanba_anim_4A8 + ANIME_KIND_ANIME, 8, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_twirl = { (unsigned int)g_taisanba_anim_4EE8 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_twirl = { (unsigned int)g_taisanba_anim_4EE8 + ANIME_KIND_ANIME, 9, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_limp = { (unsigned int)g_taisanba_anim_5730 + ANIME_KIND_ANIME, 13, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_limp = { (unsigned int)g_taisanba_anim_5730 + ANIME_KIND_ANIME, 13, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_hurt = { (unsigned int)g_taisanba_anim_6270 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt = { (unsigned int)g_taisanba_anim_6270 + ANIME_KIND_ANIME, 19, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_hurt2 = { (unsigned int)g_taisanba_anim_6D98 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt2 = { (unsigned int)g_taisanba_anim_6D98 + ANIME_KIND_ANIME, 19, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_hurt_hard = { (unsigned int)g_taisanba_anim_7420 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt_hard = { (unsigned int)g_taisanba_anim_7420 + ANIME_KIND_ANIME, 9, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_tossed = { (unsigned int)g_taisanba_anim_7E28 + ANIME_KIND_ANIME, 15, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_tossed = { (unsigned int)g_taisanba_anim_7E28 + ANIME_KIND_ANIME, 15, WAVE_TAISANBA };
 
-Boss3dModelAnim g_taisanba_anim_rise = { (unsigned int)g_taisanba_anim_853C + ANIME_KIND_ANIME, 14, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_rise = { (unsigned int)g_taisanba_anim_853C + ANIME_KIND_ANIME, 14, WAVE_TAISANBA };
 
 // <<<<< bss >>>>>
 TaisanbaWork *g_taisanba_work;
@@ -68,7 +68,7 @@ void taisanba_init(Task *task, ObjSolid *obj)
 
     model = okutani_add_solid(task, (unsigned int)g_taisanba_anim_E28 + ANIME_KIND_ANIME,
                               g_impact_atk_fog_dl, 0.0f, -100.0f, -500.0f, 0, 0, 0, 0.3f, 0.3f,
-                              0.3f, FILE_TAISANBA, 0);
+                              0.3f, WAVE_TAISANBA, 0);
     model->cull = 0;
     boss3D_all_work->boss_model = model;
 

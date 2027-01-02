@@ -25,7 +25,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/koryuuta/koryuuta.h"
 
 #ifdef EUROPE
@@ -110,11 +110,11 @@ void ryu_ochi_demo_init(Task *task, ObjSolid *obj)
 void ryu_ochi_demo_setup(Task *task, ObjSolid *obj)
 {
     RyuOchiDemoWork *work = task->Eryu_ochi_demo_work;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     PRINTF(("Set [Ryu_ochi_demo]\n"));
     (*SdSet2)(SD_BGM_OFF);
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     work->cam = (*dracam_create)(task, 0);
     (*dracam_set_view)(work->cam, 0xC80);
@@ -131,8 +131,8 @@ void ryu_ochi_demo_setup(Task *task, ObjSolid *obj)
     work->ryu = (*ene_util_2_effect_create)(task, ryu_ochi_demo_koryuuta_init, -57.0f, 478.0f,
                                             262.0f, 0x40);
     if (work->ryu != NULL) {
-        work->ryu->file.file_id = FILE_RYU_OCHI_DEMO_TLB;
-        work->ryu->file.data = (*wave_uty_get_addr)(FILE_RYU_OCHI_DEMO_TLB);
+        work->ryu->wave.wave_no = WAVE_RYU_OCHI_DEMO_TLB;
+        work->ryu->wave.data = (*wave_uty_get_addr)(WAVE_RYU_OCHI_DEMO_TLB);
     }
 
     (*gauge_hide)();
@@ -536,8 +536,8 @@ void ryu_ochi_demo_main(Task *task, ObjSolid *obj)
                 work->flute = (*ene_util_2_effect_create)(task, ryu_ochi_demo_flute_init, 101.0f,
                                                           -64.0f, 20.0f, 0x138);
                 if (work->flute != NULL) {
-                    work->flute->file.file_id = FILE_RYU_OCHI_DEMO_TLB;
-                    work->flute->file.data = (*wave_uty_get_addr)(FILE_RYU_OCHI_DEMO_TLB);
+                    work->flute->wave.wave_no = WAVE_RYU_OCHI_DEMO_TLB;
+                    work->flute->wave.data = (*wave_uty_get_addr)(WAVE_RYU_OCHI_DEMO_TLB);
                 }
             }
 
@@ -781,8 +781,8 @@ int ryu_ochi_demo_dust_create(Task *task, float scale, int unused)
 
     dust = (*ene_util_create_child)(task, ryu_ochi_demo_dust_init, ENE_CATEGORY_EFFECT);
     if (dust != NULL) {
-        dust->file.file_id = FILE_RYU_OCHI_DEMO_TLB;
-        dust->file.data = (*wave_uty_get_addr)(FILE_RYU_OCHI_DEMO_TLB);
+        dust->wave.wave_no = WAVE_RYU_OCHI_DEMO_TLB;
+        dust->wave.data = (*wave_uty_get_addr)(WAVE_RYU_OCHI_DEMO_TLB);
         model = (ObjSolid *)dust->obj_head;
         model->ty -= 30.0;
         dust->Evy = 0.5f;
@@ -792,7 +792,7 @@ int ryu_ochi_demo_dust_create(Task *task, float scale, int unused)
 
 void ryu_ochi_demo_dust_init(Task *task, ObjSolid *obj)
 {
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Etype2 = 1;
     task->Eryu_ochi_dust_alpha = 160;
     obj->init_glist = (Gfx *)((unsigned int)(*ene_util_env_color_dl)(

@@ -65,7 +65,7 @@ typedef struct ObjSpriteTex {
     /* 0x05 */ unsigned char palette;
     /* 0x06 */ unsigned short unk_6;
     /* 0x08 */ void *data;
-    /* 0x0C */ unsigned short file;
+    /* 0x0C */ unsigned short wave;
     /* 0x0E */ unsigned short unk_e;
 } ObjSpriteTex;  // size = 0x10
 
@@ -155,7 +155,7 @@ typedef struct ObjMoji {
 typedef struct ObjGbg {
     /* 0x00 */ Obj header;
     /* 0x08 */ int unk_8;
-    /* 0x0C */ unsigned short file_id;
+    /* 0x0C */ unsigned short wave_no;
     /* 0x0E */ unsigned short flags;
     /* 0x10 */ short tex_width, tex_height;
     /* 0x14 */ float u, v;

@@ -21,14 +21,14 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/atlas_face/atlas_face.h"
 #include "gfx/pause_uni/pause_uni.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-AnimeCam g_sketch_cam = {
+AnimeCamera g_sketch_cam = {
     { 0.0f, 0.0f, 100.0f }, { 0.0f, 0.0f, 0.0f }, 0, 0xA00, 50.0f, 2000.0f, { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f,
 };
@@ -37,7 +37,7 @@ AnimeLight g_sketch_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
 
 AnimeAmbient g_sketch_ambient = { { 0x80, 0x80, 0x80 }, 0 };
 
-unsigned short g_sketch_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_PAUSE_UNI, 0 };
+unsigned short g_sketch_waves[] = { WAVE_ATLAS, WAVE_ATLAS_FACE, WAVE_PAUSE_UNI, 0 };
 
 Gfx g_sketch_copy_dl[] = {
     gsDPPipeSync(),
@@ -84,10 +84,10 @@ Gfx g_sketch_fade_dl[8];
 
 void sketch_load_tex(void)
 {
-    wave_uty_load_list(g_sketch_files);
-    g_sketch_back_tex = yamamoto_alloc_tex(288, 208, 16, 0, g_pause_uni_tex_1, FILE_PAUSE_UNI);
-    g_sketch_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_2, FILE_PAUSE_UNI);
-    g_sketch_icons_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
+    wave_uty_load_list(g_sketch_waves);
+    g_sketch_back_tex = yamamoto_alloc_tex(288, 208, 16, 0, g_pause_uni_tex_1, WAVE_PAUSE_UNI);
+    g_sketch_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_2, WAVE_PAUSE_UNI);
+    g_sketch_icons_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, WAVE_PAUSE_UNI);
 }
 
 void sketch_free_tex(void)
@@ -107,7 +107,7 @@ Gfx *sketch_begin_copy(Gfx *gfx)
 Gfx *sketch_draw_tile(Gfx *gfx, int x, int y, int width, int height, int sprite, int s, int t)
 {
     ObjSpriteTex *entry = &g_yamamoto_tex_table[sprite];
-    unsigned short *texels = (unsigned short *)GetAddress((int)entry->data, entry->file);
+    unsigned short *texels = (unsigned short *)GetAddress((int)entry->data, entry->wave);
     int right;
     int bottom;
 
@@ -147,7 +147,7 @@ ObjSolid *sketch_add_pl(Task *task, int type, int draw_list)
 
     model = okutani_add_solid(
         task, id, (Gfx *)((unsigned int)g_atlas_tex_edge_dl | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f,
-        0x8000, 0x8000, 0x8000, 3.0f, 3.0f, 3.0f, FILE_ATLAS_FACE, 0);
+        0x8000, 0x8000, 0x8000, 3.0f, 3.0f, 3.0f, WAVE_ATLAS_FACE, 0);
     model->header.pri = draw_list;
     return model;
 }
@@ -157,7 +157,7 @@ ObjSolid *sketch_add_yajirushi(Task *task, int draw_list)
     ObjSolid *model =
         okutani_add_solid(task, ANIME_MODEL(g_pause_uni_yajirushi_dl),
                           (Gfx *)((unsigned int)g_atlas_tex_edge_dl | ANIME_GLIST_COPY), 0.0f, 0.0f,
-                          0.0f, 0x8000, 0x8000, 0x8000, 3.0f, 3.0f, 3.0f, FILE_PAUSE_UNI, 0);
+                          0.0f, 0x8000, 0x8000, 0x8000, 3.0f, 3.0f, 3.0f, WAVE_PAUSE_UNI, 0);
 
     model->header.pri = draw_list;
     return model;
@@ -351,7 +351,7 @@ Task *cmap_create(Task *task, int draw_list, int unused, int castle, int floor, 
 {
     Task *cmap = tsk_create_model_last_from(
         task, cmap_main, cmap_data_get_floor_model(castle, floor, bits), g_sketch_scissor_dl, 0.0f,
-        0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_PAUSE_UNI, 0);
+        0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_PAUSE_UNI, 0);
     CmapWork *L;
     ObjSolid *node;
     ObjSolid *model;
@@ -927,7 +927,7 @@ Task *sketch_create(Task *task, int character, int unused_a, int unused_b, int u
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&g_sketch_cam + ANIME_KIND_CAM;
+    node->AModel = (unsigned int)&g_sketch_cam + ANIME_KIND_CAMERA;
     node->header.pri = 4;
     node->sx = node->sy = node->sz = 1.0f;
 

@@ -9,7 +9,7 @@ typedef struct YaesannyuuDemoWork {
     /* 0x00 */ unsigned char step;
     /* 0x01 */ unsigned char unk_01[3];
     /* 0x04 */ Task *cam;
-    /* 0x08 */ AnimeCam *key;
+    /* 0x08 */ AnimeCamera *key;
     /* 0x0C */ unsigned char walk_done;
     /* 0x0D */ unsigned char unk_0d[3];
     /* 0x10 */ Task *walk;

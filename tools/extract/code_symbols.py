@@ -11,7 +11,7 @@ from tools.shared.errors import AssetError
 from tools.shared.paths import CONFIG, ROOT, shown
 from tools.shared.scenario.script import (
     DEFAULT_STRUCT,
-    FILE_IDS,
+    WAVE_NOS,
     PAK_HEADER,
     STRUCTS,
     VARIABLES,
@@ -77,10 +77,10 @@ class CodeSymbols:
         return self.messages.get((file, address))
 
     def file_at(self, address: int) -> str:
-        """Return the name of the file whose ID is stored at an address in g_scenario_file_ids."""
+        """Return the name of the file whose ID is stored at an address in g_scenario_wave_nos."""
         symbol, _ = self.find(address)
-        if symbol.name != FILE_IDS:
-            raise AssetError(f"0x{address:08X} is not inside {FILE_IDS}")
+        if symbol.name != WAVE_NOS:
+            raise AssetError(f"0x{address:08X} is not inside {WAVE_NOS}")
         start = address - MAIN_ADDRESS + MAIN_ROM
         number = int.from_bytes(self.rom[start : start + 4], byteorder="big")
         return self.file_names[number - 1]

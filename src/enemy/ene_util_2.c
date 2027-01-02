@@ -277,7 +277,7 @@ void ene_util_2_fade_set_color(Task *task, unsigned char r, unsigned char g, uns
     g_sys->color_fade->a = a;
 }
 
-void ene_util_2_cam_debug(AnimeCam *key)
+void ene_util_2_cam_debug(AnimeCamera *key)
 {
     if (g_sys->controller[1].btn_held_down & R_CBUTTONS) {
         key->fovy += 2;
@@ -296,7 +296,7 @@ void ene_util_2_cam_debug(AnimeCam *key)
 
 void ene_util_2_cam_debug_main(Task *task, Obj *obj)
 {
-    (*ene_util_2_cam_debug)((AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK));
+    (*ene_util_2_cam_debug)((AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK));
 }
 
 Task *ene_util_2_effect_create(Task *parent, TaskFunc func, float x, float y, float z,

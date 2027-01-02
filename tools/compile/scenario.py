@@ -28,7 +28,7 @@ from tools.shared.scenario.script import (
     EMPTY,
     ENDINGS,
     FACES,
-    FILE_IDS,
+    WAVE_NOS,
     FLAG_PREFIX,
     MENU,
     MENU_END,
@@ -165,7 +165,7 @@ class Compiler:
         name = label_name(number)
         self.externs.add(f"extern int {name}[];")
         self.let("arg_1", Assign.SET_ADDRESS, f"(int){name}")
-        self.let("arg_2", Assign.COPY, f"(int)&{FILE_IDS}[{self.find_file(number)}]")
+        self.let("arg_2", Assign.COPY, f"(int)&{WAVE_NOS}[{self.find_file(number)}]")
         self.call(CALL_MESSAGE, None)
 
     def setting(self, name: str, text: str) -> None:
@@ -229,7 +229,7 @@ class Compiler:
         return f"(int)&{DEFAULT_STRUCT.variable}.{name}"
 
     def find_file(self, number: str) -> int:
-        """Return the index in g_scenario_script_file_ids of the script that defines a message."""
+        """Return the index in g_scenario_script_wave_nos of the script that defines a message."""
         for index, source in enumerate(scenario_files()):
             path = self.path.with_name(f"{source}{self.path.suffix}")
             if path.exists() and label_name(number) in message_names(path):
@@ -270,11 +270,11 @@ def is_text_or_menu(line: str) -> bool:
 
 @cache
 def scenario_files() -> list[str]:
-    """Return the scripts in g_scenario_script_file_ids order, with the temporary script last."""
-    files = (INCLUDE / "files.h").read_text(encoding="utf-8")
+    """Return the scripts in g_scenario_script_wave_nos order, with the temporary script last."""
+    files = (INCLUDE / "waves.h").read_text(encoding="utf-8")
     sources = []
     for kind in ("SCENARIO", "TEMP_SCENARIO"):
-        pattern = rf"^{kind}\(\w+, FILE_\w+, ([\w.]+)\)"
+        pattern = rf"^{kind}\(\w+, WAVE_\w+, ([\w.]+)\)"
         sources += re.findall(pattern, files, re.MULTILINE | re.ASCII)
     return sources
 

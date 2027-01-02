@@ -7,7 +7,7 @@
 #include "enemy/ene_spawn.h"
 #include "sys/amem.h"
 #include "sys/anime.h"
-#include "sys/file_queue.h"
+#include "sys/wave_queue.h"
 #include "sys/joypad.h"
 #include "sys/obj.h"
 #include "sys/save.h"
@@ -130,7 +130,7 @@ typedef struct Sys {
     /* 0x3AE18 */ unsigned short demo_id;
     /* 0x3AE1A */ unsigned char unk_3ae1a;
     /* 0x3AE1B */ unsigned char unk_3ae1b;
-    /* 0x3AE1C */ AnimeCam *skybox_fallback_view;
+    /* 0x3AE1C */ AnimeCamera *skybox_fallback_view;
     /* 0x3AE20 */ unsigned char pl_event_mode;
     /* 0x3AE21 */ unsigned char unk_3ae21;
     /* 0x3AE22 */ unsigned char event_input_locked;
@@ -151,7 +151,7 @@ typedef struct Sys {
     /* 0x3AE37 */ unsigned char unk_3ae37;
     /* 0x3AE38 */ unsigned char no_enter_walk;
     /* 0x3AE39 */ unsigned char unk_3ae39;
-    /* 0x3AE3A */ unsigned short demo_file;
+    /* 0x3AE3A */ unsigned short demo_wave;
     /* 0x3AE3C */ int demo_offset;
     /* 0x3AE40 */ unsigned short cam_type;
     /* 0x3AE42 */ unsigned char unk_3ae42;
@@ -176,18 +176,18 @@ typedef struct Sys {
     /* 0x3B018 */ ObjSprite *color_fade;
     /* 0x3B01C */ unsigned char unk_3b01c;
     /* 0x3B01D */ unsigned char wait_frames;
-    /* 0x3B01E */ unsigned short stage_file_base;
-    /* 0x3B020 */ short stage_file_end;
-    /* 0x3B022 */ unsigned short stage_file_list[6];
-    /* 0x3B02E */ unsigned char temp_file_slot;
+    /* 0x3B01E */ unsigned short stage_wave_base;
+    /* 0x3B020 */ short stage_wave_end;
+    /* 0x3B022 */ unsigned short stage_wave_list[6];
+    /* 0x3B02E */ unsigned char temp_wave_slot;
     /* 0x3B02F */ unsigned char unk_3b02f;
-    /* 0x3B030 */ unsigned int temp_file_slot_addr;
-    /* 0x3B034 */ unsigned int pause_file_clobber_end;
-    /* 0x3B038 */ unsigned char pause_file_reload_idx;
+    /* 0x3B030 */ unsigned int temp_wave_slot_addr;
+    /* 0x3B034 */ unsigned int pause_wave_clobber_end;
+    /* 0x3B038 */ unsigned char pause_wave_reload_idx;
     /* 0x3B039 */ unsigned char unk_3b039;
     /* 0x3B03A */ unsigned char unk_3b03a;
     /* 0x3B03B */ unsigned char unk_3b03b;
-    /* 0x3B03C */ void (*load_files_function)(void);
+    /* 0x3B03C */ void (*load_waves_function)(void);
     /* 0x3B040 */ unsigned int pak_save_slot;
     /* 0x3B044 */ unsigned char unk_3b044[4];
     /* 0x3B048 */ int stage_select_digit;
@@ -195,7 +195,7 @@ typedef struct Sys {
     /* 0x3B050 */ unsigned char unk_3b050[4];
     /* 0x3B054 */ unsigned int unk_3b054;
     /* 0x3B058 */ unsigned char unk_3b058[28];
-    /* 0x3B074 */ unsigned char file_reqs_count;
+    /* 0x3B074 */ unsigned char wave_reqs_count;
     /* 0x3B075 */ unsigned char unk_3b075;
     /* 0x3B076 */ unsigned char unk_3b076;
     /* 0x3B077 */ unsigned char unk_3b077;
@@ -207,7 +207,7 @@ typedef struct Sys {
     /* 0x3BB08 */ unsigned char unknown_data[524288];
     /* 0xBBB08 */ ObjGbg backgrounds[GBG_MAX];
     /* 0xBBB90 */ ObjSolid solids[SOLID_MAX];
-    /* 0xC2D90 */ unsigned short common_file_id;
+    /* 0xC2D90 */ unsigned short common_wave_no;
     /* 0xC2D92 */ unsigned char unk_c2d92;
     /* 0xC2D93 */ unsigned char unk_c2d93;
     /* 0xC2D94 */ ObjSprite sprites[SPRITE_MAX];
@@ -228,9 +228,9 @@ typedef struct Sys {
     /* 0xC5F38 */ unsigned short *pal_slot_srcs[16];
     /* 0xC5F78 */ void *sprite_tex_table;
     /* 0xC5F7C */ unsigned int unk_c5f7c;
-    /* 0xC5F80 */ FileReq *file_reqs_table[8];
+    /* 0xC5F80 */ WaveReq *wave_reqs_table[8];
     /* 0xC5FA0 */ unsigned char decode_buf[8192];
-    /* 0xC7FA0 */ unsigned char file_load_state;
+    /* 0xC7FA0 */ unsigned char wave_load_state;
     /* 0xC7FA1 */ unsigned char unk_c7fa1;
     /* 0xC7FA2 */ unsigned char unk_c7fa2;
     /* 0xC7FA3 */ unsigned char unk_c7fa3;

@@ -19,7 +19,7 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -33,15 +33,15 @@ Vec3f g_geton_eye_points[4] = {
 
 SplinePath g_geton_eye_path = { 1, 2, 1.0f, g_geton_eye_points };
 
-unsigned short g_geton_files[] = { FILE_SC_MIZUKI_TLB, FILE_IMPACT_BUST, FILE_GETON_BEAM, FILE_GETON_MACHINERY, FILE_IMPACT, FILE_SAKURA, FILE_SAKURA_UNI_TEX, FILE_LBALL, FILE_KIRAKIRA, FILE_GOEMON_WINK, FILE_DEBRIS, 0 };
+unsigned short g_geton_waves[] = { WAVE_SC_MIZUKI_TLB, WAVE_IMPACT_BUST, WAVE_GETON_BEAM, WAVE_GETON_MACHINERY, WAVE_IMPACT, WAVE_SAKURA, WAVE_SAKURA_UNI_TEX, WAVE_LBALL, WAVE_KIRAKIRA, WAVE_GOEMON_WINK, WAVE_DEBRIS, 0 };
 // <<<<< bss >>>>>
-AnimeCam g_geton_cam;
+AnimeCamera g_geton_cam;
 // clang-format on
 
-void geton_load_files(void)
+void geton_load_waves(void)
 {
     PRINTF(("インパクト乗り込みデモ: vram の展開 \n"));
-    wave_uty_load_list(g_geton_files);
+    wave_uty_load_list(g_geton_waves);
 }
 
 void geton_nop(void) {}
@@ -65,7 +65,7 @@ void geton_main(Task *task, ObjSolid *obj)
 
     switch (L->state) {
         case 0:
-            geton_load_files();
+            geton_load_waves();
             geton_objs_pl_load(g_stats.character);
             opening_fade_set_frames(L->fade, OPENING_FRAMES(16.0f));
             L->timer = 0;
@@ -753,7 +753,7 @@ Task *geton_create(Task *task)
 {
     Task *geton = tsk_create_last_from(task, geton_main, 0);
     GetonSeqWork *L;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (geton == NULL) {
         return NULL;

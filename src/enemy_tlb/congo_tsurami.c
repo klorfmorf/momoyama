@@ -27,7 +27,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 typedef enum GhostDemoStep {
     GHOST_DEMO_INIT_STEP = 0,
@@ -102,8 +102,8 @@ void congo_after(Task *task, ObjSolid *obj)
                 for (; i != 8; i++) {
                     piece = (*apper_set)(task, 0x36C, ENE_CATEGORY_MAIN);
                     if (piece != NULL) {
-                        piece->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                        piece->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                        piece->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                        piece->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                         piece->Eheading = i * 0x80;
                         piece_model = (ObjSolid *)piece->obj_head;
                         piece_model->tx = g_pl_1_sld->tx;
@@ -291,8 +291,8 @@ void congo_laser_beam_main(Task *task, ObjSolid *obj)
         hit = (*ene_move_bullet_create)(task, congo_laser_beam_hit_init, ENE_CATEGORY_BULLET,
                                         g_pl_1_sld->tx, g_pl_1_sld->ty, g_pl_1_sld->tz, 0);
         if (hit != NULL) {
-            hit->file.file_id = FILE_CONGO_TSURAMI_TLB;
-            hit->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+            hit->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+            hit->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             hit->Elaser_congo = congo;
             hit->Elaser_hit_owner = task;
         }
@@ -501,7 +501,7 @@ void congo_smoke_init(Task *task, ObjSolid *obj)
         (Gfx *)((unsigned int)(*ene_util_env_color_dl)(task, task->Econgo_smoke_alpha, 0, 0, 0)
                 | ANIME_GLIST_COPY);
     task->Etype2 = 1;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_LOOP | ENE_FLAG_TEX_FILE_2
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_LOOP | ENE_FLAG_TEX_WAVE_2
                     | ENE_FLAG_VISIBLE | ENE_FLAG_ATK | ENE_FLAG_UNK_80 | ENE_FLAG_MOVE
                     | ENE_FLAG_FALL_OUT | ENE_FLAG_NO_DMG;
     task->hit_kind = HIT_KIND_NONE;
@@ -621,15 +621,15 @@ void sara_init(Task *task, ObjSolid *obj)
     torso =
         (*ene_move_bullet_create)(base, sara_body_init, ENE_CATEGORY_MAIN, 0.0f, -15.0f, 0.0f, 0);
     if (torso != NULL) {
-        torso->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        torso->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        torso->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        torso->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         torso->Esara_boss = task;
     }
 
     part = (*ene_move_bullet_create)(base, sara_lid_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f, 0.0f, 0);
     if (part != NULL) {
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Ebuf00P = task;
     }
 
@@ -822,8 +822,8 @@ void sara_plate_1_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, -30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eplate_boss = task;
                 plate->Eboss_flags |= PLATE_RED;
             }
@@ -831,8 +831,8 @@ void sara_plate_1_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, 30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eplate_boss = task;
                 plate->Eboss_flags |= PLATE_RED | PLATE_HAND_2;
             }
@@ -840,16 +840,16 @@ void sara_plate_1_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, -30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eboss_flags |= PLATE_BLUE;
             }
 
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, 30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eboss_flags |= PLATE_BLUE | PLATE_HAND_2;
             }
         }
@@ -913,8 +913,8 @@ void sara_plate_2_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, -30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eplate_boss = task;
                 plate->Eboss_flags |= PLATE_RED;
             }
@@ -922,8 +922,8 @@ void sara_plate_2_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, 30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eplate_boss = task;
                 plate->Eboss_flags |= PLATE_RED | PLATE_HAND_2;
             }
@@ -931,16 +931,16 @@ void sara_plate_2_throw(Task *task, ObjSolid *obj)
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, 30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eboss_flags |= PLATE_GREEN;
             }
 
             plate = (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ENEMY, -30.0f,
                                               60.0f, 50.0f, 0);
             if (plate != NULL) {
-                plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 plate->Eboss_flags |= PLATE_GREEN | PLATE_HAND_2;
             }
         }
@@ -1021,8 +1021,8 @@ void sara_plate_3_throw(Task *task, ObjSolid *obj)
         plate = (*ene_move_bullet_create)(base, sara_plate_init, ENE_CATEGORY_ENEMY, 0.0f, 30.0f,
                                           0.0f, angle);
         if (plate != NULL) {
-            plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-            plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+            plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+            plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             plate->Eboss_flags |= PLATE_YELLOW;
         }
     }
@@ -1034,8 +1034,8 @@ void sara_plate_3_throw(Task *task, ObjSolid *obj)
     plate = (*ene_move_bullet_create)(base, sara_plate_init, ENE_CATEGORY_ENEMY, -30.0f, 60.0f,
                                       50.0f, 0);
     if (plate != NULL) {
-        plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         plate->Eplate_boss = base;
         plate->Eboss_flags |= PLATE_RED;
     }
@@ -1043,8 +1043,8 @@ void sara_plate_3_throw(Task *task, ObjSolid *obj)
     plate = (*ene_move_bullet_create)(base, sara_plate_init, ENE_CATEGORY_ENEMY, 30.0f, 60.0f,
                                       50.0f, 0);
     if (plate != NULL) {
-        plate->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        plate->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        plate->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        plate->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         plate->Eplate_boss = base;
         plate->Eboss_flags |= PLATE_RED | PLATE_HAND_2;
     }
@@ -1932,16 +1932,16 @@ void sara_plate_main(Task *task, ObjSolid *obj)
             burst = (*ene_move_bullet_create)(task, sara_plate_blast_init, ENE_CATEGORY_BULLET,
                                               0.0f, 0.0f, 0.0f, 0);
             if (burst != NULL) {
-                burst->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                burst->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                burst->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                burst->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 burst->Eboss_flags |= PLATE_BLAST_WIDE;
             }
 
             burst = (*ene_move_bullet_create)(task, sara_plate_blast_init, ENE_CATEGORY_BULLET,
                                               0.0f, 0.0f, 0.0f, 0);
             if (burst != NULL) {
-                burst->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                burst->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                burst->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                burst->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             }
 
             (*tsk_kill_self_and_children)();
@@ -1965,16 +1965,16 @@ void sara_plate_main(Task *task, ObjSolid *obj)
             burst = (*ene_move_bullet_create)(task, sara_plate_blast_init, ENE_CATEGORY_EFFECT,
                                               0.0f, 0.0f, 0.0f, 0);
             if (burst != NULL) {
-                burst->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                burst->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                burst->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                burst->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 burst->Eboss_flags |= PLATE_BLAST_DMG;
             }
 
             burst = (*ene_move_bullet_create)(task, sara_plate_blast_init, ENE_CATEGORY_EFFECT,
                                               0.0f, 0.0f, 0.0f, 0);
             if (burst != NULL) {
-                burst->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                burst->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                burst->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                burst->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 burst->Eboss_flags |= PLATE_BLAST_DMG_2;
             }
 
@@ -2087,8 +2087,8 @@ void sara_plate_break(Task *task, ObjSolid *obj)
     strike =
         (*ene_move_bullet_create)(task, sara_plate_init, ENE_CATEGORY_ATTACK, 0.0f, 0.0f, 0.0f, 0);
     if (strike != NULL) {
-        strike->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        strike->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        strike->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        strike->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         strike->Eplate_boss = face;
         strike->Eboss_flags = PLATE_DMG;
     }
@@ -2211,8 +2211,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model = (ObjSolid *)part->obj_head;
         part->Eflags_04 = ENE_FLAG_RIDEABLE;
         part_model->sx = part_model->sy = part_model->sz = 0.8f;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2225,8 +2225,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2239,8 +2239,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2253,8 +2253,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2267,8 +2267,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2281,8 +2281,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2295,8 +2295,8 @@ void congo_init(Task *task, ObjSolid *obj)
         part_model->header.pri = 2;
 
         part->Eflags_04 = ENE_FLAG_VISIBLE;
-        part->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        part->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        part->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        part->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         part->Econgo_parts_boss = task;
     }
 
@@ -2725,8 +2725,8 @@ void congo_fire_wait(Task *task, ObjSolid *obj)
     fire = (*ene_util_create_child)(task, congo_fire_sd_init, ENE_CATEGORY_MAIN);
     if (fire != NULL) {
         PRINTF(("炎音の管理敵が発生しました。\n"));
-        fire->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        fire->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        fire->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        fire->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         fire->Efire_sd_congo = task;
     }
 
@@ -2796,7 +2796,7 @@ void congo_rest_end(Task *task, ObjSolid *obj)
 
 void congo_fire_sd_init(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = BOSS_CAM;
+    AnimeCamera *key = BOSS_CAM;
 
     task->Etimer = 180;
     task->Efire_sd_task = (*sd_location_create)(task, 0x203, key, obj, 800.0f);
@@ -3093,7 +3093,7 @@ void boss_nop_17(void) {}
 void congo_cam_init(Task *task, ObjSolid *obj)
 {
     EneCutCam *L = BOSS_CUT_CAM(task);
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if ((*flag_test)(SAVE_FLAG_GOT_MIRACLE_MOON)) {
         PRINTF(("....仁王大仏は死んでいる。現在ノーマルカメラです。\n"));
@@ -3163,7 +3163,7 @@ void congo_cam_raise_head(Task *task, ObjSolid *obj)
 
 void congo_cam_move(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     EneCutCam *L = BOSS_CUT_CAM(task);
     Task *base = task;
 
@@ -3197,7 +3197,7 @@ void congo_cam_talk(Task *task, ObjSolid *obj)
 
 void congo_cam_look(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     (*dracam_move_ipos)(task->Econgo_cam, 105.0f, -30.0f, 90.0f);
     (*dracam_copy_cam)(task->Econgo_cam, node);
@@ -3213,7 +3213,7 @@ void congo_cam_open_init(Task *task, ObjSolid *obj)
 void congo_cam_open(Task *task, ObjSolid *obj)
 {
     EneCutCam *L = BOSS_CUT_CAM(task);
-    AnimeCam *key;
+    AnimeCamera *key;
     ObjSolid *player;
 
     key = (*dracam_get_cam)(L->camera);
@@ -3249,7 +3249,7 @@ void congo_cam_vs_init(Task *task, ObjSolid *obj)
 
 void congo_cam_vs(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     EneCutCam *L = BOSS_CUT_CAM(task);
     ObjSolid *player;
     float eye_x;
@@ -3325,7 +3325,7 @@ void congo_cam_vs(Task *task, ObjSolid *obj)
 
 void congo_cam_quake(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     ObjSolid *player;
     int phase;
     float eye_x;
@@ -3379,7 +3379,7 @@ void congo_cam_quake(Task *task, ObjSolid *obj)
 void congo_cam_dead(Task *task, ObjSolid *obj)
 {
     EneCutCam *L = BOSS_CUT_CAM(task);
-    AnimeCam *key;
+    AnimeCamera *key;
 
     (*ene_talk_lock_input)();
     (*flag_clear)(SAVE_FLAG_CONGO_DEAD_CAM);
@@ -3425,7 +3425,7 @@ void congo_cam_dead_wait(Task *task, ObjSolid *obj)
 
 void congo_cam_dead_open(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (*dracam_get_cam)(task->Econgo_cam);
+    AnimeCamera *key = (*dracam_get_cam)(task->Econgo_cam);
 
     key->scissor0 = 0;
     key->scissor1 = task->Econgo_cam_letterbox;
@@ -3434,7 +3434,7 @@ void congo_cam_dead_open(Task *task, ObjSolid *obj)
     task->Econgo_cam_letterbox -= 2;
 
     if (task->Econgo_cam_letterbox == 0) {
-        AnimeCam *full = (*dracam_get_cam)(task->Econgo_cam);
+        AnimeCamera *full = (*dracam_get_cam)(task->Econgo_cam);
 
         full->scissor0 = 0;
         full->scissor1 = 0;
@@ -3446,7 +3446,7 @@ void congo_cam_dead_open(Task *task, ObjSolid *obj)
 
 void congo_cam_dead_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     EneCutCam *L = BOSS_CUT_CAM(task);
     ObjSolid *player;
 
@@ -3461,7 +3461,7 @@ void congo_cam_dead_end(Task *task, ObjSolid *obj)
 
 void congo_cam_exit(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     EneCutCam *L = BOSS_CUT_CAM(task);
     Task *base = task;
 
@@ -3480,7 +3480,7 @@ void congo_cam_exit(Task *task, ObjSolid *obj)
 
 void congo_cam_exit_end(Task *task, ObjSolid *obj)
 {
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     EneCutCam *L = BOSS_CUT_CAM(task);
     ObjSolid *player;
 
@@ -3636,8 +3636,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_FRONT;
     }
@@ -3645,8 +3645,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_LEFT;
     }
@@ -3654,8 +3654,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_RIGHT;
     }
@@ -3663,8 +3663,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_BACK;
     }
@@ -3672,8 +3672,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_GLOW | LASER_FRONT;
     }
@@ -3681,8 +3681,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_GLOW | LASER_LEFT;
     }
@@ -3690,8 +3690,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_GLOW | LASER_RIGHT;
     }
@@ -3699,8 +3699,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 4.8f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_GLOW | LASER_BACK;
     }
@@ -3708,8 +3708,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_DECAL | LASER_FRONT;
     }
@@ -3717,8 +3717,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_DECAL | LASER_LEFT;
     }
@@ -3726,8 +3726,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_DECAL | LASER_RIGHT;
     }
@@ -3735,8 +3735,8 @@ void congo_laser_beam_create(Task *task)
     beam = (*ene_move_bullet_create)(task, congo_laser_beam_init, ENE_CATEGORY_MAIN, 0.0f, 0.0f,
                                      0.0f, 0);
     if (beam != NULL) {
-        beam->file.file_id = FILE_CONGO_TSURAMI_TLB;
-        beam->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+        beam->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+        beam->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
         beam->Elaser_congo = task;
         beam->Eboss_flags = LASER_DECAL | LASER_BACK;
     }
@@ -3750,8 +3750,8 @@ void congo_flame_create(Task *task)
         flame = (*ene_move_bullet_create)(task, congo_flame_init, ENE_CATEGORY_BULLET, 0.0f, 35.0f,
                                           60.0f, 0);
         if (flame != NULL) {
-            flame->file.file_id = FILE_CONGO_TSURAMI_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+            flame->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             flame->Econgo_flame_boss = task;
             flame->Eboss_flags = FLAME_1;
         }
@@ -3761,8 +3761,8 @@ void congo_flame_create(Task *task)
         flame = (*ene_move_bullet_create)(task, congo_flame_init, ENE_CATEGORY_BULLET, 0.0f, 35.0f,
                                           55.0f, 0);
         if (flame != NULL) {
-            flame->file.file_id = FILE_CONGO_TSURAMI_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+            flame->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             flame->Econgo_flame_boss = task;
             flame->Eboss_flags = FLAME_2;
         }
@@ -3772,8 +3772,8 @@ void congo_flame_create(Task *task)
         flame = (*ene_move_bullet_create)(task, congo_flame_init, ENE_CATEGORY_BULLET, 0.0f, 35.0f,
                                           58.0f, 0);
         if (flame != NULL) {
-            flame->file.file_id = FILE_CONGO_TSURAMI_TLB;
-            flame->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+            flame->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+            flame->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
             flame->Econgo_flame_boss = task;
             flame->Eboss_flags = FLAME_3;
         }
@@ -3788,7 +3788,7 @@ void boss_check(Task *task)
     Task *base = object;
     Task *header = base;
     Task *ghost_header;
-    unsigned int file_addr;
+    unsigned int wave_addr;
 
     if (task->Eboss_flags & BOSS_CONGO) {
         if (object->Ehealth == 0 && !(*flag_test)(SAVE_FLAG_CONGO_ROOM_LIT)) {
@@ -3850,9 +3850,9 @@ void boss_check(Task *task)
                                               -20.0f, 0.0f, 0);
             if (ghost != NULL) {
                 ghost_header = ghost;
-                ghost_header->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                file_addr = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
-                ghost_header->file.data = file_addr;
+                ghost_header->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                wave_addr = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
+                ghost_header->wave.data = wave_addr;
             }
         }
 
@@ -3930,7 +3930,7 @@ void congo_parts_set_anim(Task *task, int animation)
 void ghost_demo_main(Task *task, ObjSolid *obj)
 {
     EneGhostCam *L = BOSS_GHOST_CAM(task);
-    AnimeCam *key;
+    AnimeCamera *key;
     float dx;
     float dz;
     float dist;
@@ -3948,7 +3948,7 @@ void ghost_demo_main(Task *task, ObjSolid *obj)
     float at_z;
     Task *base = task;
     Task *header = base;
-    AnimeCam *node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     switch (L->state) {
         case GHOST_DEMO_INIT_STEP:
@@ -4254,7 +4254,7 @@ void baron_leave(Task *task)
 void baron_demo_main(Task *task, ObjSolid *obj)
 {
     EneBaronDemo *L = BOSS_BARON_DEMO(task);
-    AnimeCam *node;
+    AnimeCamera *node;
     float new_eye_x;
     float new_eye_y;
     float x;
@@ -4270,7 +4270,7 @@ void baron_demo_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    node = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    node = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     x = g_pl_1_sld->tx;
     y = g_pl_1_sld->ty;
     z = g_pl_1_sld->tz;
@@ -4312,8 +4312,8 @@ void baron_demo_main(Task *task, ObjSolid *obj)
 
             L->baron = (*ene_util_create_child)(task, baron_main, ENE_CATEGORY_MAIN);
             if (L->baron != NULL) {
-                L->baron->file.file_id = FILE_CONGO_TSURAMI_TLB;
-                L->baron->file.data = (*wave_uty_get_addr)(FILE_CONGO_TSURAMI_TLB);
+                L->baron->wave.wave_no = WAVE_CONGO_TSURAMI_TLB;
+                L->baron->wave.data = (*wave_uty_get_addr)(WAVE_CONGO_TSURAMI_TLB);
                 L->baron->Ebuf03P = task;
                 (*baron_set_pos)(L->baron, 30.0f, -75.0f, 260.0f);
             }

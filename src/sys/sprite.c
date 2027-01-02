@@ -4,10 +4,10 @@
 
 #include "sys/sprite.h"
 #include "memory_map.h"
-#include "sys/file_queue.h"
+#include "sys/wave_queue.h"
 #include "sys/pic.h"
 #include "sys/sys.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/status_uni_tex/status_uni_tex.h"
 
 // clang-format off
@@ -22,31 +22,31 @@ ObjSpriteTex g_sprite_tex[5] = {
 };
 
 ObjSpriteTex g_sprite_status_textures[25] = {
-    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_kozuchi_gold, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_face_goemon, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_face_yae, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_frame, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_panel_left, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_item, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_item, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 16, 0, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kiseru_gold, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_koban, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_katana, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_bazooka, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kunai, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kunai_gold, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kozuchi, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_kozuchi_gold, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_bomb, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_maneki_neko, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_onigiri, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_onigiri_2, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_camera, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_face_goemon, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_face_yae, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_frame, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_panel_left, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_panel_right, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_item, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_item, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_armor, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 16, 0, 0, g_status_tex_helmet, WAVE_STATUS_UNI_TEX, 0 },
 };
 
 ObjSpritePart g_sprite_parts[11] = {
@@ -68,7 +68,7 @@ ObjSpritePart g_sprite_parts[11] = {
 void sprite_init_textures(void)
 {
     g_sys->sprite_tex_table = g_sprite_tex;
-    file_queue_add(&g_pic_sprite_req);
+    wave_queue_add(&g_pic_sprite_req);
 }
 
 void sprite_set_unk_c5f7c(int value)

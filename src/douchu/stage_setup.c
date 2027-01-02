@@ -19,7 +19,7 @@
 #include "sys/tsk.h"
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/status_uni_tex/status_uni_tex.h"
 
 // clang-format off
@@ -96,11 +96,11 @@ ObjSpritePart g_stage_setup_minimap_arrows[] = {
 
 ObjSpriteTex g_stage_setup_minimap_textures[] = {
     { 64, 32, 0x10, 0, 0, NULL, 0x0, 0 },
-    { 64, 32, 0x10, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
-    { 64, 64, 0x1, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
-    { 64, 32, 0x10, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 0x10, 0, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX, 0 },
-    { 64, 32, 0x10, 0, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, (void *) WAVE_SEGMENT_ADDR, 0x0, 0 },
+    { 64, 64, 0x1, 0, 0, (void *) WAVE_SEGMENT_ADDR, 0x0, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_kiseru_silver, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_onigiri, WAVE_STATUS_UNI_TEX, 0 },
+    { 64, 32, 0x10, 0, 0, g_status_tex_camera, WAVE_STATUS_UNI_TEX, 0 },
 };
 
 unsigned short g_stage_setup_area_starts_douchu[6] = { 0, 6, 13, 20, 30, 0xFFFF };
@@ -133,13 +133,13 @@ void stage_setup_light_follow(Task *task, Obj *obj)
     Task *player;
     Task *camera;
     ObjSolid *cam_obj;
-    AnimeCam *key;
+    AnimeCamera *key;
     float dist;
 
     if (g_sys->pl_exists == 1 && (player = g_pl_1) != NULL) {
         camera = cam_main_get_cam(player);
         cam_obj = (ObjSolid *)camera->obj_head;
-        key = (AnimeCam *)(cam_obj->AModel & ANIME_REF_MASK);
+        key = (AnimeCamera *)(cam_obj->AModel & ANIME_REF_MASK);
 
         if (0) {
         }
@@ -341,9 +341,9 @@ void stage_setup_load_stage_pl(Task *parent, unsigned short stage_no)
     PRINTF(("DEBUG 1\n"));
     stage_main_set_stage();
     PRINTF(("DEBUG 2\n"));
-    stage_main_find_file_base();
+    stage_main_find_wave_base();
     PRINTF(("DEBUG 3\n"));
-    stage_main_load_files(0);
+    stage_main_load_waves(0);
 
     PRINTF(("DEBUG 4\n"));
     g_sys->skybox_mgr_task = NULL;
@@ -385,7 +385,7 @@ void stage_setup_start_pl(Task *task)
     g_ene_mgr.ride_root = NULL;
     g_ene_mgr.attack_root = NULL;
 
-    pl_init_load_file_list();
+    pl_init_load_wave_list();
     g_sys->pl_event_mode = 1;
     g_sys->pl_exists = 0;
     g_stats.pl_count = 1;
@@ -408,8 +408,8 @@ void stage_setup_add_stage(Task *task, unsigned short stage_no)
     g_sys->pl_exists = 0;
     g_sys->stage_no = stage_no;
     stage_main_set_stage();
-    stage_main_find_file_base();
-    stage_main_load_files(0);
+    stage_main_find_wave_base();
+    stage_main_load_waves(0);
 
     g_sys->stage_add_solid = (ObjSolid *)obj_alloc_back(task, 2, 1);
     stage_main_set_model(task, g_sys->stage_add_solid);
@@ -429,9 +429,9 @@ void stage_setup_load_stage(Task *task, unsigned short stage_no)
     PRINTF(("DEBUGS 1\n"));
     stage_main_set_stage();
     PRINTF(("DEBUGS 2\n"));
-    stage_main_find_file_base();
+    stage_main_find_wave_base();
     PRINTF(("DEBUGS 3\n"));
-    stage_main_load_files(0);
+    stage_main_load_waves(0);
     g_sys->skybox_mgr_task = NULL;
 
     if (((unsigned int *)

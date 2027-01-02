@@ -17,7 +17,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 // clang-format off
 
@@ -211,11 +211,11 @@ int ocs_record_play_init(Task *task)
     task->Eflags_04 |= ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Etype2 = 251;
 
-    if (wave_uty_get_addr(FILE_OTUKITAI) == -1) {
-        wave_uty_load(FILE_OTUKITAI);
+    if (wave_uty_get_addr(WAVE_OTUKITAI) == -1) {
+        wave_uty_load(WAVE_OTUKITAI);
     }
-    if (wave_uty_get_addr(FILE_OTUKITAI_UNI_TEX) == -1) {
-        wave_uty_load(FILE_OTUKITAI_UNI_TEX);
+    if (wave_uty_get_addr(WAVE_OTUKITAI_UNI_TEX) == -1) {
+        wave_uty_load(WAVE_OTUKITAI_UNI_TEX);
     }
 
     step = g_ene_mgr.rec_steps;
@@ -489,22 +489,22 @@ void ocs_record_print(void)
 void ocs_set(Task *task, int recording)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    unsigned short file_id = g_ocs_data_files[recording];
+    unsigned short wave_no = g_ocs_data_waves[recording];
     OCS_W *step;
     OCS_BUTTON_W *input;
 
-    if (wave_uty_get_addr(file_id) == -1) {
+    if (wave_uty_get_addr(wave_no) == -1) {
         PRINTF(("================ＯＣＳの警告==================\n"));
-        PRINTF(("ocs_set: fatal: undecoded wave: %d.\n", file_id));
-        PRINTF(("automatic decode: wave %d\n", file_id));
+        PRINTF(("ocs_set: fatal: undecoded wave: %d.\n", wave_no));
+        PRINTF(("automatic decode: wave %d\n", wave_no));
         PRINTF(("==============================================\n"));
-        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys->stage_no, file_id));
+        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys->stage_no, wave_no));
         SdSet2(SD_ALL_OFF);
-        wave_uty_load(file_id);
+        wave_uty_load(wave_no);
     }
 
-    step = (OCS_W *)GetAddress((int)g_ocs_data_steps[recording], (unsigned int)file_id);
-    input = (OCS_BUTTON_W *)GetAddress((int)g_ocs_data_btns[recording], (unsigned int)file_id);
+    step = (OCS_W *)GetAddress((int)g_ocs_data_steps[recording], (unsigned int)wave_no);
+    input = (OCS_BUTTON_W *)GetAddress((int)g_ocs_data_btns[recording], (unsigned int)wave_no);
     task->Eocs_inputs = input;
     task->Eocs_time = input->time;
 
@@ -524,22 +524,22 @@ void ocs_set(Task *task, int recording)
 void ocs_set_no_pos(Task *task, int recording)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    unsigned short file_id = g_ocs_data_files[recording];
+    unsigned short wave_no = g_ocs_data_waves[recording];
     OCS_W *step;
     OCS_BUTTON_W *input;
 
-    if (wave_uty_get_addr(file_id) == -1) {
+    if (wave_uty_get_addr(wave_no) == -1) {
         PRINTF(("================ＯＣＳの警告==================\n"));
-        PRINTF(("ocs_set_no_pos: fatal: undecoded wave: %d.\n", file_id));
-        PRINTF(("automatic decode: wave %d\n", file_id));
+        PRINTF(("ocs_set_no_pos: fatal: undecoded wave: %d.\n", wave_no));
+        PRINTF(("automatic decode: wave %d\n", wave_no));
         PRINTF(("==============================================\n"));
-        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys->stage_no, file_id));
+        PRINTF(("echo \"stage %d  ocs_wave %d\" | mail usr00751\n", g_sys->stage_no, wave_no));
         SdSet2(SD_ALL_OFF);
-        wave_uty_load(file_id);
+        wave_uty_load(wave_no);
     }
 
-    step = ocs_record_get_data(g_ocs_data_steps[recording], file_id);
-    input = ocs_record_get_data(g_ocs_data_btns[recording], file_id);
+    step = ocs_record_get_data(g_ocs_data_steps[recording], wave_no);
+    input = ocs_record_get_data(g_ocs_data_btns[recording], wave_no);
     task->Eocs_inputs = input;
     task->Eocs_time = input->time;
     task->Eocs_steps = ++step;

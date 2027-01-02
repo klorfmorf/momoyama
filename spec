@@ -2,7 +2,7 @@
  * ROM segments in the makerom format (see README.md).
  *
  * configure.py generates the included files in build/<version>/spec/ (see tools/configure/spec_lists.py). The file
- * ordering must match include/files.h.
+ * ordering must match include/waves.h.
  *
  * codesegment.o and the _obj.o files are linked from the objects listed in src/<directory>/files.txt.
  */
@@ -40,24 +40,24 @@ beginseg
 endseg
 
 beginseg
-    name    "file_4"
+    name    "wave_4"
     flags   OBJECT
     number  11
-    include "src/sys/file_4.o"
+    include "src/sys/wave_4.o"
 endseg
 
 beginseg
-    name    "file_5"
+    name    "wave_5"
     flags   OBJECT
     number  12
-    include "src/sys/file_5.o"
+    include "src/sys/wave_5.o"
 endseg
 
 beginseg
-    name    "file_6"
+    name    "wave_6"
     flags   OBJECT
     number  13
-    include "src/sys/file_6.o"
+    include "src/sys/wave_6.o"
 endseg
 
 beginseg
@@ -195,9 +195,9 @@ beginwave
     include "ascii"
     include "pakfiler_tex"
     include "sprite"
-    include "file_4"
-    include "file_5"
-    include "file_6"
+    include "wave_4"
+    include "wave_5"
+    include "wave_6"
     include "rail_data"
     include "frame_bufs"
     include "amem_heap"

@@ -17,7 +17,7 @@
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/ending_photo/ending_photo.h"
 #include "gfx/ending_space/ending_space.h"
 #include "gfx/haikei_space/haikei_space.h"
@@ -202,7 +202,7 @@ Task *xpot_create(Task *task, float x, float y, float z)
 
     model = okutani_add_solid(escape_pod, ANIME_MODEL(g_ending_space_pod_dl),
                               g_gfx_data_lit_tex_edge_dl, L->link.x, L->link.y, L->link.z, 0, 0, 0,
-                              0.1f, 0.1f, 0.1f, FILE_ENDING_SPACE, 0);
+                              0.1f, 0.1f, 0.1f, WAVE_ENDING_SPACE, 0);
     L->model = model;
     PRINTF(("xpot_create: out \n"));
     return escape_pod;
@@ -298,19 +298,19 @@ Task *spback_create(Task *task, float x, float y, int mode)
         case SPBACK_SPACE:
             L->image->flags = 0x2009;
             L->image->tex_data =
-                (unsigned char *)GetAddress((int)g_haikei_space_tex_1, FILE_HAIKEI_SPACE);
+                (unsigned char *)GetAddress((int)g_haikei_space_tex_1, WAVE_HAIKEI_SPACE);
             L->image->pal_data = (unsigned char *)GetAddress(
-                (int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE);
-            L->image->file_id = FILE_HAIKEI_SPACE;
+                (int)(g_haikei_space_tex_1 + 640 * 240), WAVE_HAIKEI_SPACE);
+            L->image->wave_no = WAVE_HAIKEI_SPACE;
             break;
 
         case SPBACK_SUNSET:
             L->image->flags = 0xA009;
             L->image->tex_data =
-                (unsigned char *)GetAddress((int)g_haikei_sunset_tex_1, FILE_HAIKEI_SUNSET);
+                (unsigned char *)GetAddress((int)g_haikei_sunset_tex_1, WAVE_HAIKEI_SUNSET);
             L->image->pal_data = (unsigned char *)GetAddress(
-                (int)(g_haikei_sunset_tex_1 + 640 * 240), FILE_HAIKEI_SUNSET);
-            L->image->file_id = FILE_HAIKEI_SUNSET;
+                (int)(g_haikei_sunset_tex_1 + 640 * 240), WAVE_HAIKEI_SUNSET);
+            L->image->wave_no = WAVE_HAIKEI_SUNSET;
             break;
     }
 
@@ -396,11 +396,11 @@ Task *spback2_create(Task *task, float x, float y, int draw_list)
         return NULL;
     }
 
-    texels = GetAddress((int)g_haikei_space_tex_1, FILE_HAIKEI_SPACE);
+    texels = GetAddress((int)g_haikei_space_tex_1, WAVE_HAIKEI_SPACE);
     L->image->tex_data = (unsigned char *)texels;
-    palette = GetAddress((int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE);
+    palette = GetAddress((int)(g_haikei_space_tex_1 + 640 * 240), WAVE_HAIKEI_SPACE);
     L->image->pal_data = (unsigned char *)palette;
-    L->image->file_id = FILE_HAIKEI_SPACE;
+    L->image->wave_no = WAVE_HAIKEI_SPACE;
     L->image->u = x;
     L->image->v = y;
     L->image->flags = 0x2019;
@@ -467,7 +467,7 @@ Task *ending_objs_dancin_portrait_create(Task *task, float x, float y, float z)
     L->gfx = g_ending_objs_portrait_dl;
     model = okutani_add_solid(dancin, ANIME_MODEL(g_ending_space_danshin_dl),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                              0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, FILE_ENDING_SPACE, 0);
+                              0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, WAVE_ENDING_SPACE, 0);
     model->header.pri--;
 
     gSPDisplayList(g_opening_ldl++, L->gfx);
@@ -527,7 +527,7 @@ Task *ending_objs_lily_portrait_create(Task *task, float x, float y, float z)
     L->gfx = g_ending_objs_portrait_dl;
     model = okutani_add_solid(lily, ANIME_MODEL(g_ending_space_ranko_dl),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                              0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, FILE_ENDING_SPACE, 0);
+                              0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, WAVE_ENDING_SPACE, 0);
     model->header.pri--;
 
     gSPDisplayList(g_opening_ldl++, L->gfx);
@@ -582,7 +582,7 @@ Task *kirakira_create(Task *task, float x, float y, float z, float scale)
     L->gfx = g_okutani_kiran_dl;
     L->model = okutani_add_solid(twinkle, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME,
                                  (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                                 0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
+                                 0, 0, 0, scale, scale, scale, WAVE_KIRAKIRA, 0);
     L->model->header.pri++;
 
     gSPDisplayList(g_opening_ldl++, L->gfx);
@@ -591,7 +591,7 @@ Task *kirakira_create(Task *task, float x, float y, float z, float scale)
 
     L->model2 = okutani_add_solid(twinkle, ANIME_MODEL(g_kirakira_dl_170),
                                   (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
-                                  0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
+                                  0, 0, 0, scale, scale, scale, WAVE_KIRAKIRA, 0);
     L->model2->header.pri += 2;
     gSPDisplayList(g_opening_ldl++, L->gfx);
     gDPSetEnvColor(g_opening_ldl++, 0x60, 0x60, 0xFF, 0);
@@ -736,7 +736,7 @@ Task *ending_objs_impact_create(Task *task, float x, float y, float z)
     ENDING_OBJS_IMPACT_WORK(impact)->y = y;
     ENDING_OBJS_IMPACT_WORK(impact)->z = z;
     okutani_add_solid(impact, (unsigned int)g_impact_anim_39B0 + ANIME_KIND_ANIME,
-                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f, FILE_IMPACT,
+                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f, WAVE_IMPACT,
                       0);
 
     return impact;
@@ -753,7 +753,7 @@ Task *ending_objs_cockpit_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(cockpit, ANIME_MODEL(g_ending_space_cockpit_dl), g_gfx_data_lit_opa_dl, x, y,
-                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_SPACE, 0);
+                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, WAVE_ENDING_SPACE, 0);
     return cockpit;
 }
 
@@ -777,7 +777,7 @@ Task *ending_objs_earth_create(Task *task, float x, float y, float z)
     }
 
     okutani_add_solid(earth, ANIME_MODEL(g_ending_space_earth_dl), g_gfx_data_lit_tex_edge_dl, x, y,
-                      z, 0x8000, 0x8000, 0x8000, 0.3f, 0.3f, 0.3f, FILE_ENDING_SPACE, 0);
+                      z, 0x8000, 0x8000, 0x8000, 0.3f, 0.3f, 0.3f, WAVE_ENDING_SPACE, 0);
     return earth;
 }
 
@@ -897,8 +897,8 @@ Task *ending_objs_space_create(Task *task, float x, float y, float z, int draw_l
         return NULL;
     }
 
-    texels = GetAddress((int)g_haikei_space_tex_1, FILE_HAIKEI_SPACE);
-    palette = GetAddress((int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE);
+    texels = GetAddress((int)g_haikei_space_tex_1, WAVE_HAIKEI_SPACE);
+    palette = GetAddress((int)(g_haikei_space_tex_1 + 640 * 240), WAVE_HAIKEI_SPACE);
     ENDING_OBJS_SPACE_WORK(space)->alpha = alpha;
     model = okutani_add_solid(space, g_make_space(texels, palette) + ANIME_KIND_MODEL,
                               g_gfx_data_lit_opa_dl, x, y, z, 0, 0, 0, 50.0f, 50.0f, 50.0f, 0, 0);
@@ -1030,7 +1030,7 @@ Task *ending_objs_photo_create(Task *task, unsigned char r1, unsigned char g1, u
     ENDING_OBJS_PHOTO_WORK(photo)->b2 = b2;
     ENDING_OBJS_PHOTO_WORK(photo)->alpha = 0.0f;
 
-    g_ending_objs_photo_img = (*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
+    g_ending_objs_photo_img = (*GetAddress)((int)g_ending_photo_tex_1, WAVE_ENDING_PHOTO);
     ending_objs_photo_make();
     yamamoto_alloc_solid_back(photo, 9);
     return photo;

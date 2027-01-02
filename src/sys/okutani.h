@@ -10,8 +10,8 @@
 
 ObjSolid *okutani_add_solid(Task *task, unsigned int id, Gfx *gfx, float x, float y, float z,
                             unsigned short rot_x, unsigned short rot_y, unsigned short rot_z,
-                            float scale_x, float scale_y, float scale_z, unsigned short file0,
-                            unsigned short file1);
+                            float scale_x, float scale_y, float scale_z, unsigned short wave0,
+                            unsigned short wave1);
 void okutani_copy_solid_transform(ObjSolid *src, ObjSolid *dst);
 int okutani_rand(int range);
 int okutani_rand_bool(void);
@@ -22,7 +22,7 @@ Gfx *okutani_set_env_color_2(Task *task, Gfx *dl, int r, int g, int b, int a);
 Gfx *okutani_set_prim_env_color(Task *task, Gfx *dl, int prim_r, int prim_g, int prim_b, int prim_a,
                                 int env_r, int env_g, int env_b, int env_a);
 void okutani_set_anim(ObjSolid *obj, unsigned int id, unsigned char frame_count,
-                      unsigned short file_id);
+                      unsigned short wave_no);
 void okutani_init_tex_anim(ObjSolid *obj, unsigned int *images, int i);
 int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned char count,
                           unsigned char delay);

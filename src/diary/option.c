@@ -15,7 +15,7 @@
 #include "sys/warp.h"
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/diary_uni/diary_uni.h"
 
 typedef enum OptionState {
@@ -894,7 +894,7 @@ Task *option_create(Task *task)
 {
     Task *option;
     int sprite;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     Task *hata;
     Task *fade;
     OptionWork *L;
@@ -905,8 +905,8 @@ Task *option_create(Task *task)
         return NULL;
     }
 
-    wave_uty_load(FILE_DIARY_UNI);
-    sprite = yamamoto_alloc_tex(0x20, 0x40, 0x10, 0, g_diary_uni_tex_1, FILE_DIARY_UNI);
+    wave_uty_load(WAVE_DIARY_UNI);
+    sprite = yamamoto_alloc_tex(0x20, 0x40, 0x10, 0, g_diary_uni_tex_1, WAVE_DIARY_UNI);
     g_option_icons = sprite;
     yamamoto_set_font_pal(g_diary_dl, 0);
     camera = link2D_create_camera(option, 2, 0);

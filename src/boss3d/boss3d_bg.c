@@ -14,7 +14,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/boss3d_uni/boss3d_uni.h"
 #include "gfx/haikei_congratulations/haikei_congratulations.h"
 #include "gfx/haikei_sky/haikei_sky.h"
@@ -28,10 +28,10 @@ Boss3dBgCubeModel g_boss3d_bg_cube_models[1] = { { 0, 0, 2.0f } };
 
 Boss3dBgImg g_boss3d_bg_imgs[5] = {
     { 0, 0, 0, { 0, 0 } },
-    { (int)g_haikei_congratulations_tex_1, 0, FILE_HAIKEI_CONGRATULATIONS, { 0, 0 } },
-    { (int)g_haikei_sunset_tex_1, (int)(g_haikei_sunset_tex_1 + 640 * 240), FILE_HAIKEI_SUNSET, { 0, 0 } },
-    { (int)g_haikei_sky_tex_1, (int)(g_haikei_sky_tex_1 + 640 * 240), FILE_HAIKEI_SKY, { 0, 0 } },
-    { (int)g_haikei_space_tex_1, (int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE, { 0, 0 } },
+    { (int)g_haikei_congratulations_tex_1, 0, WAVE_HAIKEI_CONGRATULATIONS, { 0, 0 } },
+    { (int)g_haikei_sunset_tex_1, (int)(g_haikei_sunset_tex_1 + 640 * 240), WAVE_HAIKEI_SUNSET, { 0, 0 } },
+    { (int)g_haikei_sky_tex_1, (int)(g_haikei_sky_tex_1 + 640 * 240), WAVE_HAIKEI_SKY, { 0, 0 } },
+    { (int)g_haikei_space_tex_1, (int)(g_haikei_space_tex_1 + 640 * 240), WAVE_HAIKEI_SPACE, { 0, 0 } },
 };
 
 Gfx g_boss3d_bg_cube_dl[] = {
@@ -77,7 +77,7 @@ void boss3d_bg_cube_init(Task *task, ObjSolid *obj)
     kind = cube_all_work->kind;
     model = okutani_add_solid(task, g_boss3d_bg_cube_models[kind].model, g_boss3d_bg_cube_dl, 0.0f,
                               0.0f, 0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f,
-                              g_boss3d_bg_cube_models[kind].file_id, 0);
+                              g_boss3d_bg_cube_models[kind].wave_no, 0);
     cube_all_work->kind_changed = 0;
     cube_all_work->model = model;
     model->header.pri = 2;
@@ -110,7 +110,7 @@ void boss3d_bg_cube_main(Task *task, ObjSolid *obj)
     if (cube_all_work->kind_changed) {
         kind = cube_all_work->kind;
         model->AModel = g_boss3d_bg_cube_models[kind].model;
-        model->SegWave[0].file_id = g_boss3d_bg_cube_models[kind].file_id;
+        model->SegWave[0].wave_no = g_boss3d_bg_cube_models[kind].wave_no;
         task->BScube_parallax = g_boss3d_bg_cube_models[kind].parallax;
         wave_uty_set_solid_segments(model);
         cube_all_work->kind_changed = 0;
@@ -180,16 +180,16 @@ Task *boss3d_bg_create(unsigned char mode)
 void boss3d_bg_init(Task *task, ObjSolid *obj)
 {
     ObjGbg *image = (ObjGbg *)obj_alloc_back(task, 5, 1);
-    unsigned short file_id;
+    unsigned short wave_no;
     int texels;
     int palette;
 
     if (image != NULL) {
         texels = g_boss3d_bg_imgs[task->BSbg_mode].texels;
         palette = g_boss3d_bg_imgs[task->BSbg_mode].palette;
-        file_id = g_boss3d_bg_imgs[task->BSbg_mode].file_id;
+        wave_no = g_boss3d_bg_imgs[task->BSbg_mode].wave_no;
         image->header.pri = 2;
-        image->file_id = file_id;
+        image->wave_no = wave_no;
 
         if (task->BSbg_mode == BOSS3D_BG_STILL) {
             image->flags = 0x2000 | 0x2;
@@ -215,8 +215,8 @@ void boss3d_bg_init(Task *task, ObjSolid *obj)
         image->max_x = 0;
         image->min_y = 319;
         image->max_y = 239;
-        image->tex_data = (unsigned char *)GetAddress(texels, file_id);
-        image->pal_data = (unsigned char *)GetAddress(palette, file_id);
+        image->tex_data = (unsigned char *)GetAddress(texels, wave_no);
+        image->pal_data = (unsigned char *)GetAddress(palette, wave_no);
         tsk_chg(boss3d_bg_start);
     }
 }
@@ -258,7 +258,7 @@ void boss3d_bg_sunset_main(Task *task, ObjSolid *obj)
     float z;
     float top;
     float left;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ObjGbg *image = (ObjGbg *)obj;
 
     camera = &boss3D_all_work->view;
@@ -313,7 +313,7 @@ void boss3d_bg_sky_main(Task *task, ObjSolid *obj)
     float screen_y;
     float depth;
     Gfx *gfx;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
     Boss3d *work = boss3D_all_work;
     Boss3dStage *stage = &boss3D_all_work->stage;
     ObjSolid *model = (ObjSolid *)boss3D_all_work->stage_task->obj_head->next;
@@ -408,7 +408,7 @@ void boss3d_bg_space_main(Task *task, ObjSolid *obj)
     float z;
     float top;
     Task *backdrop = task;
-    AnimeCam *camera;
+    AnimeCamera *camera;
     ObjGbg *image = (ObjGbg *)obj;
 
     camera = &boss3D_all_work->view;
@@ -448,7 +448,7 @@ void boss3d_bg_flash_init(Task *task, ObjSolid *obj)
     Gfx *list;
     ObjSolid *model = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_99F0),
                                         g_impact_atk_flash_dl, 0.0f, 0.0f, -800.0f, 0x8000, 0x8000,
-                                        0x8000, 1.2f, 1.2f, 1.2f, FILE_BOSS3D_UNI, 0);
+                                        0x8000, 1.2f, 1.2f, 1.2f, WAVE_BOSS3D_UNI, 0);
 
     task->BSflash_is_new = 0;
     task->BSflash_r = 0;
@@ -465,7 +465,7 @@ void boss3d_bg_flash_init(Task *task, ObjSolid *obj)
 void boss3d_bg_flash_main(Task *task, ObjSolid *obj)
 {
     ObjSolid *model = obj;
-    AnimeCam *camera = &boss3D_all_work->view;
+    AnimeCamera *camera = &boss3D_all_work->view;
 
     if (task->BSflash_is_new) {
         task->BSflash_is_new = 0;

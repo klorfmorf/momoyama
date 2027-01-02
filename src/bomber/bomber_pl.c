@@ -20,7 +20,7 @@
 #include "sys/solid_atari.h"
 #include "sys/sys.h"
 #include "sys/tsk.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 #include "gfx/impact/impact.h"
 
 // clang-format off
@@ -206,20 +206,20 @@ void bomber_pl_init(Task *task, ObjSolid *obj)
     BOMBER_PL_WORK(task)->BOMBER_PL_SPRAY_Z = 0.0f;
 
     legs = tsk_create_model_last(bomber_pl_legs_main, 0, g_bomber_dl_lit, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                                 0.1f, 0.1f, 0.1f, FILE_IMPACT, 0);
+                                 0.1f, 0.1f, 0.1f, WAVE_IMPACT, 0);
     BOMBER_WORK(legs)->game = game;
     BOMBER_PL_WORK(legs)->pl = task;
     BOMBER_PL_WORK(legs)->BOMBER_PL_ANIM = -1;
 
     torso = tsk_create_model_last(bomber_pl_torso_main, 0, g_bomber_dl_lit, 0.0f, 0.0f, 0.0f, 0, 0,
-                                  0, 0.1f, 0.1f, 0.1f, FILE_IMPACT, 0);
+                                  0, 0.1f, 0.1f, 0.1f, WAVE_IMPACT, 0);
     BOMBER_WORK(torso)->game = game;
     BOMBER_PL_WORK(torso)->pl = task;
     BOMBER_PL_WORK(torso)->legs = legs;
     BOMBER_PL_WORK(torso)->BOMBER_PL_ANIM = -1;
 
     head = tsk_create_model_last(bomber_pl_head_main, 0, g_bomber_dl_lit, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                                 0.1f, 0.1f, 0.1f, FILE_IMPACT, 0);
+                                 0.1f, 0.1f, 0.1f, WAVE_IMPACT, 0);
     BOMBER_WORK(head)->game = game;
     BOMBER_PL_WORK(head)->pl = task;
     BOMBER_PL_WORK(head)->BOMBER_PL_ANIM = -1;

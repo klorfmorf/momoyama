@@ -89,7 +89,7 @@ unsigned char g_cam_look_joy_cam_saved_draw;
 
 void cam_look_after(Task *task, ObjSolid *obj)
 {
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     cam_look_turn_pl_objs(task, key);
 
@@ -109,7 +109,7 @@ void cam_look_after(Task *task, ObjSolid *obj)
 void cam_look_key_orbit(Task *task, unsigned short angle, float offset, float depth)
 {
     ObjSolid *obj = (ObjSolid *)task->obj_head;
-    AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *key = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
     float limit;
     float step[3];
     float move[3];
@@ -177,7 +177,7 @@ void cam_look_key_orbit(Task *task, unsigned short angle, float offset, float de
     task->Crequested_mode = task->Cmode = g_cam_update_mode_req;
 }
 
-void cam_look_check_btns(Task *task, AnimeCam *key)
+void cam_look_check_btns(Task *task, AnimeCamera *key)
 {
     float step[3];
     float move[3];
@@ -362,7 +362,7 @@ void cam_look_joy_cam_exit(Task *task)
     }
 }
 
-void cam_look_turn_pl_objs(Task *task, AnimeCam *key)
+void cam_look_turn_pl_objs(Task *task, AnimeCamera *key)
 {
     float sin;
     float cos;

@@ -25,7 +25,7 @@ unsigned char  g_cam_update_mode_req;
 
 void cam_update_main(Task *task, ObjSolid *obj)
 {
-    AnimeCam *motion = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
+    AnimeCamera *motion = (AnimeCamera *)(obj->AModel & ANIME_REF_MASK);
 
     if (g_cam_obj->hidden != 0) {
         g_cam_update_obj_hidden = g_cam_obj->hidden;
@@ -100,7 +100,7 @@ void cam_update_main(Task *task, ObjSolid *obj)
     cam_mode_key_move(task, motion);
 }
 
-int cam_update_place_key(Task *task, AnimeCam *motion)
+int cam_update_place_key(Task *task, AnimeCamera *motion)
 {
     float sin;
     float q;
@@ -181,7 +181,7 @@ int cam_update_place_key(Task *task, AnimeCam *motion)
     return 0;
 }
 
-void cam_update_ease_look_scale(Task *task, AnimeCam *motion)
+void cam_update_ease_look_scale(Task *task, AnimeCamera *motion)
 {
     if (task->Clook_scale_target < task->Clook_scale) {
         if (task->Clook_scale - task->Clook_scale_target < 16) {
@@ -199,7 +199,7 @@ void cam_update_ease_look_scale(Task *task, AnimeCam *motion)
     }
 }
 
-void cam_update_set_pitch(Task *task, AnimeCam *motion)
+void cam_update_set_pitch(Task *task, AnimeCamera *motion)
 {
     Vec3f out;
     Vec3f dir;

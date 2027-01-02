@@ -22,7 +22,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 #ifdef EUROPE
 #define ene_util_set_anim ene_util_2_set_anim
@@ -53,9 +53,9 @@ typedef enum SasukeJoinDemoStep {
 // <<<<< data >>>>>
 int g_sasuke_join_demo_face_point[3] = { -10, -60, 299 };
 
-unsigned short g_sasuke_join_demo_parts_waves[] = { FILE_SASUKE_BATTERY, 0 };
+unsigned short g_sasuke_join_demo_parts_waves[] = { WAVE_SASUKE_BATTERY, 0 };
 
-unsigned short g_sasuke_join_demo_body_waves[] = { FILE_SASUKE_DEMO, 0 };
+unsigned short g_sasuke_join_demo_body_waves[] = { WAVE_SASUKE_DEMO, 0 };
 // clang-format on
 
 void sasuke_join_demo_init(Task *task, ObjSolid *obj)
@@ -133,14 +133,14 @@ void sasuke_join_demo_wait_sound(Task *task, ObjSolid *obj)
 void sasuke_join_demo_set_dracam(Task *task, ObjSolid *obj)
 {
     SasukeJoinDemoWork *work = task->Etask_work;
-    AnimeCam *key;
+    AnimeCamera *key;
 
     if (task->Etimer-- > 0) {
         return;
     }
 
     PRINTF(("DEMO: ドラカムセット\n"));
-    work->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    work->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
     work->cam = (*dracam_create)(task, 0);
     work->light = (*dralig_create)(task, 0);
 
@@ -217,24 +217,24 @@ void sasuke_join_demo_set_parts(Task *task, ObjSolid *obj)
                                            305.0f, 0x1CF);
         work->battery_black = part;
         if (work->battery_black != NULL) {
-            work->battery_black->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-            work->battery_black->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+            work->battery_black->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+            work->battery_black->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
         }
 
         part =
             (*ene_util_2_effect_create)(task, sasuke_join_demo_body_init, 8.0f, -7.0f, -166.0f, 0);
         work->body = part;
         if (work->body != NULL) {
-            work->body->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-            work->body->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+            work->body->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+            work->body->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
         }
 
         part = (*ene_util_2_effect_create)(task, sasuke_join_demo_battery_red_init, 8.0f, -7.0f,
                                            -166.0f, 0);
         work->battery_red = part;
         if (work->battery_red != NULL) {
-            work->battery_red->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-            work->battery_red->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+            work->battery_red->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+            work->battery_red->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
         }
 
         (*flag_set)(SAVE_FLAG_SASUKE_HEAD_OUT);
@@ -402,8 +402,8 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
                 ((ObjSolid *)work->battery_red->obj_head)->ty,
                 ((ObjSolid *)work->battery_red->obj_head)->tz, 0x8000);
             if (sparkle != NULL) {
-                sparkle->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-                sparkle->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+                sparkle->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+                sparkle->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
                 sparkle->Etimer = task->Etimer;
                 sparkle->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
             }
@@ -448,8 +448,8 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
                                                   ((ObjSolid *)work->battery_black->obj_head)->tz,
                                                   0x8000);
             if (sparkle != NULL) {
-                sparkle->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-                sparkle->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+                sparkle->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+                sparkle->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
                 sparkle->Etimer = task->Etimer;
                 sparkle->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
             }
@@ -486,8 +486,8 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
                                                   ((ObjSolid *)work->body->obj_head)->ty,
                                                   ((ObjSolid *)work->body->obj_head)->tz, 0x8000);
             if (sparkle != NULL) {
-                sparkle->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-                sparkle->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+                sparkle->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+                sparkle->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
                 sparkle->Etimer = task->Etimer;
                 sparkle->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
             }
@@ -550,8 +550,8 @@ void sasuke_join_demo_main(Task *task, ObjSolid *obj)
                 work->sasuke = (*ene_util_2_effect_create)(task, sasuke_join_demo_sasuke_init,
                                                            -14.0f, -59.0f, -364.0f, 0);
                 if (work->sasuke != NULL) {
-                    work->sasuke->file.file_id = FILE_SASUKE_JOIN_DEMO_TLB;
-                    work->sasuke->file.data = (*wave_uty_get_addr)(FILE_SASUKE_JOIN_DEMO_TLB);
+                    work->sasuke->wave.wave_no = WAVE_SASUKE_JOIN_DEMO_TLB;
+                    work->sasuke->wave.data = (*wave_uty_get_addr)(WAVE_SASUKE_JOIN_DEMO_TLB);
                     work->sasuke->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
                     ((ObjSolid *)work->sasuke->obj_head)->header.pri = 11;
                     (*SdSet2)(0x148);
@@ -910,7 +910,7 @@ void sasuke_join_demo_sasuke_idle(Task *task, ObjSolid *obj) {}
 void sasuke_join_demo_sparkle_init(Task *task, ObjSolid *obj)
 {
     task->Eflags_08 |= ENE_ATTR_KEEP_RUNNING;
-    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_FILE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
+    task->Eflags_04 = ENE_FLAG_TEX_ANIMATE | ENE_FLAG_TEX_WAVE_2 | ENE_FLAG_VISIBLE | ENE_FLAG_MOVE;
     task->Etype2 = 1;
 
     (*ene_util_set_model)(task, 5);
@@ -1045,7 +1045,7 @@ int sasuke_join_demo_load_parts_step(void)
 
 void sasuke_join_demo_clear_parts(void)
 {
-    (*wave_uty_clear_file)(FILE_SASUKE_BATTERY);
+    (*wave_uty_clear)(WAVE_SASUKE_BATTERY);
 }
 
 int sasuke_join_demo_load_body_step(void)

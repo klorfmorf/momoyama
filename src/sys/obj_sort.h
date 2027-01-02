@@ -15,8 +15,8 @@ void obj_sort_clear_layers(ObjLayer *layers);
 void obj_sort_zero_layers(void *dst);
 void obj_sort_disable(void);
 void obj_sort_cull_solids(void);
-void obj_sort_cull_solid(ObjSolid *solid, AnimeCam *camera);
-unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCam *camera, float dir_x, float dir_y,
-                                      float dir_z, float scale, float radius);
+void obj_sort_cull_solid(ObjSolid *solid, AnimeCamera *camera);
+unsigned char obj_sort_test_view_cone(ObjSolid *solid, AnimeCamera *camera, float dir_x,
+                                      float dir_y, float dir_z, float scale, float radius);
 
 #endif  // SYS_OBJ_SORT_H

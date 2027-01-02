@@ -283,7 +283,7 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
     switch (task->Emap_step) {
         case 0:
             obj_alloc_free_all(task);
-            addr = wave_uty_get_addr(*g_ene_common_kinds[task->Emap_kind - 1]->file_id);
+            addr = wave_uty_get_addr(*g_ene_common_kinds[task->Emap_kind - 1]->wave_no);
             PRINTF(("TEX DATA ADDR %d,%8x\n", task->Emap_kind, addr));
 
             if (g_sys_real.stage_group == STAGE_GROUP_DOUCHU) {
@@ -299,13 +299,13 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
 
             if (colors == 0) {
                 PRINTF(("FULL COLOR\n"));
-                g_stage_setup_minimap_textures[1].file =
-                    *g_ene_common_kinds[task->Emap_kind - 1]->file_id;
-                PRINTF(("CHARA CHARA %8x,%d\n", addr, g_stage_setup_minimap_textures[1].file));
+                g_stage_setup_minimap_textures[1].wave =
+                    *g_ene_common_kinds[task->Emap_kind - 1]->wave_no;
+                PRINTF(("CHARA CHARA %8x,%d\n", addr, g_stage_setup_minimap_textures[1].wave));
             } else {
                 PRINTF(("16 COLOR\n"));
-                g_stage_setup_minimap_textures[2].file =
-                    *g_ene_common_kinds[task->Emap_kind - 1]->file_id;
+                g_stage_setup_minimap_textures[2].wave =
+                    *g_ene_common_kinds[task->Emap_kind - 1]->wave_no;
             }
 
             if (obj_alloc_back(task, 1, 1) == NULL) {
@@ -352,7 +352,7 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
                 PRINTF(("16 COLOR2\n"));
                 sprite_set_parts_and_textures(sprite, &g_stage_setup_minimap_frames[1],
                                               g_stage_setup_minimap_textures);
-                sprite->palette = (unsigned short *)(FILE_SEGMENT_ADDR + 0x800);
+                sprite->palette = (unsigned short *)(WAVE_SEGMENT_ADDR + 0x800);
                 sprite->pal_slot = 15;
             }
 

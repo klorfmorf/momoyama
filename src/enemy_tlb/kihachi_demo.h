@@ -13,7 +13,7 @@ typedef struct KihachiDemoSubWork {
     /* 0x0C */ Task *mizuyura;
     /* 0x10 */ Task *light;
     /* 0x14 */ Task *cam;
-    /* 0x18 */ AnimeCam *key;
+    /* 0x18 */ AnimeCamera *key;
 } KihachiDemoSubWork;  // size = 0x1C
 
 typedef struct KihachiDemoWork {

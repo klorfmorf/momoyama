@@ -20,7 +20,7 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 #include "sys/wave_uty.h"
-#include "files/enums.h"
+#include "waves/enums.h"
 
 typedef enum YaesannyuuDemoStep {
     PL_WALK_STEP = 0,
@@ -87,8 +87,8 @@ void yaesannyuu_demo_start(Task *task, ObjSolid *obj)
     PRINTF(("DEMO: ヤエ参入デモスタート!!\n"));
     L->yae = (*ene_util_2_effect_create)(task, yaesannyuu_demo_yae_init, 2.0f, 88.0f, -9.0f, 0x200);
     if (L->yae != NULL) {
-        L->yae->file.file_id = FILE_YAESANNYUU_DEMO_TLB;
-        L->yae->file.data = (*wave_uty_get_addr)(FILE_YAESANNYUU_DEMO_TLB);
+        L->yae->wave.wave_no = WAVE_YAESANNYUU_DEMO_TLB;
+        L->yae->wave.data = (*wave_uty_get_addr)(WAVE_YAESANNYUU_DEMO_TLB);
     }
 
     task->Eplayer->tx = 13.0f;
@@ -99,7 +99,7 @@ void yaesannyuu_demo_start(Task *task, ObjSolid *obj)
     g_pl_1->Pangle = 0x200;
     (*ene_talk_lock_input)();
     g_cam_obj->hidden = 1;
-    L->key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+    L->key = (AnimeCamera *)(g_cam_obj->AModel & ANIME_REF_MASK);
 
     L->cam = (*dracam_create)(task, 0);
     (*dracam_set_cam)(L->cam, L->key);

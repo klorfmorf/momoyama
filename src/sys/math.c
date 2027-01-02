@@ -58,7 +58,7 @@ unsigned short math_atan2(float y, float x)
     return (float)(angle * 512.0f / M_PI);
 }
 
-float math_project_to_view(AnimeCam *camera, float x, float y, float z, float *view_x,
+float math_project_to_view(AnimeCamera *camera, float x, float y, float z, float *view_x,
                            float *view_y)
 {
     float dir[3];
@@ -87,7 +87,7 @@ float math_project_to_view(AnimeCam *camera, float x, float y, float z, float *v
     return scale;
 }
 
-float math_project_to_screen(AnimeCam *camera, float x, float y, float z, float *screen_x,
+float math_project_to_screen(AnimeCamera *camera, float x, float y, float z, float *screen_x,
                              float *screen_y)
 {
     Vp *vp = &g_anime_default_viewport;

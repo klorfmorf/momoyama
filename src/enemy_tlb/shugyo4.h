@@ -68,7 +68,7 @@ typedef struct Shugyo4TalkWork {
 #define SHUGYO4_TALK_WORK(task) ((Shugyo4TalkWork *)&(task)->work.E.buf[0])
 
 Task *shugyo4_start_task(Task *parent, TaskFunc func, unsigned char category);
-void shugyo4_load_files(void);
+void shugyo4_load_waves(void);
 void shugyo4_tinfo_load_sprites(void);
 void shugyo4_tinfo_free_sprites(void);
 void shugyo4_nop(void);

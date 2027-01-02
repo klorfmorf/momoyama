@@ -34,13 +34,13 @@ void bomber_bigs_init(Task *task, ObjSolid *obj)
     }
 
     BOMBER_SPAWNER_WORK(task)->spawn = spawn;
-    BOMBER_SPAWNER_WORK(task)->file_id = g_bomber_util_files[room][6];
+    BOMBER_SPAWNER_WORK(task)->wave_no = g_bomber_util_waves[room][6];
     tsk_chg_run(bomber_bigs_main);
 }
 
 void bomber_bigs_main(Task *task, ObjSolid *obj)
 {
-    unsigned short file_id = BOMBER_SPAWNER_WORK(task)->file_id;
+    unsigned short wave_no = BOMBER_SPAWNER_WORK(task)->wave_no;
     BomberGame *game = BOMBER_SPAWNER_WORK(task)->game;
     BomberSpawn *spawn = BOMBER_SPAWNER_WORK(task)->spawn;
     float distance = game->distance / 1000.0f;
@@ -51,7 +51,7 @@ void bomber_bigs_main(Task *task, ObjSolid *obj)
 
     while (spawn->kind >= 0 && spawn->z <= distance) {
         actor = tsk_create_model_last(g_bomber_big_data_kinds[spawn->kind], 0, NULL, 0.0f, 0.0f,
-                                      0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, file_id, 0);
+                                      0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, wave_no, 0);
         if (actor != NULL) {
             game->bigs[count] = actor;
             count++;
