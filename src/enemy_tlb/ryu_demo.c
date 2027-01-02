@@ -43,21 +43,21 @@ typedef enum RyuDemoEndStep {
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f cam_path[4] = {
+Vec3f g_ryu_demo_cam_path[4] = {
     { 146.0f, 920.0f, 2397.0f },
     { 293.0f, 616.0f, 1574.0f },
     { 411.0f, 58.0f, 1417.0f },
     { 336.0f, 28.0f, 1379.0f },
 };
 
-static Vec3f cam_path_2[4] = {
+Vec3f g_ryu_demo_cam_path_2[4] = {
     { 825.0f, -243.0f, -1367.0f },
     { 257.0f, 67.0f, -1401.0f },
     { 39.0f, 258.0f, -1880.0f },
     { -283.0f, 473.0f, -1728.0f },
 };
 
-static Vec3f unused_path[4] = {
+Vec3f g_ryu_demo_unused_path[4] = {
     { 91.0f, 553.0f, 192.0f },
     { -60.0f, 288.0f, 473.0f },
     { -190.0f, 130.0f, 543.0f },
@@ -218,7 +218,7 @@ void ryu_demo_start(Task *header, ObjSolid *model)
                 (*dracam_set_steps)(work->cam, 90.0f);
                 (*dracam_move_ipos)(work->cam, 40.0f, 183.0f, 1048.0f);
                 (*dracam_set_steps)(work->cam, 5.0f);
-                (*dracam_move_pos_path)(work->cam, 2, cam_path, 1.0f, 90);
+                (*dracam_move_pos_path)(work->cam, 2, g_ryu_demo_cam_path, 1.0f, 90);
                 PRINTF(("DEMO: SET_STEP\n"));
             }
 
@@ -251,7 +251,7 @@ void ryu_demo_start(Task *header, ObjSolid *model)
                 (*dracam_set_steps)(work->cam, 60.0f);
                 (*dracam_move_ipos)(work->cam, 43.0f, 214.0f, -1668.0f);
                 (*dracam_set_steps)(work->cam, 5.0f);
-                (*dracam_move_pos_path)(work->cam, 2, cam_path_2, 1.0f, 60);
+                (*dracam_move_pos_path)(work->cam, 2, g_ryu_demo_cam_path_2, 1.0f, 60);
                 PRINTF(("DEMO: BACK_PAN_STEP\n"));
             }
 

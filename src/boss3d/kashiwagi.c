@@ -7,7 +7,7 @@
 #include "boss3d/boss3d.h"
 #include "boss3d/boss3d_battle.h"
 #include "boss3d/boss3d_bg.h"
-#include "boss3d/boss3d_images.h"
+#include "boss3d/boss3d_imgs.h"
 #include "boss3d/boss3d_util.h"
 #include "boss3d/impact_atk.h"
 #include "sys/amem.h"
@@ -32,56 +32,56 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dModelAnim anim_stand = { (unsigned int)g_kashiwagi_anim_EEC + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_stand = { (unsigned int)g_kashiwagi_anim_EEC + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_dodge = { (unsigned int)g_kashiwagi_anim_22DC + ANIME_KIND_ANIME, 13, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_dodge = { (unsigned int)g_kashiwagi_anim_22DC + ANIME_KIND_ANIME, 13, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_hurt = { (unsigned int)g_kashiwagi_anim_3700 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_hurt = { (unsigned int)g_kashiwagi_anim_3700 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_tossed = {
+Boss3dModelAnim g_kashiwagi_anim_tossed = {
     (unsigned int)g_kashiwagi_anim_42AC + ANIME_KIND_ANIME, 40, FILE_KASHIWAGI,
 };
 
-static Boss3dModelAnim anim_flinch = {
+Boss3dModelAnim g_kashiwagi_anim_flinch = {
     (unsigned int)g_kashiwagi_anim_4A80 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI,
 };
 
-static Boss3dModelAnim anim_jump = { (unsigned int)g_kashiwagi_anim_51C4 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_jump = { (unsigned int)g_kashiwagi_anim_51C4 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_fly = { (unsigned int)g_kashiwagi_anim_58E8 + ANIME_KIND_ANIME, 30, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_fly = { (unsigned int)g_kashiwagi_anim_58E8 + ANIME_KIND_ANIME, 30, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_swing = { (unsigned int)g_kashiwagi_anim_1CDC + ANIME_KIND_ANIME, 34, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_swing = { (unsigned int)g_kashiwagi_anim_1CDC + ANIME_KIND_ANIME, 34, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_sakura = { (unsigned int)g_kashiwagi_anim_6080 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_sakura = { (unsigned int)g_kashiwagi_anim_6080 + ANIME_KIND_ANIME, 25, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_ready = { (unsigned int)g_kashiwagi_anim_28F4 + ANIME_KIND_ANIME, 15, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_ready = { (unsigned int)g_kashiwagi_anim_28F4 + ANIME_KIND_ANIME, 15, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_pose = { (unsigned int)g_kashiwagi_anim_2B3C + ANIME_KIND_ANIME, 33, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_pose = { (unsigned int)g_kashiwagi_anim_2B3C + ANIME_KIND_ANIME, 33, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_rush = { (unsigned int)g_kashiwagi_anim_2F34 + ANIME_KIND_ANIME, 7, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_rush = { (unsigned int)g_kashiwagi_anim_2F34 + ANIME_KIND_ANIME, 7, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_defeat = { (unsigned int)g_kashiwagi_anim_633C + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_defeat = { (unsigned int)g_kashiwagi_anim_633C + ANIME_KIND_ANIME, 5, FILE_KASHIWAGI };
 
-static Vec3f umbrella_offsets[4] = {
+Vec3f g_kashiwagi_umbrella_offsets[4] = {
     { -200.0f, 410.0f, 150.0f },
     { -80.0f, 440.0f, 150.0f },
     { 80.0f, 440.0f, 150.0f },
     { 200.0f, 410.0f, 150.0f },
 };
 
-static Boss3dShotSpec umbrella_specs[4] = {
+Boss3dShotSpec g_kashiwagi_umbrella_specs[4] = {
     { { -4.5f, 2.5f, 5.0f }, 10, { 0, 0 } },
     { { -2.0f, 5.0f, 5.0f }, 10, { 0, 0 } },
     { { 2.0f, 5.0f, 5.0f }, 10, { 0, 0 } },
     { { 4.5f, 2.5f, 5.0f }, 10, { 0, 0 } },
 };
 
-static Boss3dModelAnim petals_anim = { (unsigned int)g_kashiwagi_anim_BEC + ANIME_KIND_ANIME, 19, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_petals_anim = { (unsigned int)g_kashiwagi_anim_BEC + ANIME_KIND_ANIME, 19, FILE_KASHIWAGI };
 
-static Boss3dModelAnim anim_unused = { (unsigned int)g_kashiwagi_anim_C34 + ANIME_KIND_ANIME, 20, FILE_KASHIWAGI };
+Boss3dModelAnim g_kashiwagi_anim_unused = { (unsigned int)g_kashiwagi_anim_C34 + ANIME_KIND_ANIME, 20, FILE_KASHIWAGI };
 
 // <<<<< bss >>>>>
-static unsigned char *buf;
+unsigned char *g_kashiwagi_buf;
 // clang-format on
 
 void kashiwagi_init(Task *task, ObjSolid *obj)
@@ -109,8 +109,8 @@ void kashiwagi_init(Task *task, ObjSolid *obj)
     task->BSboss_holder = NULL;
     task->DMG_count = 0;
 
-    boss3d_util_anim_set(model, &anim_stand);
-    boss3d_util_seg_anim_reset(model, g_boss3d_images_face, 0);
+    boss3d_util_anim_set(model, &g_kashiwagi_anim_stand);
+    boss3d_util_seg_anim_reset(model, g_boss3d_imgs_face, 0);
     task->BSkashiwagi_hover = 1;
     tsk_create_last(kashiwagi_hover_main, 0);
     tsk_chg(kashiwagi_wait);
@@ -145,8 +145,8 @@ void kashiwagi_intro_rise(Task *task, ObjSolid *obj)
 void kashiwagi_intro_pose(Task *task, ObjSolid *obj)
 {
     boss3D_all_work->demo_phase = 2;
-    boss3d_util_task_anim_set(task, &anim_ready);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_ready);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_intro_pose_2);
 }
 
@@ -156,8 +156,8 @@ void kashiwagi_intro_pose_2(Task *task, ObjSolid *obj)
 
     if (boss3d_util_task_anim_play(task, 60.0f) == 0.0f) {
         SdSet2(0x235);
-        boss3d_util_task_anim_set(task, &anim_pose);
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_task_anim_set(task, &g_kashiwagi_anim_pose);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
         tsk_chg(kashiwagi_intro_hold);
         task->BStimer = 150;
     }
@@ -179,7 +179,7 @@ void kashiwagi_intro_hold(Task *task, ObjSolid *obj)
 
 void kashiwagi_fight_start(Task *task, ObjSolid *obj)
 {
-    boss3d_util_task_anim_set(task, &anim_rush);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_rush);
     tsk_chg(kashiwagi_fight_ready);
 }
 
@@ -196,21 +196,21 @@ void kashiwagi_fight_ready(Task *task, ObjSolid *obj)
 void kashiwagi_defeat_wait(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_demo();
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
 }
 
 void kashiwagi_defeat_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_demo();
     task->BSkashiwagi_hover = 0;
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_defeat_sink);
 }
 
 void kashiwagi_defeat_sink(Task *task, ObjSolid *obj)
 {
     if (boss3d_util_anim_play(obj, -300.0f) == 0.0f) {
-        boss3d_util_task_anim_set(task, &anim_defeat);
+        boss3d_util_task_anim_set(task, &g_kashiwagi_anim_defeat);
         SdSet2(0x4A);
         impact_atk_ring_create(task, obj->tx, obj->ty + 50.0f, obj->tz);
         impact_atk_swell_create(1, obj->tx, obj->ty, obj->tz);
@@ -259,8 +259,8 @@ void kashiwagi_defeat_place(Task *task, ObjSolid *obj)
     obj->ty = -135.0f;
     obj->tz = -500.0f;
 
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
-    boss3d_util_task_anim_set(task, &anim_defeat);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_defeat);
     tsk_chg(kashiwagi_defeat_idle);
 }
 
@@ -276,8 +276,8 @@ void kashiwagi_victory_start(Task *task, ObjSolid *obj)
     task->BSboss_reaction = BOSS_REACTION_NONE;
     task->AT_KIND = KASHIWAGI_ATK_NONE;
 
-    boss3d_util_task_anim_set(task, &anim_stand);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_stand);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     okutani_set_vel_to(5.0f, 0.0f, obj->ty, -500.0f, task);
     tsk_chg(kashiwagi_victory_return);
 }
@@ -308,8 +308,8 @@ void kashiwagi_victory_wait(Task *task, ObjSolid *obj)
 
     if (boss3D_all_work->demo_phase == 1 && --task->BStimer <= 0 && ready) {
         SdSet2(0x12E);
-        boss3d_util_task_anim_set(task, &anim_ready);
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+        boss3d_util_task_anim_set(task, &g_kashiwagi_anim_ready);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
         tsk_chg(kashiwagi_victory_pose);
     }
 
@@ -321,8 +321,8 @@ void kashiwagi_victory_pose(Task *task, ObjSolid *obj)
 {
     if (boss3d_util_task_anim_play(task, 60.0f) == 0.0f) {
         SdSet2(0x235);
-        boss3d_util_task_anim_set(task, &anim_pose);
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_task_anim_set(task, &g_kashiwagi_anim_pose);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
         tsk_chg(kashiwagi_victory_pose_2);
         task->BStimer = 150;
     }
@@ -369,7 +369,7 @@ void kashiwagi_main(Task *task, ObjSolid *obj)
     stage->mode = BOSS3D_ROAD_SPEED_UP;
 
     boss3d_util_anim_loop(obj, 40.0f);
-    boss3d_util_task_seg_anim_show(task, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_seg_anim_show(task, g_boss3d_imgs_face, 0, 0);
     boss3d_util_wander_x(task, -300.0f, 300.0f, 0.1f, 4.0f);
     boss3d_util_wander_z(task, -600.0f, -200.0f, 0.1f, 3.0f);
     boss3d_util_tilt_xz(task, task->BSvx, task->BSvz,
@@ -578,8 +578,8 @@ void kashiwagi_set_atk(Task *task, unsigned char attack, int delay)
 void kashiwagi_to_main(Task *task)
 {
     task->AT_KIND = KASHIWAGI_ATK_NONE;
-    boss3d_util_task_anim_set(task, &anim_stand);
-    boss3d_util_task_seg_anim_reset(task, g_boss3d_images_face, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_stand);
+    boss3d_util_task_seg_anim_reset(task, g_boss3d_imgs_face, 0);
     tsk_chg_for(task, kashiwagi_main);
 }
 
@@ -590,8 +590,8 @@ void kashiwagi_jump_start(Task *task, ObjSolid *obj)
     ObjSolid *model = obj;
 
     kashiwagi_set_guard_atk();
-    boss3d_util_anim_set(model, &anim_jump);
-    boss3d_util_seg_anim_show(model, g_boss3d_images_face, 0, 0);
+    boss3d_util_anim_set(model, &g_kashiwagi_anim_jump);
+    boss3d_util_seg_anim_show(model, g_boss3d_imgs_face, 0, 0);
     boss3d_util_turn_to(model->tx, model->ty - 20.0f, model->tz + 20.0f, task, 10);
     tsk_chg(kashiwagi_jump_crouch);
 }
@@ -671,8 +671,8 @@ void kashiwagi_jump_land(Task *task, ObjSolid *obj)
 void kashiwagi_dodge_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_atk();
-    boss3d_util_task_anim_set(task, &anim_dodge);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_dodge);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     task->BSboss_dodge_count++;
     tsk_chg(kashiwagi_dodge_turn);
 }
@@ -733,8 +733,8 @@ void kashiwagi_dodge_stop(Task *task, ObjSolid *obj)
 void kashiwagi_brace_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_atk();
-    boss3d_util_task_anim_set(task, &anim_dodge);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_dodge);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     tsk_chg(kashiwagi_brace);
 }
 
@@ -763,8 +763,8 @@ void kashiwagi_brace_wait(Task *task, ObjSolid *obj)
 void kashiwagi_umbrellas_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_normal();
-    boss3d_util_anim_set(obj, &anim_jump);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_jump);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_umbrellas_back);
 }
 
@@ -779,7 +779,7 @@ void kashiwagi_umbrellas_back(Task *task, ObjSolid *obj)
 
     if (obj->time >= 10.0f) {
         obj->time = 10.0f;
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
         task->BStimer = 65;
         tsk_chg(kashiwagi_umbrellas_fire);
     }
@@ -839,8 +839,8 @@ void kashiwagi_umbrellas_end(Task *task, ObjSolid *obj)
 void kashiwagi_palm_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_normal();
-    boss3d_util_task_anim_set(task, &anim_ready);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_ready);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_palm_pose);
 }
 
@@ -851,8 +851,8 @@ void kashiwagi_palm_pose(Task *task, ObjSolid *obj)
 
     if (boss3d_util_task_anim_play(task, 20.0f) == 0.0f) {
         SdSet2(0x235);
-        boss3d_util_anim_set(obj, &anim_pose);
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_pose);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
         tsk_chg(kashiwagi_palm_charge);
         task->BStimer = 20;
     }
@@ -913,7 +913,7 @@ void kashiwagi_palm_rush(Task *task, ObjSolid *obj)
 
     if (_nsqrtf(obj->tx * obj->tx + obj->tz * obj->tz) < 180.0f) {
         task->BStimer = 40;
-        boss3d_util_anim_set(obj, &anim_rush);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_rush);
         tsk_chg(kashiwagi_palm_end);
     }
 }
@@ -932,8 +932,8 @@ void kashiwagi_palm_end(Task *task, ObjSolid *obj)
 void kashiwagi_geta_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_normal();
-    boss3d_util_task_anim_set(task, &anim_dodge);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_dodge);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     okutani_set_vel_to(10.0f, 0.0f, obj->ty, -1050.0f, task);
     tsk_chg(kashiwagi_geta_back);
 }
@@ -1017,7 +1017,7 @@ void kashiwagi_geta_rush(Task *task, ObjSolid *obj)
         boss3d_util_move(task);
 
         if (_nsqrtf(obj->tx * obj->tx + obj->tz * obj->tz) < 220.0f) {
-            boss3d_util_anim_set(obj, &anim_swing);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_swing);
             tsk_chg(kashiwagi_geta_1);
         }
     }
@@ -1083,7 +1083,7 @@ void kashiwagi_geta_return(Task *task, ObjSolid *obj)
         kashiwagi_fall(task);
 
         if (obj->tz < -1000.0 && obj->tz > -1100.0) {
-            boss3d_util_anim_set(obj, &anim_dodge);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_dodge);
             obj->time = obj->Oseg_frames - 1.0f;
             tsk_chg(kashiwagi_geta_end);
             return;
@@ -1107,8 +1107,8 @@ void kashiwagi_geta_end(Task *task, ObjSolid *obj)
 void kashiwagi_fly_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_normal();
-    boss3d_util_task_anim_set(task, &anim_fly);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_fly);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     tsk_chg(kashiwagi_fly_takeoff);
 }
 
@@ -1265,7 +1265,7 @@ void kashiwagi_fly_climb(Task *task, ObjSolid *obj)
             obj->ry = okutani_solid_yaw_to(0.0f, 0.0f, obj);
             obj->rz = 0;
 
-            boss3d_util_task_anim_set(task, &anim_fly);
+            boss3d_util_task_anim_set(task, &g_kashiwagi_anim_fly);
             obj->time = obj->Oseg_frames - 1.0f;
             tsk_chg(kashiwagi_fly_land);
             return;
@@ -1369,7 +1369,7 @@ void kashiwagi_fly_land(Task *task, ObjSolid *obj)
     }
 
     if (boss3d_util_task_anim_play(task, -100.0f) == 0.0f && task->BSfly_count != 0) {
-        boss3d_util_anim_set(obj, &anim_stand);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
         tsk_chg(kashiwagi_main);
     }
 }
@@ -1406,8 +1406,8 @@ void kashiwagi_bank_to(Task *task, float x, float y, float z)
 void kashiwagi_sakura_start(Task *task, ObjSolid *obj)
 {
     kashiwagi_set_guard_normal();
-    boss3d_util_task_anim_set(task, &anim_sakura);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+    boss3d_util_task_anim_set(task, &g_kashiwagi_anim_sakura);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
     tsk_chg(kashiwagi_sakura_place);
 }
 
@@ -1538,7 +1538,7 @@ void kashiwagi_sakura_end(Task *task, ObjSolid *obj)
     }
 
     if (boss3d_util_task_anim_play(task, 100.0f) == 0.0f && fill->a == 0) {
-        boss3d_util_anim_set(obj, &anim_stand);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
         tsk_chg(kashiwagi_main);
     }
 }
@@ -1553,12 +1553,12 @@ void kashiwagi_flinch_start(Task *task, ObjSolid *obj)
     SdSet2(0x241 | SD_SE_FADE_OUT);
 
     if (model->ry <= 0x200) {
-        boss3d_util_anim_set(model, &anim_flinch);
+        boss3d_util_anim_set(model, &g_kashiwagi_anim_flinch);
     } else {
-        boss3d_util_anim_set(model, &anim_hurt);
+        boss3d_util_anim_set(model, &g_kashiwagi_anim_hurt);
     }
 
-    boss3d_util_seg_anim_show(model, g_boss3d_images_face, 0, 1);
+    boss3d_util_seg_anim_show(model, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_flinch);
 }
 
@@ -1575,7 +1575,7 @@ void kashiwagi_flinch(Task *task, ObjSolid *obj)
     kashiwagi_fall(task);
 
     if (boss3d_util_anim_play(obj, 60.0f) == 0.0f) {
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
 
         if (task == state->hooked) {
             task->BSboss_reaction = BOSS_REACTION_HOOKED;
@@ -1592,7 +1592,7 @@ void kashiwagi_flinch(Task *task, ObjSolid *obj)
             return;
         }
 
-        boss3d_util_anim_set(obj, &anim_stand);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
         task->BSboss_reaction = BOSS_REACTION_NONE;
         tsk_chg(kashiwagi_main);
     }
@@ -1602,8 +1602,8 @@ void kashiwagi_toss_start(Task *task, ObjSolid *obj)
 {
     task->BSkashiwagi_hover = 0;
     task->BSvy = 7.0f;
-    boss3d_util_anim_set(obj, &anim_tossed);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_tossed);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     SdSet2(0x34E);
     task->BSboss_toss_count++;
     tsk_chg(kashiwagi_toss_fly);
@@ -1616,8 +1616,8 @@ void kashiwagi_toss_high_start(Task *task, ObjSolid *obj)
     task->BSvx /= 2;
     task->BSvz /= 2;
 
-    boss3d_util_anim_set(obj, &anim_tossed);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_tossed);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     SdSet2(0x34E);
     task->BSboss_toss_count++;
     tsk_chg(kashiwagi_toss_fly);
@@ -1772,7 +1772,7 @@ void kashiwagi_get_up(Task *task, ObjSolid *obj)
             kashiwagi_set_guard_atk();
             tsk_chg(kashiwagi_dodge_start);
         } else {
-            boss3d_util_anim_set(obj, &anim_stand);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
             tsk_chg(kashiwagi_main);
         }
     }
@@ -1780,8 +1780,8 @@ void kashiwagi_get_up(Task *task, ObjSolid *obj)
 
 void kashiwagi_rushed_start(Task *task, ObjSolid *obj)
 {
-    boss3d_util_anim_set(obj, &anim_hurt);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_hurt);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     tsk_chg(kashiwagi_rushed);
     task->BSrushed_hurt = 0;
     task->BSkashiwagi_hover = 0;
@@ -1804,10 +1804,10 @@ void kashiwagi_rushed(Task *task, ObjSolid *obj)
 
     if (boss3d_util_anim_play(obj, 10.0f) == 0.0f) {
         if (task->BSrushed_hurt != 0) {
-            boss3d_util_anim_set(obj, &anim_hurt);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_hurt);
             task->BSrushed_hurt = 0;
         } else {
-            boss3d_util_anim_set(obj, &anim_flinch);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_flinch);
             task->BSrushed_hurt = 1;
         }
 
@@ -1827,8 +1827,8 @@ void kashiwagi_rushed_end(Task *task, ObjSolid *obj)
     pitch = 0x400 - (short)(work->status.aim_pitch / 360.0f * 1024.0f);
     okutani_polar_to_xyz(1.0f, pitch, yaw, &task->BSvx, &task->BSvy, &task->BSvz);
     task->BSvy = 4.0f;
-    boss3d_util_anim_set(obj, &anim_tossed);
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_tossed);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
     SdSet2(0x34E);
     tsk_chg(kashiwagi_toss_fly);
 }
@@ -1848,7 +1848,7 @@ void kashiwagi_hooked_start(Task *task, ObjSolid *obj)
     task->BStimer = 50;
     task->BShooked_swing = 0.0f;
 
-    boss3d_util_anim_set(obj, &anim_rush);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_rush);
     obj->time = obj->Oseg_frames - 1.0f;
     tsk_chg(kashiwagi_hooked_pull);
 }
@@ -2005,15 +2005,15 @@ void kashiwagi_hooked_swing(Task *task, ObjSolid *obj)
 
     if (--boss->BStimer <= 0) {
         if (boss_task->BShooked_swing >= 100.0f) {
-            boss3d_util_seg_anim_show(model, g_boss3d_images_face, 0, 1);
-            boss3d_util_anim_set(model, &anim_hurt);
+            boss3d_util_seg_anim_show(model, g_boss3d_imgs_face, 0, 1);
+            boss3d_util_anim_set(model, &g_kashiwagi_anim_hurt);
             tsk_chg(kashiwagi_hooked_throw);
             return;
         }
 
         state->hooked = NULL;
         work->status.hook_gauge = 0;
-        boss3d_util_seg_anim_show(model, g_boss3d_images_face, 0, 0);
+        boss3d_util_seg_anim_show(model, g_boss3d_imgs_face, 0, 0);
         boss_task->BShooked_radius = model->ry;
         model->ry += 0x20;
         tsk_chg(kashiwagi_hooked_free);
@@ -2035,7 +2035,7 @@ void kashiwagi_hooked_throw(Task *task, ObjSolid *obj)
     }
 
     if (state->hooked == NULL) {
-        boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 0);
+        boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 0);
         kashiwagi_set_guard_normal();
         tsk_chg(kashiwagi_hooked_land);
     }
@@ -2054,7 +2054,7 @@ void kashiwagi_hooked_land(Task *task, ObjSolid *obj)
     obj->ry = okutani_solid_yaw_to(0.0f, 0.0f, obj);
 
     if (boss3d_util_anim_play(obj, 140.0f) == 0.0f) {
-        boss3d_util_anim_set(obj, &anim_stand);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
         work->status.hook_gauge = 0;
         tsk_chg(kashiwagi_main);
     }
@@ -2069,7 +2069,7 @@ void kashiwagi_hooked_free(Task *task, ObjSolid *obj)
     if (boss3d_util_anim_play(obj, 60.0f) == 0.0f) {
         task->BSvx = 0.0f;
         task->BSvz = 0.0f;
-        boss3d_util_anim_set(obj, &anim_stand);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_stand);
         tsk_chg(kashiwagi_main);
     }
 }
@@ -2077,8 +2077,8 @@ void kashiwagi_hooked_free(Task *task, ObjSolid *obj)
 void kashiwagi_held_start(Task *task, ObjSolid *obj)
 {
     task->BSkashiwagi_hover = 0;
-    boss3d_util_seg_anim_show(obj, g_boss3d_images_face, 0, 1);
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_seg_anim_show(obj, g_boss3d_imgs_face, 0, 1);
+    boss3d_util_anim_set(obj, &g_kashiwagi_anim_tossed);
     tsk_chg(kashiwagi_held);
 }
 
@@ -2169,9 +2169,9 @@ int kashiwagi_umbrella_create(unsigned char index)
     float y;
     float z;
 
-    x = umbrella_offsets[index].x * boss_model->sx;
-    y = umbrella_offsets[index].y * boss_model->sx;
-    z = umbrella_offsets[index].z * boss_model->sx;
+    x = g_kashiwagi_umbrella_offsets[index].x * boss_model->sx;
+    y = g_kashiwagi_umbrella_offsets[index].y * boss_model->sx;
+    z = g_kashiwagi_umbrella_offsets[index].z * boss_model->sx;
     okutani_rotate_xyz(boss_model->rx, boss_model->ry, boss_model->rz, &x, &y, &z);
     x = boss_model->tx + x;
     y = boss_model->ty + y;
@@ -2191,10 +2191,10 @@ int kashiwagi_umbrella_create(unsigned char index)
 
         umbrella->BSumbrella_roll = 0;
         umbrella->BSumbrella_idx = index;
-        umbrella->BSvx = umbrella_specs[index].velocity.x;
-        umbrella->BSvy = umbrella_specs[index].velocity.y;
-        umbrella->BSvz = umbrella_specs[index].velocity.z;
-        umbrella->BStimer = umbrella_specs[index].timer;
+        umbrella->BSvx = g_kashiwagi_umbrella_specs[index].velocity.x;
+        umbrella->BSvy = g_kashiwagi_umbrella_specs[index].velocity.y;
+        umbrella->BSvz = g_kashiwagi_umbrella_specs[index].velocity.z;
+        umbrella->BStimer = g_kashiwagi_umbrella_specs[index].timer;
         umbrella->hit_flags = HIT_FLAG_HITTABLE | HIT_FLAG_ATK;
         umbrella->hit_ref = -1;
         umbrella->hit_kind = HIT_KIND_IMPACT_KOBAN;
@@ -2800,7 +2800,7 @@ Task *kashiwagi_petals_create(Task *task, float size, unsigned char kind)
     list = okutani_set_env_color(piece, g_impact_atk_glow_dl, 0, 0, 0, piece->BSpetals_alpha);
     piece_model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     piece_model->header.pri = 6;
-    boss3d_util_anim_set(piece_model, &petals_anim);
+    boss3d_util_anim_set(piece_model, &g_kashiwagi_petals_anim);
 
     return piece;
 }
@@ -2965,7 +2965,7 @@ Task *kashiwagi_double_create(Task *task)
         copy->BSdouble_fade_speed = 4.0f;
 
         okutani_polar_to_xy(300.0f, 0x300, &model->tx, &model->tz);
-        boss3d_util_anim_set(model, &anim_swing);
+        boss3d_util_anim_set(model, &g_kashiwagi_anim_swing);
         list = okutani_set_env_color(copy, g_impact_atk_double_dl, 0, 0, 0, copy->BSdouble_alpha);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         model->header.pri = 6;
@@ -3164,7 +3164,7 @@ void kashiwagi_double_slap_2(Task *task, ObjSolid *obj)
 
             if (task->BSdouble_radius >= 300.0f) {
                 task->BSdouble_radius = 300.0f;
-                boss3d_util_anim_set(obj, &anim_swing);
+                boss3d_util_anim_set(obj, &g_kashiwagi_anim_swing);
                 tsk_chg(kashiwagi_double_sway);
             }
         }
@@ -3177,7 +3177,7 @@ void kashiwagi_double_hurt_start(Task *task, ObjSolid *obj)
 {
     if (kashiwagi_double_check_end(task) == 0) {
         task->BSdouble_hurt_time = 15;
-        boss3d_util_anim_set(obj, &anim_hurt);
+        boss3d_util_anim_set(obj, &g_kashiwagi_anim_hurt);
         tsk_chg(kashiwagi_double_hurt);
     }
 }
@@ -3204,7 +3204,7 @@ void kashiwagi_double_hurt(Task *task, ObjSolid *obj)
     if (boss3d_util_anim_play(obj, 40.0f) == 0.0f) {
         if (task->BSdouble_hurt_count++ < 2) {
             boss3d_util_clear_hit_by(task);
-            boss3d_util_anim_set(obj, &anim_swing);
+            boss3d_util_anim_set(obj, &g_kashiwagi_anim_swing);
             tsk_chg(kashiwagi_double_appear);
         } else {
             task->BSdouble_fade_speed = 1.0f;
@@ -3529,7 +3529,7 @@ void kashiwagi_intro_skip(Task *task, ObjSolid *obj)
 
     boss_model = (ObjSolid *)boss3D_all_work->BOSS_MAIN->obj_head;
     tsk_chg_for(boss3D_all_work->BOSS_MAIN, kashiwagi_fight_ready);
-    boss3d_util_task_anim_set(boss3D_all_work->BOSS_MAIN, &anim_stand);
+    boss3d_util_task_anim_set(boss3D_all_work->BOSS_MAIN, &g_kashiwagi_anim_stand);
     boss_model->ty = -106.0f;
     tsk_kill_self_and_children();
 }
@@ -3879,14 +3879,14 @@ Task *kashiwagi_create(void)
     unsigned char *buffer;
     Boss3d *work = boss3D_all_work;
 
-    buf = NULL;
+    g_kashiwagi_buf = NULL;
     buffer = amem_alloc(g_sys->memory_blocks, 4);
     if (buffer == NULL) {
         PRINTF(("BOOOOOOOOOOOOOO malloc faild\n"));
         return NULL;
     }
 
-    buf = buffer;
+    g_kashiwagi_buf = buffer;
     boss3D_all_work->hit_task =
         tsk_create_last_from(boss3D_all_work->stage_task, kashiwagi_hit_main, 0);
     boss3D_all_work->BOSS_MAIN =

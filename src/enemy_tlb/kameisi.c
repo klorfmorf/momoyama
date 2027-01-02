@@ -18,7 +18,7 @@
 #include "sys/wave_uty.h"
 #include "files/enums.h"
 
-static AnimeCam *camera;
+AnimeCam *g_kameisi_cam;
 
 Task *kameisi_create_child(Task *parent, TaskFunc func, unsigned char category,
                            unsigned short file_id)
@@ -57,7 +57,8 @@ void kameisi_ginneko(Task *task, ObjSolid *obj)
         case 1:
             if (!L->landed && !(task->Eflags_0c & ENE_STATE_IN_AIR)) {
                 PRINTF(("銀ねこが地面に到着しました。\n"));
-                (*sd_location_play_pos_range)(0x2A5, camera, obj->tx, obj->ty, obj->tz, 400.0f);
+                (*sd_location_play_pos_range)(0x2A5, g_kameisi_cam, obj->tx, obj->ty, obj->tz,
+                                              400.0f);
                 L->landed = 1;
             }
 
@@ -125,8 +126,8 @@ void kameisi_stone_main(Task *task, ObjSolid *obj)
 
             if (L->timer % 13 == 1) {
                 if (L->last_x != model->tx || L->last_y != model->ty || L->last_z != model->tz) {
-                    (*sd_location_play_pos_range)(0x270, camera, model->tx, model->ty, model->tz,
-                                                  1000.0f);
+                    (*sd_location_play_pos_range)(0x270, g_kameisi_cam, model->tx, model->ty,
+                                                  model->tz, 1000.0f);
                 }
             }
             break;
@@ -160,7 +161,7 @@ void kameisi_init(Task *task, ObjSolid *obj)
         case 0:
             L->stone = (*kameisi_create_child)(task, kameisi_stone_main, ENE_CATEGORY_COL,
                                                FILE_KAMEISI_TLB);
-            camera = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
+            g_kameisi_cam = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
             L->step = 1;
             break;
 

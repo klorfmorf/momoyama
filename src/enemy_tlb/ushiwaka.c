@@ -830,8 +830,8 @@ void ushiwaka_fish_set(Task *task)
 
     PRINTF(("FISH: 371 STAGE SET START!!!!\n"));
     fish = (*tsk_create_model_last_from)(
-        task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), -138.0f,
-        -45.0f, 66.0f, 0, 0x310, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+        task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+        -138.0f, -45.0f, 66.0f, 0, 0x310, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
         fish->file.file_id = FILE_FISH_TLB;
         fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
@@ -841,8 +841,8 @@ void ushiwaka_fish_set(Task *task)
     }
 
     fish = (*tsk_create_model_last_from)(
-        task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 96.0f,
-        -45.0f, 79.0f, 0, 0x120, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+        task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+        96.0f, -45.0f, 79.0f, 0, 0x120, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
         fish->file.file_id = FILE_FISH_TLB;
         fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
@@ -852,8 +852,8 @@ void ushiwaka_fish_set(Task *task)
     }
 
     fish = (*tsk_create_model_last_from)(
-        task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 187.0f,
-        -45.0f, 211.0f, 0, 0x220, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+        task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+        187.0f, -45.0f, 211.0f, 0, 0x220, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
         fish->file.file_id = FILE_FISH_TLB;
         fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
@@ -863,8 +863,8 @@ void ushiwaka_fish_set(Task *task)
     }
 
     fish = (*tsk_create_model_last_from)(
-        task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), -161.0f,
-        -45.0f, -85.0f, 0, 0x210, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+        task, fish_gen, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+        -161.0f, -45.0f, -85.0f, 0, 0x210, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     if (fish != NULL) {
         fish->file.file_id = FILE_FISH_TLB;
         fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
@@ -882,8 +882,9 @@ void ushiwaka_ikesu_fish_set(Task *task)
 
     if ((*flag_test)(SAVE_FLAG_SEEK_YELLOW_FISH)) {
         fish = (*tsk_create_model_last_from)(
-            task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
-            111.0f, -20.0f, -144.0f, 0, 0x120, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+            task, fish_gen, 0,
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 111.0f, -20.0f,
+            -144.0f, 0, 0x120, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         PRINTF(("FISH: いけす内青色セット\n"));
 
         if (fish != NULL) {
@@ -897,8 +898,9 @@ void ushiwaka_ikesu_fish_set(Task *task)
 
     if ((*flag_test)(SAVE_FLAG_SEEK_RED_FISH)) {
         fish = (*tsk_create_model_last_from)(
-            task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 22.0f,
-            -19.0f, -143.0f, 0, 0x2F8, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+            task, fish_gen, 0,
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 22.0f, -19.0f,
+            -143.0f, 0, 0x2F8, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         PRINTF(("FISH: いけす内黄色セット\n"));
 
         if (fish != NULL) {
@@ -910,8 +912,9 @@ void ushiwaka_ikesu_fish_set(Task *task)
         }
 
         fish = (*tsk_create_model_last_from)(
-            task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 38.0f,
-            -19.0f, -143.0f, 0, 0x230, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+            task, fish_gen, 0,
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 38.0f, -19.0f,
+            -143.0f, 0, 0x230, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         if (fish != NULL) {
             fish->file.file_id = FILE_FISH_TLB;
             fish->file.data = (*wave_uty_get_addr)(FILE_FISH_TLB);
@@ -923,8 +926,9 @@ void ushiwaka_ikesu_fish_set(Task *task)
 
     if ((*flag_test)(SAVE_FLAG_GOT_ACHILLES_HEEL)) {
         fish = (*tsk_create_model_last_from)(
-            task, fish_gen, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 82.0f,
-            -19.0f, -42.0f, 0, 0xC5, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+            task, fish_gen, 0,
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 82.0f, -19.0f,
+            -42.0f, 0, 0xC5, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         PRINTF(("FISH: いけす内赤色セット\n"));
 
         if (fish != NULL) {

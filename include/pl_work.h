@@ -76,7 +76,7 @@ typedef struct PlCtrl {
     /* 0xAB */ unsigned char pad_ab;
     /* 0xAC */ float swim_speed;
     /* 0xB0 */ float vel_len;
-    /* 0xB4 */ Task *wpn_trail;
+    /* 0xB4 */ Task *weapon_trail;
     /* 0xB8 */ float water_normal[3];
 } PlCtrl;  // size = 0xC4
 
@@ -127,52 +127,52 @@ typedef struct PlWork {
     /* 0x92 */ unsigned short idle_frames;
 } PlWork;  // size = 0x94
 
-#define Pcontrol           work.P.control
-#define Pcharacter         work.P.character
-#define Pmermaid           work.P.mermaid
-#define Ppushed            work.P.pushed
-#define Pkill_req          work.P.kill_req
-#define Pcamera            work.P.camera
-#define Pvel_x             work.P.vel_x
-#define Pvel_y             work.P.vel_y
-#define Pvel_z             work.P.vel_z
-#define Paccel_x           work.P.accel_x
-#define Paccel_y           work.P.accel_y
-#define Paccel_z           work.P.accel_z
-#define Pact_timer         work.P.act_timer
-#define Punk_26            work.P.unk_26
-#define Pground_normal     work.P.ground_normal
-#define Pjoypad            work.P.joypad
-#define Pprobe_height      work.P.probe_height
-#define Pbox_probe_height  work.P.box_probe_height
-#define Pangle             work.P.angle
-#define Pwall_group        work.P.wall_group
-#define Pground_kind       work.P.ground_kind
-#define Pledge_kind        work.P.ledge_kind
-#define Pwall_solid        work.P.wall_solid
-#define Pfloor_solid       work.P.floor_solid
-#define Pvertical_speed    work.P.vertical_speed
-#define Pwall_normal       work.P.wall_normal
-#define Pfloor_normal      work.P.floor_normal
-#define Ppush_x            work.P.push_x
-#define Ppush_y            work.P.push_y
-#define Ppush_z            work.P.push_z
-#define Pstate             work.P.slot_70.b[0]
-#define Ptalk_D            hit_by
-#define Ptalk_fg           work.P.slot_70.b[1]
-#define Pfacing_override   work.P.slot_70.hu[1]
-#define Ptm_inc            work.P.tm_inc
-#define Pinvincible_frames work.P.invincible_frames
-#define Pface_anim         work.P.face_anim
-#define Panim_mode         work.P.anim_mode
-#define Pattack            work.P.attack
-#define Pinteract_task     work.P.interact_task
-#define Pmax_speed         work.P.max_speed
-#define Pmove_accel        work.P.move_accel
-#define Pwpn_switch_locked work.P.unk_90
-#define Pjoy_cam_req       work.P.joy_cam_req
-#define Pidle_frames       work.P.idle_frames
+#define Pcontrol              work.P.control
+#define Pcharacter            work.P.character
+#define Pmermaid              work.P.mermaid
+#define Ppushed               work.P.pushed
+#define Pkill_req             work.P.kill_req
+#define Pcamera               work.P.camera
+#define Pvel_x                work.P.vel_x
+#define Pvel_y                work.P.vel_y
+#define Pvel_z                work.P.vel_z
+#define Paccel_x              work.P.accel_x
+#define Paccel_y              work.P.accel_y
+#define Paccel_z              work.P.accel_z
+#define Pact_timer            work.P.act_timer
+#define Punk_26               work.P.unk_26
+#define Pground_normal        work.P.ground_normal
+#define Pjoypad               work.P.joypad
+#define Pprobe_height         work.P.probe_height
+#define Pbox_probe_height     work.P.box_probe_height
+#define Pangle                work.P.angle
+#define Pwall_group           work.P.wall_group
+#define Pground_kind          work.P.ground_kind
+#define Pledge_kind           work.P.ledge_kind
+#define Pwall_solid           work.P.wall_solid
+#define Pfloor_solid          work.P.floor_solid
+#define Pvertical_speed       work.P.vertical_speed
+#define Pwall_normal          work.P.wall_normal
+#define Pfloor_normal         work.P.floor_normal
+#define Ppush_x               work.P.push_x
+#define Ppush_y               work.P.push_y
+#define Ppush_z               work.P.push_z
+#define Pstate                work.P.slot_70.b[0]
+#define Ptalk_D               hit_by
+#define Ptalk_fg              work.P.slot_70.b[1]
+#define Pfacing_override      work.P.slot_70.hu[1]
+#define Ptm_inc               work.P.tm_inc
+#define Pinvincible_frames    work.P.invincible_frames
+#define Pface_anim            work.P.face_anim
+#define Panim_mode            work.P.anim_mode
+#define Pattack               work.P.attack
+#define Pinteract_task        work.P.interact_task
+#define Pmax_speed            work.P.max_speed
+#define Pmove_accel           work.P.move_accel
+#define Pweapon_switch_locked work.P.unk_90
+#define Pjoy_cam_req          work.P.joy_cam_req
+#define Pidle_frames          work.P.idle_frames
 
-#define PL_STOP(task)      ((task)->Pmax_speed = 0.0f, (task)->Pmove_accel = 1.0f)
+#define PL_STOP(task)         ((task)->Pmax_speed = 0.0f, (task)->Pmove_accel = 1.0f)
 
 #endif  // PL_WORK_H

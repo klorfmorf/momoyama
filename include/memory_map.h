@@ -6,16 +6,16 @@
 // Buffers in the RAM-only files. The spec file defines their addresses
 
 // Placeholders for textures selected per object (see SegWave), which models load from RSP segments 0x0B, 0x0C, and 0x0D
-extern unsigned char g_file_4_buffer[];
-extern unsigned char g_file_5_buffer[];
-extern unsigned char g_file_6_buffer[];
+extern unsigned char g_file_4_buf[];
+extern unsigned char g_file_5_buf[];
+extern unsigned char g_file_6_buf[];
 
-extern unsigned short g_frame_buffers[3][320 * 240];
-extern unsigned short g_depth_buffer[320 * 240];
+extern unsigned short g_frame_bufs[3][320 * 240];
+extern unsigned short g_depth_buf[320 * 240];
 
 extern char g_amem_heap[];
-extern unsigned char g_ascii_buffer[];
+extern unsigned char g_ascii_buf[];
 
-extern unsigned char g_wave_uty_buffer[];
+extern unsigned char g_wave_uty_buf[];
 
 #endif  // MEMORY_MAP_H

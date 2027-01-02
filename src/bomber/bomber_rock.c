@@ -19,11 +19,20 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc put_steps[] = { bomber_rock_put, bomber_rock_put };
+TaskFunc g_bomber_rock_put_steps[] = {
+    bomber_rock_put,
+    bomber_rock_put,
+};
 
-static TaskFunc move_steps[] = { bomber_rock_move, bomber_rock_move };
+TaskFunc g_bomber_rock_move_steps[] = {
+    bomber_rock_move,
+    bomber_rock_move,
+};
 
-static TaskFunc draw_steps[] = { bomber_rock_draw, bomber_rock_draw };
+TaskFunc g_bomber_rock_draw_steps[] = {
+    bomber_rock_draw,
+    bomber_rock_draw,
+};
 // clang-format on
 
 void bomber_rock_init(Task *effect, ObjSolid *obj)
@@ -34,8 +43,8 @@ void bomber_rock_init(Task *effect, ObjSolid *obj)
 
 void bomber_rock_main(Task *effect, ObjSolid *obj)
 {
-    move_steps[BOMBER_ROCK_WORK(effect)->move](effect, obj);
-    draw_steps[BOMBER_ROCK_WORK(effect)->mode](effect, (ObjSolid *)effect->obj_head);
+    g_bomber_rock_move_steps[BOMBER_ROCK_WORK(effect)->move](effect, obj);
+    g_bomber_rock_draw_steps[BOMBER_ROCK_WORK(effect)->mode](effect, (ObjSolid *)effect->obj_head);
 
     if (effect->obj_head == NULL) {
         tsk_kill_self_and_children();
@@ -231,7 +240,7 @@ Task *bomber_rock_create(Task *task, unsigned char mode, float size, unsigned ch
         BOMBER_ROCK_SOLID_WORK(particle)->vel_y = vel_y;
         BOMBER_ROCK_SOLID_WORK(particle)->vel_z = vel_z;
         BOMBER_ROCK_SOLID_WORK(particle)->size = size;
-        put_steps[0](burst, particle);
+        g_bomber_rock_put_steps[0](burst, particle);
     }
 
     return burst;
@@ -326,7 +335,7 @@ ObjSolid *bomber_rock_add(Task *burst, float size, unsigned char alpha, short ti
         BOMBER_ROCK_SOLID_WORK(particle)->vel_z = z;
 
         type = BOMBER_ROCK_WORK(burst)->move;
-        put_steps[type](burst, particle);
+        g_bomber_rock_put_steps[type](burst, particle);
     }
 
     return particle;

@@ -104,7 +104,7 @@ void play_pause(void)
             break;
 
         case PAUSE_DELETE_TASKS:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 obj_alloc_free_from(g_tsk_list.head, &g_sys->fade->header, 1);
                 tsk_kill_with_children(g_sys_real.menu_tasks[2]);
                 tsk_kill_with_children(g_sys_real.menu_tasks[3]);
@@ -134,15 +134,15 @@ void play_pause(void)
             g_sys_real.disable_graphics_tasks = 0;
 
             if (g_sys_real.pause_show_map == 0
-                || (g_sys_real.stage_group == STAGE_GROUP_CASTLE
+                || (g_sys_real.stage_group == STAGE_GROUP_SIRO
                     && g_save.has_area_map[g_sys_real.SIRO_NO] == 0)
-                || ((g_sys_real.stage_group == STAGE_GROUP_ROAD
-                     || g_sys_real.stage_group == STAGE_GROUP_TOWN)
+                || ((g_sys_real.stage_group == STAGE_GROUP_DOUCHU
+                     || g_sys_real.stage_group == STAGE_GROUP_MACHI)
                     && g_save.has_large_map == 0)) {
                 g_sys_real.pause_show_map = 0;
                 init_sp_screen();
                 status_create(g_sys_real.menu_tasks[1]);
-            } else if (g_sys->stage_group == STAGE_GROUP_CASTLE) {
+            } else if (g_sys->stage_group == STAGE_GROUP_SIRO) {
                 init_sp_screen();
                 sketch_create(g_sys_real.menu_tasks[1], g_stats.character, 0, 0, 0, g_sys->SIRO_NO,
                               g_sys->floor, g_sys->room, g_save.area_map_flags[g_sys->SIRO_NO]);
@@ -162,10 +162,10 @@ void play_pause(void)
                 osViBlack(0);
             }
 
-            if ((g_sys_real.stage_group == STAGE_GROUP_CASTLE
+            if ((g_sys_real.stage_group == STAGE_GROUP_SIRO
                  && g_save.has_area_map[g_sys_real.SIRO_NO] != 0)
-                || ((g_sys_real.stage_group == STAGE_GROUP_ROAD
-                     || g_sys_real.stage_group == STAGE_GROUP_TOWN)
+                || ((g_sys_real.stage_group == STAGE_GROUP_DOUCHU
+                     || g_sys_real.stage_group == STAGE_GROUP_MACHI)
                     && g_save.has_large_map != 0)) {
                 if (g_sys->controller[0].btn_pressed & Z_TRIG) {
                     g_sys_real.pause_show_map = (g_sys->pause_show_map & 1) ^ 1;
@@ -192,7 +192,7 @@ void play_pause(void)
             break;
 
         case PAUSE_CHANGE_DELETE:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 tsk_kill_with_children(g_sys_real.menu_tasks[1]);
                 g_sys_real.menu_tasks[1] =
                     tsk_create_last_from(g_sys_real.menu_tasks[0], play_task_nop, 0);
@@ -213,7 +213,7 @@ void play_pause(void)
             break;
 
         case PAUSE_END_DELETE:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 tsk_kill_with_children(g_sys_real.menu_tasks[1]);
                 g_sys_real.wait_frames = 4;
                 g_sys_real.disable_graphics_tasks = 0;
@@ -360,9 +360,9 @@ void play_start_stage(void)
     g_sys->mode_frame_count = 0;
 
     switch (g_sys->stage_group) {
-        case STAGE_GROUP_CASTLE:
-        case STAGE_GROUP_ROAD:
-        case STAGE_GROUP_TOWN:
+        case STAGE_GROUP_SIRO:
+        case STAGE_GROUP_DOUCHU:
+        case STAGE_GROUP_MACHI:
         case STAGE_GROUP_SHOP:
             tsk_init(stage_main_init_step_1);
             break;

@@ -32,17 +32,17 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static MomoObjsGlowStyle glow_styles[2] = {
+MomoObjsGlowStyle g_momo_objs_glow_styles[2] = {
     { 10.0f, 6.0f, { 255, 255, 255 }, { 128, 128, 255 }, 192, { 0 } },
     { 4.0f, 3.0f, { 255, 255, 255 }, { 128, 128, 255 }, 192, { 0 } },
 };
 
-static MomoObjsGlowStyle spark_styles[2] = {
+MomoObjsGlowStyle g_momo_objs_spark_styles[2] = {
     { 15.0f, 0.1f, { 128, 255, 128 }, { 255, 255, 255 }, 192, { 0 } },
     { 3.0f, 2.0f, { 160, 160, 255 }, { 255, 255, 255 }, 224, { 0 } },
 };
 
-static MomoObjsSmallPeachStart small_peach_starts[6] = {
+MomoObjsSmallPeachStart g_momo_objs_small_peach_starts[6] = {
     { { 0.0f, 9.24f, 3.83f }, 30.0f },
     { { 0.0f, 7.07f, 7.07f }, 30.0f },
     { { 0.0f, 3.83f, 9.24f }, 30.0f },
@@ -51,9 +51,9 @@ static MomoObjsSmallPeachStart small_peach_starts[6] = {
     { { 0.0f, -9.24f, 3.83f }, 30.0f },
 };
 
-static Boss3dModelAnim impact_anim = { (unsigned int)g_impact_anim_42A0 + ANIME_KIND_ANIME, 11, FILE_IMPACT };
+Boss3dModelAnim g_momo_objs_impact_anim = { (unsigned int)g_impact_anim_42A0 + ANIME_KIND_ANIME, 11, FILE_IMPACT };
 
-static Boss3dModelAnim impact_turn_anim = {
+Boss3dModelAnim g_momo_objs_impact_turn_anim = {
     (unsigned int)g_impact_anim_48F0 + ANIME_KIND_ANIME, 14, FILE_IMPACT,
 };
 // clang-format on
@@ -81,14 +81,15 @@ Task *momo_objs_engine_glow_create(Task *task, float x, float y, float z, unsign
         glow->BSglow_z = offset_z;
 
         model = (ObjSolid *)glow->obj_head;
-        glow->BSglow_alpha = glow_styles[kind].alpha;
-        glow->BSglow_size = glow_styles[kind].size;
-        glow->BSglow_base = glow_styles[kind].growth;
+        glow->BSglow_alpha = g_momo_objs_glow_styles[kind].alpha;
+        glow->BSglow_size = g_momo_objs_glow_styles[kind].size;
+        glow->BSglow_base = g_momo_objs_glow_styles[kind].growth;
 
-        list = okutani_set_prim_env_color(glow, g_impact_atk_aura_dl, glow_styles[kind].prim[0],
-                                          glow_styles[kind].prim[1], glow_styles[kind].prim[2],
-                                          0xFF, glow_styles[kind].env[0], glow_styles[kind].env[1],
-                                          glow_styles[kind].env[2], glow->BSglow_alpha);
+        list = okutani_set_prim_env_color(
+            glow, g_impact_atk_aura_dl, g_momo_objs_glow_styles[kind].prim[0],
+            g_momo_objs_glow_styles[kind].prim[1], g_momo_objs_glow_styles[kind].prim[2], 0xFF,
+            g_momo_objs_glow_styles[kind].env[0], g_momo_objs_glow_styles[kind].env[1],
+            g_momo_objs_glow_styles[kind].env[2], glow->BSglow_alpha);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         model->tx = glow->BSglow_x;
         model->ty = glow->BSglow_y;
@@ -163,14 +164,15 @@ int momo_objs_charged_fire_create(Task *task, float x, float y, float z, unsigne
         glow->BSglow_z = offset_z;
 
         model = (ObjSolid *)glow->obj_head;
-        glow->BSglow_alpha = spark_styles[kind].alpha;
-        glow->BScharged_fire_max = spark_styles[kind].size;
-        glow->BScharged_fire_grow = spark_styles[kind].growth;
+        glow->BSglow_alpha = g_momo_objs_spark_styles[kind].alpha;
+        glow->BScharged_fire_max = g_momo_objs_spark_styles[kind].size;
+        glow->BScharged_fire_grow = g_momo_objs_spark_styles[kind].growth;
 
         list = okutani_set_prim_env_color(
-            glow, g_impact_atk_aura_dl, spark_styles[kind].prim[0], spark_styles[kind].prim[1],
-            spark_styles[kind].prim[2], 0xFF, spark_styles[kind].env[0], spark_styles[kind].env[1],
-            spark_styles[kind].env[2], glow->BSglow_alpha);
+            glow, g_impact_atk_aura_dl, g_momo_objs_spark_styles[kind].prim[0],
+            g_momo_objs_spark_styles[kind].prim[1], g_momo_objs_spark_styles[kind].prim[2], 0xFF,
+            g_momo_objs_spark_styles[kind].env[0], g_momo_objs_spark_styles[kind].env[1],
+            g_momo_objs_spark_styles[kind].env[2], glow->BSglow_alpha);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         model->tx = glow->BSglow_x;
         model->ty = glow->BSglow_y;
@@ -276,10 +278,11 @@ void momo_objs_charged_fire_burst(Task *task, ObjSolid *obj)
         task->BSglow_alpha = 0;
     }
 
-    list = okutani_set_prim_env_color(task, g_impact_atk_aura_dl, spark_styles[0].prim[0],
-                                      spark_styles[0].prim[1], spark_styles[0].prim[2], 0xFF,
-                                      spark_styles[0].env[0], spark_styles[0].env[1],
-                                      spark_styles[0].env[2], task->BSglow_alpha);
+    list = okutani_set_prim_env_color(
+        task, g_impact_atk_aura_dl, g_momo_objs_spark_styles[0].prim[0],
+        g_momo_objs_spark_styles[0].prim[1], g_momo_objs_spark_styles[0].prim[2], 0xFF,
+        g_momo_objs_spark_styles[0].env[0], g_momo_objs_spark_styles[0].env[1],
+        g_momo_objs_spark_styles[0].env[2], task->BSglow_alpha);
     obj->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     obj->sx -= task->BScharged_fire_grow * 5.0f;
     obj->sy -= task->BScharged_fire_grow * 5.0f;
@@ -306,10 +309,11 @@ int momo_objs_spark_gather_create(Task *task, float scale, float x, float y, flo
         spark->BSspark_head = head;
 
         model = (ObjSolid *)spark->obj_head;
-        list = okutani_set_prim_env_color(spark, g_impact_atk_aura_dl, spark_styles[1].prim[0],
-                                          spark_styles[1].prim[1], spark_styles[1].prim[2], 0xFF,
-                                          spark_styles[1].env[0], spark_styles[1].env[1],
-                                          spark_styles[1].env[2], spark_styles[1].alpha);
+        list = okutani_set_prim_env_color(
+            spark, g_impact_atk_aura_dl, g_momo_objs_spark_styles[1].prim[0],
+            g_momo_objs_spark_styles[1].prim[1], g_momo_objs_spark_styles[1].prim[2], 0xFF,
+            g_momo_objs_spark_styles[1].env[0], g_momo_objs_spark_styles[1].env[1],
+            g_momo_objs_spark_styles[1].env[2], g_momo_objs_spark_styles[1].alpha);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         model->header.pri = 6;
         okutani_set_vel_to(okutani_task_dist(task, spark) / 20.0f, head->tx, head->ty, head->tz,
@@ -330,10 +334,11 @@ int momo_objs_spark_create(Task *task, float scale)
     if (spark != NULL) {
         spark->BStimer = 20;
         model = (ObjSolid *)spark->obj_head;
-        list = okutani_set_prim_env_color(spark, g_impact_atk_aura_dl, spark_styles[0].prim[0],
-                                          spark_styles[0].prim[1], spark_styles[0].prim[2], 0xFF,
-                                          spark_styles[0].env[0], spark_styles[0].env[1],
-                                          spark_styles[0].env[2], 0xFF);
+        list = okutani_set_prim_env_color(
+            spark, g_impact_atk_aura_dl, g_momo_objs_spark_styles[0].prim[0],
+            g_momo_objs_spark_styles[0].prim[1], g_momo_objs_spark_styles[0].prim[2], 0xFF,
+            g_momo_objs_spark_styles[0].env[0], g_momo_objs_spark_styles[0].env[1],
+            g_momo_objs_spark_styles[0].env[2], 0xFF);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         model->header.pri = 6;
         okutani_polar_to_xy(10.0f, okutani_rand(0x400), &spark->BSvx, &spark->BSvy);
@@ -358,13 +363,13 @@ Task *momo_objs_small_peach_create(Task *task, float x, float y, float z, unsign
         0.0f, 0.0f, 0, 0, 0, head->sx / 3, head->sy / 3, head->sz / 3, FILE_MOMO, 0);
     if (piece != NULL) {
         model = (ObjSolid *)piece->obj_head;
-        piece->BStimer = small_peach_starts[index].timer;
+        piece->BStimer = g_momo_objs_small_peach_starts[index].timer;
         piece->BStimer2 = 100;
         piece->BSsmall_peach_number = index + 1;
         piece->BSsmall_peach_wait = 10;
-        piece->BSvx = small_peach_starts[index].velocity.x;
-        piece->BSvy = small_peach_starts[index].velocity.y;
-        piece->BSvz = small_peach_starts[index].velocity.z;
+        piece->BSvx = g_momo_objs_small_peach_starts[index].velocity.x;
+        piece->BSvy = g_momo_objs_small_peach_starts[index].velocity.y;
+        piece->BSvz = g_momo_objs_small_peach_starts[index].velocity.z;
         okutani_rotate_xyz(head->rx, head->ry, head->rz, &piece->BSvx, &piece->BSvy, &piece->BSvz);
 
         piece->hit_flags = HIT_FLAG_HITTABLE;
@@ -1930,7 +1935,7 @@ void momo_objs_impact_init(Task *task, ObjSolid *obj)
         tsk_chg(momo_objs_impact_rise);
         task->BSvy = 0.2f;
         task->BSvz = -0.5f;
-        boss3d_util_anim_set(model, &impact_anim);
+        boss3d_util_anim_set(model, &g_momo_objs_impact_anim);
     }
 }
 
@@ -1955,7 +1960,7 @@ void momo_objs_impact_turn(Task *task, ObjSolid *obj)
         task->BSvx = 0.0f;
         task->BSvy = 0.0f;
         task->BSvz = 0.0f;
-        boss3d_util_anim_set(obj, &impact_turn_anim);
+        boss3d_util_anim_set(obj, &g_momo_objs_impact_turn_anim);
         tsk_chg(momo_objs_impact_leave);
     }
 }

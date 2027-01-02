@@ -134,7 +134,7 @@ void bspark_fade_to(Task *explosion, unsigned char alpha);
 Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned char alpha,
                     int kind);
 
-extern Gfx g_xlu_zcmp_dl[];
-extern Gfx g_xlu_zupd_dl[];
+extern Gfx g_opening_objs_xlu_zcmp_dl[];
+extern Gfx g_opening_objs_xlu_zupd_dl[];
 
 #endif  // OPENING_OPENING_OBJS_H

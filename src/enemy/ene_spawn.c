@@ -42,7 +42,7 @@
 #include "enemy_tlb/townsfolk.h"
 #include "enemy_tlb/trap.h"
 #include "enemy_tlb/ushiwaka.h"
-#include "enemy_tlb/wpn_upgrade.h"
+#include "enemy_tlb/weapon_upgrade.h"
 #include "enemy_tlb/comeback_demo.h"
 #include "enemy_tlb/demo_test.h"
 #include "enemy_tlb/demo_wact6.h"
@@ -656,7 +656,7 @@ TaskFunc g_ene_spawn_funcs[] = {
     /*  575 */ door_st5_init,
     /*  576 */ edo_tobira_gate_init,
     /*  577 */ door_edo_gate_init,
-    /*  578 */ door_road_init,
+    /*  578 */ door_dotyu_init,
     /*  579 */ carry_box_init,
     /*  580 */ push_box_init,
     /*  581 */ iron_box_init,
@@ -1066,7 +1066,7 @@ TaskFunc g_ene_spawn_funcs[] = {
     /*  985 */ itako_demo_main,
     /*  986 */ rolling_objects_kon_rock_main,
     /*  987 */ ryu_idle,
-    /*  988 */ wpn_upgrade_demo,
+    /*  988 */ weapon_upgrade_demo,
     /*  989 */ mmimic_main,
     /*  990 */ steam_fsmoke_init,
     /*  991 */ NULL,
@@ -2099,8 +2099,8 @@ unsigned short g_ene_spawn_files[] = {
     /*  985 */ FILE_ITAKO_DEMO_TLB,
     /*  986 */ FILE_ROLLING_OBJECTS_TLB,
     /*  987 */ FILE_ENE_WACT31_TLB,
-    /*  988 */ FILE_WPN_UPGRADE_TLB,
-    /*  989 */ FILE_WPN_UPGRADE_TLB,
+    /*  988 */ FILE_WEAPON_UPGRADE_TLB,
+    /*  989 */ FILE_WEAPON_UPGRADE_TLB,
     /*  990 */ FILE_STEAM_TLB,
     /*  991 */ 0,
     /*  992 */ FILE_PLATFORMS_TLB,
@@ -3184,7 +3184,7 @@ unsigned char g_ene_spawn_categories[] = {
 };
 
 // <<<<< bss >>>>>
-static unsigned char unused[32];
+unsigned char g_ene_spawn_unused[32];
 // clang-format on
 
 void ene_spawn_near_pl(Task *task)
@@ -3256,8 +3256,8 @@ void ene_spawn_around_cell(Task *task, int cell_x, int cell_y, int cell_z)
 
                     obj = tsk_create_model_file_from(
                         holder, g_ene_spawn_funcs[g_ene_def->type - 1], 0,
-                        (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f,
-                        0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
+                        (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+                        0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
                         g_ene_spawn_files[g_ene_def->type - 1]);
                     if (obj == NULL) {
                         continue;

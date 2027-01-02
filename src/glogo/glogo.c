@@ -19,7 +19,7 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned char unused[16];
+unsigned char g_glogo_unused[16];
 // clang-format on
 
 void glogo_main(Task *task, ObjSolid *obj)
@@ -181,8 +181,8 @@ Task *glogo_model_new(Task *task)
 
     L = GLOGO_MODEL_WORK(model_task);
     model = (unsigned int)g_glogo_anim_A28 + ANIME_KIND_ANIME;
-    obj = okutani_add_solid(model_task, model, g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f,
-                            0.1f, 0.1f, FILE_GLOGO, 0);
+    obj = okutani_add_solid(model_task, model, g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0,
+                            0, 0.1f, 0.1f, 0.1f, FILE_GLOGO, 0);
 
     L->loop = 0;
     L->z = 0.0f;

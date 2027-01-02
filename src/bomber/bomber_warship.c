@@ -24,17 +24,26 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f blast_offsets[3] = { { 50.0f, -180.0f, 40.0f }, { -20.0f, -90.0f, -120.0f }, { -65.0f, 90.0f,
+Vec3f g_bomber_warship_blast_offsets[3] = { { 50.0f, -180.0f, 40.0f }, { -20.0f, -90.0f, -120.0f }, { -65.0f, 90.0f,
                                                                                                   10.0f } };
 
-static TaskFunc bob_states[] = { bomber_warship_bob_hold, bomber_warship_bob_swing,
-                                                bomber_warship_spin };
+TaskFunc g_bomber_warship_bob_states[] = {
+    bomber_warship_bob_hold,
+    bomber_warship_bob_swing,
+    bomber_warship_spin,
+};
 
-static TaskFunc circle_states[] = { bomber_warship_circle_init, bomber_warship_widen,
-                                                     bomber_warship_narrow };
+TaskFunc g_bomber_warship_circle_states[] = {
+    bomber_warship_circle_init,
+    bomber_warship_widen,
+    bomber_warship_narrow,
+};
 
-static TaskFunc states[] = {
-    bomber_warship_charge, bomber_warship_rush, bomber_warship_brake, bomber_warship_idle,
+TaskFunc g_bomber_warship_states[] = {
+    bomber_warship_charge,
+    bomber_warship_rush,
+    bomber_warship_brake,
+    bomber_warship_idle,
 };
 // clang-format on
 
@@ -83,7 +92,7 @@ void bomber_warship_main(Task *task, ObjSolid *obj)
         }
     }
 
-    bob_states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_warship_bob_states[BOMBER_WORK(task)->state](task, obj);
     BOMBER_WORK(task)->z += 10.0;
 
     if (bomber_util_is_out(task)) {
@@ -145,8 +154,8 @@ void bomber_warship_bob_swing(Task *task, ObjSolid *obj)
 
 void bomber_warship_spin(Task *task, ObjSolid *obj)
 {
-    circle_states[BOMBER_WARSHIP_WORK(task)->circle_state](task, obj);
-    states[BOMBER_WARSHIP_WORK(task)->charge_state](task, obj);
+    g_bomber_warship_circle_states[BOMBER_WARSHIP_WORK(task)->circle_state](task, obj);
+    g_bomber_warship_states[BOMBER_WARSHIP_WORK(task)->charge_state](task, obj);
 
     if (BOMBER_WORK(task)->hit.flags >= 0) {
         BOMBER_WORK(task)->flags |= 1;
@@ -485,9 +494,9 @@ void bomber_warship_blasts(Task *task, ObjSolid *obj)
 
                 time = ((okutani_rand(16) + 1) & ~1) + 2;
             } else {
-                pos[0] = blast_offsets[i - 1].x;
-                pos[1] = blast_offsets[i - 1].y;
-                pos[2] = blast_offsets[i - 1].z;
+                pos[0] = g_bomber_warship_blast_offsets[i - 1].x;
+                pos[1] = g_bomber_warship_blast_offsets[i - 1].y;
+                pos[2] = g_bomber_warship_blast_offsets[i - 1].z;
 
                 if (BOMBER_WORK(task)->flags & (1 << (i + 1))) {
                     BOMBER_WORK(task)->flags |= 1 << (i + 1);

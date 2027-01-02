@@ -29,38 +29,38 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dModelAnim anim_stand = { (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_stand = { (unsigned int)g_momo_anim_E9C + ANIME_KIND_ANIME, 20, FILE_MOMO };
 
-static Boss3dModelAnim anim_hurt = { (unsigned int)g_momo_anim_1C10 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt = { (unsigned int)g_momo_anim_1C10 + ANIME_KIND_ANIME, 20, FILE_MOMO };
 
-static Boss3dModelAnim anim_hurt2 = { (unsigned int)g_momo_anim_29F0 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt2 = { (unsigned int)g_momo_anim_29F0 + ANIME_KIND_ANIME, 20, FILE_MOMO };
 
-static Boss3dModelAnim anim_hurt_hard = { (unsigned int)g_momo_anim_3778 + ANIME_KIND_ANIME, 19, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_hurt_hard = { (unsigned int)g_momo_anim_3778 + ANIME_KIND_ANIME, 19, FILE_MOMO };
 
-static Boss3dModelAnim anim_swing = { (unsigned int)g_momo_anim_7060 + ANIME_KIND_ANIME, 15, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_swing = { (unsigned int)g_momo_anim_7060 + ANIME_KIND_ANIME, 15, FILE_MOMO };
 
-static Boss3dModelAnim anim_fly = { (unsigned int)g_momo_anim_403C + ANIME_KIND_ANIME, 9, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_fly = { (unsigned int)g_momo_anim_403C + ANIME_KIND_ANIME, 9, FILE_MOMO };
 
-static Boss3dModelAnim anim_spin = { (unsigned int)g_momo_anim_47DC + ANIME_KIND_ANIME, 8, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_spin = { (unsigned int)g_momo_anim_47DC + ANIME_KIND_ANIME, 8, FILE_MOMO };
 
-static Boss3dModelAnim anim_tail = { (unsigned int)g_momo_anim_57DC + ANIME_KIND_ANIME, 31, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_tail = { (unsigned int)g_momo_anim_57DC + ANIME_KIND_ANIME, 31, FILE_MOMO };
 
-static Boss3dModelAnim anim_dodge = { (unsigned int)g_momo_anim_6444 + ANIME_KIND_ANIME, 20, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_dodge = { (unsigned int)g_momo_anim_6444 + ANIME_KIND_ANIME, 20, FILE_MOMO };
 
-static Boss3dModelAnim anim_tossed = { (unsigned int)g_momo_anim_7A9C + ANIME_KIND_ANIME, 12, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_tossed = { (unsigned int)g_momo_anim_7A9C + ANIME_KIND_ANIME, 12, FILE_MOMO };
 
-static Boss3dModelAnim anim_spin_fly = { (unsigned int)g_momo_anim_8558 + ANIME_KIND_ANIME, 13, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_spin_fly = { (unsigned int)g_momo_anim_8558 + ANIME_KIND_ANIME, 13, FILE_MOMO };
 
-static Boss3dModelAnim anim_barge = { (unsigned int)g_momo_anim_8EF8 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_barge = { (unsigned int)g_momo_anim_8EF8 + ANIME_KIND_ANIME, 11, FILE_MOMO };
 
-static Boss3dModelAnim anim_barge_back = { (unsigned int)g_momo_anim_9AF0 + ANIME_KIND_ANIME, 21, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_barge_back = { (unsigned int)g_momo_anim_9AF0 + ANIME_KIND_ANIME, 21, FILE_MOMO };
 
-static Boss3dModelAnim anim_pull = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_pull = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static Boss3dModelAnim anim_unused = { (unsigned int)g_momo_anim_A6E4 + ANIME_KIND_ANIME, 21, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A6E4 + ANIME_KIND_ANIME, 21, FILE_MOMO };
 #else
-static Boss3dModelAnim anim_unused = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
+Boss3dModelAnim g_momo_anim_unused = { (unsigned int)g_momo_anim_A340 + ANIME_KIND_ANIME, 11, FILE_MOMO };
 #endif
 
 // <<<<< bss >>>>>
@@ -111,7 +111,7 @@ void momo_init(Task *task, ObjSolid *obj)
     task->BSboss_holder = NULL;
     task->DMG_count = 0;
 
-    boss3d_util_anim_set(model, &anim_stand);
+    boss3d_util_anim_set(model, &g_momo_anim_stand);
     tsk_create_last(momo_objs_trail_rec, 0);
     momo_objs_afterimage_create(task, 10, 0x80);
     momo_objs_afterimage_create(task, 20, 0x40);
@@ -260,7 +260,7 @@ void momo_defeat_start(Task *task, ObjSolid *obj)
 void momo_defeat_rise(Task *task, ObjSolid *obj)
 {
     if (--task->BStimer == 0) {
-        boss3d_util_task_anim_set(task, &anim_hurt2);
+        boss3d_util_task_anim_set(task, &g_momo_anim_hurt2);
         SdSet2(0x4A);
         impact_atk_ring_create(task, obj->tx, obj->ty + 50.0f, obj->tz);
         impact_atk_swell_create(1, obj->tx, obj->ty, obj->tz);
@@ -311,7 +311,7 @@ void momo_defeat_place(Task *task, ObjSolid *obj)
     task->BSvy = 0.4f;
     task->BSvz = 0.0f;
 
-    boss3d_util_task_anim_set(task, &anim_tossed);
+    boss3d_util_task_anim_set(task, &g_momo_anim_tossed);
     model->time = 2.0f;
     momo_set_guard_normal();
     task->BSguard_flags |= BOSS3D_GUARD_NGA_HOU;
@@ -379,7 +379,7 @@ void momo_victory_start(Task *task, ObjSolid *obj)
     momo_set_guard_demo();
     task->BSboss_reaction = BOSS_REACTION_NONE;
     task->AT_KIND = MOMO_ATK_NONE;
-    boss3d_util_task_anim_set(task, &anim_stand);
+    boss3d_util_task_anim_set(task, &g_momo_anim_stand);
     tsk_chg(momo_victory_turn);
 }
 
@@ -643,7 +643,7 @@ void momo_to_main(Task *task)
     task->hit_kind = HIT_KIND_NONE;
 
     momo_set_guard_normal();
-    boss3d_util_task_anim_set(task, &anim_stand);
+    boss3d_util_task_anim_set(task, &g_momo_anim_stand);
     tsk_chg_for(task, momo_main);
 }
 
@@ -652,7 +652,7 @@ void momo_nop(Task *task, ObjSolid *obj) {}
 void momo_barge_start(Task *task, ObjSolid *obj)
 {
     PRINTF(("ZUKAZUKAZUKAZUKAZUKA START\n"));
-    boss3d_util_task_anim_set(task, &anim_barge);
+    boss3d_util_task_anim_set(task, &g_momo_anim_barge);
     task->BSvx = 0.0f;
     task->BSvy = 0.0f;
     task->BSvz = 0.0f;
@@ -671,7 +671,7 @@ void momo_barge_back(Task *task, ObjSolid *obj)
 
     if (boss3d_util_task_anim_play(task, 80.0f) == 0.0f) {
         boss_03_all_work->trail_on = 0;
-        boss3d_util_task_anim_set(task, &anim_barge_back);
+        boss3d_util_task_anim_set(task, &g_momo_anim_barge_back);
         momo_set_guard_atk();
         task->BSvx = -task->BSvx * 3.0f;
         task->BSvy = 0.0f;
@@ -788,7 +788,7 @@ void momo_barge_turn(Task *task, ObjSolid *obj)
     if (boss3d_util_turn_rz(task, 0, 8)) {
         if (boss3d_util_anim_play(obj, 30.0f) == 0.0f) {
             momo_set_guard_normal();
-            boss3d_util_task_anim_set(task, &anim_barge);
+            boss3d_util_task_anim_set(task, &g_momo_anim_barge);
             obj->time = 10.0f;
             tsk_chg(momo_barge_end);
         }
@@ -825,7 +825,7 @@ void momo_zigzag_approach(Task *task, ObjSolid *obj)
         task->BSvx = (obj->tx >= 0.0f) ? -3.0 : 3.0;
         task->BSvy = 3.7f;
         task->BSvz = 0.0f;
-        boss3d_util_task_anim_set(task, &anim_fly);
+        boss3d_util_task_anim_set(task, &g_momo_anim_fly);
         tsk_chg(momo_zigzag_shoot);
     }
 }
@@ -840,7 +840,7 @@ void momo_zigzag_shoot(Task *task, ObjSolid *obj)
         if (--task->BSzigzag_shots != 0) {
             task->BStimer = 64;
             task->BSvy = -task->BSvy;
-            boss3d_util_task_anim_set(task, &anim_spin);
+            boss3d_util_task_anim_set(task, &g_momo_anim_spin);
             tsk_chg(momo_zigzag_move);
         } else {
             momo_to_main(task);
@@ -855,7 +855,7 @@ void momo_zigzag_move(Task *task, ObjSolid *obj)
         obj->ry += 0x10;
 
         if (--task->BStimer == 0) {
-            boss3d_util_task_anim_set(task, &anim_fly);
+            boss3d_util_task_anim_set(task, &g_momo_anim_fly);
             tsk_chg(momo_zigzag_shoot);
         }
     }
@@ -870,7 +870,7 @@ void momo_twirl_start(Task *task, ObjSolid *obj)
             okutani_set_vel_to(6.0f, -500.0f, 30.0f, -800.0f, task);
         }
 
-        boss3d_util_task_anim_set(task, &anim_fly);
+        boss3d_util_task_anim_set(task, &g_momo_anim_fly);
         tsk_chg(momo_twirl_approach);
     }
 }
@@ -888,7 +888,7 @@ void momo_twirl_approach(Task *task, ObjSolid *obj)
         }
 
         obj->ry = 0;
-        boss3d_util_task_anim_set(task, &anim_fly);
+        boss3d_util_task_anim_set(task, &g_momo_anim_fly);
         tsk_chg(momo_twirl_cross);
     }
 }
@@ -906,7 +906,7 @@ void momo_twirl_cross(Task *task, ObjSolid *obj)
         boss3d_util_move(task);
 
         if (obj->ty < -210.0f) {
-            boss3d_util_task_anim_set(task, &anim_spin);
+            boss3d_util_task_anim_set(task, &g_momo_anim_spin);
             tsk_chg(momo_twirl_end);
         }
     }
@@ -926,7 +926,7 @@ void momo_meteor_start(Task *task, ObjSolid *obj)
     if (boss3d_util_turn_rz(task, 0, 6)) {
         if (boss3d_util_turn_rx(task, 0, 6)) {
             okutani_set_vel_to(10.0f, 0.0f, -80.0f, -900.0f, task);
-            boss3d_util_task_anim_set(task, &anim_fly);
+            boss3d_util_task_anim_set(task, &g_momo_anim_fly);
             boss_03_all_work->dark_alpha = 0;
             tsk_chg(momo_meteor_move);
         }
@@ -1073,7 +1073,7 @@ void momo_tail_circle(Task *task, ObjSolid *obj)
 
     if (--task->BStimer2 == 0) {
         boss3d_util_clear_hit_2(task);
-        boss3d_util_task_anim_set(task, &anim_tail);
+        boss3d_util_task_anim_set(task, &g_momo_anim_tail);
         task->hit_flags = HIT_FLAG_HITTABLE | HIT_FLAG_ATK;
         task->hit_ref = (unsigned int)&g_momo_hit_A7A0;
         task->hit_kind = HIT_KIND_BOSS_TAIL;
@@ -1209,7 +1209,7 @@ void momo_shield_circle(Task *task, ObjSolid *obj)
                              &obj->ry);
         obj->hidden = 0;
         momo_set_guard_atk();
-        boss3d_util_anim_set(obj, &anim_dodge);
+        boss3d_util_anim_set(obj, &g_momo_anim_dodge);
         boss_03_all_work->shield = 1;
         tsk_chg(momo_shield_charge);
     }
@@ -1298,7 +1298,7 @@ void momo_flinch_hard_start(Task *task, ObjSolid *obj)
     PRINTF(("ITE ITE ITE START\n"));
     momo_set_target(task);
     boss_03_all_work->trail_on = 0;
-    boss3d_util_anim_set(obj, &anim_hurt_hard);
+    boss3d_util_anim_set(obj, &g_momo_anim_hurt_hard);
     tsk_chg(momo_flinch);
 }
 
@@ -1308,9 +1308,9 @@ void momo_flinch_start(Task *task, ObjSolid *obj)
     boss_03_all_work->trail_on = 0;
 
     if (obj->ry <= 0x200) {
-        boss3d_util_anim_set(obj, &anim_hurt);
+        boss3d_util_anim_set(obj, &g_momo_anim_hurt);
     } else {
-        boss3d_util_anim_set(obj, &anim_hurt2);
+        boss3d_util_anim_set(obj, &g_momo_anim_hurt2);
     }
 
     tsk_chg(momo_flinch);
@@ -1357,7 +1357,7 @@ void momo_toss_start(Task *task, ObjSolid *obj)
     task->BSvz *= 2;
     task->BStimer = task->BStimer2 = 84;
 
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_momo_anim_tossed);
     SdSet2(0x34E);
     task->BSboss_toss_count++;
     tsk_chg(momo_toss_fly);
@@ -1369,7 +1369,7 @@ void momo_toss_high_start(Task *task, ObjSolid *obj)
     boss_03_all_work->trail_on = 0;
     task->BStimer = task->BStimer2 = 146;
     task->BSvy = 14.0f;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_momo_anim_tossed);
     SdSet2(0x34E);
     task->BSboss_toss_count++;
     tsk_chg(momo_toss_fly);
@@ -1390,7 +1390,7 @@ void momo_toss_fly(Task *task, ObjSolid *obj)
     boss3d_util_fall(task, -0.2f);
 
     if (--task->BStimer <= 0) {
-        boss3d_util_anim_set(obj, &anim_spin_fly);
+        boss3d_util_anim_set(obj, &g_momo_anim_spin_fly);
         tsk_chg(momo_toss_land);
     }
 }
@@ -1418,7 +1418,7 @@ void momo_rushed_start(Task *task, ObjSolid *obj)
 {
     momo_set_target(task);
     boss_03_all_work->trail_on = 0;
-    boss3d_util_anim_set(obj, &anim_hurt_hard);
+    boss3d_util_anim_set(obj, &g_momo_anim_hurt_hard);
     tsk_chg(momo_rushed);
     task->BSrushed_count = 0;
 }
@@ -1443,16 +1443,16 @@ void momo_rushed(Task *task, ObjSolid *obj)
 
         switch (*count) {
             case 0:
-                boss3d_util_anim_set(obj, &anim_hurt2);
+                boss3d_util_anim_set(obj, &g_momo_anim_hurt2);
                 break;
             case 1:
-                boss3d_util_anim_set(obj, &anim_hurt);
+                boss3d_util_anim_set(obj, &g_momo_anim_hurt);
                 break;
             case 2:
-                boss3d_util_anim_set(obj, &anim_hurt2);
+                boss3d_util_anim_set(obj, &g_momo_anim_hurt2);
                 break;
             case 3:
-                boss3d_util_anim_set(obj, &anim_hurt);
+                boss3d_util_anim_set(obj, &g_momo_anim_hurt);
                 break;
         }
 
@@ -1480,7 +1480,7 @@ void momo_rushed_end(Task *task, ObjSolid *obj)
     task->BSvz *= 1.5;
     task->BStimer = task->BStimer2 = 40;
 
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_momo_anim_tossed);
     tsk_chg(momo_toss_fly);
 }
 
@@ -1500,7 +1500,7 @@ void momo_hooked_start(Task *task, ObjSolid *obj)
     task->BStimer = 50;
     task->BShooked_swing = 0.0f;
 
-    boss3d_util_anim_set(obj, &anim_fly);
+    boss3d_util_anim_set(obj, &g_momo_anim_fly);
     tsk_chg(momo_hooked_pull);
 }
 
@@ -1568,7 +1568,7 @@ void momo_hooked_pull(Task *task, ObjSolid *obj)
         task->BStimer = 300;
         task->BStimer2 = 0;
         task->BSvy = 4.0f;
-        boss3d_util_anim_set(obj, &anim_pull);
+        boss3d_util_anim_set(obj, &g_momo_anim_pull);
         tsk_chg(momo_hooked_swing);
     }
 }
@@ -1650,7 +1650,7 @@ void momo_hooked_swing(Task *task, ObjSolid *obj)
 
     if (--boss->BStimer <= 0) {
         if (etoile->BShooked_swing >= 100.0f) {
-            boss3d_util_anim_set(model, &anim_swing);
+            boss3d_util_anim_set(model, &g_momo_anim_swing);
             tsk_chg(momo_hooked_throw);
             return;
         }
@@ -1729,7 +1729,7 @@ void momo_held_start(Task *task, ObjSolid *obj)
     SdSet2(0x152 | SD_SE_FADE_OUT);
     boss_03_all_work->trail_on = 0;
     boss_03_all_work->dark_alpha = 0;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_momo_anim_tossed);
     tsk_chg(momo_held);
 }
 
@@ -1774,7 +1774,7 @@ void momo_held(Task *task, ObjSolid *obj)
         task->BSvx = 0.0f;
         task->BSvz = 0.0f;
         task->BSvy = 10.0f;
-        boss3d_util_anim_set(obj, &anim_tossed);
+        boss3d_util_anim_set(obj, &g_momo_anim_tossed);
         tsk_chg(momo_toss_fly);
     }
 }
@@ -1785,7 +1785,7 @@ void momo_dodge_start(Task *task, ObjSolid *obj)
 {
     momo_set_target(task);
     momo_set_guard_atk();
-    boss3d_util_anim_set(obj, &anim_dodge);
+    boss3d_util_anim_set(obj, &g_momo_anim_dodge);
     boss_03_all_work->shield = 2;
     task->BSboss_dodge_count++;
     tsk_chg(momo_dodge_turn);
@@ -1857,7 +1857,7 @@ void momo_wince_start(Task *task, ObjSolid *obj)
 {
     momo_set_target(task);
     momo_set_guard_atk();
-    boss3d_util_anim_set(obj, &anim_dodge);
+    boss3d_util_anim_set(obj, &g_momo_anim_dodge);
     boss_03_all_work->shield = 2;
     tsk_chg(momo_wince);
 }

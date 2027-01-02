@@ -6,7 +6,7 @@
 #include "math_types.h"
 #include "bomber/bomber.h"
 #include "bomber/bomber_backdrop.h"
-#include "bomber/bomber_balls.h"
+#include "bomber/bomber_ball_list.h"
 #include "bomber/bomber_bigs.h"
 #include "bomber/bomber_cam.h"
 #include "bomber/bomber_course.h"
@@ -19,7 +19,7 @@
 #include "bomber/bomber_lights.h"
 #include "bomber/bomber_props.h"
 #include "bomber/bomber_rock.h"
-#include "bomber/bomber_shots.h"
+#include "bomber/bomber_shot_list.h"
 #include "bomber/bomber_spray.h"
 #include "sys/anime.h"
 #include "sys/obj_alloc.h"
@@ -34,18 +34,18 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files_1[13] = { 
+unsigned short g_bomber_util_files_1[13] = { 
     FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_BOMBER_HILL, FILE_HAIKEI_SUNSET, FILE_BOMBER_ENEMY, FILE_BOMBER_PROP, FILE_BOMBER_BIG, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, 0
 };
 
-static unsigned short files_2[14] = {
+unsigned short g_bomber_util_files_2[14] = {
     FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_BOMBER_WATER, FILE_HAIKEI_SKY, FILE_BOMBER_ENEMY2, FILE_BOMBER_PROP2, FILE_BOMBER_BIG2, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, FILE_SPRAY, 0,
 };
 
-static unsigned short files_3[13] = { 
+unsigned short g_bomber_util_files_3[13] = { 
     FILE_IMPACT, FILE_BOMBER_GAUGE, FILE_HAIKEI_HANGAR, FILE_HAIKEI_SPACE, FILE_BOMBER_ENEMY3, FILE_BOMBER_PROP3, FILE_BOMBER_BIG3, FILE_MARBLE, FILE_ROCK, FILE_BURST, FILE_BSPARK, FILE_KSMOKE, 0 };
 
-unsigned short *g_bomber_util_files[4] = { files_1, files_2, files_3, files_1 };
+unsigned short *g_bomber_util_files[4] = { g_bomber_util_files_1, g_bomber_util_files_2, g_bomber_util_files_3, g_bomber_util_files_1 };
 // clang-format on
 
 void bomber_util_create_course(BomberGame *game)
@@ -475,7 +475,7 @@ unsigned char bomber_util_get_faded(unsigned char value, short level, short leng
 
 void bomber_util_create_shots(BomberGame *game)
 {
-    Task *actor = tsk_create_last(bomber_shots_init, 0);
+    Task *actor = tsk_create_last(bomber_shot_list_init, 0);
 
     BOMBER_WORK(actor)->game = game;
     game->shots = actor;
@@ -490,7 +490,7 @@ void bomber_util_create_enemies(BomberGame *game)
 
 void bomber_util_create_balls(BomberGame *game)
 {
-    Task *actor = tsk_create_last(bomber_balls_init, 0);
+    Task *actor = tsk_create_last(bomber_ball_list_init, 0);
 
     BOMBER_WORK(actor)->game = game;
     game->balls = actor;

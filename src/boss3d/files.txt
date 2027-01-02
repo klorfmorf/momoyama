@@ -3,9 +3,9 @@ boss3d_battle.o
 boss3d_vram.o
 boss3d_util.o
 impact_atk.o
-boss3d_images.o
+boss3d_imgs.o
 boss3d_bg.o
-boss3d_congratulations.o
+boss3d_congrats.o
 kashiwagi.o
 taisanba.o
 taisanba_objs.o

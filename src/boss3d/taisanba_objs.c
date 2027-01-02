@@ -31,13 +31,13 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int marble_models[8] = {
+unsigned int g_taisanba_objs_marble_models[8] = {
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0),
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0),
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120),
 };
 
-static Boss3dShotSpec marble_specs[8] = {
+Boss3dShotSpec g_taisanba_objs_marble_specs[8] = {
     { { -2.0f, -2.0f, 3.0f }, 10, { 0, 0 } },
     { { 3.0f, 0.0f, 3.0f }, 10, { 0, 0 } },
     { { 0.0f, 3.0f, 3.0f }, 10, { 0, 0 } },
@@ -48,7 +48,7 @@ static Boss3dShotSpec marble_specs[8] = {
     { { 2.0f, 2.0f, 3.0f }, 10, { 0, 0 } },
 };
 
-static Vec3f marble_offsets[8] = {
+Vec3f g_taisanba_objs_marble_offsets[8] = {
     { 0.0f, 0.0f, 8.0f },
     { 20.0f, 0.0f, 8.0f },
     { -20.0f, 0.0f, 8.0f },
@@ -59,7 +59,7 @@ static Vec3f marble_offsets[8] = {
     { -20.0f, 0.0f, 8.0f },
 };
 
-static Boss3dModelAnim defeat_fist_anim = {
+Boss3dModelAnim g_taisanba_objs_defeat_fist_anim = {
     (unsigned int)g_boss3d_uni_anim_B4 + ANIME_KIND_ANIME, 2, FILE_BOSS3D_UNI,
 };
 // clang-format on
@@ -210,9 +210,9 @@ void taisanba_objs_marble_create(Task *task, unsigned char variant)
     y = model->ty + y;
 
     z = model->tz + z;
-    marble = tsk_create_model_last(taisanba_objs_marble_launch, marble_models[variant],
-                                   g_impact_atk_decal_dl, x, y, z, 0x8000, 0x8000, 0x8000,
-                                   model->sx, model->sy, model->sz, FILE_MARBLE, 0);
+    marble = tsk_create_model_last(
+        taisanba_objs_marble_launch, g_taisanba_objs_marble_models[variant], g_impact_atk_decal_dl,
+        x, y, z, 0x8000, 0x8000, 0x8000, model->sx, model->sy, model->sz, FILE_MARBLE, 0);
     if (marble != NULL) {
         impact_atk_effect_fly_create(marble, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_DARK, model->sx * 3.0f,
                                      x, y, z);
@@ -222,10 +222,10 @@ void taisanba_objs_marble_create(Task *task, unsigned char variant)
         marble->BStimer2 = 3;
         marble->BSbuf01U = 0;
         marble->BSmarble_variant = variant;
-        marble->BStimer = marble_specs[variant].timer;
-        marble->BSvx = marble_specs[variant].velocity.x;
-        marble->BSvy = marble_specs[variant].velocity.y;
-        marble->BSvz = marble_specs[variant].velocity.z;
+        marble->BStimer = g_taisanba_objs_marble_specs[variant].timer;
+        marble->BSvx = g_taisanba_objs_marble_specs[variant].velocity.x;
+        marble->BSvy = g_taisanba_objs_marble_specs[variant].velocity.y;
+        marble->BSvz = g_taisanba_objs_marble_specs[variant].velocity.z;
         okutani_rotate_xyz(model->rx, model->ry, model->rz, &marble->BSvx, &marble->BSvy,
                            &marble->BSvz);
 
@@ -252,9 +252,9 @@ void taisanba_objs_marble_launch(Task *task, ObjSolid *obj)
     boss3d_util_move(task);
 
     if (task->BStimer-- < 0) {
-        x = marble_offsets[task->BSmarble_variant].x;
-        y = marble_offsets[task->BSmarble_variant].y;
-        z = marble_offsets[task->BSmarble_variant].z;
+        x = g_taisanba_objs_marble_offsets[task->BSmarble_variant].x;
+        y = g_taisanba_objs_marble_offsets[task->BSmarble_variant].y;
+        z = g_taisanba_objs_marble_offsets[task->BSmarble_variant].z;
         okutani_rotate_xyz(0, obj->ry, 0, &x, &y, &z);
 
         if (okutani_task_dist(boss3D_all_work->impact_task, task) >= 600.0f) {
@@ -411,8 +411,8 @@ void taisanba_objs_whirlpool_main(Task *task, ObjSolid *obj)
             taisanba_objs_swirl_create(task, task->BSwhirlpool_size * 3.0f);
         }
 
-        if (g_fog_near >= 800) {
-            g_fog_near -= 3;
+        if (g_boss3d_bg_fog_near >= 800) {
+            g_boss3d_bg_fog_near -= 3;
         }
     } else {
         okutani_set_vel_to(4.0f, 0.0f, 0.0f, 0.0f, task);
@@ -1077,7 +1077,7 @@ void taisanba_objs_defeat_fist_create(Task *task)
                                 0.27f, 0.2f, FILE_BOSS3D_UNI, 0);
     if (end != NULL) {
         header = end;
-        boss3d_util_task_anim_set(header, &defeat_fist_anim);
+        boss3d_util_task_anim_set(header, &g_taisanba_objs_defeat_fist_anim);
         end->BSdefeat_fist_z = 340.0f;
     }
 }

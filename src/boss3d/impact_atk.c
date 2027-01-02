@@ -5,7 +5,7 @@
 #include "boss3d/impact_atk.h"
 #include "boss3d/boss3d.h"
 #include "boss3d/boss3d_battle.h"
-#include "boss3d/boss3d_images.h"
+#include "boss3d/boss3d_imgs.h"
 #include "boss3d/boss3d_util.h"
 #include "boss3d/momo_objs.h"
 #include "boss3d/taisanba.h"
@@ -27,9 +27,9 @@
 #include "gfx/spray/spray.h"
 #include "gfx/taisanba/taisanba.h"
 
-static Gfx missile_dl[25];
-static Gfx missile_trail_dl[11];
-static ImpactAtkBeamKind beam_kinds[8];
+extern Gfx g_impact_atk_missile_dl[25];
+extern Gfx g_impact_atk_missile_trail_dl[11];
+extern ImpactAtkBeamKind g_impact_atk_beam_kinds[8];
 
 void impact_atk_ctrl(int port, int port2)
 {
@@ -1839,8 +1839,8 @@ int impact_atk_missile_create(int radius, int kind)
     okutani_polar_to_xy(radius, angle, &x, &z);
 
     beam = tsk_create_model_last(impact_atk_missile_init, ANIME_MODEL(g_boss3d_uni_dl_9BA0),
-                                 missile_dl, x, -4.5f, z - 15.0f, 0x8000, 0x8000, 0x8000, 0.2f,
-                                 0.2f, 0.2f, FILE_BOSS3D_UNI, 0);
+                                 g_impact_atk_missile_dl, x, -4.5f, z - 15.0f, 0x8000, 0x8000,
+                                 0x8000, 0.2f, 0.2f, 0.2f, FILE_BOSS3D_UNI, 0);
     if (beam != NULL) {
         beam->BSmissile_trail = NULL;
         beam->BSmissile_trail_len = 0;
@@ -1888,7 +1888,7 @@ void impact_atk_missile_init(Task *task, ObjSolid *obj)
     task->BSmissile_aim_x = obj->tx;
     task->BSmissile_aim_y = obj->ty;
     task->BSmissile_aim_z = obj->tz;
-    kind = &beam_kinds[task->BSmissile_kind];
+    kind = &g_impact_atk_beam_kinds[task->BSmissile_kind];
     task->BSvx = kind->x;
     task->BSvy = kind->y;
     task->BSvz = kind->z;
@@ -1997,9 +1997,9 @@ void impact_atk_missile_fly(Task *task, ObjSolid *obj)
 ObjSolid *impact_atk_missile_add_trail(Task *task)
 {
     ObjSolid *head = (ObjSolid *)task->obj_head;
-    ObjSolid *model =
-        okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_AA80), missile_trail_dl, head->tx,
-                          head->ty, head->tz, 0x100, 0, 0, 3.0f, 3.0f, 0.0f, FILE_BOSS3D_UNI, 0);
+    ObjSolid *model = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_AA80),
+                                        g_impact_atk_missile_trail_dl, head->tx, head->ty, head->tz,
+                                        0x100, 0, 0, 3.0f, 3.0f, 0.0f, FILE_BOSS3D_UNI, 0);
 
     if (model != NULL) {
         model->header.pri = 6;
@@ -2112,7 +2112,8 @@ void impact_atk_rush_init(Task *task, ObjSolid *obj)
 }
 
 // clang-format off
-static ImpactAtkBeamKind beam_kinds[8] = {
+// Defined here to match the order of .data
+ImpactAtkBeamKind g_impact_atk_beam_kinds[8] = {
     { 0.0f, 5.0f, -8.66f, 4, { 0, 0 } },
     { 0.0f, -5.0f, -8.66f, 4, { 0, 0 } },
     { 5.0f, 0.0f, -8.66f, 4, { 0, 0 } },
@@ -2123,7 +2124,7 @@ static ImpactAtkBeamKind beam_kinds[8] = {
     { -3.536f, -3.536f, -8.66f, 4, { 0, 0 } },
 };
 
-static ImpactAtkRushPoint rush_points_right[8] = {
+ImpactAtkRushPoint g_impact_atk_rush_points_right[8] = {
     { { -23.0f, 9.0f, 0.0f }, 0xFF000000 },
     { { -5.0f, -21.0f, 0.0f }, 0xFF000000 },
     { { -25.0f, 5.0f, 0.0f }, 0xFF000000 },
@@ -2134,7 +2135,7 @@ static ImpactAtkRushPoint rush_points_right[8] = {
     { { -23.0f, -9.0f, 0.0f }, 0xFF000000 },
 };
 
-static ImpactAtkRushPoint rush_points_left[8] = {
+ImpactAtkRushPoint g_impact_atk_rush_points_left[8] = {
     { { 5.0f, -21.0f, 0.0f }, 0xFF000000 },
     { { 25.0f, -5.0f, 0.0f }, 0xFF000000 },
     { { 15.0f, -17.0f, 0.0f }, 0xFF000000 },
@@ -2203,11 +2204,12 @@ void impact_atk_rush_main(Task *task, ObjSolid *obj)
 }
 
 // clang-format off
-static Vec3f guard_offsets[2] = { { -70.0f, -70.0f, -40.0f }, { 70.0f, -70.0f, -40.0f } };
+// Defined here to match the order of .data
+Vec3f g_impact_atk_guard_offsets[2] = { { -70.0f, -70.0f, -40.0f }, { 70.0f, -70.0f, -40.0f } };
 
-static unsigned short guard_angles[2] = { 65522, 14 };
+unsigned short g_impact_atk_guard_angles[2] = { 65522, 14 };
 
-static ImpactAtkNgaHouView nga_hou_views[8] = {
+ImpactAtkNgaHouView g_impact_atk_nga_hou_views[8] = {
     { 200.0f, 150.0f, 384, 0.0f, 0.0f, 3, { 0, 0 } },
     { 200.0f, 150.0f, 640, 0.0f, 0.0f, -3, { 0, 0 } },
     { 200.0f, -50.0f, 416, 0.0f, 2.0f, 0, { 0, 0 } },
@@ -2218,11 +2220,11 @@ static ImpactAtkNgaHouView nga_hou_views[8] = {
     { 1000.0f, -100.0f, 416, 0.0f, 0.0f, 0, { 0, 0 } },
 };
 
-static Boss3dModelAnim hit_mark_anim = {
+Boss3dModelAnim g_impact_atk_hit_mark_anim = {
     (unsigned int)g_boss3d_uni_anim_1C50 + ANIME_KIND_ANIME, 20, FILE_BOSS3D_UNI,
 };
 
-static Vec3f effect_directions[37] = {
+Vec3f g_impact_atk_effect_directions[37] = {
     { 0.0f, 1.0f, 0.0f },
     { 1.0f, 1.0f, 0.0f },
     { -1.0f, 1.0f, 0.0f },
@@ -2262,7 +2264,7 @@ static Vec3f effect_directions[37] = {
     { 0.0f, 0.5f, -1.0f },
 };
 
-static ImpactAtkSwellKind swell_kinds[5] = {
+ImpactAtkSwellKind g_impact_atk_swell_kinds[5] = {
     { 0.03f, 0.58f, 0.5f, 3.0f, 255, 0, 0, 32, 32, 32 },
     { 0.1f, 4.0f, 0.1f, 6.0f, 255, 96, 0, 128, 32, 255 },
     { 0.01f, 0.58f, 0.5f, 3.0f, 255, 0, 0, 255, 0, 255 },
@@ -2270,9 +2272,9 @@ static ImpactAtkSwellKind swell_kinds[5] = {
     { 0.1f, 10.0f, 0.1f, 2.0f, 255, 0, 0, 32, 32, 32 },
 };
 
-static Boss3dModelAnim burst_anim = { (unsigned int)g_burst_anim_224 + ANIME_KIND_ANIME, 11, FILE_BURST };
+Boss3dModelAnim g_impact_atk_burst_anim = { (unsigned int)g_burst_anim_224 + ANIME_KIND_ANIME, 11, FILE_BURST };
 
-static Boss3dModelAnim spray_anim = { (unsigned int)g_spray_anim_58 + ANIME_KIND_ANIME, 15, FILE_SPRAY };
+Boss3dModelAnim g_impact_atk_spray_anim = { (unsigned int)g_spray_anim_58 + ANIME_KIND_ANIME, 15, FILE_SPRAY };
 
 Gfx g_impact_atk_clear_dl[] = {
     gsDPPipeSync(),
@@ -2390,7 +2392,7 @@ Gfx g_impact_atk_tex_edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx gauge_dl[] = {
+Gfx g_impact_atk_gauge_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -2405,25 +2407,25 @@ static Gfx gauge_dl[] = {
 
 Gfx g_impact_atk_gauge_green_dl[] = {
     gsDPSetPrimColor(0, 0, 0, 255, 0, 255),
-    gsSPDisplayList(gauge_dl),
+    gsSPDisplayList(g_impact_atk_gauge_dl),
     gsSPEndDisplayList(),
 };
 
 Gfx g_impact_atk_gauge_red_dl[] = {
     gsDPSetPrimColor(0, 0, 255, 0, 0, 255),
-    gsSPDisplayList(gauge_dl),
+    gsSPDisplayList(g_impact_atk_gauge_dl),
     gsSPEndDisplayList(),
 };
 
 Gfx g_impact_atk_gauge_blue_dl[] = {
     gsDPSetPrimColor(0, 0, 128, 128, 255, 255),
-    gsSPDisplayList(gauge_dl),
+    gsSPDisplayList(g_impact_atk_gauge_dl),
     gsSPEndDisplayList(),
 };
 
 Gfx g_impact_atk_gauge_yellow_dl[] = {
     gsDPSetPrimColor(0, 0, 255, 255, 0, 255),
-    gsSPDisplayList(gauge_dl),
+    gsSPDisplayList(g_impact_atk_gauge_dl),
     gsSPEndDisplayList(),
 };
 
@@ -2457,7 +2459,7 @@ Gfx g_impact_atk_xlu_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx guard_dl[] = {
+Gfx g_impact_atk_guard_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -2555,7 +2557,7 @@ Gfx g_impact_atk_win_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx debris_dl[] = {
+Gfx g_impact_atk_debris_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -2617,7 +2619,7 @@ Gfx g_impact_atk_koban_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx missile_dl[] = {
+Gfx g_impact_atk_missile_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -2676,7 +2678,7 @@ Gfx g_impact_atk_glow_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx missile_trail_dl[] = {
+Gfx g_impact_atk_missile_trail_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetColorDither(G_CD_DISABLE),
@@ -2795,14 +2797,14 @@ Gfx g_impact_atk_aura_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx spray_dl[] = {
+Gfx g_impact_atk_spray_dl[] = {
     gsSPDisplayList(g_impact_atk_aura_dl),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 0),
     gsDPSetEnvColor(32, 32, 192, 0),
     gsSPEndDisplayList(),
 };
 
-static Gfx spray2_dl[] = {
+Gfx g_impact_atk_spray2_dl[] = {
     gsSPDisplayList(g_impact_atk_aura_dl),
     gsDPSetCombineMode(G_CC_BLENDPEDECALA, G_CC_BLENDPEDECALA),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 0),
@@ -2876,13 +2878,13 @@ int impact_atk_rush_fist_create(Task *task, int index, int kind, float scale, in
     float z;
 
     if (kind == 50) {
-        x = rush_points_left[index].pos.x * 1.5;
-        y = rush_points_left[index].pos.y * 1.5;
-        z = rush_points_left[index].pos.z * 1.5;
+        x = g_impact_atk_rush_points_left[index].pos.x * 1.5;
+        y = g_impact_atk_rush_points_left[index].pos.y * 1.5;
+        z = g_impact_atk_rush_points_left[index].pos.z * 1.5;
     } else {
-        x = rush_points_right[index].pos.x * 1.5;
-        y = rush_points_right[index].pos.y * 1.5;
-        z = rush_points_right[index].pos.z * 1.5;
+        x = g_impact_atk_rush_points_right[index].pos.x * 1.5;
+        y = g_impact_atk_rush_points_right[index].pos.y * 1.5;
+        z = g_impact_atk_rush_points_right[index].pos.z * 1.5;
     }
 
     okutani_rotate_xyz(yaw, pitch - 0x100, 0, &x, &y, &z);
@@ -3100,7 +3102,7 @@ Task *impact_atk_guard_create(int kind, int port, float scale)
     }
 
     id = (unsigned int)g_boss3d_uni_anim_154 + ANIME_KIND_ANIME;
-    list = guard_dl;
+    list = g_impact_atk_guard_dl;
     guard = tsk_create_model_last(impact_atk_guard_raise, id, list, 0.0f, 0.0f, 0.0f, 0, 0, 0,
                                   scale, scale, scale, FILE_BOSS3D_UNI, 0);
     if (guard != NULL) {
@@ -3310,9 +3312,9 @@ void impact_atk_guard_place(Task *task)
         degrees = work->status.aim_yaw + 360.0f;
     }
 
-    x = task->BSguard_x + (guard_offsets + task->BSguard_arm)->x;
-    y = task->BSguard_y + (guard_offsets + task->BSguard_arm)->y;
-    z = task->BSguard_z + (guard_offsets + task->BSguard_arm)->z;
+    x = task->BSguard_x + (g_impact_atk_guard_offsets + task->BSguard_arm)->x;
+    y = task->BSguard_y + (g_impact_atk_guard_offsets + task->BSguard_arm)->y;
+    z = task->BSguard_z + (g_impact_atk_guard_offsets + task->BSguard_arm)->z;
     angle = degrees / 360.0f * 1024.0f;
     okutani_rotate_xyz(0, angle, 0, &x, &y, &z);
 
@@ -3320,7 +3322,7 @@ void impact_atk_guard_place(Task *task)
     model->ty = impact->ty + y;
     model->tz = impact->tz + z;
     model->rx = 0x3B0;
-    model->ry = guard_angles[task->BSguard_arm] + angle + 0x200;
+    model->ry = g_impact_atk_guard_angles[task->BSguard_arm] + angle + 0x200;
     model->rz = 0;
 }
 
@@ -3699,7 +3701,7 @@ void impact_atk_nga_hou_push(Task *task, ObjSolid *obj)
     boss3d_battle_add_gauge(-1);
 
     if (boss->BStimer < 31) {
-        view = &nga_hou_views[task->BSnga_hou_shot];
+        view = &g_impact_atk_nga_hou_views[task->BSnga_hou_shot];
         task->BSnga_hou_cam_dist += view->dist_speed;
         task->BSnga_hou_cam_height += view->height_speed;
         task->BSnga_hou_cam_turn += view->turn_speed;
@@ -3753,9 +3755,9 @@ void impact_atk_nga_hou_burst(Task *task, ObjSolid *obj)
     okutani_align_solid(obj, task->BSvx, task->BSvy, task->BSvz, task->BSnga_hou_roll);
 
     if (state->busy[IMPACT_BUSY_NGA_HOU] == 5) {
-        task->BSnga_hou_cam_dist += nga_hou_views[task->BSnga_hou_shot].dist_speed;
-        task->BSnga_hou_cam_height += nga_hou_views[task->BSnga_hou_shot].height_speed;
-        task->BSnga_hou_cam_turn += nga_hou_views[task->BSnga_hou_shot].turn_speed;
+        task->BSnga_hou_cam_dist += g_impact_atk_nga_hou_views[task->BSnga_hou_shot].dist_speed;
+        task->BSnga_hou_cam_height += g_impact_atk_nga_hou_views[task->BSnga_hou_shot].height_speed;
+        task->BSnga_hou_cam_turn += g_impact_atk_nga_hou_views[task->BSnga_hou_shot].turn_speed;
         boss3d_util_cam_follow(obj, task->BSnga_hou_cam_dist, task->BSnga_hou_cam_height,
                                task->BSnga_hou_cam_turn);
 
@@ -4161,7 +4163,7 @@ void impact_atk_nga_hou_cam(Task *task)
             break;
     }
 
-    view = &nga_hou_views[task->BSnga_hou_shot];
+    view = &g_impact_atk_nga_hou_views[task->BSnga_hou_shot];
     task->BSnga_hou_cam_dist = view->distance;
     task->BSnga_hou_cam_height = view->height;
     task->BSnga_hou_cam_turn = view->turn;
@@ -4245,7 +4247,7 @@ int impact_atk_hit_mark_create(Task *task, float x, float y, float z, float scal
         model = (ObjSolid *)puff->obj_head;
         puff->BShit_mark_alpha = 255;
         model->header.pri = 6;
-        boss3d_util_anim_set(model, &hit_mark_anim);
+        boss3d_util_anim_set(model, &g_impact_atk_hit_mark_anim);
         list = okutani_set_env_color(puff, g_impact_atk_glow_dl, 0, 0, 0, 255);
         model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     }
@@ -4355,7 +4357,7 @@ Task *impact_atk_effect_fly_create(Task *task, float distance, unsigned char dir
     vel_x = vel_y = vel_z = 0.0f;
 
     if (distance != 0.0f) {
-        direction = &effect_directions[dir];
+        direction = &g_impact_atk_effect_directions[dir];
         okutani_calc_vel_to(distance, direction->x, direction->y, direction->z, &vel_x, &vel_y,
                             &vel_z);
     }
@@ -4616,30 +4618,30 @@ void impact_atk_swell_main(Task *task, ObjSolid *obj)
 
     inner = (ObjSolid *)obj->header.next;
 
-    if (obj->sx < swell_kinds[task->BSswell_kind].max_scale) {
-        obj->sx += swell_kinds[task->BSswell_kind].growth;
-        obj->sy += swell_kinds[task->BSswell_kind].growth;
-        obj->sz += swell_kinds[task->BSswell_kind].growth;
+    if (obj->sx < g_impact_atk_swell_kinds[task->BSswell_kind].max_scale) {
+        obj->sx += g_impact_atk_swell_kinds[task->BSswell_kind].growth;
+        obj->sy += g_impact_atk_swell_kinds[task->BSswell_kind].growth;
+        obj->sz += g_impact_atk_swell_kinds[task->BSswell_kind].growth;
 
         if (inner != NULL) {
-            inner->sx += swell_kinds[task->BSswell_kind].growth * 2 / 3;
-            inner->sy += swell_kinds[task->BSswell_kind].growth * 2 / 3;
-            inner->sz += swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sx += g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sy += g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sz += g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
         }
     } else {
-        obj->sx = swell_kinds[task->BSswell_kind].max_scale;
-        obj->sy = swell_kinds[task->BSswell_kind].max_scale;
-        obj->sz = swell_kinds[task->BSswell_kind].max_scale;
+        obj->sx = g_impact_atk_swell_kinds[task->BSswell_kind].max_scale;
+        obj->sy = g_impact_atk_swell_kinds[task->BSswell_kind].max_scale;
+        obj->sz = g_impact_atk_swell_kinds[task->BSswell_kind].max_scale;
 
         if (inner != NULL) {
-            inner->sx = swell_kinds[task->BSswell_kind].growth * 2 / 3;
-            inner->sy = swell_kinds[task->BSswell_kind].growth * 2 / 3;
-            inner->sz = swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sx = g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sy = g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
+            inner->sz = g_impact_atk_swell_kinds[task->BSswell_kind].growth * 2 / 3;
         }
     }
 
-    if (swell_kinds[task->BSswell_kind].fade_scale <= obj->sx) {
-        task->BSswell_alpha -= swell_kinds[task->BSswell_kind].fade_speed;
+    if (g_impact_atk_swell_kinds[task->BSswell_kind].fade_scale <= obj->sx) {
+        task->BSswell_alpha -= g_impact_atk_swell_kinds[task->BSswell_kind].fade_speed;
 
         if (task->BSswell_alpha < 0.0f) {
             task->BSswell_alpha = 0.0f;
@@ -4648,10 +4650,12 @@ void impact_atk_swell_main(Task *task, ObjSolid *obj)
         }
     }
 
-    impact_atk_swell_color(task, swell_kinds[task->BSswell_kind].r,
-                           swell_kinds[task->BSswell_kind].g, swell_kinds[task->BSswell_kind].b,
-                           swell_kinds[task->BSswell_kind].r2, swell_kinds[task->BSswell_kind].g2,
-                           swell_kinds[task->BSswell_kind].b2, task->BSswell_alpha);
+    impact_atk_swell_color(task, g_impact_atk_swell_kinds[task->BSswell_kind].r,
+                           g_impact_atk_swell_kinds[task->BSswell_kind].g,
+                           g_impact_atk_swell_kinds[task->BSswell_kind].b,
+                           g_impact_atk_swell_kinds[task->BSswell_kind].r2,
+                           g_impact_atk_swell_kinds[task->BSswell_kind].g2,
+                           g_impact_atk_swell_kinds[task->BSswell_kind].b2, task->BSswell_alpha);
 }
 
 void impact_atk_swell_color(Task *task, unsigned short r, unsigned short g, unsigned short b,
@@ -4874,9 +4878,9 @@ void impact_atk_bubble_main(Task *task, ObjSolid *obj)
 
 Task *impact_atk_debris_create(Task *task, float scale, float x, float y, float z)
 {
-    Task *smoke = (Task *)tsk_create_model_last_from(task, impact_atk_debris_main,
-                                                     ANIME_MODEL(g_rock_dl_100), debris_dl, x, y, z,
-                                                     0, 0, 0, scale, scale, scale, FILE_ROCK, 0);
+    Task *smoke = (Task *)tsk_create_model_last_from(
+        task, impact_atk_debris_main, ANIME_MODEL(g_rock_dl_100), g_impact_atk_debris_dl, x, y, z,
+        0, 0, 0, scale, scale, scale, FILE_ROCK, 0);
 
     if (smoke != NULL) {
         smoke->BSvx = 0.0f;
@@ -4938,7 +4942,7 @@ Task *impact_atk_explosion_create(Task *task, float scale, float x, float y, flo
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_explosion;
+        effect->BSeffect_images = g_boss3d_imgs_explosion;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -4962,7 +4966,7 @@ Task *impact_atk_explosion_front_create(Task *task, float scale, float x, float 
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_explosion;
+        effect->BSeffect_images = g_boss3d_imgs_explosion;
         effect->BSeffect_priority = 11;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -4989,7 +4993,7 @@ Task *impact_atk_explosion_set(Task *task, float scale, float x, float y, float 
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_explosion;
+        effect->BSeffect_images = g_boss3d_imgs_explosion;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5017,7 +5021,7 @@ Task *impact_atk_explosion_fall_create(Task *task, float scale, float x, float y
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_explosion;
+        effect->BSeffect_images = g_boss3d_imgs_explosion;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5041,7 +5045,7 @@ Task *impact_atk_explosion_2_fall_create(Task *task, float scale, float x, float
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_explosion;
+        effect->BSeffect_images = g_boss3d_imgs_explosion;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_double_dl;
@@ -5066,7 +5070,7 @@ Task *impact_atk_smoke_create(Task *task, float scale, float x, float y, float z
         effect->BSeffect_r = r;
         effect->BSeffect_g = g;
         effect->BSeffect_b = b;
-        effect->BSeffect_images = g_boss3d_images_smoke;
+        effect->BSeffect_images = g_boss3d_imgs_smoke;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5091,7 +5095,7 @@ Task *impact_atk_smoke_front_create(Task *task, float scale, float x, float y, f
         effect->BSeffect_r = r;
         effect->BSeffect_g = g;
         effect->BSeffect_b = b;
-        effect->BSeffect_images = g_boss3d_images_smoke;
+        effect->BSeffect_images = g_boss3d_imgs_smoke;
         effect->BSeffect_priority = 11;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5116,7 +5120,7 @@ Task *impact_atk_smoke_speed_create(Task *task, float scale, unsigned char speed
         effect->BSeffect_r = r;
         effect->BSeffect_g = g;
         effect->BSeffect_b = b;
-        effect->BSeffect_images = g_boss3d_images_smoke;
+        effect->BSeffect_images = g_boss3d_imgs_smoke;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = speed;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5144,7 +5148,7 @@ Task *impact_atk_smoke_set(Task *task, float scale, float x, float y, float z, f
         effect->BSeffect_r = r;
         effect->BSeffect_g = g;
         effect->BSeffect_b = b;
-        effect->BSeffect_images = g_boss3d_images_smoke;
+        effect->BSeffect_images = g_boss3d_imgs_smoke;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5172,7 +5176,7 @@ Task *impact_atk_flash_create(Task *task, float scale, float x, float y, float z
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_flash;
+        effect->BSeffect_images = g_boss3d_imgs_flash;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5196,7 +5200,7 @@ Task *impact_atk_flash_fall_create(Task *task, float scale, float x, float y, fl
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_flash;
+        effect->BSeffect_images = g_boss3d_imgs_flash;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5220,7 +5224,7 @@ Task *impact_atk_flash_front_create(Task *task, float scale, float x, float y, f
         effect->BSeffect_r = 0;
         effect->BSeffect_g = 0;
         effect->BSeffect_b = 0;
-        effect->BSeffect_images = g_boss3d_images_flash;
+        effect->BSeffect_images = g_boss3d_imgs_flash;
         effect->BSeffect_priority = 11;
         effect->BSeffect_speed = 1;
         effect->BSeffect_glist = g_impact_atk_glow_dl;
@@ -5243,7 +5247,7 @@ Task *impact_atk_burst_create(Task *task, float scale, float x, float y, float z
         effect->BSvz = vel_z;
         effect->BSeffect_priority = 5;
         effect->BSeffect_speed = 25;
-        boss3d_util_task_anim_set(effect, &burst_anim);
+        boss3d_util_task_anim_set(effect, &g_impact_atk_burst_anim);
     }
 
     return effect;
@@ -5259,7 +5263,7 @@ Task *impact_atk_burst_set(Task *task, float scale, float x, float y, float z)
         task->hit_flags = 0;
         task->BSeffect_priority = 5;
         task->BSeffect_speed = 25;
-        boss3d_util_task_anim_set(task, &burst_anim);
+        boss3d_util_task_anim_set(task, &g_impact_atk_burst_anim);
         tsk_chg_for(task, impact_atk_anim_effect_still_main);
 
         return task;
@@ -5286,10 +5290,10 @@ Task *impact_atk_spray_create(Task *task, float scale, unsigned char speed, floa
         effect->BSeffect_images = NULL;
         effect->BSeffect_priority = 6;
         effect->BSeffect_speed = speed;
-        effect->BSeffect_glist = spray_dl;
+        effect->BSeffect_glist = g_impact_atk_spray_dl;
 
         impact_atk_effect_set_glist(effect);
-        boss3d_util_task_anim_set(effect, &spray_anim);
+        boss3d_util_task_anim_set(effect, &g_impact_atk_spray_anim);
     }
 
     return effect;
@@ -5298,9 +5302,9 @@ Task *impact_atk_spray_create(Task *task, float scale, unsigned char speed, floa
 Task *impact_atk_spray_2_create(Task *task, float scale, unsigned char speed, float x, float y,
                                 float z, float vel_x, float vel_y, float vel_z)
 {
-    Task *effect = (Task *)tsk_create_model_last_from(task, impact_atk_anim_effect_main, 0,
-                                                      spray2_dl, x, y, z, 0x8000, 0x8000, 0x8000,
-                                                      scale, scale, scale, FILE_SPRAY, 0);
+    Task *effect = (Task *)tsk_create_model_last_from(
+        task, impact_atk_anim_effect_main, 0, g_impact_atk_spray2_dl, x, y, z, 0x8000, 0x8000,
+        0x8000, scale, scale, scale, FILE_SPRAY, 0);
 
     if (effect != NULL) {
         effect->BSvx = vel_x;
@@ -5312,7 +5316,7 @@ Task *impact_atk_spray_2_create(Task *task, float scale, unsigned char speed, fl
         effect->BSeffect_images = NULL;
         effect->BSeffect_priority = 5;
         effect->BSeffect_speed = speed;
-        boss3d_util_task_anim_set(effect, &spray_anim);
+        boss3d_util_task_anim_set(effect, &g_impact_atk_spray_anim);
     }
 
     return effect;

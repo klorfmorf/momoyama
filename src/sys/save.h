@@ -3,7 +3,12 @@
 
 #include "common.h"
 
-typedef enum PlWeapon { WPN_NONE = 0, WPN_MAIN = 1, WPN_SUB_1 = 2, WPN_SUB_2 = 3 } PlWeapon;
+typedef enum PlWeapon {
+    WEAPON_NONE = 0,
+    WEAPON_MAIN = 1,
+    WEAPON_SUB_1 = 2,
+    WEAPON_SUB_2 = 3
+} PlWeapon;
 
 typedef enum HealingItem {
     HEALING_ITEM_NONE = 0,
@@ -40,9 +45,9 @@ typedef struct SaveFile {
     /* 0x000 */ unsigned char flags[100];
     /* 0x064 */ SaveStats stats;
     /* 0x094 */ int chr_joined[4];
-    /* 0x0A4 */ int wpn_level[4];
-    /* 0x0B4 */ int has_wpn_2[4];
-    /* 0x0C4 */ int has_wpn_3[4];
+    /* 0x0A4 */ int weapon_level[4];
+    /* 0x0B4 */ int has_weapon_2[4];
+    /* 0x0C4 */ int has_weapon_3[4];
     /* 0x0D4 */ int has_charge[4];
     /* 0x0E4 */ int has_ability[4];
     /* 0x0F4 */ int has_triton_shell;

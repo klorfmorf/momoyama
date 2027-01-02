@@ -26,87 +26,154 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int legs_anims[] = {
+unsigned int g_bomber_pl_legs_anims[] = {
     (unsigned int)g_impact_anim_5B8 + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_2810 + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_1BDC + ANIME_KIND_ANIME,
 };
 
-static unsigned int torso_anims[] = {
+unsigned int g_bomber_pl_torso_anims[] = {
     (unsigned int)g_impact_anim_EC0 + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_302C + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_22BC + ANIME_KIND_ANIME,
 };
 
-static unsigned int head_anims[] = {
+unsigned int g_bomber_pl_head_anims[] = {
     (unsigned int)g_impact_anim_F5C + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_308C + ANIME_KIND_ANIME,
     (unsigned int)g_impact_anim_232C + ANIME_KIND_ANIME,
 };
 
-static unsigned int joints[16] = {
-    (unsigned int)g_impact_dl_79F0, (unsigned int)g_impact_dl_7E18, (unsigned int)g_impact_dl_7C28,
-    (unsigned int)g_impact_dl_7F28, (unsigned int)g_impact_dl_8328, (unsigned int)g_impact_dl_8160,
-    (unsigned int)g_impact_dl_8438, (unsigned int)g_impact_dl_9000, (unsigned int)g_impact_dl_88A8,
-    (unsigned int)g_impact_dl_86C8, (unsigned int)g_impact_dl_8628, (unsigned int)g_impact_dl_8EC0,
-    (unsigned int)g_impact_dl_8D80, (unsigned int)g_impact_dl_8948, (unsigned int)g_impact_dl_8CE0,
+unsigned int g_bomber_pl_joints[16] = {
+    (unsigned int)g_impact_dl_79F0,
+    (unsigned int)g_impact_dl_7E18,
+    (unsigned int)g_impact_dl_7C28,
+    (unsigned int)g_impact_dl_7F28,
+    (unsigned int)g_impact_dl_8328,
+    (unsigned int)g_impact_dl_8160,
+    (unsigned int)g_impact_dl_8438,
+    (unsigned int)g_impact_dl_9000,
+    (unsigned int)g_impact_dl_88A8,
+    (unsigned int)g_impact_dl_86C8,
+    (unsigned int)g_impact_dl_8628,
+    (unsigned int)g_impact_dl_8EC0,
+    (unsigned int)g_impact_dl_8D80,
+    (unsigned int)g_impact_dl_8948,
+    (unsigned int)g_impact_dl_8CE0,
     (unsigned int)g_impact_dl_9278,
 };
 
-static void (*states[])(Task *, BomberGame *) = {
-    bomber_pl_run, bomber_pl_jump, bomber_pl_trip, bomber_pl_burst, bomber_pl_fall,
-    bomber_pl_slow_down, bomber_pl_respawn, bomber_pl_goal, bomber_pl_ready,
+void (*g_bomber_pl_states[])(Task *, BomberGame *) = {
+    bomber_pl_run,
+    bomber_pl_jump,
+    bomber_pl_trip,
+    bomber_pl_burst,
+    bomber_pl_fall,
+    bomber_pl_slow_down,
+    bomber_pl_respawn,
+    bomber_pl_goal,
+    bomber_pl_ready,
 };
 
-static int (*state_checks[])(Task *, BomberGame *) = {
-    bomber_pl_run_next, bomber_pl_jump_next, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
+int (*g_bomber_pl_state_checks[])(Task *, BomberGame *) = {
+    bomber_pl_run_next,
+    bomber_pl_jump_next,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
 };
 
-static void (*pipe_states[])(Task *, BomberGame *) = { bomber_pl_pipe_start, bomber_pl_pipe_swing, bomber_pl_pipe_idle };
+void (*g_bomber_pl_pipe_states[])(Task *, BomberGame *) = {
+    bomber_pl_pipe_start,
+    bomber_pl_pipe_swing,
+    bomber_pl_pipe_idle,
+};
 
-static int (*pipe_checks[])(Task *, BomberGame *) = { bomber_pl_pipe_start_next, bomber_pl_pipe_swing_next,
-                                                   bomber_pl_pipe_idle_next };
+int (*g_bomber_pl_pipe_checks[])(Task *, BomberGame *) = {
+    bomber_pl_pipe_start_next,
+    bomber_pl_pipe_swing_next,
+    bomber_pl_pipe_idle_next,
+};
 
-static void (*run_steps[])(Task *, BomberGame *) = { bomber_pl_run_init, bomber_pl_run_step };
+void (*g_bomber_pl_run_steps[])(Task *, BomberGame *) = {
+    bomber_pl_run_init,
+    bomber_pl_run_step,
+};
 
-static void (*jump_steps[])(Task *, BomberGame *) = {
-    bomber_pl_jump_init, bomber_pl_jump_squat, bomber_pl_jump_rise, bomber_pl_jump_land,
+void (*g_bomber_pl_jump_steps[])(Task *, BomberGame *) = {
+    bomber_pl_jump_init,
+    bomber_pl_jump_squat,
+    bomber_pl_jump_rise,
+    bomber_pl_jump_land,
     bomber_pl_jump_end,
 };
 
-static void (*trip_steps[])(Task *, BomberGame *) = {
-    bomber_pl_trip_init, bomber_pl_trip_air, bomber_pl_crash, bomber_pl_debris,
+void (*g_bomber_pl_trip_steps[])(Task *, BomberGame *) = {
+    bomber_pl_trip_init,
+    bomber_pl_trip_air,
+    bomber_pl_crash,
+    bomber_pl_debris,
 };
 
-static void (*trip_air_steps[])(Task *, BomberGame *) = {
-    bomber_pl_trip_lift, bomber_pl_trip_rise, bomber_pl_trip_land, bomber_pl_trip_spin,
+void (*g_bomber_pl_trip_air_steps[])(Task *, BomberGame *) = {
+    bomber_pl_trip_lift,
+    bomber_pl_trip_rise,
+    bomber_pl_trip_land,
+    bomber_pl_trip_spin,
 };
 
-static void (*crash_steps[])(Task *, BomberGame *) = { bomber_pl_crash_spin, bomber_pl_crash_hit,
-                                                bomber_pl_crash_stop };
+void (*g_bomber_pl_crash_steps[])(Task *, BomberGame *) = {
+    bomber_pl_crash_spin,
+    bomber_pl_crash_hit,
+    bomber_pl_crash_stop,
+};
 
-static void (*burst_steps[])(Task *, BomberGame *) = { bomber_pl_burst_init, bomber_pl_burst_wait,
-                                                bomber_pl_burst_fly };
+void (*g_bomber_pl_burst_steps[])(Task *, BomberGame *) = {
+    bomber_pl_burst_init,
+    bomber_pl_burst_wait,
+    bomber_pl_burst_fly,
+};
 
-static void (*fall_steps[])(Task *, BomberGame *) = {
-    bomber_pl_fall_init, bomber_pl_fall_run, bomber_pl_fall_anim_1, bomber_pl_fall_anim_2,
+void (*g_bomber_pl_fall_steps[])(Task *, BomberGame *) = {
+    bomber_pl_fall_init,
+    bomber_pl_fall_run,
+    bomber_pl_fall_anim_1,
+    bomber_pl_fall_anim_2,
     bomber_pl_fall_end,
 };
 
-static void (*slow_down_steps[])(Task *, BomberGame *) = { bomber_pl_slow_down_init, bomber_pl_slow_down_step,
-                                               bomber_pl_slow_down_wait };
-
-static void (*respawn_steps[])(Task *, BomberGame *) = {
-    bomber_pl_respawn_init, bomber_pl_respawn_land, bomber_pl_respawn_wait, bomber_pl_respawn_end,
+void (*g_bomber_pl_slow_down_steps[])(Task *, BomberGame *) = {
+    bomber_pl_slow_down_init,
+    bomber_pl_slow_down_step,
+    bomber_pl_slow_down_wait,
 };
 
-static void (*goal_steps[])(Task *, BomberGame *) = {
-    bomber_pl_goal_init, bomber_pl_goal_run, bomber_pl_goal_steer, bomber_pl_goal_squat,
-    bomber_pl_goal_rise, bomber_pl_goal_fall, bomber_pl_goal_coast,
+void (*g_bomber_pl_respawn_steps[])(Task *, BomberGame *) = {
+    bomber_pl_respawn_init,
+    bomber_pl_respawn_land,
+    bomber_pl_respawn_wait,
+    bomber_pl_respawn_end,
 };
 
-static void (*goal_end_steps[])(Task *, BomberGame *) = { bomber_pl_goal_check, bomber_pl_goal_count,
-                                                    bomber_pl_goal_done };
+void (*g_bomber_pl_goal_steps[])(Task *, BomberGame *) = {
+    bomber_pl_goal_init,
+    bomber_pl_goal_run,
+    bomber_pl_goal_steer,
+    bomber_pl_goal_squat,
+    bomber_pl_goal_rise,
+    bomber_pl_goal_fall,
+    bomber_pl_goal_coast,
+};
+
+void (*g_bomber_pl_goal_end_steps[])(Task *, BomberGame *) = {
+    bomber_pl_goal_check,
+    bomber_pl_goal_count,
+    bomber_pl_goal_done,
+};
 // clang-format on
 
 void bomber_pl_init(Task *task, ObjSolid *obj)
@@ -194,19 +261,19 @@ void bomber_pl_main(Task *task, ObjSolid *obj)
     game->flags |= (timer > 0) << 7;
 
     state = BOMBER_WORK(task)->state;
-    if (state_checks[state] != NULL) {
-        state = state_checks[state](task, game);
+    if (g_bomber_pl_state_checks[state] != NULL) {
+        state = g_bomber_pl_state_checks[state](task, game);
     }
 
-    states[state](task, game);
+    g_bomber_pl_states[state](task, game);
     BOMBER_PL_WORK(task)->legs_time = BOMBER_PL_WORK(task)->legs_frame / 1000.0f;
 
     state = BOMBER_PL_WORK(task)->torso_state;
-    if (pipe_checks[state] != NULL) {
-        state = pipe_checks[state](task, game);
+    if (g_bomber_pl_pipe_checks[state] != NULL) {
+        state = g_bomber_pl_pipe_checks[state](task, game);
     }
 
-    pipe_states[state](task, game);
+    g_bomber_pl_pipe_states[state](task, game);
     BOMBER_PL_WORK(task)->torso_time = BOMBER_PL_WORK(task)->torso_frame / 1000.0f;
 
     if (game->flags & BOMBER_GAME_PL_HITS) {
@@ -250,7 +317,7 @@ void bomber_pl_run(Task *task, BomberGame *game)
 {
     unsigned char state = BOMBER_WORK(task)->step;
 
-    run_steps[state](task, game);
+    g_bomber_pl_run_steps[state](task, game);
     bomber_util_steer(task, game);
     bomber_util_splash(task, game);
 }
@@ -340,7 +407,7 @@ void bomber_pl_jump(Task *task, BomberGame *game)
 
     bomber_util_steer(task, game);
     state = BOMBER_WORK(task)->step;
-    jump_steps[state](task, game);
+    g_bomber_pl_jump_steps[state](task, game);
     bomber_util_set_pl_pitch(task, game);
     bomber_util_splash(task, game);
 }
@@ -483,7 +550,7 @@ void bomber_pl_trip(Task *task, BomberGame *game)
     Task *effect;
     ObjSolid node;
 
-    trip_steps[state](task, game);
+    g_bomber_pl_trip_steps[state](task, game);
 
     if (g_sys->stage_nai_no == BOMBER_ROOM_WATER && --state < 2) {
         float ground;
@@ -495,7 +562,7 @@ void bomber_pl_trip(Task *task, BomberGame *game)
         BOMBER_PL_WORK(task)->spray = effect;
         part = BOMBER_PL_WORK(task)->legs;
         model = (ObjSolid *)part->obj_head;
-        id = &joints[16];
+        id = &g_bomber_pl_joints[16];
         i = 16;
 
         do {
@@ -554,7 +621,7 @@ void bomber_pl_trip_init(Task *task, BomberGame *game)
 
         case BOMBER_ROOM_WATER:
             scale = 10.0;
-            id = &joints[16];
+            id = &g_bomber_pl_joints[16];
             i = 16;
             count = 1;
             part = BOMBER_PL_WORK(task)->head;
@@ -595,7 +662,7 @@ void bomber_pl_trip_air(Task *task, BomberGame *game)
     ObjSolid *model;
 
     BOMBER_PL_WORK(task)->far_y = BOMBER_WORK(task)->y * 1000.0f;
-    trip_air_steps[state](task, game);
+    g_bomber_pl_trip_air_steps[state](task, game);
 
     if (state && state <= 2) {
         z = BOMBER_PL_WORK(task)->speed + BOMBER_PL_WORK(task)->far_z;
@@ -763,7 +830,7 @@ void bomber_pl_crash(Task *task, BomberGame *game)
     Task *puffs;
     Task *cpuffs;
 
-    crash_steps[state](task, game);
+    g_bomber_pl_crash_steps[state](task, game);
     state = BOMBER_WORK(task)->sub_step;
     place = BOMBER_PL_WORK(task)->far_z;
 
@@ -834,7 +901,7 @@ void bomber_pl_crash(Task *task, BomberGame *game)
     model->ty = y * 0.1;
     model->tz = z * 0.1;
 
-    id = joints;
+    id = g_bomber_pl_joints;
     spark = 0xFF;
     turn = 16;
     puffs = bomber_spark_attach(legs, NULL, 0);
@@ -1050,7 +1117,7 @@ void bomber_pl_burst(Task *task, BomberGame *game)
 {
     unsigned char state = BOMBER_WORK(task)->step;
 
-    burst_steps[state](task, game);
+    g_bomber_pl_burst_steps[state](task, game);
 }
 
 void bomber_pl_burst_init(Task *task, BomberGame *game)
@@ -1168,7 +1235,7 @@ void bomber_pl_burst_init(Task *task, BomberGame *game)
 
     round = 3;
     spark = 0xFF;
-    id = joints;
+    id = g_bomber_pl_joints;
     turn = 7;
     part = legs;
     puffs = bomber_spark_attach(legs, NULL, 0);
@@ -1295,7 +1362,7 @@ void bomber_pl_fall(Task *task, BomberGame *game)
     int value;
     int rise;
 
-    fall_steps[state](task, game);
+    g_bomber_pl_fall_steps[state](task, game);
     BOMBER_PL_WORK(task)->timer--;
 
     if (BOMBER_PL_WORK(task)->timer == 0) {
@@ -1404,7 +1471,7 @@ void bomber_pl_slow_down(Task *task, BomberGame *game)
 {
     unsigned char state = BOMBER_WORK(task)->step;
 
-    slow_down_steps[state](task, game);
+    g_bomber_pl_slow_down_steps[state](task, game);
 }
 
 void bomber_pl_slow_down_init(Task *task, BomberGame *game)
@@ -1464,7 +1531,7 @@ void bomber_pl_respawn(Task *task, BomberGame *game)
     unsigned char state = BOMBER_WORK(task)->step;
     int z;
 
-    respawn_steps[state](task, game);
+    g_bomber_pl_respawn_steps[state](task, game);
     z = game->distance + 24000.0 + -3180000.0;
     z -= BOMBER_PL_WORK(task)->far_z;
     BOMBER_WORK(task)->z = z / 1000.0f;
@@ -1585,9 +1652,9 @@ void bomber_pl_goal(Task *task, BomberGame *game)
 {
     unsigned char state = BOMBER_WORK(task)->step;
 
-    goal_steps[state](task, game);
+    g_bomber_pl_goal_steps[state](task, game);
     state = BOMBER_WORK(task)->sub_step;
-    goal_end_steps[state](task, game);
+    g_bomber_pl_goal_end_steps[state](task, game);
 }
 
 void bomber_pl_goal_init(Task *task, BomberGame *game)
@@ -1956,7 +2023,7 @@ void bomber_pl_legs_main(Task *task, ObjSolid *obj)
     if (anim >= 0) {
         if (anim != BOMBER_PL_WORK(task)->BOMBER_PL_ANIM) {
             BOMBER_PL_WORK(task)->BOMBER_PL_ANIM = anim;
-            obj->AModel = legs_anims[anim];
+            obj->AModel = g_bomber_pl_legs_anims[anim];
         }
 
         obj->time = BOMBER_PL_WORK(player)->legs_time;
@@ -1997,7 +2064,7 @@ void bomber_pl_torso_main(Task *task, ObjSolid *obj)
 
         if (anim != BOMBER_PL_WORK(task)->BOMBER_PL_ANIM) {
             BOMBER_PL_WORK(task)->BOMBER_PL_ANIM = anim;
-            obj->AModel = torso_anims[anim];
+            obj->AModel = g_bomber_pl_torso_anims[anim];
         }
 
         obj->time = BOMBER_PL_WORK(player)->torso_time;
@@ -2064,7 +2131,7 @@ void bomber_pl_head_main(Task *task, ObjSolid *obj)
     if (anim >= 0) {
         if (anim != BOMBER_PL_WORK(task)->BOMBER_PL_ANIM) {
             BOMBER_PL_WORK(task)->BOMBER_PL_ANIM = anim;
-            obj->AModel = head_anims[anim];
+            obj->AModel = g_bomber_pl_head_anims[anim];
         }
 
         obj->time = BOMBER_PL_WORK(player)->torso_time;

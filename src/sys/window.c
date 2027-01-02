@@ -12,7 +12,7 @@
 
 // <<<<< data >>>>>
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
-unsigned char g_char_widths[96] = {
+unsigned char g_window_char_widths[96] = {
     0x08, 0x02, 0x06, 0x07, 0x02, 0x07, 0x02, 0x03, 0x06, 0x05, 0x06, 0x06, 0x03, 0x06, 0x02, 0x07,
     0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x04, 0x02, 0x06, 0x06, 0x08, 0x06,
     0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07,
@@ -22,135 +22,135 @@ unsigned char g_char_widths[96] = {
 };
 #endif
 
-static unsigned char large_tex[] = {
+unsigned char g_window_large_tex[] = {
 #include "tex/main/I4_window_large.inc.c"
 };
 
-static unsigned char small_tex[] = {
+unsigned char g_window_small_tex[] = {
 #include "tex/main/I4_window_small.inc.c"
 };
 
-static unsigned char medium_tex[] = {
+unsigned char g_window_medium_tex[] = {
 #include "tex/main/I4_window_medium.inc.c"
 };
 
-static unsigned int pal_0[8] = {
+unsigned int g_window_pal_0[8] = {
     0x20810843, 0x72014101, 0x044F0181, 0x0513040D, 0x03CD03CB, 0x038B0349, 0x03070000, 0x00000000,
 };
 
-static unsigned int pal_1[8] = {
+unsigned int g_window_pal_1[8] = {
     0x18810843, 0x00007241, 0x4941044F, 0x01810513, 0x040D03CD, 0x03CB038B, 0x03490307, 0x00000000,
 };
 
-static unsigned int pal_2[8] = {
+unsigned int g_window_pal_2[8] = {
     0x20810843, 0x72014101, 0x02AD008F, 0x0331026B, 0x022901E7, 0x01A501A3, 0x01A30000, 0x00000000,
 };
 
-static unsigned int pal_3[8] = {
+unsigned int g_window_pal_3[8] = {
     0x20810843, 0x72014101, 0x88132089, 0x98158015, 0x78137013, 0x68116011, 0x58110000, 0x00000000,
 };
 
 WindowStyle g_window_styles[12] = {
-    { large_tex, pal_0, 256, 8, 9, 192, 192, 192, 170 },
-    { large_tex, pal_0, 256, 8, 9, 192, 192, 192, 170 },
-    { medium_tex, pal_1, 256, 8, 7, 192, 192, 192, 170 },
-    { medium_tex, pal_1, 256, 8, 7, 192, 192, 192, 170 },
-    { small_tex, pal_1, 256, 8, 5, 192, 192, 192, 170 },
-    { small_tex, pal_1, 256, 8, 5, 192, 192, 192, 170 },
-    { large_tex, pal_2, 256, 8, 9, 192, 192, 192, 170 },
-    { large_tex, pal_2, 256, 8, 9, 192, 192, 192, 170 },
-    { large_tex, pal_3, 256, 8, 9, 192, 192, 192, 170 },
-    { large_tex, pal_3, 256, 8, 9, 192, 192, 192, 170 },
-    { large_tex, pal_0, 256, 8, 9, 192, 192, 192, 0 },
-    { large_tex, pal_0, 256, 8, 9, 192, 192, 192, 0 },
+    { g_window_large_tex, g_window_pal_0, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_0, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_medium_tex, g_window_pal_1, 256, 8, 7, 192, 192, 192, 170 },
+    { g_window_medium_tex, g_window_pal_1, 256, 8, 7, 192, 192, 192, 170 },
+    { g_window_small_tex, g_window_pal_1, 256, 8, 5, 192, 192, 192, 170 },
+    { g_window_small_tex, g_window_pal_1, 256, 8, 5, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_2, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_2, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_3, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_3, 256, 8, 9, 192, 192, 192, 170 },
+    { g_window_large_tex, g_window_pal_0, 256, 8, 9, 192, 192, 192, 0 },
+    { g_window_large_tex, g_window_pal_0, 256, 8, 9, 192, 192, 192, 0 },
 };
 
-unsigned char g_font[] = {
+unsigned char g_window_font[] = {
 #include "tex/main/I4_font.inc.c"
 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static Vtx char_vtx[4] = {
+Vtx g_window_char_vtx[4] = {
     { { { -6, -6, 0 }, 0, { -32, 720 }, { 0xFF, 0x10, 0x10, 0xFF } } },
     { { { -6, 6, 0 }, 0, { -32, -48 }, { 0x00, 0xFF, 0xFF, 0xFF } } },
     { { { 6, 6, 0 }, 0, { 736, -48 }, { 0x10, 0x10, 0xFF, 0xFF } } },
     { { { 6, -6, 0 }, 0, { 736, 720 }, { 0x10, 0xFF, 0x10, 0xFF } } },
 };
 
-static Vtx half_char_vtx[4] = {
+Vtx g_window_half_char_vtx[4] = {
     { { { -3, -6, 0 }, 0, { -32, 720 }, { 0xFF, 0x10, 0x10, 0xFF } } },
     { { { -3, 6, 0 }, 0, { -32, -48 }, { 0x00, 0xFF, 0xFF, 0xFF } } },
     { { { 3, 6, 0 }, 0, { 352, -48 }, { 0x10, 0x10, 0xFF, 0xFF } } },
     { { { 3, -6, 0 }, 0, { 352, 720 }, { 0x10, 0xFF, 0x10, 0xFF } } },
 };
 
-unsigned int g_font_pal_white[16] = {
+unsigned int g_window_font_pal_white[16] = {
     0x0000FFFF, 0x84210001, 0x0000FFFF, 0x84210001, 0x0000FFFF, 0x84210001, 0x0000FFFF, 0x84210001,
     0x00000000, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF, 0x84218421, 0x84218421, 0x00000000, 0x00000000,
 };
 
-unsigned int g_font_pal_yellow[16] = {
+unsigned int g_window_font_pal_yellow[16] = {
     0x0000FFC1, 0xFA010001, 0x0000FFC1, 0xFA010001, 0x0000FFC1, 0xFA010001, 0x0000FFC1, 0xFA010001,
     0x00000000, 0x00000000, 0xFFC1FFC1, 0xFFC1FFC1, 0xFA01FA01, 0xFA01FA01, 0x00000000, 0x00000000,
 };
 
-unsigned int g_font_pal_red[16] = {
+unsigned int g_window_font_pal_red[16] = {
     0x0000FA11, 0xC0010001, 0x0000FA11, 0xC0010001, 0x0000FA11, 0xC0010001, 0x0000FA11, 0xC0010001,
     0x00000000, 0x00000000, 0xFA11FA11, 0xFA11FA11, 0xC001C001, 0xC001C001, 0x00000000, 0x00000000,
 };
 
-unsigned int g_font_pal_blue[16] = {
+unsigned int g_window_font_pal_blue[16] = {
     0x0000633F, 0x003F0001, 0x0000633F, 0x003F0001, 0x0000633F, 0x003F0001, 0x0000633F, 0x003F0001,
     0x00000000, 0x00000000, 0x633F633F, 0x633F633F, 0x003F003F, 0x003F003F, 0x00000000, 0x00000000,
 };
 
-unsigned int g_font_pal_green[16] = {
+unsigned int g_window_font_pal_green[16] = {
     0x000007C1, 0x06010001, 0x000007C1, 0x06010001, 0x000007C1, 0x06010001, 0x000007C1, 0x06010001,
     0x00000000, 0x00000000, 0x07C107C1, 0x07C107C1, 0x06010601, 0x06010601, 0x00000000, 0x00000000,
 };
 #else
-static Vtx char_vtx[4] = {
+Vtx g_window_char_vtx[4] = {
     { { { -4, -4, 0 }, 0, { -32, 464 }, { 0xFF, 0x10, 0x10, 0xFF } } },
     { { { -4, 4, 0 }, 0, { -32, -48 }, { 0x00, 0xFF, 0xFF, 0xFF } } },
     { { { 4, 4, 0 }, 0, { 480, -48 }, { 0x10, 0x10, 0xFF, 0xFF } } },
     { { { 4, -4, 0 }, 0, { 480, 464 }, { 0x10, 0xFF, 0x10, 0xFF } } },
 };
 
-static Vtx half_char_vtx[4] = {
+Vtx g_window_half_char_vtx[4] = {
     { { { -4, -4, 0 }, 0, { -32, 464 }, { 0xFF, 0x10, 0x10, 0xFF } } },
     { { { -4, 4, 0 }, 0, { -32, -48 }, { 0x00, 0xFF, 0xFF, 0xFF } } },
     { { { 4, 4, 0 }, 0, { 480, -48 }, { 0x10, 0x10, 0xFF, 0xFF } } },
     { { { 4, -4, 0 }, 0, { 480, 464 }, { 0x10, 0xFF, 0x10, 0xFF } } },
 };
 
-unsigned int g_font_pal_white[16] = {
+unsigned int g_window_font_pal_white[16] = {
     0x00005295, 0xA529FFFF, 0x00005295, 0xA529FFFF, 0x00005295, 0xA529FFFF, 0x00005295, 0xA529FFFF,
     0x00000000, 0x00000000, 0x52955295, 0x52955295, 0xA529A529, 0xA529A529, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 
-unsigned int g_font_pal_yellow[16] = {
+unsigned int g_window_font_pal_yellow[16] = {
     0x0000F901, 0xFB01FFC1, 0x0000F901, 0xFB01FFC1, 0x0000F901, 0xFB01FFC1, 0x0000F901, 0xFB01FFC1,
     0x00000000, 0x00000000, 0xF901F901, 0xF901F901, 0xFB01FB01, 0xFB01FB01, 0xFFC1FFC1, 0xFFC1FFC1,
 };
 
-unsigned int g_font_pal_red[16] = {
+unsigned int g_window_font_pal_red[16] = {
     0x00008001, 0xE109FA11, 0x00008001, 0xE109FA11, 0x00008001, 0xE109FA11, 0x00008001, 0xE109FA11,
     0x00000000, 0x00000000, 0x80018001, 0x80018001, 0xE109E109, 0xE109E109, 0xFA11FA11, 0xFA11FA11,
 };
 
-unsigned int g_font_pal_blue[16] = {
+unsigned int g_window_font_pal_blue[16] = {
     0x0000003F, 0x31BF633F, 0x0000003F, 0x31BF633F, 0x0000003F, 0x31BF633F, 0x0000003F, 0x31BF633F,
     0x00000000, 0x00000000, 0x003F003F, 0x003F003F, 0x31BF31BF, 0x31BF31BF, 0x633F633F, 0x633F633F,
 };
 
-unsigned int g_font_pal_green[24] = {
+unsigned int g_window_font_pal_green[24] = {
     0x00000401, 0x070107C1, 0x00000401, 0x070107C1, 0x00000401, 0x070107C1, 0x00000401, 0x070107C1,
     0x00000000, 0x00000000, 0x04010401, 0x04010401, 0x07010701, 0x07010701, 0x07C107C1, 0x07C107C1,
     0xF80107C1, 0x003FFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
 };
 #endif
 
-static Gfx init_dl[] = {
+Gfx g_window_init_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_COPY),
     gsDPSetRenderMode(G_RM_OPA_SURF, G_RM_OPA_SURF2),
@@ -171,11 +171,11 @@ static Gfx init_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned int unused[6] = {
+unsigned int g_window_unused[6] = {
     0x32323200, 0x32323200, 0xDCDCDC00, 0xDCDCDC00, 0x46460000, 0x00000000,
 };
 
-static Gfx frame_dl[] = {
+Gfx g_window_frame_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetRenderMode(G_RM_XLU_SURF, G_RM_XLU_SURF2),
@@ -191,7 +191,7 @@ static Gfx frame_dl[] = {
 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static Gfx text_dl[] = {
+Gfx g_window_text_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetRenderMode(G_RM_XLU_SURF, G_RM_XLU_SURF2),
@@ -204,11 +204,11 @@ static Gfx text_dl[] = {
     gsDPSetTextureFilter(G_TF_BILERP),
     gsDPSetTextureLUT(G_TT_RGBA16),
     gsDPSetTexturePersp(G_TP_PERSP),
-    gsDPLoadTLUT_pal256(g_font_pal_white),
+    gsDPLoadTLUT_pal256(g_window_font_pal_white),
     gsSPEndDisplayList(),
 };
 #else
-static Gfx text_dl[] = {
+Gfx g_window_text_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetColorDither(G_CD_DISABLE),
@@ -220,11 +220,11 @@ static Gfx text_dl[] = {
     gsDPSetTextureFilter(G_TF_POINT),
     gsDPSetTextureLUT(G_TT_RGBA16),
     gsDPSetTexturePersp(G_TP_NONE),
-    gsDPLoadTLUT_pal256(g_font_pal_white),
+    gsDPLoadTLUT_pal256(g_window_font_pal_white),
     gsSPEndDisplayList(),
 };
 
-static unsigned char unused_tex[96] = {
+unsigned char g_window_unused_tex[96] = {
     1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2,
     3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4,
     1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2,
@@ -233,9 +233,9 @@ static unsigned char unused_tex[96] = {
     3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4,
 };
 
-static Gfx unused_dl[] = {
+Gfx g_window_unused_dl[] = {
     gsDPPipeSync(),
-    gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b, 4, unused_tex),
+    gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_8b, 4, g_window_unused_tex),
     gsDPSetTile(G_IM_FMT_CI, G_IM_SIZ_8b, 1, 64, 7, 0, G_TX_WRAP, 0, 0, G_TX_WRAP, 0, 0),
     gsDPLoadSync(),
     gsDPLoadTile(7, 0, 0, 14, 44),
@@ -250,10 +250,10 @@ static Gfx unused_dl[] = {
 
 // <<<<< bss >>>>>
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
-static int          unused_2[2];
+int          g_window_unused_2[2];
 #endif
-Window             *g_windows[3];
-static WindowStyle *style_table;
+Window      *g_window_windows[3];
+WindowStyle *g_window_style_table;
 
 // clang-format on
 
@@ -262,13 +262,13 @@ void window_init(void)
     int i;
 
     for (i = 0; i < 3; i++) {
-        g_windows[i] = 0;
+        g_window_windows[i] = 0;
     }
 }
 
 void window_set_styles(WindowStyle *styles)
 {
-    style_table = styles;
+    g_window_style_table = styles;
 }
 
 void window_draw_all(void)
@@ -282,7 +282,7 @@ void window_draw_all(void)
 
 int window_draw(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
     WindowEntry *ch;
     int i;
     int bit;
@@ -290,7 +290,7 @@ int window_draw(int id)
 
     if (w != NULL) {
         w->frames++;
-        gSPDisplayList(g_glistp++, init_dl);
+        gSPDisplayList(g_glistp++, g_window_init_dl);
         guOrtho(&w->projection[g_sys->cur_graphics_pool], 0.0f, 320.0f, 240.0f, 0.0f, 0.0f,
                 -1000.0f, 1.0f);
         gSPMatrix(g_glistp++, OS_K0_TO_PHYSICAL(&w->projection[g_sys->cur_graphics_pool]),
@@ -316,23 +316,24 @@ int window_draw(int id)
                 window_effect_update_close(w);
                 break;
             default:
-                g_windows[id] = NULL;
+                g_window_windows[id] = NULL;
                 break;
         }
 
-        if (g_windows[id] == NULL) {
+        if (g_window_windows[id] == NULL) {
             window_clear(id);
             return 0;
         }
 
         if (w->texture != 0) {
-            gSPDisplayList(g_glistp++, frame_dl);
-            gDPSetPrimColor(g_glistp++, 0, 0, style_table[w->style].r, style_table[w->style].g,
-                            style_table[w->style].b, style_table[w->style].a);
+            gSPDisplayList(g_glistp++, g_window_frame_dl);
+            gDPSetPrimColor(g_glistp++, 0, 0, g_window_style_table[w->style].r,
+                            g_window_style_table[w->style].g, g_window_style_table[w->style].b,
+                            g_window_style_table[w->style].a);
             window_draw_frame(w);
         }
 
-        gSPDisplayList(g_glistp++, text_dl);
+        gSPDisplayList(g_glistp++, g_window_text_dl);
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
         w->char_angle += w->char_angle_step;
@@ -415,7 +416,7 @@ int window_draw(int id)
                                            G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP,
                                            G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
                     gSPTexture(g_glistp++, 0xAAAA, 0xAAAA, 0, G_TX_RENDERTILE, G_ON);
-                    gSPVertex(g_glistp++, char_vtx, 4, 0);
+                    gSPVertex(g_glistp++, g_window_char_vtx, 4, 0);
                     gSP1Quadrangle(g_glistp++, 0, 1, 2, 3, 1);
                     gDPPipeSync(g_glistp++);
                     gSPPopMatrix(g_glistp++, G_MTX_MODELVIEW);
@@ -450,18 +451,19 @@ void window_open(int id, int x, int y, int from_x, int from_y, int style, int ef
     int strip_height;
     int strip_count;
 
-    if (g_windows[id] == NULL) {
-        width = style_table[style].width;
-        strip_height = style_table[style].strip_height;
-        strip_count = style_table[style].strip_count;
-        window_display(id, style_table[style].texture, style_table[style].palette, WINDOW_CLIP, x,
-                       y, from_x, from_y, width, strip_height, strip_count, style, effect);
+    if (g_window_windows[id] == NULL) {
+        width = g_window_style_table[style].width;
+        strip_height = g_window_style_table[style].strip_height;
+        strip_count = g_window_style_table[style].strip_count;
+        window_display(id, g_window_style_table[style].texture, g_window_style_table[style].palette,
+                       WINDOW_CLIP, x, y, from_x, from_y, width, strip_height, strip_count, style,
+                       effect);
     }
 }
 
 int window_get_motion(int id)
 {
-    Window *win = g_windows[id];
+    Window *win = g_window_windows[id];
     int state;
 
     if (win != NULL) {
@@ -488,7 +490,7 @@ int window_get_motion(int id)
 
 void window_close(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL && w->state == WINDOW_OPEN) {
         w->state = WINDOW_CLOSE_START;
@@ -498,7 +500,7 @@ void window_close(int id)
 
 void window_new_line(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->cursor_x = 0;
@@ -510,7 +512,7 @@ void window_new_line(int id)
 
 void window_set_char_advance(int id, int advance)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_advance = advance;
@@ -519,7 +521,7 @@ void window_set_char_advance(int id, int advance)
 
 void window_enable_blink(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags |= WINDOW_CHAR_BLINK;
@@ -528,7 +530,7 @@ void window_enable_blink(int id)
 
 void window_disable_blink(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags &= ~WINDOW_CHAR_BLINK;
@@ -537,7 +539,7 @@ void window_disable_blink(int id)
 
 void window_enable_flash(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags |= WINDOW_CHAR_FLASH;
@@ -546,7 +548,7 @@ void window_enable_flash(int id)
 
 void window_disable_flash(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags &= ~WINDOW_CHAR_FLASH;
@@ -555,7 +557,7 @@ void window_disable_flash(int id)
 
 void window_set_pal(int id, int palette)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->text_pal = palette;
@@ -564,7 +566,7 @@ void window_set_pal(int id, int palette)
 
 void window_set_char_angle(int id, float angle)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
 #if defined(JAPAN_0) || defined(JAPAN_1)
@@ -575,7 +577,7 @@ void window_set_char_angle(int id, float angle)
 
 void window_set_spin(int id, float step)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
 #if defined(JAPAN_0) || defined(JAPAN_1)
@@ -586,7 +588,7 @@ void window_set_spin(int id, float step)
 
 void window_enable_spin(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags |= WINDOW_CHAR_SPIN;
@@ -595,7 +597,7 @@ void window_enable_spin(int id)
 
 void window_disable_spin(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags &= ~WINDOW_CHAR_SPIN;
@@ -604,7 +606,7 @@ void window_disable_spin(int id)
 
 void window_set_char_scale(int id, float scale)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_scale = scale;
@@ -613,7 +615,7 @@ void window_set_char_scale(int id, float scale)
 
 void window_enable_char_scale(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags |= WINDOW_CHAR_SCALE;
@@ -622,7 +624,7 @@ void window_enable_char_scale(int id)
 
 void window_disable_char_scale(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->char_flags &= ~WINDOW_CHAR_SCALE;
@@ -631,7 +633,7 @@ void window_disable_char_scale(int id)
 
 void window_set_scale(int id, float value)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->scale = value;
@@ -705,7 +707,7 @@ void window_display(int id, unsigned char *texture, unsigned int *palette, long 
     win->char_scale = 1.0f;
     win->unk_08c = 0;
     win->unk_090 = 0;
-    g_windows[id] = win;
+    g_window_windows[id] = win;
     window_clear_text(id);
 }
 
@@ -722,17 +724,17 @@ void window_clear(int id)
 {
     Window *w;
 
-    if (g_windows[id] != NULL) {
-        w = g_windows[id];
+    if (g_window_windows[id] != NULL) {
+        w = g_window_windows[id];
         PRINTF(("window_clear: free: %08x\n", w));
         amem_free(g_sys->memory_blocks, w);
-        g_windows[id] = NULL;
+        g_window_windows[id] = NULL;
     }
 }
 
 void window_set_clip(int id, int x0, int y0, int x1, int y1)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->clip_x0 = x0;
@@ -860,8 +862,8 @@ int window_add_char(int id, int code)
     int i;
     int y;
 
-    if (g_windows[id] != NULL) {
-        w = g_windows[id];
+    if (g_window_windows[id] != NULL) {
+        w = g_window_windows[id];
 
         for (i = 0; i < WINDOW_ENTRY_COUNT; i++) {
             if (w->entries[i].kind == 0) {
@@ -869,9 +871,9 @@ int window_add_char(int id, int code)
                 y = w->text_top + w->cursor_y;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-                window_set_entry(id, i, g_font + (code / 2) * 128, w->char_flags,
+                window_set_entry(id, i, g_window_font + (code / 2) * 128, w->char_flags,
 #else
-                window_set_entry(id, i, g_font + (code / 2) * 48, w->char_flags,
+                window_set_entry(id, i, g_window_font + (code / 2) * 48, w->char_flags,
 #endif
 
                                  w->text_pal + (code & 1), x, y, 1.0f);
@@ -879,7 +881,7 @@ int window_add_char(int id, int code)
 #if defined(JAPAN_0) || defined(JAPAN_1)
                 w->cursor_x += w->char_advance;
 #else
-                w->cursor_x += g_char_widths[code] + 1;
+                w->cursor_x += g_window_char_widths[code] + 1;
 #endif
 
                 w->column++;
@@ -894,7 +896,7 @@ int window_add_char(int id, int code)
 void window_set_entry(int id, int index, unsigned char *glyph, unsigned long long flags,
                       int palette, int x, int y, float scale)
 {
-    Window *win = g_windows[id];
+    Window *win = g_window_windows[id];
     WindowEntry *e = &win->entries[index];
 
     if (win != NULL) {
@@ -931,7 +933,7 @@ void window_set_entry(int id, int index, unsigned char *glyph, unsigned long lon
 void window_set_large_entry(int id, int index, unsigned char *glyph, unsigned long long flags,
                             int palette, int x, int y, float scale)
 {
-    Window *win = g_windows[id];
+    Window *win = g_window_windows[id];
     WindowEntry *e = &win->entries[index];
 
     if (win != NULL) {
@@ -970,8 +972,8 @@ void window_clear_text(int id)
     Window *w;
     int i;
 
-    if (g_windows[id] != NULL) {
-        w = g_windows[id];
+    if (g_window_windows[id] != NULL) {
+        w = g_window_windows[id];
 
         for (i = 0; i < WINDOW_ENTRY_COUNT; i++) {
             window_clear_entry(id, i);
@@ -985,7 +987,7 @@ void window_clear_text(int id)
 
 void window_clear_entry(int id, int index)
 {
-    Window *win = g_windows[id];
+    Window *win = g_window_windows[id];
 #ifdef JAPAN_0
     WindowEntry *e = &win->entries[index];
 
@@ -1027,7 +1029,7 @@ int window_get_open_mask(void)
     int ret = 0;
 
     for (i = 0; i < 3; i++) {
-        if (g_windows[i] != 0) {
+        if (g_window_windows[i] != 0) {
             ret |= 1 << i;
         }
     }

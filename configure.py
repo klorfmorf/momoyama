@@ -107,6 +107,7 @@ CHECK_FLAGS = [
     "-Wno-unused-variable",
     "-Wno-missing-braces",
     "-Wno-int-conversion",
+    "-Wno-pointer-sign",
     "-Wno-unterminated-string-initialization",
     "-Wno-unused-value",
     *INCLUDES,
@@ -172,7 +173,7 @@ if VERSION.name == "europe":
     UNCOMPRESSED |= {"stage_douchu_33", "water_333", "objects_333", "ocs_14"}
 
 # Directories in data/<version>/tex/ containing textures included by the C code
-CODE_TEXTURES = ("main", "showtitle_obj")
+CODE_TEXTURES = ("main", "konami_obj", "showtitle_obj")
 
 # Suffix and tools/compile/ module of scripts compiled to C, by directory in data/<version>/
 SCRIPTS = {

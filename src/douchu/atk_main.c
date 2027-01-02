@@ -34,7 +34,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static PlAnimFrame change_smoke_anim_short[] = {
+PlAnimFrame g_atk_main_change_smoke_anim_short[] = {
     { (unsigned int) g_item_effect_tex_smoke_1, 2 },
     { (unsigned int) g_item_effect_tex_smoke_2, 2 },
     { (unsigned int) g_item_effect_tex_smoke_3, 2 },
@@ -45,7 +45,7 @@ static PlAnimFrame change_smoke_anim_short[] = {
     { 0, 0 },
 };
 
-static PlAnimFrame change_smoke_anim_long[] = {
+PlAnimFrame g_atk_main_change_smoke_anim_long[] = {
     { (unsigned int) g_item_effect_tex_smoke_1, 3 },
     { (unsigned int) g_item_effect_tex_smoke_2, 3 },
     { (unsigned int) g_item_effect_tex_smoke_3, 3 },
@@ -58,7 +58,7 @@ static PlAnimFrame change_smoke_anim_long[] = {
     { 0, 0 },
 };
 
-static PlAnimFrame koban_trail_anim[] = {
+PlAnimFrame g_atk_main_koban_trail_anim[] = {
     { (unsigned int) g_item_effect_tex_smoke_1, 3 },
     { (unsigned int) g_item_effect_tex_smoke_2, 3 },
     { (unsigned int) g_item_effect_tex_smoke_3, 3 },
@@ -66,12 +66,12 @@ static PlAnimFrame koban_trail_anim[] = {
     { 0, 0 },
 };
 
-static PlAnimFrame koban_anim[] = {
+PlAnimFrame g_atk_main_koban_anim[] = {
     { (unsigned int) g_item_effect_tex_koban_1, 1 },
     { 0, 0 },
 };
 
-TaskFunc g_atk_funcs[] = {
+TaskFunc g_atk_main_funcs[] = {
     NULL,
     atk_main_koban_fly,
     atk_main_chain_pipe_head_main,
@@ -117,13 +117,13 @@ TaskFunc g_atk_funcs[] = {
     effect_crown_null_main,
 };
 
-static int end_marks[] = {
+int g_atk_main_end_marks[] = {
     0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
     0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0,
 };
 
-Gfx g_xlu_env_dl[] = {
+Gfx g_atk_main_xlu_env_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -409,7 +409,7 @@ void atk_main_end_marked(Task *task, int delay)
             break;
         }
 
-        if (end_marks[attack->PAkind] == 1) {
+        if (g_atk_main_end_marks[attack->PAkind] == 1) {
             attack->PAquit = 1;
             attack->PAquit_delay = delay;
         }
@@ -497,7 +497,7 @@ Task *atk_main_koban_throw(Task *task, unsigned char kind)
         return NULL;
     }
 
-    thrown = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+    thrown = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
     if (thrown == NULL) {
         return NULL;
     }
@@ -582,10 +582,10 @@ void atk_main_koban_setup_model(Task *task, Task *player)
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
     tsk_set_solid(model, ANIME_MODEL(g_goemon_koban_dl),
-                  (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.165f, 0.165f,
-                  0.165f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
-    atk_main_frames_start(model, 10, koban_anim);
+                  (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.165f,
+                  0.165f, 0.165f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
+    atk_main_frames_start(model, 10, g_atk_main_koban_anim);
     model->header.pri = 2;
 }
 
@@ -721,10 +721,10 @@ void atk_main_koban_trail_add(Task *task, ObjSolid *obj)
                   FILE_ITEM_EFFECT);
 
     if (task->PAindex == 1) {
-        pl_act_build_tint_dl(0, list, g_xlu_env_dl, 0, 0, 0, 0xFF, 0xFA, 0x57, 0xD0);
+        pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, 0xFF, 0xFA, 0x57, 0xD0);
     }
 
-    atk_main_frames_start(puff, 10, koban_trail_anim);
+    atk_main_frames_start(puff, 10, g_atk_main_koban_trail_anim);
     puff->header.pri = 7;
     x = 0.0f;
     y = -2.0f;
@@ -794,7 +794,7 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
         return;
     }
 
-    pipe = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+    pipe = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
     if (pipe == NULL) {
         PRINTF(("**** C-KISERU QUIT 0 ****\n"));
         return;
@@ -855,10 +855,10 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
     second = (ObjSolid *)obj_alloc_back(pipe, 2, 1);
     if (second != NULL) {
         tsk_set_solid(second, ANIME_MODEL(g_goemon_chain_kiseru_2_dl),
-                      (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f, 0.09f,
-                      0.09f, model->tx, model->ty, model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD,
-                      ANGLE_BILLBOARD, 0, FILE_GOEMON, g_sys->common_file_id);
-        second->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+                      (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f,
+                      0.09f, 0.09f, model->tx, model->ty, model->tz, ANGLE_BILLBOARD,
+                      ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_GOEMON, g_sys->common_file_id);
+        second->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
         pipe->PAchain_model2 = second;
     }
 
@@ -869,9 +869,9 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
     for (i = 0; i < 8; i++) {
         part = tsk_create_model_last_from(
             pipe, atk_main_chain_pipe_part_main, ANIME_MODEL(g_goemon_chain_kiseru_link_dl),
-            (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), model->tx, model->ty,
-            model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.045f, 0.045f, 0.045f, 0,
-            FILE_GOEMON);
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), model->tx,
+            model->ty, model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.045f, 0.045f,
+            0.045f, 0, FILE_GOEMON);
         if (part == NULL) {
             PRINTF(("**** C-KISERU PARTS DELETE 00 ****\n"));
             return;
@@ -887,7 +887,7 @@ void atk_main_chain_pipe_throw(Task *task, unsigned char kind)
         part->PAlink_pipe = pipe;
         part->PAlink_idx = i;
 
-        part_model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+        part_model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
         atk_effect_set_col(part, HIT_FLAG_ATK, -1, HIT_KIND_PL_BLUNT_1, 30, 0, 0);
         part->PAlink_sag_x = sag_x;
         part->PAlink_sag_y = sag_y;
@@ -901,10 +901,10 @@ void atk_main_chain_pipe_setup_model(Task *attack, Task *player)
     ObjSolid *pl_model = (ObjSolid *)player->obj_head;
 
     tsk_set_solid(model, ANIME_MODEL(g_goemon_chain_kiseru_dl),
-                  (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f, 0.09f,
-                  0.09f, 0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0, FILE_GOEMON,
-                  0);
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+                  (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.09f,
+                  0.09f, 0.09f, 0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0,
+                  FILE_GOEMON, 0);
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
     model->header.pri = 10;
 }
 
@@ -1139,9 +1139,11 @@ void atk_main_change_smoke_start(Task *task, unsigned char kind)
     Vec3f *offset;
     Vec3f *drift;
     int i;
-    PlAnimFrame *frames[6] = { change_smoke_anim_short, change_smoke_anim_long,
-                               change_smoke_anim_long,  change_smoke_anim_short,
-                               change_smoke_anim_long,  change_smoke_anim_short };
+    PlAnimFrame *frames[6] = {
+        g_atk_main_change_smoke_anim_short, g_atk_main_change_smoke_anim_long,
+        g_atk_main_change_smoke_anim_long,  g_atk_main_change_smoke_anim_short,
+        g_atk_main_change_smoke_anim_long,  g_atk_main_change_smoke_anim_short
+    };
     unsigned char shades[6] = { 0xFF, 0x80, 0x90, 0xFF, 0xC0, 0xFF };
     float offset_x[6] = { 0.0f, 0.0f, 12.5f, -12.5f, -32.5f, 0.0f };
     float offset_y[6] = { 45.0f, 75.0f, 45.0f, 15.0f, 45.0f, 130.0f };
@@ -1150,9 +1152,9 @@ void atk_main_change_smoke_start(Task *task, unsigned char kind)
 
     for (i = 0; i < 6; i++) {
         smoke = tsk_create_model_last_from(
-            task, g_atk_funcs[kind], ANIME_MODEL(g_effect_uni_flash_dl),
-            (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 1.0f, 0.0f,
-            ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.03f, 0.03f, 0.03f, 0,
+            task, g_atk_main_funcs[kind], ANIME_MODEL(g_effect_uni_flash_dl),
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 1.0f,
+            0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0.03f, 0.03f, 0.03f, 0,
             FILE_EFFECT_UNI);
         if (smoke == NULL) {
             return;
@@ -1166,7 +1168,7 @@ void atk_main_change_smoke_start(Task *task, unsigned char kind)
         smoke->PAchange_smoke_shade = shades[i];
 
         list = (Gfx *)&smoke->PAchange_smoke_list;
-        pl_act_build_tint_dl(0, list, g_xlu_env_dl, 0, 0, 0, smoke->PAchange_smoke_shade,
+        pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, smoke->PAchange_smoke_shade,
                              smoke->PAchange_smoke_shade, smoke->PAchange_smoke_shade,
                              smoke->PAchange_smoke_alpha);
 
@@ -1238,7 +1240,7 @@ void atk_main_change_smoke_fade(Task *task, ObjSolid *obj)
         tsk_chg(atk_main_change_smoke_end);
     }
 
-    pl_act_build_tint_dl(0, (Gfx *)&task->PAchange_smoke_list, g_xlu_env_dl, 0, 0, 0,
+    pl_act_build_tint_dl(0, (Gfx *)&task->PAchange_smoke_list, g_atk_main_xlu_env_dl, 0, 0, 0,
                          task->PAchange_smoke_shade, task->PAchange_smoke_shade,
                          task->PAchange_smoke_shade, task->PAchange_smoke_alpha);
 }

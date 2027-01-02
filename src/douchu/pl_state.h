@@ -171,6 +171,6 @@ void pl_state_panic_run_start(Task *task, ObjSolid *obj);
 void pl_state_panic_run(Task *task, ObjSolid *obj);
 void pl_state_demo_gasp(Task *task, ObjSolid *obj);
 
-extern unsigned char g_res_load_entry[];
+extern unsigned char g_pl_state_res_load_entry[];
 
 #endif  // DOUCHU_PL_STATE_H

@@ -11,7 +11,7 @@
 Sys                g_sys_real;
 Sys               *g_sys;
 Gfx               *g_glistp;
-static int         unused;
+int                g_sys_unused;
 char               g_rom_busy;
 SaveStats          g_stats;
 SaveFile           g_save;
@@ -24,9 +24,9 @@ int                g_scenario_status;
 unsigned char      g_ene_event_done[8];
 unsigned long long g_rsp_yield_data[512];
 unsigned long long g_rsp_output[1173];
-static int         unused_2[3];
-static int         unused_3;
-static int         unused_4[0x1BB2];
+int                g_sys_unused_2[3];
+int                g_sys_unused_3;
+int                g_sys_unused_4[0x1BB2];
 
 // clang-format on
 

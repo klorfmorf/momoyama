@@ -27,42 +27,42 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange sisigasira_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_sisigasira_ranges[ENE_RANGE_COUNT] = {
     { sisigasira_check_height, 150 },
     { sisigasira_check_height, 150 },
     { sisigasira_idle_start, 180 },
     { sisigasira_turn_home, 0 },
 };
 
-static EneRange sikaodori_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_sikaodori_ranges[ENE_RANGE_COUNT] = {
     { sikaodori_stop, 60 },
     { sikaodori_chase_start, 120 },
     { sikaodori_wait_start, 180 },
     { sikaodori_wait_start, 2 },
 };
 
-static EneRange otukitai_normal_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_otukitai_normal_ranges[ENE_RANGE_COUNT] = {
     { otukitai_normal_idle_start, 10 },
     { otukitai_normal_chase_start, 150 },
     { otukitai_normal_far_start, 300 },
     { otukitai_normal_turn_home, 0 },
 };
 
-static EneRange otukitai_present_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_otukitai_present_ranges[ENE_RANGE_COUNT] = {
     { otukitai_present_turn, 120 },
     { otukitai_present_turn, 120 },
     { otukitai_present_far_start, 240 },
     { otukitai_present_far_start, 2 },
 };
 
-static EneRange otukitai_jump_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_otukitai_jump_ranges[ENE_RANGE_COUNT] = {
     { otukitai_jump_start, 30 },
     { otukitai_jump_chase_start, 100 },
     { otukitai_jump_far_start, 200 },
     { otukitai_jump_far_start, 2 },
 };
 
-static EneRange syansyan_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_4_syansyan_ranges[ENE_RANGE_COUNT] = {
     { syansyan_turn, 100 },
     { syansyan_dive_start, 150 },
     { syansyan_far_start, 200 },
@@ -90,7 +90,7 @@ void sisigasira_init(Task *task, ObjSolid *obj)
     (*ene_util_set_hit_cylinder)(task, 200, 200, -40);
     (*ene_util_set_atk_sphere)(task, 100, 10, 0);
     (*ene_util_set_col_size)(task, 15, 8, 8, -3);
-    (*ene_move_range_init)(task, sisigasira_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_sisigasira_ranges, 0);
     PRINTF(("獅子頭をセットします。\n"));
     (*ene_move_range_check)(task, 1, 1);
 }
@@ -197,7 +197,7 @@ void sd_set(Task *task, ObjSolid *obj)
     (*ene_util_set_tex)(task, (unsigned int)g_sikaodori_tex_1, 3, 2);
     (*ene_move_ground_set)(task);
     (*ene_util_shadow_create)(task, 10, 0);
-    (*ene_move_range_init)(task, sikaodori_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_sikaodori_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -558,7 +558,7 @@ void otukitai_normal_init(Task *task, ObjSolid *obj)
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_tex_1, 4, 2);
 
     task->Ehome_y = obj->ty;
-    (*ene_move_range_init)(task, otukitai_normal_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_otukitai_normal_ranges, 0);
     PRINTF(("ノーマルお付き隊をセットします。\n"));
     (*ene_move_range_check)(task, 0, 1);
 }
@@ -787,7 +787,7 @@ void otukitai_present_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_present_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_present_tex_1, 4, 2);
-    (*ene_move_range_init)(task, otukitai_present_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_otukitai_present_ranges, 0);
     PRINTF(("プレゼントお付き隊をセットします。\n"));
     (*ene_move_range_check)(task, 0, 1);
 }
@@ -1027,7 +1027,7 @@ void otukitai_jump_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_jump_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_jump_tex_1, 4, 2);
-    (*ene_move_range_init)(task, otukitai_jump_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_otukitai_jump_ranges, 0);
     PRINTF(("ジャンプお付き隊をセットします。\n"));
     (*ene_move_range_check)(task, 0, 1);
 }
@@ -1212,7 +1212,7 @@ void syansyan_init(Task *task, ObjSolid *obj)
     (*ene_util_set_hit_cylinder)(task, 100, 100, -40);
     (*ene_util_set_atk_sphere)(task, 10, 10, 0);
     (*ene_util_set_anim)(task, 0, 1.0f, 1);
-    (*ene_move_range_init)(task, syansyan_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_4_syansyan_ranges, 0);
     PRINTF((" syansyan \n"));
     (*ene_move_range_check)(task, 1, 1);
 }

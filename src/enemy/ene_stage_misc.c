@@ -25,9 +25,9 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned char douchu_16_color[42] = { 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
+unsigned char g_ene_stage_misc_douchu_16_color[42] = { 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
 
-static unsigned char town_16_color[33] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
+unsigned char g_ene_stage_misc_machi_16_color[33] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
 // clang-format on
 
 void ene_stage_misc_change_point_init(Task *task, ObjSolid *obj)
@@ -283,15 +283,15 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
     switch (task->Emap_step) {
         case 0:
             obj_alloc_free_all(task);
-            addr = wave_uty_get_addr(*g_ene_kinds[task->Emap_kind - 1]->file_id);
+            addr = wave_uty_get_addr(*g_ene_common_kinds[task->Emap_kind - 1]->file_id);
             PRINTF(("TEX DATA ADDR %d,%8x\n", task->Emap_kind, addr));
 
-            if (g_sys_real.stage_group == STAGE_GROUP_ROAD) {
+            if (g_sys_real.stage_group == STAGE_GROUP_DOUCHU) {
                 PRINTF(("DOUCHU COLOR\n"));
-                colors = douchu_16_color[g_sys_real.stage_nai_no];
+                colors = g_ene_stage_misc_douchu_16_color[g_sys_real.stage_nai_no];
             } else {
                 PRINTF(("MACHI COLOR\n"));
-                colors = town_16_color[g_sys_real.stage_nai_no];
+                colors = g_ene_stage_misc_machi_16_color[g_sys_real.stage_nai_no];
             }
 
             task->Emap_16_color = colors;
@@ -299,11 +299,13 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
 
             if (colors == 0) {
                 PRINTF(("FULL COLOR\n"));
-                g_minimap_textures[1].file = *g_ene_kinds[task->Emap_kind - 1]->file_id;
-                PRINTF(("CHARA CHARA %8x,%d\n", addr, g_minimap_textures[1].file));
+                g_stage_setup_minimap_textures[1].file =
+                    *g_ene_common_kinds[task->Emap_kind - 1]->file_id;
+                PRINTF(("CHARA CHARA %8x,%d\n", addr, g_stage_setup_minimap_textures[1].file));
             } else {
                 PRINTF(("16 COLOR\n"));
-                g_minimap_textures[2].file = *g_ene_kinds[task->Emap_kind - 1]->file_id;
+                g_stage_setup_minimap_textures[2].file =
+                    *g_ene_common_kinds[task->Emap_kind - 1]->file_id;
             }
 
             if (obj_alloc_back(task, 1, 1) == NULL) {
@@ -314,7 +316,8 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
             sprite = (ObjSprite *)task->obj_tail;
             sprite->header.s_pri = 0x20;
             task->Emap_frame = sprite;
-            sprite_set_parts_and_textures(sprite, &g_minimap_frames[3], g_minimap_textures);
+            sprite_set_parts_and_textures(sprite, &g_stage_setup_minimap_frames[3],
+                                          g_stage_setup_minimap_textures);
             ene_stage_misc_minimap_sprite_init(sprite, 1, 1);
             sprite->x = 24;
             sprite->y = 24;
@@ -327,7 +330,8 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
             sprite = (ObjSprite *)task->obj_tail;
             sprite->header.s_pri = 0x30;
             task->Emap_marker = sprite;
-            sprite_set_parts_and_textures(sprite, &g_minimap_frames[2], g_minimap_textures);
+            sprite_set_parts_and_textures(sprite, &g_stage_setup_minimap_frames[2],
+                                          g_stage_setup_minimap_textures);
             ene_stage_misc_minimap_sprite_init(sprite, 1, 1);
             sprite->x = 48;
             sprite->y = 48;
@@ -342,10 +346,12 @@ void ene_stage_misc_minimap_main(Task *task, ObjSprite *sprite)
 
             if (colors == 0) {
                 PRINTF(("FULL COLOR2\n"));
-                sprite_set_parts_and_textures(sprite, &g_minimap_frames[0], g_minimap_textures);
+                sprite_set_parts_and_textures(sprite, &g_stage_setup_minimap_frames[0],
+                                              g_stage_setup_minimap_textures);
             } else {
                 PRINTF(("16 COLOR2\n"));
-                sprite_set_parts_and_textures(sprite, &g_minimap_frames[1], g_minimap_textures);
+                sprite_set_parts_and_textures(sprite, &g_stage_setup_minimap_frames[1],
+                                              g_stage_setup_minimap_textures);
                 sprite->palette = (unsigned short *)(FILE_SEGMENT_ADDR + 0x800);
                 sprite->pal_slot = 15;
             }
@@ -492,38 +498,38 @@ void ene_stage_misc_minimap_update_marker(Task *task, ObjSprite *marker)
     }
 
     if (angle < 0x20) {
-        marker->parts = &g_minimap_arrows[0];
+        marker->parts = &g_stage_setup_minimap_arrows[0];
     } else if (angle < 0x60) {
-        marker->parts = &g_minimap_arrows[1];
+        marker->parts = &g_stage_setup_minimap_arrows[1];
     } else if (angle < 0xA0) {
-        marker->parts = &g_minimap_arrows[2];
+        marker->parts = &g_stage_setup_minimap_arrows[2];
     } else if (angle < 0xE0) {
-        marker->parts = &g_minimap_arrows[3];
+        marker->parts = &g_stage_setup_minimap_arrows[3];
     } else if (angle < 0x120) {
-        marker->parts = &g_minimap_arrows[4];
+        marker->parts = &g_stage_setup_minimap_arrows[4];
     } else if (angle < 0x160) {
-        marker->parts = &g_minimap_arrows[5];
+        marker->parts = &g_stage_setup_minimap_arrows[5];
     } else if (angle < 0x1A0) {
-        marker->parts = &g_minimap_arrows[6];
+        marker->parts = &g_stage_setup_minimap_arrows[6];
     } else if (angle < 0x1E0) {
-        marker->parts = &g_minimap_arrows[7];
+        marker->parts = &g_stage_setup_minimap_arrows[7];
     } else if (angle < 0x220) {
-        marker->parts = &g_minimap_arrows[8];
+        marker->parts = &g_stage_setup_minimap_arrows[8];
     } else if (angle < 0x260) {
-        marker->parts = &g_minimap_arrows[9];
+        marker->parts = &g_stage_setup_minimap_arrows[9];
     } else if (angle < 0x2A0) {
-        marker->parts = &g_minimap_arrows[10];
+        marker->parts = &g_stage_setup_minimap_arrows[10];
     } else if (angle < 0x2E0) {
-        marker->parts = &g_minimap_arrows[11];
+        marker->parts = &g_stage_setup_minimap_arrows[11];
     } else if (angle < 0x320) {
-        marker->parts = &g_minimap_arrows[12];
+        marker->parts = &g_stage_setup_minimap_arrows[12];
     } else if (angle < 0x360) {
-        marker->parts = &g_minimap_arrows[13];
+        marker->parts = &g_stage_setup_minimap_arrows[13];
     } else if (angle < 0x3A0) {
-        marker->parts = &g_minimap_arrows[14];
+        marker->parts = &g_stage_setup_minimap_arrows[14];
     } else if (angle < 0x3E0) {
-        marker->parts = &g_minimap_arrows[15];
+        marker->parts = &g_stage_setup_minimap_arrows[15];
     } else {
-        marker->parts = &g_minimap_arrows[0];
+        marker->parts = &g_stage_setup_minimap_arrows[0];
     }
 }

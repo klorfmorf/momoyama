@@ -793,7 +793,7 @@ void door_nop_6(void) {}
 
 void door_nop_7(void) {}
 
-void door_road_init(Task *task, ObjSolid *obj)
+void door_dotyu_init(Task *task, ObjSolid *obj)
 {
     task->Eflags_04 = ENE_FLAG_VISIBLE | ENE_FLAG_RIDEABLE;
     PRINTF(("道中のドアをセットします。\n"));
@@ -865,11 +865,11 @@ void door_road_init(Task *task, ObjSolid *obj)
         PRINTF(("この扉は開きません。\n"));
         (*tsk_chg)(door_nop_8);
     } else {
-        (*tsk_chg)(door_road_wait);
+        (*tsk_chg)(door_dotyu_wait);
     }
 }
 
-void door_road_wait(Task *task, ObjSolid *obj)
+void door_dotyu_wait(Task *task, ObjSolid *obj)
 {
     if (task->Estage_change_hit) {
         PRINTF(("プレイヤーが道中扉と接触しました。\n"));
@@ -1316,7 +1316,7 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
     if (task->Edoor_kind == 3 && task->Estage_change_hit) {
         PRINTF(("プレイヤーがレベル３爆破扉と接触しました。\n"));
 
-        if (g_save.wpn_level[0] != 2 && !(*scenario_is_running)()) {
+        if (g_save.weapon_level[0] != 2 && !(*scenario_is_running)()) {
             (*scTalkStart)(SC_KYOTU_138);
         }
 
@@ -1378,12 +1378,12 @@ void door_flag_blast_wait(Task *task, ObjSolid *obj)
 #if defined(JAPAN_0) || defined(JAPAN_1)
         if (task->Edoor_kind == 3
             && (hit_by->hit_kind == HIT_KIND_PL_BLUNT_3 || hit_by->hit_kind == HIT_KIND_PL_BLADE_3)
-            && g_save.wpn_level[0] == 2) {
+            && g_save.weapon_level[0] == 2) {
 #else
         if (task->Edoor_kind == 3
             && (hit_by->hit_kind == HIT_KIND_PL_BLUNT_3 || hit_by->hit_kind == HIT_KIND_PL_BLADE_3
                 || hit_by->hit_kind == HIT_KIND_PL_BLUNT_4)
-            && g_save.wpn_level[0] == 2) {
+            && g_save.weapon_level[0] == 2) {
 #endif
 
             PRINTF(("レベル３武器に攻撃されました。\n"));

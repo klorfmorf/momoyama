@@ -7,9 +7,9 @@ file_4 bss_wave
 file_5 bss_wave
 file_6 bss_wave
 rail_data code
-frame_buffers bss_wave
+frame_bufs bss_wave
 amem_heap bss_wave
-wave_uty_buffer bss_wave
+wave_uty_buf bss_wave
 douchu_obj code
 enemy_obj code
 boss3d_obj code
@@ -78,7 +78,7 @@ demo_wact6_tlb code
 gauge_restore_tlb code
 demo_wact7_tlb code
 itako_demo_tlb code
-wpn_upgrade_tlb code
+weapon_upgrade_tlb code
 steam_tlb code
 sc_temp_tlb scenario source:sc_temp
 sc_kai_tlb scenario source:m.kai
@@ -126,7 +126,7 @@ backdrop_1 tex_bss_wave
 backdrop_2 tex_bss_wave
 backdrop_3 tex_bss_wave
 backdrop_4 tex_bss_wave
-status_UNI_TEX tex_bss_wave
+status_uni_tex tex_bss_wave
 effect_uni wave
 nuni_Uptx pic
 file_130 wave
@@ -1235,7 +1235,7 @@ atlas wave
 atlas_face wave
 pause_uni wave
 status tex_bss_wave
-shugyo_UNI_TEX tex_bss_wave
+shugyo_uni_tex tex_bss_wave
 ngameover_Vptx pic
 gameover wave
 nopening_Optx pic

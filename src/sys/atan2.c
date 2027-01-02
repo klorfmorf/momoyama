@@ -8,7 +8,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static float table[513] = {
+float g_atan2_table[513] = {
     0.0f, 0.001953f, 0.003906f, 0.005859f, 0.007812f, 0.009765f,
     0.011718f, 0.013671f, 0.015624f, 0.017576f, 0.019529f, 0.021481f,
     0.023433f, 0.025385f, 0.027337f, 0.029288f, 0.03124f, 0.033191f,
@@ -142,7 +142,7 @@ float atan2_radian(float y, float x)
             idx = 0x200;
         }
 
-        ang = table[idx];
+        ang = g_atan2_table[idx];
     } else if (ax < ay) {
         if (y == 0.0f) {
             return 0.0f;
@@ -153,7 +153,7 @@ float atan2_radian(float y, float x)
             idx = 0x200;
         }
 
-        ang = 1.5707963267948966 - table[idx];
+        ang = 1.5707963267948966 - g_atan2_table[idx];
     } else if (ax == ay) {
         ang = 0.7853982f;
     }

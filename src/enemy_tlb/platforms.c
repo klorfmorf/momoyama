@@ -29,7 +29,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static PlatformsLiftPath lift_paths[17] = {
+PlatformsLiftPath g_platforms_lift_paths[17] = {
     { -146, { 0 }, -50.0f, -66.0f, 280.0f, -50.0f, -225.0f, 280.0f, 30.0f, 30.0f, 1.0f, 0x1FC, 3, 3 },
     { -82, { 0 }, -50.0f, -70.0f, 280.0f, -50.0f, -235.0f, 280.0f, 30.0f, 30.0f, 1.0f, 0x1FC, 3, 3 },
     { -82, { 0 }, -50.0f, -70.0f, 280.0f, -50.0f, -235.0f, 280.0f, 30.0f, 30.0f, 1.0f, 0x1FC, 0, 0 },
@@ -50,7 +50,7 @@ static PlatformsLiftPath lift_paths[17] = {
 };
 // clang-format on
 
-static Task *target;
+Task *g_platforms_target;
 
 void platforms_set_model(Task *task, int kind)
 {
@@ -625,11 +625,11 @@ void platforms_belcon5_scroll(Task *task, int speed)
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
     task->Ebelcon5_scroll_s = (task->Ebelcon5_scroll_s + speed) & (64 * 4 - 1);
-    (*ene_util_2_scroll_dl_make)(1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Ebelcon5_gfx, 0,
-                                 model->SegWave[1].data - 0x09000000
-                                     + (unsigned int)g_asiba5_uni_tex_5,
-                                 G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, task->Ebelcon5_scroll_s,
-                                 task->Ebelcon5_scroll_t, 0, 0, 0, 0, 4, 6, 0, 0);
+    (*ene_util_2_scroll_dl_make)(
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Ebelcon5_gfx, 0,
+        model->SegWave[1].data - 0x09000000 + (unsigned int)g_asiba5_uni_tex_5, G_IM_FMT_RGBA,
+        G_IM_SIZ_16b, 32, 64, task->Ebelcon5_scroll_s, task->Ebelcon5_scroll_t, 0, 0, 0, 0, 4, 6, 0,
+        0);
 }
 
 void platforms_belcon5_init(Task *task, ObjSolid *obj)
@@ -790,7 +790,7 @@ void platforms_idle_3(Task *task, ObjSolid *obj) {}
 
 void platforms_lift_init(Task *task, ObjSolid *obj)
 {
-    PlatformsLiftPath *path = &lift_paths[task->Elift_index];
+    PlatformsLiftPath *path = &g_platforms_lift_paths[task->Elift_index];
 
     task->Elift_path = path;
     g_ene_mgr.baron_start_floor = obj;
@@ -992,8 +992,8 @@ void fire_foot_sub1(Task *task)
     ObjSolid *model = (ObjSolid *)task->obj_head;
     Task *hit_by;
 
-    target = task->Ectrl_target;
-    if (target == NULL) {
+    g_platforms_target = task->Ectrl_target;
+    if (g_platforms_target == NULL) {
         return;
     }
 
@@ -1003,12 +1003,12 @@ void fire_foot_sub1(Task *task)
             task->Efire_foot_angle += 0xA0;
             (*ene_move_tint_dl)(task, alpha, 0xFF, 0x50, 0);
 
-            hit_by = target->Efire_foot_hit_by;
-            if (hit_by == NULL || !(target->Eflags_0c & ENE_STATE_HIT)) {
+            hit_by = g_platforms_target->Efire_foot_hit_by;
+            if (hit_by == NULL || !(g_platforms_target->Eflags_0c & ENE_STATE_HIT)) {
                 return;
             }
 
-            target->Ehealth = 50;
+            g_platforms_target->Ehealth = 50;
 
             if (hit_by->hit_kind == HIT_KIND_PL_ICE) {
                 task->Etimer = 40;
@@ -1017,7 +1017,7 @@ void fire_foot_sub1(Task *task)
                 task->Efire_foot_g = 80.0f;
                 task->Efire_foot_r = 255.0f;
 
-                target->Eflags_04 = 0;
+                g_platforms_target->Eflags_04 = 0;
                 (*sd_location_play_solid_range)(0x2A3, g_cam_main_cam, model, 800.0f);
                 task->Efire_foot_timer = 10;
                 task->Evx = task->Evy = task->Evz = 0.0f;
@@ -1104,8 +1104,8 @@ void fire_foot_sub1(Task *task)
             }
 
             task->Efire_foot_state = 0;
-            target->Eflags_0c &= ~ENE_STATE_HIT;
-            target->Eflags_04 = ENE_FLAG_UNK_80 | ENE_FLAG_HITTABLE | ENE_FLAG_NO_DMG;
+            g_platforms_target->Eflags_0c &= ~ENE_STATE_HIT;
+            g_platforms_target->Eflags_04 = ENE_FLAG_UNK_80 | ENE_FLAG_HITTABLE | ENE_FLAG_NO_DMG;
             task->Eflags_04 = ENE_FLAG_VISIBLE | ENE_FLAG_ATK | ENE_FLAG_MOVE | ENE_FLAG_RIDEABLE;
 
             if (task->Efire_foot_away) {
@@ -1118,7 +1118,7 @@ void fire_foot_sub1(Task *task)
 
         case 5:
             task->Eflags_04 = ENE_FLAG_VISIBLE | ENE_FLAG_RIDEABLE;
-            target->Eflags_04 = 0;
+            g_platforms_target->Eflags_04 = 0;
             (*ene_move_tint_dl)(task, 0x80, 0, 0, 0);
             break;
     }

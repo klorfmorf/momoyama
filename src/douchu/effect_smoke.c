@@ -18,7 +18,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static float ring_dirs[][2] = {
+float g_effect_smoke_ring_dirs[][2] = {
     { 0.866025403f, 0.5f }, { 0.0f, 1.0f }, { -0.866025403f, 0.5f }, { -0.866025403f, -0.5f }, { 0.0f, -1.0f },
     { 0.866025403f, -0.5f }, { 1.8 * 0.866025403, 0.9f }, { 0.0f, 1.8f }, { -1.8 * 0.866025403, 0.9f }, { -1.8 * 0.866025403, -0.9f },
     { 0.0f, -1.8f }, { 1.8 * 0.866025403, -0.9f },
@@ -68,12 +68,14 @@ Task *effect_smoke_puff_make(Task *parent, unsigned char common_model, float x, 
                   scale, scale, scale, x, y, z, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD,
                   0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
     solid->header.pri = 10;
-    pl_act_build_tint_dl(0, dl, g_xlu_env_dl, 0, 0, 0, 0xE0, 0xD0, 0xB0, task->PAsmoke_life);
+    pl_act_build_tint_dl(0, dl, g_atk_main_xlu_env_dl, 0, 0, 0, 0xE0, 0xD0, 0xB0,
+                         task->PAsmoke_life);
 
-    task->PAsmoke_frames = g_smoke_anim;
+    task->PAsmoke_frames = g_atk_effect_smoke_anim;
     task->PAsmoke_idx = 0;
     task->PAsmoke_timer = -1;
-    atk_main_frames_step(solid, 10, g_smoke_anim, &task->PAsmoke_idx, &task->PAsmoke_timer);
+    atk_main_frames_step(solid, 10, g_atk_effect_smoke_anim, &task->PAsmoke_idx,
+                         &task->PAsmoke_timer);
 
     return task;
 }
@@ -91,7 +93,7 @@ void effect_smoke_puff_main(Task *task, ObjSolid *obj)
 
     effect_smoke_puff_move(task, obj);
     atk_main_frames_step(obj, 10, seq->frames, &seq->index, &seq->timer);
-    pl_act_build_tint_dl(0, (Gfx *)obj->work, g_xlu_env_dl, 0, 0, 0, 0xE0, 0xD0, 0xB0,
+    pl_act_build_tint_dl(0, (Gfx *)obj->work, g_atk_main_xlu_env_dl, 0, 0, 0, 0xE0, 0xD0, 0xB0,
                          (unsigned char)task->PAsmoke_life);
     obj->sx += task->PAsmoke_growth;
 
@@ -116,8 +118,8 @@ void effect_smoke_run_init(Task *parent, unsigned char kind)
 {
     Task *effect;
 
-    if (atk_main_count(parent, kind) == 0 && g_water_hit == 0) {
-        effect = tsk_create_last_from(parent, g_atk_funcs[kind], 0);
+    if (atk_main_count(parent, kind) == 0 && g_pl_move_water_hit == 0) {
+        effect = tsk_create_last_from(parent, g_atk_main_funcs[kind], 0);
         if (effect != NULL) {
             Adm_atk_init(effect, parent, kind);
             effect->PArun_side = 0;
@@ -153,7 +155,7 @@ void effect_smoke_run_main(Task *task, ObjSolid *obj)
                 }
             }
 
-            if (player->Pstate != PL_STATE_RUN || g_water_hit != 0) {
+            if (player->Pstate != PL_STATE_RUN || g_pl_move_water_hit != 0) {
                 task->PAstate++;
             }
             break;
@@ -171,8 +173,8 @@ void effect_smoke_skid_init(Task *parent, unsigned char kind)
 {
     Task *effect;
 
-    if (atk_main_count(parent, kind) == 0 && g_water_hit == 0) {
-        effect = tsk_create_last_from(parent, g_atk_funcs[kind], 0);
+    if (atk_main_count(parent, kind) == 0 && g_pl_move_water_hit == 0) {
+        effect = tsk_create_last_from(parent, g_atk_main_funcs[kind], 0);
         if (effect != NULL) {
             Adm_atk_init(effect, parent, kind);
             effect->PArun_side = 0;
@@ -208,7 +210,7 @@ void effect_smoke_skid_main(Task *task, ObjSolid *obj)
                 }
             }
 
-            if (player->Pstate != PL_STATE_STOP_START || g_water_hit != 0) {
+            if (player->Pstate != PL_STATE_STOP_START || g_pl_move_water_hit != 0) {
                 task->PAstate++;
             }
             break;
@@ -226,8 +228,8 @@ void effect_smoke_slide_init(Task *parent, unsigned char kind)
 {
     Task *effect;
 
-    if (atk_main_count(parent, kind) == 0 && g_water_hit == 0) {
-        effect = tsk_create_last_from(parent, g_atk_funcs[kind], 0);
+    if (atk_main_count(parent, kind) == 0 && g_pl_move_water_hit == 0) {
+        effect = tsk_create_last_from(parent, g_atk_main_funcs[kind], 0);
         if (effect != NULL) {
             Adm_atk_init(effect, parent, kind);
             effect->PAspawn_timer = 1;
@@ -254,7 +256,7 @@ void effect_smoke_slide_main(Task *task, ObjSolid *obj)
                 }
             }
 
-            if (player->Pstate != PL_STATE_SLIDE || g_water_hit != 0) {
+            if (player->Pstate != PL_STATE_SLIDE || g_pl_move_water_hit != 0) {
                 task->PAstate++;
             }
             break;
@@ -272,8 +274,8 @@ void effect_smoke_land_soft_init(Task *parent, unsigned char kind)
 {
     Task *effect;
 
-    if (atk_main_count(parent, kind) == 0 && g_water_hit == 0) {
-        effect = tsk_create_last_from(parent, g_atk_funcs[kind], 0);
+    if (atk_main_count(parent, kind) == 0 && g_pl_move_water_hit == 0) {
+        effect = tsk_create_last_from(parent, g_atk_main_funcs[kind], 0);
         if (effect != NULL) {
             Adm_atk_init(effect, parent, kind);
         } else {
@@ -298,8 +300,9 @@ void effect_smoke_land_soft_main(Task *task, ObjSolid *obj)
                 if (effect != NULL) {
                     solid = (ObjSolid *)effect->obj_head;
                     atk_effect_place_offset(model, solid, 0.0f, 0.0f, 0.0f);
-                    effect_smoke_puff_set_vel(effect, ring_dirs[i][0] * model->sx / 0.1f, 0.0f,
-                                              ring_dirs[i][1] * model->sx / 0.1f);
+                    effect_smoke_puff_set_vel(
+                        effect, g_effect_smoke_ring_dirs[i][0] * model->sx / 0.1f, 0.0f,
+                        g_effect_smoke_ring_dirs[i][1] * model->sx / 0.1f);
                 }
             }
 
@@ -319,8 +322,8 @@ void effect_smoke_land_hard_init(Task *parent, unsigned char kind)
 {
     Task *effect;
 
-    if (atk_main_count(parent, kind) == 0 && g_water_hit == 0) {
-        effect = tsk_create_last_from(parent, g_atk_funcs[kind], 0);
+    if (atk_main_count(parent, kind) == 0 && g_pl_move_water_hit == 0) {
+        effect = tsk_create_last_from(parent, g_atk_main_funcs[kind], 0);
         if (effect != NULL) {
             Adm_atk_init(effect, parent, kind);
         } else {
@@ -345,8 +348,9 @@ void effect_smoke_land_hard_main(Task *task, ObjSolid *obj)
                 if (effect != NULL) {
                     solid = (ObjSolid *)effect->obj_head;
                     atk_effect_place_offset(model, solid, 0.0f, 0.0f, 0.0f);
-                    effect_smoke_puff_set_vel(effect, ring_dirs[i][0] * model->sx / 0.1f, 0.0f,
-                                              ring_dirs[i][1] * model->sx / 0.1f);
+                    effect_smoke_puff_set_vel(
+                        effect, g_effect_smoke_ring_dirs[i][0] * model->sx / 0.1f, 0.0f,
+                        g_effect_smoke_ring_dirs[i][1] * model->sx / 0.1f);
                 }
             }
 

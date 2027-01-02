@@ -20,7 +20,7 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned char total_enemy_suu;
+unsigned char g_ene_main_total_enemy_suu;
 // clang-format on
 
 int ene_main_files_changed(void)
@@ -153,9 +153,9 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
         g_ene_mgr.flags = 0;
 
         if (g_ene_mgr.spawns != NULL) {
-            for (total_enemy_suu = 0;; total_enemy_suu++) {
+            for (g_ene_main_total_enemy_suu = 0;; g_ene_main_total_enemy_suu++) {
                 g_ene_spawn = (EneSpawn *)((unsigned char *)g_ene_mgr.spawns
-                                           + total_enemy_suu * sizeof(EneSpawn));
+                                           + g_ene_main_total_enemy_suu * sizeof(EneSpawn));
                 g_ene_def = g_ene_spawn->def;
 
                 if (g_ene_spawn->def == NULL) {
@@ -166,8 +166,8 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
                 if (holder != NULL) {
                     object = tsk_create_model_file_last_from(
                         holder, g_ene_spawn_funcs[g_ene_def->type - 1], 0,
-                        (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f,
-                        0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
+                        (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+                        0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
                         g_ene_spawn_files[g_ene_def->type - 1]);
                     if (object != NULL) {
                         ene_util_spawn_init(object, g_ene_spawn);
@@ -177,9 +177,9 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
         }
 
         if (g_ene_mgr.file_spawns != NULL) {
-            for (total_enemy_suu = 0;; total_enemy_suu++) {
+            for (g_ene_main_total_enemy_suu = 0;; g_ene_main_total_enemy_suu++) {
                 g_ene_spawn = (EneSpawn *)((unsigned char *)g_ene_mgr.file_spawns
-                                           + total_enemy_suu * sizeof(EneSpawn));
+                                           + g_ene_main_total_enemy_suu * sizeof(EneSpawn));
                 g_ene_def = g_ene_spawn->def;
                 g_ene_def = (EneDef *)GetAddress((int)g_ene_def, g_ene_mgr.file_id);
                 if (g_ene_def == NULL) {
@@ -190,8 +190,8 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
                 if (holder != NULL) {
                     object = tsk_create_model_file_last_from(
                         holder, g_ene_spawn_funcs[g_ene_def->type - 1], 0,
-                        (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f,
-                        0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
+                        (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+                        0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0,
                         g_ene_spawn_files[g_ene_def->type - 1]);
                     if (object != NULL) {
                         ene_util_spawn_init(object, g_ene_spawn);
@@ -202,7 +202,7 @@ void ene_main_setup_stage(Task *task, ObjSolid *obj)
     }
 
 #ifdef JAPAN_0
-    PRINTF(("total_enemy_suu %d\n", total_enemy_suu));
+    PRINTF(("total_enemy_suu %d\n", g_ene_main_total_enemy_suu));
 #endif
 
     tsk_chg(ene_main_run);

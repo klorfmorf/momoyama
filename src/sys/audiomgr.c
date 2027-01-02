@@ -108,7 +108,7 @@ static void __amMain(void *arg)
 
     done = 0;
     prev = NULL;
-    osScAddClient(&g_sched, &client, &__am.audioFrameMsgQ);
+    osScAddClient(&g_main_sched, &client, &__am.audioFrameMsgQ);
 
     while (!done) {
         osRecvMesg(&__am.audioFrameMsgQ, (OSMesg *)&msg, 1);
@@ -177,7 +177,7 @@ static int __amHandleFrameMsg(AudioInfo *info, AudioInfo *next)
     info->task.list.t.yield_data_ptr = NULL;
     info->task.list.t.yield_data_size = 0;
 
-    osSendMesg(g_sched_cmd_queue, &info->task, 1);
+    osSendMesg(g_main_sched_cmd_queue, &info->task, 1);
     curAcmdList ^= 1;
     return 1;
 }

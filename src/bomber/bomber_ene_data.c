@@ -5,7 +5,7 @@
 #include "bomber/bomber_ene_data.h"
 #include "bomber/bomber.h"
 #include "bomber/bomber_bamboo_boat.h"
-#include "bomber/bomber_bamboo_samurai.h"
+#include "bomber/bomber_samurai.h"
 #include "bomber/bomber_cargo_ship.h"
 #include "bomber/bomber_daruma.h"
 #include "bomber/bomber_kabuki_head.h"
@@ -20,10 +20,18 @@
 
 // <<<<< data >>>>>
 TaskFunc g_bomber_ene_data_kinds[] = {
-    bomber_tatuguruma_init, bomber_yakkodako_init, bomber_bamboo_samurai_init,
-    bomber_karakasa_init, bomber_bamboo_boat_init, bomber_daruma_init,
-    bomber_warship_init, bomber_cargo_ship_init, bomber_kijiguruma_init,
-    bomber_nagasibina_init, bomber_kabuki_head_init, NULL,
+    bomber_tatuguruma_init,
+    bomber_yakkodako_init,
+    bomber_samurai_init,
+    bomber_karakasa_init,
+    bomber_bamboo_boat_init,
+    bomber_daruma_init,
+    bomber_warship_init,
+    bomber_cargo_ship_init,
+    bomber_kijiguruma_init,
+    bomber_nagasibina_init,
+    bomber_kabuki_head_init,
+    NULL,
 };
 
 BomberSpawn g_bomber_ene_data_spawns_1[] = {

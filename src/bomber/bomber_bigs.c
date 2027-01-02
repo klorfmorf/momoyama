@@ -12,8 +12,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static BomberSpawn *spawns[4] = {
-    g_bomber_big_data_spawns_1, g_bomber_big_data_spawns_2, g_bomber_big_data_spawns_3, g_bomber_big_data_spawns_1,
+BomberSpawn *g_bomber_bigs_spawns[4] = {
+    g_bomber_big_data_spawns_1,
+    g_bomber_big_data_spawns_2,
+    g_bomber_big_data_spawns_3,
+    g_bomber_big_data_spawns_1,
 };
 // clang-format on
 
@@ -22,7 +25,7 @@ void bomber_bigs_init(Task *task, ObjSolid *obj)
     BomberGame *game = BOMBER_SPAWNER_WORK(task)->game;
     float start = game->distance / 1000.0f;
     unsigned char room = g_sys->stage_nai_no;
-    BomberSpawn *spawn = spawns[room];
+    BomberSpawn *spawn = g_bomber_bigs_spawns[room];
 
     start -= 3500.0f;
 

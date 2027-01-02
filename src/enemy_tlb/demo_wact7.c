@@ -25,7 +25,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx hologram_dl[] = {
+Gfx g_demo_wact7_hologram_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -48,7 +48,7 @@ static Gfx hologram_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Vec3f cam_positions[4] = {
+Vec3f g_demo_wact7_cam_pos[4] = {
     { 50.0f, -110.0f, -60.0f },
     { 0.0f, -150.0f, 40.0f },
     { -100.0f, -190.0f, 40.0f },
@@ -362,7 +362,7 @@ void demo_wact7_ranko_main(Task *task, ObjSolid *obj)
 
     gfx = L->dl;
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)hologram_dl, FILE_DEMO_WACT7_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, FILE_DEMO_WACT7_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);
@@ -515,7 +515,7 @@ void demo_wact7_danshin_main(Task *task, ObjSolid *obj)
 
     gfx = L->dl;
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)hologram_dl, FILE_DEMO_WACT7_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_demo_wact7_hologram_dl, FILE_DEMO_WACT7_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);
@@ -631,7 +631,8 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
             g_cam_obj->hidden = 1;
             L->cam = (*dracam_create)(task, 0);
             (*dracam_set_cam)(L->cam, key);
-            (*dracam_set_pos)(L->cam, cam_positions[1].x, cam_positions[1].y, cam_positions[1].z);
+            (*dracam_set_pos)(L->cam, g_demo_wact7_cam_pos[1].x, g_demo_wact7_cam_pos[1].y,
+                              g_demo_wact7_cam_pos[1].z);
             (*dracam_set_ipos)(L->cam, -50.0f, -170.0f, 20.0f);
             (*dracam_set_view)(L->cam, 0xF00);
 
@@ -642,8 +643,8 @@ void demo_wact7_main(Task *task, ObjSolid *obj)
         case 1:
             if (L->timer == 1) {
                 (*dracam_set_steps)(L->cam, 200.0f);
-                (*dracam_move_pos)(L->cam, cam_positions[2].x, cam_positions[2].y,
-                                   cam_positions[2].z);
+                (*dracam_move_pos)(L->cam, g_demo_wact7_cam_pos[2].x, g_demo_wact7_cam_pos[2].y,
+                                   g_demo_wact7_cam_pos[2].z);
             } else if (L->timer == 200) {
                 (*SdSet)(0x69);
                 (*scTalkStart)(SC_AJITO2_250);

@@ -22,46 +22,173 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static short *programs[163] = {
-    g_ocs_program_0, g_ocs_program_1, g_ocs_program_2, g_ocs_program_3,
-    g_ocs_program_4, g_ocs_program_5, g_ocs_program_6, g_ocs_program_7,
-    g_ocs_program_8, g_ocs_program_9, g_ocs_program_10, g_ocs_program_11,
-    g_ocs_program_12, g_ocs_program_13, g_ocs_program_14, g_ocs_program_15,
-    g_ocs_program_16, g_ocs_program_17, g_ocs_program_18, g_ocs_program_19,
-    g_ocs_program_20, g_ocs_program_21, g_ocs_program_22, g_ocs_program_23,
-    g_ocs_program_24, g_ocs_program_25, g_ocs_program_26, g_ocs_program_27,
-    g_ocs_program_28, g_ocs_program_29, g_ocs_program_30, g_ocs_program_31,
-    g_ocs_program_32, g_ocs_program_33, g_ocs_program_34, g_ocs_program_35,
-    g_ocs_program_36, g_ocs_program_37, g_ocs_program_38, g_ocs_program_39, g_ocs_program_40,
-    g_ocs_program_41, g_ocs_program_42, g_ocs_program_43, g_ocs_program_44, g_ocs_program_45,
-    g_ocs_program_46, g_ocs_program_47, g_ocs_program_48, g_ocs_program_49, g_ocs_program_50,
-    g_ocs_program_51, g_ocs_program_52, g_ocs_program_53, g_ocs_program_54, g_ocs_program_55,
-    g_ocs_program_56, g_ocs_program_57, g_ocs_program_58, g_ocs_program_59,
-    g_ocs_program_60, g_ocs_program_61, g_ocs_program_62, g_ocs_program_63,
-    g_ocs_program_64, g_ocs_program_65, g_ocs_program_66, g_ocs_program_67,
-    g_ocs_program_68, g_ocs_program_69, g_ocs_program_70, g_ocs_program_71, g_ocs_program_72,
-    g_ocs_program_73, g_ocs_program_74, g_ocs_program_75, g_ocs_program_76, g_ocs_program_77,
-    g_ocs_program_78, g_ocs_program_79, g_ocs_program_80, g_ocs_program_81, g_ocs_program_82,
-    g_ocs_program_83, g_ocs_program_84, g_ocs_program_85, g_ocs_program_86, g_ocs_program_87,
-    g_ocs_program_88, g_ocs_program_89, g_ocs_program_90, g_ocs_program_91, g_ocs_program_92,
-    g_ocs_program_93, g_ocs_program_94, g_ocs_program_95, g_ocs_program_96, g_ocs_program_97,
-    g_ocs_program_98, g_ocs_program_99, g_ocs_program_100, g_ocs_program_101, g_ocs_program_102,
-    g_ocs_program_103, g_ocs_program_104, g_ocs_program_105, g_ocs_program_106, g_ocs_program_107,
-    g_ocs_program_108, g_ocs_program_109, g_ocs_program_110, g_ocs_program_111, g_ocs_program_112,
-    g_ocs_program_113, g_ocs_program_114, g_ocs_program_115, g_ocs_program_116, g_ocs_program_117,
-    g_ocs_program_118, g_ocs_program_119, g_ocs_program_120, g_ocs_program_121,
-    g_ocs_program_122, g_ocs_program_123, g_ocs_program_124, g_ocs_program_125, g_ocs_program_126,
-    g_ocs_program_127, g_ocs_program_128, g_ocs_program_129, g_ocs_program_130, g_ocs_program_131,
-    g_ocs_program_132, g_ocs_program_133, g_ocs_program_134, g_ocs_program_135, g_ocs_program_136,
-    g_ocs_program_137, g_ocs_program_138, g_ocs_program_139, g_ocs_program_140, g_ocs_program_141,
-    g_ocs_program_142, g_ocs_program_143, g_ocs_program_144, g_ocs_program_145, g_ocs_program_146,
-    g_ocs_program_147, g_ocs_program_148, g_ocs_program_149, g_ocs_program_150, g_ocs_program_151,
-    g_ocs_program_152, g_ocs_program_153, g_ocs_program_154, g_ocs_program_155, g_ocs_program_156,
-    g_ocs_program_157, g_ocs_program_158, g_ocs_program_159, g_ocs_program_160, g_ocs_program_161,
+short *g_ene_ctrl_programs[163] = {
+    g_ocs_program_0,
+    g_ocs_data_program_1,
+    g_ocs_data_program_2,
+    g_ocs_data_program_3,
+    g_ocs_data_program_4,
+    g_ocs_data_program_5,
+    g_ocs_data_program_6,
+    g_ocs_data_program_7,
+    g_ocs_data_program_8,
+    g_ocs_data_program_9,
+    g_ocs_data_program_10,
+    g_ocs_data_program_11,
+    g_ocs_data_program_12,
+    g_ocs_data_program_13,
+    g_ocs_data_program_14,
+    g_ocs_data_program_15,
+    g_ocs_data_program_16,
+    g_ocs_data_program_17,
+    g_ocs_data_program_18,
+    g_ocs_data_program_19,
+    g_ocs_data_program_20,
+    g_ocs_data_program_21,
+    g_ocs_data_program_22,
+    g_ocs_data_program_23,
+    g_ocs_data_program_24,
+    g_ocs_data_program_25,
+    g_ocs_data_program_26,
+    g_ocs_data_program_27,
+    g_ocs_data_program_28,
+    g_ocs_data_program_29,
+    g_ocs_data_program_30,
+    g_ocs_data_program_31,
+    g_ocs_data_program_32,
+    g_ocs_data_program_33,
+    g_ocs_data_program_34,
+    g_ocs_data_program_35,
+    g_ocs_program_36,
+    g_ocs_program_37,
+    g_ocs_program_38,
+    g_ocs_program_39,
+    g_ocs_program_40,
+    g_ocs_program_41,
+    g_ocs_program_42,
+    g_ocs_program_43,
+    g_ocs_program_44,
+    g_ocs_program_45,
+    g_ocs_program_46,
+    g_ocs_program_47,
+    g_ocs_program_48,
+    g_ocs_program_49,
+    g_ocs_program_50,
+    g_ocs_program_51,
+    g_ocs_program_52,
+    g_ocs_program_53,
+    g_ocs_program_54,
+    g_ocs_data_program_55,
+    g_ocs_program_56,
+    g_ocs_data_program_57,
+    g_ocs_data_program_58,
+    g_ocs_data_program_59,
+    g_ocs_data_program_60,
+    g_ocs_data_program_61,
+    g_ocs_data_program_62,
+    g_ocs_data_program_63,
+    g_ocs_program_64,
+    g_ocs_data_program_65,
+    g_ocs_data_program_66,
+    g_ocs_program_67,
+    g_ocs_program_68,
+    g_ocs_program_69,
+    g_ocs_program_70,
+    g_ocs_program_71,
+    g_ocs_program_72,
+    g_ocs_program_73,
+    g_ocs_program_74,
+    g_ocs_program_75,
+    g_ocs_program_76,
+    g_ocs_program_77,
+    g_ocs_program_78,
+    g_ocs_program_79,
+    g_ocs_program_80,
+    g_ocs_program_81,
+    g_ocs_program_82,
+    g_ocs_program_83,
+    g_ocs_program_84,
+    g_ocs_program_85,
+    g_ocs_program_86,
+    g_ocs_program_87,
+    g_ocs_program_88,
+    g_ocs_program_89,
+    g_ocs_program_90,
+    g_ocs_program_91,
+    g_ocs_program_92,
+    g_ocs_program_93,
+    g_ocs_data_program_94,
+    g_ocs_program_95,
+    g_ocs_program_96,
+    g_ocs_program_97,
+    g_ocs_program_98,
+    g_ocs_program_99,
+    g_ocs_program_100,
+    g_ocs_program_101,
+    g_ocs_program_102,
+    g_ocs_program_103,
+    g_ocs_program_104,
+    g_ocs_program_105,
+    g_ocs_program_106,
+    g_ocs_program_107,
+    g_ocs_program_108,
+    g_ocs_program_109,
+    g_ocs_program_110,
+    g_ocs_program_111,
+    g_ocs_program_112,
+    g_ocs_program_113,
+    g_ocs_program_114,
+    g_ocs_program_115,
+    g_ocs_program_116,
+    g_ocs_program_117,
+    g_ocs_data_program_118,
+    g_ocs_data_program_119,
+    g_ocs_program_120,
+    g_ocs_program_121,
+    g_ocs_program_122,
+    g_ocs_program_123,
+    g_ocs_program_124,
+    g_ocs_program_125,
+    g_ocs_program_126,
+    g_ocs_program_127,
+    g_ocs_program_128,
+    g_ocs_program_129,
+    g_ocs_program_130,
+    g_ocs_program_131,
+    g_ocs_program_132,
+    g_ocs_program_133,
+    g_ocs_program_134,
+    g_ocs_program_135,
+    g_ocs_program_136,
+    g_ocs_program_137,
+    g_ocs_program_138,
+    g_ocs_program_139,
+    g_ocs_program_140,
+    g_ocs_program_141,
+    g_ocs_program_142,
+    g_ocs_program_143,
+    g_ocs_program_144,
+    g_ocs_program_145,
+    g_ocs_program_146,
+    g_ocs_program_147,
+    g_ocs_program_148,
+    g_ocs_program_149,
+    g_ocs_program_150,
+    g_ocs_program_151,
+    g_ocs_program_152,
+    g_ocs_program_153,
+    g_ocs_program_154,
+    g_ocs_program_155,
+    g_ocs_program_156,
+    g_ocs_program_157,
+    g_ocs_program_158,
+    g_ocs_program_159,
+    g_ocs_program_160,
+    g_ocs_program_161,
     g_ocs_program_162,
 };
 
-static unsigned short files[163] = {
+unsigned short g_ene_ctrl_files[163] = {
     FILE_OCS_0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, FILE_OCS_3, FILE_OCS_3, FILE_OCS_3, FILE_OCS_4, FILE_OCS_4, FILE_OCS_4,
     FILE_OCS_4, FILE_OCS_4, FILE_OCS_4, FILE_OCS_5, FILE_OCS_5, FILE_OCS_5, FILE_OCS_6, FILE_OCS_6,
@@ -83,7 +210,7 @@ static unsigned short files[163] = {
 };
 
 // <<<<< bss >>>>>
-static unsigned char sync[16];
+unsigned char g_ene_ctrl_sync[16];
 // clang-format on
 
 void ene_ctrl_set(Task *task, unsigned short program)
@@ -122,9 +249,9 @@ int enemy_control(Task *task)
     float second;
 
     program = task->Ectrl_prog;
-    cmd = (EneCtrlCmd *)(programs[program] + task->Ectrl_pos);
+    cmd = (EneCtrlCmd *)(g_ene_ctrl_programs[program] + task->Ectrl_pos);
 
-    file = files[program];
+    file = g_ene_ctrl_files[program];
     if (wave_uty_get_addr(file) == (unsigned int)-1) {
         PRINTF(("**********************************************\n"));
         PRINTF(
@@ -715,15 +842,15 @@ int enemy_control(Task *task)
         case EC_SYNC:
             PRINTF(("EC_SYNC: waiting for %d.\n", cmd->args[0]));
 
-            if (sync[cmd->args[0]]) {
-                sync[cmd->args[0]] = 0;
+            if (g_ene_ctrl_sync[cmd->args[0]]) {
+                g_ene_ctrl_sync[cmd->args[0]] = 0;
                 task->Ectrl_step = 0;
                 task->Ectrl_pos += 2;
             }
             break;
 
         case EC_SYNC_SET:
-            sync[cmd->args[0]] = 1;
+            g_ene_ctrl_sync[cmd->args[0]] = 1;
             task->Ectrl_step = 0;
             task->Ectrl_pos += 2;
             break;

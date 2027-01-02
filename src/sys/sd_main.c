@@ -32,50 +32,50 @@ void SsVolDownClr(void);
 // clang-format off
 
 // <<<<< bss >>>>>
-unsigned char         g_group_bgm_id;
-unsigned char         g_group_bgm_restart;
-unsigned char         g_echo_on[2];
-static unsigned short adjust_code;
-static unsigned short adjust_vol;
-static unsigned short adjust_pan;
-static ALPlayer       pl;
-static ALHeap         heap;
-ALBankFile           *g_sd_banks[SD_BANK_COUNT];
-static unsigned char  heap_buf[HEAP_SIZE];
-static unsigned char  start_delay;
-static unsigned char  req_lock;
-unsigned short        g_sd_tick_count;
-unsigned char         g_voice_id;
-unsigned char         g_bgm_paused;
-signed char           g_sd_volume_step;
-unsigned char         g_sd_volume;
-unsigned char         g_sd_mono;
-unsigned char         g_bgm_fade_speed;
-unsigned char         g_bgm_fade_timer;
-unsigned char         g_bgm_fade_volume;
-unsigned char         g_sd_fade_speed;
-unsigned char         g_sd_fade_timer;
-unsigned char         g_sd_fade_volume;
-unsigned short        g_tempo_add;
-unsigned char         g_tempo_up_timer;
-signed char           g_bgm_volume_step;
-unsigned char         g_bgm_volume;
-unsigned char         g_se_fade_volumes[4];
-unsigned short        g_se_fade_codes[4];
-static SdStartSet     start_set;
-static unsigned char  bgm_id;
-static unsigned char  req_count;
-static unsigned int   reqs[8];
-static unsigned int   code;
-static unsigned short next_bgm_id;
-static unsigned char  load_delay[2];
-static unsigned char *track_addrs[16];
-ALVoice               g_voices[16];
-SdWork                g_sd_works[16];
-SdWork               *g_sd;
-unsigned char        *g_sd_cmd;
-static unsigned char  bgm_buf[BGM_BUFFER_SIZE];
-void                 *g_fx_ref;
+unsigned char  g_sd_main_group_bgm_id;
+unsigned char  g_sd_main_group_bgm_restart;
+unsigned char  g_sd_main_echo_on[2];
+unsigned short g_sd_main_adjust_code;
+unsigned short g_sd_main_adjust_vol;
+unsigned short g_sd_main_adjust_pan;
+ALPlayer       g_sd_main_pl;
+ALHeap         g_sd_main_heap;
+ALBankFile    *g_sd_main_banks[SD_BANK_COUNT];
+unsigned char  g_sd_main_heap_buf[HEAP_SIZE];
+unsigned char  g_sd_main_start_delay;
+unsigned char  g_sd_main_req_lock;
+unsigned short g_sd_main_tick_count;
+unsigned char  g_sd_main_voice_id;
+unsigned char  g_sd_main_bgm_paused;
+signed char    g_sd_main_volume_step;
+unsigned char  g_sd_main_volume;
+unsigned char  g_sd_main_mono;
+unsigned char  g_sd_main_bgm_fade_speed;
+unsigned char  g_sd_main_bgm_fade_timer;
+unsigned char  g_sd_main_bgm_fade_volume;
+unsigned char  g_sd_main_fade_speed;
+unsigned char  g_sd_main_fade_timer;
+unsigned char  g_sd_main_fade_volume;
+unsigned short g_sd_main_tempo_add;
+unsigned char  g_sd_main_tempo_up_timer;
+signed char    g_sd_main_bgm_volume_step;
+unsigned char  g_sd_main_bgm_volume;
+unsigned char  g_sd_main_se_fade_volumes[4];
+unsigned short g_sd_main_se_fade_codes[4];
+SdStartSet     g_sd_main_start_set;
+unsigned char  g_sd_main_bgm_id;
+unsigned char  g_sd_main_req_count;
+unsigned int   g_sd_main_reqs[8];
+unsigned int   g_sd_main_code;
+unsigned short g_sd_main_next_bgm_id;
+unsigned char  g_sd_main_load_delay[2];
+unsigned char *g_sd_main_track_addrs[16];
+ALVoice        g_sd_main_voices[16];
+SdWork         g_sd_main_works[16];
+SdWork        *g_sd_main;
+unsigned char *g_sd_main_cmd;
+unsigned char  g_sd_main_bgm_buf[BGM_BUFFER_SIZE];
+void          *g_sd_main_fx_ref;
 
 // clang-format on
 
@@ -89,38 +89,40 @@ void                 *g_fx_ref;
 
 // clang-format off
 // <<<<< data >>>>>
-static unsigned int bank_rom_starts[SD_BANK_COUNT] = {
+unsigned int g_sd_main_bank_rom_starts[SD_BANK_COUNT] = {
 #define SOUND_BANK(name) FILE_ROM_START(sound_##name##_ctl),
 #include "files/sound_banks.h"
 };
 
-static unsigned int bank_rom_ends[SD_BANK_COUNT] = {
+unsigned int g_sd_main_bank_rom_ends[SD_BANK_COUNT] = {
 #define SOUND_BANK(name) FILE_ROM_END(sound_##name##_ctl),
 #include "files/sound_banks.h"
 };
 
-static unsigned char *wave_rom_starts[SD_BANK_COUNT] = {
+unsigned char *g_sd_main_wave_rom_starts[SD_BANK_COUNT] = {
 #define SOUND_BANK(name) _sound_##name##_tblSegmentRomStart,
 #include "files/sound_banks.h"
 };
 
-static SdData *se_tables[3] = {
-    g_se_tbl_1_sounds, g_se_tbl_2_sounds, g_se_tbl_3_sounds,
+SdData *g_sd_main_se_tables[3] = {
+    g_se_tbl_1_sounds,
+    g_se_tbl_2_sounds,
+    g_se_tbl_3_sounds,
 };
 
-static unsigned char bgm_group = 0;
+unsigned char g_sd_main_bgm_group = 0;
 
-s32 g_fx_params[10] = {
+s32 g_sd_main_fx_params[10] = {
     1, 12000,
     0, 7160, 12000, 0, 32767, 0, 0, 0,
 };
 
-static unsigned int bgm_rom_starts[95] = {
+unsigned int g_sd_main_bgm_rom_starts[95] = {
 #define BGM(name) FILE_ROM_START(name),
 #include "bgm_files.h"
 };
 
-static unsigned int bgm_rom_ends[95] = {
+unsigned int g_sd_main_bgm_rom_ends[95] = {
     FILE_ROM_END(bgm_10), FILE_ROM_END(bgm_11), FILE_ROM_END(bgm_12),
     FILE_ROM_END(bgm_13), FILE_ROM_END(bgm_14), FILE_ROM_END(bgm_15),
     FILE_ROM_END(bgm_16), FILE_ROM_END(bgm_17), FILE_ROM_END(bgm_18),
@@ -155,7 +157,7 @@ static unsigned int bgm_rom_ends[95] = {
     FILE_ROM_END(bgm_6d), FILE_ROM_END(bgm_6e),
 };
 
-static void (*cmds[14])(void) = {
+void (*g_sd_main_cmds[14])(void) = {
     SsAllOff,
     SsBgmOff,
     sd_main_volume_down,
@@ -172,7 +174,7 @@ static void (*cmds[14])(void) = {
     SsVolDownClr,
 };
 
-static unsigned char fade_speeds[4] = {
+unsigned char g_sd_main_fade_speeds[4] = {
     1, 2, 8, 8,
 };
 
@@ -189,22 +191,22 @@ void SdSysInit(void)
     unsigned int size;
     unsigned char *ptr;
 
-    alHeapInit(&heap, heap_buf, HEAP_SIZE);
+    alHeapInit(&g_sd_main_heap, g_sd_main_heap_buf, HEAP_SIZE);
 
     for (i = 0; i < SD_BANK_COUNT; i++) {
-        size = bank_rom_ends[i] - bank_rom_starts[i];
-        g_sd_banks[i] = alHeapDBAlloc(0, 0, &heap, 1, size);
-        ptr = (unsigned char *)g_sd_banks[i];
+        size = g_sd_main_bank_rom_ends[i] - g_sd_main_bank_rom_starts[i];
+        g_sd_main_banks[i] = alHeapDBAlloc(0, 0, &g_sd_main_heap, 1, size);
+        ptr = (unsigned char *)g_sd_main_banks[i];
 
         // clang-format off
         for (j = 0; j < size; j++) { *ptr++ = 0; }
         // clang-format on
 
-        main_read_rom(bank_rom_starts[i], g_sd_banks[i], size);
+        main_read_rom(g_sd_main_bank_rom_starts[i], g_sd_main_banks[i], size);
     }
 
     for (i = 0; i < SD_BANK_COUNT; i++) {
-        alBnkfNew(g_sd_banks[i], wave_rom_starts[i]);
+        alBnkfNew(g_sd_main_banks[i], g_sd_main_wave_rom_starts[i]);
     }
 
     config.maxVVoices = 16;
@@ -212,23 +214,24 @@ void SdSysInit(void)
     config.maxUpdates = 160;
     config.dmaproc = NULL;
     config.outputRate = 0;
-    config.heap = &heap;
+    config.heap = &g_sd_main_heap;
     config.fxType = AL_FX_CUSTOM;
-    config.params = g_fx_params;
+    config.params = g_sd_main_fx_params;
 
     am_config.outputRate = 44100;
     am_config.framesPerField = 1;
     am_config.maxACMDSize = 4096;
 
     amCreateAudioMgr(&config, 12, &am_config);
-    SdWorkInit(&pl);
+    SdWorkInit(&g_sd_main_pl);
 }
 
 void SdWorkInit(ALPlayer *player)
 {
-    start_delay = 6;
-    g_sd_tick_count = req_count = g_bgm_paused = g_sd_mono = bgm_id = 0;
-    g_sd_volume = g_sd_volume_step = 0;
+    g_sd_main_start_delay = 6;
+    g_sd_main_tick_count = g_sd_main_req_count = g_sd_main_bgm_paused = g_sd_main_mono =
+        g_sd_main_bgm_id = 0;
+    g_sd_main_volume = g_sd_main_volume_step = 0;
 
     player->next = NULL;
     player->handler = sd_main_handler;
@@ -238,29 +241,29 @@ void SdWorkInit(ALPlayer *player)
 
 ALMicroTime sd_main_handler(void *node)
 {
-    if (start_delay != 0) {
-        if (start_delay == 6) {
+    if (g_sd_main_start_delay != 0) {
+        if (g_sd_main_start_delay == 6) {
             sd_main_init_voices();
         }
 
-        start_delay--;
+        g_sd_main_start_delay--;
     } else {
-        if (next_bgm_id != 0) {
+        if (g_sd_main_next_bgm_id != 0) {
             sd_main_load_bgm();
         }
-        if (adjust_code != 0) {
+        if (g_sd_main_adjust_code != 0) {
             SdParamChangeSet();
         }
-        if (req_lock == 0) {
+        if (g_sd_main_req_lock == 0) {
             SoundSet();
         }
 
         SdSeqInt();
-        g_sd_tick_count++;
+        g_sd_main_tick_count++;
 
-        if (g_group_bgm_restart != 0) {
-            g_group_bgm_restart = 0;
-            sd_main_play_group_bgm(1, g_group_bgm_id, 0);
+        if (g_sd_main_group_bgm_restart != 0) {
+            g_sd_main_group_bgm_restart = 0;
+            sd_main_play_group_bgm(1, g_sd_main_group_bgm_id, 0);
         }
     }
 
@@ -277,27 +280,27 @@ void sd_main_init_voices(void)
     ALVoice *voice;
 
     for (i = 0; i < 16; i++) {
-        voice = &g_voices[i];
+        voice = &g_sd_main_voices[i];
         config.priority = 10;
         config.fxBus = 0;
         config.unityPitch = 0;
 
         alSynAllocVoice(&alGlobals->drvr, voice, &config);
-        g_sd = &g_sd_works[i];
-        g_sd->bank = g_sd->snos = 0;
-        bank = g_sd_banks[g_sd->bank]->bankArray[0];
-        instrument = bank->instArray[g_sd->snos];
+        g_sd_main = &g_sd_main_works[i];
+        g_sd_main->bank = g_sd_main->snos = 0;
+        bank = g_sd_main_banks[g_sd_main->bank]->bankArray[0];
+        instrument = bank->instArray[g_sd_main->snos];
         sound = instrument->soundArray[0];
-        g_sd->wavetable = sound->wavetable;
-        g_sd->pitch = 0.0f;
-        g_sd->last_volume[0] = 0;
-        g_sd->last_volume[1] = 0;
-        g_sd->voice_on = 1;
-        alSynStartVoiceParams(&alGlobals->drvr, voice, g_sd->wavetable, 0.0f, 0, 0x40, 0, 0);
+        g_sd_main->wavetable = sound->wavetable;
+        g_sd_main->pitch = 0.0f;
+        g_sd_main->last_volume[0] = 0;
+        g_sd_main->last_volume[1] = 0;
+        g_sd_main->voice_on = 1;
+        alSynStartVoiceParams(&alGlobals->drvr, voice, g_sd_main->wavetable, 0.0f, 0, 0x40, 0, 0);
     }
 
     SsAllOff();
-    g_fx_ref = alSynGetFXRef(&alGlobals->drvr, 0, 0);
+    g_sd_main_fx_ref = alSynGetFXRef(&alGlobals->drvr, 0, 0);
 }
 
 void SdSet(unsigned short id)
@@ -324,7 +327,7 @@ void SdSetPosVol(unsigned short id, unsigned char pan, unsigned char vol)
         return;
     }
 
-    req_lock = 0xFF;
+    g_sd_main_req_lock = 0xFF;
 
     if (!pan || pan >= 0x80) {
         cmd = id;
@@ -336,20 +339,20 @@ void SdSetPosVol(unsigned short id, unsigned char pan, unsigned char vol)
         cmd |= vol << 24;
     }
 
-    if (req_count < 8) {
-        if (req_count != 0) {
-            for (i = 0; i < req_count; i++) {
-                if (id == (reqs[i] & 0xFFFF)) {
-                    req_lock = 0;
+    if (g_sd_main_req_count < 8) {
+        if (g_sd_main_req_count != 0) {
+            for (i = 0; i < g_sd_main_req_count; i++) {
+                if (id == (g_sd_main_reqs[i] & 0xFFFF)) {
+                    g_sd_main_req_lock = 0;
                     return;
                 }
             }
         }
 
-        reqs[req_count++] = cmd;
+        g_sd_main_reqs[g_sd_main_req_count++] = cmd;
     }
 
-    req_lock = 0;
+    g_sd_main_req_lock = 0;
 }
 
 void sd_main_enable_echo(void)
@@ -364,10 +367,10 @@ void sd_main_disable_echo(void)
 
 void sd_main_set_echo(void)
 {
-    if (code == SD_ECHO_ON) {
-        g_echo_on[0] = 1;
+    if (g_sd_main_code == SD_ECHO_ON) {
+        g_sd_main_echo_on[0] = 1;
     } else {
-        g_echo_on[0] = 0;
+        g_sd_main_echo_on[0] = 0;
     }
 }
 
@@ -385,9 +388,9 @@ void SdParamChange(unsigned short id, unsigned short vol, unsigned char pan)
         pan = 0x7F;
     }
 
-    adjust_code = id;
-    adjust_vol = vol;
-    adjust_pan = pan << 8;
+    g_sd_main_adjust_code = id;
+    g_sd_main_adjust_vol = vol;
+    g_sd_main_adjust_pan = pan << 8;
 }
 
 void SdParamChangeSet(void)
@@ -395,22 +398,22 @@ void SdParamChangeSet(void)
     int i;
 
     for (i = 0; i < 16; i++) {
-        g_sd = &g_sd_works[i];
-        if ((g_sd->code & 0x7FFF) == adjust_code) {
-            if (g_sd->volume_scale != adjust_vol) {
-                g_sd->flags |= SD_VOLUME_CHANGED;
-                g_sd->volume_scale = adjust_vol;
+        g_sd_main = &g_sd_main_works[i];
+        if ((g_sd_main->code & 0x7FFF) == g_sd_main_adjust_code) {
+            if (g_sd_main->volume_scale != g_sd_main_adjust_vol) {
+                g_sd_main->flags |= SD_VOLUME_CHANGED;
+                g_sd_main->volume_scale = g_sd_main_adjust_vol;
             }
 
-            if ((g_sd->pand & 0x7F00) != adjust_pan) {
-                g_sd->flags |= SD_VOLUME_CHANGED;
-                g_sd->pand = adjust_pan | 0x8000;
-                alSynSetPan(&alGlobals->drvr, &g_voices[i], adjust_pan >> 8);
+            if ((g_sd_main->pand & 0x7F00) != g_sd_main_adjust_pan) {
+                g_sd_main->flags |= SD_VOLUME_CHANGED;
+                g_sd_main->pand = g_sd_main_adjust_pan | 0x8000;
+                alSynSetPan(&alGlobals->drvr, &g_sd_main_voices[i], g_sd_main_adjust_pan >> 8);
             }
         }
     }
 
-    adjust_code = 0;
+    g_sd_main_adjust_code = 0;
 }
 
 void SoundSet(void)
@@ -421,17 +424,17 @@ void SoundSet(void)
 
     i = 0;
 
-    while (req_count != 0) {
-        code = reqs[i++];
-        id = code & 0xFFFF;
-        req_count--;
+    while (g_sd_main_req_count != 0) {
+        g_sd_main_code = g_sd_main_reqs[i++];
+        id = g_sd_main_code & 0xFFFF;
+        g_sd_main_req_count--;
         run = 1;
 
-        if ((g_sd_works[0].code & 0x7FFF) == 0x50 && demo_is_staff_roll() != 0) {
+        if ((g_sd_main_works[0].code & 0x7FFF) == 0x50 && demo_is_staff_roll() != 0) {
             run = 0;
 
             if (id == 0xC0) {
-                code = SD_FADE_OUT_SLOW_2;
+                g_sd_main_code = SD_FADE_OUT_SLOW_2;
                 SsFadeOut();
             }
         }
@@ -439,7 +442,7 @@ void SoundSet(void)
         if (run) {
             if (id < 0x100) {
                 if (id < 0x10) {
-                    cmds[id - 1]();
+                    g_sd_main_cmds[id - 1]();
                 } else if (id < 0xF0) {
                     sd_main_start_bgm();
                 } else {
@@ -456,7 +459,7 @@ void SoundSet(void)
 
 void SeSet(void)
 {
-    unsigned short id = code & 0x7FFF;
+    unsigned short id = g_sd_main_code & 0x7FFF;
     SdData *tbl;
     unsigned char reuse;
     unsigned char voice;
@@ -467,18 +470,18 @@ void SeSet(void)
             return;
         }
 
-        tbl = se_tables[(id >> 8) - 1];
-        start_set.priority = tbl[id & 0xFF].priority;
-        reuse = start_set.priority & 0x80;
-        start_set.priority &= 0x1F;
+        tbl = g_sd_main_se_tables[(id >> 8) - 1];
+        g_sd_main_start_set.priority = tbl[id & 0xFF].priority;
+        reuse = g_sd_main_start_set.priority & 0x80;
+        g_sd_main_start_set.priority &= 0x1F;
         voice = tbl[id & 0xFF].voice_bank;
-        start_set.bank = voice & 0xF;
+        g_sd_main_start_set.bank = voice & 0xF;
         voice = voice >> 4;
 
         if (id >= 0x35B) {
             for (i = 10; i < 16; i++) {
-                if ((g_sd_works[i].code & 0x7FFF) >= 0x35B) {
-                    if (g_sd_works[i].priority < start_set.priority) {
+                if ((g_sd_main_works[i].code & 0x7FFF) >= 0x35B) {
+                    if (g_sd_main_works[i].priority < g_sd_main_start_set.priority) {
                         voice = i;
                         break;
                     }
@@ -489,7 +492,7 @@ void SeSet(void)
 
             if (i == 16) {
                 voice = SsChFind(1);
-                if (start_set.priority < g_sd_works[voice].priority) {
+                if (g_sd_main_start_set.priority < g_sd_main_works[voice].priority) {
                     return;
                 }
             }
@@ -497,11 +500,11 @@ void SeSet(void)
             if (voice == 0) {
                 for (i = 10; i < 16; i++) {
                     if (reuse) {
-                        if (code == g_sd_works[i].code) {
+                        if (g_sd_main_code == g_sd_main_works[i].code) {
                             voice = i;
                             break;
                         }
-                    } else if (id == (g_sd_works[i].code & 0x7FFF)) {
+                    } else if (id == (g_sd_main_works[i].code & 0x7FFF)) {
                         voice = i;
                         break;
                     }
@@ -512,15 +515,15 @@ void SeSet(void)
                 }
             }
 
-            if (start_set.priority < g_sd_works[voice].priority) {
+            if (g_sd_main_start_set.priority < g_sd_main_works[voice].priority) {
                 return;
             }
         }
 
-        start_set.voice = voice;
-        start_set.tracks = 1;
-        start_set.addr = track_addrs;
-        track_addrs[0] = tbl[id & 0xFF].addr;
+        g_sd_main_start_set.voice = voice;
+        g_sd_main_start_set.tracks = 1;
+        g_sd_main_start_set.addr = g_sd_main_track_addrs;
+        g_sd_main_track_addrs[0] = tbl[id & 0xFF].addr;
     } else {
         SdData *multi_tbl;
 
@@ -528,18 +531,18 @@ void SeSet(void)
             return;
         }
 
-        multi_tbl = se_tables[(id >> 8) - 1];
+        multi_tbl = g_sd_main_se_tables[(id >> 8) - 1];
         voice = multi_tbl[id & 0xFF].priority;
-        start_set.priority = voice & 0x1F;
-        start_set.tracks = (voice >> 5) + 1;
+        g_sd_main_start_set.priority = voice & 0x1F;
+        g_sd_main_start_set.tracks = (voice >> 5) + 1;
         voice = multi_tbl[id & 0xFF].voice_bank;
-        start_set.bank = voice & 0xF;
+        g_sd_main_start_set.bank = voice & 0xF;
         voice = voice >> 4;
 
-        if (start_set.tracks == 2) {
+        if (g_sd_main_start_set.tracks == 2) {
             if (voice == 0) {
                 for (i = 14; i > 8; i -= 2) {
-                    if (id == (g_sd_works[i].code & 0x7FFF)) {
+                    if (id == (g_sd_main_works[i].code & 0x7FFF)) {
                         voice = i;
                         break;
                     }
@@ -550,19 +553,19 @@ void SeSet(void)
                 }
             }
 
-            if (start_set.priority < g_sd_works[voice].priority) {
+            if (g_sd_main_start_set.priority < g_sd_main_works[voice].priority) {
                 return;
             }
-            if (start_set.priority < g_sd_works[voice + 1].priority) {
+            if (g_sd_main_start_set.priority < g_sd_main_works[voice + 1].priority) {
                 return;
             }
         }
 
-        start_set.voice = voice;
-        start_set.addr = (unsigned char **)multi_tbl[id & 0xFF].addr;
+        g_sd_main_start_set.voice = voice;
+        g_sd_main_start_set.addr = (unsigned char **)multi_tbl[id & 0xFF].addr;
     }
 
-    start_set.delay = 6;
+    g_sd_main_start_set.delay = 6;
     ss_work_init();
 }
 
@@ -577,12 +580,12 @@ unsigned char SsChFind(unsigned char kind)
 
     if (kind == 1) {
         best = 10;
-        min = g_sd_works[best].priority;
+        min = g_sd_main_works[best].priority;
 
         for (i = 11; i < 16; i++) {
-            if (g_sd_works[i].priority <= min) {
+            if (g_sd_main_works[i].priority <= min) {
                 best = i;
-                min = g_sd_works[i].priority;
+                min = g_sd_main_works[i].priority;
             }
         }
     } else {
@@ -592,13 +595,13 @@ unsigned char SsChFind(unsigned char kind)
         for (i = 14; i >= 10; i -= 2) {
             j = i;
 
-            if (g_sd_works[i].priority < g_sd_works[i + 1].priority) {
+            if (g_sd_main_works[i].priority < g_sd_main_works[i + 1].priority) {
                 j++;
             }
 
-            if (g_sd_works[j].priority <= min) {
+            if (g_sd_main_works[j].priority <= min) {
                 best = i;
-                min = g_sd_works[j].priority;
+                min = g_sd_main_works[j].priority;
             }
         }
     }
@@ -611,9 +614,9 @@ void sd_main_start_bgm(void)
     unsigned short id;
     unsigned char group;
 
-    id = code & 0x7FFF;
-    if ((group = g_bgm_tbl_entries[id - 0x10].group) == 0 || group != bgm_group) {
-        if (g_sd_fade_volume != 0) {
+    id = g_sd_main_code & 0x7FFF;
+    if ((group = g_bgm_tbl_entries[id - 0x10].group) == 0 || group != g_sd_main_bgm_group) {
+        if (g_sd_main_fade_volume != 0) {
             SsAllOff();
         } else {
             SsBgmOff();
@@ -623,16 +626,16 @@ void sd_main_start_bgm(void)
     if (id < 0xC0) {
         if (id < 0x6F) {
             if (g_bgm_tbl_entries[id - 0x10].group != 0) {
-                if (g_bgm_tbl_entries[id - 0x10].group != bgm_group) {
-                    next_bgm_id = id;
-                    load_delay[0] = 4;
+                if (g_bgm_tbl_entries[id - 0x10].group != g_sd_main_bgm_group) {
+                    g_sd_main_next_bgm_id = id;
+                    g_sd_main_load_delay[0] = 4;
                 } else {
                     sd_main_play_group_bgm(0, id, 5);
                 }
             } else {
-                if (id != bgm_id) {
-                    next_bgm_id = id;
-                    load_delay[0] = 4;
+                if (id != g_sd_main_bgm_id) {
+                    g_sd_main_next_bgm_id = id;
+                    g_sd_main_load_delay[0] = 4;
                 } else {
                     sd_main_play_bgm(id, 6);
                 }
@@ -640,12 +643,12 @@ void sd_main_start_bgm(void)
         }
     } else if (id < 0xC1) {
         id -= 0xC0;
-        start_set.tracks = g_staff_roll_bgm[id].tracks;
-        start_set.bank = g_staff_roll_bgm[id].bank;
-        start_set.addr = g_staff_roll_bgm[id].addr;
-        start_set.voice = 0;
-        start_set.priority = 30;
-        start_set.delay = 6;
+        g_sd_main_start_set.tracks = g_bgm_tbl_staff_roll[id].tracks;
+        g_sd_main_start_set.bank = g_bgm_tbl_staff_roll[id].bank;
+        g_sd_main_start_set.addr = g_bgm_tbl_staff_roll[id].addr;
+        g_sd_main_start_set.voice = 0;
+        g_sd_main_start_set.priority = 30;
+        g_sd_main_start_set.delay = 6;
         ss_work_init();
     }
 }
@@ -654,24 +657,25 @@ void sd_main_load_bgm(void)
 {
     unsigned short index;
 
-    load_delay[0]--;
+    g_sd_main_load_delay[0]--;
 
-    if (load_delay[0] == 0) {
+    if (g_sd_main_load_delay[0] == 0) {
         if (g_rom_busy != 0) {
-            load_delay[0] = 1;
+            g_sd_main_load_delay[0] = 1;
             return;
         }
 
-        index = next_bgm_id - 0x10;
-        bgm_id = next_bgm_id;
+        index = g_sd_main_next_bgm_id - 0x10;
+        g_sd_main_bgm_id = g_sd_main_next_bgm_id;
 
-        bgm_group = g_bgm_tbl_entries[index].group;
-        if (bgm_group != 0) {
+        g_sd_main_bgm_group = g_bgm_tbl_entries[index].group;
+        if (g_sd_main_bgm_group != 0) {
             sd_main_load_bgm_group();
         } else {
-            decode(bgm_rom_starts[index], bgm_buf, bgm_rom_ends[index] - bgm_rom_starts[index]);
-            sd_main_play_bgm(next_bgm_id, 5);
-            next_bgm_id = 0;
+            decode(g_sd_main_bgm_rom_starts[index], g_sd_main_bgm_buf,
+                   g_sd_main_bgm_rom_ends[index] - g_sd_main_bgm_rom_starts[index]);
+            sd_main_play_bgm(g_sd_main_next_bgm_id, 5);
+            g_sd_main_next_bgm_id = 0;
         }
     }
 }
@@ -683,19 +687,19 @@ void sd_main_play_bgm(unsigned short id, unsigned char delay)
     int i;
 
     entry = &g_bgm_tbl_entries[(unsigned short)((unsigned int)id - 0x10)];
-    start_set.tracks = entry->tracks;
-    start_set.bank = entry->bank;
-    start_set.addr = track_addrs;
-    offsets = (unsigned short *)bgm_buf;
+    g_sd_main_start_set.tracks = entry->tracks;
+    g_sd_main_start_set.bank = entry->bank;
+    g_sd_main_start_set.addr = g_sd_main_track_addrs;
+    offsets = (unsigned short *)g_sd_main_bgm_buf;
 
-    for (i = 0; i < start_set.tracks; i++) {
-        track_addrs[i] = (unsigned char *)((unsigned int)bgm_buf + offsets[i]);
+    for (i = 0; i < g_sd_main_start_set.tracks; i++) {
+        g_sd_main_track_addrs[i] = (unsigned char *)((unsigned int)g_sd_main_bgm_buf + offsets[i]);
     }
 
-    code = id;
-    start_set.voice = 0;
-    start_set.priority = 30;
-    start_set.delay = delay;
+    g_sd_main_code = id;
+    g_sd_main_start_set.voice = 0;
+    g_sd_main_start_set.priority = 30;
+    g_sd_main_start_set.delay = delay;
     ss_work_init();
 }
 
@@ -707,18 +711,18 @@ void sd_main_load_bgm_group(void)
     int group;
     int size;
 
-    group = bgm_group - 1;
-    dest = bgm_buf;
+    group = g_sd_main_bgm_group - 1;
+    dest = g_sd_main_bgm_buf;
 
     for (i = 0; i < g_bgm_tbl_group_counts[group]; i++) {
         index = g_bgm_tbl_groups[group][i] - 0x10;
-        size = bgm_rom_ends[index] - bgm_rom_starts[index];
-        decode(bgm_rom_starts[index], dest, size);
+        size = g_sd_main_bgm_rom_ends[index] - g_sd_main_bgm_rom_starts[index];
+        decode(g_sd_main_bgm_rom_starts[index], dest, size);
         dest += BGM_SLOT_SIZE;
     }
 
-    sd_main_play_group_bgm(0, next_bgm_id, 5);
-    next_bgm_id = 0;
+    sd_main_play_group_bgm(0, g_sd_main_next_bgm_id, 5);
+    g_sd_main_next_bgm_id = 0;
 }
 
 void sd_main_play_group_bgm(unsigned char force, unsigned short id, unsigned char delay)
@@ -727,26 +731,26 @@ void sd_main_play_group_bgm(unsigned char force, unsigned short id, unsigned cha
     SdEntry *entry;
     int i;
 
-    g_group_bgm_id = id;
+    g_sd_main_group_bgm_id = id;
 
-    if (force == 0 && g_sd_works[0].code != 0) {
+    if (force == 0 && g_sd_main_works[0].code != 0) {
         return;
     }
 
     entry = &g_bgm_tbl_entries[(unsigned short)((unsigned int)id - 0x10)];
-    start_set.tracks = entry->tracks;
-    start_set.bank = entry->bank;
-    start_set.addr = track_addrs;
-    file = &bgm_buf[entry->slot * BGM_SLOT_SIZE];
+    g_sd_main_start_set.tracks = entry->tracks;
+    g_sd_main_start_set.bank = entry->bank;
+    g_sd_main_start_set.addr = g_sd_main_track_addrs;
+    file = &g_sd_main_bgm_buf[entry->slot * BGM_SLOT_SIZE];
 
-    for (i = 0; i < start_set.tracks; i++) {
-        track_addrs[i] = file + ((unsigned short *)file)[i];
+    for (i = 0; i < g_sd_main_start_set.tracks; i++) {
+        g_sd_main_track_addrs[i] = file + ((unsigned short *)file)[i];
     }
 
-    code = id;
-    start_set.voice = 0;
-    start_set.priority = 30;
-    start_set.delay = delay;
+    g_sd_main_code = id;
+    g_sd_main_start_set.voice = 0;
+    g_sd_main_start_set.priority = 30;
+    g_sd_main_start_set.delay = delay;
     ss_work_init();
 }
 
@@ -756,30 +760,33 @@ void ss_work_init(void)
     int i;
     unsigned char **scripts;
 
-    scripts = start_set.addr;
+    scripts = g_sd_main_start_set.addr;
 
-    for (i = 0; i < start_set.tracks; i++) {
-        voice = &g_sd_works[start_set.voice + i];
+    for (i = 0; i < g_sd_main_start_set.tracks; i++) {
+        voice = &g_sd_main_works[g_sd_main_start_set.voice + i];
 
-        if ((code & 0x7FFF) >= 0x100) {
-            if (g_echo_on[0] != 0) {
+        if ((g_sd_main_code & 0x7FFF) >= 0x100) {
+            if (g_sd_main_echo_on[0] != 0) {
                 voice->fx_mix = 10;
-                alSynSetFXMix(&alGlobals->drvr, &g_voices[start_set.voice + i], 10);
+                alSynSetFXMix(&alGlobals->drvr, &g_sd_main_voices[g_sd_main_start_set.voice + i],
+                              10);
             } else if (voice->fx_mix != 0) {
                 voice->fx_mix = 0;
-                alSynSetFXMix(&alGlobals->drvr, &g_voices[start_set.voice + i], 0);
+                alSynSetFXMix(&alGlobals->drvr, &g_sd_main_voices[g_sd_main_start_set.voice + i],
+                              0);
             }
 
             if (voice->voice_on != 0) {
-                alSynSetVol(&alGlobals->drvr, &g_voices[start_set.voice + i], 0, 5000);
+                alSynSetVol(&alGlobals->drvr, &g_sd_main_voices[g_sd_main_start_set.voice + i], 0,
+                            5000);
                 voice->stop_count = 2;
             }
         }
 
-        voice->delay = start_set.delay;
-        voice->code = code;
-        voice->priority = start_set.priority;
-        voice->bank = start_set.bank;
+        voice->delay = g_sd_main_start_set.delay;
+        voice->code = g_sd_main_code;
+        voice->priority = g_sd_main_start_set.priority;
+        voice->bank = g_sd_main_start_set.bank;
         voice->mpointer = scripts[i];
         voice->tmp = 0x8000;
         voice->tmpd = 0x80;
@@ -799,9 +806,9 @@ void ss_work_init(void)
     }
 
     for (i = 0; i < 4; i++) {
-        if ((code & 0x7FFF) == g_se_fade_codes[i]) {
-            g_se_fade_codes[i] = 0;
-            g_se_fade_volumes[i] = 0;
+        if ((g_sd_main_code & 0x7FFF) == g_sd_main_se_fade_codes[i]) {
+            g_sd_main_se_fade_codes[i] = 0;
+            g_sd_main_se_fade_volumes[i] = 0;
         }
     }
 }
@@ -811,25 +818,25 @@ void SsAllOff(void)
     int i;
     int j;
 
-    g_sd_fade_volume = 0;
+    g_sd_main_fade_volume = 0;
 
     for (i = 0; i < 16; i++) {
-        g_sd_works[i].code = 0x10;
+        g_sd_main_works[i].code = 0x10;
     }
 
     SsBgmOff();
 
     for (i = 0; i < 4; i++) {
-        g_se_fade_codes[i] = 0;
+        g_sd_main_se_fade_codes[i] = 0;
     }
 
     j = 0;
     while (j < 4) {
-        g_se_fade_volumes[j++] = 0;
+        g_sd_main_se_fade_volumes[j++] = 0;
     }
 
-    g_echo_on[0] = 0;
-    adjust_code = 0;
+    g_sd_main_echo_on[0] = 0;
+    g_sd_main_adjust_code = 0;
 }
 
 void SsBgmOff(void)
@@ -837,14 +844,14 @@ void SsBgmOff(void)
     int i;
     unsigned int id;
 
-    g_group_bgm_restart = 0;
-    next_bgm_id = 0;
-    load_delay[0] = 0;
-    g_bgm_fade_volume = g_tempo_up_timer = g_tempo_add = 0;
-    g_bgm_volume_step = g_bgm_volume = 0;
+    g_sd_main_group_bgm_restart = 0;
+    g_sd_main_next_bgm_id = 0;
+    g_sd_main_load_delay[0] = 0;
+    g_sd_main_bgm_fade_volume = g_sd_main_tempo_up_timer = g_sd_main_tempo_add = 0;
+    g_sd_main_bgm_volume_step = g_sd_main_bgm_volume = 0;
 
     for (i = 0; i < 16; i++) {
-        id = g_sd_works[i].code & 0x7FFF;
+        id = g_sd_main_works[i].code & 0x7FFF;
         if (id >= 0x10 && id < 0x100) {
             SsChOff(i);
         }
@@ -853,27 +860,27 @@ void SsBgmOff(void)
 
 void SsChOff(int voice_id)
 {
-    g_sd = &g_sd_works[voice_id];
-    g_sd->code = 0;
-    g_sd->priority = 0;
+    g_sd_main = &g_sd_main_works[voice_id];
+    g_sd_main->code = 0;
+    g_sd_main->priority = 0;
 
-    if (g_sd->voice_on != 0) {
-        g_sd->stop_count = 2;
-        alSynSetVol(&alGlobals->drvr, &g_voices[voice_id], 0, 0x1388);
+    if (g_sd_main->voice_on != 0) {
+        g_sd_main->stop_count = 2;
+        alSynSetVol(&alGlobals->drvr, &g_sd_main_voices[voice_id], 0, 0x1388);
     }
 }
 
 void sd_main_volume_down(void)
 {
-    if (g_sd_volume != 0xA0) {
-        g_sd_volume_step = -1;
+    if (g_sd_main_volume != 0xA0) {
+        g_sd_main_volume_step = -1;
     }
 }
 
 void sd_main_volume_up(void)
 {
-    if (g_sd_volume != 0) {
-        g_sd_volume_step = 1;
+    if (g_sd_main_volume != 0) {
+        g_sd_main_volume_step = 1;
     }
 }
 
@@ -883,15 +890,15 @@ void SsStereo(void)
     SdWork *p;
     SdWork *q;
 
-    if (g_sd_mono != 0) {
-        g_sd_mono = 0;
+    if (g_sd_main_mono != 0) {
+        g_sd_main_mono = 0;
 
-        for (i = 0, p = g_sd_works; i < 16; i++, p++) {
-            q = g_sd = p;
+        for (i = 0, p = g_sd_main_works; i < 16; i++, p++) {
+            q = g_sd_main = p;
 
             if (p->code != 0) {
                 q->flags |= SD_VOLUME_CHANGED;
-                alSynSetPan(&alGlobals->drvr, &g_voices[i], (g_sd->pand >> 8) & 0x7F);
+                alSynSetPan(&alGlobals->drvr, &g_sd_main_voices[i], (g_sd_main->pand >> 8) & 0x7F);
             }
         }
     }
@@ -901,14 +908,14 @@ void SsMono(void)
 {
     int i;
 
-    if (g_sd_mono == 0) {
-        g_sd_mono = 1;
+    if (g_sd_main_mono == 0) {
+        g_sd_main_mono = 1;
 
         for (i = 0; i < 16; i++) {
-            g_sd = &g_sd_works[i];
-            if (g_sd->code != 0) {
-                g_sd->flags |= SD_VOLUME_CHANGED;
-                alSynSetPan(&alGlobals->drvr, &g_voices[i], 0x40);
+            g_sd_main = &g_sd_main_works[i];
+            if (g_sd_main->code != 0) {
+                g_sd_main->flags |= SD_VOLUME_CHANGED;
+                alSynSetPan(&alGlobals->drvr, &g_sd_main_voices[i], 0x40);
             }
         }
     }
@@ -916,65 +923,67 @@ void SsMono(void)
 
 void SsFadeOut(void)
 {
-    if (code != SD_FADE_OUT_SLOW_2) {
-        if (g_bgm_fade_volume == 0) {
-            g_bgm_fade_volume = 0xFF;
+    if (g_sd_main_code != SD_FADE_OUT_SLOW_2) {
+        if (g_sd_main_bgm_fade_volume == 0) {
+            g_sd_main_bgm_fade_volume = 0xFF;
         }
 
-        g_bgm_fade_timer = g_bgm_fade_speed = fade_speeds[code - SD_FADE_OUT_FAST];
+        g_sd_main_bgm_fade_timer = g_sd_main_bgm_fade_speed =
+            g_sd_main_fade_speeds[g_sd_main_code - SD_FADE_OUT_FAST];
         return;
     }
 
-    if (g_sd_fade_volume == 0) {
-        g_sd_fade_volume = 0xFF;
+    if (g_sd_main_fade_volume == 0) {
+        g_sd_main_fade_volume = 0xFF;
     }
 
-    g_sd_fade_timer = g_sd_fade_speed = fade_speeds[code - SD_FADE_OUT_FAST];
+    g_sd_main_fade_timer = g_sd_main_fade_speed =
+        g_sd_main_fade_speeds[g_sd_main_code - SD_FADE_OUT_FAST];
 }
 
 void SsTempoUpSet(void)
 {
-    if (g_tempo_add < 0x100) {
-        g_tempo_up_timer = 0xC;
+    if (g_sd_main_tempo_add < 0x100) {
+        g_sd_main_tempo_up_timer = 0xC;
     }
 }
 
 void SsTempoUpClr(void)
 {
-    g_tempo_up_timer = g_tempo_add = 0;
+    g_sd_main_tempo_up_timer = g_sd_main_tempo_add = 0;
 }
 
 void SsVolDownSet(void)
 {
-    if (g_bgm_volume == 0) {
-        g_bgm_volume_step = -1;
+    if (g_sd_main_bgm_volume == 0) {
+        g_sd_main_bgm_volume_step = -1;
     }
 }
 
 void SsVolDownClr(void)
 {
-    if (g_bgm_volume != 0) {
-        g_bgm_volume_step = 1;
+    if (g_sd_main_bgm_volume != 0) {
+        g_sd_main_bgm_volume_step = 1;
     }
 }
 
 void SsFadeOutX(void)
 {
-    unsigned short *p = g_se_fade_codes;
+    unsigned short *p = g_sd_main_se_fade_codes;
     int i;
 
-    code &= 0x7FFF;
+    g_sd_main_code &= 0x7FFF;
 
     for (i = 0; i < 4; i++) {
-        if (code == p[i]) {
+        if (g_sd_main_code == p[i]) {
             return;
         }
     }
 
     for (i = 0; 1;) {
         if (p[i] == 0) {
-            p[i] = code;
-            g_se_fade_volumes[i] = 0xFF;
+            p[i] = g_sd_main_code;
+            g_sd_main_se_fade_volumes[i] = 0xFF;
             return;
         }
 
@@ -990,10 +999,10 @@ void FoxClear(unsigned short index)
     int i;
 
     for (i = 0; i < 16; i++) {
-        if (g_se_fade_codes[index] == g_sd_works[i].code) {
+        if (g_sd_main_se_fade_codes[index] == g_sd_main_works[i].code) {
             SsChOff(i);
         }
     }
 
-    g_se_fade_codes[index] = g_se_fade_volumes[index] = 0;
+    g_sd_main_se_fade_codes[index] = g_sd_main_se_fade_volumes[index] = 0;
 }

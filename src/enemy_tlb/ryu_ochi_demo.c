@@ -64,7 +64,7 @@ typedef enum RyuOchiDemoStep {
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f cam_path[4] = {
+Vec3f g_ryu_ochi_demo_cam_path[4] = {
     { -49.0f, -4.0f, 286.0f },
     { -60.0f, 45.0f, 250.0f },
     { -58.0f, 19.0f, 234.0f },
@@ -226,10 +226,10 @@ void ryu_ochi_demo_main(Task *task, ObjSolid *obj)
                 (*dracam_move_ipos)(work->cam, -53.0f, 82.0f, 278.0f);
                 (*dracam_set_steps)(work->cam, 5.0f);
 #ifdef EUROPE
-                (*dracam_move_pos_path)(work->cam, 2, cam_path, 1.0f, 90);
+                (*dracam_move_pos_path)(work->cam, 2, g_ryu_ochi_demo_cam_path, 1.0f, 90);
                 work->ryu->Egravity = 24;
 #else
-                (*dracam_move_pos_path)(work->cam, 2, cam_path, 1.0f, 108);
+                (*dracam_move_pos_path)(work->cam, 2, g_ryu_ochi_demo_cam_path, 1.0f, 108);
                 work->ryu->Egravity = 20;
 #endif
                 (*SdSet2)(0x174);

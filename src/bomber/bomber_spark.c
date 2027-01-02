@@ -18,18 +18,34 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int images[] = {
-    (unsigned int)g_bspark_tex_16, (unsigned int)g_bspark_tex_1, (unsigned int)g_bspark_tex_2,
-    (unsigned int)g_bspark_tex_3, (unsigned int)g_bspark_tex_4, (unsigned int)g_bspark_tex_5,
-    (unsigned int)g_bspark_tex_6, (unsigned int)g_bspark_tex_7, (unsigned int)g_bspark_tex_8,
-    (unsigned int)g_bspark_tex_9, (unsigned int)g_bspark_tex_10, (unsigned int)g_bspark_tex_11,
-    (unsigned int)g_bspark_tex_12, (unsigned int)g_bspark_tex_13, (unsigned int)g_bspark_tex_14,
+unsigned int g_bomber_spark_imgs[] = {
+    (unsigned int)g_bspark_tex_16,
+    (unsigned int)g_bspark_tex_1,
+    (unsigned int)g_bspark_tex_2,
+    (unsigned int)g_bspark_tex_3,
+    (unsigned int)g_bspark_tex_4,
+    (unsigned int)g_bspark_tex_5,
+    (unsigned int)g_bspark_tex_6,
+    (unsigned int)g_bspark_tex_7,
+    (unsigned int)g_bspark_tex_8,
+    (unsigned int)g_bspark_tex_9,
+    (unsigned int)g_bspark_tex_10,
+    (unsigned int)g_bspark_tex_11,
+    (unsigned int)g_bspark_tex_12,
+    (unsigned int)g_bspark_tex_13,
+    (unsigned int)g_bspark_tex_14,
     (unsigned int)g_bspark_tex_15,
 };
 
-static TaskFunc put_steps[] = { bomber_spark_put_fixed, bomber_spark_put_follow };
+TaskFunc g_bomber_spark_put_steps[] = {
+    bomber_spark_put_fixed,
+    bomber_spark_put_follow,
+};
 
-static TaskFunc move_steps[] = { bomber_spark_stay, bomber_spark_follow };
+TaskFunc g_bomber_spark_move_steps[] = {
+    bomber_spark_stay,
+    bomber_spark_follow,
+};
 // clang-format on
 
 void bomber_spark_init(Task *task, ObjSolid *obj)
@@ -43,7 +59,7 @@ void bomber_spark_main(Task *task, ObjSolid *obj)
     ObjSolid *puff = (ObjSolid *)task->obj_head;
 
     while (puff != NULL) {
-        if (bomber_util_seg_anim_step(puff, images, 0, NULL, 8)) {
+        if (bomber_util_seg_anim_step(puff, g_bomber_spark_imgs, 0, NULL, 8)) {
             bomber_util_free_dl(task, puff);
             puff = (ObjSolid *)obj_alloc_free_from(task, &puff->header, 1);
         } else {
@@ -52,7 +68,7 @@ void bomber_spark_main(Task *task, ObjSolid *obj)
     }
 
     puff = (ObjSolid *)task->obj_head;
-    move_steps[BOMBER_EFFECT_WORK(task)->move](task, puff);
+    g_bomber_spark_move_steps[BOMBER_EFFECT_WORK(task)->move](task, puff);
 
     if (task->obj_head == NULL && !(BOMBER_EFFECT_WORK(task)->held & 1)) {
         tsk_kill_self_and_children();
@@ -194,8 +210,9 @@ Task *bomber_spark_create(Task *task, unsigned char step, float size, unsigned c
         gDPSetEnvColor(dl++, 0, 0, 0, alpha);
         gSPEndDisplayList(dl);
 
-        bomber_util_seg_anim_start(puff, images, 0, 0x10, period, NULL, FILE_BSPARK, 8);
-        put_steps[step](puffs, puff);
+        bomber_util_seg_anim_start(puff, g_bomber_spark_imgs, 0, 0x10, period, NULL, FILE_BSPARK,
+                                   8);
+        g_bomber_spark_put_steps[step](puffs, puff);
     }
 
     return puffs;
@@ -263,9 +280,10 @@ int bomber_spark_add(Task *puffs, float size, unsigned char period, unsigned cha
         puff->SegWave[0].file_id = FILE_BSPARK;
 
         wave_uty_set_solid_segments(puff);
-        bomber_util_seg_anim_start(puff, images, 0, 0x10, period, NULL, FILE_BSPARK, 8);
+        bomber_util_seg_anim_start(puff, g_bomber_spark_imgs, 0, 0x10, period, NULL, FILE_BSPARK,
+                                   8);
         type = BOMBER_EFFECT_WORK(puffs)->move;
-        put_steps[type](puffs, puff);
+        g_bomber_spark_put_steps[type](puffs, puff);
     }
 }
 

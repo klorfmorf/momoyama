@@ -31,7 +31,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static short birriyard_pockets[] = {
+short g_ene_wact31_birriyard_pockets[] = {
     -70, 250,
     -70, 0,
     -70, -250,
@@ -213,7 +213,7 @@ void birriyard_ball_aim(Task *task, ObjSolid *obj)
     int z;
     short *pockets;
 
-    pockets = birriyard_pockets;
+    pockets = g_ene_wact31_birriyard_pockets;
     best_x = 0;
     best_z = 0;
     best = 99999;

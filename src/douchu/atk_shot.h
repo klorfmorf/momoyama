@@ -118,6 +118,6 @@ short atk_shot_lock_on_get_yaw_diff(Task *task, ObjSolid *obj);
 int atk_shot_lock_on_find_slot(float dist, float *dists);
 void atk_shot_lock_on_store_target(int index, float dist, Task *task, float *dists, Task **tasks);
 
-extern Gfx g_wpn_dl[];
+extern Gfx g_atk_shot_weapon_dl[];
 
 #endif  // DOUCHU_ATK_SHOT_H

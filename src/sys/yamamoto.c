@@ -22,7 +22,7 @@
 
 // <<<<< data >>>>>
 
-AnimeCam g_link2D_cam = {
+AnimeCam g_yamamoto_link2D_cam = {
     { 0.0f, 0.0f, 100.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -31,21 +31,21 @@ AnimeCam g_link2D_cam = {
     2000.0f,
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0,
-    &g_default_viewport,
+    &g_anime_default_viewport,
     3,
     0, 0, SCREEN_WIDTH, SCREEN_HEIGHT,
     -160.0f, -120.0f, 160.0f, 120.0f
 };
 
-static AnimeLight link2D_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
+AnimeLight g_yamamoto_link2D_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
 
-static AnimeAmbient link2D_ambient = { { 0x80, 0x80, 0x80 }, 0 };
+AnimeAmbient g_yamamoto_link2D_ambient = { { 0x80, 0x80, 0x80 }, 0 };
 
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
-static unsigned int unused_data[4] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
+unsigned int g_yamamoto_unused_data[4] = { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
 #endif
 
-Gfx g_fill_dl[] = {
+Gfx g_yamamoto_fill_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -62,28 +62,28 @@ Gfx g_fill_dl[] = {
 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned int font_pal_black[16] = {
+unsigned int g_yamamoto_font_pal_black[16] = {
     0x00000001, 0x318D0001, 0x00000001, 0x318D0001, 0x00000001, 0x318D0001, 0x00000001, 0x318D0001,
     0x00000000, 0x00000000, 0x00010001, 0x00010001, 0x318D318D, 0x318D318D, 0x00000000, 0x00000000,
 };
 
-static unsigned int font_pal_gray[16] = {
+unsigned int g_yamamoto_font_pal_gray[16] = {
     0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001,
     0x00000000, 0x00000000, 0x318D318D, 0x318D318D, 0x18C718C7, 0x18C718C7, 0x00000000, 0x00000000,
 };
 #else
-static unsigned int font_pal_black[16] = {
+unsigned int g_yamamoto_font_pal_black[16] = {
     0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001, 0x0000318D, 0x18C70001,
     0x00000000, 0x00000000, 0x318D318D, 0x318D318D, 0x18C718C7, 0x18C718C7, 0x00010001, 0x00010001,
 };
 
-static unsigned int font_pal_gray[16] = {
+unsigned int g_yamamoto_font_pal_gray[16] = {
     0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53, 0x000018C7, 0x318D4A53,
     0x00000000, 0x00000000, 0x18C718C7, 0x18C718C7, 0x318D318D, 0x318D318D, 0x4A534A53, 0x4A534A53,
 };
 #endif
 
-static Gfx text_dl[] = {
+Gfx g_yamamoto_text_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_NONE),
@@ -100,7 +100,7 @@ static Gfx text_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static void *font_pal = (void *) g_font_pal_white;
+void *g_yamamoto_font_pal = (void *) g_window_font_pal_white;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
 int g_yamamoto_font_width = 12;
@@ -108,20 +108,20 @@ int g_yamamoto_font_width = 12;
 int g_yamamoto_font_width = 8;
 #endif
 
-static int font_height = 12;
+int g_yamamoto_font_height = 12;
 
 int g_yamamoto_font_space_x = 2;
 
-static int font_space_y = 2;
+int g_yamamoto_font_space_y = 2;
 
-Gfx g_empty_dl[] = {
+Gfx g_yamamoto_empty_dl[] = {
     gsSPEndDisplayList(),
 };
 
 // <<<<< bss >>>>>
-short             g_dispname_id;
-ObjSpriteTex      g_tex_table[40];
-static SpriteList sprite_lists[16];
+short        g_yamamoto_dispname_id;
+ObjSpriteTex g_yamamoto_tex_table[40];
+SpriteList   g_yamamoto_sprite_lists[16];
 
 // clang-format on
 
@@ -132,10 +132,11 @@ void yamamoto_print_sp_screens(int a)
     int i;
 
     for (i = 0; i < 16; i++) {
-        PRINTF((" --> handle=%d  address=%08X max=%d \n", i, sprite_lists[i].parts,
-                sprite_lists[i].max));
-        PRINTF((" --> (head) %08X %d %08X %08X \n", sprite_lists[i].parts, sprite_lists[i].count,
-                sprite_lists[i].in_use, sprite_lists[i].unk_06));
+        PRINTF((" --> handle=%d  address=%08X max=%d \n", i, g_yamamoto_sprite_lists[i].parts,
+                g_yamamoto_sprite_lists[i].max));
+        PRINTF((" --> (head) %08X %d %08X %08X \n", g_yamamoto_sprite_lists[i].parts,
+                g_yamamoto_sprite_lists[i].count, g_yamamoto_sprite_lists[i].in_use,
+                g_yamamoto_sprite_lists[i].unk_06));
     }
 }
 
@@ -144,15 +145,15 @@ void init_sp_screen(void)
     unsigned int i;
     int *p;
 
-    g_sys->sprite_tex_table = g_tex_table;
+    g_sys->sprite_tex_table = g_yamamoto_tex_table;
     pal_free_all();
-    p = (int *)g_tex_table;
+    p = (int *)g_yamamoto_tex_table;
 
     for (i = 0; i < 160; i++) {
         *p++ = 0;
     }
 
-    p = (int *)sprite_lists;
+    p = (int *)g_yamamoto_sprite_lists;
     i = 0;
     while (i < 48) {
         *p++ = 0;
@@ -166,7 +167,7 @@ int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned cha
     unsigned int i;
     ObjSpriteTex *entry;
 
-    for (i = 0; i < 40 && g_tex_table[i].data != 0; i++) {
+    for (i = 0; i < 40 && g_yamamoto_tex_table[i].data != 0; i++) {
     }
     PRINTF(("w=%03d h=%03d %04X %04X %08X %d\n", width, height, fmt, palette, data, file));
 
@@ -174,7 +175,7 @@ int yamamoto_alloc_tex(unsigned short width, unsigned short height, unsigned cha
         return -1;
     }
 
-    entry = &g_tex_table[i];
+    entry = &g_yamamoto_tex_table[i];
     entry->width = width;
     entry->height = height;
     entry->fmt = fmt;
@@ -190,7 +191,7 @@ void yamamoto_free_tex(int index)
     ObjSpriteTex *e;
 
     if (index != -1) {
-        e = &g_tex_table[index];
+        e = &g_yamamoto_tex_table[index];
         e->width = 0;
         e->height = 0;
         e->fmt = 0;
@@ -211,18 +212,18 @@ void yamamoto_free_all_tex(void)
 
 void yamamoto_clear_sp_screen(int list)
 {
-    sprite_lists[list].count = 0;
+    g_yamamoto_sprite_lists[list].count = 0;
 }
 
 void yamamoto_free_sp_screen(int list)
 {
     if (list != -1) {
-        if (sprite_lists[list].parts != NULL) {
-            amem_free(g_sys->memory_blocks, sprite_lists[list].parts);
+        if (g_yamamoto_sprite_lists[list].parts != NULL) {
+            amem_free(g_sys->memory_blocks, g_yamamoto_sprite_lists[list].parts);
         }
 
-        sprite_lists[list].parts = NULL;
-        sprite_lists[list].in_use = 0;
+        g_yamamoto_sprite_lists[list].parts = NULL;
+        g_yamamoto_sprite_lists[list].in_use = 0;
     }
 }
 
@@ -231,18 +232,19 @@ int yamamoto_create_sp_screen(Task *owner, unsigned int max, int priority)
     unsigned int list;
     ObjSprite *sprite;
 
-    for (list = 0; list < 16 && sprite_lists[list].in_use != 0; list++) {
+    for (list = 0; list < 16 && g_yamamoto_sprite_lists[list].in_use != 0; list++) {
     }
 
     if (list == 16) {
         return -1;
     }
-    if (sprite_lists[list].parts != NULL) {
+    if (g_yamamoto_sprite_lists[list].parts != NULL) {
         return -1;
     }
 
-    sprite_lists[list].parts = amem_alloc(g_sys->memory_blocks, max * sizeof(ObjSpritePart));
-    if (sprite_lists[list].parts == NULL) {
+    g_yamamoto_sprite_lists[list].parts =
+        amem_alloc(g_sys->memory_blocks, max * sizeof(ObjSpritePart));
+    if (g_yamamoto_sprite_lists[list].parts == NULL) {
         return -1;
     }
 
@@ -252,11 +254,11 @@ int yamamoto_create_sp_screen(Task *owner, unsigned int max, int priority)
         return -1;
     }
 
-    sprite_lists[list].in_use = 1;
-    sprite_lists[list].max = max;
+    g_yamamoto_sprite_lists[list].in_use = 1;
+    g_yamamoto_sprite_lists[list].max = max;
     yamamoto_clear_sp_screen(list);
     sprite = (ObjSprite *)owner->obj_tail;
-    sprite_set_parts(sprite, sprite_lists[list].parts);
+    sprite_set_parts(sprite, g_yamamoto_sprite_lists[list].parts);
 
     sprite->header.kind = OBJ_KIND_2D;
     sprite->flags.scaled = 0;
@@ -280,15 +282,15 @@ void yamamoto_finish_sp_screen(int index)
     ObjSpritePart *rect;
     unsigned int *p;
 
-    if (sprite_lists[index].in_use != 0) {
-        if (sprite_lists[index].max < sprite_lists[index].count) {
-            sprite_lists[index].count = sprite_lists[index].max;
+    if (g_yamamoto_sprite_lists[index].in_use != 0) {
+        if (g_yamamoto_sprite_lists[index].max < g_yamamoto_sprite_lists[index].count) {
+            g_yamamoto_sprite_lists[index].count = g_yamamoto_sprite_lists[index].max;
         }
 
         id = 0xFFF;
 
-        for (i = 0; i < sprite_lists[index].count; i++) {
-            rect = &sprite_lists[index].parts[i];
+        for (i = 0; i < g_yamamoto_sprite_lists[index].count; i++) {
+            rect = &g_yamamoto_sprite_lists[index].parts[i];
             if (rect->flags == id & 0x0FFF) {
                 rect->flags &= ~(SPRITE_PART_TEX | 0x0FFF);
             } else {
@@ -299,14 +301,14 @@ void yamamoto_finish_sp_screen(int index)
         }
 
         if (i == 0) {
-            for (i = 0, p = (unsigned int *)sprite_lists[index].parts;
+            for (i = 0, p = (unsigned int *)g_yamamoto_sprite_lists[index].parts;
                  i < (int)(sizeof(ObjSpritePart) / sizeof(unsigned int)); i++) {
                 *p++ = 0;
             }
 
-            sprite_lists[index].parts->flags = SPRITE_PART_END;
+            g_yamamoto_sprite_lists[index].parts->flags = SPRITE_PART_END;
         } else {
-            sprite_lists[index].parts[i - 1].flags |= SPRITE_PART_END;
+            g_yamamoto_sprite_lists[index].parts[i - 1].flags |= SPRITE_PART_END;
         }
     }
 }
@@ -323,14 +325,14 @@ void yamamoto_finish_all_sp_screens(void)
 int write_sprite(int list, int x, int y, int w, int h, int tex, int s, int t)
 {
     ObjSpritePart *part;
-    int index = sprite_lists[list].count;
+    int index = g_yamamoto_sprite_lists[list].count;
 
-    if (index >= sprite_lists[list].max) {
+    if (index >= g_yamamoto_sprite_lists[list].max) {
         PRINTF(("Warning: in write_sprite\n"));
         return -1;
     }
 
-    part = &sprite_lists[list].parts[index];
+    part = &g_yamamoto_sprite_lists[list].parts[index];
     part->flags = SPRITE_PART_TEX + tex;
     part->width = w;
     part->height = h;
@@ -339,13 +341,13 @@ int write_sprite(int list, int x, int y, int w, int h, int tex, int s, int t)
     part->s = s << 5;
     part->t = t << 5;
 
-    sprite_lists[list].count++;
+    g_yamamoto_sprite_lists[list].count++;
     return index;
 }
 
 int yamamoto_rewrite_sprite(int list, int index, int x, int y, int w, int h, int tex, int s, int t)
 {
-    SpriteList *sl = &sprite_lists[list];
+    SpriteList *sl = &g_yamamoto_sprite_lists[list];
     ObjSpritePart *part;
 
     if (index >= sl->max) {
@@ -367,7 +369,7 @@ int yamamoto_rewrite_sprite(int list, int index, int x, int y, int w, int h, int
 
 int yamamoto_hide_sprite(int list, int index)
 {
-    SpriteList *sl = &sprite_lists[list];
+    SpriteList *sl = &g_yamamoto_sprite_lists[list];
 
     if (index >= sl->max) {
         PRINTF(("Warning: in write_sprite\n"));
@@ -380,7 +382,7 @@ int yamamoto_hide_sprite(int list, int index)
 
 int yamamoto_show_sprite(int list, int index)
 {
-    SpriteList *sl = &sprite_lists[list];
+    SpriteList *sl = &g_yamamoto_sprite_lists[list];
 
     if (index >= sl->max) {
         PRINTF(("Warning: in write_sprite\n"));
@@ -393,7 +395,7 @@ int yamamoto_show_sprite(int list, int index)
 
 Gfx *yamamoto_begin_fill(Gfx *gfx)
 {
-    gSPDisplayList(gfx++, g_fill_dl);
+    gSPDisplayList(gfx++, g_yamamoto_fill_dl);
     gSPEndDisplayList(gfx);
     return gfx;
 }
@@ -410,9 +412,9 @@ void yamamoto_set_font_size(unsigned int width, unsigned int height, unsigned in
                             unsigned int space_y)
 {
     g_yamamoto_font_width = width;
-    font_height = height;
+    g_yamamoto_font_height = height;
     g_yamamoto_font_space_x = space_x;
-    font_space_y = space_y;
+    g_yamamoto_font_space_y = space_y;
 }
 
 Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx)
@@ -420,33 +422,33 @@ Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx)
     switch (idx) {
         case 0:
         default:
-            font_pal = g_font_pal_white;
+            g_yamamoto_font_pal = g_window_font_pal_white;
             break;
         case 1:
-            font_pal = font_pal_black;
+            g_yamamoto_font_pal = g_yamamoto_font_pal_black;
             break;
         case 2:
-            font_pal = font_pal_gray;
+            g_yamamoto_font_pal = g_yamamoto_font_pal_gray;
             break;
         case 3:
-            font_pal = g_font_pal_red;
+            g_yamamoto_font_pal = g_window_font_pal_red;
             break;
         case 4:
-            font_pal = g_font_pal_blue;
+            g_yamamoto_font_pal = g_window_font_pal_blue;
             break;
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
         case 5:
-            font_pal = g_font_pal_green;
+            g_yamamoto_font_pal = g_window_font_pal_green;
             break;
         case 6:
-            font_pal = g_font_pal_yellow;
+            g_yamamoto_font_pal = g_window_font_pal_yellow;
             break;
 #endif
     }
 
     gDPPipeSync(gdl++);
-    gDPLoadTLUT_pal16(gdl++, 0, font_pal);
-    gDPLoadTLUT_pal16(gdl++, 1, (unsigned char *)font_pal + 0x20);
+    gDPLoadTLUT_pal16(gdl++, 0, g_yamamoto_font_pal);
+    gDPLoadTLUT_pal16(gdl++, 1, (unsigned char *)g_yamamoto_font_pal + 0x20);
     gSPEndDisplayList(gdl);
 
     return gdl;
@@ -454,9 +456,9 @@ Gfx *yamamoto_set_font_pal(Gfx *gdl, int idx)
 
 Gfx *yamamoto_begin_text(Gfx *gdl)
 {
-    gSPDisplayList(gdl++, text_dl);
-    gDPLoadTLUT_pal16(gdl++, 0, font_pal);
-    gDPLoadTLUT_pal16(gdl++, 1, (unsigned char *)font_pal + 0x20);
+    gSPDisplayList(gdl++, g_yamamoto_text_dl);
+    gDPLoadTLUT_pal16(gdl++, 0, g_yamamoto_font_pal);
+    gDPLoadTLUT_pal16(gdl++, 1, (unsigned char *)g_yamamoto_font_pal + 0x20);
     gSPEndDisplayList(gdl);
 
     return gdl;
@@ -465,10 +467,10 @@ Gfx *yamamoto_begin_text(Gfx *gdl)
 #if defined(JAPAN_0) || defined(JAPAN_1)
 Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, int code)
 {
-    int width = g_yamamoto_font_width, height = font_height;
+    int width = g_yamamoto_font_width, height = g_yamamoto_font_height;
 
     gDPPipeSync(gfx++);
-    gDPLoadTextureBlock_4b(gfx++, g_font + (code >> 1) * 128, G_IM_FMT_CI, 16, 16, code & 1,
+    gDPLoadTextureBlock_4b(gfx++, g_window_font + (code >> 1) * 128, G_IM_FMT_CI, 16, 16, code & 1,
                            G_TX_MIRROR, G_TX_MIRROR, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     gSPTextureRectangle(gfx++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE,
                         0, 16 << 5, 0x4000 / width, 0x4000 / height);
@@ -479,11 +481,11 @@ Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, int code)
 #else
 Gfx *yamamoto_draw_char(Gfx *gfx, int x, int y, unsigned char code)
 {
-    int width = g_yamamoto_font_width, height = font_height;
+    int width = g_yamamoto_font_width, height = g_yamamoto_font_height;
 
     code -= ' ';
     gDPPipeSync(gfx++);
-    gDPLoadTextureTile_4b(gfx++, g_font + (code >> 1) * 48, G_IM_FMT_CI, 8, 12, 0, 0, 7, 11,
+    gDPLoadTextureTile_4b(gfx++, g_window_font + (code >> 1) * 48, G_IM_FMT_CI, 8, 12, 0, 0, 7, 11,
                           code & 1, G_TX_MIRROR, G_TX_MIRROR, 4, 4, G_TX_NOLOD, G_TX_NOLOD);
     gSPTextureRectangle(gfx++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE,
                         0, 0, 0x2000 / width, 0x3000 / height);
@@ -512,7 +514,7 @@ Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned short *text)
                 break;
             case 1:
                 pos_x = x;
-                pos_y += font_height + font_space_y;
+                pos_y += g_yamamoto_font_height + g_yamamoto_font_space_y;
                 break;
         }
     }
@@ -529,17 +531,19 @@ Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned char *text)
         switch (*text) {
             default:
                 gfx = yamamoto_draw_char(gfx, pos_x, pos_y, *text);
-                pos_x += (g_yamamoto_font_width * g_char_widths[*text - ' ']) / g_char_widths[0]
+                pos_x += (g_yamamoto_font_width * g_window_char_widths[*text - ' '])
+                           / g_window_char_widths[0]
                        + g_yamamoto_font_space_x;
                 break;
 
             case ' ':
-                pos_x += (g_yamamoto_font_width * 4) / g_char_widths[0] + g_yamamoto_font_space_x;
+                pos_x +=
+                    (g_yamamoto_font_width * 4) / g_window_char_widths[0] + g_yamamoto_font_space_x;
                 break;
 
             case 1:
                 pos_x = x;
-                pos_y += font_height + font_space_y;
+                pos_y += g_yamamoto_font_height + g_yamamoto_font_space_y;
                 break;
 
             case 2:
@@ -548,18 +552,20 @@ Gfx *yamamoto_draw_text(Gfx *gfx, int x, int y, unsigned char *text)
                 break;
 
             case 3:
-                yamamoto_set_font_size(g_yamamoto_font_width, font_height, text[1], font_space_y);
+                yamamoto_set_font_size(g_yamamoto_font_width, g_yamamoto_font_height, text[1],
+                                       g_yamamoto_font_space_y);
                 text++;
                 break;
 
             case 4:
-                yamamoto_set_font_size(text[1], font_height, g_yamamoto_font_space_x, font_space_y);
+                yamamoto_set_font_size(text[1], g_yamamoto_font_height, g_yamamoto_font_space_x,
+                                       g_yamamoto_font_space_y);
                 text++;
                 break;
 
             case 5:
                 pos_x = x;
-                pos_y += (font_height + font_space_y) / 2;
+                pos_y += (g_yamamoto_font_height + g_yamamoto_font_space_y) / 2;
                 break;
         }
     }
@@ -700,7 +706,8 @@ Gfx *yamamoto_draw_number(Gfx *gfx, int x, int y, int value, int place)
 #if defined(JAPAN_0) || defined(JAPAN_1)
         x += g_yamamoto_font_width + g_yamamoto_font_space_x;
 #else
-        x += g_yamamoto_font_width * g_char_widths[0] / g_char_widths[0] + g_yamamoto_font_space_x;
+        x += g_yamamoto_font_width * g_window_char_widths[0] / g_window_char_widths[0]
+           + g_yamamoto_font_space_x;
 #endif
         place /= 10;
     }
@@ -753,7 +760,7 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)&link2D_light + ANIME_KIND_LIGHT;
+            model->AModel = (unsigned int)&g_yamamoto_link2D_light + ANIME_KIND_LIGHT;
             model->header.pri = priority;
 
         case 1:
@@ -764,7 +771,7 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)&link2D_ambient + ANIME_KIND_AMBIENT;
+            model->AModel = (unsigned int)&g_yamamoto_link2D_ambient + ANIME_KIND_AMBIENT;
             model->header.pri = priority;
 
         case 0:
@@ -775,13 +782,13 @@ AnimeCam *link2D_create_camera(Task *task, int count, int priority)
             }
 
             model->header.kind = OBJ_KIND_SOLID;
-            model->AModel = (unsigned int)&g_link2D_cam + ANIME_KIND_CAM;
+            model->AModel = (unsigned int)&g_yamamoto_link2D_cam + ANIME_KIND_CAM;
             model->sx = model->sy = model->sz = 1.0f;
             model->header.pri = priority;
             break;
     }
 
-    return &g_link2D_cam;
+    return &g_yamamoto_link2D_cam;
 }
 
 void link2D_move(Task *task, int dx, int dy)
@@ -984,7 +991,7 @@ ObjSolid *yamamoto_alloc_solid_front(void *task, int priority)
     }
 
     solid->header.kind = OBJ_KIND_SOLID;
-    solid->AModel = ANIME_MODEL(g_empty_dl);
+    solid->AModel = ANIME_MODEL(g_yamamoto_empty_dl);
     solid->header.pri = priority;
     solid->cull = 0;
 
@@ -1000,7 +1007,7 @@ ObjSolid *yamamoto_alloc_solid_back(void *task, int priority)
     }
 
     solid->header.kind = OBJ_KIND_SOLID;
-    solid->AModel = ANIME_MODEL(g_empty_dl);
+    solid->AModel = ANIME_MODEL(g_yamamoto_empty_dl);
     solid->header.pri = priority;
     solid->cull = 0;
 

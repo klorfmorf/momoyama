@@ -82,8 +82,8 @@ int sc_pak_save(void)
     PRINTF(("sc_pak_save: 開始\n"));
 
     if (pak_recheck() || pak_find_file() || pak_read_file_state()) {
-        PRINTF(("(return: %d)\n", g_mem_pak->error));
-        g_scenario_result = g_mem_pak->error;
+        PRINTF(("(return: %d)\n", g_pak_mem_pak_ptr->error));
+        g_scenario_result = g_pak_mem_pak_ptr->error;
         return g_scenario_result;
     }
 
@@ -108,24 +108,24 @@ int sc_pak_save(void)
 
         for (i = 0; i < sizeof(PakSaveSlot) / 4; i++) {
             if (*written++ != *read++) {
-                g_mem_pak->error = 6;
+                g_pak_mem_pak_ptr->error = 6;
                 goto done;
             }
         }
 
         if (pak_write_header((ContPakHeader *)g_pak_header) == 0) {
-            g_mem_pak->error = 0;
+            g_pak_mem_pak_ptr->error = 0;
             pak_nop();
         }
     }
 
 done:
     amem_free(g_sys->memory_blocks, slot);
-    g_scenario_result = g_mem_pak->error;
-    PRINTF(("return: %d\n", g_mem_pak->error));
+    g_scenario_result = g_pak_mem_pak_ptr->error;
+    PRINTF(("return: %d\n", g_pak_mem_pak_ptr->error));
     PRINTF(("sc_pak_save: 終了\n"));
 
-    return g_mem_pak->error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 void ene_signboard_shop_init(Task *task, ObjSolid *obj)

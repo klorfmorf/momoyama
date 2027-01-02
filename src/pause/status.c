@@ -19,162 +19,171 @@
 #include "files/enums.h"
 #include "gfx/pause_uni/pause_uni.h"
 #include "gfx/status/status.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files[6] = { FILE_STATUS, FILE_STATUS_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
+unsigned short g_status_files[6] = { FILE_STATUS, FILE_STATUS_UNI_TEX, FILE_PAUSE_UNI, FILE_DIARY_UNI, 0 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short goe_magic[] = { 0x0F, 0x3C, 0x19, 0x3F, 0x15, 0x1C, 0x15, 0x27, 0x1F, 0 };
+// いっしょくそくはつ
+unsigned short g_status_goe_magic[] = { 0x0F, 0x3C, 0x19, 0x3F, 0x15, 0x1C, 0x15, 0x27, 0x1F, 0 };
 
-static unsigned short ebi_magic[] = { 0x02, 0x1E, 0x50, 0x61, 0xA0, 0x6A, 0x8B, 0 };
+// ちびエビスン
+unsigned short g_status_ebi_magic[] = { 0x02, 0x1E, 0x50, 0x61, 0xA0, 0x6A, 0x8B, 0 };
 
-static unsigned short yae_magic[] = { 0x23, 0x3B, 0x41, 0x3F, 0x2A, 0x3B, 0x43, 0 };
+// にんぎょへんげ
+unsigned short g_status_yae_magic[] = { 0x23, 0x3B, 0x41, 0x3F, 0x2A, 0x3B, 0x43, 0 };
 
-static unsigned short sas_magic[] = { 0x03, 0x03, 0x28, 0x17, 0x10, 0 };
+// ひこう
+unsigned short g_status_sas_magic[] = { 0x03, 0x03, 0x28, 0x17, 0x10, 0 };
 #else
-static unsigned char goe_magic[] = { 3, 3, 3, 3, 3, 3, 3, 3, 3, 0 };
+unsigned char g_status_goe_magic[] = { 3, 3, 3, 3, 3, 3, 3, 3, 3, 0 };
 
-static unsigned char ebi_magic[] = { 2, 3, 3, 3, 3, 3, 3, 0 };
+unsigned char g_status_ebi_magic[] = { 2, 3, 3, 3, 3, 3, 3, 0 };
 
-static unsigned char yae_magic[] = { 3, 3, 3, 3, 3, 3, 3, 0 };
+unsigned char g_status_yae_magic[] = { 3, 3, 3, 3, 3, 3, 3, 0 };
 
-static unsigned char sas_magic[] = { 3, 3, 3, 3, 3, 0 };
+unsigned char g_status_sas_magic[] = { 3, 3, 3, 3, 3, 0 };
 #endif
 
 // <<<<< bss >>>>>
-static int icons;
-static int fish;
-static int fish_yellow;
-static int cucumber;
-static int miracle_star;
-static int miracle_flower;
-static int lucky_cat;
-static int lucky_cat_2;
-static int item_title;
-static int miracle_frame;
-static int miracle_back;
-static int frame_top;
-static int frame_top_2;
-static int frame_bottom;
-static int frame_side;
-static int sasuke_waist;
-static int sasuke_legs;
-static int goemon;
-static int ebisumaru;
-static int sasuke;
-static int yae;
-static int pl_edges;
-static int hata;
-static int kiseru_silver;
-static int kiseru_gold;
-static int koban;
-static int katana;
-static int bazooka;
-static int kunai;
-static int kunai_gold;
-static int kozuchi;
-static int kozuchi_gold;
-static int bomb;
-static int maneki_neko;
-static int onigiri;
-static int onigiri_2;
-static int camera;
-static int armor;
-static int helmet;
-static int panel_right;
+int g_status_icons;
+int g_status_fish;
+int g_status_fish_yellow;
+int g_status_cucumber;
+int g_status_miracle_star;
+int g_status_miracle_flower;
+int g_status_lucky_cat;
+int g_status_lucky_cat_2;
+int g_status_item_title;
+int g_status_miracle_frame;
+int g_status_miracle_back;
+int g_status_frame_top;
+int g_status_frame_top_2;
+int g_status_frame_bottom;
+int g_status_frame_side;
+int g_status_sasuke_waist;
+int g_status_sasuke_legs;
+int g_status_goemon;
+int g_status_ebisumaru;
+int g_status_sasuke;
+int g_status_yae;
+int g_status_pl_edges;
+int g_status_hata;
+int g_status_kiseru_silver;
+int g_status_kiseru_gold;
+int g_status_koban;
+int g_status_katana;
+int g_status_bazooka;
+int g_status_kunai;
+int g_status_kunai_gold;
+int g_status_kozuchi;
+int g_status_kozuchi_gold;
+int g_status_bomb;
+int g_status_maneki_neko;
+int g_status_onigiri;
+int g_status_onigiri_2;
+int g_status_camera;
+int g_status_armor;
+int g_status_helmet;
+int g_status_panel_right;
 // clang-format on
 
 void status_load_tex(void)
 {
-    wave_uty_load_list(files);
-    icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
-    fish = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_1, FILE_STATUS);
-    fish_yellow = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_2, FILE_STATUS);
-    cucumber = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_3, FILE_STATUS);
-    miracle_star = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_4, FILE_STATUS);
-    miracle_flower = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_5, FILE_STATUS);
-    lucky_cat = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_6, FILE_STATUS);
-    lucky_cat_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_7, FILE_STATUS);
-    item_title = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_8, FILE_STATUS);
-    miracle_frame = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_9, FILE_STATUS);
-    miracle_back = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_10, FILE_STATUS);
-    frame_top = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_11, FILE_STATUS);
-    frame_top_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_12, FILE_STATUS);
-    frame_bottom = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_13, FILE_STATUS);
-    frame_side = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_14, FILE_STATUS);
-    sasuke_waist = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_15, FILE_STATUS);
-    sasuke_legs = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_16, FILE_STATUS);
-    goemon = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_17, FILE_STATUS);
-    ebisumaru = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_18, FILE_STATUS);
-    sasuke = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_19, FILE_STATUS);
-    yae = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_20, FILE_STATUS);
-    pl_edges = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_21, FILE_STATUS);
-    hata = yamamoto_alloc_tex(64, 64, 0, 15, g_status_tex_22, FILE_STATUS);
-    kiseru_silver =
+    wave_uty_load_list(g_status_files);
+    g_status_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
+    g_status_fish = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_1, FILE_STATUS);
+    g_status_fish_yellow = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_2, FILE_STATUS);
+    g_status_cucumber = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_3, FILE_STATUS);
+    g_status_miracle_star = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_4, FILE_STATUS);
+    g_status_miracle_flower = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_5, FILE_STATUS);
+    g_status_lucky_cat = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_6, FILE_STATUS);
+    g_status_lucky_cat_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_7, FILE_STATUS);
+    g_status_item_title = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_8, FILE_STATUS);
+    g_status_miracle_frame = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_9, FILE_STATUS);
+    g_status_miracle_back = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_10, FILE_STATUS);
+    g_status_frame_top = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_11, FILE_STATUS);
+    g_status_frame_top_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_12, FILE_STATUS);
+    g_status_frame_bottom = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_13, FILE_STATUS);
+    g_status_frame_side = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_14, FILE_STATUS);
+    g_status_sasuke_waist = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_15, FILE_STATUS);
+    g_status_sasuke_legs = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_16, FILE_STATUS);
+    g_status_goemon = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_17, FILE_STATUS);
+    g_status_ebisumaru = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_18, FILE_STATUS);
+    g_status_sasuke = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_19, FILE_STATUS);
+    g_status_yae = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_20, FILE_STATUS);
+    g_status_pl_edges = yamamoto_alloc_tex(32, 64, 16, 0, g_status_tex_21, FILE_STATUS);
+    g_status_hata = yamamoto_alloc_tex(64, 64, 0, 15, g_status_tex_22, FILE_STATUS);
+    g_status_kiseru_silver =
         yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
-    kiseru_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    koban = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    katana = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
-    kunai_gold = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX);
-    kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX);
-    kozuchi_gold =
+    g_status_kiseru_gold =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    g_status_koban = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    g_status_katana = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    g_status_bazooka = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    g_status_kunai = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    g_status_kunai_gold =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kunai_gold, FILE_STATUS_UNI_TEX);
+    g_status_kozuchi = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi, FILE_STATUS_UNI_TEX);
+    g_status_kozuchi_gold =
         yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_kozuchi_gold, FILE_STATUS_UNI_TEX);
-    bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX);
-    maneki_neko = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
-    onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX);
-    onigiri_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX);
-    camera = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX);
-    armor = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX);
-    helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX);
-    panel_right = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX);
+    g_status_bomb = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_bomb, FILE_STATUS_UNI_TEX);
+    g_status_maneki_neko =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
+    g_status_onigiri = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri, FILE_STATUS_UNI_TEX);
+    g_status_onigiri_2 =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_onigiri_2, FILE_STATUS_UNI_TEX);
+    g_status_camera = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX);
+    g_status_armor = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_armor, FILE_STATUS_UNI_TEX);
+    g_status_helmet = yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX);
+    g_status_panel_right =
+        yamamoto_alloc_tex(64, 32, 16, 0, g_status_tex_panel_right, FILE_STATUS_UNI_TEX);
 }
 
 void status_free_tex(void)
 {
-    yamamoto_free_tex(icons);
-    yamamoto_free_tex(fish);
-    yamamoto_free_tex(fish_yellow);
-    yamamoto_free_tex(cucumber);
-    yamamoto_free_tex(miracle_star);
-    yamamoto_free_tex(miracle_flower);
-    yamamoto_free_tex(lucky_cat);
-    yamamoto_free_tex(lucky_cat_2);
-    yamamoto_free_tex(item_title);
-    yamamoto_free_tex(miracle_frame);
-    yamamoto_free_tex(miracle_back);
-    yamamoto_free_tex(frame_top);
-    yamamoto_free_tex(frame_top_2);
-    yamamoto_free_tex(frame_bottom);
-    yamamoto_free_tex(frame_side);
-    yamamoto_free_tex(sasuke_waist);
-    yamamoto_free_tex(sasuke_legs);
-    yamamoto_free_tex(goemon);
-    yamamoto_free_tex(ebisumaru);
-    yamamoto_free_tex(sasuke);
-    yamamoto_free_tex(yae);
-    yamamoto_free_tex(pl_edges);
-    yamamoto_free_tex(hata);
-    yamamoto_free_tex(kiseru_silver);
-    yamamoto_free_tex(kiseru_gold);
-    yamamoto_free_tex(koban);
-    yamamoto_free_tex(katana);
-    yamamoto_free_tex(bazooka);
-    yamamoto_free_tex(kunai);
-    yamamoto_free_tex(kunai_gold);
-    yamamoto_free_tex(kozuchi);
-    yamamoto_free_tex(kozuchi_gold);
-    yamamoto_free_tex(bomb);
-    yamamoto_free_tex(maneki_neko);
-    yamamoto_free_tex(onigiri);
-    yamamoto_free_tex(onigiri_2);
-    yamamoto_free_tex(camera);
-    yamamoto_free_tex(armor);
-    yamamoto_free_tex(helmet);
+    yamamoto_free_tex(g_status_icons);
+    yamamoto_free_tex(g_status_fish);
+    yamamoto_free_tex(g_status_fish_yellow);
+    yamamoto_free_tex(g_status_cucumber);
+    yamamoto_free_tex(g_status_miracle_star);
+    yamamoto_free_tex(g_status_miracle_flower);
+    yamamoto_free_tex(g_status_lucky_cat);
+    yamamoto_free_tex(g_status_lucky_cat_2);
+    yamamoto_free_tex(g_status_item_title);
+    yamamoto_free_tex(g_status_miracle_frame);
+    yamamoto_free_tex(g_status_miracle_back);
+    yamamoto_free_tex(g_status_frame_top);
+    yamamoto_free_tex(g_status_frame_top_2);
+    yamamoto_free_tex(g_status_frame_bottom);
+    yamamoto_free_tex(g_status_frame_side);
+    yamamoto_free_tex(g_status_sasuke_waist);
+    yamamoto_free_tex(g_status_sasuke_legs);
+    yamamoto_free_tex(g_status_goemon);
+    yamamoto_free_tex(g_status_ebisumaru);
+    yamamoto_free_tex(g_status_sasuke);
+    yamamoto_free_tex(g_status_yae);
+    yamamoto_free_tex(g_status_pl_edges);
+    yamamoto_free_tex(g_status_hata);
+    yamamoto_free_tex(g_status_kiseru_silver);
+    yamamoto_free_tex(g_status_kiseru_gold);
+    yamamoto_free_tex(g_status_koban);
+    yamamoto_free_tex(g_status_katana);
+    yamamoto_free_tex(g_status_bazooka);
+    yamamoto_free_tex(g_status_kunai);
+    yamamoto_free_tex(g_status_kunai_gold);
+    yamamoto_free_tex(g_status_kozuchi);
+    yamamoto_free_tex(g_status_kozuchi_gold);
+    yamamoto_free_tex(g_status_bomb);
+    yamamoto_free_tex(g_status_maneki_neko);
+    yamamoto_free_tex(g_status_onigiri);
+    yamamoto_free_tex(g_status_onigiri_2);
+    yamamoto_free_tex(g_status_camera);
+    yamamoto_free_tex(g_status_armor);
+    yamamoto_free_tex(g_status_helmet);
 }
 
 void status_put_fish_count(int index, int x, int y, int frame)
@@ -185,49 +194,49 @@ void status_put_fish_count(int index, int x, int y, int frame)
 
     switch (frame) {
         case 1:
-            id = fish;
+            id = g_status_fish;
             s = 48;
             t = 0;
             break;
 
         case 2:
-            id = fish;
+            id = g_status_fish;
             s = 48;
             t = 16;
             break;
 
         case 3:
-            id = fish_yellow;
+            id = g_status_fish_yellow;
             s = 24;
             t = 0;
             break;
 
         case 4:
-            id = fish_yellow;
+            id = g_status_fish_yellow;
             s = 40;
             t = 0;
             break;
 
         case 5:
-            id = fish_yellow;
+            id = g_status_fish_yellow;
             s = 24;
             t = 16;
             break;
 
         case 6:
-            id = fish_yellow;
+            id = g_status_fish_yellow;
             s = 40;
             t = 16;
             break;
 
         case 7:
-            id = cucumber;
+            id = g_status_cucumber;
             s = 48;
             t = 0;
             break;
 
         case 8:
-            id = cucumber;
+            id = g_status_cucumber;
             s = 48;
             t = 16;
             break;
@@ -246,15 +255,15 @@ void status_put_healing(int index, int x, int y, int frame)
 
     switch (frame) {
         case 1:
-            id = onigiri;
+            id = g_status_onigiri;
             s = 0;
             break;
         case 2:
-            id = onigiri;
+            id = g_status_onigiri;
             s = 24;
             break;
         case 3:
-            id = onigiri_2;
+            id = g_status_onigiri_2;
             s = 0;
             break;
         default:
@@ -271,15 +280,15 @@ void status_put_helmet(int index, int x, int y, int frame)
 
     switch (frame) {
         case 1:
-            id = bomb;
+            id = g_status_bomb;
             s = 24;
             break;
         case 2:
-            id = helmet;
+            id = g_status_helmet;
             s = 0;
             break;
         case 3:
-            id = helmet;
+            id = g_status_helmet;
             s = 24;
             break;
         default:
@@ -296,15 +305,15 @@ void status_put_armor(int index, int x, int y, int frame)
 
     switch (frame) {
         case 1:
-            id = onigiri_2;
+            id = g_status_onigiri_2;
             s = 24;
             break;
         case 2:
-            id = armor;
+            id = g_status_armor;
             s = 0;
             break;
         case 3:
-            id = armor;
+            id = g_status_armor;
             s = 24;
             break;
         default:
@@ -314,22 +323,22 @@ void status_put_armor(int index, int x, int y, int frame)
     write_sprite(index, x, y, 24, 24, id, s, 0);
 }
 
-void status_put_goe_wpn(int index, int x, int y, int frame)
+void status_put_goe_weapon(int index, int x, int y, int frame)
 {
     int id;
     int s;
 
     switch (frame) {
         case 0:
-            id = kiseru_silver;
+            id = g_status_kiseru_silver;
             s = 0;
             break;
         case 1:
-            id = kiseru_silver;
+            id = g_status_kiseru_silver;
             s = 24;
             break;
         case 2:
-            id = kiseru_gold;
+            id = g_status_kiseru_gold;
             s = 0;
             break;
         default:
@@ -339,22 +348,22 @@ void status_put_goe_wpn(int index, int x, int y, int frame)
     write_sprite(index, x, y, 24, 24, id, s, 0);
 }
 
-void status_put_ebi_wpn(int index, int x, int y, int frame)
+void status_put_ebi_weapon(int index, int x, int y, int frame)
 {
     int id;
     int s;
 
     switch (frame) {
         case 0:
-            id = kozuchi;
+            id = g_status_kozuchi;
             s = 0;
             break;
         case 1:
-            id = kozuchi;
+            id = g_status_kozuchi;
             s = 24;
             break;
         case 2:
-            id = kozuchi_gold;
+            id = g_status_kozuchi_gold;
             s = 0;
             break;
         default:
@@ -364,22 +373,22 @@ void status_put_ebi_wpn(int index, int x, int y, int frame)
     write_sprite(index, x, y, 24, 24, id, s, 0);
 }
 
-void status_put_sas_wpn(int index, int x, int y, int frame)
+void status_put_sas_weapon(int index, int x, int y, int frame)
 {
     int id;
     int s;
 
     switch (frame) {
         case 0:
-            id = kunai;
+            id = g_status_kunai;
             s = 0;
             break;
         case 1:
-            id = kunai;
+            id = g_status_kunai;
             s = 24;
             break;
         case 2:
-            id = kunai_gold;
+            id = g_status_kunai_gold;
             s = 0;
             break;
         default:
@@ -389,22 +398,22 @@ void status_put_sas_wpn(int index, int x, int y, int frame)
     write_sprite(index, x, y, 24, 24, id, s, 0);
 }
 
-void status_put_yae_wpn(int index, int x, int y, int frame)
+void status_put_yae_weapon(int index, int x, int y, int frame)
 {
     int id;
     int s;
 
     switch (frame) {
         case 0:
-            id = katana;
+            id = g_status_katana;
             s = 0;
             break;
         case 1:
-            id = katana;
+            id = g_status_katana;
             s = 24;
             break;
         case 2:
-            id = bazooka;
+            id = g_status_bazooka;
             s = 0;
             break;
         default:
@@ -421,19 +430,19 @@ void status_put_lucky_cats(int index, int x, int y, int frame)
 
     switch (frame) {
         case 1:
-            id = lucky_cat;
+            id = g_status_lucky_cat;
             s = 0;
             break;
         case 2:
-            id = lucky_cat;
+            id = g_status_lucky_cat;
             s = 24;
             break;
         case 3:
-            id = lucky_cat_2;
+            id = g_status_lucky_cat_2;
             s = 0;
             break;
         case 4:
-            id = maneki_neko;
+            id = g_status_maneki_neko;
             s = 24;
             break;
         default:
@@ -445,124 +454,124 @@ void status_put_lucky_cats(int index, int x, int y, int frame)
 
 void status_put_pl_frame(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 32, frame_top, 0, 0);
-    write_sprite(index, x + 32, y, 32, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 64, y, 32, 32, frame_top, 32, 0);
-    write_sprite(index, x, y + 32, 4, 28, frame_side, 16, 0);
-    write_sprite(index, x + 92, y + 32, 4, 28, frame_side, 16, 0);
-    write_sprite(index, x, y + 60, 32, 18, frame_top_2, 0, 8);
-    write_sprite(index, x, y + 78, 32, 18, frame_bottom, 0, 14);
-    write_sprite(index, x + 32, y + 60, 32, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 32, y + 92, 32, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 64, y + 60, 32, 18, frame_top_2, 32, 8);
-    write_sprite(index, x + 64, y + 78, 32, 18, frame_bottom, 32, 14);
+    write_sprite(index, x, y, 32, 32, g_status_frame_top, 0, 0);
+    write_sprite(index, x + 32, y, 32, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 64, y, 32, 32, g_status_frame_top, 32, 0);
+    write_sprite(index, x, y + 32, 4, 28, g_status_frame_side, 16, 0);
+    write_sprite(index, x + 92, y + 32, 4, 28, g_status_frame_side, 16, 0);
+    write_sprite(index, x, y + 60, 32, 18, g_status_frame_top_2, 0, 8);
+    write_sprite(index, x, y + 78, 32, 18, g_status_frame_bottom, 0, 14);
+    write_sprite(index, x + 32, y + 60, 32, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 32, y + 92, 32, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 64, y + 60, 32, 18, g_status_frame_top_2, 32, 8);
+    write_sprite(index, x + 64, y + 78, 32, 18, g_status_frame_bottom, 32, 14);
 }
 
 void status_put_supply_frame(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 20, frame_top_2, 0, 8);
-    write_sprite(index, x, y + 20, 32, 20, frame_bottom, 0, 12);
-    write_sprite(index, x + 32, y, 24, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 32, y + 36, 24, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 56, y, 32, 20, frame_top_2, 32, 8);
-    write_sprite(index, x + 56, y + 20, 32, 20, frame_bottom, 32, 12);
-    write_sprite(index, x + 16, y - 3, 48, 16, item_title, 0, 0);
-    write_sprite(index, x + 64, y - 3, 16, 16, miracle_star, 48, 0);
+    write_sprite(index, x, y, 32, 20, g_status_frame_top_2, 0, 8);
+    write_sprite(index, x, y + 20, 32, 20, g_status_frame_bottom, 0, 12);
+    write_sprite(index, x + 32, y, 24, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 32, y + 36, 24, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 56, y, 32, 20, g_status_frame_top_2, 32, 8);
+    write_sprite(index, x + 56, y + 20, 32, 20, g_status_frame_bottom, 32, 12);
+    write_sprite(index, x + 16, y - 3, 48, 16, g_status_item_title, 0, 0);
+    write_sprite(index, x + 64, y - 3, 16, 16, g_status_miracle_star, 48, 0);
 }
 
 void status_put_item_frame(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 24, frame_top_2, 0, 8);
-    write_sprite(index, x, y + 24, 4, 32, frame_side, 8, 0);
-    write_sprite(index, x, y + 56, 4, 32, frame_side, 8, 0);
-    write_sprite(index, x, y + 88, 32, 24, frame_bottom, 0, 8);
-    write_sprite(index, x + 32, y, 24, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 32, y + 108, 24, 4, frame_bottom, 0, 0);
-    write_sprite(index, x + 56, y, 32, 24, frame_top_2, 32, 8);
-    write_sprite(index, x + 84, y + 24, 4, 32, frame_side, 0, 0);
-    write_sprite(index, x + 84, y + 56, 4, 32, frame_side, 0, 0);
-    write_sprite(index, x + 56, y + 88, 32, 24, frame_bottom, 32, 8);
-    write_sprite(index, x + 16, y - 3, 48, 16, item_title, 0, 0);
-    write_sprite(index, x + 64, y - 3, 16, 16, miracle_star, 48, 16);
+    write_sprite(index, x, y, 32, 24, g_status_frame_top_2, 0, 8);
+    write_sprite(index, x, y + 24, 4, 32, g_status_frame_side, 8, 0);
+    write_sprite(index, x, y + 56, 4, 32, g_status_frame_side, 8, 0);
+    write_sprite(index, x, y + 88, 32, 24, g_status_frame_bottom, 0, 8);
+    write_sprite(index, x + 32, y, 24, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 32, y + 108, 24, 4, g_status_frame_bottom, 0, 0);
+    write_sprite(index, x + 56, y, 32, 24, g_status_frame_top_2, 32, 8);
+    write_sprite(index, x + 84, y + 24, 4, 32, g_status_frame_side, 0, 0);
+    write_sprite(index, x + 84, y + 56, 4, 32, g_status_frame_side, 0, 0);
+    write_sprite(index, x + 56, y + 88, 32, 24, g_status_frame_bottom, 32, 8);
+    write_sprite(index, x + 16, y - 3, 48, 16, g_status_item_title, 0, 0);
+    write_sprite(index, x + 64, y - 3, 16, 16, g_status_miracle_star, 48, 16);
 }
 
 void status_put_miracle_item_frame(int index, int x, int y)
 {
-    write_sprite(index, x + 4, y + 4, 16, 32, miracle_frame, 48, 0);
-    write_sprite(index, x + 20, y + 4, 64, 32, miracle_back, 0, 0);
-    write_sprite(index, x, y, 16, 16, miracle_frame, 0, 0);
-    write_sprite(index, x, y + 24, 16, 16, miracle_frame, 0, 16);
-    write_sprite(index, x + 72, y, 16, 16, miracle_frame, 16, 0);
-    write_sprite(index, x + 72, y + 24, 16, 16, miracle_frame, 16, 16);
-    write_sprite(index, x, y + 16, 4, 8, miracle_frame, 32, 0);
-    write_sprite(index, x + 84, y + 16, 4, 8, miracle_frame, 32, 0);
-    write_sprite(index, x + 16, y, 56, 4, frame_top_2, 0, 0);
-    write_sprite(index, x + 16, y + 36, 56, 4, frame_top_2, 0, 0);
+    write_sprite(index, x + 4, y + 4, 16, 32, g_status_miracle_frame, 48, 0);
+    write_sprite(index, x + 20, y + 4, 64, 32, g_status_miracle_back, 0, 0);
+    write_sprite(index, x, y, 16, 16, g_status_miracle_frame, 0, 0);
+    write_sprite(index, x, y + 24, 16, 16, g_status_miracle_frame, 0, 16);
+    write_sprite(index, x + 72, y, 16, 16, g_status_miracle_frame, 16, 0);
+    write_sprite(index, x + 72, y + 24, 16, 16, g_status_miracle_frame, 16, 16);
+    write_sprite(index, x, y + 16, 4, 8, g_status_miracle_frame, 32, 0);
+    write_sprite(index, x + 84, y + 16, 4, 8, g_status_miracle_frame, 32, 0);
+    write_sprite(index, x + 16, y, 56, 4, g_status_frame_top_2, 0, 0);
+    write_sprite(index, x + 16, y + 36, 56, 4, g_status_frame_top_2, 0, 0);
 }
 
 void status_put_goe(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 56, goemon, 0, 0);
-    write_sprite(index, x + 32, y, 8, 56, pl_edges, 0, 0);
-    status_put_goe_wpn(index, x + 41, y + 3, g_save.wpn_level[0]);
+    write_sprite(index, x, y, 32, 56, g_status_goemon, 0, 0);
+    write_sprite(index, x + 32, y, 8, 56, g_status_pl_edges, 0, 0);
+    status_put_goe_weapon(index, x + 41, y + 3, g_save.weapon_level[0]);
 
-    if (g_save.has_wpn_3[0] != 0) {
+    if (g_save.has_weapon_3[0] != 0) {
         if (g_save.has_charge[0] != 0) {
-            write_sprite(index, x + 64, y + 3, 24, 24, koban, 24, 0);
+            write_sprite(index, x + 64, y + 3, 24, 24, g_status_koban, 24, 0);
         } else {
-            write_sprite(index, x + 64, y + 3, 24, 24, koban, 0, 0);
+            write_sprite(index, x + 64, y + 3, 24, 24, g_status_koban, 0, 0);
         }
     }
 
-    if (g_save.has_wpn_2[0] != 0) {
-        write_sprite(index, x + 52, y + 30, 24, 24, kiseru_gold, 24, 0);
+    if (g_save.has_weapon_2[0] != 0) {
+        write_sprite(index, x + 52, y + 30, 24, 24, g_status_kiseru_gold, 24, 0);
     }
 }
 
 void status_put_ebi(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 56, ebisumaru, 0, 0);
-    write_sprite(index, x + 32, y, 8, 56, pl_edges, 8, 0);
-    status_put_ebi_wpn(index, x + 40, y + 3, g_save.wpn_level[1]);
+    write_sprite(index, x, y, 32, 56, g_status_ebisumaru, 0, 0);
+    write_sprite(index, x + 32, y, 8, 56, g_status_pl_edges, 8, 0);
+    status_put_ebi_weapon(index, x + 40, y + 3, g_save.weapon_level[1]);
 
-    if (g_save.has_wpn_3[1] != 0) {
-        write_sprite(index, x + 64, y + 3, 24, 24, camera, 0, 0);
+    if (g_save.has_weapon_3[1] != 0) {
+        write_sprite(index, x + 64, y + 3, 24, 24, g_status_camera, 0, 0);
     }
-    if (g_save.has_wpn_2[1] != 0) {
-        write_sprite(index, x + 52, y + 30, 24, 24, kozuchi_gold, 24, 0);
+    if (g_save.has_weapon_2[1] != 0) {
+        write_sprite(index, x + 52, y + 30, 24, 24, g_status_kozuchi_gold, 24, 0);
     }
 }
 
 void status_put_sas(int index, int x, int y)
 {
     if (g_save.chr_joined[2] != 0 || g_save.sas_parts_found != 0) {
-        write_sprite(index, x, y, 32, 56, sasuke, 0, 0);
-        write_sprite(index, x + 32, y, 8, 56, pl_edges, 16, 0);
+        write_sprite(index, x, y, 32, 56, g_status_sasuke, 0, 0);
+        write_sprite(index, x + 32, y, 8, 56, g_status_pl_edges, 16, 0);
     }
 
     if (g_save.chr_joined[2] != 0) {
-        status_put_sas_wpn(index, x + 40, y + 3, g_save.wpn_level[2]);
+        status_put_sas_weapon(index, x + 40, y + 3, g_save.weapon_level[2]);
 
-        if (g_save.has_wpn_2[2] != 0) {
-            write_sprite(index, x + 64, y + 3, 24, 24, bomb, 0, 0);
+        if (g_save.has_weapon_2[2] != 0) {
+            write_sprite(index, x + 64, y + 3, 24, 24, g_status_bomb, 0, 0);
         }
-        if (g_save.has_wpn_3[2] != 0) {
-            write_sprite(index, x + 52, y + 30, 24, 24, kunai_gold, 24, 0);
+        if (g_save.has_weapon_3[2] != 0) {
+            write_sprite(index, x + 52, y + 30, 24, 24, g_status_kunai_gold, 24, 0);
         }
     }
 }
 
 void status_put_yae(int index, int x, int y)
 {
-    write_sprite(index, x, y, 32, 56, yae, 0, 0);
-    write_sprite(index, x + 32, y, 8, 56, pl_edges, 24, 0);
-    status_put_yae_wpn(index, x + 41, y + 3, g_save.wpn_level[3]);
+    write_sprite(index, x, y, 32, 56, g_status_yae, 0, 0);
+    write_sprite(index, x + 32, y, 8, 56, g_status_pl_edges, 24, 0);
+    status_put_yae_weapon(index, x + 41, y + 3, g_save.weapon_level[3]);
 
-    if (g_save.has_wpn_2[3] != 0) {
-        write_sprite(index, x + 52, y + 30, 24, 24, panel_right, 40, 0);
+    if (g_save.has_weapon_2[3] != 0) {
+        write_sprite(index, x + 52, y + 30, 24, 24, g_status_panel_right, 40, 0);
     }
-    if (g_save.has_wpn_3[3] != 0) {
-        write_sprite(index, x + 63, y + 3, 24, 24, bazooka, 24, 0);
+    if (g_save.has_weapon_3[3] != 0) {
+        write_sprite(index, x + 63, y + 3, 24, 24, g_status_bazooka, 24, 0);
     }
 }
 
@@ -576,57 +585,57 @@ void status_put_supplies(int index, int x, int y)
 void status_put_items(int index, int x, int y)
 {
     if (g_save.has_triton_shell != 0) {
-        write_sprite(index, x, y, 24, 24, frame_side, 24, 0);
+        write_sprite(index, x, y, 24, 24, g_status_frame_side, 24, 0);
     }
 
     status_put_lucky_cats(index, x + 26, y, g_save.lucky_cats);
 
     if (g_save.has_training_key != 0) {
-        write_sprite(index, x + 52, y, 24, 24, icons, 32, 0);
+        write_sprite(index, x + 52, y, 24, 24, g_status_icons, 32, 0);
     }
     if (g_save.has_super_pass != 0) {
-        write_sprite(index, x, y + 30, 24, 24, camera, 24, 0);
+        write_sprite(index, x, y + 30, 24, 24, g_status_camera, 24, 0);
     }
     if (g_save.has_achilles_heel != 0) {
-        write_sprite(index, x + 26, y + 30, 24, 24, cucumber, 24, 0);
+        write_sprite(index, x + 26, y + 30, 24, 24, g_status_cucumber, 24, 0);
     }
     if (g_save.has_quality_cucumber != 0) {
-        write_sprite(index, x + 52, y + 30, 24, 24, cucumber, 0, 0);
+        write_sprite(index, x + 52, y + 30, 24, 24, g_status_cucumber, 0, 0);
     }
 
     if (g_save.fish_caught[FISH_RED] != 0) {
-        write_sprite(index, x, y + 60, 24, 24, fish, 0, 0);
+        write_sprite(index, x, y + 60, 24, 24, g_status_fish, 0, 0);
         status_put_fish_count(index, x + 10, y + 68, g_save.fish_caught[FISH_RED]);
     }
 
     if (g_save.fish_caught[FISH_BLUE] != 0) {
-        write_sprite(index, x + 26, y + 60, 24, 24, fish, 24, 0);
+        write_sprite(index, x + 26, y + 60, 24, 24, g_status_fish, 24, 0);
         status_put_fish_count(index, x + 36, y + 68, g_save.fish_caught[FISH_BLUE]);
     }
 
     if (g_save.fish_caught[FISH_YELLOW] != 0) {
-        write_sprite(index, x + 52, y + 60, 24, 24, fish_yellow, 0, 0);
+        write_sprite(index, x + 52, y + 60, 24, 24, g_status_fish_yellow, 0, 0);
         status_put_fish_count(index, x + 62, y + 68, g_save.fish_caught[FISH_YELLOW]);
     }
 
     if (g_save.sas_parts_found >= 2) {
-        write_sprite(index, x, y + 60, 24, 24, lucky_cat_2, 24, 0);
+        write_sprite(index, x, y + 60, 24, 24, g_status_lucky_cat_2, 24, 0);
     }
 }
 
 void status_put_miracle_items(int index, int x, int y)
 {
     if (g_save.has_miracle_item[0] != 0) {
-        write_sprite(index, x, y, 20, 24, miracle_star, 0, 0);
+        write_sprite(index, x, y, 20, 24, g_status_miracle_star, 0, 0);
     }
     if (g_save.has_miracle_item[1] != 0) {
-        write_sprite(index, x + 20, y, 20, 24, miracle_star, 24, 0);
+        write_sprite(index, x + 20, y, 20, 24, g_status_miracle_star, 24, 0);
     }
     if (g_save.has_miracle_item[2] != 0) {
-        write_sprite(index, x + 40, y, 20, 24, miracle_flower, 0, 0);
+        write_sprite(index, x + 40, y, 20, 24, g_status_miracle_flower, 0, 0);
     }
     if (g_save.has_miracle_item[3] != 0) {
-        write_sprite(index, x + 60, y, 20, 24, miracle_flower, 24, 0);
+        write_sprite(index, x + 60, y, 20, 24, g_status_miracle_flower, 24, 0);
     }
 }
 
@@ -768,19 +777,19 @@ void status_main(Task *status, ObjSolid *obj)
 
     if (g_save.has_ability[0] != 0) {
         yamamoto_set_font_size(8, 12, 0, 4);
-        gfx = yamamoto_draw_text(gfx, x + 13, y + 77, (unsigned char *)goe_magic);
+        gfx = yamamoto_draw_text(gfx, x + 13, y + 77, (unsigned char *)g_status_goe_magic);
     }
 
     yamamoto_set_font_size(10, 12, 0, 4);
 
     if (g_save.has_ability[1] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 109, y + 77, (unsigned char *)ebi_magic);
+        gfx = yamamoto_draw_text(gfx, x + 109, y + 77, (unsigned char *)g_status_ebi_magic);
     }
     if (g_save.has_ability[2] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 13, y + 173, (unsigned char *)sas_magic);
+        gfx = yamamoto_draw_text(gfx, x + 13, y + 173, (unsigned char *)g_status_sas_magic);
     }
     if (g_save.has_ability[3] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 109, y + 173, (unsigned char *)yae_magic);
+        gfx = yamamoto_draw_text(gfx, x + 109, y + 173, (unsigned char *)g_status_yae_magic);
     }
 
     yamamoto_set_font_size(14, 8, 0, 4);
@@ -797,29 +806,29 @@ void status_main(Task *status, ObjSolid *obj)
 
     if (g_save.has_ability[0] != 0) {
         yamamoto_set_font_size(7, 12, 1, 2);
-        gfx = yamamoto_draw_text(gfx, x + 3, y + 77, (unsigned char *)" Sudden Impact");
+        gfx = yamamoto_draw_text(gfx, x + 3, y + 77, " Sudden Impact");
     }
 
     yamamoto_set_font_size(8, 12, 1, 2);
 
     if (g_save.has_ability[1] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 99, y + 77, (unsigned char *)"   Mini-Ebisu");
+        gfx = yamamoto_draw_text(gfx, x + 99, y + 77, "   Mini-Ebisu");
     }
     if (g_save.has_ability[2] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 3, y + 173, (unsigned char *)"     Flying");
+        gfx = yamamoto_draw_text(gfx, x + 3, y + 173, "     Flying");
     }
     if (g_save.has_ability[3] != 0) {
-        gfx = yamamoto_draw_text(gfx, x + 99, y + 173, (unsigned char *)"    Mermaid");
+        gfx = yamamoto_draw_text(gfx, x + 99, y + 173, "    Mermaid");
     }
 
     gfx = yamamoto_set_font_pal(gfx, 6);
     yamamoto_set_font_size(8, 12, 1, 2);
     mark_x = x + 31;
     mark_y = y + 65;
-    gfx = yamamoto_draw_text(gfx, mark_x, mark_y, (unsigned char *)"Magic");
-    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y, (unsigned char *)"Magic");
-    gfx = yamamoto_draw_text(gfx, mark_x, mark_y + 96, (unsigned char *)"Magic");
-    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y + 96, (unsigned char *)"Magic");
+    gfx = yamamoto_draw_text(gfx, mark_x, mark_y, "Magic");
+    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y, "Magic");
+    gfx = yamamoto_draw_text(gfx, mark_x, mark_y + 96, "Magic");
+    gfx = yamamoto_draw_text(gfx, mark_x + 96, mark_y + 96, "Magic");
 #endif
     gfx = yamamoto_begin_fill(gfx);
     gfx = yamamoto_fill_rect(gfx, 0, 0, 320, 240, 0, 0, 0, L->fade_alpha);

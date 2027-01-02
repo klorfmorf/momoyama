@@ -28,8 +28,8 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "files/enums.h"
-#include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 typedef enum Shugyo2State {
     SHUGYO2_SET = 0,
@@ -47,61 +47,68 @@ typedef enum Shugyo2State {
 
 typedef enum ManjuuState { MANJUU_INIT = 0, MANJUU_WAIT = 1, MANJUU_EATEN = 2 } ManjuuState;
 
-void shugyo2_nop(void) {}
-
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short wave_ids[] = { FILE_SHUGYO_UNI_TEX, 0 };
+unsigned short g_shugyo2_wave_ids[] = { FILE_SHUGYO_UNI_TEX, 0 };
 
-static Gfx dl[] = {
-    gsSPDisplayList(g_fill_dl),
+Gfx g_shugyo2_dl[] = {
+    gsSPDisplayList(g_yamamoto_fill_dl),
     gsDPSetPrimColor(0, 0, 0xFF, 0xFF, 0xFF, 0xFF),
     gsDPFillRectangle(0, 0, 319, 239),
     gsSPEndDisplayList(),
 };
 
-static BlindSpot blind_spots[4] = { { 80, -49 }, { 49, 48 }, { -96, 99 }, { -62, -23 } };
+BlindSpot g_shugyo2_blind_spots[4] = { { 80, -49 }, { 49, 48 }, { -96, 99 }, { -62, -23 } };
+
+// <<<<< bss >>>>>
+AnimeCam     *g_shugyo2_cam;
+int           g_shugyo2_tex_0;
+int           g_shugyo2_tex_1;
+int           g_shugyo2_tex_2;
+int           g_shugyo2_tex_3;
+int           g_shugyo2_tex_4;
+int           g_shugyo2_tex_5;
+int           g_shugyo2_tex_6;
+int           g_shugyo2_tex_7;
+unsigned char g_shugyo2_manjuu_eaten;
+
 // clang-format on
 
-static AnimeCam *cam;
-
-static int tex_0;
-static int tex_1;
-static int tex_2;
-static int tex_3;
-static int tex_4;
-static int tex_5;
-static int tex_6;
-static int tex_7;
-static unsigned char manjuu_eaten;
+void shugyo2_nop(void) {}
 
 void shugyo2_load_files(void)
 {
-    (*wave_uty_load_list)(wave_ids);
+    (*wave_uty_load_list)(g_shugyo2_wave_ids);
 }
 
 void shugyo2_tinfo_load_sprites(void)
 {
-    tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
-    tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
-    tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
-    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_0 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+    g_shugyo2_tex_1 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+    g_shugyo2_tex_2 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_3 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_5 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_6 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    g_shugyo2_tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
 }
 
 void shugyo2_tinfo_free_sprites(void)
 {
-    (*yamamoto_free_tex)(tex_0);
-    (*yamamoto_free_tex)(tex_1);
-    (*yamamoto_free_tex)(tex_2);
-    (*yamamoto_free_tex)(tex_3);
-    (*yamamoto_free_tex)(tex_4);
-    (*yamamoto_free_tex)(tex_5);
-    (*yamamoto_free_tex)(tex_6);
+    (*yamamoto_free_tex)(g_shugyo2_tex_0);
+    (*yamamoto_free_tex)(g_shugyo2_tex_1);
+    (*yamamoto_free_tex)(g_shugyo2_tex_2);
+    (*yamamoto_free_tex)(g_shugyo2_tex_3);
+    (*yamamoto_free_tex)(g_shugyo2_tex_4);
+    (*yamamoto_free_tex)(g_shugyo2_tex_5);
+    (*yamamoto_free_tex)(g_shugyo2_tex_6);
 }
 
 int shugyo2_count_kind_tasks(unsigned char category, unsigned short model)
@@ -176,34 +183,34 @@ void shugyo2_tinfo_draw_number(int sprite, int x, int y, int value, int place)
                     continue;
                 }
 
-                SHUGYO2_DIGIT_TEX(tex_2, 0);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_2, 0);
 
             case 1:
-                SHUGYO2_DIGIT_TEX(tex_2, 16);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_2, 16);
 
             case 2:
-                SHUGYO2_DIGIT_TEX(tex_3, 0);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_3, 0);
 
             case 3:
-                SHUGYO2_DIGIT_TEX(tex_3, 16);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_3, 16);
 
             case 4:
-                SHUGYO2_DIGIT_TEX(tex_4, 0);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_4, 0);
 
             case 5:
-                SHUGYO2_DIGIT_TEX(tex_4, 16);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_4, 16);
 
             case 6:
-                SHUGYO2_DIGIT_TEX(tex_5, 0);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_5, 0);
 
             case 7:
-                SHUGYO2_DIGIT_TEX(tex_5, 16);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_5, 16);
 
             case 8:
-                SHUGYO2_DIGIT_TEX(tex_6, 0);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_6, 0);
 
             case 9:
-                SHUGYO2_DIGIT_TEX(tex_6, 16);
+                SHUGYO2_DIGIT_TEX(g_shugyo2_tex_6, 16);
         }
 
         (*write_sprite)(sprite, x, y, 16, 16, image, 48, t);
@@ -224,12 +231,12 @@ void shugyo2_tinfo_task(Task *task, ObjSolid *obj)
     (*yamamoto_clear_sp_screen)(L->sprite);
 
     for (i = 0; i < L->icons; i++) {
-        (*write_sprite)(L->sprite, 195 + i * 16, 19, 16, 16, tex_1, 32, 16);
+        (*write_sprite)(L->sprite, 195 + i * 16, 19, 16, 16, g_shugyo2_tex_1, 32, 16);
     }
 
-    (*write_sprite)(L->sprite, 37, 15, 32, 24, tex_1, 0, 0);
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
-    (*write_sprite)(L->sprite, 64, 22, 16, 16, tex_7, 48, 16);
+    (*write_sprite)(L->sprite, 37, 15, 32, 24, g_shugyo2_tex_1, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_shugyo2_tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 64, 22, 16, 16, g_shugyo2_tex_7, 48, 16);
 
     (*shugyo2_tinfo_draw_number)(L->sprite, 77, 19, L->number, 1);
     (*yamamoto_finish_sp_screen)(L->sprite);
@@ -344,8 +351,8 @@ Task *shugyo2_tinfo_create(Task *parent, int x, int y, int draw_list)
         return NULL;
     }
 
-    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, tex_1, 32, 0);
-    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, g_shugyo2_tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, g_shugyo2_tex_1, 32, 0);
     (*yamamoto_finish_sp_screen)(L->frame_sprite);
     return task;
 }
@@ -425,7 +432,7 @@ void shugyo2_bomb(Task *task, ObjSolid *obj)
     switch (SHUGYO2_TARGET_WORK(task)->state) {
         case 0:
             PRINTF(("おやかたさま爆弾をセットします。\n "));
-            (*sd_location_play_pos_range)(0x293, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+            (*sd_location_play_pos_range)(0x293, g_shugyo2_cam, obj->tx, obj->ty, obj->tz, 1000.0f);
             task->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_ATK | ENE_FLAG_UNK_80
                             | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT
                             | ENE_FLAG_BREAK_BY_PLACE | ENE_FLAG_HITTABLE | ENE_FLAG_GRAVITY
@@ -447,7 +454,7 @@ void shugyo2_bomb(Task *task, ObjSolid *obj)
                 break;
             }
 
-            camera = cam;
+            camera = g_shugyo2_cam;
             if (camera != NULL) {
                 (*sd_location_play_pos_range)(0x107, camera, obj->tx, obj->ty, obj->tz, 1000.0f);
             }
@@ -500,7 +507,8 @@ void shugyo2_manjuu(Task *task, ObjSolid *obj)
 
         case MANJUU_WAIT:
             if (!L->sounded && !(base->Eflags_0c & ENE_STATE_IN_AIR)) {
-                (*sd_location_play_pos_range)(0x2A5, cam, obj->tx, obj->ty, obj->tz, 400.0f);
+                (*sd_location_play_pos_range)(0x2A5, g_shugyo2_cam, obj->tx, obj->ty, obj->tz,
+                                              400.0f);
                 L->sounded = 1;
                 PRINTF(("だんごが地面に到着しました。\n"));
             }
@@ -523,7 +531,7 @@ void shugyo2_manjuu(Task *task, ObjSolid *obj)
             break;
 
         case MANJUU_EATEN:
-            manjuu_eaten++;
+            g_shugyo2_manjuu_eaten++;
             (*SdSet)(0x26C);
             (*ene_util_sparkle_create)(base, 0);
             (*tsk_kill_self_and_children)();
@@ -704,8 +712,8 @@ int shugyo2_find_blind_spot(float x, float y, float z)
     int dz;
 
     for (i = 0; i < 4; i++) {
-        dx = (int)x - blind_spots[i].x;
-        dz = (int)z - blind_spots[i].z;
+        dx = (int)x - g_shugyo2_blind_spots[i].x;
+        dz = (int)z - g_shugyo2_blind_spots[i].z;
         if (dx >= -11 && dx < 12 && dz >= 13 && y < -30.0f) {
             PRINTF(("sikaku: dx=%d dz=%d y=%f \n", dx, dz, y));
             PRINTF(("カメラの死角にいます: %d", i + 1));
@@ -762,7 +770,7 @@ void shugyo2_oyakata(Task *task, ObjSolid *model)
                 model->ty = -160.0f;
                 model->tz = 300.0f;
 
-                manjuu_eaten = 0;
+                g_shugyo2_manjuu_eaten = 0;
                 L->frames = 1;
                 g_sys->pl_event_mode = 4;
                 g_save.stats = g_stats;
@@ -785,10 +793,10 @@ void shugyo2_oyakata(Task *task, ObjSolid *model)
                 L->cam = (*dracam_create)(task, 0);
                 (*dracam_set_pos)(L->cam, 0.0f, -20.0f, -186.0f);
                 (*dracam_set_steps)(L->cam, 10.0f);
-                cam = (*dracam_get_cam)(L->cam);
+                g_shugyo2_cam = (*dracam_get_cam)(L->cam);
 
                 ((ObjSolid *)L->cam->obj_head)->init_glist =
-                    (Gfx *)((unsigned int)dl | ANIME_GLIST_COPY);
+                    (Gfx *)((unsigned int)g_shugyo2_dl | ANIME_GLIST_COPY);
 #ifdef JAPAN_0
                 L->hud = (*shugyo2_tinfo_create)(task, 24, 8, 10);
 #else
@@ -894,8 +902,9 @@ void shugyo2_oyakata(Task *task, ObjSolid *model)
             z = g_pl_1_sld->tz;
 
             for (i = 0; i < 4; i++) {
-                if ((*_nsqrtf)((blind_spots[i].x - x) * (blind_spots[i].x - x)
-                               + (blind_spots[i].z - z) * (blind_spots[i].z - z))
+                if ((*_nsqrtf)((g_shugyo2_blind_spots[i].x - x) * (g_shugyo2_blind_spots[i].x - x)
+                               + (g_shugyo2_blind_spots[i].z - z)
+                                     * (g_shugyo2_blind_spots[i].z - z))
                         < 14.0f
                     && y < -40.0f) {
                     goto hidden;
@@ -1106,7 +1115,7 @@ void shugyo2_oyakata(Task *task, ObjSolid *model)
     }
 
     if (L->hud != NULL) {
-        if (manjuu_eaten >= 8) {
+        if (g_shugyo2_manjuu_eaten >= 8) {
             L->timer = 0;
             L->state = SHUGYO2_CLEAR;
         }
@@ -1149,7 +1158,7 @@ void shugyo2_oyakata(Task *task, ObjSolid *model)
 
         wobble = g_stats.health;
         (*shugyo2_tinfo_set_icons)(L->hud, wobble - 17);
-        (*shugyo2_tinfo_set_number)(L->hud, manjuu_eaten);
+        (*shugyo2_tinfo_set_number)(L->hud, g_shugyo2_manjuu_eaten);
     }
 
     L->frames++;

@@ -10,7 +10,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx init_dl[] = {
+Gfx g_gbg_init_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
@@ -26,13 +26,13 @@ static Gfx init_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static int panorama_x0 = 0;
+int g_gbg_panorama_x0 = 0;
 
-static int panorama_y0 = 0;
+int g_gbg_panorama_y0 = 0;
 
-static int panorama_x1 = SCREEN_WIDTH;
+int g_gbg_panorama_x1 = SCREEN_WIDTH;
 
-static int panorama_y1 = SCREEN_HEIGHT;
+int g_gbg_panorama_y1 = SCREEN_HEIGHT;
 
 // clang-format on
 
@@ -47,10 +47,10 @@ void gbg_init_render_state(void)
         debug_y1++;
     }
 
-    panorama_y1 = debug_y1;
+    g_gbg_panorama_y1 = debug_y1;
     gDPSetColorImage(g_glistp++, G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH,
-                     OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
-    gSPDisplayList(g_glistp++, init_dl);
+                     OS_K0_TO_PHYSICAL(g_frame_bufs[g_sys->cur_frame_buf]));
+    gSPDisplayList(g_glistp++, g_gbg_init_dl);
 }
 
 int gbg_set_panorama_rect(int x0, int y0, int x1, int y1)
@@ -74,10 +74,10 @@ int gbg_set_panorama_rect(int x0, int y0, int x1, int y1)
         return 0;
     }
 
-    panorama_x0 = x0;
-    panorama_y0 = y0;
-    panorama_x1 = x1;
-    panorama_y1 = y1;
+    g_gbg_panorama_x0 = x0;
+    g_gbg_panorama_y0 = y0;
+    g_gbg_panorama_x1 = x1;
+    g_gbg_panorama_y1 = y1;
 
     return 1;
 }
@@ -146,16 +146,16 @@ void gbg_draw_panorama(unsigned char *tex_data, unsigned char *pal_data, float u
     gDPLoadTLUT_pal256(g_glistp++, pal_data);
 
     tex_v = v / 2;
-    for (y = panorama_y0; y < panorama_y1; y += 20, tex_v += 10.0f) {
-        if (panorama_y1 - 24 < y) {
-            height = (panorama_y1 - y + 1) / 2;
+    for (y = g_gbg_panorama_y0; y < g_gbg_panorama_y1; y += 20, tex_v += 10.0f) {
+        if (g_gbg_panorama_y1 - 24 < y) {
+            height = (g_gbg_panorama_y1 - y + 1) / 2;
         } else {
             height = 12;
         }
 
-        for (x = panorama_x0, tex_u = u / 2; x < panorama_x1; x += 326) {
-            if (panorama_x1 - 328 < x) {
-                width = (panorama_x1 - x + 1) / 2;
+        for (x = g_gbg_panorama_x0, tex_u = u / 2; x < g_gbg_panorama_x1; x += 326) {
+            if (g_gbg_panorama_x1 - 328 < x) {
+                width = (g_gbg_panorama_x1 - x + 1) / 2;
             } else {
                 width = 164;
             }
@@ -366,7 +366,7 @@ void gbg_draw_wrapped_strip(int x, int y, int u, int v, int width, int height, O
 
 void gbg_set_render_state(ObjGbg *background)
 {
-    gSPDisplayList(g_glistp++, init_dl);
+    gSPDisplayList(g_glistp++, g_gbg_init_dl);
 
     if (background->flags & GBG_XLU) {
         gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, background->alpha);

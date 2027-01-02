@@ -18,11 +18,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int tex_segments[4] = {
+unsigned int g_okutani_tex_segments[4] = {
     0x00000003, 0x00000004, 0x00000005, 0x00000000,
 };
 
-Gfx g_kiran_dl[] = {
+Gfx g_okutani_kiran_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -196,7 +196,7 @@ void okutani_init_tex_anim(ObjSolid *obj, unsigned int *images, int i)
 
     obj->Oseg_timer[i] = 0;
     obj->Oseg_index[i] = 0;
-    obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
 }
 
 int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned char count,
@@ -215,7 +215,8 @@ int okutani_step_tex_anim(ObjSolid *obj, unsigned int *images, int i, unsigned c
 
         image = images[frame];
         obj->Oseg_timer[i] = 0;
-        obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+        obj->SegWave[g_okutani_tex_segments[i]].data =
+            obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
     }
 
     return wrapped;
@@ -228,7 +229,7 @@ void okutani_set_tex_anim_frame(ObjSolid *obj, unsigned int *images, int i, unsi
     obj->Oseg_timer[i] = 0;
     obj->Oseg_index[i] = frame;
     image = images[obj->Oseg_index[i]];
-    obj->SegWave[tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
+    obj->SegWave[g_okutani_tex_segments[i]].data = obj->SegWave[0].data + image - FILE_SEGMENT_ADDR;
 }
 
 unsigned short okutani_angle_to(float x1, float y1, float x2, float y2)
@@ -517,16 +518,16 @@ int okutani_create_kiran(Task *parent, float x, float y, float z, float growth, 
     Obj *head;
 
     task = tsk_create_model_last_from(
-        parent, okutani_kiran_main, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME, g_kiran_dl,
-        x, y, z, 0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
+        parent, okutani_kiran_main, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME,
+        g_okutani_kiran_dl, x, y, z, 0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
     if (task != NULL) {
         head = task->obj_head;
         task->BSbuf00_fl = growth;
         head->pri = priority;
 
-        second = okutani_add_solid(task, ANIME_MODEL(g_kirakira_dl_170), g_kiran_dl, x, y, z,
-                                   ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, scale, scale,
-                                   scale, FILE_KIRAKIRA, 0);
+        second = okutani_add_solid(task, ANIME_MODEL(g_kirakira_dl_170), g_okutani_kiran_dl, x, y,
+                                   z, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, scale,
+                                   scale, scale, FILE_KIRAKIRA, 0);
         if (second != NULL) {
             second->header.pri = priority_2;
         }
@@ -557,12 +558,12 @@ void okutani_set_kiran_alpha(Task *task, unsigned char alpha)
     Gfx *list;
 
     if (first != NULL) {
-        list = okutani_set_env_color(task, g_kiran_dl, 0x20, 0x20, 0xFF, alpha);
+        list = okutani_set_env_color(task, g_okutani_kiran_dl, 0x20, 0x20, 0xFF, alpha);
         first->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     }
 
     if (second != NULL) {
-        list = okutani_set_env_color_2(task, g_kiran_dl, 0x60, 0x60, 0xFF, alpha);
+        list = okutani_set_env_color_2(task, g_okutani_kiran_dl, 0x60, 0x60, 0xFF, alpha);
         second->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     }
 }

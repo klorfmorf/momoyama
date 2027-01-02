@@ -1,12 +1,12 @@
 bomber.o
 bomber_util.o
 bomber_pl.o
-bomber_shots.o
+bomber_shot_list.o
 bomber_shot.o
 bomber_enes.o
 bomber_tatuguruma.o
 bomber_yakkodako.o
-bomber_bamboo_samurai.o
+bomber_samurai.o
 bomber_karakasa.o
 bomber_bamboo_boat.o
 bomber_daruma.o
@@ -15,7 +15,7 @@ bomber_cargo_ship.o
 bomber_kijiguruma.o
 bomber_nagasibina.o
 bomber_kabuki_head.o
-bomber_balls.o
+bomber_ball_list.o
 bomber_ene_data.o
 bomber_ball.o
 bomber_props.o

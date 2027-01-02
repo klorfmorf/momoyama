@@ -27,9 +27,9 @@
 // <<<<< data >>>>>
 unsigned char rail_no_max = 0;
 
-static Vp viewport = { { { 770, 578, 511, 0 }, { 640, 382, 511, 0 } } };
+Vp g_cam_main_viewport = { { { 770, 578, 511, 0 }, { 640, 382, 511, 0 } } };
 
-static AnimeCam config_castle = {
+AnimeCam g_cam_main_config_siro = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -41,7 +41,7 @@ static AnimeCam config_castle = {
     32,
     0,
     0,
-    &viewport,
+    &g_cam_main_viewport,
     3,
     8, 16, 312, 224,
     -160.0f,
@@ -50,7 +50,7 @@ static AnimeCam config_castle = {
     120.0f,
 };
 
-static AnimeCam config_town = {
+AnimeCam g_cam_main_config_machi = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -62,7 +62,7 @@ static AnimeCam config_town = {
     32,
     0,
     0,
-    &viewport,
+    &g_cam_main_viewport,
     3,
     8, 16, 312, 224,
     -160.0f,
@@ -71,7 +71,7 @@ static AnimeCam config_town = {
     120.0f,
 };
 
-static AnimeCam config_other = {
+AnimeCam g_cam_main_config_other = {
     { 350.0f, 17.0f, 250.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -83,7 +83,7 @@ static AnimeCam config_other = {
     32,
     0,
     0,
-    &viewport,
+    &g_cam_main_viewport,
     3,
     8, 16, 312, 224,
     -160.0f,
@@ -93,16 +93,16 @@ static AnimeCam config_other = {
 };
 
 // <<<<< bss >>>>>
-AnimeCam              g_cam_main_cam[1];
-AnimeCam              g_head_cam;
-static CamRail       rail_keys[RAIL_MAX];
-static float         rail_lengths[30];
-static float         rail_len;
-static Vec3f         rail_dirs[30];
-static unsigned char rail_tpt_max;
-static CamRailPoint  rail_points[RAIL_TPT_MAX];
-static unsigned char tou_lens_max;
-static float         rail_candidates[70];
+AnimeCam      g_cam_main_cam[1];
+AnimeCam      g_cam_main_head_cam;
+CamRail       g_cam_main_rail_keys[RAIL_MAX];
+float         g_cam_main_rail_lengths[30];
+float         g_cam_main_rail_len;
+Vec3f         g_cam_main_rail_dirs[30];
+unsigned char g_cam_main_rail_tpt_max;
+CamRailPoint  g_cam_main_rail_points[RAIL_TPT_MAX];
+unsigned char g_cam_main_tou_lens_max;
+float         g_cam_main_rail_candidates[70];
 
 // clang-format on
 
@@ -119,21 +119,21 @@ void cam_main_create(void)
     g_cam_main_cam->fovy = trig_atan2f(289.0f, 240.0f / trig_tanf(g_cam_main_cam->fovy));
 
 #ifndef JAPAN_0
-    g_head_cam = g_cam_main_cam[0];
+    g_cam_main_head_cam = g_cam_main_cam[0];
 #endif
 
     g_cam_task = tsk_create_model_last(cam_main_idle, (unsigned int)g_cam_main_cam + ANIME_KIND_CAM,
-                                       g_lit_tex_edge_dl, 250.0f, 15.0f, 250.0f, 0, 0, 0, 1.0f,
-                                       1.0f, 1.0f, 0, 0);
+                                       g_gfx_data_lit_tex_edge_dl, 250.0f, 15.0f, 250.0f, 0, 0, 0,
+                                       1.0f, 1.0f, 1.0f, 0, 0);
     g_cam_obj = (ObjSolid *)g_cam_task->obj_head;
-    g_head_cam_objs[0] = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
-    tsk_set_model_files(g_cam_task, (unsigned int)&g_head_cam + ANIME_KIND_CAM,
-                        g_clear_depth_branch_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0,
-                        0);
-    g_head_cam_objs[0]->hidden = 1;
-    g_joy_cam_model = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
+    g_pl_init_head_cam_objs[0] = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
+    tsk_set_model_files(g_cam_task, (unsigned int)&g_cam_main_head_cam + ANIME_KIND_CAM,
+                        g_gfx_data_clear_depth_branch_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f,
+                        1.0f, 0, 0, 0);
+    g_pl_init_head_cam_objs[0]->hidden = 1;
+    g_pl_init_joy_cam_model = (ObjSolid *)obj_alloc_back(g_cam_task, 2, 1);
     tsk_set_model_files(g_cam_task, 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0, 0);
-    g_joy_cam_model->hidden = 1;
+    g_pl_init_joy_cam_model->hidden = 1;
     g_pl_1->Pcamera = g_cam_task;
     g_pl_1->Pjoypad = 0;
     g_cam_task->Cactive = 1;
@@ -145,17 +145,16 @@ void cam_main_get_stage_config(AnimeCam *camera)
     float joy_dist;
     float swim_dist;
 
-    if (g_sys_real.stage_group == STAGE_GROUP_CASTLE
-        || g_sys_real.stage_group == STAGE_GROUP_SHOP) {
-        *camera = config_castle;
+    if (g_sys_real.stage_group == STAGE_GROUP_SIRO || g_sys_real.stage_group == STAGE_GROUP_SHOP) {
+        *camera = g_cam_main_config_siro;
         joy_dist = 32.5f;
         swim_dist = 40.0f;
-    } else if (g_sys_real.stage_group == STAGE_GROUP_TOWN) {
-        *camera = config_town;
+    } else if (g_sys_real.stage_group == STAGE_GROUP_MACHI) {
+        *camera = g_cam_main_config_machi;
         joy_dist = 32.5f;
         swim_dist = 40.0f;
     } else {
-        *camera = config_other;
+        *camera = g_cam_main_config_other;
         joy_dist = 33.0f;
         swim_dist = 85.0f;
     }
@@ -235,10 +234,10 @@ void cam_main_reset(Task *task, ObjSolid *obj)
 
     math_plane_to_world((Vec3f *)dir, (Vec3f *)move, &g_pl_1->Pground_normal);
     task->Clook_angle = trig_atan2f(move[2], move[0]);
-    g_eye_dist = task->Ctarget_dist;
+    g_cam_mode_eye_dist = task->Ctarget_dist;
 
-    if (distance != 0.0f && task->exec[1] == cam_mode_update_castle) {
-        g_eye_dist = distance;
+    if (distance != 0.0f && task->exec[1] == cam_mode_update_siro) {
+        g_cam_mode_eye_dist = distance;
     }
 
     task->Cyaw = ((task->Centry_param & 7) << 13) + task->Clook_angle;
@@ -314,7 +313,7 @@ int cam_main_key_try_fixed(Task *task, AnimeCam *key)
         cam_main_rail_setup(task, key);
     }
 
-    if (task->exec[1] == cam_mode_update_rail || task->exec[1] == cam_mode_update_fixed) {
+    if (task->exec[1] == cam_mode_update_rail || task->exec[1] == cam_mode_update_kotei) {
         task->Cyaw_shift = 0;
         cam_main_point_facing(task, key, 0, (task->Centry_param & 7) << 7);
         return 1;
@@ -356,12 +355,12 @@ unsigned short cam_main_point_facing(Task *task, AnimeCam *key, unsigned short s
 
     key->at.x = g_pl_1_sld->tx;
     key->at.z = g_pl_1_sld->tz;
-    task->Cyaw = g_point_yaw = cam_mode_get_point_angle(task, key);
+    task->Cyaw = g_cam_mode_point_yaw = cam_mode_get_point_angle(task, key);
 
-    if (task->exec[1] == cam_mode_update_tower) {
+    if (task->exec[1] == cam_mode_update_tou) {
         task->Cyaw += 0x8000;
-    } else if (!offset && !step && g_point_dist < g_eye_dist) {
-        g_eye_dist = g_point_dist;
+    } else if (!offset && !step && g_cam_mode_point_dist < g_cam_mode_eye_dist) {
+        g_cam_mode_eye_dist = g_cam_mode_point_dist;
     }
 
     dir.x = trig_sincos(g_pl_1->Pangle + ANGLE_HALF, &cos);
@@ -390,27 +389,27 @@ void cam_main_key_place_eye(Task *task, AnimeCam *key)
     Vec3f *offset;
 
     sine = trig_sincosf(task->Cyaw, &cosine);
-    g_eye_ground_dist = trig_cosf(task->Cpitch) * g_eye_dist;
-    g_eye_offset.x = g_eye_ground_dist * cosine;
-    g_eye_offset.z = g_eye_ground_dist * sine;
-    g_eye_offset.y = trig_sinf(task->Cpitch) * g_eye_dist;
+    g_cam_mode_eye_ground_dist = trig_cosf(task->Cpitch) * g_cam_mode_eye_dist;
+    g_cam_mode_eye_offset.x = g_cam_mode_eye_ground_dist * cosine;
+    g_cam_mode_eye_offset.z = g_cam_mode_eye_ground_dist * sine;
+    g_cam_mode_eye_offset.y = trig_sinf(task->Cpitch) * g_cam_mode_eye_dist;
     key->at.x = g_pl_1_sld->tx;
     key->at.y = g_pl_1_sld->ty;
 
     key->at.z = g_pl_1_sld->tz;
-    ray = xvram_cast(key->at.x, key->at.y, key->at.z, g_eye_offset.x, g_eye_offset.y,
-                     g_eye_offset.z, 2000.0f);
+    ray = xvram_cast(key->at.x, key->at.y, key->at.z, g_cam_mode_eye_offset.x,
+                     g_cam_mode_eye_offset.y, g_cam_mode_eye_offset.z, 2000.0f);
     if (ray.result == COL_HIT) {
         dist = sqrtf(ray.hit_x * ray.hit_x + ray.ans_y * ray.ans_y + ray.hit_z * ray.hit_z);
-        scale = 1.0 - (dist + 1.0) / g_eye_dist;
+        scale = 1.0 - (dist + 1.0) / g_cam_mode_eye_dist;
         if (0.0f < scale) {
-            g_eye_offset.x *= scale;
-            g_eye_offset.y *= scale;
-            g_eye_offset.z *= scale;
+            g_cam_mode_eye_offset.x *= scale;
+            g_cam_mode_eye_offset.y *= scale;
+            g_cam_mode_eye_offset.z *= scale;
         }
     }
 
-    offset = &g_eye_offset;
+    offset = &g_cam_mode_eye_offset;
     key->eye.x = offset->x + key->at.x;
     key->eye.y = offset->y + key->at.y;
     key->eye.z = offset->z + key->at.z;
@@ -435,9 +434,9 @@ void cam_main_rail_setup(Task *task, AnimeCam *key)
 
     task->Centry_param &= 0xF8;
 
-    for (i = 0, dir = rail_dirs; i < rail_no_max; i++, dir++) {
+    for (i = 0, dir = g_cam_main_rail_dirs; i < rail_no_max; i++, dir++) {
         if (i == rail_no_max - 1) {
-            if (rail_keys[rail_no_max - 1].closed) {
+            if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
                 next = 0;
             } else {
                 break;
@@ -446,17 +445,18 @@ void cam_main_rail_setup(Task *task, AnimeCam *key)
             next = i + 1;
         }
 
-        dir->x = (float)rail_keys[i].x - (float)rail_keys[next].x;
-        dir->y = (float)rail_keys[i].y - (float)rail_keys[next].y;
-        dir->z = (float)rail_keys[i].z - (float)rail_keys[next].z;
+        dir->x = (float)g_cam_main_rail_keys[i].x - (float)g_cam_main_rail_keys[next].x;
+        dir->y = (float)g_cam_main_rail_keys[i].y - (float)g_cam_main_rail_keys[next].y;
+        dir->z = (float)g_cam_main_rail_keys[i].z - (float)g_cam_main_rail_keys[next].z;
         length = sqrtf(dir->z * dir->z + (dir->x * dir->x + dir->y * dir->y));
-        rail_len = rail_lengths[i] = (i ? rail_lengths[i - 1] : 0) + length;
+        g_cam_main_rail_len = g_cam_main_rail_lengths[i] =
+            (i ? g_cam_main_rail_lengths[i - 1] : 0) + length;
         math_normalize(dir);
     }
 
     cam_main_rail_find_near(task, key);
 
-    if (rail_tpt_max >= 2) {
+    if (g_cam_main_rail_tpt_max >= 2) {
         best = 0xFFFF;
         view.x = trig_sincos(g_pl_1->Pangle + ANGLE_HALF, &cos);
         view.y = 0;
@@ -464,8 +464,8 @@ void cam_main_rail_setup(Task *task, AnimeCam *key)
         math_plane_to_world(&view, &facing, &g_pl_1->Pground_normal);
         angle = trig_atan2f(facing.z, facing.x);
 
-        for (j = 0; j < rail_tpt_max; j++) {
-            diff = angle - rail_points[j].angle;
+        for (j = 0; j < g_cam_main_rail_tpt_max; j++) {
+            diff = angle - g_cam_main_rail_points[j].angle;
             if (diff & 0x8000) {
                 diff = -diff;
             }
@@ -479,16 +479,16 @@ void cam_main_rail_setup(Task *task, AnimeCam *key)
         nearest = j;
     }
 
-    entry = &rail_points[nearest];
+    entry = &g_cam_main_rail_points[nearest];
     task->Cpoint_x = entry->x;
     task->Cpoint_y = entry->y;
     task->Cpoint_z = entry->z;
 
     i = entry->section;
-    base = i ? rail_lengths[i - 1] : 0;
+    base = i ? g_cam_main_rail_lengths[i - 1] : 0;
     task->Crail_dist = entry->distance + base;
-    if (task->Crail_dist >= rail_len) {
-        task->Crail_dist -= rail_len;
+    if (task->Crail_dist >= g_cam_main_rail_len) {
+        task->Crail_dist -= g_cam_main_rail_len;
     }
 }
 
@@ -521,22 +521,22 @@ signed char cam_main_rail_move(Task *task, AnimeCam *key)
 
     best = 1000000.0f;
 
-    for (i = 0; i < tou_lens_max; i++) {
-        if (rail_tpt_max >= 2) {
-            for (j = 0; j < rail_tpt_max; j++) {
-                diff = cam_main_rail_get_dist(j, rail_candidates[i]);
+    for (i = 0; i < g_cam_main_tou_lens_max; i++) {
+        if (g_cam_main_rail_tpt_max >= 2) {
+            for (j = 0; j < g_cam_main_rail_tpt_max; j++) {
+                diff = cam_main_rail_get_dist(j, g_cam_main_rail_candidates[i]);
                 if (ABS(diff) < ABS(best)) {
                     nearest = j;
                     best = diff;
-                    along = rail_candidates[i];
+                    along = g_cam_main_rail_candidates[i];
                 }
             }
         } else {
-            diff = cam_main_rail_get_dist(0, rail_candidates[i]);
+            diff = cam_main_rail_get_dist(0, g_cam_main_rail_candidates[i]);
             if (ABS(diff) < ABS(best)) {
                 nearest = 0;
                 best = diff;
-                along = rail_candidates[i];
+                along = g_cam_main_rail_candidates[i];
             }
         }
     }
@@ -557,24 +557,24 @@ signed char cam_main_rail_move(Task *task, AnimeCam *key)
         target = pos;
 
         if (pos < 0) {
-            if (rail_keys[rail_no_max - 1].closed) {
-                target = rail_lengths[rail_no_max - 1] + pos;
+            if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
+                target = g_cam_main_rail_lengths[rail_no_max - 1] + pos;
             } else {
                 target = 0;
             }
-        } else if (rail_keys[rail_no_max - 1].closed) {
-            if (rail_lengths[rail_no_max - 1] < pos) {
-                target = pos - rail_lengths[rail_no_max - 1];
+        } else if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
+            if (g_cam_main_rail_lengths[rail_no_max - 1] < pos) {
+                target = pos - g_cam_main_rail_lengths[rail_no_max - 1];
             }
-        } else if (rail_lengths[rail_no_max - 2] < pos) {
-            target = rail_lengths[rail_no_max - 2];
+        } else if (g_cam_main_rail_lengths[rail_no_max - 2] < pos) {
+            target = g_cam_main_rail_lengths[rail_no_max - 2];
         }
 
         start = 0;
 
         for (section = 0; section < rail_no_max; section++) {
             if (section == rail_no_max - 1) {
-                if (rail_keys[rail_no_max - 1].closed) {
+                if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
                     next = 0;
                 } else {
                     break;
@@ -583,34 +583,39 @@ signed char cam_main_rail_move(Task *task, AnimeCam *key)
                 next = section + 1;
             }
 
-            if (target < rail_lengths[section]) {
+            if (target < g_cam_main_rail_lengths[section]) {
                 break;
             }
 
-            start = rail_lengths[section];
+            start = g_cam_main_rail_lengths[section];
         }
 
         along = target;
-        t = (along - start) / (rail_lengths[section] - (section ? rail_lengths[section - 1] : 0));
-        point = &rail_points[nearest];
-        from = &rail_keys[next];
-        to = &rail_keys[section];
+        t = (along - start)
+          / (g_cam_main_rail_lengths[section]
+             - (section ? g_cam_main_rail_lengths[section - 1] : 0));
+        point = &g_cam_main_rail_points[nearest];
+        from = &g_cam_main_rail_keys[next];
+        to = &g_cam_main_rail_keys[section];
         point->x = ((float)from->x - (float)to->x) * t + (float)to->x;
         point->y = ((float)from->y - (float)to->y) * t + (float)to->y;
         point->z = ((float)from->z - (float)to->z) * t + (float)to->z;
-        point->distance = (rail_lengths[section] - (section ? rail_lengths[section - 1] : 0)) * t;
+        point->distance = (g_cam_main_rail_lengths[section]
+                           - (section ? g_cam_main_rail_lengths[section - 1] : 0))
+                        * t;
         point->section = section;
         moved = 1;
     }
 
-    task->Cpoint_x = rail_points[nearest].x;
-    task->Cpoint_y = rail_points[nearest].y;
-    task->Cpoint_z = rail_points[nearest].z;
+    task->Cpoint_x = g_cam_main_rail_points[nearest].x;
+    task->Cpoint_y = g_cam_main_rail_points[nearest].y;
+    task->Cpoint_z = g_cam_main_rail_points[nearest].z;
 
-    section = rail_points[nearest].section;
-    task->Crail_dist = (section ? rail_lengths[section - 1] : 0) + rail_points[nearest].distance;
-    if (task->Crail_dist >= rail_len) {
-        task->Crail_dist -= rail_len;
+    section = g_cam_main_rail_points[nearest].section;
+    task->Crail_dist = (section ? g_cam_main_rail_lengths[section - 1] : 0)
+                     + g_cam_main_rail_points[nearest].distance;
+    if (task->Crail_dist >= g_cam_main_rail_len) {
+        task->Crail_dist -= g_cam_main_rail_len;
     }
 
     result = moved;
@@ -632,7 +637,7 @@ int cam_main_rail_find_point(Task *task)
 
     for (i = 0; i < rail_no_max; i++) {
         if (i == rail_no_max - 1) {
-            if (rail_keys[rail_no_max - 1].closed) {
+            if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
                 next = 0;
             } else {
                 break;
@@ -641,15 +646,18 @@ int cam_main_rail_find_point(Task *task)
             next = i + 1;
         }
 
-        if (task->Crail_dist < rail_lengths[i]) {
-            t = (task->Crail_dist - (i ? rail_lengths[i - 1] : 0))
-              / (rail_lengths[i] - (i ? rail_lengths[i - 1] : 0));
+        if (task->Crail_dist < g_cam_main_rail_lengths[i]) {
+            t = (task->Crail_dist - (i ? g_cam_main_rail_lengths[i - 1] : 0))
+              / (g_cam_main_rail_lengths[i] - (i ? g_cam_main_rail_lengths[i - 1] : 0));
             task->Cpoint_x =
-                (float)rail_keys[i].x + ((float)rail_keys[next].x - (float)rail_keys[i].x) * t;
+                (float)g_cam_main_rail_keys[i].x
+                + ((float)g_cam_main_rail_keys[next].x - (float)g_cam_main_rail_keys[i].x) * t;
             task->Cpoint_y =
-                (float)rail_keys[i].y + ((float)rail_keys[next].y - (float)rail_keys[i].y) * t;
+                (float)g_cam_main_rail_keys[i].y
+                + ((float)g_cam_main_rail_keys[next].y - (float)g_cam_main_rail_keys[i].y) * t;
             task->Cpoint_z =
-                (float)rail_keys[i].z + ((float)rail_keys[next].z - (float)rail_keys[i].z) * t;
+                (float)g_cam_main_rail_keys[i].z
+                + ((float)g_cam_main_rail_keys[next].z - (float)g_cam_main_rail_keys[i].z) * t;
             break;
         }
     }
@@ -658,11 +666,11 @@ int cam_main_rail_find_point(Task *task)
         return 0;
     }
 
-    tou_lens_max = 0;
+    g_cam_main_tou_lens_max = 0;
 
     for (i = 0; i < rail_no_max; i++) {
         if (i == rail_no_max - 1) {
-            if (rail_keys[rail_no_max - 1].closed) {
+            if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
                 next = 0;
             } else {
                 break;
@@ -671,20 +679,20 @@ int cam_main_rail_find_point(Task *task)
             next = i + 1;
         }
 
-        dx = rail_keys[next].x - rail_keys[i].x;
-        rx = task->Cpoint_x - rail_keys[i].x;
+        dx = g_cam_main_rail_keys[next].x - g_cam_main_rail_keys[i].x;
+        rx = task->Cpoint_x - g_cam_main_rail_keys[i].x;
         if ((dx >= 0 ? rx : -rx) < 0) {
             continue;
         }
 
-        dy = rail_keys[next].y - rail_keys[i].y;
-        ry = task->Cpoint_y - rail_keys[i].y;
+        dy = g_cam_main_rail_keys[next].y - g_cam_main_rail_keys[i].y;
+        ry = task->Cpoint_y - g_cam_main_rail_keys[i].y;
         if ((dy >= 0 ? ry : -ry) < 0) {
             continue;
         }
 
-        dz = rail_keys[next].z - rail_keys[i].z;
-        rz = task->Cpoint_z - rail_keys[i].z;
+        dz = g_cam_main_rail_keys[next].z - g_cam_main_rail_keys[i].z;
+        rz = task->Cpoint_z - g_cam_main_rail_keys[i].z;
         if ((dz >= 0 ? rz : -rz) < 0) {
             continue;
         }
@@ -719,29 +727,31 @@ int cam_main_rail_find_point(Task *task)
             }
         }
 
-        if (tou_lens_max >= TOU_LENS_MAX) {
+        if (g_cam_main_tou_lens_max >= TOU_LENS_MAX) {
             PRINTF(("ERROR!! tou_lens_max が TOU_LENS_MAX を超えました。\n"));
             break;
         }
 
-        rail_candidates[tou_lens_max] =
-            (i ? rail_lengths[i - 1] : 0) + (rail_lengths[i] - (i ? rail_lengths[i - 1] : 0)) * t;
-        tou_lens_max++;
+        g_cam_main_rail_candidates[g_cam_main_tou_lens_max] =
+            (i ? g_cam_main_rail_lengths[i - 1] : 0)
+            + (g_cam_main_rail_lengths[i] - (i ? g_cam_main_rail_lengths[i - 1] : 0)) * t;
+        g_cam_main_tou_lens_max++;
     }
 
-    return tou_lens_max;
+    return g_cam_main_tou_lens_max;
 }
 
 float cam_main_rail_get_dist(unsigned char point, float distance)
 {
-    CamRailPoint *entry = &rail_points[point];
-    float pos = (entry->section ? rail_lengths[entry->section - 1] : 0.0f) + entry->distance;
+    CamRailPoint *entry = &g_cam_main_rail_points[point];
+    float pos =
+        (entry->section ? g_cam_main_rail_lengths[entry->section - 1] : 0.0f) + entry->distance;
     float result = pos - distance;
     float diff = result;
     float other;
 
-    if (rail_keys[rail_no_max - 1].closed) {
-        other = rail_lengths[rail_no_max - 1] - ABSF(diff);
+    if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
+        other = g_cam_main_rail_lengths[rail_no_max - 1] - ABSF(diff);
         if (other < ABSF(diff)) {
             result = diff > 0.0f ? -other : other;
         }
@@ -755,7 +765,7 @@ void cam_main_rail_find_near(Task *task, AnimeCam *key)
     float radius_sq;
     float rel[3];
     float local[3];
-    Vec3f *dir = rail_dirs;
+    Vec3f *dir = g_cam_main_rail_dirs;
     float radius;
     float best;
     float nearest[3];
@@ -773,14 +783,14 @@ void cam_main_rail_find_near(Task *task, AnimeCam *key)
     CamRail *rail;
 
     radius = task->Crail_radius;
-    rail_tpt_max = 0;
+    g_cam_main_rail_tpt_max = 0;
     best = 100000.0f;
 
     for (i = 0; i < rail_no_max; i++, dir++) {
         radius_sq = radius * radius;
 
         if (i == rail_no_max - 1) {
-            if (rail_keys[rail_no_max - 1].closed) {
+            if (g_cam_main_rail_keys[rail_no_max - 1].closed) {
                 next = 0;
             } else {
                 break;
@@ -790,7 +800,7 @@ void cam_main_rail_find_near(Task *task, AnimeCam *key)
         }
 
         player = g_pl_1_sld;
-        rail = &rail_keys[next];
+        rail = &g_cam_main_rail_keys[next];
         rel[0] = player->tx - rail->x;
         rel[1] = player->ty - rail->y;
         rel[2] = player->tz - rail->z;
@@ -810,19 +820,22 @@ void cam_main_rail_find_near(Task *task, AnimeCam *key)
             inside = radius_sq - sum_sq;
             half = sqrtf(inside);
             if (0.0f <= local[2] + half
-                && local[2] - half < rail_lengths[i] - (i ? rail_lengths[i - 1] : 0.0f)) {
+                && local[2] - half
+                       < g_cam_main_rail_lengths[i] - (i ? g_cam_main_rail_lengths[i - 1] : 0.0f)) {
                 if (local[2] < half) {
-                    if (i + 2 == rail_no_max && !rail_keys[rail_no_max - 1].closed) {
+                    if (i + 2 == rail_no_max && !g_cam_main_rail_keys[rail_no_max - 1].closed) {
                         cam_main_rail_add_point(dir, i, next, 0.0f);
                     }
                 } else {
                     cam_main_rail_add_point(dir, i, next, local[2] - half);
                 }
 
-                if (rail_lengths[i] - (i ? rail_lengths[i - 1] : 0.0f) < local[2] + half) {
-                    if (!i && !rail_keys[rail_no_max - 1].closed) {
+                if (g_cam_main_rail_lengths[i] - (i ? g_cam_main_rail_lengths[i - 1] : 0.0f)
+                    < local[2] + half) {
+                    if (!i && !g_cam_main_rail_keys[rail_no_max - 1].closed) {
                         cam_main_rail_add_point(dir, i, next,
-                                                rail_lengths[i] - (i ? rail_lengths[i - 1] : 0.0f));
+                                                g_cam_main_rail_lengths[i]
+                                                    - (i ? g_cam_main_rail_lengths[i - 1] : 0.0f));
                     }
                 } else {
                     cam_main_rail_add_point(dir, i, next, local[2] + half);
@@ -831,17 +844,19 @@ void cam_main_rail_find_near(Task *task, AnimeCam *key)
         }
     }
 
-    if (rail_tpt_max == 0) {
+    if (g_cam_main_rail_tpt_max == 0) {
         half = nearest[2];
         if (half < 0.0f) {
             half = 0.0f;
         }
 
-        if (rail_lengths[near_i] - (near_i ? rail_lengths[near_i - 1] : 0.0f) < half) {
-            half = rail_lengths[near_i] - (near_i ? rail_lengths[near_i - 1] : 0.0f);
+        if (g_cam_main_rail_lengths[near_i] - (near_i ? g_cam_main_rail_lengths[near_i - 1] : 0.0f)
+            < half) {
+            half = g_cam_main_rail_lengths[near_i]
+                 - (near_i ? g_cam_main_rail_lengths[near_i - 1] : 0.0f);
         }
 
-        near_dir = &rail_dirs[near_i];
+        near_dir = &g_cam_main_rail_dirs[near_i];
         cam_main_rail_add_point(near_dir, near_i, near_next, half);
     }
 }
@@ -860,25 +875,25 @@ void cam_main_rail_add_point(Vec3f *dir, unsigned char section, unsigned char ke
     offset.y = 0.0f;
     offset.z = distance;
 
-    if (rail_tpt_max < RAIL_TPT_MAX) {
+    if (g_cam_main_rail_tpt_max < RAIL_TPT_MAX) {
         math_dir_to_world(&offset, &pos, dir);
-        rail = &rail_keys[key];
+        rail = &g_cam_main_rail_keys[key];
         pos.x += rail->x;
         pos.y += rail->y;
         pos.z += rail->z;
 
         angle = trig_atan2f(pos.z - g_pl_1_sld->tz, pos.x - g_pl_1_sld->tx);
-        count = rail_tpt_max;
-        point = &rail_points[count];
+        count = g_cam_main_rail_tpt_max;
+        point = &g_cam_main_rail_points[count];
         point->angle = angle;
         point->x = pos.x;
         point->y = pos.y;
         point->z = pos.z;
 
-        start = section ? rail_lengths[section - 1] : 0.0f;
-        point->distance = rail_lengths[section] - start - offset.z;
+        start = section ? g_cam_main_rail_lengths[section - 1] : 0.0f;
+        point->distance = g_cam_main_rail_lengths[section] - start - offset.z;
         point->section = section;
-        rail_tpt_max = count + 1;
+        g_cam_main_rail_tpt_max = count + 1;
     } else {
         PRINTF(("ERROR!! rail_tpt_max が RAIL_TPT_MAX を超えました。\n"));
     }
@@ -892,7 +907,7 @@ void cam_main_rail_load(Task *task)
     CamRail *end;
 
     rom_file_load(FILE_RAIL_DATA, file);
-    offsets = (unsigned int *)(file + (unsigned int)g_rails);
+    offsets = (unsigned int *)(file + (unsigned int)g_rail_data_rails);
     key = (CamRail *)(offsets[task->Crail_idx] - FILE_RAM_START(rail_data) + (unsigned int)file);
 
     end =
@@ -905,7 +920,7 @@ void cam_main_rail_load(Task *task)
     rail_no_max = 0;
 
     while (key < end) {
-        rail_keys[rail_no_max++] = *key;
+        g_cam_main_rail_keys[rail_no_max++] = *key;
         key++;
     }
 
@@ -913,23 +928,24 @@ void cam_main_rail_load(Task *task)
 }
 
 // clang-format off
+// Defined here to match the order of .data
 CamMode g_cam_main_modes[CAM_MODE_COUNT] = {
-    { "SIRO", 0, 1, 3, { { 40.0f, 0x900 }, { 70.0f, 0x900 }, { 100.0f, 0x900 } }, cam_mode_update_castle, 0x0 },
-    { "DOUCHYU", 0, 1, 3, { { 50.0f, 0x700 }, { 80.0f, 0x700 }, { 120.0f, 0x700 } }, cam_mode_update_castle, 0x0 },
-    { "MACHI", 0, 1, 3, { { 40.0f, 0x40 }, { 50.0f, 0xA0 }, { 70.0f, 0x140 } }, cam_mode_update_castle, 0x0 },
-    { "SEMAI", 0, 1, 3, { { 40.0f, 0x500 }, { 50.0f, 0x500 }, { 60.0f, 0x500 } }, cam_mode_update_castle, 0x0 },
-    { "HEIKOU", 0, 0, 3, { { 40.0f, 0x100 }, { 50.0f, 0x100 }, { 70.0f, 0x300 } }, cam_mode_update_parallel, 0x0 },
-    { "TOU", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tower, 0x0 },
-    { "G_TOU", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tower_reverse, 0x0 },
-    { "TOU2", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tower, 0x2AAA },
-    { "G_TOU2", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tower_reverse, 0x2AAA },
+    { "SIRO", 0, 1, 3, { { 40.0f, 0x900 }, { 70.0f, 0x900 }, { 100.0f, 0x900 } }, cam_mode_update_siro, 0x0 },
+    { "DOUCHYU", 0, 1, 3, { { 50.0f, 0x700 }, { 80.0f, 0x700 }, { 120.0f, 0x700 } }, cam_mode_update_siro, 0x0 },
+    { "MACHI", 0, 1, 3, { { 40.0f, 0x40 }, { 50.0f, 0xA0 }, { 70.0f, 0x140 } }, cam_mode_update_siro, 0x0 },
+    { "SEMAI", 0, 1, 3, { { 40.0f, 0x500 }, { 50.0f, 0x500 }, { 60.0f, 0x500 } }, cam_mode_update_siro, 0x0 },
+    { "HEIKOU", 0, 0, 3, { { 40.0f, 0x100 }, { 50.0f, 0x100 }, { 70.0f, 0x300 } }, cam_mode_update_heikou, 0x0 },
+    { "TOU", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tou, 0x0 },
+    { "G_TOU", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_g_tou, 0x0 },
+    { "TOU2", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_tou, 0x2AAA },
+    { "G_TOU2", 0, 2, 3, { { 80.0f, 0x80 }, { 160.0f, 0x240 }, { 260.0f, 0x700 } }, cam_mode_update_g_tou, 0x2AAA },
     { "SWIM", 0, 0, 1, { { 40.0f, 0x100 }, { 0.0f, 0x0 }, { 0.0f, 0x0 } }, cam_mode_update_swim, 0x0 },
-    { "UPDOWN", 0, 2, 3, { { 50.0f, 0x100 }, { 95.0f, 0x100 }, { 140.0f, 0x300 } }, cam_mode_update_fixed, 0x0 },
-    { "KOTEI", 2, 2, 3, { { 50.0f, 0x100 }, { 95.0f, 0x100 }, { 140.0f, 0x300 } }, cam_mode_update_fixed, 0x0 },
-    { "KOTEI2", 6, 1, 3, { { 100.0f, 0x100 }, { 230.0f, 0x100 }, { 350.0f, 0x100 } }, cam_mode_update_fixed, 0x0 },
-    { "KOTEI3", 4, 1, 3, { { 100.0f, 0x100 }, { 230.0f, 0x400 }, { 350.0f, 0x800 } }, cam_mode_update_fixed, 0x0 },
-    { "TOU_H", 0, 1, 3, { { 100.0f, 0x100 }, { 160.0f, 0x300 }, { 250.0f, 0xC00 } }, cam_mode_update_tower, 0x0 },
-    { "G_TOU_H", 0, 1, 3, { { 100.0f, 0x100 }, { 160.0f, 0x300 }, { 250.0f, 0xC00 } }, cam_mode_update_tower_reverse, 0x0 },
+    { "UPDOWN", 0, 2, 3, { { 50.0f, 0x100 }, { 95.0f, 0x100 }, { 140.0f, 0x300 } }, cam_mode_update_kotei, 0x0 },
+    { "KOTEI", 2, 2, 3, { { 50.0f, 0x100 }, { 95.0f, 0x100 }, { 140.0f, 0x300 } }, cam_mode_update_kotei, 0x0 },
+    { "KOTEI2", 6, 1, 3, { { 100.0f, 0x100 }, { 230.0f, 0x100 }, { 350.0f, 0x100 } }, cam_mode_update_kotei, 0x0 },
+    { "KOTEI3", 4, 1, 3, { { 100.0f, 0x100 }, { 230.0f, 0x400 }, { 350.0f, 0x800 } }, cam_mode_update_kotei, 0x0 },
+    { "TOU_H", 0, 1, 3, { { 100.0f, 0x100 }, { 160.0f, 0x300 }, { 250.0f, 0xC00 } }, cam_mode_update_tou, 0x0 },
+    { "G_TOU_H", 0, 1, 3, { { 100.0f, 0x100 }, { 160.0f, 0x300 }, { 250.0f, 0xC00 } }, cam_mode_update_g_tou, 0x0 },
     { "RAIL", 2, 0, 1, { { 100.0f, 0x100 }, { 0.0f, 0x0 }, { 0.0f, 0x0 } }, cam_mode_update_rail, 0x0 },
     { "JOY CAM", 0, 0, 1, { { 23.0f, 0xFE00 }, { 0.0f, 0x0 }, { 0.0f, 0x0 } }, cam_mode_update_joy_cam, 0x0 },
 };
@@ -940,7 +956,7 @@ void cam_main_set_mode(Task *task, unsigned char mode)
     CamMode *info;
 
     if (mode == CAM_MODE_COUNT) {
-        mode = CAM_MODE_CASTLE;
+        mode = CAM_MODE_SIRO;
     }
 
     if (task->Ccur_mode != mode) {
@@ -963,8 +979,8 @@ void cam_main_set_mode(Task *task, unsigned char mode)
         task->exec[1] = info->update;
         task->Cblocked_sides = task->Cswing_away = 0;
 
-        if (task->exec[1] == cam_mode_update_parallel) {
-            task->Cyaw = g_eye_yaw;
+        if (task->exec[1] == cam_mode_update_heikou) {
+            task->Cyaw = g_cam_mode_eye_yaw;
         }
     }
 

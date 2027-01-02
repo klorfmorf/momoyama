@@ -18,32 +18,32 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Lights2 lights = gdSPDefLights2(5, 5, 5, 100, 100, 0, -32, -64, -32, 50, 50, 0, 50, 100, -112);
+Lights2 g_showtitle_lights = gdSPDefLights2(5, 5, 5, 100, 100, 0, -32, -64, -32, 50, 50, 0, 50, 100, -112);
 
-static Vp vp = { { { 640, 480, 511, 0 }, { 640, 480, 511, 0 } } };
+Vp g_showtitle_viewport = { { { 640, 480, 511, 0 }, { 640, 480, 511, 0 } } };
 
-static AnimeCam cam = {
+AnimeCam g_showtitle_cam = {
     { 0.0f, -5.0f, 100.0f }, { 0.0f, -5.0f, 0.0f }, 0, 0x840, 15.0f, 6000.0f,
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 3, 0, 0, 320, 240, -160.0f, -120.0f, 160.0f, 120.0f,
 };
 
-static AnimeCam cam_2 = {
+AnimeCam g_showtitle_cam_2 = {
     { 260.0f, 0.0f, 250.0f }, { 0.0f, 180.0f, 0.0f }, 0, 0xB00, 35.0f, 3000.0f,
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 3, 0, 0, 320, 240, -160.0f, -120.0f, 160.0f, 120.0f,
 };
 
-static AnimeLight light = { { 0, -1, 1 }, { 0xFF, 0xFF, 0xFF } };
+AnimeLight g_showtitle_light = { { 0, -1, 1 }, { 0xFF, 0xFF, 0xFF } };
 
-static AnimeLight light_2 = { { 1, -1, 0 }, { 0xFF, 0xFF, 0xFF } };
+AnimeLight g_showtitle_light_2 = { { 1, -1, 0 }, { 0xFF, 0xFF, 0xFF } };
 
-static Gfx dl[] = {
+Gfx g_showtitle_dl[] = {
     gsDPPipeSync(),
     gsSPEndDisplayList(),
 };
 
-static unsigned short files[] = { FILE_LOGO, FILE_SHOWTITLE_TEX, 0 };
+unsigned short g_showtitle_files[] = { FILE_LOGO, FILE_SHOWTITLE_TEX, 0 };
 // clang-format on
 
 void showtitle_init(Task *task, ObjSolid *obj)
@@ -54,16 +54,18 @@ void showtitle_init(Task *task, ObjSolid *obj)
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     anime_set_default_ambient(255, 255, 255);
     wave_uty_init();
-    wave_uty_load_list(files);
+    wave_uty_load_list(g_showtitle_files);
 
-    tsk_create_model_last(showtitle_cam, (unsigned int)&cam + ANIME_KIND_CAM, g_stage_dl, 0.0f,
-                          0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
-    tsk_create_model_last(showtitle_cam_2, (unsigned int)&cam_2 + ANIME_KIND_CAM, NULL, 0.0f, 0.0f,
-                          0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
-    tsk_create_model_last(showtitle_light, (unsigned int)&light + ANIME_KIND_LIGHT,
-                          g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
-    tsk_create_model_last(showtitle_light_2, (unsigned int)&light_2 + ANIME_KIND_LIGHT,
-                          g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    tsk_create_model_last(showtitle_cam, (unsigned int)&g_showtitle_cam + ANIME_KIND_CAM,
+                          g_gfx_data_stage_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    tsk_create_model_last(showtitle_cam_2, (unsigned int)&g_showtitle_cam_2 + ANIME_KIND_CAM, NULL,
+                          0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    tsk_create_model_last(showtitle_light, (unsigned int)&g_showtitle_light + ANIME_KIND_LIGHT,
+                          g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
+                          0, 0);
+    tsk_create_model_last(showtitle_light_2, (unsigned int)&g_showtitle_light_2 + ANIME_KIND_LIGHT,
+                          g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f,
+                          0, 0);
 
     SdSet2(SD_ALL_OFF);
     string_set_text(1, "START", 128, 176);

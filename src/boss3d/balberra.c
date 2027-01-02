@@ -24,11 +24,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dModelAnim right_launcher_anim = { (unsigned int)g_momo_anim_A4 + ANIME_KIND_ANIME, 3, FILE_MOMO };
+Boss3dModelAnim g_balberra_right_launcher_anim = { (unsigned int)g_momo_anim_A4 + ANIME_KIND_ANIME, 3, FILE_MOMO };
 
-static Boss3dModelAnim left_launcher_anim = { (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME, 3, FILE_MOMO };
+Boss3dModelAnim g_balberra_left_launcher_anim = { (unsigned int)g_momo_anim_154 + ANIME_KIND_ANIME, 3, FILE_MOMO };
 
-static BalberraPartSpec main_gun_specs[6] = {
+BalberraPartSpec g_balberra_main_gun_specs[6] = {
     { { 24.0f, 334.9f, 330.0f }, ANIME_MODEL(g_momo_dl_183E0), 110, { 0, 0, 0 } },
     { { 14.0f, 251.0f, 360.0f }, ANIME_MODEL(g_momo_dl_18960), 111, { 0, 0, 0 } },
     { { 14.0f, 147.0f, 360.0f }, ANIME_MODEL(g_momo_dl_186A0), 112, { 0, 0, 0 } },
@@ -37,7 +37,7 @@ static BalberraPartSpec main_gun_specs[6] = {
     { { -14.0f, 147.0f, 360.0f }, ANIME_MODEL(g_momo_dl_18100), 113, { 0, 0, 0 } },
 };
 
-static BalberraShotSpec mace_specs[6] = {
+BalberraShotSpec g_balberra_mace_specs[6] = {
     { { -25.0f, 50.0f, 100.0f }, 40, 0 },
     { { -25.0f, 25.0f, 100.0f }, 40, 0 },
     { { -25.0f, 0.0f, 100.0f }, 40, 0 },
@@ -46,7 +46,7 @@ static BalberraShotSpec mace_specs[6] = {
     { { 25.0f, 0.0f, 100.0f }, 40, 0 },
 };
 
-static Vec3f mace_offsets[6] = {
+Vec3f g_balberra_mace_offsets[6] = {
     { -170.0f, 400.0f, 400.0f },
     { -175.0f, 280.0f, 430.0f },
     { -180.0f, 150.0f, 450.0f },
@@ -55,7 +55,7 @@ static Vec3f mace_offsets[6] = {
     { 180.0f, 150.0f, 450.0f },
 };
 
-static Vec3f smoke_offsets[6] = {
+Vec3f g_balberra_smoke_offsets[6] = {
     { -15.0f, 90.0f, 45.0f },
     { -10.0f, 50.0f, 60.0f },
     { -20.0f, 30.0f, 60.0f },
@@ -64,7 +64,7 @@ static Vec3f smoke_offsets[6] = {
     { 20.0f, 30.0f, 60.0f },
 };
 
-static unsigned int marble_models[30] = {
+unsigned int g_balberra_marble_models[30] = {
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0),
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0),
     ANIME_MODEL(g_marble_dl_40), ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0),
@@ -77,7 +77,7 @@ static unsigned int marble_models[30] = {
     ANIME_MODEL(g_marble_dl_120), ANIME_MODEL(g_marble_dl_2E0), ANIME_MODEL(g_marble_dl_2E0),
 };
 
-static Vec3f marble_offsets[30] = {
+Vec3f g_balberra_marble_offsets[30] = {
     { 100.0f, 110.0f, 30.0f },
     { 20.0f, 110.0f, 30.0f },
     { -60.0f, 110.0f, 30.0f },
@@ -110,7 +110,7 @@ static Vec3f marble_offsets[30] = {
     { 0.0f, 200.0f, 100.0f },
 };
 
-static float marble_speeds[30] = {
+float g_balberra_marble_speeds[30] = {
     8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 8.0f, 6.0f, 6.0f, 6.0f, 6.0f, 6.0f, 6.0f,
     4.0f, 4.0f, 4.0f, 4.0f, 5.0f, 5.0f, 5.0f, 5.0f, 8.0f, 8.0f, 8.0f, 8.0f,
 };
@@ -1306,7 +1306,7 @@ Task *balberra_right_launcher_create(Task *task)
 
         balberra_part_attach(part, task, 220.0f, -94.0f, -238.0f);
         balberra_part_place(part);
-        boss3d_util_task_anim_set(part, &right_launcher_anim);
+        boss3d_util_task_anim_set(part, &g_balberra_right_launcher_anim);
     }
 
     return part;
@@ -1377,7 +1377,7 @@ Task *balberra_left_launcher_create(Task *task)
 
         balberra_part_attach(part, task, -220.0f, -94.0f, -238.0f);
         balberra_part_place(part);
-        boss3d_util_task_anim_set(part, &left_launcher_anim);
+        boss3d_util_task_anim_set(part, &g_balberra_left_launcher_anim);
     }
 
     return part;
@@ -1427,16 +1427,16 @@ Task *balberra_main_gun_create(Task *task, unsigned char index)
     ObjSolid *anchor = (ObjSolid *)task->obj_head;
     ObjSolid *model;
 
-    part = tsk_create_model_last_from(task, balberra_main_gun_main, main_gun_specs[index].model,
-                                      g_impact_atk_metal_dl, anchor->tx, anchor->ty, anchor->tz,
-                                      anchor->rx, anchor->ry, anchor->rz, anchor->sx, anchor->sy,
-                                      anchor->sz, FILE_MOMO, 0);
+    part = tsk_create_model_last_from(task, balberra_main_gun_main,
+                                      g_balberra_main_gun_specs[index].model, g_impact_atk_metal_dl,
+                                      anchor->tx, anchor->ty, anchor->tz, anchor->rx, anchor->ry,
+                                      anchor->rz, anchor->sx, anchor->sy, anchor->sz, FILE_MOMO, 0);
     if (part != NULL) {
         model = (ObjSolid *)part->obj_head;
         model->cull = 0;
         model->header.pri = anchor->header.pri;
 
-        part->BSpart_id = main_gun_specs[index].part_id;
+        part->BSpart_id = g_balberra_main_gun_specs[index].part_id;
         part->BSmain_gun_idx = index;
         part->BSmain_gun_side = index + 1;
         part->hit_flags = HIT_FLAG_HITTABLE;
@@ -1445,8 +1445,9 @@ Task *balberra_main_gun_create(Task *task, unsigned char index)
         part->offset_y = 0;
         part->BSpart_hp = 50;
 
-        balberra_part_attach(part, task, main_gun_specs[index].offset.x,
-                             main_gun_specs[index].offset.y, main_gun_specs[index].offset.z);
+        balberra_part_attach(part, task, g_balberra_main_gun_specs[index].offset.x,
+                             g_balberra_main_gun_specs[index].offset.y,
+                             g_balberra_main_gun_specs[index].offset.z);
         balberra_part_place(part);
     }
 
@@ -1504,9 +1505,9 @@ void balberra_mace_create(Task *task, unsigned char index)
     float y;
     float z;
 
-    x = mace_offsets[index].x * anchor->sx;
-    y = mace_offsets[index].y * anchor->sy;
-    z = mace_offsets[index].z * anchor->sz;
+    x = g_balberra_mace_offsets[index].x * anchor->sx;
+    y = g_balberra_mace_offsets[index].y * anchor->sy;
+    z = g_balberra_mace_offsets[index].z * anchor->sz;
     okutani_rotate_xyz(model->rx, model->ry, model->rz, &x, &y, &z);
     x = anchor->tx + x;
     y = anchor->ty + y;
@@ -1523,9 +1524,9 @@ void balberra_mace_create(Task *task, unsigned char index)
 
         shot->BStimer = 2;
         shot->BSbalberra_shot_idx = index;
-        shot->BSvx = mace_specs[index].velocity.x / 25.0;
-        shot->BSvy = mace_specs[index].velocity.y / 25.0;
-        shot->BSvz = mace_specs[index].velocity.z / 25.0;
+        shot->BSvx = g_balberra_mace_specs[index].velocity.x / 25.0;
+        shot->BSvy = g_balberra_mace_specs[index].velocity.y / 25.0;
+        shot->BSvz = g_balberra_mace_specs[index].velocity.z / 25.0;
         okutani_rotate_xyz(anchor->rx, anchor->ry, anchor->rz, &shot->BSvx, &shot->BSvy,
                            &shot->BSvz);
 
@@ -1549,9 +1550,9 @@ void balberra_main_gun_smoke(Task *task, unsigned char index)
     float y;
     float z;
 
-    x = smoke_offsets[index].x * model->sx;
-    y = smoke_offsets[index].y * model->sy;
-    z = smoke_offsets[index].z * model->sz;
+    x = g_balberra_smoke_offsets[index].x * model->sx;
+    y = g_balberra_smoke_offsets[index].y * model->sy;
+    z = g_balberra_smoke_offsets[index].z * model->sz;
     okutani_rotate_xyz(model->rx, model->ry, model->rz, &x, &y, &z);
     x = model->tx + x;
     y = model->ty + y;
@@ -1616,7 +1617,7 @@ void balberra_mace_hit(Task *task)
 
 void MARBLE_set_sub(Task *task, unsigned char index)
 {
-    Vec3f *point = &marble_offsets[index];
+    Vec3f *point = &g_balberra_marble_offsets[index];
     Gfx *list;
     ObjSolid *model = (ObjSolid *)task->obj_head;
     ObjSolid *shot_model;
@@ -1636,15 +1637,15 @@ void MARBLE_set_sub(Task *task, unsigned char index)
     z = model->tz + z;
 
     list = g_impact_atk_decal_dl;
-    shot = tsk_create_model_last(balberra_marble_main, marble_models[index], list, x, y, z, 0x8000,
-                                 0x8000, 0x8000, model->sx / 2, model->sy / 2, model->sz / 2,
-                                 FILE_MARBLE, 0);
+    shot = tsk_create_model_last(balberra_marble_main, g_balberra_marble_models[index], list, x, y,
+                                 z, 0x8000, 0x8000, 0x8000, model->sx / 2, model->sy / 2,
+                                 model->sz / 2, FILE_MARBLE, 0);
     if (shot != NULL) {
         impact_atk_effect_fly_create(shot, 0.0f, 0, IMPACT_ATK_FLY_SMOKE_WHITE, model->sx, x, y, z);
         shot_model = (ObjSolid *)shot->obj_head;
         shot_model->header.pri = 5;
         shot->BSbalberra_shot_idx = index;
-        okutani_set_vel_to(marble_speeds[index], 0.0f, 0.0f, 10.0f, shot);
+        okutani_set_vel_to(g_balberra_marble_speeds[index], 0.0f, 0.0f, 10.0f, shot);
 
         shot->hit_flags = HIT_FLAG_HITTABLE | HIT_FLAG_ATK;
         shot->hit_ref = -1;

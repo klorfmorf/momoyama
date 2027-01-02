@@ -111,7 +111,7 @@ void pl_input_wait_then_die(Task *task);
 int pl_input_use_heal_item(Task *task);
 int pl_input_can_jump(Task *task);
 
-extern unsigned char g_teeter_states[];
-extern PlPart *g_wpn_parts[4][3];
+extern unsigned char g_pl_input_teeter_states[];
+extern PlPart *g_pl_input_weapon_parts[4][3];
 
 #endif  // DOUCHU_PL_INPUT_H

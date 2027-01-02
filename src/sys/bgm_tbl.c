@@ -20,7 +20,7 @@ SdEntry g_bgm_tbl_entries[95] = {
 #include "files/bgm_tbl_entries.inc"
 };
 
-SdScripts g_staff_roll_bgm[1] = {
+SdScripts g_bgm_tbl_staff_roll[1] = {
     { 4, 0, { 0, 0 }, NULL },
 };
 

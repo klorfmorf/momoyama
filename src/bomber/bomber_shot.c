@@ -7,7 +7,7 @@
 #include "bomber/bomber.h"
 #include "bomber/bomber_dl.h"
 #include "bomber/bomber_hit.h"
-#include "bomber/bomber_shots.h"
+#include "bomber/bomber_shot_list.h"
 #include "bomber/bomber_util.h"
 #include "sys/anime.h"
 #include "sys/math.h"
@@ -25,7 +25,12 @@ int trig_atan2(float y, float x);
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc hit_states[] = { bomber_shot_burst_init, bomber_shot_burst, NULL, NULL };
+TaskFunc g_bomber_shot_hit_states[] = {
+    bomber_shot_burst_init,
+    bomber_shot_burst,
+    NULL,
+    NULL,
+};
 // clang-format on
 
 void bomber_shot_init(Task *task, ObjSolid *obj)
@@ -60,7 +65,7 @@ void bomber_shot_main(Task *task, ObjSolid *obj)
     unsigned short angle;
 
     if (BOMBER_WORK(actor)->hit.flags) {
-        bomber_shots_remove(actor);
+        bomber_shot_list_remove(actor);
         return;
     }
 
@@ -105,7 +110,7 @@ void bomber_shot_main(Task *task, ObjSolid *obj)
     }
 
     if (bomber_util_is_out(actor)) {
-        bomber_shots_remove(actor);
+        bomber_shot_list_remove(actor);
         return;
     }
 
@@ -129,9 +134,9 @@ void bomber_shot_main(Task *task, ObjSolid *obj)
 void bomber_shot_hit_main(Task *task, ObjSolid *obj)
 {
     if (bomber_util_is_out(task)) {
-        bomber_shots_remove(task);
+        bomber_shot_list_remove(task);
     } else {
-        hit_states[BOMBER_WORK(task)->state](task, obj);
+        g_bomber_shot_hit_states[BOMBER_WORK(task)->state](task, obj);
     }
 }
 
@@ -157,7 +162,7 @@ void bomber_shot_burst(Task *task, ObjSolid *obj)
     obj->time = frame;
 
     if (frame >= 11.0f) {
-        bomber_shots_remove(task);
+        bomber_shot_list_remove(task);
     }
 }
 
@@ -173,7 +178,7 @@ int bomber_shot_create(Task *task, ObjSolid *obj)
     Vec3f vec;
     unsigned short rot[3];
 
-    if (!ryo || bomber_shots_is_full(game)) {
+    if (!ryo || bomber_shot_list_is_full(game)) {
         return 0;
     }
 
@@ -214,7 +219,7 @@ int bomber_shot_create(Task *task, ObjSolid *obj)
         BOMBER_WORK(shot)->y = vec.y + pos.y;
         BOMBER_WORK(shot)->z = vec.z + pos.z;
 
-        bomber_shots_add(shot);
+        bomber_shot_list_add(shot);
         game->ryo = ryo - 1;
         SdSet(0x22D);
     }

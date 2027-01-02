@@ -29,8 +29,8 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "files/enums.h"
-#include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 typedef enum Shugyo3State {
     SHUGYO3_SET = 0,
@@ -46,21 +46,21 @@ typedef enum Shugyo3State {
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
+unsigned short g_shugyo3_waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
 
-static unsigned short unused_times[] = { 3200, 6400, 9600, 0 };
+unsigned short g_shugyo3_unused_times[] = { 3200, 6400, 9600, 0 };
 
-static float cam_dists[3] = { 50.0f, 200.0f, 400.0f };
+float g_shugyo3_cam_dists[3] = { 50.0f, 200.0f, 400.0f };
 // clang-format on
 
-static int tex_0;
-static int tex_1;
-static int tex_2;
-static int tex_3;
-static int tex_4;
-static int tex_5;
-static int tex_6;
-static int tex_7;
+int g_shugyo3_tex_0;
+int g_shugyo3_tex_1;
+int g_shugyo3_tex_2;
+int g_shugyo3_tex_3;
+int g_shugyo3_tex_4;
+int g_shugyo3_tex_5;
+int g_shugyo3_tex_6;
+int g_shugyo3_tex_7;
 
 Task *shugyo3_start_task(Task *parent, TaskFunc func, unsigned char category)
 {
@@ -76,30 +76,36 @@ Task *shugyo3_start_task(Task *parent, TaskFunc func, unsigned char category)
 
 void shugyo3_load_files(void)
 {
-    (*wave_uty_load_list)(waves);
+    (*wave_uty_load_list)(g_shugyo3_waves);
 }
 
 void shugyo3_tinfo_load_sprites(void)
 {
-    tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
-    tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
-    tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
-    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_0 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+    g_shugyo3_tex_1 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+    g_shugyo3_tex_2 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_3 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_5 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_6 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    g_shugyo3_tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
 }
 
 void shugyo3_tinfo_free_sprites(void)
 {
-    (*yamamoto_free_tex)(tex_0);
-    (*yamamoto_free_tex)(tex_1);
-    (*yamamoto_free_tex)(tex_2);
-    (*yamamoto_free_tex)(tex_3);
-    (*yamamoto_free_tex)(tex_4);
-    (*yamamoto_free_tex)(tex_5);
-    (*yamamoto_free_tex)(tex_6);
+    (*yamamoto_free_tex)(g_shugyo3_tex_0);
+    (*yamamoto_free_tex)(g_shugyo3_tex_1);
+    (*yamamoto_free_tex)(g_shugyo3_tex_2);
+    (*yamamoto_free_tex)(g_shugyo3_tex_3);
+    (*yamamoto_free_tex)(g_shugyo3_tex_4);
+    (*yamamoto_free_tex)(g_shugyo3_tex_5);
+    (*yamamoto_free_tex)(g_shugyo3_tex_6);
 }
 
 void shugyo3_nop(void) {}
@@ -211,10 +217,10 @@ Task *shugyo3_tinfo_create(Task *parent, int x, int y, int draw_list)
         return NULL;
     }
 
-    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, tex_1, 32, 0);
-    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, g_shugyo3_tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, g_shugyo3_tex_1, 32, 0);
     (*yamamoto_finish_sp_screen)(L->frame_sprite);
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_shugyo3_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
 
     return task;
@@ -584,7 +590,7 @@ void shugyo3(Task *task, ObjSolid *obj)
                 }
             }
 
-            cam_dist = cam_dists[L->cam_level];
+            cam_dist = g_shugyo3_cam_dists[L->cam_level];
             (*dracam_set_steps)(L->cam, 6.0f);
             (*dracam_move_ipos)(L->cam, x, y, z);
             (*dracam_set_steps)(L->cam, 10.0f);

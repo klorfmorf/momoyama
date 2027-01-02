@@ -19,23 +19,36 @@
 #include "sys/sys.h"
 #include "sys/tsk.h"
 
-static BomberSpawn prop_spawns_1[330];
-static BomberSpawn prop_spawns_2[283];
-static BomberSpawn prop_spawns_3[305];
+extern BomberSpawn g_bomber_props_prop_spawns_1[330];
+extern BomberSpawn g_bomber_props_prop_spawns_2[283];
+extern BomberSpawn g_bomber_props_prop_spawns_3[305];
 
 // clang-format off
 
 // <<<<< data >>>>>
-static BomberSpawn *spawns[4] = { prop_spawns_1, prop_spawns_2,
-                                              prop_spawns_3, prop_spawns_1 };
-
-static TaskFunc kinds[] = {
-    bomber_house_init, bomber_long_house_init, bomber_tall_house_init, bomber_tree_init,
-    bomber_stilt_house_init, bomber_long_stilt_house_init, bomber_tall_stilt_house_init, bomber_sea_rock_init,
-    bomber_oil_tank_init, bomber_crane_init, bomber_boxes_init, NULL,
+BomberSpawn *g_bomber_props_spawns[4] = {
+    g_bomber_props_prop_spawns_1,
+    g_bomber_props_prop_spawns_2,
+    g_bomber_props_prop_spawns_3,
+    g_bomber_props_prop_spawns_1,
 };
 
-static BomberSpawn prop_spawns_1[330] = {
+TaskFunc g_bomber_props_kinds[] = {
+    bomber_house_init,
+    bomber_long_house_init,
+    bomber_tall_house_init,
+    bomber_tree_init,
+    bomber_stilt_house_init,
+    bomber_long_stilt_house_init,
+    bomber_tall_stilt_house_init,
+    bomber_sea_rock_init,
+    bomber_oil_tank_init,
+    bomber_crane_init,
+    bomber_boxes_init,
+    NULL,
+};
+
+BomberSpawn g_bomber_props_prop_spawns_1[330] = {
     { 3, 0, 100.0f, 0.0f, 3500.0f },
     { 3, 0, 180.0f, 0.0f, 3500.0f },
     { 3, 0, 80.0f, 0.0f, 3580.0f },
@@ -368,7 +381,7 @@ static BomberSpawn prop_spawns_1[330] = {
     { -1, 0, 0.0f, 0.0f, 0.0f },
 };
 
-static BomberSpawn prop_spawns_2[283] = {
+BomberSpawn g_bomber_props_prop_spawns_2[283] = {
     { 7, 0, 100.0f, 0.0f, 3500.0f },
     { 7, 2, 170.0f, 0.0f, 3580.0f },
     { 4, 0, 220.0f, 0.0f, 3800.0f },
@@ -654,7 +667,7 @@ static BomberSpawn prop_spawns_2[283] = {
     { -1, 0, 0.0f, 0.0f, 0.0f },
 };
 
-static BomberSpawn prop_spawns_3[305] = {
+BomberSpawn g_bomber_props_prop_spawns_3[305] = {
     { 10, 0, 300.0f, 0.0f, 4000.0f },
     { 10, 0, 300.0f, 0.0f, 4040.0f },
     { 10, 0, 300.0f, 0.0f, 4080.0f },
@@ -968,7 +981,7 @@ void bomber_props_init(Task *task, ObjSolid *obj)
     BomberGame *game = BOMBER_SPAWNER_WORK(task)->game;
     float start = game->distance / 1000.0f;
     unsigned char room = g_sys->stage_nai_no;
-    BomberSpawn *spawn = spawns[room];
+    BomberSpawn *spawn = g_bomber_props_spawns[room];
 
     start -= 3500.0f;
 
@@ -993,8 +1006,8 @@ void bomber_props_main(Task *task, ObjSolid *obj)
     float z;
 
     while (spawn->kind >= 0 && spawn->z <= distance) {
-        actor = tsk_create_model_last(kinds[spawn->kind], 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f,
-                                      0.1f, 0.1f, file_id, 0);
+        actor = tsk_create_model_last(g_bomber_props_kinds[spawn->kind], 0, NULL, 0.0f, 0.0f, 0.0f,
+                                      0, 0, 0, 0.1f, 0.1f, 0.1f, file_id, 0);
         if (actor != NULL) {
             game->props[count] = actor;
             count++;

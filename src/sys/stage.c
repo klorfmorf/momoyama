@@ -14,10 +14,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short group_starts[16] = {
-    STAGE_FIRST_CASTLE,
-    STAGE_FIRST_ROAD,
-    STAGE_FIRST_TOWN,
+unsigned short g_stage_group_starts[16] = {
+    STAGE_FIRST_SIRO,
+    STAGE_FIRST_DOUCHU,
+    STAGE_FIRST_MACHI,
     STAGE_FIRST_SHOP,
     STAGE_FIRST_BOMBER,
     STAGE_FIRST_BOSS3D,
@@ -74,13 +74,13 @@ void stage_set_group(void)
 {
     unsigned short i;
 
-    g_sys->stage_group = STAGE_GROUP_CASTLE;
+    g_sys->stage_group = STAGE_GROUP_SIRO;
     g_sys->stage_nai_no = 0;
 
     for (i = 1; i < 14; i++) {
-        if (g_sys->stage_no < group_starts[i]) {
+        if (g_sys->stage_no < g_stage_group_starts[i]) {
             g_sys->stage_group = i - 1;
-            g_sys->stage_nai_no = g_sys->stage_no - group_starts[g_sys->stage_group];
+            g_sys->stage_nai_no = g_sys->stage_no - g_stage_group_starts[g_sys->stage_group];
             return;
         }
     }

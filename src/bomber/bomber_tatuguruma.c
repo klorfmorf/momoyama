@@ -28,12 +28,18 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = {
-    bomber_tatuguruma_wait, bomber_tatuguruma_coast, bomber_tatuguruma_recharge, bomber_tatuguruma_brake,
+TaskFunc g_bomber_tatuguruma_states[] = {
+    bomber_tatuguruma_wait,
+    bomber_tatuguruma_coast,
+    bomber_tatuguruma_recharge,
+    bomber_tatuguruma_brake,
     bomber_tatuguruma_charge,
 };
 
-static TaskFunc shoot_steps[] = { bomber_tatuguruma_aim, bomber_tatuguruma_shoot };
+TaskFunc g_bomber_tatuguruma_shoot_steps[] = {
+    bomber_tatuguruma_aim,
+    bomber_tatuguruma_shoot,
+};
 // clang-format on
 
 void bomber_tatuguruma_init(Task *task, ObjSolid *obj)
@@ -86,7 +92,7 @@ void bomber_tatuguruma_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_tatuguruma_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_enes_remove(task);
@@ -94,7 +100,7 @@ void bomber_tatuguruma_main(Task *task, ObjSolid *obj)
     }
 
     BOMBER_WORK(task)->y = bomber_util_get_ground_y(BOMBER_WORK(task)->z, 0.0f);
-    shoot_steps[BOMBER_WORK(task)->step](task, obj);
+    g_bomber_tatuguruma_shoot_steps[BOMBER_WORK(task)->step](task, obj);
 
     speed = BOMBER_CAR_WORK(task)->speed;
     if (speed != 0) {

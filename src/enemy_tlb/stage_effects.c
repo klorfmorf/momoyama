@@ -28,56 +28,63 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f sakura_path_a[2] = {
+Vec3f g_stage_effects_sakura_path_a[2] = {
     { 909.0f, 222.0f, -1041.0f },
     { 920.0f, 211.0f, -850.0f },
 };
 
-static Vec3f sakura_path_b[3] = {
+Vec3f g_stage_effects_sakura_path_b[3] = {
     { 937.0f, 193.0f, -651.0f },
     { 980.0f, 198.0f, -491.0f },
     { 1101.0f, 220.0f, -344.0f },
 };
 
-static Vec3f sakura_path_c[2] = {
+Vec3f g_stage_effects_sakura_path_c[2] = {
     { 650.0f, 209.0f, -808.0f },
     { 640.0f, 194.0f, -655.0f },
 };
 
-static Vec3f sakura_path_d[2] = {
+Vec3f g_stage_effects_sakura_path_d[2] = {
     { 585.0f, 197.0f, -532.0f },
     { 485.0f, 224.0f, -384.0f },
 };
 
-static Vec3f sakura_path_e[2] = {
+Vec3f g_stage_effects_sakura_path_e[2] = {
     { -908.0f, 248.0f, 385.0f },
     { -1175.0f, 301.0f, 420.0f },
 };
 
-static Vec3f sakura_path_f[2] = {
+Vec3f g_stage_effects_sakura_path_f[2] = {
     { -916.0f, 254.0f, 875.0f },
     { -1193.0f, 301.0f, 811.0f },
 };
 
-static Vec3f sakura_path_g[1] = {
+Vec3f g_stage_effects_sakura_path_g[1] = {
     { 1043.0f, 224.0f, 1114.0f },
 };
 
-static Vec3f sakura_path_h[1] = {
+Vec3f g_stage_effects_sakura_path_h[1] = {
     { 525.0f, 303.0f, 321.0f },
 };
 
-static Vec3f sakura_path_i[1] = {
+Vec3f g_stage_effects_sakura_path_i[1] = {
     { -869.0f, 241.0f, -310.0f },
 };
 
-static Vec3f *sakura_paths[] = {
-    sakura_path_a, sakura_path_b, sakura_path_c, sakura_path_d, sakura_path_e, sakura_path_f,
-    sakura_path_g, sakura_path_h, sakura_path_i,
+Vec3f *g_stage_effects_sakura_paths[] = {
+    g_stage_effects_sakura_path_a,
+    g_stage_effects_sakura_path_b,
+    g_stage_effects_sakura_path_c,
+    g_stage_effects_sakura_path_d,
+    g_stage_effects_sakura_path_e,
+    g_stage_effects_sakura_path_f,
+    g_stage_effects_sakura_path_g,
+    g_stage_effects_sakura_path_h,
+    g_stage_effects_sakura_path_i,
 };
 // clang-format on
 
-static Gfx waters[0x20];
+Gfx g_stage_effects_waters[0x20];
 
 void stage_effects_waters_init(Task *task, ObjSolid *obj)
 {
@@ -148,8 +155,9 @@ void stage_effects_waters_init(Task *task, ObjSolid *obj)
     }
 
     obj->sx = obj->sy = obj->sz = 1.0f;
-    stage_effects_waters_build_list(task, waters);
-    obj->init_glist = (Gfx *)((unsigned int)waters | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
+    stage_effects_waters_build_list(task, g_stage_effects_waters);
+    obj->init_glist =
+        (Gfx *)((unsigned int)g_stage_effects_waters | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
 
     WATERS_WORK(task)->dl = (*ene_util_2_scroll_dl_alloc)();
     if (WATERS_WORK(task)->dl == NULL) {
@@ -178,7 +186,7 @@ void stage_effects_waters_build_list(Task *task, Gfx *gfx)
     if (WATERS_WORK(task)->kind & 0x800) {
         (*ene_util_2_scroll_dl_make)(
             2, WATERS_WORK(task)->r, WATERS_WORK(task)->g, WATERS_WORK(task)->b,
-            WATERS_WORK(task)->alpha, g_water_fog_sky_dl, gfx, WATERS_WORK(task)->tmem,
+            WATERS_WORK(task)->alpha, g_gfx_data_water_fog_sky_dl, gfx, WATERS_WORK(task)->tmem,
             WATERS_WORK(task)->image, G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width,
             WATERS_WORK(task)->height, WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y,
             WATERS_WORK(task)->scroll_x2, WATERS_WORK(task)->scroll_y2, WATERS_WORK(task)->cm_s,
@@ -186,7 +194,7 @@ void stage_effects_waters_build_list(Task *task, Gfx *gfx)
     } else if (WATERS_WORK(task)->kind & 0x1000) {
         (*ene_util_2_scroll_dl_make)(
             2, WATERS_WORK(task)->r, WATERS_WORK(task)->g, WATERS_WORK(task)->b,
-            WATERS_WORK(task)->alpha, g_water_fog_orange_dl, gfx, WATERS_WORK(task)->tmem,
+            WATERS_WORK(task)->alpha, g_gfx_data_water_fog_orange_dl, gfx, WATERS_WORK(task)->tmem,
             WATERS_WORK(task)->image, G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width,
             WATERS_WORK(task)->height, WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y,
             WATERS_WORK(task)->scroll_x2, WATERS_WORK(task)->scroll_y2, WATERS_WORK(task)->cm_s,
@@ -194,7 +202,7 @@ void stage_effects_waters_build_list(Task *task, Gfx *gfx)
     } else if (WATERS_WORK(task)->kind & 0x2000) {
         (*ene_util_2_scroll_dl_make)(
             2, WATERS_WORK(task)->r, WATERS_WORK(task)->g, WATERS_WORK(task)->b,
-            WATERS_WORK(task)->alpha, g_water_fog_night_dl, gfx, WATERS_WORK(task)->tmem,
+            WATERS_WORK(task)->alpha, g_gfx_data_water_fog_night_dl, gfx, WATERS_WORK(task)->tmem,
             WATERS_WORK(task)->image, G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width,
             WATERS_WORK(task)->height, WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y,
             WATERS_WORK(task)->scroll_x2, WATERS_WORK(task)->scroll_y2, WATERS_WORK(task)->cm_s,
@@ -202,7 +210,7 @@ void stage_effects_waters_build_list(Task *task, Gfx *gfx)
     } else if (WATERS_WORK(task)->kind & 0x8000) {
         (*ene_util_2_scroll_dl_make)(
             2, WATERS_WORK(task)->r, WATERS_WORK(task)->g, WATERS_WORK(task)->b,
-            WATERS_WORK(task)->alpha, g_water_fog_black_dl, gfx, WATERS_WORK(task)->tmem,
+            WATERS_WORK(task)->alpha, g_gfx_data_water_fog_black_dl, gfx, WATERS_WORK(task)->tmem,
             WATERS_WORK(task)->image, G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width,
             WATERS_WORK(task)->height, WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y,
             WATERS_WORK(task)->scroll_x2, WATERS_WORK(task)->scroll_y2, WATERS_WORK(task)->cm_s,
@@ -210,7 +218,7 @@ void stage_effects_waters_build_list(Task *task, Gfx *gfx)
     } else {
         (*ene_util_2_scroll_dl_make)(
             1, WATERS_WORK(task)->r, WATERS_WORK(task)->g, WATERS_WORK(task)->b,
-            WATERS_WORK(task)->alpha, g_decal_tex_edge_dl, gfx, WATERS_WORK(task)->tmem,
+            WATERS_WORK(task)->alpha, g_gfx_data_decal_tex_edge_dl, gfx, WATERS_WORK(task)->tmem,
             WATERS_WORK(task)->image, G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width,
             WATERS_WORK(task)->height, WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y,
             WATERS_WORK(task)->scroll_x2, WATERS_WORK(task)->scroll_y2, WATERS_WORK(task)->cm_s,
@@ -500,11 +508,12 @@ void stage_effects_belcon_main(Task *task, ObjSolid *obj)
         g_pl_1->Ppush_z = push_z * 0.25;
     }
 
-    (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, WATERS_WORK(task)->dl, 0, WATERS_WORK(task)->image,
-        G_IM_FMT_RGBA, G_IM_SIZ_16b, WATERS_WORK(task)->width, WATERS_WORK(task)->height,
-        WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y, 0, 0, WATERS_WORK(task)->cm_s,
-        WATERS_WORK(task)->cm_t, WATERS_WORK(task)->mask_s, WATERS_WORK(task)->mask_t, 0, 0);
+    (*ene_util_2_scroll_dl_make)(1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl,
+                                 WATERS_WORK(task)->dl, 0, WATERS_WORK(task)->image, G_IM_FMT_RGBA,
+                                 G_IM_SIZ_16b, WATERS_WORK(task)->width, WATERS_WORK(task)->height,
+                                 WATERS_WORK(task)->scroll_x, WATERS_WORK(task)->scroll_y, 0, 0,
+                                 WATERS_WORK(task)->cm_s, WATERS_WORK(task)->cm_t,
+                                 WATERS_WORK(task)->mask_s, WATERS_WORK(task)->mask_t, 0, 0);
 }
 
 void stage_effects_sand_gen_init(Task *task, ObjSolid *obj)
@@ -1186,9 +1195,9 @@ void stage_effects_sakura_pick_place(Task *task)
     count = task->Esakura_count;
     set = task->Esakura_set;
     place = (*ene_util_rand)(count);
-    model->tx = sakura_paths[set][place].x;
-    model->ty = sakura_paths[set][place].y;
-    model->tz = sakura_paths[set][place].z;
+    model->tx = g_stage_effects_sakura_paths[set][place].x;
+    model->ty = g_stage_effects_sakura_paths[set][place].y;
+    model->tz = g_stage_effects_sakura_paths[set][place].z;
 }
 
 void stage_effects_sakura_node_reset(Task *task, ObjSolid *obj, int i)
@@ -1272,8 +1281,8 @@ Task *stage_effects_obj_create(Task *task, TaskFunc func)
     float z = model->tz;
 
     child = (*tsk_create_model_last_from)(
-        task, func, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 1.0f,
-        0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+        task, func, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
+        1.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     if (child == NULL) {
         PRINTF(("effect work over.\n"));
         return child;

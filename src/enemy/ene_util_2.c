@@ -302,8 +302,8 @@ void ene_util_2_cam_debug_main(Task *task, Obj *obj)
 Task *ene_util_2_effect_create(Task *parent, TaskFunc func, float x, float y, float z,
                                unsigned short rot_y)
 {
-    Task *task = (*tsk_create_model_last_from)(parent, func, 0, g_lit_tex_edge_dl, 0.0f, 1.0f, 0.0f,
-                                               0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
+    Task *task = (*tsk_create_model_last_from)(parent, func, 0, g_gfx_data_lit_tex_edge_dl, 0.0f,
+                                               1.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     ObjSolid *model;
 
     if (task == NULL) {
@@ -472,7 +472,8 @@ Gfx *ene_util_2_env_color_dl(ObjSolid *obj, int alpha, int r, int g, int b)
     return (Gfx *)start;
 }
 
-static Gfx lit_dl[] = {
+// Defined here to match the order of .data
+Gfx g_ene_util_2_lit_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -498,7 +499,7 @@ static Gfx lit_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_scroll_dl[] = {
+Gfx g_ene_util_2_scroll_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),

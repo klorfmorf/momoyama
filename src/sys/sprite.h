@@ -15,6 +15,6 @@ void sprite_set_frame(ObjSprite *sprite, unsigned short index, ObjSpriteFrame *t
 void sprite_set_parts_and_textures(ObjSprite *sprite, ObjSpritePart *frame, ObjSpriteTex *textures);
 void sprite_set_parts(ObjSprite *sprite, ObjSpritePart *data);
 
-extern ObjSpriteTex g_status_textures[];
+extern ObjSpriteTex g_sprite_status_textures[];
 
 #endif  // SYS_SPRITE_H

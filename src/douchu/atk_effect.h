@@ -141,8 +141,8 @@ int atk_effect_advance_anim(ObjSolid *obj, float step);
 void atk_effect_setup_obj(ObjSolid *obj, ObjSetup *setup, int mode);
 void atk_effect_setup_obj_list(ObjSolid *obj, ObjSetup *setup, int mode, Gfx *list);
 
-extern PlAnimFrame g_ring_anim[];
-extern PlAnimFrame g_smoke_anim[];
-extern Gfx g_xlu_prim_dl[];
+extern PlAnimFrame g_atk_effect_ring_anim[];
+extern PlAnimFrame g_atk_effect_smoke_anim[];
+extern Gfx g_atk_effect_xlu_prim_dl[];
 
 #endif  // DOUCHU_ATK_EFFECT_H

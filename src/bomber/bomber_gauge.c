@@ -14,7 +14,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx oil_back_dl[] = {
+Gfx g_bomber_gauge_oil_back_dl[] = {
     gsDPPipeSync(),
     gsDPSetEnvColor(0, 0, 0, 0x80),
     gsDPFillRectangle(32, 41, 103, 48),
@@ -29,7 +29,7 @@ void bomber_gauge_init(Task *task, ObjSolid *obj)
     Obj *node;
 
     obj->init_glist = g_bomber_dl_gauge;
-    obj->AModel = ANIME_MODEL(oil_back_dl);
+    obj->AModel = ANIME_MODEL(g_bomber_gauge_oil_back_dl);
     obj->cull = 0;
 
     game = BOMBER_GAUGE_WORK(task)->game;

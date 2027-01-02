@@ -25,21 +25,21 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange unichikkun_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_5_unichikkun_ranges[ENE_RANGE_COUNT] = {
     { unichikkun_near, 100 },
     { unichikkun_mid, 150 },
     { unichikkun_far, 200 },
     { unichikkun_far, 1 },
 };
 
-static EneRange tatunootosigo_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_5_tatunootosigo_ranges[ENE_RANGE_COUNT] = {
     { tatunootosigo_aim, 60 },
     { tatunootosigo_aim, 60 },
     { tatunootosigo_far_step, 120 },
     { tatunootosigo_far_step, 2 },
 };
 
-static EneRange takosanba_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_5_takosanba_ranges[ENE_RANGE_COUNT] = {
     { takosanba_near, 100 },
     { takosanba_stop, 200 },
     { takosanba_far, 300 },
@@ -62,7 +62,7 @@ void unichikkun_init(Task *task, ObjSolid *obj)
     (*ene_util_set_pl)(task);
     (*ene_util_shadow_create)(task, 5, 0);
     PRINTF(("うにチックンをセットします。\n "));
-    (*ene_move_range_init)(task, unichikkun_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_5_unichikkun_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -247,7 +247,7 @@ void tatunootosigo_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_tatunootosigo_tex_1, 3, 2);
     PRINTF(("たつのおとしごをセットします。\n "));
-    (*ene_move_range_init)(task, tatunootosigo_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_5_tatunootosigo_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -378,7 +378,7 @@ void takosanba_init(Task *task, ObjSolid *obj)
     (*ene_move_ground_set)(task);
     (*ene_util_shadow_create)(task, 5, 0);
     PRINTF(("たこさんばをセットします。\n"));
-    (*ene_move_range_init)(task, takosanba_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_5_takosanba_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 

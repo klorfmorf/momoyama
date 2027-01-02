@@ -28,7 +28,7 @@ extern ObjSolid *g_cam_obj;
 // clang-format off
 
 // <<<<< data >>>>>
-static PlAnimFrame crown_anim[] = {
+PlAnimFrame g_effect_crown_anim[] = {
     { (unsigned int) g_item_effect_tex_ripple_1, 3 },
     { (unsigned int) g_item_effect_tex_ripple_2, 3 },
     { (unsigned int) g_item_effect_tex_ripple_3, 3 },
@@ -46,11 +46,11 @@ static PlAnimFrame crown_anim[] = {
     { 0xFF, 0 },
 };
 
-static PlEffTemplate setup_follow = { effect_crown_follow, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
+PlEffTemplate g_effect_crown_setup_follow = { effect_crown_follow, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
 
-static PlEffTemplate setup_splash = { effect_crown_splash_main, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
+PlEffTemplate g_effect_crown_setup_splash = { effect_crown_splash_main, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
 
-static PlEffTemplate setup_null = { effect_crown_null_main, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
+PlEffTemplate g_effect_crown_setup_null = { effect_crown_null_main, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0x80 };
 // clang-format on
 
 void effect_crown_init(Task *task, unsigned char kind)
@@ -61,13 +61,13 @@ void effect_crown_init(Task *task, unsigned char kind)
 
     switch (kind) {
         case ATK_KIND_WATER_CROWN:
-            tmpl = &setup_follow;
+            tmpl = &g_effect_crown_setup_follow;
             break;
         case ATK_KIND_WATER_CROWN_SPLASH:
-            tmpl = &setup_splash;
+            tmpl = &g_effect_crown_setup_splash;
             break;
         case ATK_KIND_WATER_CROWN_NULL:
-            tmpl = &setup_null;
+            tmpl = &g_effect_crown_setup_null;
             break;
         default:
             return;
@@ -88,13 +88,13 @@ void effect_crown_init(Task *task, unsigned char kind)
     }
 
     Adm_atk_init(effect, task, kind);
-    pl_act_build_tint_dl(0, (Gfx *)&effect->PAwater_crown_list, g_xlu_decal_dl, tmpl->prim_r,
-                         tmpl->prim_g, tmpl->prim_b, tmpl->env_r, tmpl->env_g, tmpl->env_b,
-                         tmpl->env_a);
+    pl_act_build_tint_dl(0, (Gfx *)&effect->PAwater_crown_list, g_gfx_data_xlu_decal_dl,
+                         tmpl->prim_r, tmpl->prim_g, tmpl->prim_b, tmpl->env_r, tmpl->env_g,
+                         tmpl->env_b, tmpl->env_a);
     solid->init_glist = (Gfx *)((unsigned int)&effect->PAwater_crown_list | ANIME_GLIST_COPY);
     solid->SegWave[2].file_id = FILE_ITEM_EFFECT;
     wave_uty_set_solid_segments(solid);
-    atk_main_frames_start(solid, 0xA, crown_anim);
+    atk_main_frames_start(solid, 0xA, g_effect_crown_anim);
     solid->header.pri = 7;
     solid->cull = 0;
 }
@@ -173,7 +173,7 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
     }
 
     y = (control->body_height - 0x28) * g_pl_sld->sy
-      + (g_pl_sld->ty + g_head_move.y + control->water_height);
+      + (g_pl_sld->ty + g_pl_move_head_move.y + control->water_height);
     if (y > g_pl_sld->sy * 300.0f + g_pl_sld->ty || y < g_pl_sld->ty - g_pl_sld->sy * 100.0f) {
         return;
     }
@@ -186,8 +186,8 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
 
     effect = tsk_create_model_last_from(
         task, effect_crown_splash_main, ANIME_MODEL(g_effect_uni_water_crown_dl), 0,
-        (float)g_head_move.x + g_pl_sld->tx, y, (float)g_head_move.z + g_pl_sld->tz, rot[0], rot[1],
-        rot[2], g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, FILE_EFFECT_UNI);
+        (float)g_pl_move_head_move.x + g_pl_sld->tx, y, (float)g_pl_move_head_move.z + g_pl_sld->tz,
+        rot[0], rot[1], rot[2], g_pl_sld->sx, g_pl_sld->sy, g_pl_sld->sz, 0, FILE_EFFECT_UNI);
     if (effect == NULL) {
         return;
     }
@@ -198,8 +198,8 @@ void effect_crown_splash_init(Task *task, unsigned char kind)
     }
 
     Adm_atk_init(effect, task, kind);
-    pl_act_build_tint_dl(0, (Gfx *)&effect->PAwater_crown_list, g_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF,
-                         0xFF, 0x80);
+    pl_act_build_tint_dl(0, (Gfx *)&effect->PAwater_crown_list, g_atk_main_xlu_env_dl, 0, 0, 0,
+                         0xFF, 0xFF, 0xFF, 0x80);
     solid->init_glist = (Gfx *)((unsigned int)&effect->PAwater_crown_list | ANIME_GLIST_COPY);
     solid->SegWave[2].file_id = FILE_ITEM_EFFECT;
     wave_uty_set_solid_segments(solid);
@@ -254,7 +254,7 @@ void effect_crown_splash_main(Task *task, ObjSolid *obj)
             break;
 
         case 2:
-            if (g_water_hit == 0) {
+            if (g_pl_move_water_hit == 0) {
                 task->PAquit = 1;
                 return;
             }

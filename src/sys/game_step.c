@@ -39,11 +39,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx unused_dl[] = {
+Gfx g_game_step_unused_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static int default_pal[40] = {
+int g_game_step_default_pal[40] = {
     0x00000001, 0x20013001, 0x40015001, 0x60017001, 0x80019001, 0xA001B001, 0xC001D001, 0xE001FFFF,
     0x00801081, 0x20813081, 0x40815081, 0x60817081, 0x80819081, 0xA081B081, 0xC081D081, 0xE081F83F,
     0x01001101, 0x21013101, 0x41015101, 0x61017001, 0x81019101, 0xA101B101, 0xC101D101, 0xE10107C1,
@@ -51,13 +51,26 @@ static int default_pal[40] = {
     0x02001201, 0x22013201, 0x42015201, 0x62017201, 0x82019201, 0xA201B201, 0xC201D201, 0xE201003F,
 };
 
-static GameStepTable funcs = {
+GameStepTable g_game_step_funcs = {
     {
-        game_step_boot, game_step_pakfiler, game_step_pak_check, game_step_konami_logo,
-        game_step_goemon_logo, game_step_title, game_step_title_demo, game_step_demo,
-        game_step_diary, game_step_opening, game_step_stage_select, game_step_start_saved,
-        game_step_start_next, game_step_play, game_step_game_over, game_step_options,
-        game_step_staff_roll_start, game_step_staff_roll,
+        game_step_boot,
+        game_step_pakfiler,
+        game_step_pak_check,
+        game_step_konami_logo,
+        game_step_goemon_logo,
+        game_step_title,
+        game_step_title_demo,
+        game_step_demo,
+        game_step_diary,
+        game_step_opening,
+        game_step_stage_select,
+        game_step_start_saved,
+        game_step_start_next,
+        game_step_play,
+        game_step_game_over,
+        game_step_options,
+        game_step_staff_roll_start,
+        game_step_staff_roll,
     },
 };
 
@@ -66,7 +79,7 @@ static GameStepTable funcs = {
 void game_step_main(void)
 {
     int pad[2];
-    GameStepTable table = funcs;
+    GameStepTable table = g_game_step_funcs;
 
     table.funcs[g_sys->stepw]();
 }
@@ -75,8 +88,8 @@ void game_step_boot(void)
 {
     string_clear_all();
     amem_init(g_sys->memory_blocks, g_amem_heap, 0xA000);
-    file_queue_add(&g_ascii_req);
-    g_sys->default_pal = default_pal;
+    file_queue_add(&g_pic_ascii_req);
+    g_sys->default_pal = g_game_step_default_pal;
     window_init();
     obj_init_all();
     game_step_next();
@@ -299,7 +312,7 @@ void game_step_goemon_logo(void)
             return;
 
         case 5:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 g_sys_real.disable_graphics_tasks = 0;
                 game_step_reset_all();
 
@@ -404,7 +417,7 @@ void game_step_title_demo(void)
             return;
 
         case 3:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
                 g_sys_real.disable_graphics_tasks = 0;
                 g_sys_real.demo_id &= DEMO_ID_MASK;
@@ -497,7 +510,7 @@ void game_step_opening(void)
             return;
 
         case 3:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
                 game_step_set(GAME_STEP_START_SAVED);
             }
@@ -524,7 +537,7 @@ void game_step_start_saved(void)
         return;
     }
 
-    if (g_gfx_busy == 0) {
+    if (g_main_gfx_busy == 0) {
 #ifndef JAPAN_0
         PRINTF(("Game 2 Init1\n"));
 #endif
@@ -545,7 +558,7 @@ void game_step_start_next(void)
             break;
 
         case 1:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 g_sys_real.step_sub++;
             }
             break;
@@ -570,7 +583,7 @@ void game_step_start_next(void)
         return;
     }
 
-    if (g_gfx_busy == 0) {
+    if (g_main_gfx_busy == 0) {
 #ifndef JAPAN_0
         PRINTF(("Game 2 Init2\n"));
 #endif
@@ -602,7 +615,7 @@ void game_step_game_over(void)
             return;
 
         case 1:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
                 g_sys->stage_group = STAGE_GROUP_GAMEOVER;
                 g_sys->stage_nai_no = 0;
@@ -627,7 +640,7 @@ void game_step_game_over(void)
             return;
 
         case 4:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
 
                 if (g_sys_real.stepw_end == 1) {
@@ -709,7 +722,7 @@ void game_step_options(void)
             return;
 
         case 1:
-            if (g_gfx_busy == 0) {
+            if (g_main_gfx_busy == 0) {
                 game_step_reset_all();
                 rom_file_load(FILE_DIARY_OBJ, _diary_objSegmentStart);
                 i = 0xFFFF;

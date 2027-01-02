@@ -8,29 +8,29 @@
 #include "sys/sys.h"
 #include "sys/wave_uty.h"
 
-static Task pool[TASK_MAX];
+Task g_tsk_pool[TASK_MAX];
 
 // clang-format off
 
 // <<<<< data >>>>>
-void *g_net_solid = NULL;
+void *g_tsk_net_solid = NULL;
 
 unsigned short g_tsk_default_status[2] = {
     TASK_STATUS_GAME_UPDATE | TASK_STATUS_GAME_DRAW, 0,
 };
 
 TaskList g_tsk_list = {
-    pool, &pool[TASK_MAX - 1], pool, 0, NULL,
+    g_tsk_pool, &g_tsk_pool[TASK_MAX - 1], g_tsk_pool, 0, NULL,
 };
 
-static TaskList list_init = {
-    pool, &pool[TASK_MAX - 1], pool, 0, NULL,
+TaskList g_tsk_list_init = {
+    g_tsk_pool, &g_tsk_pool[TASK_MAX - 1], g_tsk_pool, 0, NULL,
 };
 
 // <<<<< bss >>>>>
-static Task    pool[TASK_MAX];
-unsigned short g_net_solid_count;
-unsigned short g_net_solid_max;
+Task           g_tsk_pool[TASK_MAX];
+unsigned short g_tsk_net_solid_count;
+unsigned short g_tsk_net_solid_max;
 Task          *g_tsk;
 
 // clang-format on
@@ -137,49 +137,49 @@ void tsk_init(TaskFunc exec)
 {
     unsigned short i;
 
-    g_tsk_list = list_init;
+    g_tsk_list = g_tsk_list_init;
     g_tsk = g_tsk_list.head;
     g_tsk_default_status[0] = TASK_STATUS_GAME_UPDATE | TASK_STATUS_GAME_DRAW;
 
-    tsk_clear(&pool[0]);
-    g_tsk_list.free = tsk_clear(&pool[1]);
+    tsk_clear(&g_tsk_pool[0]);
+    g_tsk_list.free = tsk_clear(&g_tsk_pool[1]);
     g_tsk_list.count = 0;
 
     for (i = 1; i < TASK_MAX - 1; i++) {
-        pool[i].next = tsk_clear(&pool[i + 1]);
+        g_tsk_pool[i].next = tsk_clear(&g_tsk_pool[i + 1]);
     }
 
-    pool[0].level = 0;
-    pool[0].next = NULL;
-    pool[0].prev = &pool[0];
-    pool[0].exec[0] = NULL;
-    pool[0].exec[2] = NULL;
-    pool[0].status = 0;
-    pool[0].obj_head = NULL;
-    pool[0].obj_tail = NULL;
+    g_tsk_pool[0].level = 0;
+    g_tsk_pool[0].next = NULL;
+    g_tsk_pool[0].prev = &g_tsk_pool[0];
+    g_tsk_pool[0].exec[0] = NULL;
+    g_tsk_pool[0].exec[2] = NULL;
+    g_tsk_pool[0].status = 0;
+    g_tsk_pool[0].obj_head = NULL;
+    g_tsk_pool[0].obj_tail = NULL;
 
-    pool[TASK_MAX - 1].level = 0;
-    pool[TASK_MAX - 1].next = NULL;
+    g_tsk_pool[TASK_MAX - 1].level = 0;
+    g_tsk_pool[TASK_MAX - 1].next = NULL;
 
-    pool[0].hit_ref = 0;
-    pool[0].width = 0;
-    pool[0].height = 0;
-    pool[0].offset_y = 0;
-    pool[0].offset_z = 0;
-    pool[0].hit_idx = 0;
-    pool[0].hit = 0;
-    pool[0].hit_by = 0;
-    pool[0].hit_flags = 0;
-    pool[0].hit_kind = HIT_KIND_NONE;
-    pool[0].atk_radius = 0;
-    pool[0].atk_offset_y = 0;
-    pool[0].atk_offset_z = 0;
-    pool[0].contact = 0;
-    pool[0].anim_se = 0;
-    pool[0].exec[1] = exec;
+    g_tsk_pool[0].hit_ref = 0;
+    g_tsk_pool[0].width = 0;
+    g_tsk_pool[0].height = 0;
+    g_tsk_pool[0].offset_y = 0;
+    g_tsk_pool[0].offset_z = 0;
+    g_tsk_pool[0].hit_idx = 0;
+    g_tsk_pool[0].hit = 0;
+    g_tsk_pool[0].hit_by = 0;
+    g_tsk_pool[0].hit_flags = 0;
+    g_tsk_pool[0].hit_kind = HIT_KIND_NONE;
+    g_tsk_pool[0].atk_radius = 0;
+    g_tsk_pool[0].atk_offset_y = 0;
+    g_tsk_pool[0].atk_offset_z = 0;
+    g_tsk_pool[0].contact = 0;
+    g_tsk_pool[0].anim_se = 0;
+    g_tsk_pool[0].exec[1] = exec;
 
-    g_net_solid = NULL;
-    g_net_solid_max = g_net_solid_count = 0;
+    g_tsk_net_solid = NULL;
+    g_tsk_net_solid_max = g_tsk_net_solid_count = 0;
 }
 
 Task *tsk_clear(Task *task)
@@ -240,7 +240,7 @@ Task *tsk_create_net_solid(Task *prev, TaskFunc exec, unsigned char count)
         }
     }
 
-    g_net_solid = task;
+    g_tsk_net_solid = task;
     return task;
 }
 

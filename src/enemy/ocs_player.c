@@ -36,8 +36,9 @@ Task *ocs_player_set(Task *task, int recording, unsigned char *done)
         return NULL;
     }
 
-    walk = tsk_create_model_file_from(g_scenario_task, ocs_player_main, 0, g_lit_tex_edge_dl, 0.0f,
-                                      0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
+    walk =
+        tsk_create_model_file_from(g_scenario_task, ocs_player_main, 0, g_gfx_data_lit_tex_edge_dl,
+                                   0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
     if (walk == NULL) {
         PRINTF(("ocs_player_set failed\n"));
         return NULL;
@@ -78,8 +79,9 @@ Task *ocs_player_set_abs(Task *task, int recording, unsigned char *done)
         return NULL;
     }
 
-    walk = tsk_create_model_file_from(g_scenario_task, ocs_player_go_to_start, 0, g_lit_tex_edge_dl,
-                                      0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, 0);
+    walk = tsk_create_model_file_from(g_scenario_task, ocs_player_go_to_start, 0,
+                                      g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f,
+                                      0.1f, 0.1f, 0, 0, 0);
     if (walk == NULL) {
         PRINTF(("ocs_player_set_abs failed\n"));
         return NULL;
@@ -276,9 +278,9 @@ void ocs_player_tex_anim_start(Task *task, int anim, float speed, int loop, unsi
     task->Etex_count = speed * 10.0 / 2;
     model = (ObjSolid *)task->obj_head;
     *frame = 0;
-    image = (unsigned int)g_ene_kinds[kind - 1]->tex_anims[anim][*frame].image;
+    image = (unsigned int)g_ene_common_kinds[kind - 1]->tex_anims[anim][*frame].image;
 
-    period = g_ene_kinds[kind - 1]->tex_anims[anim][*frame].time;
+    period = g_ene_common_kinds[kind - 1]->tex_anims[anim][*frame].time;
     *timer = (float)task->Etex_count * (float)period / 10.0;
     if (*timer == 0) {
         *timer = 1;
@@ -316,7 +318,7 @@ void ocs_player_tex_anim_step(Task *task, unsigned char *anim, unsigned char *fr
 
     ++*frame;
     index = *anim - 1;
-    period = g_ene_kinds[kind - 1]->tex_anims[index][*frame].time;
+    period = g_ene_common_kinds[kind - 1]->tex_anims[index][*frame].time;
     if (period == 0 && !(task->Eflags_04 & ENE_FLAG_TEX_LOOP)) {
         *anim = 0;
         return;
@@ -324,7 +326,7 @@ void ocs_player_tex_anim_step(Task *task, unsigned char *anim, unsigned char *fr
 
     if (period == 0 || period == 0xFF) {
         *frame = 0;
-        period = g_ene_kinds[kind - 1]->tex_anims[index][*frame].time;
+        period = g_ene_common_kinds[kind - 1]->tex_anims[index][*frame].time;
     }
 
     *timer = (float)task->Etex_count * (float)period / 10.0;
@@ -332,7 +334,7 @@ void ocs_player_tex_anim_step(Task *task, unsigned char *anim, unsigned char *fr
         *timer = 1;
     }
 
-    image = (unsigned int)g_ene_kinds[kind - 1]->tex_anims[index][*frame].image;
+    image = (unsigned int)g_ene_common_kinds[kind - 1]->tex_anims[index][*frame].image;
     model = (ObjSolid *)task->obj_head;
 
     if ((task->Eflags_04 & (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1))
@@ -381,7 +383,7 @@ void ocs_player_tex_set_frame(Task *task, int anim, unsigned char frame, int nod
 {
     unsigned short kind = task->Etype2;
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    unsigned int image = (unsigned int)g_ene_kinds[kind - 1]->tex_anims[anim][frame].image;
+    unsigned int image = (unsigned int)g_ene_common_kinds[kind - 1]->tex_anims[anim][frame].image;
 
     if ((task->Eflags_04 & (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1))
         == (ENE_FLAG_TEX_FILE_2 | ENE_FLAG_TEX_FILE_1)) {

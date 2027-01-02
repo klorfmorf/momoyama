@@ -22,7 +22,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static DemoStart starts[4] = {
+DemoStart g_demo_starts[4] = {
 #ifdef EUROPE
     {   325,         0, -560, -20, -790, 0x049,      750, FILE_DEMO_KEYS_325, FILE_RAM_START(demo_keys_325) },
     {   312,         0, -197, 125, -471, 0x300,     1000, FILE_DEMO_KEYS_312, FILE_RAM_START(demo_keys_312) },
@@ -63,13 +63,13 @@ void demo_main(void)
             demo_play();
 
             if (g_sys_real.demo_file != 0xFFFF && g_sys_real.disable_graphics_tasks == 0) {
-                if ((g_btns_1p & (A_BUTTON | B_BUTTON | START_BUTTON))
-                    || starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
+                if ((g_joypad_btns_1p & (A_BUTTON | B_BUTTON | START_BUTTON))
+                    || g_demo_starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
                     SdSet2(SD_FADE_OUT_FAST);
                     fade_create_clear(g_tsk_list.head);
                     g_sys_real.demo_state++;
 
-                    if (starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
+                    if (g_demo_starts[g_sys_real.demo_id].end_frame < g_sys_real.demo_frame_count) {
                         g_sys->demo_frame_count = 0xF000;
                     }
                 }
@@ -81,7 +81,7 @@ void demo_main(void)
         case 2:
             if (fade_out(g_tsk_list.head) == 0) {
                 joypad_clear_demo_keys();
-                g_demo_rec = 0;
+                g_joypad_demo_rec = 0;
                 g_sys->wait_frames = 4;
                 game_step_reset_scene();
                 g_sys_real.demo_state++;
@@ -125,10 +125,11 @@ void demo_start(void)
     g_ene_mgr.frame = 0;
     save_init();
     save_start_game();
-    demo_set_start(starts[g_sys_real.demo_id].stage_no, starts[g_sys_real.demo_id].x,
-                   starts[g_sys_real.demo_id].y, starts[g_sys_real.demo_id].z,
-                   starts[g_sys_real.demo_id].angle, starts[g_sys_real.demo_id].cam_yaw_step,
-                   starts[g_sys_real.demo_id].keys_file, starts[g_sys_real.demo_id].keys_addr);
+    demo_set_start(
+        g_demo_starts[g_sys_real.demo_id].stage_no, g_demo_starts[g_sys_real.demo_id].x,
+        g_demo_starts[g_sys_real.demo_id].y, g_demo_starts[g_sys_real.demo_id].z,
+        g_demo_starts[g_sys_real.demo_id].angle, g_demo_starts[g_sys_real.demo_id].cam_yaw_step,
+        g_demo_starts[g_sys_real.demo_id].keys_file, g_demo_starts[g_sys_real.demo_id].keys_addr);
     g_sys_real.demo_mode = DEMO_MODE_PLAY;
     string_clear_all();
     stage_init_next();

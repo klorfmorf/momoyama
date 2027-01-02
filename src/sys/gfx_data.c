@@ -7,17 +7,17 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vp screen_vp = { { { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2, G_MAXZ / 2, 0 }, { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2, G_MAXZ / 2, 0 } } };
+Vp g_gfx_data_screen_viewport = { { { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2, G_MAXZ / 2, 0 }, { SCREEN_WIDTH * 2, SCREEN_HEIGHT * 2, G_MAXZ / 2, 0 } } };
 
-Gfx g_screen_init_dl[] = {
+Gfx g_gfx_data_screen_init_dl[] = {
     gsDPPipeSync(),
-    gsSPViewport(&screen_vp),
+    gsSPViewport(&g_gfx_data_screen_viewport),
     gsDPSetScissor(G_SC_NON_INTERLACE, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
     gsSPEndDisplayList(),
 };
 
-Gfx g_string_dl[] = {
+Gfx g_gfx_data_string_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_COPY),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -35,7 +35,7 @@ Gfx g_string_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx texrect_1cycle_dl[] = {
+Gfx g_gfx_data_texrect_1cycle_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
@@ -54,7 +54,7 @@ static Gfx texrect_1cycle_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_init_dl[] = {
+Gfx g_gfx_data_sprite_init_dl[] = {
     gsDPPipeSync(),
     gsDPSetTexturePersp(G_TP_NONE),
     gsDPSetTextureLOD(G_TL_TILE),
@@ -66,7 +66,7 @@ Gfx g_sprite_init_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_copy_dl[] = {
+Gfx g_gfx_data_sprite_copy_dl[] = {
     gsDPSetCycleType(G_CYC_COPY),
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
     gsDPSetRenderMode(G_RM_NOOP, G_RM_NOOP2),
@@ -75,7 +75,7 @@ Gfx g_sprite_copy_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_decal_dl[] = {
+Gfx g_gfx_data_sprite_decal_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
@@ -84,7 +84,7 @@ Gfx g_sprite_decal_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_decal_aa_dl[] = {
+Gfx g_gfx_data_sprite_decal_aa_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
@@ -93,7 +93,7 @@ Gfx g_sprite_decal_aa_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_decal_bilerp_dl[] = {
+Gfx g_gfx_data_sprite_decal_bilerp_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_DECALRGBA),
@@ -102,7 +102,7 @@ Gfx g_sprite_decal_bilerp_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_prim_dl[] = {
+Gfx g_gfx_data_sprite_prim_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM),
@@ -111,7 +111,7 @@ Gfx g_sprite_prim_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_prim_bilerp_dl[] = {
+Gfx g_gfx_data_sprite_prim_bilerp_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM),
@@ -120,7 +120,7 @@ Gfx g_sprite_prim_bilerp_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx sprite_prim_aa_dl[] = {
+Gfx g_gfx_data_sprite_prim_aa_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM),
@@ -129,7 +129,7 @@ static Gfx sprite_prim_aa_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_prim_aa_bilerp_dl[] = {
+Gfx g_gfx_data_sprite_prim_aa_bilerp_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM),
@@ -138,7 +138,7 @@ Gfx g_sprite_prim_aa_bilerp_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_sprite_fill_dl[] = {
+Gfx g_gfx_data_sprite_fill_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_PRIMITIVE, G_CC_PRIMITIVE),
@@ -147,7 +147,7 @@ Gfx g_sprite_fill_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx texrect_copy_dl[] = {
+Gfx g_gfx_data_texrect_copy_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_COPY),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -164,7 +164,7 @@ static Gfx texrect_copy_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx fill_screen_dl[] = {
+Gfx g_gfx_data_fill_screen_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_FILL),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -173,7 +173,7 @@ static Gfx fill_screen_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_lit_opa_dl[] = {
+Gfx g_gfx_data_lit_opa_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -193,7 +193,7 @@ Gfx g_lit_opa_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_lit_tex_edge_dl[] = {
+Gfx g_gfx_data_lit_tex_edge_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -215,7 +215,7 @@ Gfx g_lit_tex_edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_prim_dl[] = {
+Gfx g_gfx_data_xlu_prim_dl[] = {
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetCombineMode(G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM),
     gsDPSetRenderMode(G_RM_AA_ZB_XLU_SURF, G_RM_AA_ZB_XLU_SURF2),
@@ -225,7 +225,7 @@ static Gfx xlu_prim_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_dl[] = {
+Gfx g_gfx_data_stage_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -246,7 +246,7 @@ Gfx g_stage_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_dl[] = {
+Gfx g_gfx_data_stage_fog_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -267,84 +267,84 @@ Gfx g_stage_fog_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_sky_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_sky_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x6B, 0x9C, 0xFF, 0xFF),
     gsSPFogPosition(970, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_light_blue_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_light_blue_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x89, 0xC5, 0xF5, 0xA0),
     gsSPFogPosition(930, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_orange_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_orange_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0xFF, 0x5D, 0x00, 0x30),
     gsSPFogPosition(970, 1000),
     gsSPEndDisplayList(),
 };
 
-static Gfx stage_fog_orange_2_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_orange_2_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0xFF, 0x5D, 0x00, 0x30),
     gsSPFogPosition(970, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_blue_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_blue_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x1B, 0x4B, 0xFE, 0xA0),
     gsSPFogPosition(950, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_night_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_night_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x00, 0x00, 0x37, 0xC0),
     gsSPFogPosition(800, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_castle_yellow_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_siro_yellow_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0xFA, 0xAA, 0x00, 0x01),
     gsSPFogPosition(900, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_castle_blue_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_siro_blue_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x00, 0x64, 0xFF, 0x04),
     gsSPFogPosition(900, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_castle_red_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_siro_red_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0xFF, 0x46, 0x00, 0x04),
     gsSPFogPosition(900, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_castle_teal_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_siro_teal_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0x00, 0x96, 0x96, 0x04),
     gsSPFogPosition(900, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_stage_fog_castle_white_dl[] = {
-    gsSPDisplayList(g_stage_fog_dl),
+Gfx g_gfx_data_stage_fog_siro_white_dl[] = {
+    gsSPDisplayList(g_gfx_data_stage_fog_dl),
     gsDPSetFogColor(0xDC, 0xF0, 0xFF, 0x04),
     gsSPFogPosition(900, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_xlu_tex_dl[] = {
+Gfx g_gfx_data_xlu_tex_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -360,7 +360,7 @@ Gfx g_xlu_tex_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx fog_opa_dl[] = {
+Gfx g_gfx_data_fog_opa_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -384,7 +384,7 @@ static Gfx fog_opa_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_tex_2_dl[] = {
+Gfx g_gfx_data_xlu_tex_2_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -400,7 +400,7 @@ static Gfx xlu_tex_2_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_xlu_decal_dl[] = {
+Gfx g_gfx_data_xlu_decal_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -422,7 +422,7 @@ Gfx g_xlu_decal_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx common_dl[] = {
+Gfx g_gfx_data_common_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -437,8 +437,8 @@ static Gfx common_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_water_dl[] = {
-    gsSPDisplayList(common_dl),
+Gfx g_gfx_data_water_dl[] = {
+    gsSPDisplayList(g_gfx_data_common_dl),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
     gsSPSetGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
@@ -449,36 +449,36 @@ Gfx g_water_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_water_fog_sky_dl[] = {
-    gsSPDisplayList(g_water_dl),
+Gfx g_gfx_data_water_fog_sky_dl[] = {
+    gsSPDisplayList(g_gfx_data_water_dl),
     gsDPSetFogColor(0x6B, 0x9C, 0xFF, 0xFF),
     gsSPFogPosition(970, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_water_fog_orange_dl[] = {
-    gsSPDisplayList(g_water_dl),
+Gfx g_gfx_data_water_fog_orange_dl[] = {
+    gsSPDisplayList(g_gfx_data_water_dl),
     gsDPSetFogColor(0xFF, 0x5D, 0x00, 0x30),
     gsSPFogPosition(970, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_water_fog_night_dl[] = {
-    gsSPDisplayList(g_water_dl),
+Gfx g_gfx_data_water_fog_night_dl[] = {
+    gsSPDisplayList(g_gfx_data_water_dl),
     gsDPSetFogColor(0x00, 0x00, 0x37, 0xC0),
     gsSPFogPosition(800, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_water_fog_black_dl[] = {
-    gsSPDisplayList(g_water_dl),
+Gfx g_gfx_data_water_fog_black_dl[] = {
+    gsSPDisplayList(g_gfx_data_water_dl),
     gsDPSetFogColor(0x00, 0x00, 0x00, 0xC0),
     gsSPFogPosition(800, 1000),
     gsSPEndDisplayList(),
 };
 
-Gfx g_decal_tex_edge_dl[] = {
-    gsSPDisplayList(common_dl),
+Gfx g_gfx_data_decal_tex_edge_dl[] = {
+    gsSPDisplayList(g_gfx_data_common_dl),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
     gsSPSetGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BACK | G_LIGHTING | G_SHADING_SMOOTH),
@@ -490,35 +490,35 @@ Gfx g_decal_tex_edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_0_dl[] = {
+Gfx g_gfx_data_joy_cam_part_0_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_1_dl[] = {
+Gfx g_gfx_data_joy_cam_part_1_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_2_dl[] = {
+Gfx g_gfx_data_joy_cam_part_2_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_3_dl[] = {
+Gfx g_gfx_data_joy_cam_part_3_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_4_dl[] = {
+Gfx g_gfx_data_joy_cam_part_4_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_5_dl[] = {
+Gfx g_gfx_data_joy_cam_part_5_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_joy_cam_part_6_dl[] = {
+Gfx g_gfx_data_joy_cam_part_6_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_clear_depth_dl[] = {
+Gfx g_gfx_data_clear_depth_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_FILL),
     gsDPSetRenderMode(G_RM_NOOP, G_RM_NOOP2),
@@ -530,7 +530,7 @@ Gfx g_clear_depth_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx shade_dl[] = {
+Gfx g_gfx_data_shade_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -548,17 +548,17 @@ static Gfx shade_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_clear_depth_branch_dl[] = {
-    gsSPDisplayList(g_clear_depth_dl),
+Gfx g_gfx_data_clear_depth_branch_dl[] = {
+    gsSPDisplayList(g_gfx_data_clear_depth_dl),
 };
 
-static Gfx depth_img_dl[] = {
+Gfx g_gfx_data_depth_img_dl[] = {
     gsDPSetColorImage(G_IM_FMT_RGBA, G_IM_SIZ_4b, SCREEN_WIDTH, 0x00000000),
-    gsSPDisplayList(shade_dl),
+    gsSPDisplayList(g_gfx_data_shade_dl),
     gsSPEndDisplayList(),
 };
 
-Gfx g_xlu_shade_dl[] = {
+Gfx g_gfx_data_xlu_shade_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -573,7 +573,7 @@ Gfx g_xlu_shade_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_afterline_12_dl[] = {
+Gfx g_gfx_data_afterline_12_dl[] = {
     gsSP2Triangles(0, 1, 2, 0, 2, 1, 0, 0),
     gsSP1Quadrangle(1, 3, 2, 3, 0),
     gsSP2Triangles(2, 3, 4, 0, 4, 3, 2, 0),
@@ -587,8 +587,8 @@ Gfx g_afterline_12_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_afterline_24_dl[] = {
-    gsSPDisplayList(g_afterline_12_dl),
+Gfx g_gfx_data_afterline_24_dl[] = {
+    gsSPDisplayList(g_gfx_data_afterline_12_dl),
     gsSP2Triangles(12, 13, 14, 0, 14, 13, 12, 0),
     gsSP1Quadrangle(13, 15, 14, 15, 0),
     gsSP2Triangles(14, 15, 16, 0, 16, 15, 14, 0),

@@ -8,20 +8,20 @@
 #include "sys/pic.h"
 #include "sys/sys.h"
 #include "files/enums.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-static ObjSpriteTex sprite_tex[5] = {
-    { 32, 32, 1, 0, 0, g_wave_uty_buffer, 0, 0 },
-    { 32, 32, 9, 0, 0, g_wave_uty_buffer + 0x200, 0, 0 },
-    { 32, 32, 16, 0, 0, g_wave_uty_buffer + 0x600, 0, 0 },
-    { 64, 24, 1, 0, 0, g_wave_uty_buffer + 0xE00, 0, 0 },
-    { 64, 48, 1, 0, 0, g_wave_uty_buffer + 0x1100, 0, 0 },
+ObjSpriteTex g_sprite_tex[5] = {
+    { 32, 32, 1, 0, 0, g_wave_uty_buf, 0, 0 },
+    { 32, 32, 9, 0, 0, g_wave_uty_buf + 0x200, 0, 0 },
+    { 32, 32, 16, 0, 0, g_wave_uty_buf + 0x600, 0, 0 },
+    { 64, 24, 1, 0, 0, g_wave_uty_buf + 0xE00, 0, 0 },
+    { 64, 48, 1, 0, 0, g_wave_uty_buf + 0x1100, 0, 0 },
 };
 
-ObjSpriteTex g_status_textures[25] = {
+ObjSpriteTex g_sprite_status_textures[25] = {
     { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
     { 64, 32, 16, 0, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX, 0 },
     { 64, 32, 16, 0, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX, 0 },
@@ -49,7 +49,7 @@ ObjSpriteTex g_status_textures[25] = {
     { 64, 32, 16, 0, 0, g_status_tex_helmet, FILE_STATUS_UNI_TEX, 0 },
 };
 
-static ObjSpritePart parts[11] = {
+ObjSpritePart g_sprite_parts[11] = {
     { 0xC000, 32, 32, 0, 0, 0, 0 },
     { 0x4000, 16, 16, 0, 0, 0, 0 },
     { 0x0000, 16, 16, 16, 0, 512, 0 },
@@ -67,8 +67,8 @@ static ObjSpritePart parts[11] = {
 
 void sprite_init_textures(void)
 {
-    g_sys->sprite_tex_table = sprite_tex;
-    file_queue_add(&g_sprite_req);
+    g_sys->sprite_tex_table = g_sprite_tex;
+    file_queue_add(&g_pic_sprite_req);
 }
 
 void sprite_set_unk_c5f7c(int value)

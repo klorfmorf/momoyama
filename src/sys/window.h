@@ -158,14 +158,14 @@ void window_clear_text(int id);
 void window_clear_entry(int id, int index);
 int window_get_open_mask(void);
 
-extern unsigned char g_char_widths[96];
+extern unsigned char g_window_char_widths[96];
 extern WindowStyle g_window_styles[12];
-extern unsigned char g_font[];
-extern unsigned int g_font_pal_white[];
-extern unsigned int g_font_pal_yellow[];
-extern unsigned int g_font_pal_red[];
-extern unsigned int g_font_pal_blue[];
-extern unsigned int g_font_pal_green[];
-extern Window *g_windows[3];
+extern unsigned char g_window_font[];
+extern unsigned int g_window_font_pal_white[];
+extern unsigned int g_window_font_pal_yellow[];
+extern unsigned int g_window_font_pal_red[];
+extern unsigned int g_window_font_pal_blue[];
+extern unsigned int g_window_font_pal_green[];
+extern Window *g_window_windows[3];
 
 #endif  // SYS_WINDOW_H

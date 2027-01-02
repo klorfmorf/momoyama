@@ -22,9 +22,17 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = {
-    bomber_kijiguruma_wait, bomber_kijiguruma_coast, bomber_kijiguruma_recharge, bomber_kijiguruma_brake, bomber_kijiguruma_charge,
-    NULL, NULL, NULL, bomber_nagasibina_hold, bomber_nagasibina_swing,
+TaskFunc g_bomber_kijiguruma_states[] = {
+    bomber_kijiguruma_wait,
+    bomber_kijiguruma_coast,
+    bomber_kijiguruma_recharge,
+    bomber_kijiguruma_brake,
+    bomber_kijiguruma_charge,
+    NULL,
+    NULL,
+    NULL,
+    bomber_nagasibina_hold,
+    bomber_nagasibina_swing,
 };
 // clang-format on
 
@@ -55,7 +63,7 @@ void bomber_kijiguruma_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_kijiguruma_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_enes_remove(task);

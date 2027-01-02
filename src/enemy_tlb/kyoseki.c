@@ -88,10 +88,10 @@ void kyoseki_wait_hit(Task *task, ObjSolid *obj)
                  || attacker->hit_kind == HIT_KIND_PL_BLUNT_3
                  || attacker->hit_kind == HIT_KIND_PL_BLADE_2
                  || attacker->hit_kind == HIT_KIND_PL_BLADE_3)
-                && (g_save.wpn_level[0] == 1 || g_save.wpn_level[1] == 1 || g_save.wpn_level[2] == 1
-                    || g_save.wpn_level[3] == 1 || g_save.wpn_level[0] == 2
-                    || g_save.wpn_level[1] == 2 || g_save.wpn_level[2] == 2
-                    || g_save.wpn_level[3] == 2)) {
+                && (g_save.weapon_level[0] == 1 || g_save.weapon_level[1] == 1
+                    || g_save.weapon_level[2] == 1 || g_save.weapon_level[3] == 1
+                    || g_save.weapon_level[0] == 2 || g_save.weapon_level[1] == 2
+                    || g_save.weapon_level[2] == 2 || g_save.weapon_level[3] == 2)) {
                 PRINTF(("ATK: LEVEL 2 !!\n"));
                 (*SdSet2)(0x24F);
                 (*SdSet2)(0x119);

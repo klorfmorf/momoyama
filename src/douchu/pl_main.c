@@ -28,8 +28,8 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static PlCtrl controls[2];
-static unsigned char unused[56];
+PlCtrl g_pl_main_controls[2];
+unsigned char g_pl_main_unused[56];
 
 // clang-format on
 
@@ -81,10 +81,10 @@ void pl_main_starter_init(Task *parent, ObjSolid *obj)
     g_pl_1 = tsk_create_model_last_from(parent, pl_main_setup, 0, 0, g_sys->next_pos.x,
                                         g_sys->next_pos.y, g_sys->next_pos.z, 0,
                                         g_sys->next_pos.direction, 0, 0.1f, 0.1f, 0.1f, 0, 0);
-    g_pl_1->Pcontrol = &controls[0];
+    g_pl_1->Pcontrol = &g_pl_main_controls[0];
 
     for (i = 0; i < sizeof(PlCtrl) / sizeof(unsigned int); i++) {
-        clear = (unsigned int *)&controls[0];
+        clear = (unsigned int *)&g_pl_main_controls[0];
         *clear++ = 0;
     }
 
@@ -95,7 +95,7 @@ void pl_main_starter_init(Task *parent, ObjSolid *obj)
     math_copy_pos(g_pl_shadow_obj, g_pl_1_sld);
     g_pl_1->Pcharacter = g_stats.character;
     pl_act_init_shadow(g_pl_shadow_obj);
-    g_pl_1->contact = g_hit_vector;
+    g_pl_1->contact = g_pl_init_hit_vector;
     pl_init_rebind_files();
     cam_main_create();
     g_pl_1->Pcamera = g_cam_task;
@@ -145,7 +145,7 @@ void pl_main_before(Task *task, ObjSolid *obj)
         }
     }
 
-    task->Pcontrol->charge_level = pl_act_charge_wpn(task);
+    task->Pcontrol->charge_level = pl_act_charge_weapon(task);
 
     if (g_sys_real.pl_event_mode & 1) {
         return;

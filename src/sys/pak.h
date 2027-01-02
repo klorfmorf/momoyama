@@ -68,6 +68,6 @@ void pak_write_test_pattern_2(void);
 void pak_print_dir(void);
 void sc_pak_delete(void);
 
-extern MemPak *g_mem_pak;
+extern MemPak *g_pak_mem_pak_ptr;
 
 #endif  // SYS_PAK_H

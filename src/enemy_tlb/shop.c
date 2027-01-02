@@ -33,7 +33,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static float tensouki_places[2][9] = {
+float g_shop_tensouki_places[2][9] = {
     { -121.8f, 66.1f, 277.0f, 0.24f, -89.3f, 216.1f, 55.3f, -56.5f, 594.7f },
     { 121.8f, 66.1f, 227.0f, -0.24f, -89.3f, 216.1f, -55.3f, -56.5f, 594.7f },
 };

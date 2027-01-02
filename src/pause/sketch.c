@@ -28,18 +28,18 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static AnimeCam cam = {
+AnimeCam g_sketch_cam = {
     { 0.0f, 0.0f, 100.0f }, { 0.0f, 0.0f, 0.0f }, 0, 0xA00, 50.0f, 2000.0f, { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 
-static AnimeLight light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
+AnimeLight g_sketch_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
 
-static AnimeAmbient ambient = { { 0x80, 0x80, 0x80 }, 0 };
+AnimeAmbient g_sketch_ambient = { { 0x80, 0x80, 0x80 }, 0 };
 
-static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_PAUSE_UNI, 0 };
+unsigned short g_sketch_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_PAUSE_UNI, 0 };
 
-static Gfx copy_dl[] = {
+Gfx g_sketch_copy_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_COPY),
     gsDPSetTexturePersp(G_TP_NONE),
@@ -57,55 +57,56 @@ static Gfx copy_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx scissor_dl[] = {
+Gfx g_sketch_scissor_dl[] = {
     gsDPPipeSync(),
     gsDPSetScissor(G_SC_NON_INTERLACE, 92, 80, 260, 192),
-    gsSPDisplayList(g_lit_opa_dl),
+    gsSPDisplayList(g_gfx_data_lit_opa_dl),
     gsSPEndDisplayList(),
 };
 
-static Gfx unscissor_dl[] = {
+Gfx g_sketch_unscissor_dl[] = {
     gsDPPipeSync(),
     gsDPSetScissor(G_SC_NON_INTERLACE, 0, 0, 320, 240),
     gsSPEndDisplayList(),
 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short camera_angle[] = { 0x118, 0x119, 0x11A, 0x11B, 0 };
+// 視点切替
+unsigned short g_sketch_cam_angle[] = { 0x118, 0x119, 0x11A, 0x11B, 0 };
 #endif
 
 // <<<<< bss >>>>>
-static int back_tex;
-static int icons;
-static int icons_2;
-static Gfx fade_dl[8];
+int g_sketch_back_tex;
+int g_sketch_icons;
+int g_sketch_icons_2;
+Gfx g_sketch_fade_dl[8];
 // clang-format on
 
 void sketch_load_tex(void)
 {
-    wave_uty_load_list(files);
-    back_tex = yamamoto_alloc_tex(288, 208, 16, 0, g_pause_uni_tex_1, FILE_PAUSE_UNI);
-    icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_2, FILE_PAUSE_UNI);
-    icons_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
+    wave_uty_load_list(g_sketch_files);
+    g_sketch_back_tex = yamamoto_alloc_tex(288, 208, 16, 0, g_pause_uni_tex_1, FILE_PAUSE_UNI);
+    g_sketch_icons = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_2, FILE_PAUSE_UNI);
+    g_sketch_icons_2 = yamamoto_alloc_tex(64, 32, 16, 0, g_pause_uni_tex_3, FILE_PAUSE_UNI);
 }
 
 void sketch_free_tex(void)
 {
-    yamamoto_free_tex(back_tex);
-    yamamoto_free_tex(icons);
-    yamamoto_free_tex(icons_2);
+    yamamoto_free_tex(g_sketch_back_tex);
+    yamamoto_free_tex(g_sketch_icons);
+    yamamoto_free_tex(g_sketch_icons_2);
 }
 
 Gfx *sketch_begin_copy(Gfx *gfx)
 {
-    gSPDisplayList(gfx++, copy_dl);
+    gSPDisplayList(gfx++, g_sketch_copy_dl);
     gSPEndDisplayList(gfx);
     return gfx;
 }
 
 Gfx *sketch_draw_tile(Gfx *gfx, int x, int y, int width, int height, int sprite, int s, int t)
 {
-    ObjSpriteTex *entry = &g_tex_table[sprite];
+    ObjSpriteTex *entry = &g_yamamoto_tex_table[sprite];
     unsigned short *texels = (unsigned short *)GetAddress((int)entry->data, entry->file);
     int right;
     int bottom;
@@ -349,8 +350,8 @@ Task *cmap_create(Task *task, int draw_list, int unused, int castle, int floor, 
                   unsigned char *bits)
 {
     Task *cmap = tsk_create_model_last_from(
-        task, cmap_main, cmap_data_get_floor_model(castle, floor, bits), scissor_dl, 0.0f, 0.0f,
-        0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_PAUSE_UNI, 0);
+        task, cmap_main, cmap_data_get_floor_model(castle, floor, bits), g_sketch_scissor_dl, 0.0f,
+        0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_PAUSE_UNI, 0);
     CmapWork *L;
     ObjSolid *node;
     ObjSolid *model;
@@ -405,12 +406,12 @@ Task *cmap_create(Task *task, int draw_list, int unused, int castle, int floor, 
 
     node = yamamoto_alloc_solid_back(cmap, draw_list);
     if (node != NULL) {
-        node->init_glist = scissor_dl;
+        node->init_glist = g_sketch_scissor_dl;
     }
 
     node = yamamoto_alloc_solid_back(cmap, draw_list + 2);
     if (node != NULL) {
-        node->init_glist = unscissor_dl;
+        node->init_glist = g_sketch_unscissor_dl;
     }
 
     PRINTF(("cmap_create: out \n"));
@@ -425,7 +426,7 @@ int sketch_get_floor_y(int index, int count)
 void sketchback_main(Task *panel, ObjSolid *obj)
 {
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
-    static char *camera_angle[] = { "Camera\x01 Angle" };
+    static char *g_sketch_cam_angle[] = { "Camera\x01 Angle" };
 #endif
     Gfx *gfx;
     int x;
@@ -468,7 +469,7 @@ void sketchback_main(Task *panel, ObjSolid *obj)
     for (row = 0; row < 208; row += 52) {
         for (i = 0; i < 9; i++) {
             col = i * 32;
-            gfx = sketch_draw_tile(gfx, x + col, y + row, 32, 52, back_tex, col, row);
+            gfx = sketch_draw_tile(gfx, x + col, y + row, 32, 52, g_sketch_back_tex, col, row);
         }
     }
 
@@ -485,7 +486,7 @@ void sketchback_main(Task *panel, ObjSolid *obj)
     gfx = yamamoto_draw_text(gfx, x + 0xD2, y + 0x3C,
                              (unsigned char *)cmap_data_get_floor_name(L->castle, L->floor));
     yamamoto_set_font_size(10, 12, 0, 2);
-    gfx = yamamoto_draw_text(gfx, x + 0xEF, y + 0x13, (unsigned char *)camera_angle);
+    gfx = yamamoto_draw_text(gfx, x + 0xEF, y + 0x13, (unsigned char *)g_sketch_cam_angle);
     yamamoto_set_font_size(10, 8, 1, 4);
 
     for (i = 1; i <= L->floor_count; i++) {
@@ -502,7 +503,7 @@ void sketchback_main(Task *panel, ObjSolid *obj)
     gfx = yamamoto_draw_text(gfx, x + 210, y + 68,
                              (unsigned char *)cmap_data_get_floor_name(L->castle, L->floor));
     yamamoto_set_font_size(8, 12, 0, -1);
-    gfx = yamamoto_draw_text(gfx, x + 239, y + 14, (unsigned char *)camera_angle[0]);
+    gfx = yamamoto_draw_text(gfx, x + 239, y + 14, (unsigned char *)g_sketch_cam_angle[0]);
     yamamoto_set_font_size(8, 12, 1, 4);
 
     for (i = 1; i <= L->floor_count; i++) {
@@ -617,26 +618,26 @@ Task *sketchback_create(Task *task, int x, int y, int draw_list, int unused_a, i
     }
 
     L->floor_count = cmap_data_get_floor_count(castle);
-    write_sprite(L->sprite_screen, 222, 11, 16, 16, icons, 48, 0);
-    write_sprite(L->sprite_screen, 222, 26, 16, 16, icons, 48, 16);
+    write_sprite(L->sprite_screen, 222, 11, 16, 16, g_sketch_icons, 48, 0);
+    write_sprite(L->sprite_screen, 222, 26, 16, 16, g_sketch_icons, 48, 16);
 
     for (i = 0; i < L->floor_count; i++) {
         write_sprite(L->sprite_screen, 16, sketch_get_floor_y(i + 1, L->floor_count), 32, 16,
-                     icons_2, 0, 0);
+                     g_sketch_icons_2, 0, 0);
     }
 
-    L->arrow_next = write_sprite(L->sprite_screen, 148, 56, 16, 16, icons_2, 0, 16);
-    L->arrow_prev = write_sprite(L->sprite_screen, 148, 168, 16, 16, icons_2, 16, 16);
+    L->arrow_next = write_sprite(L->sprite_screen, 148, 56, 16, 16, g_sketch_icons_2, 0, 16);
+    L->arrow_prev = write_sprite(L->sprite_screen, 148, 168, 16, 16, g_sketch_icons_2, 16, 16);
 
     switch (g_save.castle_key_held[castle]) {
         case 1:
-            write_sprite(L->sprite_screen, 20, 169, 24, 24, icons, 0, 0);
+            write_sprite(L->sprite_screen, 20, 169, 24, 24, g_sketch_icons, 0, 0);
             break;
         case 2:
-            write_sprite(L->sprite_screen, 44, 169, 24, 24, icons_2, 32, 0);
+            write_sprite(L->sprite_screen, 44, 169, 24, 24, g_sketch_icons_2, 32, 0);
             break;
         case 3:
-            write_sprite(L->sprite_screen, 68, 169, 24, 24, icons, 24, 0);
+            write_sprite(L->sprite_screen, 68, 169, 24, 24, g_sketch_icons, 24, 0);
             break;
     }
 
@@ -883,7 +884,7 @@ Task *sketch_create(Task *task, int character, int unused_a, int unused_b, int u
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&ambient + ANIME_KIND_AMBIENT;
+    node->AModel = (unsigned int)&g_sketch_ambient + ANIME_KIND_AMBIENT;
     node->header.pri = 0;
 
     node = (ObjSolid *)obj_alloc_back(sketch, 2, 1);
@@ -894,7 +895,7 @@ Task *sketch_create(Task *task, int character, int unused_a, int unused_b, int u
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&light + ANIME_KIND_LIGHT;
+    node->AModel = (unsigned int)&g_sketch_light + ANIME_KIND_LIGHT;
     node->header.pri = 0;
 
     L->view_point = 1;
@@ -926,7 +927,7 @@ Task *sketch_create(Task *task, int character, int unused_a, int unused_b, int u
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&cam + ANIME_KIND_CAM;
+    node->AModel = (unsigned int)&g_sketch_cam + ANIME_KIND_CAM;
     node->header.pri = 4;
     node->sx = node->sy = node->sz = 1.0f;
 
@@ -983,7 +984,7 @@ void sketch_fade_in(Task *sketch, ObjSolid *obj)
         return;
     }
 
-    gfx = fade_dl;
+    gfx = g_sketch_fade_dl;
 
     if (L->fade_obj != NULL) {
         L->fade_obj->init_glist = ANIME_COPY_GLIST(gfx, 0);
@@ -1010,7 +1011,7 @@ void sketch_fade_out(Task *sketch, ObjSolid *obj)
     }
 
     PRINTF(("sketch_fade_out: end \n"));
-    gfx = fade_dl;
+    gfx = g_sketch_fade_dl;
 
     if (L->fade_obj != NULL) {
         L->fade_obj->init_glist = ANIME_COPY_GLIST(gfx, 0);

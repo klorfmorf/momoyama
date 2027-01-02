@@ -61,8 +61,8 @@ int pl_change_add_health(signed char count);
 int pl_change_read_c_btns(Task *task);
 int pl_change_can_use_magic(Task *task);
 int pl_change_can_cancel_magic(Task *task);
-int pl_change_is_wpn_switch_locked(Task *task);
-int pl_change_switch_next_wpn(Task *task);
+int pl_change_is_weapon_switch_locked(Task *task);
+int pl_change_switch_next_weapon(Task *task);
 int pl_change_can_switch_chr(Task *task);
 void pl_change_reset_work_flags(Task *task);
 void pl_change_replace_models(Task *task);
@@ -72,7 +72,7 @@ int pl_change_switch_next_chr(Task *task);
 void Pl_chr_change(Task *task, unsigned char character);
 void pl_change_start_as_chr(Task *task, unsigned char character);
 
-extern unsigned short g_model_file_ids[];
-extern int g_model_file_addrs[];
+extern unsigned short g_pl_change_model_file_ids[];
+extern int g_pl_change_model_file_addrs[];
 
 #endif  // DOUCHU_PL_CHANGE_H

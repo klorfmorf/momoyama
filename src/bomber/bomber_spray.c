@@ -18,11 +18,20 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc put_steps[] = { bomber_spray_put, bomber_spray_put };
+TaskFunc g_bomber_spray_put_steps[] = {
+    bomber_spray_put,
+    bomber_spray_put,
+};
 
-static TaskFunc cull_steps[] = { bomber_spray_cull, bomber_spray_cull };
+TaskFunc g_bomber_spray_cull_steps[] = {
+    bomber_spray_cull,
+    bomber_spray_cull,
+};
 
-static TaskFunc fade_steps[] = { bomber_spray_fade, bomber_spray_fade };
+TaskFunc g_bomber_spray_fade_steps[] = {
+    bomber_spray_fade,
+    bomber_spray_fade,
+};
 // clang-format on
 
 void bomber_spray_init(Task *task, ObjSolid *obj)
@@ -46,9 +55,9 @@ void bomber_spray_main(Task *task, ObjSolid *obj)
     }
 
     spot = (ObjSolid *)task->obj_head;
-    cull_steps[BOMBER_EFFECT_WORK(task)->move](task, spot);
+    g_bomber_spray_cull_steps[BOMBER_EFFECT_WORK(task)->move](task, spot);
     spot = (ObjSolid *)task->obj_head;
-    fade_steps[BOMBER_EFFECT_WORK(task)->mode](task, spot);
+    g_bomber_spray_fade_steps[BOMBER_EFFECT_WORK(task)->mode](task, spot);
     spot = (ObjSolid *)task->obj_head;
     game = BOMBER_WORK(task)->game;
 
@@ -183,7 +192,7 @@ Task *bomber_spray_create(Task *task, unsigned char mode, float size, float grow
         BOMBER_SPRAY_SOLID_WORK(spot)->env_b = env_b;
         BOMBER_SPRAY_SOLID_WORK(spot)->prim_a = prim_a;
         BOMBER_SPRAY_SOLID_WORK(spot)->env_a = env_a;
-        put_steps[0](effect, spot);
+        g_bomber_spray_put_steps[0](effect, spot);
     }
 
     return effect;
@@ -271,7 +280,7 @@ Task *bomber_spray_add(Task *effect, float size, float grow, unsigned char prim_
         BOMBER_SPRAY_SOLID_WORK(spot)->env_a = env_a;
 
         type = BOMBER_EFFECT_WORK(effect)->move;
-        put_steps[type](effect, spot);
+        g_bomber_spray_put_steps[type](effect, spot);
     }
 }
 

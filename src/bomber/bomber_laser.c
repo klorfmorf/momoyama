@@ -24,7 +24,12 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned char (*states[])(Task *, ObjSolid *) = { bomber_laser_burst, bomber_laser_fade, NULL, NULL };
+unsigned char (*g_bomber_laser_states[])(Task *, ObjSolid *) = {
+    bomber_laser_burst,
+    bomber_laser_fade,
+    NULL,
+    NULL,
+};
 // clang-format on
 
 void bomber_laser_init(Task *task, ObjSolid *obj)
@@ -107,7 +112,7 @@ void bomber_laser_hit(Task *task, ObjSolid *obj)
     ObjSolid *second;
     Vec3f dir;
 
-    if (states[BOMBER_WORK(task)->state](task, obj) || bomber_util_is_out(task)) {
+    if (g_bomber_laser_states[BOMBER_WORK(task)->state](task, obj) || bomber_util_is_out(task)) {
         bomber_bigs_remove(task);
         return;
     }

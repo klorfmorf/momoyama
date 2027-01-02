@@ -17,12 +17,14 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static int backdrop_texels[4] = {
-    (int)g_haikei_sunset_tex_1, (int)g_haikei_sky_tex_1,
-    (int)g_haikei_space_tex_1, (int)g_haikei_sunset_tex_1,
+int g_bomber_backdrop_tex[4] = {
+    (int)g_haikei_sunset_tex_1,
+    (int)g_haikei_sky_tex_1,
+    (int)g_haikei_space_tex_1,
+    (int)g_haikei_sunset_tex_1,
 };
 
-static int palettes[4] = {
+int g_bomber_backdrop_pals[4] = {
     (int)(g_haikei_sunset_tex_1 + 640 * 240), (int)(g_haikei_sky_tex_1 + 640 * 240),
     (int)(g_haikei_space_tex_1 + 640 * 240), (int)(g_haikei_sunset_tex_1 + 640 * 240),
 };
@@ -48,8 +50,8 @@ void bomber_backdrop_init(Task *task, ObjSolid *obj)
     image = (ObjGbg *)obj_alloc_back(task, 5, 1);
     if (image != NULL) {
         file_id = g_bomber_util_files[room][3];
-        texels_offset = backdrop_texels[room];
-        palette_offset = palettes[room];
+        texels_offset = g_bomber_backdrop_tex[room];
+        palette_offset = g_bomber_backdrop_pals[room];
 
         image->header.pri = 0;
         image->flags = 0x8 | 0x1;

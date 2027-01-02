@@ -24,7 +24,7 @@ void diary_frame_set_uv(Vtx *vtx, int x, int y, int width, int height)
         height = 120;
     }
 
-    s = ((unsigned int)(g_frame_buffers[g_sys->cur_frame_buf] + (x + y * SCREEN_WIDTH)) & 7) << 5;
+    s = ((unsigned int)(g_frame_bufs[g_sys->cur_frame_buf] + (x + y * SCREEN_WIDTH)) & 7) << 5;
     vtx[0].v.tc[1] = height << shift;
     vtx[0].v.tc[0] = s;
     vtx[1].v.tc[0] = s;
@@ -72,7 +72,7 @@ Gfx *diary_frame_grab_edge(Gfx *gfx, int row, int x, int y, int width, int heigh
     }
 
     gDPLoadTextureTile(gfx++,
-                       ((unsigned int)g_frame_buffers[g_sys->cur_frame_buf]
+                       ((unsigned int)g_frame_bufs[g_sys->cur_frame_buf]
                         + (x + y * SCREEN_WIDTH) * sizeof(unsigned short))
                            & ~7,
                        G_IM_FMT_RGBA, G_IM_SIZ_16b, SCREEN_WIDTH, SCREEN_HEIGHT, 0, 0, lrs, lrt, 0,
@@ -95,7 +95,7 @@ Gfx *diary_frame_draw(Gfx *gfx, Vtx *vtx, int x, int y, int width, int height,
         return gfx;
     }
 
-    gSPDisplayList(gfx++, g_copy_mode_dl);
+    gSPDisplayList(gfx++, g_gnote_copy_mode_dl);
     image = OS_K0_TO_PHYSICAL(buffer);
     gDPSetColorImage(gfx++, G_IM_FMT_RGBA, g_sys->frame_buf_bits_per_pixel, 8, image);
     gfx = diary_frame_grab_edge(gfx, 0, x, y, 8, 120);
@@ -105,10 +105,10 @@ Gfx *diary_frame_draw(Gfx *gfx, Vtx *vtx, int x, int y, int width, int height,
     gfx = diary_frame_grab_edge(gfx, 2, x, y, 256, 8);
     bottom = y + height - 8;
     gfx = diary_frame_grab_edge(gfx, 3, x, bottom, 256, 8);
-    gSPDisplayList(gfx++, g_lit_opa_dl);
+    gSPDisplayList(gfx++, g_gfx_data_lit_opa_dl);
     gDPSetCycleType(gfx++, G_CYC_1CYCLE);
     gDPSetColorImage(gfx++, G_IM_FMT_RGBA, g_sys->frame_buf_bits_per_pixel, SCREEN_WIDTH,
-                     OS_K0_TO_PHYSICAL(g_frame_buffers[g_sys->cur_frame_buf]));
+                     OS_K0_TO_PHYSICAL(g_frame_bufs[g_sys->cur_frame_buf]));
     gSPClearGeometryMode(gfx++, G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
     gSPSetGeometryMode(gfx++, G_LIGHTING | G_CULL_BACK);
     gSPTexture(gfx++, 0x8000, 0x8000, 0, G_TX_RENDERTILE, G_ON);

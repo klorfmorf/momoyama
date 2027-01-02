@@ -4,9 +4,9 @@
 #include "common.h"
 
 typedef enum StageGroup {
-    STAGE_GROUP_CASTLE = 0,
-    STAGE_GROUP_ROAD = 1,
-    STAGE_GROUP_TOWN = 2,
+    STAGE_GROUP_SIRO = 0,
+    STAGE_GROUP_DOUCHU = 1,
+    STAGE_GROUP_MACHI = 2,
     STAGE_GROUP_SHOP = 3,
     STAGE_GROUP_BOMBER = 4,
     STAGE_GROUP_BOSS3D = 5,
@@ -20,9 +20,9 @@ typedef enum StageGroup {
 } StageGroup;
 
 typedef enum StageFirst {
-    STAGE_FIRST_CASTLE = 0,
-    STAGE_FIRST_ROAD = 300,
-    STAGE_FIRST_TOWN = 350,
+    STAGE_FIRST_SIRO = 0,
+    STAGE_FIRST_DOUCHU = 300,
+    STAGE_FIRST_MACHI = 350,
     STAGE_FIRST_SHOP = 400,
     STAGE_FIRST_BOMBER = 540,
     STAGE_FIRST_BOSS3D = 544,

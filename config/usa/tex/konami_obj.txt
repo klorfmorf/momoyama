@@ -1,0 +1,4 @@
+I4_konami_end = 0x801D0590; // size:0x3C00 raw:32x960
+I4_konami_start = 0x801D4190; // size:0xA00 raw:32x160
+konami_start_pal = 0x801D4D28; // size:0x200 raw:16x16
+konami_end_pal = 0x801D4F30; // size:0x400 raw:16x32

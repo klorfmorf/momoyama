@@ -15,8 +15,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc side_inits[4] = {
-    bomber_hill_init, bomber_water_init, NULL, bomber_hill_init,
+TaskFunc g_bomber_course_side_inits[4] = {
+    bomber_hill_init,
+    bomber_water_init,
+    NULL,
+    bomber_hill_init,
 };
 // clang-format on
 
@@ -59,7 +62,7 @@ void bomber_course_init(Task *task, ObjSolid *obj)
     } while (--count != 0);
 
     game->tile_models = models;
-    ground = side_inits[g_sys->stage_nai_no];
+    ground = g_bomber_course_side_inits[g_sys->stage_nai_no];
     if (ground != NULL) {
         BOMBER_WORK(tsk_create_last(ground, 0))->game = game;
     }

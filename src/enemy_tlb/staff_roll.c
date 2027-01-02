@@ -63,7 +63,7 @@
 #include "gfx/staff_7/staff_7.h"
 #include "gfx/staff_8/staff_8.h"
 #include "gfx/staff_9/staff_9.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 typedef enum MagicStep {
     MAGIC_INIT_STEP = 0,
@@ -83,7 +83,7 @@ typedef enum KnekoState { KNEKO_COUNT = 0, KNEKO_COUNTED = 1, KNEKO_ALL_FOUND = 
 // clang-format off
 
 // <<<<< data >>>>>
-static SceneEntry scenes[14] = {
+SceneEntry g_staff_roll_scenes[14] = {
     { 0, 0, 0, 0, -84, 0, 0, -75, 68, 0x200, 0x200, { 0 }, FILE_RAM_START(demo_keys_84), FILE_DEMO_KEYS_84 },
     { 3, 0, 2, 0, 345, 2, -72, 130, 186, 0x300, 0, { 0 }, FILE_RAM_START(demo_keys_345), FILE_DEMO_KEYS_345 },
     { 2, 2, 2, 0, 389, 1, -161, 0, 210, 0x200, 0, { 0 }, FILE_RAM_START(demo_keys_389), FILE_DEMO_KEYS_389 },
@@ -100,7 +100,7 @@ static SceneEntry scenes[14] = {
     { 0, 23, 10, 0, -2 },
 };
 
-static PictureDesc pictures[33] = {
+PictureDesc g_staff_roll_pictures[33] = {
 #if defined(JAPAN_0) || defined(JAPAN_1)
     { 160, 50, 134, 13, (int)g_staff_0_tex_1, 0, FILE_STAFF_0 },
     { 160, 50, 116, 34, (int)g_staff_1_tex_1, 0, FILE_STAFF_1 },
@@ -172,7 +172,7 @@ static PictureDesc pictures[33] = {
 #endif
 };
 
-static Gfx dispname_dl[] = {
+Gfx g_staff_roll_dispname_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -191,7 +191,7 @@ static Gfx dispname_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx monotone_dl[] = {
+Gfx g_staff_roll_monotone_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -211,13 +211,13 @@ static Gfx monotone_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned short wave_ids[] = { FILE_STATUS_UNI_TEX, 0 };
+unsigned short g_staff_roll_wave_ids[] = { FILE_STATUS_UNI_TEX, 0 };
 
 // clang-format on
 
-static unsigned short *screen_copy;
-static unsigned char unused_buf[3600];
-static int kneko_tex;
+unsigned short *g_staff_roll_screen_copy;
+unsigned char g_staff_roll_unused_buf[3600];
+int g_staff_roll_kneko_tex;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
 Gfx *dispname_draw(Gfx *gfx, PictureDesc *desc, unsigned char alpha)
@@ -240,7 +240,7 @@ Gfx *dispname_draw(Gfx *gfx, PictureDesc *desc, unsigned char alpha)
     image = (*GetAddress)(desc->image, desc->file_id);
     palette = (image + 7 + desc->width * desc->height / 2) & ~7;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)dispname_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, FILE_STAFF_ROLL_TLB));
     gDPSetEnvColor(gfx++, 0, 0, 0, alpha);
 
     for (row = 0; row < rows; row++) {
@@ -298,7 +298,7 @@ Gfx *dispname_draw(Gfx *gfx, PictureDesc *desc, unsigned char alpha)
     image = (*GetAddress)(desc->image, desc->file_id);
     palette = (image + 7 + width * height / 2) & ~7;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)dispname_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_dispname_dl, FILE_STAFF_ROLL_TLB));
     gDPSetEnvColor(gfx++, 0, 0, 0, alpha);
 
     set_timg = _SHIFTL(G_SETTIMG, 24, 8) | _SHIFTL(G_IM_FMT_CI, 21, 3) | _SHIFTL(G_IM_SIZ_8b, 19, 2)
@@ -359,7 +359,7 @@ void dispname_task(Task *task, ObjSolid *obj)
 
     gfx = L->dl;
     obj->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gfx = dispname_draw(gfx, &pictures[L->index], L->alpha);
+    gfx = dispname_draw(gfx, &g_staff_roll_pictures[L->index], L->alpha);
     PRINTF(("dlp=%d \r", (gfx - L->dl) * sizeof(Gfx)));
 }
 
@@ -367,7 +367,7 @@ Task *dispname_delete(Task *task)
 {
     DispnameWork *L = DISPNAME_WORK(task);
 
-    (*wave_uty_clear_file)(pictures[L->index].file_id);
+    (*wave_uty_clear_file)(g_staff_roll_pictures[L->index].file_id);
 
     if (L->dl != NULL) {
         (*amem_free)(g_sys->memory_blocks, L->dl);
@@ -405,7 +405,7 @@ Task *dispname_create(Task *parent, int index)
         return NULL;
     }
 
-    (*wave_uty_load)(pictures[index].file_id);
+    (*wave_uty_load)(g_staff_roll_pictures[index].file_id);
     header = task;
     header->status = 0;
     L = DISPNAME_WORK(task);
@@ -427,8 +427,8 @@ Task *dispname_create(Task *parent, int index)
 
 void monotone_copy_screen(void)
 {
-    unsigned short *fb = g_frame_buffers[g_sys->cur_frame_buf];
-    unsigned char *dst = (unsigned char *)screen_copy;
+    unsigned short *fb = g_frame_bufs[g_sys->cur_frame_buf];
+    unsigned char *dst = (unsigned char *)g_staff_roll_screen_copy;
     unsigned short *tile;
     int tile_y;
     int tile_x;
@@ -473,9 +473,9 @@ Gfx *monotone_draw(Gfx *gfx, unsigned char prim_r, unsigned char prim_g, unsigne
     int bottom;
     int col;
     int row;
-    unsigned short *image = screen_copy;
+    unsigned short *image = g_staff_roll_screen_copy;
 
-    gSPDisplayList(gfx++, (*GetAddress)((int)monotone_dl, FILE_STAFF_ROLL_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_staff_roll_monotone_dl, FILE_STAFF_ROLL_TLB));
     gDPSetPrimColor(gfx++, 0, 0, prim_r, prim_g, prim_b, 255);
     gDPSetEnvColor(gfx++, env_r, env_g, env_b, (unsigned char)env_a);
 
@@ -752,23 +752,29 @@ Task *tfade_create(Task *parent)
 
 void kneko_load(void)
 {
-    (*wave_uty_load_list)(wave_ids);
-    kneko_tex = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
+    (*wave_uty_load_list)(g_staff_roll_wave_ids);
+    g_staff_roll_kneko_tex =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_maneki_neko, FILE_STATUS_UNI_TEX);
 }
 
+// Defined here to match the order of .rodata
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short clear_title[] = { 0x65, 0x85, 0x5E, 0x12, 0x2F, 0x4D, 0x21, 0x10, 0xD4, 0 };
-static unsigned short clear_count[] = { 0xE,  0x1F, 0x2F, 0x1D, 0x7C, 0x75, 0x64,
-                                        0x75, 0x67, 0x26, 0x13, 0x47, 0 };
-static unsigned short clear_unlock[] = { 0x62,  0xA6,  0x69,  0x8F,  0x8B, 0x23, 0x127, 0x120,
-                                         0x121, 0xD4,  0x122, 0x123, 0xA3, 0x6A, 0x80,  0xAF,
-                                         0x9E,  0x129, 1,     0x40,  0x1F, 0xF,  0x13,  0x18,
-                                         0x37,  0x2C,  0x19,  0x1D,  0 };
+// クリアおめでとう！
+unsigned short g_staff_roll_clear_title[] = { 0x65, 0x85, 0x5E, 0x12, 0x2F,
+                                              0x4D, 0x21, 0x10, 0xD4, 0 };
+// あつめたマネキネコのかず
+unsigned short g_staff_roll_clear_count[] = { 0xE,  0x1F, 0x2F, 0x1D, 0x7C, 0x75, 0x64,
+                                              0x75, 0x67, 0x26, 0x13, 0x47, 0 };
+// オプションに「連戦！巨大ボスモード」\nがついかされました
+unsigned short g_staff_roll_clear_unlock[] = { 0x62,  0xA6,  0x69,  0x8F,  0x8B, 0x23, 0x127, 0x120,
+                                               0x121, 0xD4,  0x122, 0x123, 0xA3, 0x6A, 0x80,  0xAF,
+                                               0x9E,  0x129, 1,     0x40,  0x1F, 0xF,  0x13,  0x18,
+                                               0x37,  0x2C,  0x19,  0x1D,  0 };
 #else
-static unsigned char *clear_title =
-    (unsigned char *)"Congratulations\x01              on completing the game!";
-static unsigned char *clear_count = (unsigned char *)"The number of Fortune Dolls you collected";
-static unsigned char *clear_unlock =
+unsigned char *g_staff_roll_clear_title =
+    "Congratulations\x01              on completing the game!";
+unsigned char *g_staff_roll_clear_count = "The number of Fortune Dolls you collected";
+unsigned char *g_staff_roll_clear_unlock =
     (unsigned char
          *)"The ^Consecutive Fighting!\x01                 Large Boss Mode\"\x01has been added to the Option Screen.";
 #endif
@@ -815,7 +821,7 @@ void kneko_task(Task *header, ObjSolid *model)
                     y += 0x18;
                 }
 
-                (*write_sprite)(L->sprite, x, y, 0x18, 0x18, kneko_tex, 0, 0);
+                (*write_sprite)(L->sprite, x, y, 0x18, 0x18, g_staff_roll_kneko_tex, 0, 0);
                 x += 0x18;
             }
 
@@ -842,11 +848,11 @@ void kneko_task(Task *header, ObjSolid *model)
 #if defined(JAPAN_0) || defined(JAPAN_1)
     (*yamamoto_set_font_size)(16, 16, 2, 4);
     (*yamamoto_set_font_pal)(gfx, 4);
-    gfx = (*yamamoto_draw_text)(gfx, 0x51, 0x1D, clear_title);
+    gfx = (*yamamoto_draw_text)(gfx, 0x51, 0x1D, g_staff_roll_clear_title);
     (*yamamoto_set_font_pal)(gfx, 0);
-    gfx = (*yamamoto_draw_text)(gfx, 0x50, 0x1C, clear_title);
+    gfx = (*yamamoto_draw_text)(gfx, 0x50, 0x1C, g_staff_roll_clear_title);
     (*yamamoto_set_font_size)(13, 13, 1, 4);
-    gfx = (*yamamoto_draw_text)(gfx, 0x4C, 0x40, clear_count);
+    gfx = (*yamamoto_draw_text)(gfx, 0x4C, 0x40, g_staff_roll_clear_count);
 
     if (L->count >= 45) {
         *(int *)g_pak_header = 1;
@@ -854,14 +860,14 @@ void kneko_task(Task *header, ObjSolid *model)
         gfx = (*yamamoto_fill_rect)(gfx, 0x25, 0x6C, 0xF6, 0x26, 0, 0x80, 0, 0xA0);
         gfx = (*yamamoto_begin_text)(gfx);
         (*yamamoto_set_font_size)(12, 14, 1, 2);
-        gfx = (*yamamoto_draw_text)(gfx, 0x2B, 0x70, clear_unlock);
+        gfx = (*yamamoto_draw_text)(gfx, 0x2B, 0x70, g_staff_roll_clear_unlock);
     }
 #else
     (*yamamoto_set_font_size)(8, 12, 2, 4);
-    STAFF_ROLL_DRAW_TEXT(gfx, 4, 0x1F, 0x1D, clear_title);
-    STAFF_ROLL_DRAW_TEXT(gfx, 0, 0x1E, 0x1C, clear_title);
+    STAFF_ROLL_DRAW_TEXT(gfx, 4, 0x1F, 0x1D, g_staff_roll_clear_title);
+    STAFF_ROLL_DRAW_TEXT(gfx, 0, 0x1E, 0x1C, g_staff_roll_clear_title);
     (*yamamoto_set_font_size)(8, 12, 1, 4);
-    gfx = (*yamamoto_draw_text)(gfx, 0x1A, 0x40, clear_count);
+    gfx = (*yamamoto_draw_text)(gfx, 0x1A, 0x40, g_staff_roll_clear_count);
 
     if (L->count >= 45) {
         *(int *)g_pak_header = 1;
@@ -869,7 +875,7 @@ void kneko_task(Task *header, ObjSolid *model)
         gfx = (*yamamoto_fill_rect)(gfx, 0x25, 0x6C, 0xF6, 0x29, 0, 0x80, 0, 0xA0);
         gfx = (*yamamoto_begin_text)(gfx);
         (*yamamoto_set_font_size)(8, 12, 1, 1);
-        gfx = (*yamamoto_draw_text)(gfx, 0x2B, 0x6E, clear_unlock);
+        gfx = (*yamamoto_draw_text)(gfx, 0x2B, 0x6E, g_staff_roll_clear_unlock);
     }
 #endif
     PRINTF(("dlp=%d \r", (gfx - L->dl) * sizeof(Gfx)));
@@ -933,7 +939,7 @@ Task *kneko_create(Task *parent)
 
     for (y = 88; y < 208; y += 24) {
         for (x = 52; x < 268; x += 24) {
-            (*write_sprite)(L->background, x, y, 24, 24, kneko_tex, 0, 0);
+            (*write_sprite)(L->background, x, y, 24, 24, g_staff_roll_kneko_tex, 0, 0);
         }
     }
 
@@ -960,9 +966,9 @@ void staff_roll_give_all(void)
 
     for (i = 0; i < 4; i++) {
         g_save.chr_joined[i] = 1;
-        g_save.wpn_level[i] = 0;
-        g_save.has_wpn_2[i] = 1;
-        g_save.has_wpn_3[i] = 1;
+        g_save.weapon_level[i] = 0;
+        g_save.has_weapon_2[i] = 1;
+        g_save.has_weapon_3[i] = 1;
         g_save.has_charge[i] = 1;
         g_save.has_ability[i] = 1;
     }
@@ -991,11 +997,12 @@ void magic_task(Task *task, ObjSolid *obj)
         case MAGIC_INIT_STEP:
             task->status = 0;
             L->timer = 0;
-            PRINTF(("magic_task: INIT_STEP stage=%d \n", g_dispname_id));
+            PRINTF(("magic_task: INIT_STEP stage=%d \n", g_yamamoto_dispname_id));
 
-            if (g_dispname_id <= 0) {
-                g_dispname_id *= -1;
-                scenes[g_dispname_id].stage = ABS(scenes[g_dispname_id].stage) * -1;
+            if (g_yamamoto_dispname_id <= 0) {
+                g_yamamoto_dispname_id *= -1;
+                g_staff_roll_scenes[g_yamamoto_dispname_id].stage =
+                    ABS(g_staff_roll_scenes[g_yamamoto_dispname_id].stage) * -1;
                 staff_roll_give_all();
                 L->state = MAGIC_NEXT_SCENE_STEP;
             } else {
@@ -1008,8 +1015,8 @@ void magic_task(Task *task, ObjSolid *obj)
 
         case MAGIC_REC_WAIT_STEP:
             if (g_sys->controller[0].btn_held_down & L_TRIG) {
-                if (g_demo_rec == 1) {
-                    g_demo_rec = 0;
+                if (g_joypad_demo_rec == 1) {
+                    g_joypad_demo_rec = 0;
                 }
 
                 L->timer = 0;
@@ -1032,7 +1039,7 @@ void magic_task(Task *task, ObjSolid *obj)
                 (*play_stop_game_draw)();
                 monotone_set_scale(L->monotone, 0.5f);
 
-                switch (scenes[g_dispname_id].panel) {
+                switch (g_staff_roll_scenes[g_yamamoto_dispname_id].panel) {
                     case 0:
                         monotone_move(L->monotone, 24, 32);
                         break;
@@ -1061,24 +1068,29 @@ void magic_task(Task *task, ObjSolid *obj)
         case MAGIC_PICTURE_STEP:
             if (L->timer == 1) {
 #ifdef EUROPE
-                STAFF_ROLL_PLAY_PICTURE_SE(scenes[g_dispname_id].picture, 31, 0xC0);
+                STAFF_ROLL_PLAY_PICTURE_SE(g_staff_roll_scenes[g_yamamoto_dispname_id].picture, 31,
+                                           0xC0);
 #else
-                STAFF_ROLL_PLAY_PICTURE_SE(scenes[g_dispname_id].picture, 29, 0xC0);
+                STAFF_ROLL_PLAY_PICTURE_SE(g_staff_roll_scenes[g_yamamoto_dispname_id].picture, 29,
+                                           0xC0);
 #endif
-                dispname = dispname_create(task, scenes[g_dispname_id].picture);
+                dispname =
+                    dispname_create(task, g_staff_roll_scenes[g_yamamoto_dispname_id].picture);
                 L->dispname = dispname;
                 dispname_set_duration(dispname, 16.0f);
                 dispname_set_alpha(L->dispname, 255.0f);
             } else if (L->timer == 25) {
-                if (scenes[g_dispname_id].count == 1 && scenes[g_dispname_id].stage > 0) {
+                if (g_staff_roll_scenes[g_yamamoto_dispname_id].count == 1
+                    && g_staff_roll_scenes[g_yamamoto_dispname_id].stage > 0) {
                     g_sys->disable_graphics_tasks = 1;
                     g_sys->pl_event_mode = 1;
                     L->player_flags = g_pl_1->status;
                     g_pl_1->status = 0;
                     g_pl_tasks[0]->status = 0;
-                    g_stats.weapon = WPN_MAIN;
+                    g_stats.weapon = WEAPON_MAIN;
                     PRINTF(("magic_task: プレイヤーチェンジ \n"));
-                    (*pl_change_start_as_chr)(g_pl_1, scenes[g_dispname_id].character);
+                    (*pl_change_start_as_chr)(
+                        g_pl_1, g_staff_roll_scenes[g_yamamoto_dispname_id].character);
                 }
             } else if (L->timer == 120) {
                 PRINTF(("Error: プレイヤーチェンジが終了していません \n "));
@@ -1091,14 +1103,14 @@ void magic_task(Task *task, ObjSolid *obj)
                     g_pl_tasks[0]->status = 0x01;
                 }
 
-                scenes[g_dispname_id].count--;
+                g_staff_roll_scenes[g_yamamoto_dispname_id].count--;
 
-                if (scenes[g_dispname_id].count == 0) {
+                if (g_staff_roll_scenes[g_yamamoto_dispname_id].count == 0) {
                     L->timer = 0;
                     L->state = MAGIC_FADE_STEP;
                 }
 
-                scenes[g_dispname_id].picture++;
+                g_staff_roll_scenes[g_yamamoto_dispname_id].picture++;
                 dispname_set_alpha(L->dispname, 0.0f);
             } else if (L->timer == 140) {
                 L->dispname = dispname_delete(L->dispname);
@@ -1130,7 +1142,7 @@ void magic_task(Task *task, ObjSolid *obj)
             break;
 
         case MAGIC_NEXT_SCENE_STEP: {
-            SceneEntry *entry = &scenes[g_dispname_id++];
+            SceneEntry *entry = &g_staff_roll_scenes[g_yamamoto_dispname_id++];
 
             switch (entry->stage) {
                 case -1:
@@ -1161,12 +1173,12 @@ void magic_task(Task *task, ObjSolid *obj)
 
                 default:
                     g_stats.character = entry->character;
-                    g_stats.weapon = WPN_MAIN;
+                    g_stats.weapon = WEAPON_MAIN;
 
                     if (g_sys->controller[1].btn_held_down & A_BUTTON) {
                         entry->file_id = 0xFFFF;
                         entry->address = 0;
-                        g_demo_rec = 1;
+                        g_joypad_demo_rec = 1;
                     }
 
                     if (entry->stage < 0) {
@@ -1224,8 +1236,9 @@ Task *magic_create(Task *parent)
     PRINTF(("magic_create: in \n"));
     (*init_sp_screen)();
     (*wave_uty_load)(FILE_ENDING_PHOTO);
-    screen_copy = (unsigned short *)(*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
-    PRINTF(("magicfix: gbuff=%08X \n", screen_copy));
+    g_staff_roll_screen_copy =
+        (unsigned short *)(*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
+    PRINTF(("magicfix: gbuff=%08X \n", g_staff_roll_screen_copy));
 
     task = (*tsk_create_last_from)(parent, magic_task, FILE_STAFF_ROLL_TLB);
     if (task == NULL) {

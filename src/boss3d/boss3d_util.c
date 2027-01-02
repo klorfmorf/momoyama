@@ -23,7 +23,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static int seg_anim_slots[4] = { 3, 4, 5, 0 };
+int g_boss3d_util_seg_anim_slots[4] = { 3, 4, 5, 0 };
 // clang-format on
 
 unsigned int boss3d_util_get_busy_flags(void)
@@ -237,7 +237,8 @@ void boss3d_util_seg_anim_reset(ObjSolid *obj, unsigned int *images, unsigned ch
         obj->Oseg_timer[anim] = 0;
         obj->Oseg_index[anim] = 0;
         image = images[0];
-        obj->SegWave[seg_anim_slots[anim]].data = obj->SegWave[0].data + image - 0x08000000;
+        obj->SegWave[g_boss3d_util_seg_anim_slots[anim]].data =
+            obj->SegWave[0].data + image - 0x08000000;
     }
 }
 
@@ -257,7 +258,8 @@ int boss3d_util_seg_anim_play(ObjSolid *obj, unsigned int *images, unsigned char
         image = images[frame];
         if (image != 0) {
             obj->Oseg_index[i]++;
-            obj->SegWave[seg_anim_slots[i]].data = obj->SegWave[0].data + image - 0x08000000;
+            obj->SegWave[g_boss3d_util_seg_anim_slots[i]].data =
+                obj->SegWave[0].data + image - 0x08000000;
             return 1;
         }
 
@@ -284,13 +286,15 @@ int boss3d_util_seg_anim_loop(ObjSolid *obj, unsigned int *images, unsigned char
         image = images[frame];
         if (image != 0) {
             obj->Oseg_index[i]++;
-            obj->SegWave[seg_anim_slots[i]].data = obj->SegWave[0].data + image - 0x08000000;
+            obj->SegWave[g_boss3d_util_seg_anim_slots[i]].data =
+                obj->SegWave[0].data + image - 0x08000000;
             return 1;
         }
 
         frame = obj->Oseg_index[i] = 0;
         image = images[frame];
-        obj->SegWave[seg_anim_slots[i]].data = obj->SegWave[0].data + image - 0x08000000;
+        obj->SegWave[g_boss3d_util_seg_anim_slots[i]].data =
+            obj->SegWave[0].data + image - 0x08000000;
         return 0;
     } else {
         obj->Oseg_timer[i]++;
@@ -307,7 +311,8 @@ void boss3d_util_seg_anim_show(ObjSolid *obj, unsigned int *images, unsigned cha
         obj->Oseg_timer[i] = 0;
         obj->Oseg_index[i] = frame;
         image = images[obj->Oseg_index[i]];
-        obj->SegWave[seg_anim_slots[i]].data = obj->SegWave[0].data + image - 0x08000000;
+        obj->SegWave[g_boss3d_util_seg_anim_slots[i]].data =
+            obj->SegWave[0].data + image - 0x08000000;
     }
 }
 
@@ -1301,7 +1306,7 @@ int boss3d_util_is_off_screen(ObjSolid *obj, float *screen_x, float *screen_y)
 
 int boss3d_util_shake_value(float *value, float amount)
 {
-    if (g_retraces_since_frame == 1) {
+    if (g_main_retraces_since_frame == 1) {
         if (g_sys->cur_graphics_pool != 0) {
             *value += amount;
         } else {

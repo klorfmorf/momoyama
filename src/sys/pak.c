@@ -13,21 +13,21 @@
 
 // <<<<< data >>>>>
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned int game_name[4] = {
+unsigned int g_pak_game_name[4] = {
     0x7C4F8B79, 0x8053724F, 0x00000000, 0x00000000,
 };
 #else
-static unsigned int game_name[4] = {
+unsigned int g_pak_game_name[4] = {
     0x26322C2D, 0x221C1A25, 0x0F272227, 0x231A0000,
 };
 #endif
 
 // <<<<< bss >>>>>
-static unsigned char ext_name[8];
-static OSPfs         saved_pfs;
-static unsigned char unused[8];
-static MemPak        state;
-MemPak              *g_mem_pak;
+unsigned char g_pak_ext_name[8];
+OSPfs         g_pak_saved_pfs;
+unsigned char g_pak_unused[8];
+MemPak        g_pak_mem_pak;
+MemPak       *g_pak_mem_pak_ptr;
 
 // clang-format on
 
@@ -35,7 +35,7 @@ int pak_start(void)
 {
     int error;
 
-    g_mem_pak = &state;
+    g_pak_mem_pak_ptr = &g_pak_mem_pak;
     PRINTF(("pak_start: in \n"));
 
 #ifdef JAPAN_0
@@ -43,35 +43,35 @@ int pak_start(void)
 #endif
 
     if (g_joypad_status[0].status & CONT_CARD_ON) {
-        osPfsInitPak(&g_si_queue, &g_mem_pak->pfs, 0);
-        error = osPfsInitPak(&g_si_queue, &g_mem_pak->pfs, 0);
+        osPfsInitPak(&g_joypad_si_queue, &g_pak_mem_pak_ptr->pfs, 0);
+        error = osPfsInitPak(&g_joypad_si_queue, &g_pak_mem_pak_ptr->pfs, 0);
         if (error == PFS_ERR_ID_FATAL && vpak_init(0) == 0) {
             error = PAK_ERR_VIB_PAK;
         }
 
-        g_mem_pak->no_pak = 0;
+        g_pak_mem_pak_ptr->no_pak = 0;
     } else {
-        g_mem_pak->no_pak = 1;
+        g_pak_mem_pak_ptr->no_pak = 1;
         error = PFS_ERR_NOPACK;
     }
 
-    saved_pfs = g_mem_pak->pfs;
+    g_pak_saved_pfs = g_pak_mem_pak_ptr->pfs;
     pak_print_error(error);
     PRINTF(("pak_start: out \n"));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_recheck(void)
 {
     unsigned char pattern;
 
-    g_mem_pak = &state;
-    g_mem_pak->pfs = saved_pfs;
-    g_mem_pak->error = osPfsIsPlug(&g_si_queue, &pattern);
-    pak_print_error(g_mem_pak->error);
+    g_pak_mem_pak_ptr = &g_pak_mem_pak;
+    g_pak_mem_pak_ptr->pfs = g_pak_saved_pfs;
+    g_pak_mem_pak_ptr->error = osPfsIsPlug(&g_joypad_si_queue, &pattern);
+    pak_print_error(g_pak_mem_pak_ptr->error);
 
-    return g_mem_pak->error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_nop(void)
@@ -81,57 +81,59 @@ int pak_nop(void)
 
 int pak_allocate_file(void)
 {
-    int error = osPfsAllocateFile(&g_mem_pak->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
-                                  (unsigned char *)game_name, ext_name, PAK_FILE_SIZE,
-                                  &g_mem_pak->file_idx);
+    int error = osPfsAllocateFile(&g_pak_mem_pak_ptr->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
+                                  (unsigned char *)g_pak_game_name, g_pak_ext_name, PAK_FILE_SIZE,
+                                  &g_pak_mem_pak_ptr->file_idx);
 
-    PRINTF(("ret = %d, allocated %d\n", error, g_mem_pak->file_idx));
+    PRINTF(("ret = %d, allocated %d\n", error, g_pak_mem_pak_ptr->file_idx));
 
     if (error != 0) {
         pak_print_error(error);
     }
 
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_find_file(void)
 {
-    int error = osPfsFindFile(&g_mem_pak->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
-                              (unsigned char *)game_name, ext_name, &g_mem_pak->file_idx);
+    int error = osPfsFindFile(&g_pak_mem_pak_ptr->pfs, PAK_COMPANY_CODE, PAK_GAME_CODE,
+                              (unsigned char *)g_pak_game_name, g_pak_ext_name,
+                              &g_pak_mem_pak_ptr->file_idx);
 
     pak_print_error(error);
-    PRINTF(("File found. descriptor = %d\n", g_mem_pak->file_idx));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    PRINTF(("File found. descriptor = %d\n", g_pak_mem_pak_ptr->file_idx));
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_read_file_state(void)
 {
-    int error = osPfsFileState(&g_mem_pak->pfs, g_mem_pak->file_idx,
-                               &g_mem_pak->files[g_mem_pak->file_idx]);
+    int error = osPfsFileState(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->file_idx,
+                               &g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx]);
 
     pak_print_error(error);
-    PRINTF(("file info. %d\n", g_mem_pak->file_idx));
-    PRINTF((" file size: %d\n", g_mem_pak->files[g_mem_pak->file_idx].file_size));
-    PRINTF((" game code: %08x\n", g_mem_pak->files[g_mem_pak->file_idx].game_code));
-    PRINTF((" company code: %04x\n", g_mem_pak->files[g_mem_pak->file_idx].company_code));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    PRINTF(("file info. %d\n", g_pak_mem_pak_ptr->file_idx));
+    PRINTF((" file size: %d\n", g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].file_size));
+    PRINTF((" game code: %08x\n", g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].game_code));
+    PRINTF((" company code: %04x\n",
+            g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].company_code));
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_read_slot(unsigned char *buffer, int slot)
 {
     int error;
 
-    g_mem_pak->buffer = buffer;
-    error = osPfsReadWriteFile(&g_mem_pak->pfs, g_mem_pak->file_idx, PFS_READ,
+    g_pak_mem_pak_ptr->buffer = buffer;
+    error = osPfsReadWriteFile(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->file_idx, PFS_READ,
                                slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE, PAK_SLOT_SIZE,
-                               g_mem_pak->buffer);
+                               g_pak_mem_pak_ptr->buffer);
     pak_print_error(error);
     PRINTF(("read file %d\n", slot));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_read_header(unsigned char *buf)
@@ -140,8 +142,8 @@ int pak_read_header(unsigned char *buf)
     unsigned char data[PAK_HEADER_SIZE];
 
     PRINTF(("read shared\n"));
-    status = osPfsReadWriteFile(&g_mem_pak->pfs, g_mem_pak->file_idx, PFS_READ, 0, PAK_HEADER_SIZE,
-                                data);
+    status = osPfsReadWriteFile(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->file_idx, PFS_READ, 0,
+                                PAK_HEADER_SIZE, data);
     if (status == 0) {
         if (pak_calc_crc(data + 4, sizeof(ContPakHeader)) != *(unsigned int *)data) {
             status = PAK_ERR_CRC;
@@ -152,21 +154,21 @@ int pak_read_header(unsigned char *buf)
     }
 
     pak_print_error(status);
-    g_mem_pak->error = status;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = status;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_write_slot(unsigned char *buffer, int slot)
 {
     int error;
 
-    g_mem_pak->buffer = buffer;
-    error = osPfsReadWriteFile(&g_mem_pak->pfs, g_mem_pak->file_idx, PFS_WRITE,
+    g_pak_mem_pak_ptr->buffer = buffer;
+    error = osPfsReadWriteFile(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->file_idx, PFS_WRITE,
                                slot * PAK_SLOT_SIZE + PAK_HEADER_SIZE, PAK_SLOT_SIZE,
-                               g_mem_pak->buffer);
+                               g_pak_mem_pak_ptr->buffer);
     pak_print_error(error);
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_write_header(ContPakHeader *header)
@@ -189,8 +191,8 @@ int pak_write_header(ContPakHeader *header)
 #endif
 
     PRINTF(("write shared\n"));
-    error = osPfsReadWriteFile(&g_mem_pak->pfs, g_mem_pak->file_idx, PFS_WRITE, 0, PAK_HEADER_SIZE,
-                               (unsigned char *)&block);
+    error = osPfsReadWriteFile(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->file_idx, PFS_WRITE, 0,
+                               PAK_HEADER_SIZE, (unsigned char *)&block);
     if (error == 0) {
         status = pak_read_header((unsigned char *)&check);
         if (status == 0) {
@@ -207,8 +209,8 @@ int pak_write_header(ContPakHeader *header)
     }
 
     pak_print_error(error);
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_count_free_blocks(void)
@@ -216,29 +218,31 @@ int pak_count_free_blocks(void)
     int error;
     s32 bytes;
 
-    error = osPfsFreeBlocks(&g_mem_pak->pfs, &bytes);
+    error = osPfsFreeBlocks(&g_pak_mem_pak_ptr->pfs, &bytes);
     pak_print_error(error);
-    g_mem_pak->free_blocks = bytes / 256;
-    PRINTF(("free blocks: %d\n", g_mem_pak->free_blocks));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->free_blocks = bytes / 256;
+    PRINTF(("free blocks: %d\n", g_pak_mem_pak_ptr->free_blocks));
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_count_files(void)
 {
-    int error = osPfsNumFiles(&g_mem_pak->pfs, &g_mem_pak->max_files, &g_mem_pak->used_files);
+    int error = osPfsNumFiles(&g_pak_mem_pak_ptr->pfs, &g_pak_mem_pak_ptr->max_files,
+                              &g_pak_mem_pak_ptr->used_files);
 
     pak_print_error(error);
-    PRINTF(("num_files: max:%d, current:%d\n", g_mem_pak->max_files, g_mem_pak->used_files));
-    g_mem_pak->error = error;
-    return g_mem_pak->error;
+    PRINTF(("num_files: max:%d, current:%d\n", g_pak_mem_pak_ptr->max_files,
+            g_pak_mem_pak_ptr->used_files));
+    g_pak_mem_pak_ptr->error = error;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_is_plugged(void)
 {
     unsigned char pattern;
 
-    if (osPfsIsPlug(&g_si_queue, &pattern) == -1) {
+    if (osPfsIsPlug(&g_joypad_si_queue, &pattern) == -1) {
         return -1;
     }
 
@@ -247,9 +251,9 @@ int pak_is_plugged(void)
 
 int pak_repair_id(void)
 {
-    osPfsRepairId(&g_mem_pak->pfs);
-    g_mem_pak->error = osPfsInitPak(&g_si_queue, &g_mem_pak->pfs, 0);
-    return g_mem_pak->error;
+    osPfsRepairId(&g_pak_mem_pak_ptr->pfs);
+    g_pak_mem_pak_ptr->error = osPfsInitPak(&g_joypad_si_queue, &g_pak_mem_pak_ptr->pfs, 0);
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_read_dir(void)
@@ -257,28 +261,30 @@ int pak_read_dir(void)
     int i;
 
     for (i = 0; i < 16; i++) {
-        g_mem_pak->file_errors[i] = osPfsFileState(&g_mem_pak->pfs, i, &g_mem_pak->files[i]);
-        if (g_mem_pak->file_errors[i] == PFS_ERR_CONTRFAIL
-            || g_mem_pak->file_errors[i] == PFS_ERR_NEW_PACK
-            || g_mem_pak->file_errors[i] == PFS_ERR_INCONSISTENT) {
-            g_mem_pak->error = g_mem_pak->file_errors[i];
-            return g_mem_pak->error;
+        g_pak_mem_pak_ptr->file_errors[i] =
+            osPfsFileState(&g_pak_mem_pak_ptr->pfs, i, &g_pak_mem_pak_ptr->files[i]);
+        if (g_pak_mem_pak_ptr->file_errors[i] == PFS_ERR_CONTRFAIL
+            || g_pak_mem_pak_ptr->file_errors[i] == PFS_ERR_NEW_PACK
+            || g_pak_mem_pak_ptr->file_errors[i] == PFS_ERR_INCONSISTENT) {
+            g_pak_mem_pak_ptr->error = g_pak_mem_pak_ptr->file_errors[i];
+            return g_pak_mem_pak_ptr->error;
         }
     }
 
-    g_mem_pak->error = 0;
-    return g_mem_pak->error;
+    g_pak_mem_pak_ptr->error = 0;
+    return g_pak_mem_pak_ptr->error;
 }
 
 int pak_delete_file(int index)
 {
-    int error = osPfsDeleteFile(&g_mem_pak->pfs, g_mem_pak->files[index].company_code,
-                                g_mem_pak->files[index].game_code,
-                                (unsigned char *)g_mem_pak->files[index].game_name,
-                                (unsigned char *)g_mem_pak->files[index].ext_name);
+    int error =
+        osPfsDeleteFile(&g_pak_mem_pak_ptr->pfs, g_pak_mem_pak_ptr->files[index].company_code,
+                        g_pak_mem_pak_ptr->files[index].game_code,
+                        (unsigned char *)g_pak_mem_pak_ptr->files[index].game_name,
+                        (unsigned char *)g_pak_mem_pak_ptr->files[index].ext_name);
 
     pak_print_error(error);
-    g_mem_pak->error = error;
+    g_pak_mem_pak_ptr->error = error;
     return error;
 }
 
@@ -364,8 +370,8 @@ void sc_pak_read(void)
 {
     int error;
     unsigned int crc;
-    unsigned char *buffer =
-        amem_alloc(g_sys->memory_blocks, g_mem_pak->files[g_mem_pak->file_idx].file_size);
+    unsigned char *buffer = amem_alloc(
+        g_sys->memory_blocks, g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].file_size);
     int offset;
     int i;
 
@@ -386,7 +392,7 @@ void sc_pak_read(void)
         PRINTF(("\n"));
     }
 
-    crc = pak_calc_crc(g_mem_pak->buffer, 1280);
+    crc = pak_calc_crc(g_pak_mem_pak_ptr->buffer, 1280);
     PRINTF(("CRC = %08x\n", crc));
 
     amem_free(g_sys->memory_blocks, buffer);
@@ -399,7 +405,8 @@ void pak_write_test_pattern(void)
     unsigned char *buf;
     int i;
 
-    buf = amem_alloc(g_sys->memory_blocks, g_mem_pak->files[g_mem_pak->file_idx].file_size);
+    buf = amem_alloc(g_sys->memory_blocks,
+                     g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].file_size);
     if (buf != 0) {
         // clang-format off
         for (i = 0; i < PAK_SLOT_SIZE; i++) { buf[i] = i & 0xFF; }
@@ -413,8 +420,8 @@ void pak_write_test_pattern(void)
 
 void pak_write_test_pattern_2(void)
 {
-    unsigned char *buffer =
-        amem_alloc(g_sys->memory_blocks, g_mem_pak->files[g_mem_pak->file_idx].file_size);
+    unsigned char *buffer = amem_alloc(
+        g_sys->memory_blocks, g_pak_mem_pak_ptr->files[g_pak_mem_pak_ptr->file_idx].file_size);
     int i;
 
     if (buffer != NULL) {
@@ -438,14 +445,14 @@ void pak_print_dir(void)
 
     for (i = 0; i < 16; i++) {
         PRINTF(("read dir: %d\n", i));
-        PRINTF(("return value: %d\n", g_mem_pak->file_errors[i]));
-        PRINTF(("file size: 0x%08x\n", g_mem_pak->files[i].file_size));
-        PRINTF(("game code: 0x%08x\n", g_mem_pak->files[i].game_code));
-        PRINTF(("company code: 0x%04x\n", g_mem_pak->files[i].company_code));
+        PRINTF(("return value: %d\n", g_pak_mem_pak_ptr->file_errors[i]));
+        PRINTF(("file size: 0x%08x\n", g_pak_mem_pak_ptr->files[i].file_size));
+        PRINTF(("game code: 0x%08x\n", g_pak_mem_pak_ptr->files[i].game_code));
+        PRINTF(("company code: 0x%04x\n", g_pak_mem_pak_ptr->files[i].company_code));
         PRINTF(("file name: "));
 
         for (j = 0; j < 16; j++) {
-            PRINTF(("%02x ", g_mem_pak->files[i].game_name[j]));
+            PRINTF(("%02x ", g_pak_mem_pak_ptr->files[i].game_name[j]));
         }
 
         PRINTF(("\n"));

@@ -15,7 +15,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange ranges[ENE_RANGE_COUNT] = {
+EneRange g_hanataba_otukitai_ranges[ENE_RANGE_COUNT] = {
     { hanataba_otukitai_turn_init, 150 },
     { hanataba_otukitai_turn_init, 150 },
     { hanataba_otukitai_ellipse_init, 300 },
@@ -49,7 +49,7 @@ void hanataba_otukitai_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 25, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_hanataba_otukitai_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_hanataba_otukitai_tex_1, 4, 2);
-    (*ene_move_range_init)(task, ranges, 0);
+    (*ene_move_range_init)(task, g_hanataba_otukitai_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 

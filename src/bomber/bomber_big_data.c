@@ -16,8 +16,14 @@
 
 // <<<<< data >>>>>
 TaskFunc g_bomber_big_data_kinds[] = {
-    bomber_pagoda_init, bomber_bridge_init, bomber_torii_rock_init, bomber_meoto_rocks_init,
-    bomber_kiuso_init, bomber_laser_init, bomber_steel_wall_init, NULL,
+    bomber_pagoda_init,
+    bomber_bridge_init,
+    bomber_torii_rock_init,
+    bomber_meoto_rocks_init,
+    bomber_kiuso_init,
+    bomber_laser_init,
+    bomber_steel_wall_init,
+    NULL,
 };
 
 BomberSpawn g_bomber_big_data_spawns_1[] = {

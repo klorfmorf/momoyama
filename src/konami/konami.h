@@ -35,7 +35,7 @@ typedef struct KonamiImage {
     /* 0x04 */ unsigned char *map;
     /* 0x08 */ unsigned short *cells;
     /* 0x0C */ unsigned short *cell_texels;
-    /* 0x10 */ u64 *texels;
+    /* 0x10 */ unsigned char *texels;
     /* 0x14 */ unsigned short *palettes;
     /* 0x18 */ unsigned short unk_18;
     /* 0x1A */ unsigned char format;

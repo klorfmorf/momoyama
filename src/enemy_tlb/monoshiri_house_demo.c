@@ -33,7 +33,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f cam_path[4] = {
+Vec3f g_monoshiri_house_demo_cam_path[4] = {
     { 1268.0f, 260.7f, -44.6f },
     { 1291.0f, 244.3f, -73.7f },
     { 1297.1f, 165.0f, -193.6f },
@@ -257,7 +257,7 @@ void monoshiri_house_demo_house_make_dl(Task *task, int r, int g, int b, int a)
     MonoshiriHouseDemoHouseWork *L = MONOSHIRI_HOUSE_DEMO_HOUSE_WORK(task);
     Gfx *gfx = L->dl;
 
-    gSPDisplayList(gfx++, g_stage_fog_dl);
+    gSPDisplayList(gfx++, g_gfx_data_stage_fog_dl);
     gDPSetCombineLERP(gfx++, ENVIRONMENT, TEXEL0, ENV_ALPHA, TEXEL0, 0, 0, 0, TEXEL0, COMBINED, 0,
                       SHADE, 0, 0, 0, 0, COMBINED);
     gDPSetEnvColor(gfx++, r, g, b, a);
@@ -615,7 +615,7 @@ void monoshiri_house_demo_cam_main(Task *task, ObjSolid *obj)
                 (*dracam_set_pos)(L->cam, 1291.0f, 244.3f, -73.7f);
                 (*dracam_set_ipos)(L->cam, 1197.0f, 204.0f, -127.0f);
                 (*dracam_set_steps)(L->cam, 5.0f);
-                (*dracam_move_pos_path)(L->cam, 2, cam_path, 1.0f, 120);
+                (*dracam_move_pos_path)(L->cam, 2, g_monoshiri_house_demo_cam_path, 1.0f, 120);
                 L->step++;
             }
             break;

@@ -36,15 +36,16 @@
 #define ANIME_TARGET_MASK             0xF0000000
 #define ANIME_TARGET_NTH_JOINT        0xF0000000
 #define ANIME_TARGET_NTH_ROOT         0xE0000000
-#define ANIME_REF_SOLID(solid, v)                                                                 \
-    ((cur_ref = (v)) ? ((cur_ref & K0BASE) ? cur_ref                                              \
-                        : (cur_ref > FILE_SEGMENT_ADDR)                                           \
-                            ? (solid)->SegWave[((cur_ref >> 24) & 0xF) - FILE_SEGMENT_FIRST].data \
-                                  + (cur_ref & FILE_OFFSET_MASK)                                  \
-                            : (solid)->SegWave[0].data + (cur_ref & FILE_OFFSET_MASK))            \
-                     : 0)
-#define ANIME_REF(v)         ANIME_REF_SOLID(cur_solid, v)
-#define ANIME_KEY(i)         (cur_keys[i])
+#define ANIME_REF_SOLID(solid, v)                                                             \
+    ((g_anime_cur_ref = (v))                                                                  \
+         ? ((g_anime_cur_ref & K0BASE) ? g_anime_cur_ref                                      \
+            : (g_anime_cur_ref > FILE_SEGMENT_ADDR)                                           \
+                ? (solid)->SegWave[((g_anime_cur_ref >> 24) & 0xF) - FILE_SEGMENT_FIRST].data \
+                      + (g_anime_cur_ref & FILE_OFFSET_MASK)                                  \
+                : (solid)->SegWave[0].data + (g_anime_cur_ref & FILE_OFFSET_MASK))            \
+         : 0)
+#define ANIME_REF(v)         ANIME_REF_SOLID(g_anime_cur_solid, v)
+#define ANIME_KEY(i)         (g_anime_cur_keys[i])
 #define ANIME_JOINT_AT(j, i) ((AnimeJoint *)((int)(j) + (i) * 0x18))
 #define ANIME_NEGATE_IF_BILLBOARD(ra, rb, c) \
     ((ra) == ANGLE_BILLBOARD || (rb) == ANGLE_BILLBOARD ? -(c) : 0.0f)
@@ -163,6 +164,6 @@ int anime_replace_models(ObjSolid *target_solid, unsigned int model, unsigned in
 int anime_replace_joint_models(AnimeJoint *joint, unsigned int *table, ObjSolid *solid);
 void anime_rotate_view(ObjSolid *solid);
 
-extern Vp g_default_viewport;
+extern Vp g_anime_default_viewport;
 
 #endif  // SYS_ANIME_H

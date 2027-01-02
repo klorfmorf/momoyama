@@ -33,8 +33,8 @@
 #include "sys/wave_uty.h"
 #include "sys/yamamoto.h"
 #include "files/enums.h"
-#include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 typedef enum Shugyo1State {
     SHUGYO1_SET = 0,
@@ -67,20 +67,20 @@ typedef enum OyakataState {
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
+unsigned short g_shugyo1_waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
 // clang-format on
 
-static AnimeCam *cam;
+AnimeCam *g_shugyo1_cam;
 
-static int tex_0;
-static int tex_1;
-static int tex_2;
-static int tex_3;
-static int tex_4;
-static int tex_5;
-static int tex_6;
-static int tex_7;
-static int tex_8;
+int g_shugyo1_tex_0;
+int g_shugyo1_tex_1;
+int g_shugyo1_tex_2;
+int g_shugyo1_tex_3;
+int g_shugyo1_tex_4;
+int g_shugyo1_tex_5;
+int g_shugyo1_tex_6;
+int g_shugyo1_tex_7;
+int g_shugyo1_tex_8;
 
 Task *shugyo1_start_task(Task *parent, TaskFunc func, unsigned char category,
                          unsigned short file_id)
@@ -97,32 +97,39 @@ Task *shugyo1_start_task(Task *parent, TaskFunc func, unsigned char category,
 
 void shugyo1_load_files(void)
 {
-    (*wave_uty_load_list)(waves);
+    (*wave_uty_load_list)(g_shugyo1_waves);
 }
 
 void shugyo1_tinfo_load_sprites(void)
 {
-    tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
-    tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
-    tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_3, FILE_SHUGYO_UNI_TEX);
-    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
-    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    tex_8 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_0 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+    g_shugyo1_tex_1 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+    g_shugyo1_tex_2 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_3, FILE_SHUGYO_UNI_TEX);
+    g_shugyo1_tex_3 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_4 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_6 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_7 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    g_shugyo1_tex_8 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
 }
 
 void shugyo1_tinfo_free_sprites(void)
 {
-    (*yamamoto_free_tex)(tex_0);
-    (*yamamoto_free_tex)(tex_1);
-    (*yamamoto_free_tex)(tex_2);
-    (*yamamoto_free_tex)(tex_3);
-    (*yamamoto_free_tex)(tex_4);
-    (*yamamoto_free_tex)(tex_5);
-    (*yamamoto_free_tex)(tex_6);
-    (*yamamoto_free_tex)(tex_7);
+    (*yamamoto_free_tex)(g_shugyo1_tex_0);
+    (*yamamoto_free_tex)(g_shugyo1_tex_1);
+    (*yamamoto_free_tex)(g_shugyo1_tex_2);
+    (*yamamoto_free_tex)(g_shugyo1_tex_3);
+    (*yamamoto_free_tex)(g_shugyo1_tex_4);
+    (*yamamoto_free_tex)(g_shugyo1_tex_5);
+    (*yamamoto_free_tex)(g_shugyo1_tex_6);
+    (*yamamoto_free_tex)(g_shugyo1_tex_7);
 }
 
 void shugyo1_tfade_main(Task *task, ObjSolid *obj)
@@ -230,7 +237,7 @@ void shugyo1_tinfo_task(Task *task, ObjSolid *obj)
     x = L->link.offset_x;
     y = L->link.offset_y;
     (*yamamoto_clear_sp_screen)(L->sprite);
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_shugyo1_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
     gfx = L->dl;
     L->model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
@@ -331,10 +338,10 @@ Task *shugyo1_tinfo_create(Task *parent, int x, int y, int draw_list)
         return NULL;
     }
 
-    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, tex_1, 32, 0);
-    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, g_shugyo1_tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, g_shugyo1_tex_1, 32, 0);
     (*yamamoto_finish_sp_screen)(L->frame_sprite);
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_shugyo1_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
 
     return task;
@@ -406,7 +413,8 @@ void shugyo1_box_main(Task *task, ObjSolid *obj)
             }
 
             if (task->Eflags_0c & (ENE_STATE_TOUCHED | ENE_STATE_ON_FLOOR | ENE_STATE_AT_WALL)) {
-                (*sd_location_play_pos_range)(0x106, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+                (*sd_location_play_pos_range)(0x106, g_shugyo1_cam, obj->tx, obj->ty, obj->tz,
+                                              1000.0f);
                 piece = (*shugyo1_start_task)(task, shugyo1_explosion_init, ENE_CATEGORY_EFFECT,
                                               FILE_SHUGYO1_TLB);
                 if (piece != NULL) {
@@ -462,7 +470,7 @@ void shugyo1_balloon_main(Task *task, ObjSolid *obj)
             (*ene_util_set_model_scaled)(task, 3);
             (*ene_util_face_cam)(task);
 
-            obj->init_glist = g_lit_tex_edge_dl;
+            obj->init_glist = g_gfx_data_lit_tex_edge_dl;
             obj->sx = obj->sy = obj->sz = 0.5f;
             obj->ty = 150.0f;
 
@@ -473,7 +481,7 @@ void shugyo1_balloon_main(Task *task, ObjSolid *obj)
             break;
 
         case BALLOON_POP:
-            (*sd_location_play_pos_range)(0x291, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+            (*sd_location_play_pos_range)(0x291, g_shugyo1_cam, obj->tx, obj->ty, obj->tz, 1000.0f);
             piece = (*shugyo1_start_task)(task, shugyo1_explosion_init, ENE_CATEGORY_EFFECT,
                                           FILE_SHUGYO1_TLB);
             if (piece != NULL) {
@@ -563,8 +571,9 @@ void shugyo1_oyakata_main(Task *task, ObjSolid *obj)
             if (base->Eflags_0c & ENE_STATE_GOT_HIT) {
                 L->y -= 8.0f;
 
-                if (cam != NULL) {
-                    (*sd_location_play_pos_range)(0x13B, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+                if (g_shugyo1_cam != NULL) {
+                    (*sd_location_play_pos_range)(0x13B, g_shugyo1_cam, obj->tx, obj->ty, obj->tz,
+                                                  1000.0f);
                 }
 
                 if (L->y < -130.0f) {
@@ -593,8 +602,9 @@ void shugyo1_oyakata_main(Task *task, ObjSolid *obj)
             if (base->Eflags_0c & ENE_STATE_GOT_HIT) {
                 L->y -= 16.0f;
 
-                if (cam != NULL) {
-                    (*sd_location_play_pos_range)(0x13B, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+                if (g_shugyo1_cam != NULL) {
+                    (*sd_location_play_pos_range)(0x13B, g_shugyo1_cam, obj->tx, obj->ty, obj->tz,
+                                                  1000.0f);
                 }
 
                 L->timer = 0;
@@ -616,8 +626,9 @@ void shugyo1_oyakata_main(Task *task, ObjSolid *obj)
             L->state = OYAKATA_NONE;
 
             if (base->Eflags_0c & ENE_STATE_GOT_HIT) {
-                if (cam != NULL) {
-                    (*sd_location_play_pos_range)(0x13B, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+                if (g_shugyo1_cam != NULL) {
+                    (*sd_location_play_pos_range)(0x13B, g_shugyo1_cam, obj->tx, obj->ty, obj->tz,
+                                                  1000.0f);
                 }
 
                 L->timer = 0;
@@ -718,7 +729,7 @@ void shugyo1_main(Task *task, ObjSolid *obj)
             (*dracam_set_view)(work->cam, 0x12C0);
             (*dracam_set_ipos)(work->cam, 0.0f, 45.0f, 0.0f);
             (*dracam_set_steps)(work->cam, 6.0f);
-            cam = (*dracam_get_cam)(work->cam);
+            g_shugyo1_cam = (*dracam_get_cam)(work->cam);
 
             (*stage_setup_light_color)(0, 0, 0);
             work->light = (*dralig_create)(task, 0);

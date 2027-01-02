@@ -26,7 +26,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx battleship_dl[] = {
+Gfx g_opening_objs_battleship_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -50,7 +50,7 @@ static Gfx battleship_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_dl[] = {
+Gfx g_opening_objs_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -63,7 +63,7 @@ static Gfx xlu_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_xlu_zcmp_dl[] = {
+Gfx g_opening_objs_xlu_zcmp_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -76,7 +76,7 @@ Gfx g_xlu_zcmp_dl[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx g_xlu_zupd_dl[] = {
+Gfx g_opening_objs_xlu_zupd_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -89,7 +89,7 @@ Gfx g_xlu_zupd_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx barrier_dl[] = {
+Gfx g_opening_objs_barrier_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -103,21 +103,45 @@ static Gfx barrier_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static int img_segments[3] = { 3, 4, 5 };
+int g_opening_objs_img_segments[3] = { 3, 4, 5 };
 
-static OpeningImgFrame ksmoke_images[] = {
-    { g_ksmoke_tex_16, FILE_KSMOKE }, { g_ksmoke_tex_1, FILE_KSMOKE }, { g_ksmoke_tex_2, FILE_KSMOKE }, { g_ksmoke_tex_3, FILE_KSMOKE },
-    { g_ksmoke_tex_4, FILE_KSMOKE }, { g_ksmoke_tex_5, FILE_KSMOKE }, { g_ksmoke_tex_6, FILE_KSMOKE }, { g_ksmoke_tex_7, FILE_KSMOKE },
-    { g_ksmoke_tex_8, FILE_KSMOKE }, { g_ksmoke_tex_9, FILE_KSMOKE }, { g_ksmoke_tex_10, FILE_KSMOKE }, { g_ksmoke_tex_11, FILE_KSMOKE },
-    { g_ksmoke_tex_12, FILE_KSMOKE }, { g_ksmoke_tex_13, FILE_KSMOKE }, { g_ksmoke_tex_14, FILE_KSMOKE }, { g_ksmoke_tex_15, FILE_KSMOKE },
+OpeningImgFrame g_opening_objs_ksmoke_imgs[] = {
+    { g_ksmoke_tex_16, FILE_KSMOKE },
+    { g_ksmoke_tex_1, FILE_KSMOKE },
+    { g_ksmoke_tex_2, FILE_KSMOKE },
+    { g_ksmoke_tex_3, FILE_KSMOKE },
+    { g_ksmoke_tex_4, FILE_KSMOKE },
+    { g_ksmoke_tex_5, FILE_KSMOKE },
+    { g_ksmoke_tex_6, FILE_KSMOKE },
+    { g_ksmoke_tex_7, FILE_KSMOKE },
+    { g_ksmoke_tex_8, FILE_KSMOKE },
+    { g_ksmoke_tex_9, FILE_KSMOKE },
+    { g_ksmoke_tex_10, FILE_KSMOKE },
+    { g_ksmoke_tex_11, FILE_KSMOKE },
+    { g_ksmoke_tex_12, FILE_KSMOKE },
+    { g_ksmoke_tex_13, FILE_KSMOKE },
+    { g_ksmoke_tex_14, FILE_KSMOKE },
+    { g_ksmoke_tex_15, FILE_KSMOKE },
     { NULL, 0 },
 };
 
-static OpeningImgFrame explosion_images[] = {
-    { g_bspark_tex_16, FILE_BSPARK }, { g_bspark_tex_1, FILE_BSPARK }, { g_bspark_tex_2, FILE_BSPARK }, { g_bspark_tex_3, FILE_BSPARK },
-    { g_bspark_tex_4, FILE_BSPARK }, { g_bspark_tex_5, FILE_BSPARK }, { g_bspark_tex_6, FILE_BSPARK }, { g_bspark_tex_7, FILE_BSPARK },
-    { g_bspark_tex_8, FILE_BSPARK }, { g_bspark_tex_9, FILE_BSPARK }, { g_bspark_tex_10, FILE_BSPARK }, { g_bspark_tex_11, FILE_BSPARK },
-    { g_bspark_tex_12, FILE_BSPARK }, { g_bspark_tex_13, FILE_BSPARK }, { g_bspark_tex_14, FILE_BSPARK }, { g_bspark_tex_15, FILE_BSPARK },
+OpeningImgFrame g_opening_objs_explosion_imgs[] = {
+    { g_bspark_tex_16, FILE_BSPARK },
+    { g_bspark_tex_1, FILE_BSPARK },
+    { g_bspark_tex_2, FILE_BSPARK },
+    { g_bspark_tex_3, FILE_BSPARK },
+    { g_bspark_tex_4, FILE_BSPARK },
+    { g_bspark_tex_5, FILE_BSPARK },
+    { g_bspark_tex_6, FILE_BSPARK },
+    { g_bspark_tex_7, FILE_BSPARK },
+    { g_bspark_tex_8, FILE_BSPARK },
+    { g_bspark_tex_9, FILE_BSPARK },
+    { g_bspark_tex_10, FILE_BSPARK },
+    { g_bspark_tex_11, FILE_BSPARK },
+    { g_bspark_tex_12, FILE_BSPARK },
+    { g_bspark_tex_13, FILE_BSPARK },
+    { g_bspark_tex_14, FILE_BSPARK },
+    { g_bspark_tex_15, FILE_BSPARK },
     { NULL, 0 },
 };
 // clang-format on
@@ -130,7 +154,8 @@ void opening_objs_img_start(ObjSolid *obj, OpeningImgFrame *frames, unsigned cha
         anim->timer = 0;
         anim->index = 0;
         anim->frames = frames;
-        obj->SegWave[img_segments[index]].data = GetAddress((int)frames->image, frames->file_id);
+        obj->SegWave[g_opening_objs_img_segments[index]].data =
+            GetAddress((int)frames->image, frames->file_id);
     }
 }
 
@@ -159,7 +184,7 @@ int opening_objs_img_step(ObjSolid *obj, unsigned char index, unsigned char peri
         file = frames[next].file_id;
         if (file != 0) {
             anim->index++;
-            obj->SegWave[img_segments[index]].data = GetAddress((int)image, file);
+            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
             return 1;
         }
 
@@ -195,7 +220,7 @@ int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char
 
         if (file = frames[next].file_id) {
             anim->index++;
-            obj->SegWave[img_segments[index]].data = GetAddress((int)image, file);
+            obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
             return 1;
         }
 
@@ -203,7 +228,7 @@ int opening_objs_img_step_loop(ObjSolid *obj, unsigned char index, unsigned char
         next = anim->index;
         image = frames[next].image;
         file = frames[next].file_id;
-        obj->SegWave[img_segments[index]].data = GetAddress((int)image, file);
+        obj->SegWave[g_opening_objs_img_segments[index]].data = GetAddress((int)image, file);
 
         return 0;
     }
@@ -315,10 +340,11 @@ Task *opening_objs_battleship_create(Task *task, float x, float y, float z)
     }
 
     L = OPENING_MOVE_WORK(battleship);
-    L->model = okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_4260), battleship_dl, x, y, z,
-                                 0, 0, 0, 2.0f, 2.0f, 2.0f, FILE_SENKAN, 0);
-    model = okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_51A0), barrier_dl, x, y, z, 0, 0,
-                              0, 1.0f, 1.0f, 1.0f, FILE_SENKAN, 0);
+    L->model =
+        okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_4260), g_opening_objs_battleship_dl,
+                          x, y, z, 0, 0, 0, 2.0f, 2.0f, 2.0f, FILE_SENKAN, 0);
+    model = okutani_add_solid(battleship, ANIME_MODEL(g_senkan_dl_51A0), g_opening_objs_barrier_dl,
+                              x, y, z, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_SENKAN, 0);
     L->barrier = model;
     model->hidden = 1;
 
@@ -338,12 +364,12 @@ Task *opening_objs_doors_create(Task *task)
         return NULL;
     }
 
-    okutani_add_solid(door, (unsigned int)g_ooedo_tobira_anim_38 + ANIME_KIND_ANIME, g_lit_opa_dl,
-                      -281.0f, 0.0f, 85.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f, FILE_OOEDO_TOBIRA,
-                      FILE_DOOR_DOTYU_UNI_TEX);
-    okutani_add_solid(door, (unsigned int)g_edo_tobira_anim_58 + ANIME_KIND_ANIME, g_lit_opa_dl,
-                      -162.0f, 0.0f, 297.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f, FILE_EDO_TOBIRA,
-                      FILE_DOOR_DOTYU_UNI_TEX);
+    okutani_add_solid(door, (unsigned int)g_ooedo_tobira_anim_38 + ANIME_KIND_ANIME,
+                      g_gfx_data_lit_opa_dl, -281.0f, 0.0f, 85.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f,
+                      FILE_OOEDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX);
+    okutani_add_solid(door, (unsigned int)g_edo_tobira_anim_58 + ANIME_KIND_ANIME,
+                      g_gfx_data_lit_opa_dl, -162.0f, 0.0f, 297.0f, 0, 0x200, 0, 0.1f, 0.1f, 0.1f,
+                      FILE_EDO_TOBIRA, FILE_DOOR_DOTYU_UNI_TEX);
     return door;
 }
 
@@ -364,8 +390,8 @@ Task *opening_objs_castle_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(castle, ANIME_MODEL(g_opening_siro_dl_1870), g_lit_opa_dl, x, y, z, 0, 0, 0,
-                      0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
+    okutani_add_solid(castle, ANIME_MODEL(g_opening_siro_dl_1870), g_gfx_data_lit_opa_dl, x, y, z,
+                      0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
     return castle;
 }
 
@@ -425,8 +451,8 @@ Task *opening_objs_western_castle_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(western_castle, ANIME_MODEL(g_opening_siro_dl_4570), g_lit_opa_dl, x, y, z, 0,
-                      0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
+    okutani_add_solid(western_castle, ANIME_MODEL(g_opening_siro_dl_4570), g_gfx_data_lit_opa_dl, x,
+                      y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_OPENING_SIRO, 0);
     return western_castle;
 }
 
@@ -523,9 +549,9 @@ Task *lball_create(Task *task, float x, float y, float z, float scale, unsigned 
     LBALL_WORK(light_ball)->alpha = a;
 
     if (kind == 1) {
-        LBALL_WORK(light_ball)->gfx = g_xlu_zcmp_dl;
+        LBALL_WORK(light_ball)->gfx = g_opening_objs_xlu_zcmp_dl;
     } else {
-        LBALL_WORK(light_ball)->gfx = xlu_dl;
+        LBALL_WORK(light_ball)->gfx = g_opening_objs_xlu_dl;
     }
 
     model = okutani_add_solid(light_ball, ANIME_MODEL(g_lball_dl_120),
@@ -586,10 +612,10 @@ Task *opening_objs_monitor_create(Task *task, float x, float y, float z, float t
     heading = (angle + 0x200) & 0x3FF;
     L = OPENING_OBJS_MONITOR_WORK(monitor);
     L->screen = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_screen_dl),
-                                  g_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
-                                  FILE_OPENING_DANSHIN_RANKO, 0);
+                                  g_gfx_data_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f,
+                                  0.1f, FILE_OPENING_DANSHIN_RANKO, 0);
     L->frame = okutani_add_solid(monitor, ANIME_MODEL(g_opening_danshin_ranko_monitor_frame_dl),
-                                 g_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
+                                 g_gfx_data_lit_opa_dl, x, y, z, 0x40, heading, 0, 0.1f, 0.1f, 0.1f,
                                  FILE_OPENING_DANSHIN_RANKO, 0);
 
     return monitor;
@@ -608,7 +634,7 @@ void opening_objs_beam_main(Task *beam, ObjSolid *obj)
     L->model->sy = L->scale_y;
     L->model->init_glist = (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY);
 
-    gSPDisplayList(g_opening_ldl++, xlu_dl);
+    gSPDisplayList(g_opening_ldl++, g_opening_objs_xlu_dl);
     gDPSetEnvColor(g_opening_ldl++, (unsigned int)L->r, (unsigned int)L->g, (unsigned int)L->b,
                    (unsigned int)L->alpha);
     gSPEndDisplayList(g_opening_ldl++);
@@ -688,7 +714,7 @@ Task *opening_objs_beam_create(Task *task, float x, float y, float z, unsigned c
                                  0x8000, 0x8000, 0x8000, 0.1f, 0.0f, 0.1f, FILE_LBALL, 0);
     L->model->header.pri++;
 
-    gSPDisplayList(g_opening_ldl++, xlu_dl);
+    gSPDisplayList(g_opening_ldl++, g_opening_objs_xlu_dl);
     gDPSetEnvColor(g_opening_ldl++, r, g, b, a);
     gSPEndDisplayList(g_opening_ldl++);
 
@@ -798,9 +824,9 @@ Task *ksmoke_create(Task *task, float x, float y, float z, float scale, unsigned
     KSMOKE_WORK(smoke)->alpha = a;
 
     if (kind == 1) {
-        KSMOKE_WORK(smoke)->gfx = g_xlu_zcmp_dl;
+        KSMOKE_WORK(smoke)->gfx = g_opening_objs_xlu_zcmp_dl;
     } else {
-        KSMOKE_WORK(smoke)->gfx = xlu_dl;
+        KSMOKE_WORK(smoke)->gfx = g_opening_objs_xlu_dl;
     }
 
     model = okutani_add_solid(smoke, ANIME_MODEL(g_ksmoke_dl_40),
@@ -812,7 +838,7 @@ Task *ksmoke_create(Task *task, float x, float y, float z, float scale, unsigned
     gSPEndDisplayList(g_opening_ldl++);
 
     ANIME_WRITEBACK(model->init_glist, g_opening_ldl);
-    opening_objs_img_start(model, ksmoke_images, 0);
+    opening_objs_img_start(model, g_opening_objs_ksmoke_imgs, 0);
     return smoke;
 }
 
@@ -927,9 +953,9 @@ Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned
     L->alpha = alpha;
 
     if (kind == 1) {
-        L->gfx = g_xlu_zcmp_dl;
+        L->gfx = g_opening_objs_xlu_zcmp_dl;
     } else {
-        L->gfx = xlu_dl;
+        L->gfx = g_opening_objs_xlu_dl;
     }
 
     model = okutani_add_solid(explosion, ANIME_MODEL(g_bspark_dl_40),
@@ -941,7 +967,7 @@ Task *bspark_create(Task *task, float x, float y, float z, float scale, unsigned
     gDPSetEnvColor(g_opening_ldl++, 0, 0, 0, alpha);
     gSPEndDisplayList(g_opening_ldl++);
 
-    opening_objs_img_start(model, explosion_images, 0);
+    opening_objs_img_start(model, g_opening_objs_explosion_imgs, 0);
     PRINTF(("bspark_create: out \n"));
     return explosion;
 }

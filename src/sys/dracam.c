@@ -117,7 +117,8 @@ Task *dracam_destroy(Task *task)
     return NULL;
 }
 
-static const char camera_type_error_text[] = "Error: _type_=%d \n";
+// Defined here to match the order of .rodata
+const char g_dracam_cam_type_error_text[] = "Error: _type_=%d \n";
 
 int dracam_is_moving(Task *task)
 {
@@ -348,7 +349,7 @@ Task *dracam_create(Task *task, int priority)
         return NULL;
     }
 
-    *L->camera = g_link2D_cam;
+    *L->camera = g_yamamoto_link2D_cam;
     L->path = amem_alloc(g_sys->memory_blocks, sizeof(SplinePath));
     if (L->path == NULL) {
         PRINTF(("Error: out of memory in dracam_create\n"));
@@ -487,7 +488,8 @@ void dralig_move_ambient(Task *task, unsigned char r, unsigned char g, unsigned 
     L->ambient_b_speed = ABS_DIFF(L->ambient_b_target, L->ambient_b) / L->steps;
 }
 
-static const char light_type_error_text[] = "Error: _type_=%d \n";
+// Defined here to match the order of .rodata
+const char g_dracam_light_type_error_text[] = "Error: _type_=%d \n";
 
 Task *dralig_create(Task *task, int priority)
 {

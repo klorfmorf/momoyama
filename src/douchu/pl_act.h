@@ -311,11 +311,11 @@ int pl_act_walk_find_ground(Vec3f *from, Vec3f *to, int unused1, int unused2, fl
 int pl_act_probe_gap(Vec3f *from, Vec3f *to, float range, float height, Vec3f *out);
 int pl_act_get_dir_to_model(ObjSolid *obj, Vec3f *point);
 int WATER_CK(Task *task);
-int pl_act_charge_wpn(Task *task);
+int pl_act_charge_weapon(Task *task);
 int pl_act_start_sword_shield(Task *task);
 Gfx *pl_act_build_tint_dl(int prim, Gfx *gfx, Gfx *dl, int prim_r, int prim_g, int prim_b,
                           int env_r, int env_g, int env_b, int env_a);
 
-extern PlAct *g_chr_actions[];
+extern PlAct *g_pl_act_chr_actions[];
 
 #endif  // DOUCHU_PL_ACT_H

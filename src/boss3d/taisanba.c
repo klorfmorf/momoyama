@@ -26,37 +26,37 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dModelAnim anim_swim = { (unsigned int)g_taisanba_anim_E28 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_swim = { (unsigned int)g_taisanba_anim_E28 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_turn = { (unsigned int)g_taisanba_anim_14D8 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_turn = { (unsigned int)g_taisanba_anim_14D8 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_dash = { (unsigned int)g_taisanba_anim_1B88 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_dash = { (unsigned int)g_taisanba_anim_1B88 + ANIME_KIND_ANIME, 7, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_idle = { (unsigned int)g_taisanba_anim_2578 + ANIME_KIND_ANIME, 24, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_idle = { (unsigned int)g_taisanba_anim_2578 + ANIME_KIND_ANIME, 24, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_surface = { (unsigned int)g_taisanba_anim_2E54 + ANIME_KIND_ANIME, 12, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_surface = { (unsigned int)g_taisanba_anim_2E54 + ANIME_KIND_ANIME, 12, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_breach = { (unsigned int)g_taisanba_anim_3B44 + ANIME_KIND_ANIME, 25, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_breach = { (unsigned int)g_taisanba_anim_3B44 + ANIME_KIND_ANIME, 25, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_club = { (unsigned int)g_taisanba_anim_42CC + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_club = { (unsigned int)g_taisanba_anim_42CC + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_fire = { (unsigned int)g_taisanba_anim_4844 + ANIME_KIND_ANIME, 6, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_fire = { (unsigned int)g_taisanba_anim_4844 + ANIME_KIND_ANIME, 6, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_eye = { (unsigned int)g_taisanba_anim_4A8 + ANIME_KIND_ANIME, 8, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_eye = { (unsigned int)g_taisanba_anim_4A8 + ANIME_KIND_ANIME, 8, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_twirl = { (unsigned int)g_taisanba_anim_4EE8 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_twirl = { (unsigned int)g_taisanba_anim_4EE8 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_limp = { (unsigned int)g_taisanba_anim_5730 + ANIME_KIND_ANIME, 13, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_limp = { (unsigned int)g_taisanba_anim_5730 + ANIME_KIND_ANIME, 13, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_hurt = { (unsigned int)g_taisanba_anim_6270 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt = { (unsigned int)g_taisanba_anim_6270 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_hurt2 = { (unsigned int)g_taisanba_anim_6D98 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt2 = { (unsigned int)g_taisanba_anim_6D98 + ANIME_KIND_ANIME, 19, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_hurt_hard = { (unsigned int)g_taisanba_anim_7420 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_hurt_hard = { (unsigned int)g_taisanba_anim_7420 + ANIME_KIND_ANIME, 9, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_tossed = { (unsigned int)g_taisanba_anim_7E28 + ANIME_KIND_ANIME, 15, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_tossed = { (unsigned int)g_taisanba_anim_7E28 + ANIME_KIND_ANIME, 15, FILE_TAISANBA };
 
-static Boss3dModelAnim anim_rise = { (unsigned int)g_taisanba_anim_853C + ANIME_KIND_ANIME, 14, FILE_TAISANBA };
+Boss3dModelAnim g_taisanba_anim_rise = { (unsigned int)g_taisanba_anim_853C + ANIME_KIND_ANIME, 14, FILE_TAISANBA };
 
 // <<<<< bss >>>>>
 TaisanbaWork *g_taisanba_work;
@@ -97,7 +97,7 @@ void taisanba_init(Task *task, ObjSolid *obj)
     task->BSboss_holder = NULL;
     task->DMG_count = 0;
 
-    boss3d_util_anim_set(model, &anim_idle);
+    boss3d_util_anim_set(model, &g_taisanba_anim_idle);
     taisanba_drift_create(task);
     taisanba_set_guard_demo();
     tsk_chg(taisanba_intro_hide);
@@ -129,7 +129,7 @@ void taisanba_intro_swim(Task *task, ObjSolid *obj)
     boss3d_util_move_x(task);
 
     if (boss3D_all_work->demo_phase == 2) {
-        boss3d_util_task_anim_set(task, &anim_swim);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
         obj->rx = 0;
         obj->ry = 0;
         obj->rz = 0;
@@ -185,7 +185,7 @@ void taisanba_intro_float(Task *task, ObjSolid *obj)
 
     if (boss3D_all_work->demo_phase == 5) {
         obj->header.pri = 5;
-        boss3d_util_task_anim_set(task, &anim_fire);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_fire);
         tsk_chg(taisanba_intro_roar);
     }
 }
@@ -213,7 +213,7 @@ void taisanba_fight_start(Task *task, ObjSolid *obj)
 {
     obj->header.pri = 5;
     obj->hidden = 0;
-    boss3d_util_task_anim_set(task, &anim_swim);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
     tsk_chg(taisanba_fight_settle);
 }
 
@@ -256,7 +256,7 @@ void taisanba_defeat_sink(Task *task, ObjSolid *obj)
     taisanba_bubbles(task);
 
     if (boss3d_util_anim_play(obj, -300.0f) == 0.0f) {
-        boss3d_util_task_anim_set(task, &anim_limp);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_limp);
         SdSet2(0x4A);
         impact_atk_ring_create(task, obj->tx, obj->ty + 50.0f, obj->tz);
         impact_atk_swell_create(1, obj->tx, obj->ty, obj->tz);
@@ -311,7 +311,7 @@ void taisanba_defeat_rise(Task *task, ObjSolid *obj)
     task->BSvy = 0.4f;
     task->BSvz = 0.0f;
 
-    boss3d_util_task_anim_set(task, &anim_rise);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_rise);
     PRINTF(("MOGU MOGU MOGU MOGU AAAAAAAA!\n"));
     tsk_chg(taisanba_defeat_float);
 }
@@ -325,7 +325,7 @@ void taisanba_defeat_float(Task *task, ObjSolid *obj)
     if (boss3D_all_work->demo_phase == 2) {
         vpak_set_duration(0, 100);
         vpak_action(0, VPAK_START, 0x33333333);
-        boss3d_util_anim_set(obj, &anim_tossed);
+        boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
         task->BSvy = 7.0f;
         task->BSvz = -3.0f;
         SdSetPosVol(0x153, 0x40, 0xC0);
@@ -395,7 +395,7 @@ void taisanba_victory_start(Task *task, ObjSolid *obj)
     taisanba_set_guard_demo();
     task->BSboss_reaction = BOSS_REACTION_NONE;
     task->BStaisanba_atk_kind = TAISANBA_ATK_NONE;
-    boss3d_util_task_anim_set(task, &anim_idle);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_idle);
     okutani_set_vel_to(5.0f, 0.0f, 0.0f, -500.0f, task);
     tsk_chg(taisanba_victory_return);
 }
@@ -422,7 +422,7 @@ void taisanba_victory_return(Task *task, ObjSolid *obj)
     }
 
     if (there == 3) {
-        boss3d_util_task_anim_set(task, &anim_dash);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
         tsk_chg(taisanba_victory_turn);
     }
 }
@@ -434,7 +434,7 @@ void taisanba_victory_turn(Task *task, ObjSolid *obj)
 
     if (boss3d_util_turn_to(0.0f, 0.0f, 0.0f, task, 10)
         && boss3d_util_anim_play(obj, 50.0f) == 0.0f) {
-        boss3d_util_task_anim_set(task, &anim_swim);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
         tsk_chg(taisanba_victory_settle);
     }
 }
@@ -446,7 +446,7 @@ void taisanba_victory_settle(Task *task, ObjSolid *obj)
     boss3d_util_turn_rz(task, 0, 8);
 
     if (taisanba_float(task)) {
-        boss3d_util_task_anim_set(task, &anim_twirl);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_twirl);
         tsk_chg(taisanba_victory_idle);
     }
 }
@@ -507,7 +507,7 @@ void taisanba_to_main(Task *task)
     task->BSboss_reaction = BOSS_REACTION_NONE;
     taisanba_set_guard_normal();
     taisanba_set_target(task);
-    boss3d_util_task_anim_set(task, &anim_swim);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
 
     if (taisanba_is_underwater() == 0) {
         tsk_chg_for(task, taisanba_surface_start);
@@ -519,7 +519,7 @@ void taisanba_to_main(Task *task)
 void taisanba_unused_rise(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
-    boss3d_util_task_anim_set(task, &anim_turn);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_turn);
     task->BSvy = 1.0f;
     tsk_chg(taisanba_unused_rise_main);
 }
@@ -542,7 +542,7 @@ void taisanba_swim_start(Task *task, int time)
     taisanba_set_guard_normal();
     taisanba_set_target(task);
     model = (ObjSolid *)task->obj_head;
-    boss3d_util_task_anim_set(task, &anim_idle);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_idle);
     task->BSvx = trig_sin(model->ry) * 5.0;
     task->BSvz = trig_cos(model->ry) * 5.0;
 
@@ -603,7 +603,7 @@ void taisanba_swim(Task *task, ObjSolid *obj)
 
 void taisanba_unused_sink(Task *task, ObjSolid *obj)
 {
-    boss3d_util_task_anim_set(task, &anim_dash);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
     task->BSvy = 0.0f;
     tsk_chg(taisanba_unused_sink_main);
 }
@@ -632,7 +632,7 @@ void taisanba_surface_main(Task *task, ObjSolid *obj)
         tsk_chg(taisanba_flee);
     } else {
         taisanba_set_guard_atk();
-        boss3d_util_task_anim_set(task, &anim_surface);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_surface);
         task->BSvy = 2.0f;
         task->BSvx = trig_sin(obj->ry) * 1.0;
         task->BSvz = trig_cos(obj->ry) * 1.0;
@@ -650,7 +650,7 @@ void taisanba_flee(Task *task, ObjSolid *obj)
 
     if (okutani_solid_dist_xz(boss_model, impact_model) >= 400.0f) {
         taisanba_set_guard_atk();
-        boss3d_util_task_anim_set(task, &anim_surface);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_surface);
         task->BSvy = 2.0f;
         task->BSvx = trig_sin(obj->ry) * 1.0;
         task->BSvz = trig_cos(obj->ry) * 1.0;
@@ -719,7 +719,7 @@ void taisanba_submerge(Task *task, ObjSolid *obj)
 void taisanba_breach_start(Task *task, ObjSolid *obj)
 {
     taisanba_bubbles(task);
-    boss3d_util_task_anim_set(task, &anim_breach);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_breach);
     task->BSvy = 9.0f;
     task->BSvx = trig_sin(obj->ry) * 3.0;
     task->BSvz = trig_cos(obj->ry) * 3.0;
@@ -788,7 +788,7 @@ void taisanba_deep_turn(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
     taisanba_bubbles(task);
-    boss3d_util_task_anim_set(task, &anim_turn);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_turn);
     tsk_chg(taisanba_deep_wait);
 }
 
@@ -805,7 +805,7 @@ void taisanba_deep_swim_start(Task *task, int time, float speed)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
-    boss3d_util_task_anim_set(task, &anim_idle);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_idle);
     task->BSvx = trig_sin(model->ry) * speed;
     task->BSvz = trig_cos(model->ry) * speed;
     taisanba_set_target(task);
@@ -849,7 +849,7 @@ void taisanba_deep_swim(Task *task, ObjSolid *obj)
 void taisanba_unused_sink_2(Task *task, ObjSolid *obj)
 {
     taisanba_bubbles(task);
-    boss3d_util_task_anim_set(task, &anim_dash);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
     task->BSvy = 1.0f;
     tsk_chg(taisanba_unused_sink_main);
 }
@@ -1161,7 +1161,7 @@ void taisanba_club_approach(Task *task, ObjSolid *obj)
     if (_nsqrtf(obj->tx * obj->tx + obj->tz * obj->tz) < 180.0f) {
         obj->ry = okutani_solid_yaw_to(0.0f, 0.0f, obj);
         obj->rx = obj->rz = 0;
-        boss3d_util_task_anim_set(task, &anim_club);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_club);
 
         task->BSclub_splashed = 0;
         task->BStimer = 30;
@@ -1252,7 +1252,7 @@ void taisanba_tai_move(Task *task, ObjSolid *obj)
         task->BSvz = 0.0f;
         task->BSvx = 0.0f;
         task->BSvy = 6.0f;
-        boss3d_util_task_anim_set(task, &anim_swim);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
         tsk_chg(taisanba_tai_leap);
     }
 }
@@ -1291,7 +1291,7 @@ void taisanba_tai_ready(Task *task, ObjSolid *obj)
     aimed = boss3d_util_turn_to_center(task, 300.0f * obj->sy, 16);
     if (taisanba_float(task) && aimed) {
         task->BStimer = 200;
-        boss3d_util_task_anim_set(task, &anim_fire);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_fire);
         tsk_chg(taisanba_tai_fire);
     }
 }
@@ -1343,7 +1343,7 @@ void taisanba_marble_move(Task *task, ObjSolid *obj)
     if (there == 3) {
         task->BSvx = task->BSvz = 0.0f;
         task->BSvy = 8.0f;
-        boss3d_util_task_anim_set(task, &anim_fire);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_fire);
         tsk_chg(taisanba_marble_leap);
     }
 }
@@ -1391,7 +1391,7 @@ void taisanba_marble_fire(Task *task, ObjSolid *obj)
             }
         }
     } else if (--task->BStimer == 0) {
-        boss3d_util_task_anim_set(task, &anim_fire);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_fire);
     }
 }
 
@@ -1467,7 +1467,7 @@ void taisanba_headbutt(Task *task, ObjSolid *obj)
         task->BSvx /= -5.0;
         task->BSvy = 3.0f;
         task->BSvz /= -5.0;
-        boss3d_util_task_anim_set(task, &anim_dash);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
         tsk_chg(taisanba_headbutt_end);
     }
 }
@@ -1510,7 +1510,7 @@ void taisanba_spin_approach(Task *task, ObjSolid *obj)
     distance = okutani_task_dist(boss3D_all_work->impact_task, task);
     if (distance < 505.0f && distance > 495.0f) {
         task->BSvx = task->BSvy = task->BSvz = 0.0f;
-        boss3d_util_task_anim_set(task, &anim_dash);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
         tsk_chg(taisanba_spin_rise);
     }
 }
@@ -1524,7 +1524,7 @@ void taisanba_spin_rise(Task *task, ObjSolid *obj)
 
     if (boss3d_util_anim_play(obj, 50.0f) == 0.0f) {
         taisanba_set_guard_atk();
-        boss3d_util_task_anim_set(task, &anim_twirl);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_twirl);
         tsk_chg(taisanba_spin_ready);
     }
 }
@@ -1576,7 +1576,7 @@ void taisanba_spin_slow(Task *task, ObjSolid *obj)
 
     if (--task->BStimer <= 0) {
         if (boss3d_util_anim_play(obj, -40.0f) == 0.0f) {
-            boss3d_util_task_anim_set(task, &anim_swim);
+            boss3d_util_task_anim_set(task, &g_taisanba_anim_swim);
             task->AT_COUNT = 0;
             task->BScircle_count = 10;
             tsk_chg(taisanba_circle_start);
@@ -1651,7 +1651,7 @@ void taisanba_eye_rise(Task *task, ObjSolid *obj)
 
     if (boss3d_util_move_y_to(task, -120.0f)) {
         task->BStimer2 = 200;
-        boss3d_util_task_anim_set(task, &anim_eye);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_eye);
         tsk_chg(taisanba_eye_fire);
     }
 }
@@ -1695,7 +1695,7 @@ void taisanba_eye_back(Task *task, ObjSolid *obj)
 
 void taisanba_circle_marble_start(Task *task, ObjSolid *obj)
 {
-    boss3d_util_task_anim_set(task, &anim_fire);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_fire);
     tsk_chg(taisanba_circle_marble_fire);
 }
 
@@ -1711,7 +1711,7 @@ void taisanba_deep_marble_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_guard_normal();
     taisanba_bubbles(task);
-    boss3d_util_task_anim_set(task, &anim_dash);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
     task->BSvy = 1.0f;
     tsk_chg(taisanba_deep_marble_rise);
 }
@@ -1722,7 +1722,7 @@ void taisanba_deep_marble_rise(Task *task, ObjSolid *obj)
     boss3d_util_move_y(task);
 
     if (boss3d_util_anim_play(obj, 50.0f) == 0.0f) {
-        boss3d_util_anim_set(obj, &anim_swim);
+        boss3d_util_anim_set(obj, &g_taisanba_anim_swim);
         task->BStimer = 40;
         task->BSdeep_marble_idx = 0;
         task->BSvx = 0.0f;
@@ -1743,7 +1743,7 @@ void taisanba_deep_marble_move(Task *task, ObjSolid *obj)
     boss3d_util_anim_loop(obj, 20.0f);
 
     if (--task->BStimer == 0) {
-        boss3d_util_anim_set(obj, &anim_fire);
+        boss3d_util_anim_set(obj, &g_taisanba_anim_fire);
         tsk_chg(taisanba_deep_marble_fire);
     }
 }
@@ -1764,7 +1764,7 @@ void taisanba_deep_marble_fire(Task *task, ObjSolid *obj)
             tsk_chg(taisanba_deep_marble_end);
         } else {
             task->BStimer = 20;
-            boss3d_util_anim_set(obj, &anim_swim);
+            boss3d_util_anim_set(obj, &g_taisanba_anim_swim);
             tsk_chg(taisanba_deep_marble_move);
         }
     }
@@ -1806,7 +1806,7 @@ void taisanba_deep_club_approach(Task *task, ObjSolid *obj)
     if (distance < 705.0f && distance > 695.0f) {
         task->BSvx = task->BSvy = task->BSvz = 0.0f;
         taisanba_set_guard_atk();
-        boss3d_util_task_anim_set(task, &anim_dash);
+        boss3d_util_task_anim_set(task, &g_taisanba_anim_dash);
         tsk_chg(taisanba_deep_club_land);
     }
 }
@@ -1822,7 +1822,7 @@ void taisanba_deep_club_land(Task *task, ObjSolid *obj)
 
     if (boss3d_util_anim_play(obj, 30.0f) == 0.0f) {
         if (boss3d_util_turn_to_center(task, obj->sy * 300.0f, 16) && grounded) {
-            boss3d_util_anim_set(obj, &anim_club);
+            boss3d_util_anim_set(obj, &g_taisanba_anim_club);
             task->hit_flags = HIT_FLAG_HITTABLE;
             task->hit_ref = (unsigned int)&g_taisanba_hit_85D8;
             task->hit_kind = HIT_KIND_IMPACT_PIPE_HEAD;
@@ -1945,7 +1945,7 @@ void taisanba_flinch_hard_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
     taisanba_bubbles(task);
-    boss3d_util_anim_set(obj, &anim_hurt_hard);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_hurt_hard);
     tsk_chg(taisanba_flinch);
 }
 
@@ -1957,9 +1957,9 @@ void taisanba_flinch_start(Task *task, ObjSolid *obj)
     taisanba_bubbles(task);
 
     if (model->ry <= 0x200) {
-        boss3d_util_anim_set(model, &anim_hurt2);
+        boss3d_util_anim_set(model, &g_taisanba_anim_hurt2);
     } else {
-        boss3d_util_anim_set(model, &anim_hurt);
+        boss3d_util_anim_set(model, &g_taisanba_anim_hurt);
     }
 
     tsk_chg(taisanba_flinch);
@@ -2002,7 +2002,7 @@ void taisanba_toss_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
     task->BSvy = 7.0f;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
     task->BSboss_toss_count++;
     tsk_chg(taisanba_toss_fly);
 }
@@ -2013,7 +2013,7 @@ void taisanba_toss_high_start(Task *task, ObjSolid *obj)
     task->BSvy = 14.0f;
     task->BSvx /= 2;
     task->BSvz /= 2;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
     task->BSboss_toss_count++;
     tsk_chg(taisanba_toss_fly);
 }
@@ -2101,7 +2101,7 @@ void taisanba_deep_toss_start(Task *task, ObjSolid *obj)
     taisanba_set_target(task);
     taisanba_bubbles(task);
     task->BSvy = 4.0f;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
     task->BSboss_toss_count++;
     tsk_chg(taisanba_deep_toss_fly);
 }
@@ -2112,7 +2112,7 @@ void taisanba_deep_toss_high_start(Task *task, ObjSolid *obj)
     task->BSvy = 7.0f;
     task->BSvx /= 2;
     task->BSvz /= 2;
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
     task->BSboss_toss_count++;
     tsk_chg(taisanba_deep_toss_fly);
 }
@@ -2264,7 +2264,7 @@ void taisanba_deep_get_up(Task *task, ObjSolid *obj)
 void taisanba_rushed_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
-    boss3d_util_anim_set(obj, &anim_hurt_hard);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_hurt_hard);
     tsk_chg(taisanba_rushed);
     task->BSrushed_count = 0;
 }
@@ -2289,16 +2289,16 @@ void taisanba_rushed(Task *task, ObjSolid *obj)
 
         switch (*count) {
             case 0:
-                boss3d_util_anim_set(obj, &anim_hurt);
+                boss3d_util_anim_set(obj, &g_taisanba_anim_hurt);
                 break;
             case 1:
-                boss3d_util_anim_set(obj, &anim_hurt2);
+                boss3d_util_anim_set(obj, &g_taisanba_anim_hurt2);
                 break;
             case 2:
-                boss3d_util_anim_set(obj, &anim_hurt);
+                boss3d_util_anim_set(obj, &g_taisanba_anim_hurt);
                 break;
             case 3:
-                boss3d_util_anim_set(obj, &anim_hurt2);
+                boss3d_util_anim_set(obj, &g_taisanba_anim_hurt2);
                 break;
         }
 
@@ -2317,7 +2317,7 @@ void taisanba_rushed_end(Task *task, ObjSolid *obj)
     float yaw = 0x400 - (short)(work->status.aim_pitch / 360.0f * 1024.0f);
 
     okutani_polar_to_xyz(1.0f, yaw, pitch, &task->BSvx, &task->BSvy, &task->BSvz);
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
 
     if (taisanba_is_underwater() == 0) {
         task->BSvy = 4.0f;
@@ -2343,7 +2343,7 @@ void taisanba_hooked_start(Task *task, ObjSolid *obj)
     task->BStimer = 50;
     task->BShooked_swing = 0.0f;
 
-    boss3d_util_anim_set(obj, &anim_limp);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_limp);
     tsk_chg(taisanba_hooked_pull);
 }
 
@@ -2552,7 +2552,7 @@ void taisanba_hooked_free(Task *task, ObjSolid *obj)
 void taisanba_held_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_target(task);
-    boss3d_util_anim_set(obj, &anim_tossed);
+    boss3d_util_anim_set(obj, &g_taisanba_anim_tossed);
     tsk_chg(taisanba_held);
 }
 
@@ -2636,7 +2636,7 @@ void taisanba_dodge_start(Task *task, ObjSolid *obj)
 {
     taisanba_set_guard_atk();
     taisanba_set_target(task);
-    boss3d_util_task_anim_set(task, &anim_twirl);
+    boss3d_util_task_anim_set(task, &g_taisanba_anim_twirl);
     task->BSboss_dodge_count++;
     tsk_chg(taisanba_dodge_turn);
 }

@@ -133,6 +133,6 @@ void ene_common_dango_init(Task *task, ObjSolid *obj);
 void ene_common_dango_wait(Task *task, ObjSolid *obj);
 void ene_common_dango_end(Task *task, ObjSolid *obj);
 
-extern EneKind *g_ene_kinds[1030];
+extern EneKind *g_ene_common_kinds[1030];
 
 #endif  // ENEMY_ENE_COMMON_H

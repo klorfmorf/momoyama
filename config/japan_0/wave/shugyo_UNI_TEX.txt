@@ -1,4 +1,0 @@
-// Wave 1236 (0x4D4)
-g_shugyo_UNI_TEX_tex_1 = 0x08000000; // type:tex size:0x1000 pic:shugyouni01_Ptex
-g_shugyo_UNI_TEX_tex_2 = 0x08001000; // type:tex size:0x1000 pic:shugyouni02_Ptex
-g_shugyo_UNI_TEX_tex_3 = 0x08002000; // type:tex size:0x1000 pic:shugyouni03_Ptex

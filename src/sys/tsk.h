@@ -107,11 +107,11 @@ Task *tsk_set_model_files(Task *task, unsigned int model, Gfx *glist, float tx, 
                           float sy, float sz, unsigned short file0, unsigned short file2,
                           unsigned short file1);
 
-extern void *g_net_solid;
+extern void *g_tsk_net_solid;
 extern unsigned short g_tsk_default_status[2];
 extern TaskList g_tsk_list;
-extern unsigned short g_net_solid_count;
-extern unsigned short g_net_solid_max;
+extern unsigned short g_tsk_net_solid_count;
+extern unsigned short g_tsk_net_solid_max;
 extern Task *g_tsk;
 
 #endif  // SYS_TSK_H

@@ -17,7 +17,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned char test_area_map_flags[32] = {
+unsigned char g_pause_test_area_map_flags[32] = {
     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
     0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x0F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
 };
@@ -63,31 +63,31 @@ void pause_test_init(Task *task, ObjSolid *obj)
 
         case 3:
             g_save.has_area_marker[0] = 1;
-            sketch_create(task, 1, 1, 1, 1, 0, 0, 0, test_area_map_flags);
+            sketch_create(task, 1, 1, 1, 1, 0, 0, 0, g_pause_test_area_map_flags);
             tsk_chg(pause_test_main);
             break;
 
         case 4:
             g_save.has_area_marker[0] = 1;
-            sketch_create(task, 1, 1, 1, 1, 1, 1, 0, test_area_map_flags);
+            sketch_create(task, 1, 1, 1, 1, 1, 1, 0, g_pause_test_area_map_flags);
             tsk_chg(pause_test_main);
             break;
 
         case 5:
             g_save.has_area_marker[0] = 1;
-            sketch_create(task, 1, 1, 1, 1, 2, 0, 0, test_area_map_flags);
+            sketch_create(task, 1, 1, 1, 1, 2, 0, 0, g_pause_test_area_map_flags);
             tsk_chg(pause_test_main);
             break;
 
         case 6:
             g_save.has_area_marker[0] = 1;
-            sketch_create(task, 1, 1, 1, 1, 3, 0, 0, test_area_map_flags);
+            sketch_create(task, 1, 1, 1, 1, 3, 0, 0, g_pause_test_area_map_flags);
             tsk_chg(pause_test_main);
             break;
 
         case 7:
             g_save.has_area_marker[0] = 1;
-            sketch_create(task, 1, 1, 1, 1, 4, 0, 0, test_area_map_flags);
+            sketch_create(task, 1, 1, 1, 1, 4, 0, 0, g_pause_test_area_map_flags);
             tsk_chg(pause_test_main);
             break;
     }

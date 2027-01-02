@@ -31,44 +31,44 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int lift_pose_objs[] = {
+unsigned int g_pl_state_lift_pose_objs[] = {
     (unsigned int) g_goemon_held_object_dl,
     (unsigned int) g_ebisumaru_held_object_dl,
     (unsigned int) g_sasuke_held_object_dl,
     (unsigned int) g_yae_held_object_dl,
 };
 
-static unsigned int lift_poses_pickup[] = {
+unsigned int g_pl_state_lift_poses_pickup[] = {
     (unsigned int) g_goemon_motion_pick_up_held_object,
     (unsigned int) g_ebisumaru_motion_pick_up_held_object,
     (unsigned int) g_sasuke_motion_pick_up_held_object,
     (unsigned int) g_yae_motion_pick_up_held_object,
 };
 
-static unsigned int lift_poses_stand[] = {
+unsigned int g_pl_state_lift_poses_stand[] = {
     (unsigned int) g_goemon_motion_pick_up_idle_held_object,
     (unsigned int) g_ebisumaru_motion_pick_up_idle_held_object,
     (unsigned int) g_sasuke_motion_pick_up_idle_held_object,
     (unsigned int) g_yae_motion_pick_up_idle_held_object,
 };
 
-static unsigned int lift_poses_throw[] = {
+unsigned int g_pl_state_lift_poses_throw[] = {
     (unsigned int) g_goemon_motion_throw_start_held_object,
     (unsigned int) g_ebisumaru_motion_throw_start_held_object,
     (unsigned int) g_sasuke_motion_throw_start_held_object,
     (unsigned int) g_yae_motion_throw_start_held_object,
 };
 
-static unsigned int lift_poses_walk[] = {
+unsigned int g_pl_state_lift_poses_walk[] = {
     (unsigned int) g_goemon_motion_carry_held_object,
     (unsigned int) g_ebisumaru_motion_carry_held_object,
     (unsigned int) g_sasuke_motion_carry_held_object,
     (unsigned int) g_yae_motion_carry_held_object,
 };
 
-static unsigned int lift_poses_none[] = { 0, 0, 0, 0 };
+unsigned int g_pl_state_lift_poses_none[] = { 0, 0, 0, 0 };
 
-static unsigned char idle_anim_types[4][4] = {
+unsigned char g_pl_state_idle_anim_types[4][4] = {
     { PL_STATE_IDLE, PL_STATE_IDLE, PL_STATE_IDLE, PL_STATE_IDLE },
     { PL_STATE_IMPATIENT_IDLE_START_CANCEL, PL_STATE_IMPATIENT_IDLE_LOOP_CANCEL,
       PL_STATE_IMPATIENT_IDLE_END_CANCEL, PL_STATE_IMPATIENT_IDLE_END_2_CANCEL },
@@ -78,8 +78,8 @@ static unsigned char idle_anim_types[4][4] = {
 };
 
 // <<<<< bss >>>>>
-unsigned char g_res_load_entry[2];
-static short  hide_frame[1];
+unsigned char g_pl_state_res_load_entry[2];
+short         g_pl_state_hide_frame[1];
 
 // clang-format on
 
@@ -210,7 +210,7 @@ void pl_state_hang_idle(Task *task, ObjSolid *obj)
     if ((g_sys_real.pl_controller[task->Pjoypad].btn_pressed & Z_TRIG) || task->Pground_kind == 0) {
 #endif
 
-        g_ledge_check_on = 0;
+        g_pl_col_ledge_check_on = 0;
         pl_interact_hang_drop_back(task);
         pl_input_fall_setup(task);
         pl_act_set_hold(task, PL_STATE_FALL, 0.0f, task->Panim_mode);
@@ -634,7 +634,7 @@ void pl_state_prone_idle(Task *task, ObjSolid *obj)
 void pl_state_crawl(Task *task, ObjSolid *obj)
 {
 #ifndef JAPAN_0
-    if (g_water_hit != 0) {
+    if (g_pl_move_water_hit != 0) {
         pl_se_play_anim_sounds(task, 0xE);
     }
 #endif
@@ -920,11 +920,11 @@ void pl_state_pick_up(Task *task, ObjSolid *obj)
 {
     if ((*anime_get_frame_count)(obj)-1.0f <= obj->time) {
         pl_act_set(task, PL_STATE_PICK_UP_IDLE);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_stand[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_stand[task->Pcharacter]);
     } else {
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_pickup[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_pickup[task->Pcharacter]);
     }
 }
 
@@ -938,16 +938,16 @@ void pl_state_pick_up_idle(Task *task, ObjSolid *obj)
         pl_input_stop_vel(task);
         task->Pmove_accel = 0.0f;
         pl_act_set(task, PL_STATE_THROW_START);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_throw[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_throw[task->Pcharacter]);
     } else if (!(ABS(g_sys_real.pl_controller[task->Pjoypad].stick_magnitude) < 0.00001)) {
         pl_input_carry_start(task);
         pl_act_set(task, PL_STATE_CARRY);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_walk[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_walk[task->Pcharacter]);
     } else {
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_stand[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_stand[task->Pcharacter]);
     }
 }
 
@@ -957,8 +957,8 @@ void pl_state_throw_start(Task *task, ObjSolid *obj)
         pl_interact_lift_throw(task, 0.0f, 2.0f, 0.0f);
         pl_act_set(task, PL_STATE_THROW_END);
     } else {
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_throw[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_throw[task->Pcharacter]);
     }
 }
 
@@ -987,21 +987,21 @@ void pl_state_carry(Task *task, ObjSolid *obj)
         pl_input_stop_vel(task);
         task->Pmove_accel = 0.0f;
         pl_act_set(task, PL_STATE_THROW_START);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_throw[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_throw[task->Pcharacter]);
 
         return;
     }
 
     if (!pl_input_carry(task)) {
         pl_act_set(task, PL_STATE_PICK_UP_IDLE);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_stand[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_stand[task->Pcharacter]);
         return;
     }
 
-    pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                               lift_poses_walk[task->Pcharacter]);
+    pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                               g_pl_state_lift_poses_walk[task->Pcharacter]);
 }
 
 void pl_state_push_start(Task *task, ObjSolid *obj)
@@ -1194,7 +1194,7 @@ void pl_state_pull_to_push(Task *task, ObjSolid *obj)
 
 void pl_state_ladder_climb_onto_top_start(Task *task, ObjSolid *obj)
 {
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
 
     if (pl_interact_ladder_turn(task)) {
         pl_act_set_last_frame(task, PL_STATE_LADDER_CLIMB_ONTO_TOP);
@@ -1203,20 +1203,20 @@ void pl_state_ladder_climb_onto_top_start(Task *task, ObjSolid *obj)
 
 void pl_state_ladder_idle(Task *task, ObjSolid *obj)
 {
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
     pl_interact_ladder_step(task, 0);
 }
 
 void pl_state_ladder_climb_up(Task *task, ObjSolid *obj)
 {
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
     pl_se_play_anim_sounds(task, 5);
     pl_interact_ladder_step(task, 1);
 }
 
 void pl_state_ladder_climb_down(Task *task, ObjSolid *obj)
 {
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
     pl_se_play_anim_sounds(task, 5);
     pl_interact_ladder_step(task, 2);
 }
@@ -1227,7 +1227,7 @@ void pl_state_ladder_climb_off_top(Task *task, ObjSolid *obj)
     g_pl_shadow_obj->hidden = 1;
 #endif
 
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
     pl_se_play_anim_sounds(task, 5);
 
     if ((*anime_get_frame_count)(obj)-1.0f <= obj->time) {
@@ -1242,7 +1242,7 @@ void pl_state_ladder_climb_onto_top(Task *task, ObjSolid *obj)
     g_pl_shadow_obj->hidden = 1;
 #endif
 
-    g_ledge_check_on = 0;
+    g_pl_col_ledge_check_on = 0;
     pl_se_play_anim_sounds(task, 5);
 
     if (obj->time <= 0.0) {
@@ -1296,14 +1296,14 @@ void pl_state_change_chr(Task *task, ObjSolid *obj)
             if (++task->Pact_timer >= 5) {
                 obj->AModel = 0;
                 g_pl_shadow_obj->AModel = 0;
-                hide_frame[task->Pjoypad] = g_sys_real.cur_graphics_pool;
+                g_pl_state_hide_frame[task->Pjoypad] = g_sys_real.cur_graphics_pool;
                 task->Pact_timer = 0;
                 task->Pcontrol->state_timer++;
             }
             break;
 
         case 1:
-            if (hide_frame[task->Pjoypad] != g_sys_real.cur_graphics_pool) {
+            if (g_pl_state_hide_frame[task->Pjoypad] != g_sys_real.cur_graphics_pool) {
                 task->Pact_timer++;
                 task->Pcontrol->state_timer++;
             }
@@ -1312,7 +1312,7 @@ void pl_state_change_chr(Task *task, ObjSolid *obj)
         case 2:
             pl_change_load_chr_model(task, task->Pcharacter);
             PRINTF(("---<DEMO>MODEL TRANS END\n"));
-            g_res_load_entry[task->Pjoypad] = 0;
+            g_pl_state_res_load_entry[task->Pjoypad] = 0;
             task->Pact_timer++;
             task->Pcontrol->state_timer++;
             break;
@@ -1320,7 +1320,8 @@ void pl_state_change_chr(Task *task, ObjSolid *obj)
         case 3:
             task->Pact_timer++;
 
-            if (pl_change_load_model_resources(task, 2, &g_res_load_entry[task->Pjoypad])) {
+            if (pl_change_load_model_resources(task, 2,
+                                               &g_pl_state_res_load_entry[task->Pjoypad])) {
                 PRINTF(("---<DEMO>TEXTURE TRANS END\n"));
                 task->Pcontrol->state_timer++;
             }
@@ -1372,12 +1373,12 @@ void pl_state_start_as_chr(Task *task, ObjSolid *obj)
     switch (task->Pcontrol->state_timer) {
         case 0:
             pl_change_load_chr_model(task, task->Pcharacter);
-            g_res_load_entry[task->Pjoypad] = 0;
+            g_pl_state_res_load_entry[task->Pjoypad] = 0;
             task->Pcontrol->state_timer++;
             break;
 
         case 1:
-            pl_change_load_model_resources(task, 0, &g_res_load_entry[task->Pjoypad]);
+            pl_change_load_model_resources(task, 0, &g_pl_state_res_load_entry[task->Pjoypad]);
             task->Pcontrol->state_timer++;
             break;
 
@@ -1447,7 +1448,7 @@ void pl_state_cold_idle(Task *task, ObjSolid *obj)
 
 void pl_state_impatient_idle_start(Task *task, ObjSolid *obj)
 {
-    pl_interact_idle_anim_list(task, 2, idle_anim_types[task->Pcharacter][0]);
+    pl_interact_idle_anim_list(task, 2, g_pl_state_idle_anim_types[task->Pcharacter][0]);
 
     if (task->Pcharacter == CHR_EBI || task->Pcharacter == CHR_SAS) {
         pl_interact_lower_height(task);
@@ -1456,17 +1457,17 @@ void pl_state_impatient_idle_start(Task *task, ObjSolid *obj)
 
 void pl_state_impatient_idle_loop(Task *task, ObjSolid *obj)
 {
-    pl_interact_idle_anim_list(task, 2, idle_anim_types[task->Pcharacter][1]);
+    pl_interact_idle_anim_list(task, 2, g_pl_state_idle_anim_types[task->Pcharacter][1]);
 }
 
 void pl_state_impatient_idle_end(Task *task, ObjSolid *obj)
 {
-    pl_interact_idle_anim_list(task, 2, idle_anim_types[task->Pcharacter][2]);
+    pl_interact_idle_anim_list(task, 2, g_pl_state_idle_anim_types[task->Pcharacter][2]);
 }
 
 void pl_state_impatient_idle_end_2(Task *task, ObjSolid *obj)
 {
-    pl_interact_idle_anim_list(task, 2, idle_anim_types[task->Pcharacter][3]);
+    pl_interact_idle_anim_list(task, 2, g_pl_state_idle_anim_types[task->Pcharacter][3]);
 }
 
 void pl_state_impatient_idle_start_cancel(Task *task, ObjSolid *obj)
@@ -1536,24 +1537,24 @@ void pl_state_demo_pick_up(Task *task, ObjSolid *obj)
 {
     if ((*anime_get_frame_count)(obj)-1.0f <= obj->time) {
         pl_act_set(task, PL_STATE_DEMO_PICK_UP_IDLE);
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_stand[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_stand[task->Pcharacter]);
     } else {
-        pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                                   lift_poses_pickup[task->Pcharacter]);
+        pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                                   g_pl_state_lift_poses_pickup[task->Pcharacter]);
     }
 }
 
 void pl_state_demo_pick_up_idle(Task *task, ObjSolid *obj)
 {
-    pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                               lift_poses_stand[task->Pcharacter]);
+    pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                               g_pl_state_lift_poses_stand[task->Pcharacter]);
 }
 
 void pl_state_demo_throw_start(Task *task, ObjSolid *obj)
 {
-    pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                               lift_poses_throw[task->Pcharacter]);
+    pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                               g_pl_state_lift_poses_throw[task->Pcharacter]);
 }
 
 void pl_state_demo_throw_end(Task *task, ObjSolid *obj)
@@ -1565,14 +1566,14 @@ void pl_state_demo_throw_end(Task *task, ObjSolid *obj)
 
 void pl_state_demo_pick_up_hold(Task *task, ObjSolid *obj)
 {
-    pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                               lift_poses_pickup[task->Pcharacter]);
+    pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                               g_pl_state_lift_poses_pickup[task->Pcharacter]);
 }
 
 void pl_state_call_impact(Task *task, ObjSolid *obj)
 {
-    pl_interact_lift_pose_held(task, lift_pose_objs[task->Pcharacter],
-                               lift_poses_none[task->Pcharacter]);
+    pl_interact_lift_pose_held(task, g_pl_state_lift_pose_objs[task->Pcharacter],
+                               g_pl_state_lift_poses_none[task->Pcharacter]);
 }
 
 void pl_state_demo_run_fast(Task *task, ObjSolid *obj)

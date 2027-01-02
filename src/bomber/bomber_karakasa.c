@@ -19,7 +19,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = { bomber_karakasa_hold, bomber_karakasa_swing };
+TaskFunc g_bomber_karakasa_states[] = {
+    bomber_karakasa_hold,
+    bomber_karakasa_swing,
+};
 // clang-format on
 
 void bomber_karakasa_init(Task *task, ObjSolid *obj)
@@ -52,7 +55,7 @@ void bomber_karakasa_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_karakasa_states[BOMBER_WORK(task)->state](task, obj);
     BOMBER_WORK(task)->z += -4.0;
 
     if (bomber_util_is_out(task)) {

@@ -2,7 +2,7 @@
  * Author: Noriyuki Gonda (possible)
  */
 
-#include "enemy_tlb/wpn_upgrade.h"
+#include "enemy_tlb/weapon_upgrade.h"
 #include "math_types.h"
 #include "save_flags.h"
 #include "douchu/pl_init.h"
@@ -23,21 +23,21 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short wpn_kinds[4] = { 0x403, 0x404, 0x405, 0x406 };
+unsigned short g_weapon_upgrade_weapon_kinds[4] = { 0x403, 0x404, 0x405, 0x406 };
 
-static unsigned short wpn_kinds_2[4] = { 0x403, 0x404, 0x405, 0x406 };
+unsigned short g_weapon_upgrade_weapon_kinds_2[4] = { 0x403, 0x404, 0x405, 0x406 };
 // clang-format on
 
-void wpn_upgrade_demo(Task *task, ObjSolid *obj)
+void weapon_upgrade_demo(Task *task, ObjSolid *obj)
 {
-    WpnUpgradeDemoWork *L = WPN_UPGRADE_DEMO_WORK(task);
-    ObjSolid *wpn_head;
+    WeaponUpgradeDemoWork *L = WEAPON_UPGRADE_DEMO_WORK(task);
+    ObjSolid *weapon_head;
     ObjSolid *light_head;
 
     switch (L->step) {
         case 0:
             task->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-            L->done = (*flag_test)(SAVE_FLAG_WPN_SILVER);
+            L->done = (*flag_test)(SAVE_FLAG_WEAPON_SILVER);
             if (L->done) {
                 (*tsk_kill_self_and_children)();
                 return;
@@ -46,7 +46,7 @@ void wpn_upgrade_demo(Task *task, ObjSolid *obj)
             L->step++;
 
         case 1:
-            if ((*flag_test)(SAVE_FLAG_WPN_SILVER)-L->done) {
+            if ((*flag_test)(SAVE_FLAG_WEAPON_SILVER)-L->done) {
                 L->step++;
             }
             break;
@@ -66,24 +66,25 @@ void wpn_upgrade_demo(Task *task, ObjSolid *obj)
 
         case 4:
             if (L->timer >= 60) {
-                L->wpn = (*ene_util_create_child)(task, wpn_upgrade_wpn_main, ENE_CATEGORY_MAIN);
-                L->wpn->Etype2 = wpn_kinds[g_pl_1->Pcharacter];
-                (*ene_util_set_model)(L->wpn, 0);
+                L->weapon =
+                    (*ene_util_create_child)(task, weapon_upgrade_weapon_main, ENE_CATEGORY_MAIN);
+                L->weapon->Etype2 = g_weapon_upgrade_weapon_kinds[g_pl_1->Pcharacter];
+                (*ene_util_set_model)(L->weapon, 0);
 
-                L->wpn->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
-                L->wpn->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-                L->wpn->file.file_id = FILE_WPN_UPGRADE_TLB;
-                L->wpn->file.data = (*wave_uty_get_addr)(FILE_WPN_UPGRADE_TLB);
-                L->wpn->Eid = g_ene_mgr.next_id++;
+                L->weapon->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
+                L->weapon->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
+                L->weapon->file.file_id = FILE_WEAPON_UPGRADE_TLB;
+                L->weapon->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                L->weapon->Eid = g_ene_mgr.next_id++;
                 L->light = (*ene_util_sparkle_create)(task, 1);
 
-                wpn_head = (ObjSolid *)L->wpn->obj_head;
+                weapon_head = (ObjSolid *)L->weapon->obj_head;
                 light_head = (ObjSolid *)L->light->obj_head;
-                light_head->tx = wpn_head->tx = g_pl_1_sld->tx;
-                light_head->ty = wpn_head->ty = g_pl_1_sld->ty + 24.0f;
-                light_head->tz = wpn_head->tz = g_pl_1_sld->tz;
+                light_head->tx = weapon_head->tx = g_pl_1_sld->tx;
+                light_head->ty = weapon_head->ty = g_pl_1_sld->ty + 24.0f;
+                light_head->tz = weapon_head->tz = g_pl_1_sld->tz;
 
-                wpn_head->init_glist = wpn_head->init_glist;
+                weapon_head->init_glist = weapon_head->init_glist;
                 L->light->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
                 L->step++;
             }
@@ -91,18 +92,18 @@ void wpn_upgrade_demo(Task *task, ObjSolid *obj)
 
         case 5:
             if (!(*scenario_is_running)()) {
-                wpn_upgrade_wpn_float_to(L->wpn, g_pl_1_sld->tx, g_pl_1_sld->ty + 2.0f,
-                                         g_pl_1_sld->tz, 2.5f);
-                wpn_upgrade_wpn_shrink(L->wpn, 0.9f);
+                weapon_upgrade_weapon_float_to(L->weapon, g_pl_1_sld->tx, g_pl_1_sld->ty + 2.0f,
+                                               g_pl_1_sld->tz, 2.5f);
+                weapon_upgrade_weapon_shrink(L->weapon, 0.9f);
                 (*tsk_kill_with_children)(L->light);
                 L->step++;
             }
             break;
 
         case 6:
-            if (!wpn_upgrade_wpn_is_shrinking(L->wpn)) {
-                (*tsk_kill_with_children)(L->wpn);
-                L->wpn = NULL;
+            if (!weapon_upgrade_weapon_is_shrinking(L->weapon)) {
+                (*tsk_kill_with_children)(L->weapon);
+                L->weapon = NULL;
                 (*tsk_kill_self_and_children)();
                 L->step++;
             }
@@ -112,16 +113,16 @@ void wpn_upgrade_demo(Task *task, ObjSolid *obj)
             break;
     }
 
-    if (L->wpn != NULL) {
-        ((ObjSolid *)L->wpn->obj_head)->ry += 0x20;
+    if (L->weapon != NULL) {
+        ((ObjSolid *)L->weapon->obj_head)->ry += 0x20;
     }
 
     L->timer++;
 }
 
-void wpn_upgrade_wpn_main(Task *task, ObjSolid *obj)
+void weapon_upgrade_weapon_main(Task *task, ObjSolid *obj)
 {
-    WpnUpgradeWpnWork *L = WPN_UPGRADE_WPN_WORK(task);
+    WeaponUpgradeWeaponWork *L = WEAPON_UPGRADE_WEAPON_WORK(task);
 
     obj->ry = (obj->ry + 0x10) & 0x3FF;
 
@@ -142,9 +143,9 @@ void wpn_upgrade_wpn_main(Task *task, ObjSolid *obj)
     }
 }
 
-void wpn_upgrade_wpn_float_to(Task *task, float x, float y, float z, float speed)
+void weapon_upgrade_weapon_float_to(Task *task, float x, float y, float z, float speed)
 {
-    WpnUpgradeWpnWork *L = WPN_UPGRADE_WPN_WORK(task);
+    WeaponUpgradeWeaponWork *L = WEAPON_UPGRADE_WEAPON_WORK(task);
 
     L->moving = 1;
     L->target_x = x;
@@ -153,24 +154,24 @@ void wpn_upgrade_wpn_float_to(Task *task, float x, float y, float z, float speed
     L->speed = speed;
 }
 
-void wpn_upgrade_wpn_shrink(Task *task, float rate)
+void weapon_upgrade_weapon_shrink(Task *task, float rate)
 {
-    WpnUpgradeWpnWork *L = WPN_UPGRADE_WPN_WORK(task);
+    WeaponUpgradeWeaponWork *L = WEAPON_UPGRADE_WEAPON_WORK(task);
 
     L->shrinking = 1;
     L->scale_rate = rate;
 }
 
-int wpn_upgrade_wpn_is_shrinking(Task *task)
+int weapon_upgrade_weapon_is_shrinking(Task *task)
 {
-    WpnUpgradeWpnWork *L = WPN_UPGRADE_WPN_WORK(task);
+    WeaponUpgradeWeaponWork *L = WEAPON_UPGRADE_WEAPON_WORK(task);
 
     return L->shrinking;
 }
 
 void mmimic_main(Task *task, ObjSolid *obj)
 {
-    WpnUpgradeWork *L = WPN_UPGRADE_WORK(task);
+    WeaponUpgradeWork *L = WEAPON_UPGRADE_WORK(task);
     ObjSolid *head;
     ObjSolid *event_head;
 
@@ -186,13 +187,14 @@ void mmimic_main(Task *task, ObjSolid *obj)
             (*ene_talk_set_anim)(task, 0, 0.25f, 1);
             task->Emessage = SC_SOGEN_550;
             head = (ObjSolid *)task->obj_head;
-            head->init_glist = (Gfx *)((unsigned int)wpn_upgrade_build_env_list(task, 0, 0, 0, 0xFF)
-                                       | ANIME_GLIST_COPY);
+            head->init_glist =
+                (Gfx *)((unsigned int)weapon_upgrade_build_env_list(task, 0, 0, 0, 0xFF)
+                        | ANIME_GLIST_COPY);
             (*ene_talk_init)(task);
             task->Ecol_width = 7;
             task->Eflags_04 |= ENE_FLAG_SOLID_BODY;
 
-            if ((*flag_test)(SAVE_FLAG_WPN_GOLD)) {
+            if ((*flag_test)(SAVE_FLAG_WEAPON_GOLD)) {
                 PRINTF(("mmimic_main: 26th flag was set\n"));
                 L->step++;
                 break;
@@ -201,8 +203,8 @@ void mmimic_main(Task *task, ObjSolid *obj)
             L->event = (*ene_util_create_child)(task, mmimic_event_start, ENE_CATEGORY_MAIN);
             if (L->event != NULL) {
                 event_head = (ObjSolid *)L->event->obj_head;
-                L->event->file.file_id = FILE_WPN_UPGRADE_TLB;
-                L->event->file.data = (*wave_uty_get_addr)(FILE_WPN_UPGRADE_TLB);
+                L->event->file.file_id = FILE_WEAPON_UPGRADE_TLB;
+                L->event->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
                 MMIMIC_EVENT_WORK(L->event)->owner = task;
 
                 L->event->Eflags_04 = 0;
@@ -224,7 +226,7 @@ void mmimic_main(Task *task, ObjSolid *obj)
             break;
     }
 
-    L->done = (*flag_test)(SAVE_FLAG_WPN_GOLD);
+    L->done = (*flag_test)(SAVE_FLAG_WEAPON_GOLD);
 }
 
 void mmimic_event_start(Task *task, ObjSolid *obj)
@@ -233,7 +235,7 @@ void mmimic_event_start(Task *task, ObjSolid *obj)
     Task *owner = L->owner;
 
     L->owner = owner;
-    L->done = (*flag_test)(SAVE_FLAG_WPN_GOLD);
+    L->done = (*flag_test)(SAVE_FLAG_WEAPON_GOLD);
 
     if ((*wave_uty_get_addr)(FILE_D_UNI) == -1) {
         (*wave_uty_load)(FILE_D_UNI);
@@ -245,27 +247,27 @@ void mmimic_event_start(Task *task, ObjSolid *obj)
 void mmimic_event_main(Task *task, ObjSolid *obj)
 {
     MmimicEventWork *L = MMIMIC_EVENT_WORK(task);
-    ObjSolid *wpn_head;
+    ObjSolid *weapon_head;
     ObjSolid *light_head;
 
     switch (L->step) {
         case 0:
-            if ((*flag_test)(SAVE_FLAG_WPN_GOLD)-L->done) {
+            if ((*flag_test)(SAVE_FLAG_WEAPON_GOLD)-L->done) {
                 L->owner->Eflags_04 &= ~ENE_FLAG_VISIBLE;
                 task->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
 
 #ifndef JAPAN_0
                 task->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
                 task->Etype2 = 984;
-                task->file.file_id = FILE_WPN_UPGRADE_TLB;
-                task->file.data = (*wave_uty_get_addr)(FILE_WPN_UPGRADE_TLB);
+                task->file.file_id = FILE_WEAPON_UPGRADE_TLB;
+                task->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
 #endif
 
                 (*ene_util_set_anim)(task, 1, 0.5f, 1);
 
 #ifndef JAPAN_0
                 obj->init_glist =
-                    (Gfx *)((unsigned int)wpn_upgrade_build_env_list(task, 0, 0, 0, 0xFF)
+                    (Gfx *)((unsigned int)weapon_upgrade_build_env_list(task, 0, 0, 0, 0xFF)
                             | ANIME_GLIST_COPY);
 #endif
 
@@ -280,7 +282,7 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
             PRINTF(("mmimic_main WAIT: %03x\n", L->angle));
 #endif
 
-            if (wpn_upgrade_turn_to(task, L->angle, 16)) {
+            if (weapon_upgrade_turn_to(task, L->angle, 16)) {
                 L->flash = (*fade_start_color_timed)(task, 0xFF, 0xFF, 0xFF, 15, 30, 30);
                 L->timer = 0;
                 L->step++;
@@ -303,24 +305,25 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
             (*ene_util_turn_to_pl)(task, 0x10);
 
             if (L->timer >= 60) {
-                L->wpn = (*ene_util_create_child)(task, wpn_upgrade_wpn_main, ENE_CATEGORY_MAIN);
-                L->wpn->Etype2 = wpn_kinds_2[g_pl_1->Pcharacter];
-                (*ene_util_set_model)(L->wpn, 1);
+                L->weapon =
+                    (*ene_util_create_child)(task, weapon_upgrade_weapon_main, ENE_CATEGORY_MAIN);
+                L->weapon->Etype2 = g_weapon_upgrade_weapon_kinds_2[g_pl_1->Pcharacter];
+                (*ene_util_set_model)(L->weapon, 1);
 
-                L->wpn->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
-                L->wpn->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
-                L->wpn->file.file_id = FILE_WPN_UPGRADE_TLB;
-                L->wpn->file.data = (*wave_uty_get_addr)(FILE_WPN_UPGRADE_TLB);
-                L->wpn->Eid = g_ene_mgr.next_id++;
+                L->weapon->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE;
+                L->weapon->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
+                L->weapon->file.file_id = FILE_WEAPON_UPGRADE_TLB;
+                L->weapon->file.data = (*wave_uty_get_addr)(FILE_WEAPON_UPGRADE_TLB);
+                L->weapon->Eid = g_ene_mgr.next_id++;
                 L->light = (*ene_util_sparkle_create)(task, 1);
 
-                wpn_head = (ObjSolid *)L->wpn->obj_head;
+                weapon_head = (ObjSolid *)L->weapon->obj_head;
                 light_head = (ObjSolid *)L->light->obj_head;
-                light_head->tx = wpn_head->tx = g_pl_1_sld->tx;
-                light_head->ty = wpn_head->ty = g_pl_1_sld->ty + 24.0f;
-                light_head->tz = wpn_head->tz = g_pl_1_sld->tz;
+                light_head->tx = weapon_head->tx = g_pl_1_sld->tx;
+                light_head->ty = weapon_head->ty = g_pl_1_sld->ty + 24.0f;
+                light_head->tz = weapon_head->tz = g_pl_1_sld->tz;
 
-                wpn_head->init_glist = wpn_head->init_glist;
+                weapon_head->init_glist = weapon_head->init_glist;
                 L->light->Eflags_08 = ENE_ATTR_KEEP_RUNNING;
                 L->step++;
             }
@@ -336,17 +339,17 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
 
         case 5:
             if (!(*scenario_is_running)()) {
-                wpn_upgrade_wpn_float_to(L->wpn, g_pl_1_sld->tx, g_pl_1_sld->ty + 2.0f,
-                                         g_pl_1_sld->tz, 2.5f);
-                wpn_upgrade_wpn_shrink(L->wpn, 0.9f);
+                weapon_upgrade_weapon_float_to(L->weapon, g_pl_1_sld->tx, g_pl_1_sld->ty + 2.0f,
+                                               g_pl_1_sld->tz, 2.5f);
+                weapon_upgrade_weapon_shrink(L->weapon, 0.9f);
                 (*tsk_kill_with_children)(L->light);
                 L->step++;
             }
             break;
 
         case 6:
-            if (!wpn_upgrade_wpn_is_shrinking(L->wpn)) {
-                (*tsk_kill_with_children)(L->wpn);
+            if (!weapon_upgrade_weapon_is_shrinking(L->weapon)) {
+                (*tsk_kill_with_children)(L->weapon);
                 (*tsk_kill_self_and_children)();
                 L->step++;
             }
@@ -356,11 +359,11 @@ void mmimic_event_main(Task *task, ObjSolid *obj)
             break;
     }
 
-    L->done = (*flag_test)(SAVE_FLAG_WPN_GOLD);
+    L->done = (*flag_test)(SAVE_FLAG_WEAPON_GOLD);
     L->timer++;
 }
 
-int wpn_upgrade_turn_to(Task *task, int angle, int speed)
+int weapon_upgrade_turn_to(Task *task, int angle, int speed)
 {
     ObjSolid *head = (ObjSolid *)task->obj_head;
     int yaw = head->ry;
@@ -404,14 +407,14 @@ int wpn_upgrade_turn_to(Task *task, int angle, int speed)
 #endif
 }
 
-Gfx *wpn_upgrade_build_env_list(Task *task, int r, int g, int b, int alpha)
+Gfx *weapon_upgrade_build_env_list(Task *task, int r, int g, int b, int alpha)
 {
     Gwords *start;
     Gwords *dl;
 
     dl = (Gwords *)((ObjSolid *)task->obj_head)->work;
     start = dl;
-    gSPDisplayList(dl++, g_lit_tex_edge_dl);
+    gSPDisplayList(dl++, g_gfx_data_lit_tex_edge_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     (*osWritebackDCache)(start, (unsigned int)start - (unsigned int)dl);

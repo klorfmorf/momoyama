@@ -38,7 +38,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx blade_dl[] = {
+Gfx g_gimmicks_1_blade_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -879,7 +879,7 @@ void ufo_belcon_scroll(Task *task, int speed)
 
     task->Escroll_t = (task->Escroll_t + speed) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Escroll_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Escroll_gfx, 0,
         model->SegWave[0].data - 0x08000000 + (unsigned int)g_ufo_game_tex_1, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Escroll_s, task->Escroll_t, 0, 0, 0, 0, 5, 6, 0, 0);
 }
@@ -1694,14 +1694,14 @@ void ufo_belcon_scroll_2(Task *task, int speed)
 
     task->Escroll_t = (task->Escroll_t + speed) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Escroll_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Escroll_gfx, 0,
         model->SegWave[0].data - 0x08000000 + (unsigned int)g_ufo_game_tex_1, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Escroll_s, task->Escroll_t, 0, 0, 0, 0, 5, 6, 0, 0);
 }
 
 void blade_init(Task *task, ObjSolid *obj)
 {
-    obj->init_glist = (Gfx *)((unsigned int)blade_dl | ANIME_GLIST_COPY);
+    obj->init_glist = (Gfx *)((unsigned int)g_gimmicks_1_blade_dl | ANIME_GLIST_COPY);
     task->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_ATK | ENE_FLAG_UNK_80
                     | ENE_FLAG_MOVE | ENE_FLAG_FALL_OUT | ENE_FLAG_HITTABLE;
     obj->sx = obj->sy = obj->sz = 0.1f;
@@ -1763,9 +1763,10 @@ void blade_shot_init(Task *task, ObjSolid *obj)
     Task *base = task;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-    obj->init_glist = (Gfx *)((unsigned int)blade_dl | ANIME_GLIST_COPY | ANIME_GLIST_LOOKAT);
+    obj->init_glist =
+        (Gfx *)((unsigned int)g_gimmicks_1_blade_dl | ANIME_GLIST_COPY | ANIME_GLIST_LOOKAT);
 #else
-    obj->init_glist = (Gfx *)((unsigned int)blade_dl | ANIME_GLIST_COPY);
+    obj->init_glist = (Gfx *)((unsigned int)g_gimmicks_1_blade_dl | ANIME_GLIST_COPY);
 #endif
 
     base->Etype2 = 413;
@@ -2437,7 +2438,7 @@ void wave5_scroll(Task *task, int speed)
 
     task->Escroll_t = (task->Escroll_t + speed) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Escroll_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Escroll_gfx, 0,
         model->SegWave[0].data - 0x08000000 + (unsigned int)g_asiba5_uni_tex_2, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Escroll_s, task->Escroll_t, 0, 0, 0, 0, 5, 5, 0, 0);
 }
@@ -2467,7 +2468,7 @@ void magma5_scroll(Task *task, int speed)
 
     task->Escroll_t = (task->Escroll_t + speed) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Escroll_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Escroll_gfx, 0,
         model->SegWave[1].data - 0x09000000 + (unsigned int)g_asiba5_uni_tex_5, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Escroll_s, task->Escroll_t, 0, 0, 0, 0, 5, 5, 0, 0);
 }
@@ -2490,7 +2491,7 @@ void belcon4_scroll(Task *task, int speed)
 
     task->Escroll_t = (task->Escroll_t + speed) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Escroll_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Escroll_gfx, 0,
         model->SegWave[0].data - 0x08000000 + (unsigned int)g_belcon4_tex_1, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Escroll_t, task->Escroll_s, 0, 0, 0, 1, 5, 5, 0, 0);
 }

@@ -35,6 +35,6 @@ int pl_col_is_obj_at_point(float mode, float x, float y, float z);
 ColHit pl_col_ray_vs_obj(float mode, float x, float y, float z, float dir_x, float dir_y,
                          float dir_z);
 
-extern int g_ledge_check_on;
+extern int g_pl_col_ledge_check_on;
 
 #endif  // DOUCHU_PL_COL_H

@@ -21,7 +21,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = { bomber_yakkodako_dash, bomber_yakkodako_drift };
+TaskFunc g_bomber_yakkodako_states[] = {
+    bomber_yakkodako_dash,
+    bomber_yakkodako_drift,
+};
 // clang-format on
 
 void bomber_yakkodako_init(Task *task, ObjSolid *obj)
@@ -52,7 +55,7 @@ void bomber_yakkodako_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_yakkodako_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_enes_remove(task);

@@ -48,6 +48,6 @@ Gfx *ene_util_2_env_color_dl(ObjSolid *obj, int alpha, int r, int g, int b);
 void ene_util_2_set_anim(Task *task, int index, float scale, int loop);
 #endif
 
-extern Gfx g_scroll_dl[];
+extern Gfx g_ene_util_2_scroll_dl[];
 
 #endif  // ENEMY_ENE_UTIL_2_H

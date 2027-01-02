@@ -11,7 +11,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f points[49] = {
+Vec3f g_atlas_place_points[49] = {
     { 4.3f, 0.3f, 2.0f }, { 2.1f, 0.3f, 4.4f }, { 1.8f, 0.3f, 2.1f }, { -0.5f, 1.15f, 4.4f }, { 6.8f, 0.3f, 3.8f },
     { 4.7f, 0.3f, 3.6f }, { 0.9f, 0.3f, 4.8f }, { -1.3f, 0.3f, 5.4f }, { -3.6f, 0.3f, 5.7f }, { -7.3f, 0.3f, 7.5f },
     { -9.7f, 0.3f, 7.5f }, { -12.5f, 0.3f, 8.2f }, { -14.5f, 0.3f, 10.9f }, { -17.2f, 0.3f, 12.9f },
@@ -27,26 +27,26 @@ static Vec3f points[49] = {
 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static AtlasPlace list[16] = {
-    { 8, 40, { 0x3, 0x3, 0x12, 0x30, 0x1E, 0x3D, 0x113, 0 } },
-    { 7, 18, { 0x3, 0x3, 0x5F, 0x83, 0x26, 0x140, 0x141, 0 } },
-    { 9, 24, { 0x3, 0x2, 0x5F, 0x97, 0x80, 0x26, 0x140, 0x141, 0 } },
-    { 6, 17, { 0x3, 0x67, 0x8B, 0xA5, 0x84, 0x26, 0x140, 0x141, 0 } },
-    { 5, 43, { 0x3, 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0 } },
-    { 14, 43, { 0x3, 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0 } },
-    { 10, 41, { 0x3, 0x3, 0x20, 0x3B, 0x56, 0x36, 0x113, 0 } },
-    { 15, 14, { 0x3, 0x3, 0x20, 0x3B, 0x56, 0x36, 0x113, 0 } },
-    { 4, 13, { 0x3, 0x3, 0x64, 0x5F, 0x26, 0x140, 0x141, 0 } },
-    { 3, 44, { 0x3, 0x3, 0x2, 0x45, 0x48, 0x3B, 0x114, 0 } },
-    { 1, 1, { 0x3, 0x3, 0x63, 0x5F, 0x26, 0x140, 0x141, 0 } },
-    { 13, 29, { 0x3, 0x2, 0x68, 0xA1, 0x2C, 0x35, 0x3B, 0x113, 0 } },
-    { 2, 42, { 0x3, 0x3, 0x2, 0x123, 0x111, 0x112, 0x113, 0 } },
-    { 0, 45, { 0x3, 0x3, 0x2, 0x27, 0x42, 0x37, 0x114, 0 } },
-    { 11, 46, { 0x3, 0x3, 0x12, 0x2C, 0x1F, 0x35, 0x115, 0 } },
-    { 12, 47, { 0x12, 0x1C, 0x37, 0x116, 0x5F, 0x6D, 0x67, 0x26, 0x157, 0 } },
+AtlasPlace g_atlas_place_list[16] = {
+    { 8, 40, { 0x3, 0x3, 0x12, 0x30, 0x1E, 0x3D, 0x113, 0 } },  // おもちゃ城
+    { 7, 18, { 0x3, 0x3, 0x5F, 0x83, 0x26, 0x140, 0x141, 0 } },  // イヨの茶店
+    { 9, 24, { 0x3, 0x2, 0x5F, 0x97, 0x80, 0x26, 0x140, 0x141, 0 } },  // イズモの茶店
+    { 6, 17, { 0x3, 0x67, 0x8B, 0xA5, 0x84, 0x26, 0x140, 0x141, 0 } },  // コンピラの茶店
+    { 5, 43, { 0x3, 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0 } },  // えらやっちゃ村
+    { 14, 43, { 0x3, 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0 } },  // えらやっちゃ村
+    { 10, 41, { 0x3, 0x3, 0x20, 0x3B, 0x56, 0x36, 0x113, 0 } },  // てんぷる城
+    { 15, 14, { 0x3, 0x3, 0x20, 0x3B, 0x56, 0x36, 0x113, 0 } },  // てんぷる城
+    { 4, 13, { 0x3, 0x3, 0x64, 0x5F, 0x26, 0x140, 0x141, 0 } },  // キイの茶店
+    { 3, 44, { 0x3, 0x3, 0x2, 0x45, 0x48, 0x3B, 0x114, 0 } },  // ざぜん町
+    { 1, 1, { 0x3, 0x3, 0x63, 0x5F, 0x26, 0x140, 0x141, 0 } },  // カイの茶店
+    { 13, 29, { 0x3, 0x2, 0x68, 0xA1, 0x2C, 0x35, 0x3B, 0x113, 0 } },  // サブまりん城
+    { 2, 42, { 0x3, 0x3, 0x2, 0x123, 0x111, 0x112, 0x113, 0 } },  // 大江戸城
+    { 0, 45, { 0x3, 0x3, 0x2, 0x27, 0x42, 0x37, 0x114, 0 } },  // はぐれ町
+    { 11, 46, { 0x3, 0x3, 0x12, 0x2C, 0x1F, 0x35, 0x115, 0 } },  // おまつり村
+    { 12, 47, { 0x12, 0x1C, 0x37, 0x116, 0x5F, 0x6D, 0x67, 0x26, 0x157, 0 } },  // おそれ山イタコの家
 };
 #else
-static AtlasPlace list[16] = {
+AtlasPlace g_atlas_place_list[16] = {
     { 8, 40, "     Ghost Toys Castle" },
     { 7, 18, "     Iyo's Coffee Shop" },
     { 9, 24, "    Izumo's Coffee Shop" },
@@ -73,7 +73,7 @@ FontChar *atlas_place_get_name(int place)
         return NULL;
     }
 
-    return list[place].name;
+    return g_atlas_place_list[place].name;
 }
 
 unsigned char atlas_place_get_entry_point(int place)
@@ -82,12 +82,12 @@ unsigned char atlas_place_get_entry_point(int place)
         return 0;
     }
 
-    return list[place].entry_point;
+    return g_atlas_place_list[place].entry_point;
 }
 
 int atlas_place_get_pos(int place, int unused, float *x, float *y, float *z)
 {
-    AtlasPlace *entry = &list[place];
+    AtlasPlace *entry = &g_atlas_place_list[place];
     int point = entry->point;
 
     if ((unsigned char)place >= 15) {
@@ -97,23 +97,23 @@ int atlas_place_get_pos(int place, int unused, float *x, float *y, float *z)
         return 0;
     }
 
-    *x = points[point].x;
-    *y = points[point].y;
-    *z = points[point].z;
+    *x = g_atlas_place_points[point].x;
+    *y = g_atlas_place_points[point].y;
+    *z = g_atlas_place_points[point].z;
     return 1;
 }
 
 int atlas_place_get_pos_any(int place, int unused, float *x, float *y, float *z)
 {
-    int point = list[place].point;
+    int point = g_atlas_place_list[place].point;
 
     if ((unsigned char)place >= 15) {
         return 0;
     }
 
-    *x = points[point].x;
-    *y = points[point].y;
-    *z = points[point].z;
+    *x = g_atlas_place_points[point].x;
+    *y = g_atlas_place_points[point].y;
+    *z = g_atlas_place_points[point].z;
     return 1;
 }
 
@@ -351,7 +351,7 @@ void atlas_place_get_stage_pos(int stage, float stage_x, float stage_y, float *x
             break;
     }
 
-    *x = points[point].x;
-    *y = points[point].y;
-    *z = points[point].z;
+    *x = g_atlas_place_points[point].x;
+    *y = g_atlas_place_points[point].y;
+    *z = g_atlas_place_points[point].z;
 }

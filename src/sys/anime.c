@@ -22,9 +22,9 @@
 // clang-format off
 
 // <<<<< data >>>>>
-Vp g_default_viewport = { { { 640, 480, G_MAXZ / 2, 0 }, { 640, 480, G_MAXZ / 2, 0 } } };
+Vp g_anime_default_viewport = { { { 640, 480, G_MAXZ / 2, 0 }, { 640, 480, G_MAXZ / 2, 0 } } };
 
-static AnimeCam default_cam = {
+AnimeCam g_anime_default_cam = {
     { 0.0f, 0.0f, 400.0f },
     { 0.0f, 0.0f, 0.0f },
     0,
@@ -33,100 +33,100 @@ static AnimeCam default_cam = {
     5000.0f,
     { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0,
-    &g_default_viewport,
+    &g_anime_default_viewport,
     3,
     0, 0, 320, 240,
     -160.0f, -120.0f, 160.0f, 120.0f
 };
 
-static Gfx    *shadow_dlists[] = { g_effect_uni_shadow_dl, NULL };
-static Lights7 default_lights = { 0 };
-static Gfx     gfx_end        = gsSPEndDisplayList();
-static Gfx     gfx_branch     = gsSPBranchList(NULL);
+Gfx    *g_anime_shadow_dls[] = { g_effect_uni_shadow_dl, NULL };
+Lights7 g_anime_default_lights = { 0 };
+Gfx     g_anime_gfx_end        = gsSPEndDisplayList();
+Gfx     g_anime_gfx_branch     = gsSPBranchList(NULL);
 
 // <<<<< bss >>>>>
-static ObjSolid      *cur_solid;
-static AnimeCam       *cam;
-static Lights7       *lights;
-static int            unused;
-static float          cur_mtx[4][4];
-static unsigned int   cur_ref;
-static unsigned char  vp_count;
-static int            light_next;
-static int            light_count;
-static Vp            *vp_pool;
-static Mtx           *mtx_pool;
-static LookAt        *lookat_pool;
-static Hilite        *hilite_pool;
-static float          cur_frame;
-static float          cur_blend;
-static float          frame_total;
-static int            local;
-static unsigned char *cur_keys;
-static int            solid_ready;
-static Gfx           *init_glist;
-static unsigned char  shadow;
-static unsigned char  rsp_mtx;
-static float (*mtx_top)[4][4];
-static int            unused_2;
-static float          mtx_stack[16][4][4];
-static float          world_mtx[4][4];
-static Mtx           *shadow_mtx;
-static ObjSolid      *found_solid;
-static float          view_x;
-static float          view_y;
-static float          view_z;
-static unsigned short view_roll;
-static AnimeJoint     *path_joint[10];
-static ObjSolid      *path_solids[10];
-static int            root_countdown;
-static int            joint_countdown;
+ObjSolid      *g_anime_cur_solid;
+AnimeCam       *g_anime_cam;
+Lights7       *g_anime_lights;
+int            g_anime_unused;
+float          g_anime_cur_mtx[4][4];
+unsigned int   g_anime_cur_ref;
+unsigned char  g_anime_viewport_count;
+int            g_anime_light_next;
+int            g_anime_light_count;
+Vp            *g_anime_viewport_pool;
+Mtx           *g_anime_mtx_pool;
+LookAt        *g_anime_lookat_pool;
+Hilite        *g_anime_hilite_pool;
+float          g_anime_cur_frame;
+float          g_anime_cur_blend;
+float          g_anime_frame_total;
+int            g_anime_local;
+unsigned char *g_anime_cur_keys;
+int            g_anime_solid_ready;
+Gfx           *g_anime_init_glist;
+unsigned char  g_anime_shadow;
+unsigned char  g_anime_rsp_mtx;
+float (*g_anime_mtx_top)[4][4];
+int            g_anime_unused_2;
+float          g_anime_mtx_stack[16][4][4];
+float          g_anime_world_mtx[4][4];
+Mtx           *g_anime_shadow_mtx;
+ObjSolid      *g_anime_found_solid;
+float          g_anime_view_x;
+float          g_anime_view_y;
+float          g_anime_view_z;
+unsigned short g_anime_view_roll;
+AnimeJoint     *g_anime_path_joint[10];
+ObjSolid      *g_anime_path_solids[10];
+int            g_anime_root_countdown;
+int            g_anime_joint_countdown;
 
 // clang-format on
 
 void anime_init_frame(void)
 {
     g_sys->clear_depth_buf = 1;
-    light_count = light_next = 0;
-    init_glist = NULL;
-    cam = NULL;
-    vp_count = 0;
-    mtx_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].matrices;
-    vp_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].viewports;
-    lights = g_sys->graphics_buf[g_sys->cur_graphics_pool].lights;
-    lookat_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].look_ats;
-    hilite_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].hilites;
-    *lights = default_lights;
+    g_anime_light_count = g_anime_light_next = 0;
+    g_anime_init_glist = NULL;
+    g_anime_cam = NULL;
+    g_anime_viewport_count = 0;
+    g_anime_mtx_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].matrices;
+    g_anime_viewport_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].viewports;
+    g_anime_lights = g_sys->graphics_buf[g_sys->cur_graphics_pool].lights;
+    g_anime_lookat_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].look_ats;
+    g_anime_hilite_pool = g_sys->graphics_buf[g_sys->cur_graphics_pool].hilites;
+    *g_anime_lights = g_anime_default_lights;
 }
 
 void anime_commit_lights(void)
 {
     int i;
 
-    if (cam == NULL) {
-        math_mtx_translate(cur_mtx, 0, 0, 0);
-        anime_set_cam(&default_cam, cur_mtx);
+    if (g_anime_cam == NULL) {
+        math_mtx_translate(g_anime_cur_mtx, 0, 0, 0);
+        anime_set_cam(&g_anime_default_cam, g_anime_cur_mtx);
     }
 
-    if (light_next >= 0) {
-        if (light_next == 0) {
-            light_next++;
+    if (g_anime_light_next >= 0) {
+        if (g_anime_light_next == 0) {
+            g_anime_light_next++;
         }
 
-        light_count = light_next;
+        g_anime_light_count = g_anime_light_next;
 
         gDPPipeSync(g_glistp++);
         gSPSetGeometryMode(g_glistp++, G_LIGHTING);
-        gSPNumLights(g_glistp++, light_count);
+        gSPNumLights(g_glistp++, g_anime_light_count);
 
-        for (i = 0; i < light_count; i++) {
-            gSPLight(g_glistp++, &lights->l[i], i + 1);
+        for (i = 0; i < g_anime_light_count; i++) {
+            gSPLight(g_glistp++, &g_anime_lights->l[i], i + 1);
         }
 
-        gSPLight(g_glistp++, &lights->a, light_count + 1);
+        gSPLight(g_glistp++, &g_anime_lights->a, g_anime_light_count + 1);
     }
 
-    light_next = -1;
+    g_anime_light_next = -1;
 }
 
 int anime_draw(ObjSolid *solid)
@@ -151,7 +151,7 @@ int anime_draw(ObjSolid *solid)
         return 0;
     }
 
-    cur_solid = solid;
+    g_anime_cur_solid = solid;
 
     if (solid->rx != ANGLE_BILLBOARD) {
         solid->rx &= ANGLE_MASK;
@@ -165,11 +165,11 @@ int anime_draw(ObjSolid *solid)
         solid->rz &= ANGLE_MASK;
     }
 
-    script = cur_solid->AModel;
+    script = g_anime_cur_solid->AModel;
 
     if (script == 0 || (script & ANIME_REF_MASK) == 0) {
-        if (cur_solid->sibling != NULL || cur_solid->child != NULL) {
-            obj_alloc_free_below(cur_solid);
+        if (g_anime_cur_solid->sibling != NULL || g_anime_cur_solid->child != NULL) {
+            obj_alloc_free_below(g_anime_cur_solid);
         }
 
         return 0;
@@ -177,12 +177,12 @@ int anime_draw(ObjSolid *solid)
 
     kind = script & ANIME_KIND_MASK;
 
-    rsp_mtx = 1;
-    solid_ready = 0;
-    shadow = script & ANIME_SHADOW;
+    g_anime_rsp_mtx = 1;
+    g_anime_solid_ready = 0;
+    g_anime_shadow = script & ANIME_SHADOW;
 
-    if (shadow) {
-        rsp_mtx = 0;
+    if (g_anime_shadow) {
+        g_anime_rsp_mtx = 0;
     }
 
     switch (kind) {
@@ -198,17 +198,17 @@ int anime_draw(ObjSolid *solid)
 
             script += 4;
 
-            local = ANIME_HDR_LOCAL(hdr);
-            frame_total = ANIME_HDR_FRAMES(hdr);
-            cur_frame = cur_solid->time;
-            cur_keys = (unsigned char *)ANIME_REF(*(unsigned int *)script);
+            g_anime_local = ANIME_HDR_LOCAL(hdr);
+            g_anime_frame_total = ANIME_HDR_FRAMES(hdr);
+            g_anime_cur_frame = g_anime_cur_solid->time;
+            g_anime_cur_keys = (unsigned char *)ANIME_REF(*(unsigned int *)script);
 
             script += 4;
 
             cam_count = ANIME_HDR_CAMERAS(hdr);
 
             if (cam_count != 0) {
-                math_solid_to_inverse_mtx(cur_mtx, cur_solid);
+                math_solid_to_inverse_mtx(g_anime_cur_mtx, g_anime_cur_solid);
 
                 for (cameras_left = cam_count; cameras_left--;) {
                     cam_keys = ANIME_REF(*(unsigned int *)script);
@@ -218,7 +218,7 @@ int anime_draw(ObjSolid *solid)
                         return 0;
                     }
 
-                    anime_set_cam_from_keys((AnimeCamKeys *)cam_keys, cur_mtx);
+                    anime_set_cam_from_keys((AnimeCamKeys *)cam_keys, g_anime_cur_mtx);
                 }
             }
 
@@ -237,7 +237,7 @@ int anime_draw(ObjSolid *solid)
 
             if (ANIME_HDR_ROOTS(hdr)) {
                 anime_commit_lights();
-                anime_push_solid(cur_solid);
+                anime_push_solid(g_anime_cur_solid);
 
                 for (roots_left = ANIME_HDR_ROOTS(hdr); roots_left--;) {
                     root = ANIME_REF(*(unsigned int *)script);
@@ -254,8 +254,8 @@ int anime_draw(ObjSolid *solid)
             break;
 
         case ANIME_KIND_CAM:
-            math_solid_to_inverse_mtx(cur_mtx, cur_solid);
-            anime_set_cam((AnimeCam *)(script & ANIME_REF_MASK), cur_mtx);
+            math_solid_to_inverse_mtx(g_anime_cur_mtx, g_anime_cur_solid);
+            anime_set_cam((AnimeCam *)(script & ANIME_REF_MASK), g_anime_cur_mtx);
             anime_set_view((AnimeCam *)ANIME_REF(script & ANIME_REF_MASK));
             break;
 
@@ -269,8 +269,8 @@ int anime_draw(ObjSolid *solid)
 
         case ANIME_KIND_MODEL:
             anime_commit_lights();
-            anime_push_solid(cur_solid);
-            anime_draw_model(cur_solid->AModel & ANIME_REF_MASK);
+            anime_push_solid(g_anime_cur_solid);
+            anime_draw_model(g_anime_cur_solid->AModel & ANIME_REF_MASK);
             gSPPopMatrix(g_glistp++, G_MTX_MODELVIEW);
             break;
 
@@ -284,27 +284,27 @@ int anime_draw(ObjSolid *solid)
 
             script += 4;
 
-            local = ANIME_HDR_LOCAL(hdr);
-            frame_total = ANIME_HDR_FRAMES(hdr);
-            cur_frame = cur_solid->time;
-            cur_blend = cur_solid->blend;
+            g_anime_local = ANIME_HDR_LOCAL(hdr);
+            g_anime_frame_total = ANIME_HDR_FRAMES(hdr);
+            g_anime_cur_frame = g_anime_cur_solid->time;
+            g_anime_cur_blend = g_anime_cur_solid->blend;
 
             script += 4;
 
-            cur_keys = (unsigned char *)ANIME_REF(((unsigned int *)script)[-1]);
+            g_anime_cur_keys = (unsigned char *)ANIME_REF(((unsigned int *)script)[-1]);
 
             anime_commit_lights();
-            anime_push_solid(cur_solid);
+            anime_push_solid(g_anime_cur_solid);
 
-            if (local != 0) {
+            if (g_anime_local != 0) {
                 chr_root = ANIME_REF(*(unsigned int *)script);
-                anime_draw_chr_root((AnimeJoint *)chr_root, kind, cur_solid->child);
+                anime_draw_chr_root((AnimeJoint *)chr_root, kind, g_anime_cur_solid->child);
             } else {
                 PRINTF(("anime.c: This isn't Local Model!!\n"));
             }
 
-            if (cur_solid->blend != 0.0f) {
-                cur_solid->blend -= 1.0f;
+            if (g_anime_cur_solid->blend != 0.0f) {
+                g_anime_cur_solid->blend -= 1.0f;
             }
 
             gSPPopMatrix(g_glistp++, G_MTX_MODELVIEW);
@@ -326,30 +326,30 @@ void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4])
     Mtx *ident;
     Mtx *world;
 
-    projection = mtx_pool++;
-    look = mtx_pool++;
-    ident = mtx_pool++;
-    world = mtx_pool++;
+    projection = g_anime_mtx_pool++;
+    look = g_anime_mtx_pool++;
+    ident = g_anime_mtx_pool++;
+    world = g_anime_mtx_pool++;
 
     roll = anime_get_key_angle(keys->roll);
 
-    if (cam == NULL) {
-        cam = &default_cam;
+    if (g_anime_cam == NULL) {
+        g_anime_cam = &g_anime_default_cam;
     }
 
-    if (cam->vp != NULL) {
-        vp_pool[vp_count] = *cam->vp;
-        gSPViewport(g_glistp++, &vp_pool[vp_count]);
-        vp_count++;
+    if (g_anime_cam->vp != NULL) {
+        g_anime_viewport_pool[g_anime_viewport_count] = *g_anime_cam->vp;
+        gSPViewport(g_glistp++, &g_anime_viewport_pool[g_anime_viewport_count]);
+        g_anime_viewport_count++;
 
-        if (vp_count >= 5) {
+        if (g_anime_viewport_count >= 5) {
             PRINTF(("ERROR!! out of buffer Tvp in lt_sys.h\n"));
         }
     } else {
-        gSPViewport(g_glistp++, &g_default_viewport);
+        gSPViewport(g_glistp++, &g_anime_default_viewport);
     }
 
-    if (!(cam->flags & 1)) {
+    if (!(g_anime_cam->flags & 1)) {
         guPerspective(projection, &persp_norm,
                       (2 * (float)(unsigned int)anime_get_key_angle(keys->fovy) * 180.0f)
                           / 32768.0f,
@@ -357,23 +357,24 @@ void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4])
                       (float)(unsigned int)anime_get_key_u16(keys->far), 1.0f);
         gSPPerspNormalize(g_glistp++, persp_norm);
     } else {
-        guOrtho(projection, cam->left, cam->right, cam->bottom, cam->top, cam->near, cam->far,
-                1.0f);
+        guOrtho(projection, g_anime_cam->left, g_anime_cam->right, g_anime_cam->bottom,
+                g_anime_cam->top, g_anime_cam->near, g_anime_cam->far, 1.0f);
     }
 
     gSPMatrix(g_glistp++, OS_K0_TO_PHYSICAL(projection),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-    if (!(cam->flags & 1)) {
-        guLookAtHilite(
-            look, lookat_pool++, hilite_pool++, (float)anime_get_key_s16(keys->eye[0]) / 32.0,
-            (float)anime_get_key_s16(keys->eye[1]) / 32.0,
-            (float)anime_get_key_s16(keys->eye[2]) / 32.0,
-            (float)anime_get_key_s16(keys->at[0]) / 32.0,
-            (float)anime_get_key_s16(keys->at[1]) / 32.0,
-            (float)anime_get_key_s16(keys->at[2]) / 32.0, trig_sin(roll), trig_cos(roll), 0.0f,
-            cam->light[0], cam->light[1], cam->light[2], cam->light[3], cam->light[4],
-            cam->light[5], (signed char)cam->tex_w, (signed char)cam->tex_h);
+    if (!(g_anime_cam->flags & 1)) {
+        guLookAtHilite(look, g_anime_lookat_pool++, g_anime_hilite_pool++,
+                       (float)anime_get_key_s16(keys->eye[0]) / 32.0,
+                       (float)anime_get_key_s16(keys->eye[1]) / 32.0,
+                       (float)anime_get_key_s16(keys->eye[2]) / 32.0,
+                       (float)anime_get_key_s16(keys->at[0]) / 32.0,
+                       (float)anime_get_key_s16(keys->at[1]) / 32.0,
+                       (float)anime_get_key_s16(keys->at[2]) / 32.0, trig_sin(roll), trig_cos(roll),
+                       0.0f, g_anime_cam->light[0], g_anime_cam->light[1], g_anime_cam->light[2],
+                       g_anime_cam->light[3], g_anime_cam->light[4], g_anime_cam->light[5],
+                       (signed char)g_anime_cam->tex_w, (signed char)g_anime_cam->tex_h);
         gSPMatrix(g_glistp++, OS_K0_TO_PHYSICAL(look), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
     }
 
@@ -383,16 +384,17 @@ void anime_set_cam_from_keys(AnimeCamKeys *keys, float (*mf)[4])
     guMtxIdent(ident);
     gSPMatrix(g_glistp++, K0_TO_PHYS(ident), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-    if (cam->clip != 0) {
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNX, cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNY, cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPX, 0x10000 - cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPY, 0x10000 - cam->clip);
+    if (g_anime_cam->clip != 0) {
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNX, g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNY, g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPX, 0x10000 - g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPY, 0x10000 - g_anime_cam->clip);
     }
 
-    if (cam->scissor0 | cam->scissor1 | cam->scissor2 | cam->scissor3) {
-        gDPSetScissor(g_glistp++, G_SC_NON_INTERLACE, cam->scissor0, cam->scissor1, cam->scissor2,
-                      cam->scissor3);
+    if (g_anime_cam->scissor0 | g_anime_cam->scissor1 | g_anime_cam->scissor2
+        | g_anime_cam->scissor3) {
+        gDPSetScissor(g_glistp++, G_SC_NON_INTERLACE, g_anime_cam->scissor0, g_anime_cam->scissor1,
+                      g_anime_cam->scissor2, g_anime_cam->scissor3);
     }
 }
 
@@ -405,46 +407,48 @@ void anime_set_cam(AnimeCam *camera, float (*mf)[4])
     Mtx *ident;
     Mtx *world;
 
-    projection = mtx_pool++;
-    look = mtx_pool++;
-    ident = mtx_pool++;
-    world = mtx_pool++;
+    projection = g_anime_mtx_pool++;
+    look = g_anime_mtx_pool++;
+    ident = g_anime_mtx_pool++;
+    world = g_anime_mtx_pool++;
 
     roll = camera->roll;
 
-    cam = camera;
+    g_anime_cam = camera;
 
     anime_draw_model(0);
 
-    if (cam->vp != NULL) {
-        vp_pool[vp_count] = *cam->vp;
-        gSPViewport(g_glistp++, &vp_pool[vp_count]);
-        vp_count++;
+    if (g_anime_cam->vp != NULL) {
+        g_anime_viewport_pool[g_anime_viewport_count] = *g_anime_cam->vp;
+        gSPViewport(g_glistp++, &g_anime_viewport_pool[g_anime_viewport_count]);
+        g_anime_viewport_count++;
 
-        if (vp_count >= 5) {
+        if (g_anime_viewport_count >= 5) {
             PRINTF(("ERROR!! out of buffer Tvp in lt_sys.h\n"));
         }
     } else {
-        gSPViewport(g_glistp++, &g_default_viewport);
+        gSPViewport(g_glistp++, &g_anime_default_viewport);
     }
 
-    if (!(cam->flags & 1)) {
-        guPerspective(projection, &persp_norm, (2 * (float)cam->fovy * 180.0f) / 32768.0f, 4.0f / 3,
-                      cam->near, cam->far, 1.0f);
+    if (!(g_anime_cam->flags & 1)) {
+        guPerspective(projection, &persp_norm, (2 * (float)g_anime_cam->fovy * 180.0f) / 32768.0f,
+                      4.0f / 3, g_anime_cam->near, g_anime_cam->far, 1.0f);
         gSPPerspNormalize(g_glistp++, persp_norm);
     } else {
-        guOrtho(projection, cam->left, cam->right, cam->bottom, cam->top, cam->near, cam->far,
-                1.0f);
+        guOrtho(projection, g_anime_cam->left, g_anime_cam->right, g_anime_cam->bottom,
+                g_anime_cam->top, g_anime_cam->near, g_anime_cam->far, 1.0f);
     }
 
     gSPMatrix(g_glistp++, OS_K0_TO_PHYSICAL(projection),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-    if (!(cam->flags & 1)) {
-        guLookAtHilite(look, lookat_pool++, hilite_pool++, cam->eye.x, cam->eye.y, cam->eye.z,
-                       cam->at.x, cam->at.y, cam->at.z, trig_sin(roll), trig_cos(roll), 0.0f,
-                       cam->light[0], cam->light[1], cam->light[2], cam->light[3], cam->light[4],
-                       cam->light[5], (signed char)cam->tex_w, (signed char)cam->tex_h);
+    if (!(g_anime_cam->flags & 1)) {
+        guLookAtHilite(look, g_anime_lookat_pool++, g_anime_hilite_pool++, g_anime_cam->eye.x,
+                       g_anime_cam->eye.y, g_anime_cam->eye.z, g_anime_cam->at.x, g_anime_cam->at.y,
+                       g_anime_cam->at.z, trig_sin(roll), trig_cos(roll), 0.0f,
+                       g_anime_cam->light[0], g_anime_cam->light[1], g_anime_cam->light[2],
+                       g_anime_cam->light[3], g_anime_cam->light[4], g_anime_cam->light[5],
+                       (signed char)g_anime_cam->tex_w, (signed char)g_anime_cam->tex_h);
         gSPMatrix(g_glistp++, OS_K0_TO_PHYSICAL(look), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
     }
 
@@ -454,75 +458,82 @@ void anime_set_cam(AnimeCam *camera, float (*mf)[4])
     guMtxIdent(ident);
     gSPMatrix(g_glistp++, K0_TO_PHYS(ident), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
-    if (cam->clip != 0) {
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNX, cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNY, cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPX, 0x10000 - cam->clip);
-        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPY, 0x10000 - cam->clip);
+    if (g_anime_cam->clip != 0) {
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNX, g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RNY, g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPX, 0x10000 - g_anime_cam->clip);
+        gMoveWd(g_glistp++, G_MW_CLIP, G_MWO_CLIP_RPY, 0x10000 - g_anime_cam->clip);
     }
 
-    if (cam->scissor0 | cam->scissor1 | cam->scissor2 | cam->scissor3) {
-        gDPSetScissor(g_glistp++, G_SC_NON_INTERLACE, cam->scissor0, cam->scissor1, cam->scissor2,
-                      cam->scissor3);
+    if (g_anime_cam->scissor0 | g_anime_cam->scissor1 | g_anime_cam->scissor2
+        | g_anime_cam->scissor3) {
+        gDPSetScissor(g_glistp++, G_SC_NON_INTERLACE, g_anime_cam->scissor0, g_anime_cam->scissor1,
+                      g_anime_cam->scissor2, g_anime_cam->scissor3);
     }
 }
 
 void anime_add_light_from_keys(AnimeLightKeys *keys)
 {
-    lights->l[light_next].l.col[0] = anime_get_key_s16(keys->col[0]);
-    lights->l[light_next].l.col[1] = anime_get_key_s16(keys->col[1]);
-    lights->l[light_next].l.col[2] = anime_get_key_s16(keys->col[2]);
-    lights->l[light_next].l.pad1 = 0;
-    lights->l[light_next].l.colc[0] = lights->l[light_next].l.col[0];
-    lights->l[light_next].l.colc[1] = lights->l[light_next].l.col[1];
-    lights->l[light_next].l.colc[2] = lights->l[light_next].l.col[2];
-    lights->l[light_next].l.pad2 = 0;
-    lights->l[light_next].l.dir[0] =
+    g_anime_lights->l[g_anime_light_next].l.col[0] = anime_get_key_s16(keys->col[0]);
+    g_anime_lights->l[g_anime_light_next].l.col[1] = anime_get_key_s16(keys->col[1]);
+    g_anime_lights->l[g_anime_light_next].l.col[2] = anime_get_key_s16(keys->col[2]);
+    g_anime_lights->l[g_anime_light_next].l.pad1 = 0;
+    g_anime_lights->l[g_anime_light_next].l.colc[0] =
+        g_anime_lights->l[g_anime_light_next].l.col[0];
+    g_anime_lights->l[g_anime_light_next].l.colc[1] =
+        g_anime_lights->l[g_anime_light_next].l.col[1];
+    g_anime_lights->l[g_anime_light_next].l.colc[2] =
+        g_anime_lights->l[g_anime_light_next].l.col[2];
+    g_anime_lights->l[g_anime_light_next].l.pad2 = 0;
+    g_anime_lights->l[g_anime_light_next].l.dir[0] =
         (signed char)(int)(trig_cos(anime_get_key_angle(keys->dir[0])) * 127.0f);
-    lights->l[light_next].l.dir[1] =
+    g_anime_lights->l[g_anime_light_next].l.dir[1] =
         (signed char)(int)(trig_cos(anime_get_key_angle(keys->dir[1])) * 127.0f);
-    lights->l[light_next].l.dir[2] =
+    g_anime_lights->l[g_anime_light_next].l.dir[2] =
         (signed char)(int)(trig_cos(anime_get_key_angle(keys->dir[2])) * 127.0f);
-    lights->l[light_next].l.pad3 = 0;
-    light_next++;
+    g_anime_lights->l[g_anime_light_next].l.pad3 = 0;
+    g_anime_light_next++;
 }
 
 void anime_set_ambient(AnimeAmbient *ambient)
 {
-    if (light_next < 0) {
+    if (g_anime_light_next < 0) {
         if (ambient->keep == 0) {
-            lights[1] = lights[0];
-            light_next = light_count;
+            g_anime_lights[1] = g_anime_lights[0];
+            g_anime_light_next = g_anime_light_count;
         } else {
-            lights[1] = default_lights;
-            light_next = 0;
+            g_anime_lights[1] = g_anime_default_lights;
+            g_anime_light_next = 0;
         }
 
-        lights++;
+        g_anime_lights++;
     }
 
-    lights->a.l.col[0] = lights->a.l.colc[0] = ambient->col[0];
-    lights->a.l.col[1] = lights->a.l.colc[1] = ambient->col[1];
-    lights->a.l.col[2] = lights->a.l.colc[2] = ambient->col[2];
+    g_anime_lights->a.l.col[0] = g_anime_lights->a.l.colc[0] = ambient->col[0];
+    g_anime_lights->a.l.col[1] = g_anime_lights->a.l.colc[1] = ambient->col[1];
+    g_anime_lights->a.l.col[2] = g_anime_lights->a.l.colc[2] = ambient->col[2];
 
     anime_draw_model(0);
 }
 
 void anime_add_light(AnimeLight *light)
 {
-    lights->l[light_next].l.col[0] = light->col[0];
-    lights->l[light_next].l.col[1] = light->col[1];
-    lights->l[light_next].l.col[2] = light->col[2];
-    lights->l[light_next].l.pad1 = 0;
-    lights->l[light_next].l.colc[0] = lights->l[light_next].l.col[0];
-    lights->l[light_next].l.colc[1] = lights->l[light_next].l.col[1];
-    lights->l[light_next].l.colc[2] = lights->l[light_next].l.col[2];
-    lights->l[light_next].l.pad2 = 0;
-    lights->l[light_next].l.dir[0] = light->dir[0];
-    lights->l[light_next].l.dir[1] = light->dir[1];
-    lights->l[light_next].l.dir[2] = light->dir[2];
-    lights->l[light_next].l.pad3 = 0;
-    light_next++;
+    g_anime_lights->l[g_anime_light_next].l.col[0] = light->col[0];
+    g_anime_lights->l[g_anime_light_next].l.col[1] = light->col[1];
+    g_anime_lights->l[g_anime_light_next].l.col[2] = light->col[2];
+    g_anime_lights->l[g_anime_light_next].l.pad1 = 0;
+    g_anime_lights->l[g_anime_light_next].l.colc[0] =
+        g_anime_lights->l[g_anime_light_next].l.col[0];
+    g_anime_lights->l[g_anime_light_next].l.colc[1] =
+        g_anime_lights->l[g_anime_light_next].l.col[1];
+    g_anime_lights->l[g_anime_light_next].l.colc[2] =
+        g_anime_lights->l[g_anime_light_next].l.col[2];
+    g_anime_lights->l[g_anime_light_next].l.pad2 = 0;
+    g_anime_lights->l[g_anime_light_next].l.dir[0] = light->dir[0];
+    g_anime_lights->l[g_anime_light_next].l.dir[1] = light->dir[1];
+    g_anime_lights->l[g_anime_light_next].l.dir[2] = light->dir[2];
+    g_anime_lights->l[g_anime_light_next].l.pad3 = 0;
+    g_anime_light_next++;
 
     anime_draw_model(0);
 }
@@ -612,7 +623,7 @@ void anime_draw_joint(AnimeJoint *joint)
         anime_pop_joint();
     }
 
-    if (local != 0) {
+    if (g_anime_local != 0) {
         if (joint->child != 0) {
             anime_draw_joint(ANIME_JOINT_AT(joint, joint->child));
         }
@@ -637,14 +648,14 @@ void anime_draw_chr_root(AnimeJoint *joint, unsigned int kind, ObjSolid *model_n
     unsigned int model;
 
     if (model_node == NULL) {
-        model_node = Net_sld_req(cur_solid);
+        model_node = Net_sld_req(g_anime_cur_solid);
         model_node->Onode_parent = NULL;
-        cur_solid->child = model_node;
+        g_anime_cur_solid->child = model_node;
     } else if ((joint->model != model_node->AModel) & ANIME_REF_MASK) {
-        obj_alloc_free_below(cur_solid);
-        model_node = Net_sld_req(cur_solid);
+        obj_alloc_free_below(g_anime_cur_solid);
+        model_node = Net_sld_req(g_anime_cur_solid);
         model_node->Onode_parent = NULL;
-        cur_solid->child = model_node;
+        g_anime_cur_solid->child = model_node;
     }
 
     model = joint->model;
@@ -692,11 +703,11 @@ void anime_draw_chr_joint(AnimeJoint *joint, ObjSolid *solid)
     int ref;
     AnimeJoint *subtree;
 
-    saved_solid = cur_solid;
+    saved_solid = g_anime_cur_solid;
 
     if (solid->init_glist != NULL) {
-        solid_ready = 0;
-        cur_solid = solid;
+        g_anime_solid_ready = 0;
+        g_anime_cur_solid = solid;
     }
 
     anime_push_joint(joint, solid);
@@ -729,9 +740,9 @@ void anime_draw_chr_joint(AnimeJoint *joint, ObjSolid *solid)
         anime_pop_joint();
     }
 
-    if (saved_solid != cur_solid) {
-        solid_ready = 0;
-        cur_solid = saved_solid;
+    if (saved_solid != g_anime_cur_solid) {
+        g_anime_solid_ready = 0;
+        g_anime_cur_solid = saved_solid;
     }
 
     if (joint->child != 0) {
@@ -929,18 +940,18 @@ void anime_push_joint(AnimeJoint *joint, ObjSolid *solid)
     float (*billboard)[4][4];
     float align_mf[4][4];
 
-    if (mtx_top > mtx_stack) {
-        parent = mtx_top - 1;
+    if (g_anime_mtx_top > g_anime_mtx_stack) {
+        parent = g_anime_mtx_top - 1;
     } else {
         parent = NULL;
     }
 
-    cur = mtx_top++;
+    cur = g_anime_mtx_top++;
 
     anime_joint_to_mtx(*cur, joint, solid);
 
-    if (rsp_mtx) {
-        joint_mtx = mtx_pool++;
+    if (g_anime_rsp_mtx) {
+        joint_mtx = g_anime_mtx_pool++;
         math_mtx_to_fixed(*cur, joint_mtx);
         gSPMatrix(g_glistp++, K0_TO_PHYS(joint_mtx), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
     } else {
@@ -948,31 +959,34 @@ void anime_push_joint(AnimeJoint *joint, ObjSolid *solid)
             math_mtx_multiply(*parent, *cur);
         }
 
-        *(AnimeMtx *)world_mtx = *(AnimeMtx *)cur;
+        *(AnimeMtx *)g_anime_world_mtx = *(AnimeMtx *)cur;
     }
 
     if ((joint->rx | joint->ry | joint->rz) & ANIME_ROT_BILLBOARD) {
-        billboard = mtx_top++;
+        billboard = g_anime_mtx_top++;
 
-        math_mtx_rotate_inverse(*billboard, (joint->rx & ANIME_ROT_BILLBOARD) ? g_solid_rx : 0,
-                                (joint->ry & ANIME_ROT_BILLBOARD) ? g_solid_ry : 0,
-                                (joint->rz & ANIME_ROT_BILLBOARD) ? g_solid_rz : 0);
+        math_mtx_rotate_inverse(*billboard, (joint->rx & ANIME_ROT_BILLBOARD) ? g_math_solid_rx : 0,
+                                (joint->ry & ANIME_ROT_BILLBOARD) ? g_math_solid_ry : 0,
+                                (joint->rz & ANIME_ROT_BILLBOARD) ? g_math_solid_rz : 0);
 
         guAlignF(align_mf, 0,
-                 ((joint->ry & ANIME_ROT_BILLBOARD) || (joint->rz & ANIME_ROT_BILLBOARD)) ? -view_x
-                                                                                          : 0.0f,
-                 ((joint->rz & ANIME_ROT_BILLBOARD) || (joint->rx & ANIME_ROT_BILLBOARD)) ? -view_y
-                                                                                          : 0.0f,
-                 ((joint->rx & ANIME_ROT_BILLBOARD) || (joint->ry & ANIME_ROT_BILLBOARD)) ? -view_z
-                                                                                          : 0.0f);
+                 ((joint->ry & ANIME_ROT_BILLBOARD) || (joint->rz & ANIME_ROT_BILLBOARD))
+                     ? -g_anime_view_x
+                     : 0.0f,
+                 ((joint->rz & ANIME_ROT_BILLBOARD) || (joint->rx & ANIME_ROT_BILLBOARD))
+                     ? -g_anime_view_y
+                     : 0.0f,
+                 ((joint->rx & ANIME_ROT_BILLBOARD) || (joint->ry & ANIME_ROT_BILLBOARD))
+                     ? -g_anime_view_z
+                     : 0.0f);
 
-        if (rsp_mtx) {
-            billboard_mtx = mtx_pool++;
+        if (g_anime_rsp_mtx) {
+            billboard_mtx = g_anime_mtx_pool++;
             math_mtx_to_fixed(*billboard, billboard_mtx);
             gSPMatrix(g_glistp++, K0_TO_PHYS(billboard_mtx),
                       G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
 
-            align_mtx = mtx_pool++;
+            align_mtx = g_anime_mtx_pool++;
             math_mtx_to_fixed(align_mf, align_mtx);
             gSPMatrix(g_glistp++, K0_TO_PHYS(align_mtx),
                       G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
@@ -981,7 +995,7 @@ void anime_push_joint(AnimeJoint *joint, ObjSolid *solid)
 
         math_mtx_multiply(*cur, *billboard);
         math_mtx_multiply(*billboard, align_mf);
-        *(AnimeMtx *)world_mtx = *(AnimeMtx *)align_mf;
+        *(AnimeMtx *)g_anime_world_mtx = *(AnimeMtx *)align_mf;
     }
 }
 
@@ -995,17 +1009,17 @@ void anime_mtx_set_scale(float (*mf)[4], float scale)
 
 void anime_pop_joint(void)
 {
-    mtx_top--;
+    g_anime_mtx_top--;
 
-    if (rsp_mtx) {
+    if (g_anime_rsp_mtx) {
         gSPPopMatrix(g_glistp++, G_MTX_MODELVIEW);
     }
 }
 
 void anime_draw_model(unsigned int dlist)
 {
-    Gfx end = gfx_end;
-    Gfx branch = gfx_branch;
+    Gfx end = g_anime_gfx_end;
+    Gfx branch = g_anime_gfx_branch;
     unsigned int start = 0;
     unsigned int stop = 0;
     Gfx *patch = NULL;
@@ -1019,45 +1033,48 @@ void anime_draw_model(unsigned int dlist)
 
     seg = -1;
 
-    if (solid_ready == 0) {
+    if (g_anime_solid_ready == 0) {
         while (++seg < FILE_SEGMENT_COUNT) {
-            if (cur_solid->SegWave[seg].data != 0) {
+            if (g_anime_cur_solid->SegWave[seg].data != 0) {
                 gSPSegment(g_glistp++, seg + FILE_SEGMENT_FIRST,
-                           OS_K0_TO_PHYSICAL(cur_solid->SegWave[seg].data));
+                           OS_K0_TO_PHYSICAL(g_anime_cur_solid->SegWave[seg].data));
             }
         }
 
-        if (((unsigned int)cur_solid->init_glist & ANIME_GLIST_RELOAD)
-            || ((unsigned int)cur_solid->init_glist & ANIME_ADDR_MASK)
-                   != (unsigned int)init_glist) {
-            if (((unsigned int)cur_solid->init_glist & ANIME_ADDR_MASK) != 0) {
-                init_glist = (Gfx *)((unsigned int)cur_solid->init_glist & ANIME_ADDR_MASK);
+        if (((unsigned int)g_anime_cur_solid->init_glist & ANIME_GLIST_RELOAD)
+            || ((unsigned int)g_anime_cur_solid->init_glist & ANIME_ADDR_MASK)
+                   != (unsigned int)g_anime_init_glist) {
+            if (((unsigned int)g_anime_cur_solid->init_glist & ANIME_ADDR_MASK) != 0) {
+                g_anime_init_glist =
+                    (Gfx *)((unsigned int)g_anime_cur_solid->init_glist & ANIME_ADDR_MASK);
 
-                if ((unsigned int)cur_solid->init_glist & ANIME_GLIST_COPY) {
-                    for (; end.force_structure_alignment != init_glist->force_structure_alignment;
-                         g_glistp++, init_glist++) {
-                        *g_glistp = *init_glist;
+                if ((unsigned int)g_anime_cur_solid->init_glist & ANIME_GLIST_COPY) {
+                    for (; end.force_structure_alignment
+                           != g_anime_init_glist->force_structure_alignment;
+                         g_glistp++, g_anime_init_glist++) {
+                        *g_glistp = *g_anime_init_glist;
 
-                        if (branch.words.w0 == init_glist->words.w0) {
-                            start = (unsigned int)init_glist;
+                        if (branch.words.w0 == g_anime_init_glist->words.w0) {
+                            start = (unsigned int)g_anime_init_glist;
                             patch = g_glistp;
-                            stop = init_glist->words.w1;
+                            stop = g_anime_init_glist->words.w1;
                         }
 
-                        if (stop != 0 && stop == (unsigned int)init_glist) {
+                        if (stop != 0 && stop == (unsigned int)g_anime_init_glist) {
                             copy = g_glistp;
                             gSPBranchList(patch, g_glistp);
                         }
 
-                        if (copy != NULL && *(signed char *)init_glist == G_VTX) {
-                            if (init_glist->words.w1 >= start && init_glist->words.w1 < stop) {
+                        if (copy != NULL && *(signed char *)g_anime_init_glist == G_VTX) {
+                            if (g_anime_init_glist->words.w1 >= start
+                                && g_anime_init_glist->words.w1 < stop) {
                                 g_glistp->words.w1 =
                                     g_glistp->words.w1 + (unsigned int)patch - start;
                             }
                         }
                     }
                 } else {
-                    gSPDisplayList(g_glistp++, init_glist);
+                    gSPDisplayList(g_glistp++, g_anime_init_glist);
                 }
             } else {
                 gDPPipeSync(g_glistp++);
@@ -1066,13 +1083,13 @@ void anime_draw_model(unsigned int dlist)
             gDPPipeSync(g_glistp++);
         }
 
-        if ((unsigned int)cur_solid->init_glist & ANIME_GLIST_LOOKAT) {
-            gSPLookAtX(g_glistp++, lookat_pool - 1);
+        if ((unsigned int)g_anime_cur_solid->init_glist & ANIME_GLIST_LOOKAT) {
+            gSPLookAtX(g_glistp++, g_anime_lookat_pool - 1);
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-            gSPLookAtY(g_glistp++, (char *)lookat_pool + 0xF);
+            gSPLookAtY(g_glistp++, (char *)g_anime_lookat_pool + 0xF);
 #else
-            gSPLookAtY(g_glistp++, (char *)lookat_pool - 0x10);
+            gSPLookAtY(g_glistp++, (char *)g_anime_lookat_pool - 0x10);
 #endif
         }
     } else {
@@ -1083,45 +1100,46 @@ void anime_draw_model(unsigned int dlist)
         return;
     }
 
-    solid_ready = 1;
+    g_anime_solid_ready = 1;
 
-    if (rsp_mtx) {
+    if (g_anime_rsp_mtx) {
         gSPDisplayList(g_glistp++, dlist);
-    } else if (mtx_top > mtx_stack) {
+    } else if (g_anime_mtx_top > g_anime_mtx_stack) {
         scale = 1.0f;
 
-        if ((g_pl_shadow_obj == cur_solid && g_pl_1 != NULL
+        if ((g_pl_shadow_obj == g_anime_cur_solid && g_pl_1 != NULL
              && ((g_pl_1->Pcharacter == CHR_GOE && dlist == (unsigned int)g_goemon_head_dl)
                  || (g_pl_1->Pcharacter == CHR_EBI && dlist == (unsigned int)g_ebisumaru_head_dl)
                  || (g_pl_1->Pcharacter == CHR_SAS && dlist == (unsigned int)g_sasuke_head_dl)
                  || (g_pl_1->Pcharacter == CHR_YAE && dlist == (unsigned int)g_yae_head_dl)))
-            || (cur_solid->SegWave[0].file_id == FILE_OPENING_EBISUMARU
+            || (g_anime_cur_solid->SegWave[0].file_id == FILE_OPENING_EBISUMARU
                 && dlist == (unsigned int)g_opening_ebisumaru_head_dl)
-            || dlist == (unsigned int)g_joy_cam_part_0_dl) {
+            || dlist == (unsigned int)g_gfx_data_joy_cam_part_0_dl) {
             scale = 2.5f;
-        } else if ((g_pl_shadow_obj == cur_solid && g_pl_1 != NULL && g_pl_1->Pcharacter == CHR_YAE
-                    && dlist == (unsigned int)g_yae_head_6_dl)
-                   || dlist == (unsigned int)g_joy_cam_part_5_dl) {
+        } else if ((g_pl_shadow_obj == g_anime_cur_solid && g_pl_1 != NULL
+                    && g_pl_1->Pcharacter == CHR_YAE && dlist == (unsigned int)g_yae_head_6_dl)
+                   || dlist == (unsigned int)g_gfx_data_joy_cam_part_5_dl) {
             scale = 2.0f;
         }
 
-        shadow_mtx = mtx_pool++;
+        g_anime_shadow_mtx = g_anime_mtx_pool++;
 
-        if (shadow) {
-            anime_mtx_set_scale(world_mtx, scale);
+        if (g_anime_shadow) {
+            anime_mtx_set_scale(g_anime_world_mtx, scale);
         }
 
-        math_mtx_to_fixed(world_mtx, shadow_mtx);
-        gSPMatrix(g_glistp++, K0_TO_PHYS(shadow_mtx), G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
-        gSPDisplayList(g_glistp++, shadow_dlists[cur_solid->Oshadow_dlist]);
+        math_mtx_to_fixed(g_anime_world_mtx, g_anime_shadow_mtx);
+        gSPMatrix(g_glistp++, K0_TO_PHYS(g_anime_shadow_mtx),
+                  G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
+        gSPDisplayList(g_glistp++, g_anime_shadow_dls[g_anime_cur_solid->Oshadow_dlist]);
         gSPPopMatrix(g_glistp++, G_MTX_MODELVIEW);
     } else {
-        gSPDisplayList(g_glistp++, shadow_dlists[cur_solid->Oshadow_dlist]);
+        gSPDisplayList(g_glistp++, g_anime_shadow_dls[g_anime_cur_solid->Oshadow_dlist]);
     }
 
-    if ((unsigned int)cur_solid->init_glist & ANIME_GLIST_RELOAD) {
-        gSPNumLights(g_glistp++, light_count);
-        gSPLight(g_glistp++, &lights->a, light_count + 1);
+    if ((unsigned int)g_anime_cur_solid->init_glist & ANIME_GLIST_RELOAD) {
+        gSPNumLights(g_glistp++, g_anime_light_count);
+        gSPLight(g_glistp++, &g_anime_lights->a, g_anime_light_count + 1);
     }
 }
 
@@ -1132,21 +1150,21 @@ void anime_push_solid(ObjSolid *solid)
 
     math_solid_to_mtx(mf, solid);
 
-    mtx = mtx_pool++;
+    mtx = g_anime_mtx_pool++;
     math_mtx_to_fixed(mf, mtx);
     gSPMatrix(g_glistp++, K0_TO_PHYS(mtx), G_MTX_PUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 
     if (solid->rx == ANGLE_BILLBOARD || solid->ry == ANGLE_BILLBOARD
         || solid->rz == ANGLE_BILLBOARD) {
-        mtx = mtx_pool++;
+        mtx = g_anime_mtx_pool++;
 
-        guAlign(mtx, 0, ANIME_NEGATE_IF_BILLBOARD(solid->ry, solid->rz, view_x),
-                ANIME_NEGATE_IF_BILLBOARD(solid->rx, solid->rz, view_y),
-                ANIME_NEGATE_IF_BILLBOARD(solid->rx, solid->ry, view_z));
+        guAlign(mtx, 0, ANIME_NEGATE_IF_BILLBOARD(solid->ry, solid->rz, g_anime_view_x),
+                ANIME_NEGATE_IF_BILLBOARD(solid->rx, solid->rz, g_anime_view_y),
+                ANIME_NEGATE_IF_BILLBOARD(solid->rx, solid->ry, g_anime_view_z));
         gSPMatrix(g_glistp++, K0_TO_PHYS(mtx), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW);
     }
 
-    mtx_top = mtx_stack;
+    g_anime_mtx_top = g_anime_mtx_stack;
 }
 
 void anime_joint_to_mtx(float (*mf)[4], AnimeJoint *joint, ObjSolid *solid)
@@ -1176,7 +1194,7 @@ void anime_joint_to_mtx(float (*mf)[4], AnimeJoint *joint, ObjSolid *solid)
     sz = (float)(unsigned int)anime_get_key_u16(joint->sz) / 256.0;
 
     if (solid != NULL) {
-        if (cur_blend > 0.0f) {
+        if (g_anime_cur_blend > 0.0f) {
             delta = (rot[0] - solid->rx) & ANGLE_MASK;
             if (delta > 408 && delta < 616) {
                 math_flip_rotation(&solid->rx, &solid->ry, &solid->rz);
@@ -1184,33 +1202,33 @@ void anime_joint_to_mtx(float (*mf)[4], AnimeJoint *joint, ObjSolid *solid)
             }
 
             if (!(delta & ANGLE_HALF)) {
-                step = (delta & ANGLE_MASK) / (cur_blend + 1.0f);
+                step = (delta & ANGLE_MASK) / (g_anime_cur_blend + 1.0f);
             } else {
                 step = (unsigned short)(ANGLE_FULL
                                         - (unsigned short)(((ANGLE_FULL - delta) & ANGLE_MASK)
-                                                           / (cur_blend + 1.0f)))
+                                                           / (g_anime_cur_blend + 1.0f)))
                      & ANGLE_MASK;
             }
 
             rot[0] = (unsigned short)step + solid->rx;
 
             if (!((rot[1] - solid->ry) & ANGLE_HALF)) {
-                step = ((rot[1] - solid->ry) & ANGLE_MASK) / (cur_blend + 1.0f);
+                step = ((rot[1] - solid->ry) & ANGLE_MASK) / (g_anime_cur_blend + 1.0f);
             } else {
                 step = (unsigned short)(ANGLE_FULL
                                         - (unsigned short)(((solid->ry - rot[1]) & ANGLE_MASK)
-                                                           / (cur_blend + 1.0f)))
+                                                           / (g_anime_cur_blend + 1.0f)))
                      & ANGLE_MASK;
             }
 
             rot[1] = (unsigned short)step + solid->ry;
 
             if (!((rot[2] - solid->rz) & ANGLE_HALF)) {
-                step = ((rot[2] - solid->rz) & ANGLE_MASK) / (cur_blend + 1.0f);
+                step = ((rot[2] - solid->rz) & ANGLE_MASK) / (g_anime_cur_blend + 1.0f);
             } else {
                 step = (unsigned short)(ANGLE_FULL
                                         - (unsigned short)(((solid->rz - rot[2]) & ANGLE_MASK)
-                                                           / (cur_blend + 1.0f)))
+                                                           / (g_anime_cur_blend + 1.0f)))
                      & ANGLE_MASK;
             }
 
@@ -1220,13 +1238,13 @@ void anime_joint_to_mtx(float (*mf)[4], AnimeJoint *joint, ObjSolid *solid)
             rot[0] &= ANGLE_MASK; rot[1] &= ANGLE_MASK; rot[2] &= ANGLE_MASK;
             // clang-format on
 
-            mf[3][0] = (mf[3][0] - solid->tx) / (cur_blend + 1.0f) + solid->tx;
-            mf[3][1] = (mf[3][1] - solid->ty) / (cur_blend + 1.0f) + solid->ty;
-            mf[3][2] = (mf[3][2] - solid->tz) / (cur_blend + 1.0f) + solid->tz;
+            mf[3][0] = (mf[3][0] - solid->tx) / (g_anime_cur_blend + 1.0f) + solid->tx;
+            mf[3][1] = (mf[3][1] - solid->ty) / (g_anime_cur_blend + 1.0f) + solid->ty;
+            mf[3][2] = (mf[3][2] - solid->tz) / (g_anime_cur_blend + 1.0f) + solid->tz;
 
-            sx = solid->sx + (sx - solid->sx) / (cur_blend + 1.0f);
-            sy = solid->sy + (sy - solid->sy) / (cur_blend + 1.0f);
-            sz = solid->sz + (sz - solid->sz) / (cur_blend + 1.0f);
+            sx = solid->sx + (sx - solid->sx) / (g_anime_cur_blend + 1.0f);
+            sy = solid->sy + (sy - solid->sy) / (g_anime_cur_blend + 1.0f);
+            sz = solid->sz + (sz - solid->sz) / (g_anime_cur_blend + 1.0f);
         }
 
         sin_x = trig_sincos(rot[0], &cos_x);
@@ -1309,15 +1327,15 @@ unsigned short anime_get_key_u16(unsigned short track)
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = cur_frame;
-        frac = cur_frame - frame;
+        frame = g_anime_cur_frame;
+        frac = g_anime_cur_frame - frame;
     }
 
     if (frac == 0.0f) {
         return anime_decode_key(track, -1, NULL, frame);
     }
 
-    if (frame_total - 1.0f <= frame) {
+    if (g_anime_frame_total - 1.0f <= frame) {
         cur = anime_decode_key(track, 0, (short *)&next, frame);
     } else {
         next = anime_decode_key(track, frame, (short *)&cur, frame + 1);
@@ -1344,15 +1362,15 @@ short anime_get_key_s16(unsigned short track)
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = cur_frame;
-        frac = cur_frame - frame;
+        frame = g_anime_cur_frame;
+        frac = g_anime_cur_frame - frame;
     }
 
     if (frac == 0.0f) {
         return anime_decode_key(track, -1, NULL, frame);
     }
 
-    if (frame_total - 1.0f <= frame) {
+    if (g_anime_frame_total - 1.0f <= frame) {
         cur = anime_decode_key(track, 0, &next, frame);
     } else {
         next = anime_decode_key(track, frame, &cur, frame + 1);
@@ -1380,15 +1398,15 @@ unsigned short anime_get_key_angle(unsigned short track)
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = cur_frame;
-        frac = cur_frame - frame;
+        frame = g_anime_cur_frame;
+        frac = g_anime_cur_frame - frame;
     }
 
     if (frac == 0.0f) {
         return anime_decode_key(track, -1, NULL, frame);
     }
 
-    if (frame_total - 1.0f <= frame) {
+    if (g_anime_frame_total - 1.0f <= frame) {
         cur = anime_decode_key(track, 0, (short *)&next, frame);
     } else {
         next = anime_decode_key(track, frame, (short *)&cur, frame + 1);
@@ -1417,8 +1435,8 @@ void anime_get_key_rot(AnimeJoint *joint, unsigned short *rot)
     track[0] = joint->rx;
     track[1] = joint->ry;
     track[2] = joint->rz;
-    frame = cur_frame;
-    frac = cur_frame - frame;
+    frame = g_anime_cur_frame;
+    frac = g_anime_cur_frame - frame;
     track_frame = frame;
     track_frac = frac;
 
@@ -1435,7 +1453,7 @@ void anime_get_key_rot(AnimeJoint *joint, unsigned short *rot)
 
         if (!(track_frac != 0.0f)) {
             rot[0] = next_rot[0] = anime_decode_key(track[0], -1, NULL, track_frame);
-        } else if (frame_total - 1.0f <= track_frame) {
+        } else if (g_anime_frame_total - 1.0f <= track_frame) {
             rot[0] = anime_decode_key(track[0], 0, (short *)&next_rot[0], track_frame);
         } else {
             next_rot[0] =
@@ -1459,7 +1477,7 @@ void anime_get_key_rot(AnimeJoint *joint, unsigned short *rot)
 
         if (!(track_frac != 0.0f)) {
             rot[1] = next_rot[1] = anime_decode_key(track[1], -1, NULL, track_frame);
-        } else if (frame_total - 1.0f <= track_frame) {
+        } else if (g_anime_frame_total - 1.0f <= track_frame) {
             rot[1] = anime_decode_key(track[1], 0, (short *)&next_rot[1], track_frame);
         } else {
             next_rot[1] =
@@ -1483,7 +1501,7 @@ void anime_get_key_rot(AnimeJoint *joint, unsigned short *rot)
 
         if (track_frac == 0.0f) {
             rot[2] = next_rot[2] = anime_decode_key(track[2], -1, NULL, track_frame);
-        } else if (frame_total - 1.0f <= track_frame) {
+        } else if (g_anime_frame_total - 1.0f <= track_frame) {
             rot[2] = anime_decode_key(track[2], 0, (short *)&next_rot[2], track_frame);
         } else {
             next_rot[2] =
@@ -1650,19 +1668,19 @@ float anime_get_frame_count(ObjSolid *solid)
 
 void anime_set_default_ambient(unsigned char r, unsigned char g, unsigned char b)
 {
-    default_lights.a.l.col[0] = default_lights.a.l.colc[0] = r;
-    default_lights.a.l.col[1] = default_lights.a.l.colc[1] = g;
-    default_lights.a.l.col[2] = default_lights.a.l.colc[2] = b;
+    g_anime_default_lights.a.l.col[0] = g_anime_default_lights.a.l.colc[0] = r;
+    g_anime_default_lights.a.l.col[1] = g_anime_default_lights.a.l.colc[1] = g;
+    g_anime_default_lights.a.l.col[2] = g_anime_default_lights.a.l.colc[2] = b;
 }
 
 void anime_set_view(AnimeCam *camera)
 {
-    view_x = camera->eye.x - camera->at.x;
-    view_y = camera->eye.y - camera->at.y;
-    view_z = camera->eye.z - camera->at.z;
-    view_roll = camera->roll;
+    g_anime_view_x = camera->eye.x - camera->at.x;
+    g_anime_view_y = camera->eye.y - camera->at.y;
+    g_anime_view_z = camera->eye.z - camera->at.z;
+    g_anime_view_roll = camera->roll;
 
-    anime_rotate_view(cur_solid);
+    anime_rotate_view(g_anime_cur_solid);
 }
 
 int anime_spawn_parts(void *task, ObjSolid *src)
@@ -1735,17 +1753,17 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
     unsigned char depth;
     unsigned char have_parent;
 
-    found_solid = NULL;
-    cur_frame = frame;
-    cur_blend = blend;
+    g_anime_found_solid = NULL;
+    g_anime_cur_frame = frame;
+    g_anime_cur_blend = blend;
     child = NULL;
     have_parent = 0;
-    cur_solid = solid;
+    g_anime_cur_solid = solid;
 
     if ((model & ANIME_KIND_MASK) != ANIME_KIND_JCHAR) {
         right = NULL;
     } else {
-        right = cur_solid->child;
+        right = g_anime_cur_solid->child;
     }
 
     script = (unsigned int *)ANIME_REF(model & ANIME_REF_MASK);
@@ -1756,25 +1774,25 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
     }
 
     joint = NULL;
-    local = ANIME_HDR_LOCAL(hdr);
+    g_anime_local = ANIME_HDR_LOCAL(hdr);
     roots_left = ANIME_HDR_ROOTS(hdr);
-    frame_total = ANIME_HDR_FRAMES(hdr);
+    g_anime_frame_total = ANIME_HDR_FRAMES(hdr);
 
     // clang-format off
-    cur_keys = (unsigned char *) ANIME_REF(*script); script += ANIME_HDR_CAMERAS(hdr) + ANIME_HDR_LIGHTS(hdr) + 1;
+    g_anime_cur_keys = (unsigned char *) ANIME_REF(*script); script += ANIME_HDR_CAMERAS(hdr) + ANIME_HDR_LIGHTS(hdr) + 1;
     // clang-format on
     depth = 0;
 
     if ((target & ANIME_TARGET_MASK) == ANIME_TARGET_NTH_JOINT) {
-        joint_countdown = target - ANIME_TARGET_NTH_JOINT;
+        g_anime_joint_countdown = target - ANIME_TARGET_NTH_JOINT;
     } else {
-        joint_countdown = 0;
+        g_anime_joint_countdown = 0;
     }
 
     if ((target & ANIME_TARGET_MASK) == ANIME_TARGET_NTH_ROOT) {
-        root_countdown = target - ANIME_TARGET_NTH_ROOT;
+        g_anime_root_countdown = target - ANIME_TARGET_NTH_ROOT;
     } else {
-        root_countdown = 0;
+        g_anime_root_countdown = 0;
     }
 
     for (;;) {
@@ -1788,17 +1806,17 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
             script++;
 
             if ((model & ANIME_KIND_MASK) == ANIME_KIND_DEMO) {
-                path_joint[depth] = joint;
-                path_solids[depth] = NULL;
+                g_anime_path_joint[depth] = joint;
+                g_anime_path_solids[depth] = NULL;
                 depth = 1;
             }
 
-            if (root_countdown && --root_countdown == 0) {
+            if (g_anime_root_countdown && --g_anime_root_countdown == 0) {
                 break;
             }
         } else if ((model & ANIME_KIND_MASK) == ANIME_KIND_DEMO) {
-            path_joint[depth] = joint;
-            path_solids[depth] = NULL;
+            g_anime_path_joint[depth] = joint;
+            g_anime_path_solids[depth] = NULL;
             depth = 1;
         }
 
@@ -1810,7 +1828,7 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
         joint_id = joint->model & ANIME_ADDR_MASK;
 
         if ((unsigned int)target == joint_id
-            || (joint_id && joint_countdown && --joint_countdown == 0)) {
+            || (joint_id && g_anime_joint_countdown && --g_anime_joint_countdown == 0)) {
             break;
         }
 
@@ -1851,11 +1869,11 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
             if ((solid->tx != 0.0f) | (solid->ty != 0.0f) | (solid->tz != 0.0f) | solid->rx
                 | solid->ry | solid->rz | (solid->sx != 1.0f) | (solid->sy != 1.0f)
                 | (solid->sz != 1.0f)) {
-                math_solid_to_mtx(mtx_stack[have_parent++], solid);
+                math_solid_to_mtx(g_anime_mtx_stack[have_parent++], solid);
             }
 
             for (i = 0; i < depth; i++) {
-                path_solid = path_solids[i];
+                path_solid = g_anime_path_solids[i];
 
                 if (path_solid) {
                     pose.tx = path_solid->tx;
@@ -1867,22 +1885,23 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
                     pose.sx = path_solid->sx;
                     pose.sy = path_solid->sy;
                     pose.sz = path_solid->sz;
-                    anime_joint_to_mtx(mtx_stack[have_parent], path_joint[i], &pose);
+                    anime_joint_to_mtx(g_anime_mtx_stack[have_parent], g_anime_path_joint[i],
+                                       &pose);
                 } else {
-                    anime_joint_to_mtx(mtx_stack[have_parent], path_joint[i], NULL);
+                    anime_joint_to_mtx(g_anime_mtx_stack[have_parent], g_anime_path_joint[i], NULL);
                 }
 
                 if (have_parent) {
-                    math_mtx_multiply(mtx_stack[0], mtx_stack[1]);
-                    *(AnimeMtx *)mtx_stack[0] = *(AnimeMtx *)mtx_stack[1];
+                    math_mtx_multiply(g_anime_mtx_stack[0], g_anime_mtx_stack[1]);
+                    *(AnimeMtx *)g_anime_mtx_stack[0] = *(AnimeMtx *)g_anime_mtx_stack[1];
                 } else {
                     have_parent = 1;
                 }
             }
 
-            joint = path_joint[depth - 1];
+            joint = g_anime_path_joint[depth - 1];
             math_mtx_decompose(&out->tx, &out->ty, &out->tz, &out->rx, &out->ry, &out->rz, &out->sx,
-                               &out->sy, &out->sz, mtx_stack[0]);
+                               &out->sy, &out->sz, g_anime_mtx_stack[0]);
         } else {
             if (!last_root || (unsigned int)target != (last_root->model & ANIME_ADDR_MASK)) {
                 return 0;
@@ -1902,7 +1921,7 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
             out->rz = ANGLE_BILLBOARD;
         }
     } else if (depth) {
-        joint = path_joint[depth - 1];
+        joint = g_anime_path_joint[depth - 1];
     } else {
         joint = last_root;
 
@@ -1911,8 +1930,8 @@ int anime_locate_joint_at(ObjSolid *out, ObjSolid *solid, unsigned int model, fl
         }
     }
 
-    if (found_solid) {
-        return (int)found_solid;
+    if (g_anime_found_solid) {
+        return (int)g_anime_found_solid;
     }
 
     return joint->model;
@@ -1925,14 +1944,15 @@ int anime_find_joint_path(AnimeJoint *joint, unsigned int target, int depth, Obj
     unsigned int model;
     int found;
 
-    path_joint[depth] = joint;
+    g_anime_path_joint[depth] = joint;
     sibling = NULL;
     child = NULL;
-    path_solids[depth] = solid;
+    g_anime_path_solids[depth] = solid;
     model = joint->model & ANIME_ADDR_MASK;
 
-    if (target == model || (model != 0 && joint_countdown != 0 && --joint_countdown == 0)) {
-        found_solid = solid;
+    if (target == model
+        || (model != 0 && g_anime_joint_countdown != 0 && --g_anime_joint_countdown == 0)) {
+        g_anime_found_solid = solid;
         return (depth + 1) & 0xFF;
     }
 
@@ -1947,7 +1967,7 @@ int anime_find_joint_path(AnimeJoint *joint, unsigned int target, int depth, Obj
 
         if (solid == NULL || child != NULL) {
             found = anime_find_joint_path(ANIME_JOINT_AT(joint, joint->child), target,
-                                          local != 0 ? depth + 1 : depth, child);
+                                          g_anime_local != 0 ? depth + 1 : depth, child);
 
             if (found != 0) {
                 return found & 0xFF;
@@ -1988,29 +2008,29 @@ int anime_replace_models(ObjSolid *target_solid, unsigned int model, unsigned in
     int spare;
     unsigned int roots_left;
 
-    cur_solid = target_solid;
+    g_anime_cur_solid = target_solid;
 
-    if (cur_solid != NULL && model == 0) {
+    if (g_anime_cur_solid != NULL && model == 0) {
         model = target_solid->AModel;
     }
 
     if ((model & ANIME_KIND_MASK) != ANIME_KIND_JCHAR) {
         right = NULL;
     } else {
-        right = cur_solid->child;
+        right = g_anime_cur_solid->child;
     }
 
-    script = (unsigned int *)ANIME_REF_SOLID(cur_solid, model & ANIME_REF_MASK);
+    script = (unsigned int *)ANIME_REF_SOLID(g_anime_cur_solid, model & ANIME_REF_MASK);
     hdr = *script++;
 
     if (hdr == 0) {
         return 0;
     }
 
-    local = ANIME_HDR_LOCAL(hdr);
+    g_anime_local = ANIME_HDR_LOCAL(hdr);
     roots_left = ANIME_HDR_ROOTS(hdr);
-    frame_total = ANIME_HDR_FRAMES(hdr);
-    cur_keys = (unsigned char *)ANIME_REF_SOLID(cur_solid, *script);
+    g_anime_frame_total = ANIME_HDR_FRAMES(hdr);
+    g_anime_cur_keys = (unsigned char *)ANIME_REF_SOLID(g_anime_cur_solid, *script);
 
     if (script == NULL) {
         PRINTF(("WAWAWAWAWAWAWAWAWA!!!!!!!\n"));
@@ -2118,12 +2138,13 @@ void anime_rotate_view(ObjSolid *solid)
     sinxsiny = sin_x * sin_y;
     cosxsiny = cos_x * sin_y;
 
-    x = (cos_y * cos_z * view_x) + (((sinxsiny * cos_z) - (cos_x * sin_z)) * view_y)
-      + (((cosxsiny * cos_z) + (sin_x * sin_z)) * view_z);
-    y = (cos_y * sin_z * view_x) + (((sinxsiny * sin_z) + (cos_x * cos_z)) * view_y)
-      + (((cosxsiny * sin_z) - (sin_x * cos_z)) * view_z);
-    z = (-sin_y * view_x) + (sin_x * cos_y * view_y) + (cos_x * cos_y * view_z);
-    view_x = x;
-    view_y = y;
-    view_z = z;
+    x = (cos_y * cos_z * g_anime_view_x) + (((sinxsiny * cos_z) - (cos_x * sin_z)) * g_anime_view_y)
+      + (((cosxsiny * cos_z) + (sin_x * sin_z)) * g_anime_view_z);
+    y = (cos_y * sin_z * g_anime_view_x) + (((sinxsiny * sin_z) + (cos_x * cos_z)) * g_anime_view_y)
+      + (((cosxsiny * sin_z) - (sin_x * cos_z)) * g_anime_view_z);
+    z = (-sin_y * g_anime_view_x) + (sin_x * cos_y * g_anime_view_y)
+      + (cos_x * cos_y * g_anime_view_z);
+    g_anime_view_x = x;
+    g_anime_view_y = y;
+    g_anime_view_z = z;
 }

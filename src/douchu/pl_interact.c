@@ -28,15 +28,15 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f ladder_pos = { 0.0f, 0.0f, 0.0f };
+Vec3f g_pl_interact_ladder_pos = { 0.0f, 0.0f, 0.0f };
 
-static Vec3f ladder_top_pos = { 0.0f, 0.0f, 0.0f };
+Vec3f g_pl_interact_ladder_top_pos = { 0.0f, 0.0f, 0.0f };
 
-static unsigned char idle_list_hot[] = { PL_STATE_HOT_IDLE, 0xFF };
+unsigned char g_pl_interact_idle_list_hot[] = { PL_STATE_HOT_IDLE, 0xFF };
 
-static unsigned char idle_list_cold[] = { PL_STATE_COLD_IDLE, 0xFF };
+unsigned char g_pl_interact_idle_list_cold[] = { PL_STATE_COLD_IDLE, 0xFF };
 
-static unsigned char idle_list_goe[] = {
+unsigned char g_pl_interact_idle_list_goe[] = {
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
@@ -46,7 +46,7 @@ static unsigned char idle_list_goe[] = {
     PL_STATE_IMPATIENT_IDLE_END, PL_STATE_IDLE,
 };
 
-static unsigned char idle_list_ebi[] = {
+unsigned char g_pl_interact_idle_list_ebi[] = {
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
@@ -56,20 +56,20 @@ static unsigned char idle_list_ebi[] = {
     PL_STATE_IMPATIENT_IDLE_END, PL_STATE_IMPATIENT_IDLE_END_2, 0xFF,
 };
 
-static unsigned char idle_list_sas[] = {
+unsigned char g_pl_interact_idle_list_sas[] = {
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_LOOP,
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_END,
     PL_STATE_IMPATIENT_IDLE_END_2, 0xFF,
 };
 
-static unsigned char idle_list_yae[] = {
+unsigned char g_pl_interact_idle_list_yae[] = {
     PL_STATE_IMPATIENT_IDLE_LOOP, PL_STATE_IMPATIENT_IDLE_START, PL_STATE_IDLE,
 };
 
-static unsigned char idle_list_yae_alt[] = { PL_STATE_IDLE };
+unsigned char g_pl_interact_idle_list_yae_alt[] = { PL_STATE_IDLE };
 
 // <<<<< bss >>>>>
-static unsigned short ladder_angle;
+unsigned short g_pl_interact_ladder_angle;
 
 // clang-format on
 
@@ -601,10 +601,10 @@ int pl_interact_ladder_grab_top(Task *task, unsigned short kind)
             behind = !front_free;
         }
 
-        ladder_top_pos.x = behind ? back.x : front.x;
-        ladder_top_pos.y = behind ? back.y : front.y;
-        ladder_top_pos.z = behind ? back.z : front.z;
-        ladder_angle = (model->ry + angle) & ANGLE_MASK;
+        g_pl_interact_ladder_top_pos.x = behind ? back.x : front.x;
+        g_pl_interact_ladder_top_pos.y = behind ? back.y : front.y;
+        g_pl_interact_ladder_top_pos.z = behind ? back.z : front.z;
+        g_pl_interact_ladder_angle = (model->ry + angle) & ANGLE_MASK;
         pl_interact_ladder_place_copy(task, target, dist, 0.0f);
         pl_act_set(task, PL_STATE_LADDER_CLIMB_ONTO_TOP_START);
 
@@ -677,9 +677,9 @@ void pl_interact_ladder_place(Task *player, Task *target, float z, float x)
         player->Pcontrol->forced_angle = (angle & ANGLE_MASK) | ANGLE_NONE;
         player->Pcontrol->forced_speed = 0.0f;
 
-        ladder_pos.x = pos_x;
-        ladder_pos.y = pos_y;
-        ladder_pos.z = pos_z;
+        g_pl_interact_ladder_pos.x = pos_x;
+        g_pl_interact_ladder_pos.y = pos_y;
+        g_pl_interact_ladder_pos.z = pos_z;
 
         player->Pcontrol->gravity = 0.0f;
         player->Pvertical_speed = 0.0f;
@@ -724,9 +724,9 @@ void pl_interact_ladder_place_copy(Task *player, Task *target, float z, float x)
         player->Pcontrol->forced_angle = (angle & ANGLE_MASK) | ANGLE_NONE;
         player->Pcontrol->forced_speed = 0.0f;
 
-        ladder_pos.x = pos_x;
-        ladder_pos.y = pos_y;
-        ladder_pos.z = pos_z;
+        g_pl_interact_ladder_pos.x = pos_x;
+        g_pl_interact_ladder_pos.y = pos_y;
+        g_pl_interact_ladder_pos.z = pos_z;
 
         player->Pcontrol->gravity = 0.0f;
         player->Pvertical_speed = 0.0f;
@@ -746,9 +746,9 @@ void pl_interact_ladder_place_copy(Task *player, Task *target, float z, float x)
 
 void pl_interact_ladder_restore_pos(Task *task)
 {
-    Vec3f *src = &ladder_top_pos;
+    Vec3f *src = &g_pl_interact_ladder_top_pos;
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    Vec3f *dst = &ladder_pos;
+    Vec3f *dst = &g_pl_interact_ladder_pos;
 
     model->tx = dst->x = src->x;
     model->ty = dst->y = src->y;
@@ -872,8 +872,8 @@ int pl_interact_ladder_read_input(Task *task)
     unsigned short kind = ladder->Etype;
     float height;
 
-    model->tx = ladder_pos.x;
-    model->tz = ladder_pos.z;
+    model->tx = g_pl_interact_ladder_pos.x;
+    model->tz = g_pl_interact_ladder_pos.z;
 
     if ((g_sys_real.pl_controller[task->Pjoypad].btn_pressed & Z_TRIG)
         || model->ty < ladder_model->ty) {
@@ -914,11 +914,11 @@ int pl_interact_ladder_read_input(Task *task)
 int pl_interact_ladder_turn(Task *task)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
-    int turned = pl_act_turn_toward(task, ladder_angle, 0x20);
+    int turned = pl_act_turn_toward(task, g_pl_interact_ladder_angle, 0x20);
 
     task->Pcontrol->forced_angle = task->Pangle;
-    model->tx = ladder_pos.x;
-    model->tz = ladder_pos.z;
+    model->tx = g_pl_interact_ladder_pos.x;
+    model->tz = g_pl_interact_ladder_pos.z;
     return turned;
 }
 
@@ -946,11 +946,12 @@ int SLIDE_CK(Task *task)
         pl_interact_slide_enter(task);
         pl_act_set(task, PL_STATE_SLIDE);
 
-        if (!g_water_hit) {
+        if (!g_pl_move_water_hit) {
             SdSet2(0x26D);
         }
 
-        Adm_morph(task, 1, -g_height_steps[task->Pcharacter], g_slide_heights[task->Pcharacter]);
+        Adm_morph(task, 1, -g_pl_init_height_steps[task->Pcharacter],
+                  g_pl_init_slide_heights[task->Pcharacter]);
 
 #ifndef JAPAN_0
         pl_interact_ladder_release(task);
@@ -972,7 +973,7 @@ void pl_interact_slide_enter(Task *task)
     task->Pcontrol->charge_level = 0;
 #endif
 
-    if (task->Pground_kind == 0 || g_water_hit == 0) {
+    if (task->Pground_kind == 0 || g_pl_move_water_hit == 0) {
         SdSet(0x26D | SD_SE_FADE_OUT);
     }
 }
@@ -1155,11 +1156,12 @@ void pl_interact_idle_anim_list(Task *task, int kind, unsigned char type)
     unsigned char act;
     unsigned char *list;
     unsigned char *lists[5][3] = {
-        { idle_list_hot, idle_list_cold, idle_list_goe },
-        { idle_list_hot, idle_list_cold, idle_list_ebi },
-        { idle_list_sas, idle_list_sas, idle_list_sas },
-        { idle_list_hot, idle_list_cold, idle_list_yae },
-        { idle_list_hot, idle_list_cold, idle_list_yae_alt },
+        { g_pl_interact_idle_list_hot, g_pl_interact_idle_list_cold, g_pl_interact_idle_list_goe },
+        { g_pl_interact_idle_list_hot, g_pl_interact_idle_list_cold, g_pl_interact_idle_list_ebi },
+        { g_pl_interact_idle_list_sas, g_pl_interact_idle_list_sas, g_pl_interact_idle_list_sas },
+        { g_pl_interact_idle_list_hot, g_pl_interact_idle_list_cold, g_pl_interact_idle_list_yae },
+        { g_pl_interact_idle_list_hot, g_pl_interact_idle_list_cold,
+          g_pl_interact_idle_list_yae_alt },
     };
 
     pl_se_play_anim_sounds(task, 10);
@@ -1202,7 +1204,7 @@ void pl_interact_stand(Task *task)
     } else if (!pl_interact_check_drum(task)) {
         if (verdict != 0) {
             task->Pcontrol->state_timer = 0;
-            pl_act_set(task, g_teeter_states[(verdict & 0xFF) - 1]);
+            pl_act_set(task, g_pl_input_teeter_states[(verdict & 0xFF) - 1]);
         } else {
             pl_input_idle(task);
         }
@@ -1317,7 +1319,7 @@ void pl_interact_attach_parts(Task *task, PlPart *parts)
         wave_uty_set_solid_segments(obj);
         obj->SegWave[5].data = obj->SegWave[1].data + parts->image - 0x9000000;
         obj->SegWave[1].file_id = model->SegWave[1].file_id;
-        obj->SegWave[1].data = g_model_file_addrs[task->Pjoypad];
+        obj->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
         parts++;
     }
 }
@@ -1387,21 +1389,21 @@ int pl_interact_check_drum(Task *task)
 void pl_interact_lower_height(Task *task)
 {
     Adm_morph(task, 1,
-              (short)(-g_height_steps[task->Pcharacter]
+              (short)(-g_pl_init_height_steps[task->Pcharacter]
                       / (((*anime_get_frame_count)((ObjSolid *)task->obj_head) - 1.0f)
                          / (task->Pcontrol->tm_axc + task->Ptm_inc)))
                   - 1,
-              g_slide_heights[task->Pcharacter]);
+              g_pl_init_slide_heights[task->Pcharacter]);
 }
 
 void pl_interact_raise_height(Task *task)
 {
     Adm_morph(task, 1,
-              (short)(g_height_steps[task->Pcharacter]
+              (short)(g_pl_init_height_steps[task->Pcharacter]
                       / (((*anime_get_frame_count)((ObjSolid *)task->obj_head) - 1.0f)
                          / (task->Pcontrol->tm_axc + task->Ptm_inc)))
                   + 1,
-              g_col_heights[task->Pcharacter]);
+              g_pl_init_col_heights[task->Pcharacter]);
 }
 
 int hang_space(float x, float y, float z)
@@ -1456,11 +1458,11 @@ void pl_interact_hang_drop_back(Task *task)
     ObjSolid *model = (ObjSolid *)task->obj_head;
 #ifdef JAPAN_0
     float x = 0.0f;
-    float y = g_col_heights[task->Pcharacter] * -1.0f * model->sx;
+    float y = g_pl_init_col_heights[task->Pcharacter] * -1.0f * model->sx;
     float z = -4.0f;
 #else
     float x = model->sx * 0;
-    float y = g_col_heights[task->Pcharacter] * -0.75f * model->sx;
+    float y = g_pl_init_col_heights[task->Pcharacter] * -0.75f * model->sx;
     float z = model->sx * -180.0f;
 #endif
 

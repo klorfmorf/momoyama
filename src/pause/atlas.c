@@ -27,11 +27,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static AnimeLight light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
+AnimeLight g_atlas_light = { { 100, 100, 100 }, { 0xFF, 0xFF, 0xFF } };
 
-static AnimeAmbient ambient = { { 0x60, 0x60, 0x60 }, 0 };
+AnimeAmbient g_atlas_ambient = { { 0x60, 0x60, 0x60 }, 0 };
 
-static Gfx opa_dl[] = {
+Gfx g_atlas_opa_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -75,36 +75,36 @@ Gfx g_atlas_tex_edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static AnimeCam map_cam = {
+AnimeCam g_atlas_map_cam = {
     { 0.0f, 0.0f, 100.0f }, { 0.0f, 0.0f, 0.0f }, 0, 0xA00, 50.0f, 2000.0f, { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
     32, 32, 0, 0, NULL, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f,
 };
 
-static float cam_heights[2] = { 40.0f, 200.0f };
+float g_atlas_cam_heights[2] = { 40.0f, 200.0f };
 
-static float cam_height_2 = 500.0f;
+float g_atlas_cam_height_2 = 500.0f;
 
-static float cam_height_3 = 1124.0f;
+float g_atlas_cam_height_3 = 1124.0f;
 
-static int last_zoom = 1;
+int g_atlas_last_zoom = 1;
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_BACKDROP_1, 0 };
+unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_BACKDROP_1, 0 };
 #elif defined(EUROPE)
-static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_ATLAS, 0 };
+unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, FILE_ATLAS, 0 };
 #else
-static unsigned short files[] = { FILE_ATLAS, FILE_ATLAS_FACE, 0 };
+unsigned short g_atlas_files[] = { FILE_ATLAS, FILE_ATLAS_FACE, 0 };
 #endif
 
 // <<<<< bss >>>>>
-static Gfx fog_dl[24];
-static Gfx scroll_dl[32];
-static Gfx fade_dl[8];
+Gfx g_atlas_fog_dl[24];
+Gfx g_atlas_scroll_dl[32];
+Gfx g_atlas_fade_dl[8];
 // clang-format on
 
 Gfx *atlas_make_fog_dl(int fog_min)
 {
-    Gfx *gfx = fog_dl;
+    Gfx *gfx = g_atlas_fog_dl;
 
     if (fog_min <= 0) {
         return gfx;
@@ -133,15 +133,15 @@ Gfx *atlas_make_fog_dl(int fog_min)
     gSPFogPosition(gfx++, fog_min, 1000);
     gSPEndDisplayList(gfx++);
 
-    ANIME_WRITEBACK(fog_dl, gfx);
-    return fog_dl;
+    ANIME_WRITEBACK(g_atlas_fog_dl, gfx);
+    return g_atlas_fog_dl;
 }
 
 Gfx *atlas_make_scroll_dl(int alpha, Gfx *dl, int layers, int tmem, void *image, unsigned int width,
                           unsigned int height, int uls, int ult, int uls2, int ult2, int masks,
                           int maskt)
 {
-    Gfx *gfx = scroll_dl;
+    Gfx *gfx = g_atlas_scroll_dl;
 
     gSPDisplayList(gfx++, dl);
     gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, alpha);
@@ -157,8 +157,8 @@ Gfx *atlas_make_scroll_dl(int alpha, Gfx *dl, int layers, int tmem, void *image,
 
     gSPEndDisplayList(gfx++);
 
-    ANIME_WRITEBACK(scroll_dl, gfx);
-    return scroll_dl;
+    ANIME_WRITEBACK(g_atlas_scroll_dl, gfx);
+    return g_atlas_scroll_dl;
 }
 
 void atlas_fade_main(Task *fade, ObjSolid *obj)
@@ -251,11 +251,11 @@ void atlas_cam_main(Task *cam, ObjSolid *obj)
         }
     }
 
-    map_cam.at.x = L->x;
-    map_cam.at.z = L->z;
-    map_cam.eye.x = L->x;
-    map_cam.eye.z = L->z + 200.0;
-    map_cam.eye.y = L->y;
+    g_atlas_map_cam.at.x = L->x;
+    g_atlas_map_cam.at.z = L->z;
+    g_atlas_map_cam.eye.x = L->x;
+    g_atlas_map_cam.eye.z = L->z + 200.0;
+    g_atlas_map_cam.eye.y = L->y;
     a = -75.14089f;
     b = 0.04516446f;
 
@@ -265,7 +265,7 @@ void atlas_cam_main(Task *cam, ObjSolid *obj)
         atlas_make_fog_dl((float)((sqrtf(disc) - a) / (2.0 * b)));
     }
 
-    map_cam.fovy = ((L->y - 40.0f) * (60.0 / 1084.0) + 100.0) * 16.0;
+    g_atlas_map_cam.fovy = ((L->y - 40.0f) * (60.0 / 1084.0) + 100.0) * 16.0;
 }
 
 void atlas_cam_set_clamp(Task *cam, int value)
@@ -280,7 +280,7 @@ void atlas_cam_set_pos(Task *cam, float x, int zoom, float z)
     AtlasCamWork *L = ATLAS_CAM_WORK(cam);
 
     L->x = x;
-    L->y = cam_heights[zoom];
+    L->y = g_atlas_cam_heights[zoom];
     L->z = z;
 }
 
@@ -311,13 +311,13 @@ void atlas_cam_zoom_to(Task *cam, int zoom)
 {
     AtlasCamWork *L = ATLAS_CAM_WORK(cam);
 
-    L->y_track.target = cam_heights[zoom];
+    L->y_track.target = g_atlas_cam_heights[zoom];
     L->y_track.speed = ABS_DIFF(L->y_track.target, L->y) / 12.0;
 
-    if (&cam_height_2 == &cam_heights[zoom] && L->saved == 1) {
+    if (&g_atlas_cam_height_2 == &g_atlas_cam_heights[zoom] && L->saved == 1) {
         atlas_cam_move_to(cam, L->saved_x, L->saved_z);
         L->saved = 0;
-    } else if (&cam_height_3 == &cam_heights[zoom] && L->saved == 0) {
+    } else if (&g_atlas_cam_height_3 == &g_atlas_cam_heights[zoom] && L->saved == 0) {
         L->saved = 1;
         L->saved_x = L->x;
         L->saved_z = L->z;
@@ -342,7 +342,7 @@ Task *atlas_cam_create(Task *task)
     }
 
     model->header.kind = 2;
-    model->AModel = (unsigned int)&map_cam + ANIME_KIND_CAM;
+    model->AModel = (unsigned int)&g_atlas_map_cam + ANIME_KIND_CAM;
     model->header.pri = 0;
 
     L->saved = 0;
@@ -364,7 +364,7 @@ void atlas_map_main(Task *map, ObjSolid *obj)
     Gfx *list;
 
     image = (void *)GetAddress((int)g_atlas_tex_12, FILE_ATLAS);
-    dl = atlas_make_scroll_dl(255, g_water_dl, 2, 0x100, image, 64, 32, scroll = L->scroll,
+    dl = atlas_make_scroll_dl(255, g_gfx_data_water_dl, 2, 0x100, image, 64, 32, scroll = L->scroll,
                               L->scroll + 5, 30 - L->scroll, scroll, 6, 5);
     list = (Gfx *)((unsigned int)dl | ANIME_GLIST_COPY);
     L->ground->init_glist = list;
@@ -462,8 +462,8 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
     }
 
     model = okutani_add_solid(map, (unsigned int)g_atlas_anim_F0 + ANIME_KIND_ANIME,
-                              (Gfx *)((unsigned int)opa_dl | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f, 0,
-                              0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
+                              (Gfx *)((unsigned int)g_atlas_opa_dl | ANIME_GLIST_COPY), 0.0f, 0.0f,
+                              0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ATLAS, 0);
     model->header.pri = 8;
     model = okutani_add_solid(map, ANIME_MODEL(g_atlas_map_dl),
                               (Gfx *)((unsigned int)atlas_make_fog_dl(970) | ANIME_GLIST_COPY),
@@ -519,8 +519,8 @@ Task *atlas_map_create(Task *task, int count, int character, int stage, float st
             break;
     }
 
-    L->cursor = okutani_add_solid(map, ANIME_MODEL(g_atlas_cursor_dl), g_lit_opa_dl, 0.0f, -10.0f,
-                                  0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_ATLAS, 0);
+    L->cursor = okutani_add_solid(map, ANIME_MODEL(g_atlas_cursor_dl), g_gfx_data_lit_opa_dl, 0.0f,
+                                  -10.0f, 0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_ATLAS, 0);
     L->cursor->header.pri = 8;
     L->cursor->hidden = 1;
 
@@ -559,8 +559,8 @@ void atlas_fade_in(Task *atlas, ObjSolid *obj)
         return;
     }
 
-    L->fade_obj->init_glist = (Gfx *)((unsigned int)fade_dl | ANIME_GLIST_COPY);
-    gfx = yamamoto_begin_fill(fade_dl);
+    L->fade_obj->init_glist = (Gfx *)((unsigned int)g_atlas_fade_dl | ANIME_GLIST_COPY);
+    gfx = yamamoto_begin_fill(g_atlas_fade_dl);
     gfx = yamamoto_fill_rect(gfx, 0, 0, 320, 240, 0, 0, 0, L->fade * 28);
 
     ANIME_WRITEBACK(L->fade_obj->init_glist, (gfx + 1));
@@ -577,8 +577,8 @@ void atlas_fade_out(Task *atlas, ObjSolid *obj)
         g_sys->pause_close_state = PAUSE_CLOSE_DONE;
     }
 
-    L->fade_obj->init_glist = (Gfx *)((unsigned int)fade_dl | ANIME_GLIST_COPY);
-    gfx = yamamoto_begin_fill(fade_dl);
+    L->fade_obj->init_glist = (Gfx *)((unsigned int)g_atlas_fade_dl | ANIME_GLIST_COPY);
+    gfx = yamamoto_begin_fill(g_atlas_fade_dl);
     gfx = yamamoto_fill_rect(gfx, 0, 0, 320, 240, 0, 0, 0, L->fade * 28);
 
     ANIME_WRITEBACK(L->fade_obj->init_glist, (gfx + 1));
@@ -591,7 +591,7 @@ void atlas_control(Task *atlas, ObjSolid *obj)
     unsigned int held;
 
     if (g_sys->pause_close_state == PAUSE_CLOSE_START) {
-        last_zoom = L->zoom;
+        g_atlas_last_zoom = L->zoom;
         L->fade = 0;
         tsk_chg(atlas_fade_out);
         return;
@@ -619,7 +619,7 @@ void atlas_control(Task *atlas, ObjSolid *obj)
 
 void atlas_load_files(void)
 {
-    wave_uty_load_list(files);
+    wave_uty_load_list(g_atlas_files);
 }
 
 void atlas_delete(Task *task)
@@ -663,7 +663,7 @@ Task *atlas_create(Task *task, int mode, int count, int character, int stage, fl
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&ambient + ANIME_KIND_AMBIENT;
+    node->AModel = (unsigned int)&g_atlas_ambient + ANIME_KIND_AMBIENT;
     node->header.pri = 0;
 
     node = (ObjSolid *)obj_alloc_back(atlas, 2, 1);
@@ -674,7 +674,7 @@ Task *atlas_create(Task *task, int mode, int count, int character, int stage, fl
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&light + ANIME_KIND_LIGHT;
+    node->AModel = (unsigned int)&g_atlas_light + ANIME_KIND_LIGHT;
     node->header.pri = 0;
     L = ATLAS_WORK(atlas);
 
@@ -701,7 +701,7 @@ Task *atlas_create(Task *task, int mode, int count, int character, int stage, fl
 
     L->map = atlas_map_create(atlas, count, character, stage, stage_x, stage_y);
     atlas_place_get_stage_pos(stage, stage_x, stage_y, &x, &y, &z);
-    L->zoom = last_zoom;
+    L->zoom = g_atlas_last_zoom;
     L->cam = atlas_cam_create(atlas);
     atlas_cam_set_pos(L->cam, x * 10.0, L->zoom, z * 10.0);
 
@@ -739,7 +739,7 @@ Task *atlas_create_flight(Task *task, int which)
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&ambient + ANIME_KIND_AMBIENT;
+    node->AModel = (unsigned int)&g_atlas_ambient + ANIME_KIND_AMBIENT;
     node->header.pri = 0;
 
     node = (ObjSolid *)obj_alloc_back(atlas, 2, 1);
@@ -750,7 +750,7 @@ Task *atlas_create_flight(Task *task, int which)
     }
 
     node->header.kind = 2;
-    node->AModel = (unsigned int)&light + ANIME_KIND_LIGHT;
+    node->AModel = (unsigned int)&g_atlas_light + ANIME_KIND_LIGHT;
     node->header.pri = 0;
     L = ATLAS_WORK(atlas);
 

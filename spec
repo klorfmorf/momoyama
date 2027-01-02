@@ -11,7 +11,7 @@ beginseg
     name    "main"
     flags   BOOT OBJECT
     entry   main_boot
-    stack   g_boot_stack + 0x2000
+    stack   g_main_boot_stack + 0x2000
     include "codesegment.o"
     include "src/sys/rsp.o"
 endseg
@@ -68,10 +68,10 @@ beginseg
 endseg
 
 beginseg
-    name    "frame_buffers"
+    name    "frame_bufs"
     flags   OBJECT
     address 0x80261000
-    include "src/sys/frame_buffers.o"
+    include "src/sys/frame_bufs.o"
 endseg
 
 beginseg
@@ -82,10 +82,10 @@ beginseg
 endseg
 
 beginseg
-    name    "wave_uty_buffer"
+    name    "wave_uty_buf"
     flags   OBJECT
     address 0x80304000
-    include "src/sys/wave_uty_buffer.o"
+    include "src/sys/wave_uty_buf.o"
 endseg
 
 beginseg
@@ -199,9 +199,9 @@ beginwave
     include "file_5"
     include "file_6"
     include "rail_data"
-    include "frame_buffers"
+    include "frame_bufs"
     include "amem_heap"
-    include "wave_uty_buffer"
+    include "wave_uty_buf"
     include "douchu_obj"
     include "enemy_obj"
     include "boss3d_obj"

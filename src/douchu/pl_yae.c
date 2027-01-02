@@ -90,8 +90,8 @@ void pl_yae_sword_shield_raise(Task *task, unsigned char act, unsigned char kind
     }
 
 #ifndef JAPAN_0
-    pl_interact_attach_parts(task,
-                             g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    pl_interact_attach_parts(
+        task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
 #endif
 }
 
@@ -107,15 +107,15 @@ void pl_yae_sword_shield_hold(Task *task, unsigned char act)
     if (!(g_sys_real.pl_controller[task->Pjoypad].btn_held_down & B_BUTTON)) {
 #else
     if (!(g_sys_real.pl_controller[task->Pjoypad].btn_held_down & B_BUTTON)
-        || g_stats.weapon != WPN_MAIN) {
+        || g_stats.weapon != WEAPON_MAIN) {
 #endif
 
         pl_act_set(task, act);
     }
 
 #ifndef JAPAN_0
-    pl_interact_attach_parts(task,
-                             g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    pl_interact_attach_parts(
+        task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
 #endif
 }
 
@@ -137,8 +137,8 @@ void pl_yae_sword_shield_lower(Task *task)
     }
 
 #ifndef JAPAN_0
-    pl_interact_attach_parts(task,
-                             g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    pl_interact_attach_parts(
+        task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
 #endif
 }
 

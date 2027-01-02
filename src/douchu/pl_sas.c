@@ -19,7 +19,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int atk_obj_ids[6] = {
+unsigned int g_pl_sas_atk_obj_ids[6] = {
     (unsigned int) g_sasuke_attack_object_1_dl,
     (unsigned int) g_sasuke_attack_object_2_dl,
     (unsigned int) g_sasuke_attack_object_3_dl,
@@ -28,7 +28,7 @@ static unsigned int atk_obj_ids[6] = {
     (unsigned int) g_sasuke_attack_object_6_dl,
 };
 
-static unsigned int atk_obj_poses[8][6] = {
+unsigned int g_pl_sas_atk_obj_poses[8][6] = {
     {
         (unsigned int) g_sasuke_motion_level_2_whack_1_object_1,
         (unsigned int) g_sasuke_motion_level_2_whack_1_object_2,
@@ -232,7 +232,8 @@ void pl_sas_pose_atk_objs(Task *task, int action)
         obj = (ObjSolid *)obj->header.next;
 
         for (i = 0; i < 6; i++) {
-            pl_interact_pose_obj_copy(&pose, obj, atk_obj_ids[i], atk_obj_poses[action][i]);
+            pl_interact_pose_obj_copy(&pose, obj, g_pl_sas_atk_obj_ids[i],
+                                      g_pl_sas_atk_obj_poses[action][i]);
             obj = (ObjSolid *)obj->header.next;
             if (obj == NULL) {
                 break;

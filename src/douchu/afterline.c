@@ -18,11 +18,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx vtx_dl[3];
+extern Gfx g_afterline_vtx_dl[3];
 
-static Gfx dl[] = { gsSPBranchList(vtx_dl) };
+Gfx g_afterline_dl[] = { gsSPBranchList(g_afterline_vtx_dl) };
 
-static Vtx vtx_1[12] = {
+Vtx g_afterline_vtx_1[12] = {
     { { {  -5, 120,  50 }, 0, { 0, 0 }, { 255, 255, 255, 200 } } },
     { { {   5, 120,  50 }, 0, { 0, 0 }, { 100, 100, 255, 200 } } },
     { { { -10, 120, 100 }, 0, { 0, 0 }, { 255, 255, 255, 166 } } },
@@ -37,7 +37,7 @@ static Vtx vtx_1[12] = {
     { { {  10, 120, 300 }, 0, { 0, 0 }, { 100, 100, 255,  27 } } },
 };
 
-static Vtx vtx_2[12] = {
+Vtx g_afterline_vtx_2[12] = {
     { { { -10, 120, 350 }, 0, { 0, 0 }, { 255, 255, 255,   0 } } },
     { { {  10, 120, 350 }, 0, { 0, 0 }, { 100, 100, 255,   0 } } },
     { { { -10, 120, 400 }, 0, { 0, 0 }, { 255, 255, 255,   0 } } },
@@ -52,13 +52,13 @@ static Vtx vtx_2[12] = {
     { { {  10, 120, 550 }, 0, { 0, 0 }, { 100, 100, 255,   0 } } },
 };
 
-static Gfx vtx_dl[] = {
-    gsSPDisplayList(g_xlu_shade_dl),
-    gsSPVertex(vtx_1, 24, 0),
+Gfx g_afterline_vtx_dl[] = {
+    gsSPDisplayList(g_gfx_data_xlu_shade_dl),
+    gsSPVertex(g_afterline_vtx_1, 24, 0),
     gsSPEndDisplayList(),
 };
 
-static unsigned char weapon_colors[][6] = {
+unsigned char g_afterline_weapon_colors[][6] = {
     { 0xFF, 0xFF, 0xFF, 0xFF, 0x64, 0x64 },
     { 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0xFF },
     { 0xFF, 0xFF, 0xFF, 0x64, 0xFF, 0x64 },
@@ -76,8 +76,8 @@ void afterline_init(Task *player, unsigned char kind)
     ObjSolid *solid;
     unsigned char i;
 
-    if (g_pl_1->Pcontrol->wpn_trail == NULL) {
-        task = tsk_create_last_from(player, g_atk_funcs[kind], 0);
+    if (g_pl_1->Pcontrol->weapon_trail == NULL) {
+        task = tsk_create_last_from(player, g_atk_main_funcs[kind], 0);
         if (task != NULL) {
             Adm_atk_init(task, player, kind);
             solid = obj_alloc_back(task, 2, 2);
@@ -89,7 +89,7 @@ void afterline_init(Task *player, unsigned char kind)
                 }
 
                 solid->AModel = 0;
-                g_pl_1->Pcontrol->wpn_trail = task;
+                g_pl_1->Pcontrol->weapon_trail = task;
             }
         } else {
             PRINTF(("** afterline TSK FAIL00 **\n"));
@@ -103,7 +103,7 @@ void afterline_main(Task *task, ObjSolid *obj)
     unsigned char i;
     int pad[9];
 
-    Task *effect = g_pl_1->Pcontrol->wpn_trail;
+    Task *effect = g_pl_1->Pcontrol->weapon_trail;
 
     if (effect != NULL) {
         if (task != effect) {
@@ -143,8 +143,8 @@ void afterline_main(Task *task, ObjSolid *obj)
 
     if (task->PAcount == 0) {
         if (!anime_locate_joint(NULL, &a, 0x0FFFFF40)) {
-            if (afterline_build(task, obj, vtx_1, 6, &a, 0, 2)) {
-                g_pl_1->Pcontrol->wpn_trail = NULL;
+            if (afterline_build(task, obj, g_afterline_vtx_1, 6, &a, 0, 2)) {
+                g_pl_1->Pcontrol->weapon_trail = NULL;
                 task->PAcount++;
             } else {
                 task->PAafterline_count++;
@@ -153,11 +153,11 @@ void afterline_main(Task *task, ObjSolid *obj)
                 }
             }
 
-            obj->AModel = ANIME_MODEL(g_afterline_12_dl);
+            obj->AModel = ANIME_MODEL(g_gfx_data_afterline_12_dl);
         } else {
-            if (afterline_build(task, obj, vtx_1, 6, &a, 0, 2)
-                || afterline_build(task, obj, vtx_2, 6, &a, 3, 5)) {
-                g_pl_1->Pcontrol->wpn_trail = NULL;
+            if (afterline_build(task, obj, g_afterline_vtx_1, 6, &a, 0, 2)
+                || afterline_build(task, obj, g_afterline_vtx_2, 6, &a, 3, 5)) {
+                g_pl_1->Pcontrol->weapon_trail = NULL;
                 task->PAcount++;
             } else {
                 task->PAafterline_count++;
@@ -166,7 +166,7 @@ void afterline_main(Task *task, ObjSolid *obj)
                 }
             }
 
-            obj->AModel = ANIME_MODEL(g_afterline_24_dl);
+            obj->AModel = ANIME_MODEL(g_gfx_data_afterline_24_dl);
         }
     }
 
@@ -181,7 +181,7 @@ void afterline_main(Task *task, ObjSolid *obj)
         obj->sz *= 0.2;
 
         math_tilt_rotation(&obj->rx, &g_pl_1->Pcontrol->up, 0, task->PAafterline_angle, 0);
-        obj->init_glist = (Gfx *)((unsigned int)dl | ANIME_GLIST_COPY);
+        obj->init_glist = (Gfx *)((unsigned int)g_afterline_dl | ANIME_GLIST_COPY);
     }
 }
 
@@ -198,15 +198,15 @@ int afterline_build(Task *task, ObjSolid *solid, Vtx *vtx, unsigned char pairs, 
     unsigned char color;
     unsigned char from;
 
-    if (g_stats.weapon == WPN_MAIN) {
-        if (g_save.wpn_level[g_pl_1->Pcharacter] == 0) {
+    if (g_stats.weapon == WEAPON_MAIN) {
+        if (g_save.weapon_level[g_pl_1->Pcharacter] == 0) {
             color = g_pl_1->Pcharacter;
-        } else if (g_save.wpn_level[g_pl_1->Pcharacter] == 1) {
+        } else if (g_save.weapon_level[g_pl_1->Pcharacter] == 1) {
             color = 4;
-        } else if (g_save.wpn_level[g_pl_1->Pcharacter] == 2) {
+        } else if (g_save.weapon_level[g_pl_1->Pcharacter] == 2) {
             color = 5;
         }
-    } else if (g_stats.weapon == WPN_SUB_1) {
+    } else if (g_stats.weapon == WEAPON_SUB_1) {
         if (g_pl_1->Pcharacter == CHR_GOE) {
             color = 6;
         }
@@ -285,7 +285,7 @@ int afterline_build(Task *task, ObjSolid *solid, Vtx *vtx, unsigned char pairs, 
             }
         }
 
-        colors = weapon_colors[color];
+        colors = g_afterline_weapon_colors[color];
         VTX_AT(vtx, index)
         [-1].v.cn[0] = colors[0];
         VTX_AT(vtx, index)

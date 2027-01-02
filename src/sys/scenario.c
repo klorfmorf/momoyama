@@ -30,29 +30,29 @@ typedef enum ScenarioState {
     SCENARIO_WAIT = 7
 } ScenarioState;
 
-extern void *scripts[794];
-extern short script_file_ids[794];
+extern void *g_scenario_scripts[794];
+extern short g_scenario_script_file_ids[794];
 
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx cursor_tex_align[] = {
+Gfx g_scenario_cursor_tex_align[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned short cursor_tex[] = {
+unsigned short g_scenario_cursor_tex[] = {
 #include "tex/main/scenario_cursor.inc.c"
 };
 
-static Gfx button_tex_align[] = {
+Gfx g_scenario_button_tex_align[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned short button_tex[] = {
+unsigned short g_scenario_button_tex[] = {
 #include "tex/main/scenario_button.inc.c"
 };
 
-static void *file_names[123] = {
+void *g_scenario_file_names[123] = {
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
     NULL, NULL, NULL, NULL,
@@ -87,7 +87,7 @@ static void *file_names[123] = {
 };
 
 #ifdef USA_0
-static void *msg_names[45] = {
+void *g_scenario_msg_names[45] = {
     "ShopDigestSelect", "m_agito", "m_ajito2", "m_aki",
     "m_akiyoshi", "m_bossname", "m_danshin", "m_doutyu",
     "m_dragon", "m_eding", "m_eraya", "m_fuji",
@@ -103,7 +103,7 @@ static void *msg_names[45] = {
 };
 #endif
 
-static Gfx sprite_dl[] = {
+Gfx g_scenario_sprite_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_LOD | G_SHADING_SMOOTH),
@@ -119,15 +119,15 @@ static Gfx sprite_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static int *script_pos = NULL;
+int *g_scenario_script_pos = NULL;
 
 unsigned int g_scenario_face_id = 0x00000100;
 
 Task *g_scenario_task = NULL;
 
-static char separator[] = "**********************************************\n";
+char g_scenario_separator[] = "**********************************************\n";
 
-static unsigned short face_file_ids[16] = {
+unsigned short g_scenario_face_file_ids[16] = {
     FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER, FILE_SC_FACE_PLAYER,
     FILE_SC_FACE_SHALON, FILE_SC_FACE_BARON, FILE_SC_FACE_COLON, FILE_SC_FACE_DANSHIN,
     FILE_SC_FACE_POLON, FILE_SC_FACE_IMPACT, FILE_SC_FACE_KOREZOU, FILE_SC_FACE_KORYUTA,
@@ -136,51 +136,51 @@ static unsigned short face_file_ids[16] = {
 };
 
 // <<<<< bss >>>>>
-unsigned int             g_scenario_arg_1;
-unsigned int             g_scenario_arg_2;
-int                      g_scenario_arg_3;
-int                      g_scenario_arg_4;
-int                      g_scenario_result;
-int                      g_scenario_window_id;
-int                      g_scenario_window_x;
-int                      g_scenario_window_y;
-static int               window_from_x;
-static int               window_from_y;
-int                      g_scenario_window_style;
-static int               window_effect;
-int                      g_scenario_no_cancel;
-static unsigned int      cancel_script;
-static int               unused_words[2];
-int                      g_scenario_char_wait;
-int                      g_scenario_char_timer[2];
-int                      g_scenario_chars_per_frame;
-static int               state[2];
-static ScenarioProgress  progress;
-static ChoiceEntry      *cur_choice;
-static ChoiceEntry       choices[10];
-static TaskFunc          menu_exec;
-static int               unused_2;
-static ScenarioButton    button;
-static int               file_id;
-static int               seg_id;
-static int               addr_offset;
-static int               return_pos;
-static int               return_file_id;
-static unsigned char     paused[4];
-static int               controller_id;
-static int               chr;
-Controller               g_scenario_controller;
-int                      g_scenario_is_choosing;
-static int               was_choosing;
-static int               chose;
-int                      g_scenario_choice_id;
-unsigned char            g_scenario_delay[16];
+unsigned int     g_scenario_arg_1;
+unsigned int     g_scenario_arg_2;
+int              g_scenario_arg_3;
+int              g_scenario_arg_4;
+int              g_scenario_result;
+int              g_scenario_window_id;
+int              g_scenario_window_x;
+int              g_scenario_window_y;
+int              g_scenario_window_from_x;
+int              g_scenario_window_from_y;
+int              g_scenario_window_style;
+int              g_scenario_window_effect;
+int              g_scenario_no_cancel;
+unsigned int     g_scenario_cancel_script;
+int              g_scenario_unused_words[2];
+int              g_scenario_char_wait;
+int              g_scenario_char_timer[2];
+int              g_scenario_chars_per_frame;
+int              g_scenario_state[2];
+ScenarioProgress g_scenario_progress;
+ChoiceEntry     *g_scenario_cur_choice;
+ChoiceEntry      g_scenario_choices[10];
+TaskFunc         g_scenario_menu_exec;
+int              g_scenario_unused_2;
+ScenarioButton   g_scenario_button;
+int              g_scenario_file_id;
+int              g_scenario_seg_id;
+int              g_scenario_addr_offset;
+int              g_scenario_return_pos;
+int              g_scenario_return_file_id;
+unsigned char    g_scenario_paused[4];
+int              g_scenario_controller_id;
+int              g_scenario_chr;
+Controller       g_scenario_controller;
+int              g_scenario_is_choosing;
+int              g_scenario_was_choosing;
+int              g_scenario_chose;
+int              g_scenario_choice_id;
+unsigned char    g_scenario_delay[16];
 
 // clang-format on
 
 char *scenario_get_file_name(int id)
 {
-    return (file_names[id] != NULL) ? file_names[id] : "?";
+    return (g_scenario_file_names[id] != NULL) ? g_scenario_file_names[id] : "?";
 }
 
 void scenario_task_main(Task *task, Obj *obj)
@@ -217,34 +217,34 @@ void scenario_update_choosing(void)
 {
     g_scenario_choice_id = scenario_get_choice_id();
     if (g_scenario_choice_id == -1) {
-        if (was_choosing == 1) {
-            chose = 1;
+        if (g_scenario_was_choosing == 1) {
+            g_scenario_chose = 1;
         } else {
-            chose = 0;
+            g_scenario_chose = 0;
         }
 
-        was_choosing = g_scenario_is_choosing;
+        g_scenario_was_choosing = g_scenario_is_choosing;
         g_scenario_is_choosing = 0;
     } else {
-        chose = 0;
-        was_choosing = g_scenario_is_choosing;
+        g_scenario_chose = 0;
+        g_scenario_was_choosing = g_scenario_is_choosing;
         g_scenario_is_choosing = 1;
     }
 
-    if (g_scenario_is_choosing == 0 && was_choosing == 1) {
-        chose = 1;
+    if (g_scenario_is_choosing == 0 && g_scenario_was_choosing == 1) {
+        g_scenario_chose = 1;
     } else {
-        chose = 0;
+        g_scenario_chose = 0;
     }
 }
 
 void scenario_read_controller(void)
 {
-    if (controller_id == 1) {
+    if (g_scenario_controller_id == 1) {
         g_scenario_controller = g_sys->controller[0];
-    } else if (controller_id == 2) {
+    } else if (g_scenario_controller_id == 2) {
         g_scenario_controller = g_sys->controller[1];
-    } else if (controller_id == 3) {
+    } else if (g_scenario_controller_id == 3) {
         g_scenario_controller.status = g_sys->controller[0].status | g_sys->controller[1].status;
         g_scenario_controller.btn_held_down =
             g_sys->controller[0].btn_held_down | g_sys->controller[1].btn_held_down;
@@ -277,11 +277,11 @@ int scTalkStart(int index)
         window_clear_all();
     }
 
-    controller_id = 3;
-    chr = -1;
-    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index, script_file_ids[index],
-            scripts[index]));
-    return scrunPrepare((int)scripts[index], script_file_ids[index]);
+    g_scenario_controller_id = 3;
+    g_scenario_chr = -1;
+    PRINTF(("scTalkStart started. MESSAGE:%d, Wave:%d, Addr:%08x\n", index,
+            g_scenario_script_file_ids[index], g_scenario_scripts[index]));
+    return scrunPrepare((int)g_scenario_scripts[index], g_scenario_script_file_ids[index]);
 }
 
 int scTalkStartPl(int index, int controller)
@@ -291,15 +291,15 @@ int scTalkStartPl(int index, int controller)
         window_clear_all();
     }
 
-    controller_id = controller;
+    g_scenario_controller_id = controller;
 
     if (g_pl_tasks[controller] != NULL) {
-        chr = g_pl_tasks[controller]->Pcharacter;
+        g_scenario_chr = g_pl_tasks[controller]->Pcharacter;
     } else {
-        chr = -1;
+        g_scenario_chr = -1;
     }
 
-    return scrunPrepare((int)scripts[index], script_file_ids[index]);
+    return scrunPrepare((int)g_scenario_scripts[index], g_scenario_script_file_ids[index]);
 }
 
 void scenario_stop(void)
@@ -309,12 +309,12 @@ void scenario_stop(void)
 
 void scenario_pause(void)
 {
-    paused[0] = 1;
+    g_scenario_paused[0] = 1;
 }
 
 void scenario_resume(void)
 {
-    paused[0] = 0;
+    g_scenario_paused[0] = 0;
 }
 
 int scrunPrepare(int script, int id)
@@ -325,31 +325,31 @@ int scrunPrepare(int script, int id)
     }
 
     PRINTF(("scrunprepare: %08x\n", script));
-    file_id = id;
+    g_scenario_file_id = id;
 
     if (id != -1) {
-        progress.file_addr = wave_uty_get_addr(file_id);
-        if (progress.file_addr == -1) {
-            PRINTF(("scrunPrepare: fatal: undecoded wave: %d.\n", file_id));
-            wave_uty_load(file_id);
+        g_scenario_progress.file_addr = wave_uty_get_addr(g_scenario_file_id);
+        if (g_scenario_progress.file_addr == -1) {
+            PRINTF(("scrunPrepare: fatal: undecoded wave: %d.\n", g_scenario_file_id));
+            wave_uty_load(g_scenario_file_id);
 
             PRINTF(("次の行のコマンドを入力してください\n"));
-            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", file_id,
-                    scenario_get_file_name(file_id)));
-            progress.file_addr = wave_uty_get_addr(file_id);
+            PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", g_scenario_file_id,
+                    scenario_get_file_name(g_scenario_file_id)));
+            g_scenario_progress.file_addr = wave_uty_get_addr(g_scenario_file_id);
         }
 
-        progress.file_addr &= ~LOADED_FILE_TLB;
-        seg_id = rom_file_get_segment(file_id);
-        addr_offset = scGetAddress(script, id) - script;
-        script_pos = scenario_to_pointer(script);
+        g_scenario_progress.file_addr &= ~LOADED_FILE_TLB;
+        g_scenario_seg_id = rom_file_get_segment(g_scenario_file_id);
+        g_scenario_addr_offset = scGetAddress(script, id) - script;
+        g_scenario_script_pos = scenario_to_pointer(script);
     } else {
-        progress.file_addr = 0;
-        seg_id = 0;
-        addr_offset = 0;
-        script_pos = NULL;
-        controller_id = 3;
-        chr = -1;
+        g_scenario_progress.file_addr = 0;
+        g_scenario_seg_id = 0;
+        g_scenario_addr_offset = 0;
+        g_scenario_script_pos = NULL;
+        g_scenario_controller_id = 3;
+        g_scenario_chr = -1;
     }
 
     g_scenario_arg_1 = 0;
@@ -360,25 +360,25 @@ int scrunPrepare(int script, int id)
     g_scenario_window_id = 0;
     g_scenario_window_x = 24;
     g_scenario_window_y = 24;
-    window_from_x = 24;
-    window_from_y = 24;
+    g_scenario_window_from_x = 24;
+    g_scenario_window_from_y = 24;
     g_scenario_window_style = 0;
-    window_effect = 0;
+    g_scenario_window_effect = 0;
     g_scenario_no_cancel = 0;
-    cancel_script = 0;
+    g_scenario_cancel_script = 0;
     g_scenario_char_wait = 1;
     g_scenario_char_timer[0] = 0;
     g_scenario_chars_per_frame = 1;
-    state[0] = SCENARIO_RUN;
-    progress.text = NULL;
-    progress.last_char = -1;
-    menu_exec = NULL;
-    progress.choice_state = 0;
-    paused[0] = 0;
-    progress.hurry = 0;
+    g_scenario_state[0] = SCENARIO_RUN;
+    g_scenario_progress.text = NULL;
+    g_scenario_progress.last_char = -1;
+    g_scenario_menu_exec = NULL;
+    g_scenario_progress.choice_state = 0;
+    g_scenario_paused[0] = 0;
+    g_scenario_progress.hurry = 0;
     g_scenario_is_choosing = 0;
-    was_choosing = 0;
-    chose = 0;
+    g_scenario_was_choosing = 0;
+    g_scenario_chose = 0;
     g_scenario_choice_id = 0;
     flag_clear(SAVE_FLAG_SILENT_CHOICE);
     g_scenario_face_id = SCENARIO_FACE_NONE;
@@ -395,17 +395,17 @@ int scrun(void)
     int op;
     int word;
 
-    if (script_pos == NULL) {
+    if (g_scenario_script_pos == NULL) {
         return 0;
     }
-    if (paused[0] != 0) {
+    if (g_scenario_paused[0] != 0) {
         return 2;
     }
 
     scenario_read_controller();
 
-    while (script_pos != NULL) {
-        switch (state[0]) {
+    while (g_scenario_script_pos != NULL) {
+        switch (g_scenario_state[0]) {
             case SCENARIO_TEXT:
                 scenario_run_text();
                 return 1;
@@ -425,7 +425,7 @@ int scrun(void)
             case SCENARIO_WINDOW_OPEN:
                 scenario_wait_window_open();
 
-                if (state[0] == SCENARIO_RUN) {
+                if (g_scenario_state[0] == SCENARIO_RUN) {
                     break;
                 }
 
@@ -434,7 +434,7 @@ int scrun(void)
             case SCENARIO_WINDOW_CLOSE:
                 scenario_wait_window_close();
 
-                if (state[0] == SCENARIO_RUN) {
+                if (g_scenario_state[0] == SCENARIO_RUN) {
                     break;
                 }
 
@@ -445,20 +445,21 @@ int scrun(void)
                 return 1;
         }
 
-        cmd = *script_pos++;
+        cmd = *g_scenario_script_pos++;
         switch (cmd) {
             case SCENARIO_OP_LET:
-                script_pos = scenario_to_pointer((int)scenario_let(script_pos));
+                g_scenario_script_pos =
+                    scenario_to_pointer((int)scenario_let(g_scenario_script_pos));
                 break;
 
             case SCENARIO_OP_IF:
-                var = (int *)*script_pos++;
-                op = *script_pos++;
+                var = (int *)*g_scenario_script_pos++;
+                op = *g_scenario_script_pos++;
 
-                word = *script_pos++;
+                word = *g_scenario_script_pos++;
                 if (!scenario_compare(op, *var, word)) {
-                    script_pos++;
-                    script_pos++;
+                    g_scenario_script_pos++;
+                    g_scenario_script_pos++;
                 }
                 break;
 
@@ -469,46 +470,47 @@ int scrun(void)
                 return 1;
 
             case SCENARIO_OP_JUMP:
-                script_pos = scenario_to_pointer(*script_pos);
+                g_scenario_script_pos = scenario_to_pointer(*g_scenario_script_pos);
                 break;
 
             case SCENARIO_OP_CALL:
-                word = *script_pos++;
+                word = *g_scenario_script_pos++;
                 ((void (*)(void))word)();
                 break;
 
             case SCENARIO_OP_TEXT:
-                progress.text = (short *)scenario_to_pointer(*script_pos);
+                g_scenario_progress.text = (short *)scenario_to_pointer(*g_scenario_script_pos);
                 scenario_run_text();
 
-                if (script_pos == NULL) {
+                if (g_scenario_script_pos == NULL) {
                     continue;
                 }
 
-                script_pos++;
+                g_scenario_script_pos++;
 
-                if (state[0] == SCENARIO_WINDOW_OPEN) {
+                if (g_scenario_state[0] == SCENARIO_WINDOW_OPEN) {
                     continue;
                 }
                 break;
 
             case SCENARIO_OP_MENU:
-                script_pos = scenario_to_pointer((int)scenario_start_menu(script_pos));
+                g_scenario_script_pos =
+                    scenario_to_pointer((int)scenario_start_menu(g_scenario_script_pos));
                 break;
 
             case SCENARIO_OP_FLAG_SET:
-                flag_set(*script_pos++);
+                flag_set(*g_scenario_script_pos++);
                 break;
 
             case SCENARIO_OP_FLAG_CLEAR:
-                flag_clear(*script_pos++);
+                flag_clear(*g_scenario_script_pos++);
                 break;
 
             case SCENARIO_OP_FLAG_JUMP:
-                if (flag_test(*script_pos++)) {
-                    script_pos = scenario_to_pointer(*script_pos);
+                if (flag_test(*g_scenario_script_pos++)) {
+                    g_scenario_script_pos = scenario_to_pointer(*g_scenario_script_pos);
                 } else {
-                    script_pos++;
+                    g_scenario_script_pos++;
                 }
                 break;
 
@@ -617,45 +619,47 @@ void scenario_run_text(void)
 
     for (count = 0; count < g_scenario_chars_per_frame && extra < 3; count++) {
     next:
-        progress.text = scenario_put_char(g_scenario_window_id, progress.text);
+        g_scenario_progress.text =
+            scenario_put_char(g_scenario_window_id, g_scenario_progress.text);
 
-        if (state[0] == SCENARIO_PAGE || state[0] == SCENARIO_BUTTON
-            || state[0] == SCENARIO_WINDOW_OPEN || state[0] == SCENARIO_WINDOW_CLOSE) {
-            progress.hurry = 0;
+        if (g_scenario_state[0] == SCENARIO_PAGE || g_scenario_state[0] == SCENARIO_BUTTON
+            || g_scenario_state[0] == SCENARIO_WINDOW_OPEN
+            || g_scenario_state[0] == SCENARIO_WINDOW_CLOSE) {
+            g_scenario_progress.hurry = 0;
             return;
         }
 
-        state[0] = SCENARIO_TEXT;
+        g_scenario_state[0] = SCENARIO_TEXT;
 
-        if (progress.text == NULL) {
-            progress.text = NULL;
-            state[0] = SCENARIO_RUN;
+        if (g_scenario_progress.text == NULL) {
+            g_scenario_progress.text = NULL;
+            g_scenario_state[0] = SCENARIO_RUN;
             return;
         }
 
         if (g_scenario_no_cancel == 0) {
             if (g_scenario_controller.btn_pressed & B_BUTTON) {
-                progress.hurry = 0;
+                g_scenario_progress.hurry = 0;
 
-                if (cancel_script == 0) {
+                if (g_scenario_cancel_script == 0) {
                     scenario_cancel();
                     return;
                 }
 
-                state[0] = SCENARIO_RUN;
-                script_pos = scenario_to_pointer(cancel_script);
+                g_scenario_state[0] = SCENARIO_RUN;
+                g_scenario_script_pos = scenario_to_pointer(g_scenario_cancel_script);
             }
 
-            if (progress.hurry != 0) {
+            if (g_scenario_progress.hurry != 0) {
                 if (g_scenario_controller.btn_held_down & A_BUTTON) {
                     if (extra++ < 3) {
                         goto next;
                     }
                 } else {
-                    progress.hurry = 0;
+                    g_scenario_progress.hurry = 0;
                 }
             } else if (g_scenario_controller.btn_pressed & A_BUTTON) {
-                progress.hurry = 1;
+                g_scenario_progress.hurry = 1;
 
                 if (extra++ < 3) {
                     goto next;
@@ -671,12 +675,12 @@ int scGetAddress(int offset, int id)
     int slot;
 
     if (addr == -1) {
-        PRINTF(("scGetAddress: fatal: undecoded wave: %d.\n", file_id));
-        wave_uty_load(file_id);
+        PRINTF(("scGetAddress: fatal: undecoded wave: %d.\n", g_scenario_file_id));
+        wave_uty_load(g_scenario_file_id);
         PRINTF(("次の行のコマンドを入力してください\n"));
-        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", file_id,
-                scenario_get_file_name(file_id)));
-        addr = wave_uty_get_addr(file_id);
+        PRINTF(("echo \"%d %%ene_vwave %s_sc\" | mail usr01630\n", g_scenario_file_id,
+                scenario_get_file_name(g_scenario_file_id)));
+        addr = wave_uty_get_addr(g_scenario_file_id);
     }
 
     slot = rom_file_get_segment(id);
@@ -689,8 +693,8 @@ int *scenario_to_pointer(int word)
     if (word < 0) {
         return (int *)word;
     }
-    if (seg_id != -1) {
-        return (int *)(word + addr_offset);
+    if (g_scenario_seg_id != -1) {
+        return (int *)(word + g_scenario_addr_offset);
     }
 
     return (int *)word;
@@ -704,14 +708,14 @@ next:
         if (scenario_wait_char()) {
             int *length = &g_scenario_char_wait;
 
-            progress.last_char = -1;
+            g_scenario_progress.last_char = -1;
             PRINTF_DEAD(("sc: B button cancel\n"));
             g_scenario_char_timer[0] = *length;
             goto end;
         }
 
         window_add_char(window, *text);
-        progress.last_char = *text++;
+        g_scenario_progress.last_char = *text++;
 
         if (g_scenario_char_wait == 0) {
             goto next;
@@ -722,14 +726,14 @@ next:
     }
 
     if (*text == -1) {
-        progress.last_char = -1;
+        g_scenario_progress.last_char = -1;
         return NULL;
     }
 
     {
         int *length = &g_scenario_char_wait;
 
-        progress.last_char = -1;
+        g_scenario_progress.last_char = -1;
         text = scenario_put_ctrl_code(window, text);
         g_scenario_char_timer[0] = *length;
     }
@@ -739,7 +743,8 @@ end:
 }
 
 // clang-format off
-static char *face_names[15] = {
+// Defined here to match the order of .rodata
+char *g_scenario_face_names[15] = {
     "player",
     "player",
     "player",
@@ -765,279 +770,1601 @@ unsigned int g_scenario_file_ids[] = {
     0, 0,
 };
 
-void *scripts[794] = {
-    scenario_message_0, NULL, NULL, NULL,
-    NULL, scenario_message_5, NULL, NULL,
-    NULL, NULL, scenario_message_10, NULL,
-    NULL, NULL, NULL, scenario_message_15,
-    scenario_message_16, NULL, NULL, NULL,
-    scenario_message_20, scenario_message_21, scenario_message_22, scenario_message_23,
-    NULL, scenario_message_25, NULL, NULL,
-    NULL, NULL, scenario_message_30, scenario_message_31,
-    NULL, NULL, NULL, scenario_message_35,
-    NULL, NULL, NULL, NULL,
-    scenario_message_40, scenario_message_41, NULL, NULL,
-    NULL, scenario_message_45, scenario_message_46, NULL,
-    NULL, NULL, scenario_message_50, scenario_message_51,
-    scenario_message_52, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    scenario_message_100, scenario_message_101, scenario_message_102, scenario_message_103,
-    scenario_message_104, scenario_message_105, scenario_message_106, scenario_message_107,
-    scenario_message_108, scenario_message_109, scenario_message_110, scenario_message_111,
-    scenario_message_112, scenario_message_113, scenario_message_114, scenario_message_115,
-    scenario_message_116, scenario_message_117, scenario_message_118, scenario_message_119,
-    scenario_message_120, scenario_message_121, scenario_message_122, scenario_message_123,
-    scenario_message_124, scenario_message_125, scenario_message_126, scenario_message_127,
-    scenario_message_128, scenario_message_129, scenario_message_130, scenario_message_131,
-    scenario_message_132, scenario_message_133, scenario_message_134, scenario_message_135,
-    scenario_message_136, scenario_message_137, scenario_message_138, scenario_message_139,
-    scenario_message_140, scenario_message_141, scenario_message_142, scenario_message_143,
-    scenario_message_144, scenario_message_145, scenario_message_146, scenario_message_147,
-    scenario_message_148, scenario_message_149, scenario_message_150, scenario_message_151,
-    scenario_message_152, scenario_message_153, scenario_message_154, scenario_message_155,
-    scenario_message_156, scenario_message_157, scenario_message_158, scenario_message_159,
-    scenario_message_160, scenario_message_161, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    scenario_message_200, scenario_message_201, scenario_message_202, scenario_message_203,
-    scenario_message_204, scenario_message_205, scenario_message_206, scenario_message_207,
-    scenario_message_208, scenario_message_209, scenario_message_210, scenario_message_211,
-    scenario_message_212, scenario_message_213, scenario_message_214, scenario_message_215,
-    scenario_message_216, scenario_message_217, scenario_message_218, scenario_message_219,
-    scenario_message_220, scenario_message_221, scenario_message_222, scenario_message_223,
-    scenario_message_224, scenario_message_225, scenario_message_226, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_250, scenario_message_251,
-    scenario_message_252, scenario_message_253, scenario_message_254, scenario_message_255,
-    scenario_message_256, scenario_message_257, scenario_message_258, scenario_message_259,
-    scenario_message_260, scenario_message_261, scenario_message_262, scenario_message_263,
-    scenario_message_264, scenario_message_265, NULL, NULL,
-    NULL, NULL, scenario_message_270, scenario_message_271,
-    scenario_message_272, scenario_message_273, scenario_message_274, scenario_message_275,
-    scenario_message_276, scenario_message_277, scenario_message_278, scenario_message_279,
-    scenario_message_280, scenario_message_281, scenario_message_282, scenario_message_283,
-    scenario_message_284, scenario_message_285, scenario_message_286, scenario_message_287,
-    scenario_message_288, scenario_message_289, scenario_message_290, scenario_message_291,
-    scenario_message_292, scenario_message_293, scenario_message_294, scenario_message_295,
-    scenario_message_296, scenario_message_297, scenario_message_298, scenario_message_299,
-    scenario_message_300, scenario_message_301, scenario_message_302, scenario_message_303,
-    scenario_message_304, scenario_message_305, scenario_message_306, scenario_message_307,
-    scenario_message_308, scenario_message_309, scenario_message_310, scenario_message_311,
-    scenario_message_312, scenario_message_313, scenario_message_314, scenario_message_315,
-    scenario_message_316, scenario_message_317, scenario_message_318, scenario_message_319,
-    scenario_message_320, scenario_message_321, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_330, scenario_message_331,
-    scenario_message_332, scenario_message_333, scenario_message_334, scenario_message_335,
-    scenario_message_336, scenario_message_337, scenario_message_338, scenario_message_339,
-    scenario_message_340, scenario_message_341, scenario_message_342, scenario_message_343,
-    scenario_message_344, scenario_message_345, scenario_message_346, scenario_message_347,
-    scenario_message_348, scenario_message_349, scenario_message_350, scenario_message_351,
-    scenario_message_352, scenario_message_353, scenario_message_354, scenario_message_355,
-    scenario_message_356, scenario_message_357, scenario_message_358, scenario_message_359,
-    scenario_message_360, scenario_message_361, scenario_message_362, scenario_message_363,
-    scenario_message_364, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_370, scenario_message_371,
-    scenario_message_372, scenario_message_373, scenario_message_374, scenario_message_375,
-    scenario_message_376, scenario_message_377, scenario_message_378, scenario_message_379,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_390, scenario_message_391,
-    scenario_message_392, scenario_message_393, scenario_message_394, scenario_message_395,
-    scenario_message_396, scenario_message_397, scenario_message_398, scenario_message_399,
-    scenario_message_400, scenario_message_401, scenario_message_402, scenario_message_403,
-    scenario_message_404, scenario_message_405, scenario_message_406, scenario_message_407,
-    scenario_message_408, scenario_message_409, scenario_message_410, scenario_message_411,
-    scenario_message_412, scenario_message_413, scenario_message_414, scenario_message_415,
-    scenario_message_416, scenario_message_417, scenario_message_418, scenario_message_419,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_430, scenario_message_431,
-    scenario_message_432, scenario_message_433, scenario_message_434, scenario_message_435,
-    scenario_message_436, scenario_message_437, scenario_message_438, scenario_message_439,
-    scenario_message_440, scenario_message_441, scenario_message_442, scenario_message_443,
-    scenario_message_444, scenario_message_445, scenario_message_446, scenario_message_447,
-    scenario_message_448, scenario_message_449, scenario_message_450, scenario_message_451,
-    scenario_message_452, scenario_message_453, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    scenario_message_460, scenario_message_461, scenario_message_462, scenario_message_463,
-    scenario_message_464, scenario_message_465, scenario_message_466, scenario_message_467,
-    scenario_message_468, scenario_message_469, scenario_message_470, scenario_message_471,
-    scenario_message_472, scenario_message_473, scenario_message_474, scenario_message_475,
-    scenario_message_476, scenario_message_477, scenario_message_478, scenario_message_479,
-    scenario_message_480, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_490, scenario_message_491,
-    scenario_message_492, scenario_message_493, scenario_message_494, scenario_message_495,
-    scenario_message_496, scenario_message_497, scenario_message_498, scenario_message_499,
-    scenario_message_500, scenario_message_501, scenario_message_502, scenario_message_503,
-    scenario_message_504, scenario_message_505, scenario_message_506, scenario_message_507,
-    scenario_message_508, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_530, scenario_message_531,
-    NULL, NULL, NULL, scenario_message_535,
-    NULL, NULL, NULL, NULL,
-    scenario_message_540, scenario_message_541, scenario_message_542, scenario_message_543,
-    scenario_message_544, scenario_message_545, scenario_message_546, scenario_message_547,
-    scenario_message_548, scenario_message_549, scenario_message_550, scenario_message_551,
-    scenario_message_552, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    scenario_message_560, scenario_message_561, scenario_message_562, scenario_message_563,
-    scenario_message_564, scenario_message_565, scenario_message_566, scenario_message_567,
-    scenario_message_568, scenario_message_569, scenario_message_570, scenario_message_571,
-    scenario_message_572, scenario_message_573, scenario_message_574, scenario_message_575,
-    scenario_message_576, scenario_message_577, scenario_message_578, NULL,
-    scenario_message_580, scenario_message_581, scenario_message_582, scenario_message_583,
-    scenario_message_584, scenario_message_585, scenario_message_586, scenario_message_587,
-    scenario_message_588, scenario_message_589, scenario_message_590, scenario_message_591,
-    scenario_message_592, scenario_message_593, scenario_message_594, scenario_message_595,
-    scenario_message_596, scenario_message_597, scenario_message_598, NULL,
-    scenario_message_600, scenario_message_601, scenario_message_602, scenario_message_603,
-    scenario_message_604, scenario_message_605, scenario_message_606, scenario_message_607,
-    scenario_message_608, scenario_message_609, scenario_message_610, scenario_message_611,
-    scenario_message_612, scenario_message_613, scenario_message_614, scenario_message_615,
-    NULL, NULL, NULL, NULL,
-    scenario_message_620, scenario_message_621, scenario_message_622, scenario_message_623,
-    scenario_message_624, scenario_message_625, scenario_message_626, scenario_message_627,
-    scenario_message_628, NULL, NULL, NULL,
-    NULL, NULL, NULL, scenario_message_635,
-    scenario_message_636, scenario_message_637, scenario_message_638, scenario_message_639,
-    scenario_message_640, scenario_message_641, scenario_message_642, scenario_message_643,
-    NULL, NULL, NULL, NULL,
-    scenario_message_648, NULL, scenario_message_650, scenario_message_651,
-    scenario_message_652, scenario_message_653, scenario_message_654, scenario_message_655,
-    scenario_message_656, scenario_message_657, scenario_message_658, scenario_message_659,
-    scenario_message_660, scenario_message_661, scenario_message_662, NULL,
-    NULL, scenario_message_665, scenario_message_666, scenario_message_667,
-    scenario_message_668, scenario_message_669, scenario_message_670, scenario_message_671,
-    NULL, NULL, NULL, scenario_message_675,
-    scenario_message_676, scenario_message_677, scenario_message_678, scenario_message_679,
-    scenario_message_680, scenario_message_681, scenario_message_682, scenario_message_683,
-    scenario_message_684, scenario_message_685, scenario_message_686, scenario_message_687,
-    scenario_message_688, scenario_message_689, scenario_message_690, scenario_message_691,
-    scenario_message_692, scenario_message_693, scenario_message_694, scenario_message_695,
-    scenario_message_696, scenario_message_697, scenario_message_698, scenario_message_699,
-    scenario_message_700, scenario_message_701, scenario_message_702, scenario_message_703,
-    scenario_message_704, scenario_message_705, scenario_message_706, scenario_message_707,
-    scenario_message_708, scenario_message_709, scenario_message_710, scenario_message_711,
-    scenario_message_712, scenario_message_713, scenario_message_714, scenario_message_715,
-    scenario_message_716, scenario_message_717, scenario_message_718, scenario_message_719,
-    scenario_message_720, scenario_message_721, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, scenario_message_750, scenario_message_751,
-    scenario_message_752, scenario_message_753, scenario_message_754, scenario_message_755,
-    scenario_message_756, scenario_message_757, NULL, NULL,
-    scenario_message_760, scenario_message_761, scenario_message_762, scenario_message_763,
-    scenario_message_764, scenario_message_765, scenario_message_766, scenario_message_767,
-    scenario_message_768, scenario_message_769, scenario_message_770, scenario_message_771,
-    scenario_message_772, NULL, NULL, scenario_message_775,
-    scenario_message_776, scenario_message_777, NULL, NULL,
-    scenario_message_780, scenario_message_781, scenario_message_782, NULL,
-    NULL, scenario_message_785, scenario_message_786, scenario_message_787,
-    scenario_message_788, scenario_message_789, scenario_message_790, scenario_message_791,
-    scenario_message_792, scenario_message_793,
+void *g_scenario_scripts[794] = {
+    scenario_message_0,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_5,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_10,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_15,
+    scenario_message_16,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_20,
+    scenario_message_21,
+    scenario_message_22,
+    scenario_message_23,
+    NULL,
+    scenario_message_25,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_30,
+    scenario_message_31,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_35,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_40,
+    scenario_message_41,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_45,
+    scenario_message_46,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_50,
+    scenario_message_51,
+    scenario_message_52,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_100,
+    scenario_message_101,
+    scenario_message_102,
+    scenario_message_103,
+    scenario_message_104,
+    scenario_message_105,
+    scenario_message_106,
+    scenario_message_107,
+    scenario_message_108,
+    scenario_message_109,
+    scenario_message_110,
+    scenario_message_111,
+    scenario_message_112,
+    scenario_message_113,
+    scenario_message_114,
+    scenario_message_115,
+    scenario_message_116,
+    scenario_message_117,
+    scenario_message_118,
+    scenario_message_119,
+    scenario_message_120,
+    scenario_message_121,
+    scenario_message_122,
+    scenario_message_123,
+    scenario_message_124,
+    scenario_message_125,
+    scenario_message_126,
+    scenario_message_127,
+    scenario_message_128,
+    scenario_message_129,
+    scenario_message_130,
+    scenario_message_131,
+    scenario_message_132,
+    scenario_message_133,
+    scenario_message_134,
+    scenario_message_135,
+    scenario_message_136,
+    scenario_message_137,
+    scenario_message_138,
+    scenario_message_139,
+    scenario_message_140,
+    scenario_message_141,
+    scenario_message_142,
+    scenario_message_143,
+    scenario_message_144,
+    scenario_message_145,
+    scenario_message_146,
+    scenario_message_147,
+    scenario_message_148,
+    scenario_message_149,
+    scenario_message_150,
+    scenario_message_151,
+    scenario_message_152,
+    scenario_message_153,
+    scenario_message_154,
+    scenario_message_155,
+    scenario_message_156,
+    scenario_message_157,
+    scenario_message_158,
+    scenario_message_159,
+    scenario_message_160,
+    scenario_message_161,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_200,
+    scenario_message_201,
+    scenario_message_202,
+    scenario_message_203,
+    scenario_message_204,
+    scenario_message_205,
+    scenario_message_206,
+    scenario_message_207,
+    scenario_message_208,
+    scenario_message_209,
+    scenario_message_210,
+    scenario_message_211,
+    scenario_message_212,
+    scenario_message_213,
+    scenario_message_214,
+    scenario_message_215,
+    scenario_message_216,
+    scenario_message_217,
+    scenario_message_218,
+    scenario_message_219,
+    scenario_message_220,
+    scenario_message_221,
+    scenario_message_222,
+    scenario_message_223,
+    scenario_message_224,
+    scenario_message_225,
+    scenario_message_226,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_250,
+    scenario_message_251,
+    scenario_message_252,
+    scenario_message_253,
+    scenario_message_254,
+    scenario_message_255,
+    scenario_message_256,
+    scenario_message_257,
+    scenario_message_258,
+    scenario_message_259,
+    scenario_message_260,
+    scenario_message_261,
+    scenario_message_262,
+    scenario_message_263,
+    scenario_message_264,
+    scenario_message_265,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_270,
+    scenario_message_271,
+    scenario_message_272,
+    scenario_message_273,
+    scenario_message_274,
+    scenario_message_275,
+    scenario_message_276,
+    scenario_message_277,
+    scenario_message_278,
+    scenario_message_279,
+    scenario_message_280,
+    scenario_message_281,
+    scenario_message_282,
+    scenario_message_283,
+    scenario_message_284,
+    scenario_message_285,
+    scenario_message_286,
+    scenario_message_287,
+    scenario_message_288,
+    scenario_message_289,
+    scenario_message_290,
+    scenario_message_291,
+    scenario_message_292,
+    scenario_message_293,
+    scenario_message_294,
+    scenario_message_295,
+    scenario_message_296,
+    scenario_message_297,
+    scenario_message_298,
+    scenario_message_299,
+    scenario_message_300,
+    scenario_message_301,
+    scenario_message_302,
+    scenario_message_303,
+    scenario_message_304,
+    scenario_message_305,
+    scenario_message_306,
+    scenario_message_307,
+    scenario_message_308,
+    scenario_message_309,
+    scenario_message_310,
+    scenario_message_311,
+    scenario_message_312,
+    scenario_message_313,
+    scenario_message_314,
+    scenario_message_315,
+    scenario_message_316,
+    scenario_message_317,
+    scenario_message_318,
+    scenario_message_319,
+    scenario_message_320,
+    scenario_message_321,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_330,
+    scenario_message_331,
+    scenario_message_332,
+    scenario_message_333,
+    scenario_message_334,
+    scenario_message_335,
+    scenario_message_336,
+    scenario_message_337,
+    scenario_message_338,
+    scenario_message_339,
+    scenario_message_340,
+    scenario_message_341,
+    scenario_message_342,
+    scenario_message_343,
+    scenario_message_344,
+    scenario_message_345,
+    scenario_message_346,
+    scenario_message_347,
+    scenario_message_348,
+    scenario_message_349,
+    scenario_message_350,
+    scenario_message_351,
+    scenario_message_352,
+    scenario_message_353,
+    scenario_message_354,
+    scenario_message_355,
+    scenario_message_356,
+    scenario_message_357,
+    scenario_message_358,
+    scenario_message_359,
+    scenario_message_360,
+    scenario_message_361,
+    scenario_message_362,
+    scenario_message_363,
+    scenario_message_364,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_370,
+    scenario_message_371,
+    scenario_message_372,
+    scenario_message_373,
+    scenario_message_374,
+    scenario_message_375,
+    scenario_message_376,
+    scenario_message_377,
+    scenario_message_378,
+    scenario_message_379,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_390,
+    scenario_message_391,
+    scenario_message_392,
+    scenario_message_393,
+    scenario_message_394,
+    scenario_message_395,
+    scenario_message_396,
+    scenario_message_397,
+    scenario_message_398,
+    scenario_message_399,
+    scenario_message_400,
+    scenario_message_401,
+    scenario_message_402,
+    scenario_message_403,
+    scenario_message_404,
+    scenario_message_405,
+    scenario_message_406,
+    scenario_message_407,
+    scenario_message_408,
+    scenario_message_409,
+    scenario_message_410,
+    scenario_message_411,
+    scenario_message_412,
+    scenario_message_413,
+    scenario_message_414,
+    scenario_message_415,
+    scenario_message_416,
+    scenario_message_417,
+    scenario_message_418,
+    scenario_message_419,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_430,
+    scenario_message_431,
+    scenario_message_432,
+    scenario_message_433,
+    scenario_message_434,
+    scenario_message_435,
+    scenario_message_436,
+    scenario_message_437,
+    scenario_message_438,
+    scenario_message_439,
+    scenario_message_440,
+    scenario_message_441,
+    scenario_message_442,
+    scenario_message_443,
+    scenario_message_444,
+    scenario_message_445,
+    scenario_message_446,
+    scenario_message_447,
+    scenario_message_448,
+    scenario_message_449,
+    scenario_message_450,
+    scenario_message_451,
+    scenario_message_452,
+    scenario_message_453,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_460,
+    scenario_message_461,
+    scenario_message_462,
+    scenario_message_463,
+    scenario_message_464,
+    scenario_message_465,
+    scenario_message_466,
+    scenario_message_467,
+    scenario_message_468,
+    scenario_message_469,
+    scenario_message_470,
+    scenario_message_471,
+    scenario_message_472,
+    scenario_message_473,
+    scenario_message_474,
+    scenario_message_475,
+    scenario_message_476,
+    scenario_message_477,
+    scenario_message_478,
+    scenario_message_479,
+    scenario_message_480,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_490,
+    scenario_message_491,
+    scenario_message_492,
+    scenario_message_493,
+    scenario_message_494,
+    scenario_message_495,
+    scenario_message_496,
+    scenario_message_497,
+    scenario_message_498,
+    scenario_message_499,
+    scenario_message_500,
+    scenario_message_501,
+    scenario_message_502,
+    scenario_message_503,
+    scenario_message_504,
+    scenario_message_505,
+    scenario_message_506,
+    scenario_message_507,
+    scenario_message_508,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_530,
+    scenario_message_531,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_535,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_540,
+    scenario_message_541,
+    scenario_message_542,
+    scenario_message_543,
+    scenario_message_544,
+    scenario_message_545,
+    scenario_message_546,
+    scenario_message_547,
+    scenario_message_548,
+    scenario_message_549,
+    scenario_message_550,
+    scenario_message_551,
+    scenario_message_552,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_560,
+    scenario_message_561,
+    scenario_message_562,
+    scenario_message_563,
+    scenario_message_564,
+    scenario_message_565,
+    scenario_message_566,
+    scenario_message_567,
+    scenario_message_568,
+    scenario_message_569,
+    scenario_message_570,
+    scenario_message_571,
+    scenario_message_572,
+    scenario_message_573,
+    scenario_message_574,
+    scenario_message_575,
+    scenario_message_576,
+    scenario_message_577,
+    scenario_message_578,
+    NULL,
+    scenario_message_580,
+    scenario_message_581,
+    scenario_message_582,
+    scenario_message_583,
+    scenario_message_584,
+    scenario_message_585,
+    scenario_message_586,
+    scenario_message_587,
+    scenario_message_588,
+    scenario_message_589,
+    scenario_message_590,
+    scenario_message_591,
+    scenario_message_592,
+    scenario_message_593,
+    scenario_message_594,
+    scenario_message_595,
+    scenario_message_596,
+    scenario_message_597,
+    scenario_message_598,
+    NULL,
+    scenario_message_600,
+    scenario_message_601,
+    scenario_message_602,
+    scenario_message_603,
+    scenario_message_604,
+    scenario_message_605,
+    scenario_message_606,
+    scenario_message_607,
+    scenario_message_608,
+    scenario_message_609,
+    scenario_message_610,
+    scenario_message_611,
+    scenario_message_612,
+    scenario_message_613,
+    scenario_message_614,
+    scenario_message_615,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_620,
+    scenario_message_621,
+    scenario_message_622,
+    scenario_message_623,
+    scenario_message_624,
+    scenario_message_625,
+    scenario_message_626,
+    scenario_message_627,
+    scenario_message_628,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_635,
+    scenario_message_636,
+    scenario_message_637,
+    scenario_message_638,
+    scenario_message_639,
+    scenario_message_640,
+    scenario_message_641,
+    scenario_message_642,
+    scenario_message_643,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_648,
+    NULL,
+    scenario_message_650,
+    scenario_message_651,
+    scenario_message_652,
+    scenario_message_653,
+    scenario_message_654,
+    scenario_message_655,
+    scenario_message_656,
+    scenario_message_657,
+    scenario_message_658,
+    scenario_message_659,
+    scenario_message_660,
+    scenario_message_661,
+    scenario_message_662,
+    NULL,
+    NULL,
+    scenario_message_665,
+    scenario_message_666,
+    scenario_message_667,
+    scenario_message_668,
+    scenario_message_669,
+    scenario_message_670,
+    scenario_message_671,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_675,
+    scenario_message_676,
+    scenario_message_677,
+    scenario_message_678,
+    scenario_message_679,
+    scenario_message_680,
+    scenario_message_681,
+    scenario_message_682,
+    scenario_message_683,
+    scenario_message_684,
+    scenario_message_685,
+    scenario_message_686,
+    scenario_message_687,
+    scenario_message_688,
+    scenario_message_689,
+    scenario_message_690,
+    scenario_message_691,
+    scenario_message_692,
+    scenario_message_693,
+    scenario_message_694,
+    scenario_message_695,
+    scenario_message_696,
+    scenario_message_697,
+    scenario_message_698,
+    scenario_message_699,
+    scenario_message_700,
+    scenario_message_701,
+    scenario_message_702,
+    scenario_message_703,
+    scenario_message_704,
+    scenario_message_705,
+    scenario_message_706,
+    scenario_message_707,
+    scenario_message_708,
+    scenario_message_709,
+    scenario_message_710,
+    scenario_message_711,
+    scenario_message_712,
+    scenario_message_713,
+    scenario_message_714,
+    scenario_message_715,
+    scenario_message_716,
+    scenario_message_717,
+    scenario_message_718,
+    scenario_message_719,
+    scenario_message_720,
+    scenario_message_721,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    scenario_message_750,
+    scenario_message_751,
+    scenario_message_752,
+    scenario_message_753,
+    scenario_message_754,
+    scenario_message_755,
+    scenario_message_756,
+    scenario_message_757,
+    NULL,
+    NULL,
+    scenario_message_760,
+    scenario_message_761,
+    scenario_message_762,
+    scenario_message_763,
+    scenario_message_764,
+    scenario_message_765,
+    scenario_message_766,
+    scenario_message_767,
+    scenario_message_768,
+    scenario_message_769,
+    scenario_message_770,
+    scenario_message_771,
+    scenario_message_772,
+    NULL,
+    NULL,
+    scenario_message_775,
+    scenario_message_776,
+    scenario_message_777,
+    NULL,
+    NULL,
+    scenario_message_780,
+    scenario_message_781,
+    scenario_message_782,
+    NULL,
+    NULL,
+    scenario_message_785,
+    scenario_message_786,
+    scenario_message_787,
+    scenario_message_788,
+    scenario_message_789,
+    scenario_message_790,
+    scenario_message_791,
+    scenario_message_792,
+    scenario_message_793,
 };
 
-short script_file_ids[794] = {
-    0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0054, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0055, 0x0055, 0x0000, 0x0000, 0x0000, 0x0056, 0x0056, 0x0056, 0x0056,
-    0x0000, 0x0057, 0x0000, 0x0000, 0x0000, 0x0000, 0x0058, 0x0058, 0x0000, 0x0000, 0x0000, 0x0059,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x005A, 0x005A, 0x0000, 0x0000, 0x0000, 0x005B, 0x005B, 0x0000,
-    0x0000, 0x0000, 0x005C, 0x005C, 0x005C, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D,
-    0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D,
-    0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D,
-    0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D,
-    0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D,
-    0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x005D, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x005E, 0x005E, 0x005E, 0x005E,
-    0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E,
-    0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x005E, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x005F, 0x005F,
-    0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F, 0x005F,
-    0x005F, 0x005F, 0x0000, 0x0000, 0x0000, 0x0000, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060,
-    0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060,
-    0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060,
-    0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060,
-    0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0060, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061,
-    0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061,
-    0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0061,
-    0x0061, 0x0061, 0x0061, 0x0061, 0x0061, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0062, 0x0062,
-    0x0062, 0x0062, 0x0062, 0x0062, 0x0062, 0x0062, 0x0062, 0x0062, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063,
-    0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063,
-    0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063, 0x0063,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0064, 0x0064,
-    0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064,
-    0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0064, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065,
-    0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065, 0x0065,
-    0x0065, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0066, 0x0066,
-    0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0066,
-    0x0066, 0x0066, 0x0066, 0x0066, 0x0066, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0067, 0x0067, 0x0000, 0x0000, 0x0000, 0x0068, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069, 0x0069,
-    0x0069, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x006A, 0x006A, 0x006A, 0x006A,
-    0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A, 0x006A,
-    0x006A, 0x006A, 0x006A, 0x0000, 0x006B, 0x006B, 0x006B, 0x006B, 0x006B, 0x006B, 0x006B, 0x006B,
-    0x006B, 0x006B, 0x006C, 0x006C, 0x006C, 0x006C, 0x006C, 0x006C, 0x006C, 0x006C, 0x006C, 0x0000,
-    0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D, 0x006D,
-    0x006D, 0x006D, 0x006D, 0x006D, 0x0000, 0x0000, 0x0000, 0x0000, 0x006E, 0x006E, 0x006E, 0x006E,
-    0x006E, 0x006E, 0x006E, 0x006E, 0x006E, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x006F,
-    0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0x006F, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0070, 0x0000, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071, 0x0071,
-    0x0071, 0x0071, 0x0071, 0x0000, 0x0000, 0x0072, 0x0072, 0x0072, 0x0072, 0x0072, 0x0072, 0x0072,
-    0x0000, 0x0000, 0x0000, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073,
-    0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073,
-    0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073,
-    0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073, 0x0073,
-    0x0073, 0x0073, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0074, 0x0074, 0x0074, 0x0074, 0x0074, 0x0074,
-    0x0074, 0x0074, 0x0000, 0x0000, 0x0075, 0x0075, 0x0075, 0x0075, 0x0075, 0x0075, 0x0075, 0x0075,
-    0x0075, 0x0075, 0x0075, 0x0075, 0x0075, 0x0000, 0x0000, 0x0076, 0x0077, 0x0078, 0x0000, 0x0000,
-    0x0079, 0x0079, 0x0079, 0x0000, 0x0000, 0x007A, 0x007A, 0x007A, 0x007A, 0x007A, 0x007A, 0x0051,
-    0x0051, 0x0051,
+short g_scenario_script_file_ids[794] = {
+    FILE_SC_KAI_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_FUJI_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_MUSASHI_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_KAZURA_TLB,
+    FILE_SC_KAZURA_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_IYO2_TLB,
+    FILE_SC_IYO2_TLB,
+    FILE_SC_IYO2_TLB,
+    FILE_SC_IYO2_TLB,
+    0,
+    FILE_SC_AKI_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_AKIYOSHI_TLB,
+    FILE_SC_AKIYOSHI_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_INABA_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_OSORE_TLB,
+    FILE_SC_OSORE_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_KAIGAN_TLB,
+    FILE_SC_KAIGAN_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_KURASHIKI_TLB,
+    FILE_SC_KURASHIKI_TLB,
+    FILE_SC_KURASHIKI_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    FILE_SC_KYOTU_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    FILE_SC_AGITO_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    FILE_SC_AJITO2_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    FILE_SC_HAGURE_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    FILE_SC_ZAZEN_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    FILE_SC_SYUGYO_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    FILE_SC_OMATU_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    FILE_SC_ERAYA_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    FILE_SC_IGA_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    FILE_SC_DOUTYU_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_IMPACT_TLB,
+    FILE_SC_IMPACT_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_DRAGON_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    FILE_SC_SOGEN_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    FILE_SC_TYAMISE_TLB,
+    0,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE00_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    FILE_SC_MISE01_TLB,
+    0,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    FILE_SC_MISE02_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    FILE_SC_MISE03_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    FILE_SC_MISE04_TLB,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_URANAI_TLB,
+    0,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    FILE_SC_OPING_TLB,
+    0,
+    0,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    FILE_SC_BOSSNAME_TLB,
+    0,
+    0,
+    0,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    FILE_SC_KUNIMEI_TLB,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    FILE_SC_KANMON_TLB,
+    0,
+    0,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    FILE_SC_EDING_TLB,
+    0,
+    0,
+    FILE_SC_MIZUKI_TLB,
+    FILE_SC_KAGEYAMA_TLB,
+    FILE_SC_DANSHIN_TLB,
+    0,
+    0,
+    FILE_SC_GOJYO_TLB,
+    FILE_SC_GOJYO_TLB,
+    FILE_SC_GOJYO_TLB,
+    0,
+    0,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_MEOTO_TLB,
+    FILE_SC_TEMP_TLB,
+    FILE_SC_TEMP_TLB,
+    FILE_SC_TEMP_TLB,
 };
 
-static unsigned short unused_table[1018] = {
+unsigned short g_scenario_unused_table[1018] = {
     0x0000, 0x0000, 0x0005, 0x0000, 0x000A, 0x0000, 0x000F, 0x0000, 0x0010, 0x0000, 0x0014, 0x0000,
     0x0015, 0x0000, 0x0016, 0x0000, 0x0017, 0x0000, 0x0019, 0x0000, 0x001E, 0x0000, 0x001F, 0x0000,
     0x0023, 0x0000, 0x0028, 0x0000, 0x0029, 0x0000, 0x002D, 0x0000, 0x002E, 0x0000, 0x0032, 0x0000,
@@ -1150,7 +2477,7 @@ short *scenario_put_ctrl_code(int window, short *text)
             break;
 
         case SCENARIO_CTRL_BUTTON:
-            state[0] = SCENARIO_BUTTON;
+            g_scenario_state[0] = SCENARIO_BUTTON;
             text++;
             break;
 
@@ -1261,46 +2588,47 @@ short *scenario_put_ctrl_code(int window, short *text)
 
 void scenario_start_page_wait(void)
 {
-    Window *window = g_windows[g_scenario_window_id];
-    ScenarioButton *btn = &button;
+    Window *window = g_window_windows[g_scenario_window_id];
+    ScenarioButton *btn = &g_scenario_button;
 
     btn->x = window->x + window->width - window->text_left - 14;
     btn->y = window->y + window->strip_height * window->strip_count - window->text_top - 12;
-    btn->texture = button_tex;
+    btn->texture = g_scenario_button_tex;
     btn->blink_pattern = 0xFF00FF;
-    state[0] = SCENARIO_PAGE;
+    g_scenario_state[0] = SCENARIO_PAGE;
 }
 
 void scenario_draw_button(void)
 {
-    gSPDisplayList(g_glistp++, sprite_dl);
-    gDPLoadTextureBlock(g_glistp++, button_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
+    gSPDisplayList(g_glistp++, g_scenario_sprite_dl);
+    gDPLoadTextureBlock(g_glistp++, g_scenario_button_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 16, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-    gSPTextureRectangle(g_glistp++, button.x << 2, button.y << 2, (button.x + 15) << 2,
-                        (button.y + 15) << 2, G_TX_RENDERTILE,
-                        (SCENARIO_WORK(g_scenario_task)->button_blink & 1) * 16 << 5, 0, 4 << 10,
-                        1 << 10);
+    gSPTextureRectangle(
+        g_glistp++, g_scenario_button.x << 2, g_scenario_button.y << 2,
+        (g_scenario_button.x + 15) << 2, (g_scenario_button.y + 15) << 2, G_TX_RENDERTILE,
+        (SCENARIO_WORK(g_scenario_task)->button_blink & 1) * 16 << 5, 0, 4 << 10, 1 << 10);
 }
 
 void scenario_wait_page()
 {
-    button.blink_pattern = (button.blink_pattern >> 1) | (button.blink_pattern << 31);
+    g_scenario_button.blink_pattern =
+        (g_scenario_button.blink_pattern >> 1) | (g_scenario_button.blink_pattern << 31);
 
     if ((g_sys->game_loops_count & 0xF) == 0) {
         SCENARIO_WORK(g_scenario_task)->button_blink++;
     }
 
     if (g_scenario_controller.btn_pressed & A_BUTTON) {
-        state[0] = SCENARIO_TEXT;
+        g_scenario_state[0] = SCENARIO_TEXT;
     } else if (g_scenario_controller.btn_pressed & B_BUTTON) {
         if (g_scenario_no_cancel == 0) {
-            state[0] = SCENARIO_RUN;
+            g_scenario_state[0] = SCENARIO_RUN;
 
-            if (cancel_script == 0) {
+            if (g_scenario_cancel_script == 0) {
                 scenario_cancel();
             } else {
-                script_pos = scenario_to_pointer(cancel_script);
+                g_scenario_script_pos = scenario_to_pointer(g_scenario_cancel_script);
             }
         }
     }
@@ -1309,15 +2637,15 @@ void scenario_wait_page()
 void scenario_wait_btn()
 {
     if (g_scenario_controller.btn_pressed & A_BUTTON) {
-        state[0] = SCENARIO_TEXT;
+        g_scenario_state[0] = SCENARIO_TEXT;
     } else if (g_scenario_controller.btn_pressed & B_BUTTON) {
         if (g_scenario_no_cancel == 0) {
-            state[0] = SCENARIO_RUN;
+            g_scenario_state[0] = SCENARIO_RUN;
 
-            if (cancel_script == 0) {
+            if (g_scenario_cancel_script == 0) {
                 scenario_cancel();
             } else {
-                script_pos = scenario_to_pointer(cancel_script);
+                g_scenario_script_pos = scenario_to_pointer(g_scenario_cancel_script);
             }
         }
     }
@@ -1325,45 +2653,46 @@ void scenario_wait_btn()
 
 void scenario_open_window()
 {
-    window_open(g_scenario_window_id, g_scenario_window_x, g_scenario_window_y, window_from_x,
-                window_from_y, g_scenario_window_style, window_effect);
-    state[0] = SCENARIO_WINDOW_OPEN;
+    window_open(g_scenario_window_id, g_scenario_window_x, g_scenario_window_y,
+                g_scenario_window_from_x, g_scenario_window_from_y, g_scenario_window_style,
+                g_scenario_window_effect);
+    g_scenario_state[0] = SCENARIO_WINDOW_OPEN;
     scenario_wait_window_open();
 }
 
 void scenario_close_window()
 {
     window_close(g_scenario_window_id);
-    state[0] = SCENARIO_WINDOW_CLOSE;
+    g_scenario_state[0] = SCENARIO_WINDOW_CLOSE;
     scenario_wait_window_close();
 }
 
 void scenario_wait_window_open()
 {
     if (window_get_motion(g_scenario_window_id) == 0) {
-        state[0] = SCENARIO_TEXT;
+        g_scenario_state[0] = SCENARIO_TEXT;
     }
 }
 
 void scenario_wait_window_close(void)
 {
     if (window_get_motion(g_scenario_window_id) == 0) {
-        state[0] = SCENARIO_TEXT;
+        g_scenario_state[0] = SCENARIO_TEXT;
     }
 }
 
 void scenario_wait_frames(void)
 {
-    progress.wait_frames--;
-    if (progress.wait_frames <= 0) {
-        state[0] = SCENARIO_RUN;
-        progress.wait_frames = 0;
+    g_scenario_progress.wait_frames--;
+    if (g_scenario_progress.wait_frames <= 0) {
+        g_scenario_state[0] = SCENARIO_RUN;
+        g_scenario_progress.wait_frames = 0;
     }
 }
 
 void scenario_cancel(void)
 {
-    progress.last_char = -1;
+    g_scenario_progress.last_char = -1;
     window_clear_all();
     g_scenario_face_id = SCENARIO_FACE_NONE;
     scenario_stop();
@@ -1375,44 +2704,44 @@ int *scenario_start_menu(int *pos)
     int count;
     Window *window;
 
-    if (menu_exec != NULL) {
-        tsk_create(menu_exec, 0);
+    if (g_scenario_menu_exec != NULL) {
+        tsk_create(g_scenario_menu_exec, 0);
     }
 
-    window = g_windows[g_scenario_window_id];
+    window = g_window_windows[g_scenario_window_id];
 
     for (count = 0; *pos != SCENARIO_OP_MENU_END; count++) {
         pos++;
-        choices[count].x = window->x + window->cursor_x + window->text_left;
-        choices[count].y = window->y + window->cursor_y + window->text_top;
-        choices[count].prev = &choices[count - 1];
-        choices[count].next = &choices[count + 1];
+        g_scenario_choices[count].x = window->x + window->cursor_x + window->text_left;
+        g_scenario_choices[count].y = window->y + window->cursor_y + window->text_top;
+        g_scenario_choices[count].prev = &g_scenario_choices[count - 1];
+        g_scenario_choices[count].next = &g_scenario_choices[count + 1];
 
         scenario_put_text(g_scenario_window_id, (short *)scenario_to_pointer(*pos));
         pos++;
-        choices[count].script = pos;
+        g_scenario_choices[count].script = pos;
         pos += 2;
     }
 
-    choices[0].prev = NULL;
-    choices[count - 1].next = NULL;
-    scenario_select_choice(choices);
-    state[0] = SCENARIO_MENU;
+    g_scenario_choices[0].prev = NULL;
+    g_scenario_choices[count - 1].next = NULL;
+    scenario_select_choice(g_scenario_choices);
+    g_scenario_state[0] = SCENARIO_MENU;
 
     return pos;
 }
 
 void scenario_run_menu(void)
 {
-    int result = scenario_update_menu(choices);
+    int result = scenario_update_menu(g_scenario_choices);
 
     if (result == 1) {
-        script_pos = cur_choice->script;
-        state[0] = SCENARIO_RUN;
-        menu_exec = NULL;
+        g_scenario_script_pos = g_scenario_cur_choice->script;
+        g_scenario_state[0] = SCENARIO_RUN;
+        g_scenario_menu_exec = NULL;
     } else if (result == -1) {
-        state[0] = SCENARIO_RUN;
-        menu_exec = NULL;
+        g_scenario_state[0] = SCENARIO_RUN;
+        g_scenario_menu_exec = NULL;
     }
 }
 
@@ -1422,25 +2751,25 @@ int scenario_update_menu(ChoiceEntry *item)
         SCENARIO_WORK(g_scenario_task)->cursor_blink += 2;
     }
 
-    if (progress.choice_state == 0) {
+    if (g_scenario_progress.choice_state == 0) {
         scenario_select_choice(item);
         return 0;
     }
 
-    if (progress.choice_state == 1) {
-        switch (scenario_move_cursor(cur_choice)) {
+    if (g_scenario_progress.choice_state == 1) {
+        switch (scenario_move_cursor(g_scenario_cur_choice)) {
             case -1:
-                cur_choice = cur_choice->prev;
+                g_scenario_cur_choice = g_scenario_cur_choice->prev;
                 SdSet(0x2B1);
                 break;
             case 1:
-                cur_choice = cur_choice->next;
+                g_scenario_cur_choice = g_scenario_cur_choice->next;
                 SdSet(0x2B1);
                 break;
         }
 
         if (g_scenario_controller.btn_pressed & A_BUTTON) {
-            progress.choice_state = 0;
+            g_scenario_progress.choice_state = 0;
 
             if ((*flag_test)(SAVE_FLAG_SILENT_CHOICE) == 0) {
                 SdSet(0x2B0);
@@ -1450,9 +2779,9 @@ int scenario_update_menu(ChoiceEntry *item)
         }
 
         if ((g_scenario_controller.btn_pressed & B_BUTTON) && g_scenario_no_cancel == 0) {
-            script_pos++;
-            progress.choice_state = 0;
-            menu_exec = NULL;
+            g_scenario_script_pos++;
+            g_scenario_progress.choice_state = 0;
+            g_scenario_menu_exec = NULL;
             return -1;
         }
     }
@@ -1462,10 +2791,10 @@ int scenario_update_menu(ChoiceEntry *item)
 
 void scenario_select_choice(ChoiceEntry *item)
 {
-    cur_choice = item;
-    progress.choice_state = 1;
-    progress.held_frames = 0;
-    progress.held_dir = 0;
+    g_scenario_cur_choice = item;
+    g_scenario_progress.choice_state = 1;
+    g_scenario_progress.held_frames = 0;
+    g_scenario_progress.held_dir = 0;
 }
 
 void scenario_nop(void) {}
@@ -1485,18 +2814,18 @@ int scenario_read_stick(void)
 
     ret = dir;
 
-    if (dir == progress.held_dir) {
-        progress.held_dir = dir;
+    if (dir == g_scenario_progress.held_dir) {
+        g_scenario_progress.held_dir = dir;
 
-        if (progress.held_frames >= 10) {
-            progress.held_frames = 0;
+        if (g_scenario_progress.held_frames >= 10) {
+            g_scenario_progress.held_frames = 0;
         } else {
-            progress.held_frames++;
+            g_scenario_progress.held_frames++;
             ret = 0;
         }
     } else {
-        progress.held_dir = dir;
-        progress.held_frames = 0;
+        g_scenario_progress.held_dir = dir;
+        g_scenario_progress.held_frames = 0;
     }
 
     return ret;
@@ -1539,8 +2868,8 @@ void scenario_nop_2(void) {}
 
 void scenario_draw_cursor(int x, int y)
 {
-    gSPDisplayList(g_glistp++, sprite_dl);
-    gDPLoadTextureBlock(g_glistp++, cursor_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0,
+    gSPDisplayList(g_glistp++, g_scenario_sprite_dl);
+    gDPLoadTextureBlock(g_glistp++, g_scenario_cursor_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK,
                         G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
@@ -1572,9 +2901,9 @@ void scenario_draw_face(void)
         return;
     }
 
-    window = g_windows[0];
+    window = g_window_windows[0];
     if (window != NULL && window->active != 0 && window->state == WINDOW_OPEN) {
-        gSPDisplayList(g_glistp++, sprite_dl);
+        gSPDisplayList(g_glistp++, g_scenario_sprite_dl);
         gDPSetTextureLUT(g_glistp++, G_TT_NONE);
         gDPLoadTextureBlock(g_glistp++, scenario_get_face_addr(g_scenario_face_id, 0),
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
@@ -1590,10 +2919,10 @@ void scenario_draw_face(void)
 
 void scenario_draw(void)
 {
-    if (state[0] == SCENARIO_MENU && progress.choice_state == 1) {
-        scenario_draw_cursor(cur_choice->x, cur_choice->y);
+    if (g_scenario_state[0] == SCENARIO_MENU && g_scenario_progress.choice_state == 1) {
+        scenario_draw_cursor(g_scenario_cur_choice->x, g_scenario_cur_choice->y);
     }
-    if (state[0] == SCENARIO_PAGE) {
+    if (g_scenario_state[0] == SCENARIO_PAGE) {
         scenario_draw_button();
     }
     if (g_scenario_face_id != SCENARIO_FACE_NONE) {
@@ -1610,11 +2939,12 @@ unsigned int scenario_get_face_addr(int face, int unused)
         return 0;
     }
 
-    file = face_file_ids[face / 2];
+    file = g_scenario_face_file_ids[face / 2];
     if (wave_uty_get_addr(file) == -1) {
         PRINTF(("****顔ウェーブ未展開 (%d)。展開登録せよ*******\n", file));
         PRINTF(("次の行のコマンドを入力してください\n"));
-        PRINTF(("echo \"%d %%ene_wave sc_face_%s\" | mail usr01630\n", file, face_names[face / 2]));
+        PRINTF(("echo \"%d %%ene_wave sc_face_%s\" | mail usr01630\n", file,
+                g_scenario_face_names[face / 2]));
         wave_uty_load(file);
     }
 
@@ -1635,12 +2965,12 @@ int scenario_get_choice_id(void)
     ChoiceEntry *choice;
     ChoiceEntry *selected;
 
-    if (state[0] != SCENARIO_MENU) {
+    if (g_scenario_state[0] != SCENARIO_MENU) {
         return -1;
     }
 
-    for (i = 0, choice = choices; i < 10; i++, choice++) {
-        selected = cur_choice;
+    for (i = 0, choice = g_scenario_choices; i < 10; i++, choice++) {
+        selected = g_scenario_cur_choice;
         if (selected == choice) {
             break;
         }
@@ -1657,7 +2987,7 @@ void scenario_start_wait(Task *task, Obj *obj)
 
 void scenario_wait_end(Task *task, Obj *obj)
 {
-    if (script_pos == NULL) {
+    if (g_scenario_script_pos == NULL) {
         g_ene_mgr.flags &= ~ENE_MGR_STOPPED;
         tsk_chg(task->Enext_exec);
     }
@@ -1665,33 +2995,34 @@ void scenario_wait_end(Task *task, Obj *obj)
 
 int scenario_is_running(void)
 {
-    return (script_pos == NULL) ? 0 : 1;
+    return (g_scenario_script_pos == NULL) ? 0 : 1;
 }
 
 short scenario_get_last_char(int style)
 {
-    return (style == (g_scenario_window_style & ~1)) ? progress.last_char : -1;
+    return (style == (g_scenario_window_style & ~1)) ? g_scenario_progress.last_char : -1;
 }
 
 void sc_wave_call(void)
 {
-    return_pos = (int)script_pos;
-    return_file_id = file_id;
-    file_id = g_scenario_arg_2;
-    PRINTF(("wavecall: %d\n", file_id));
-    progress.file_addr = wave_uty_get_addr(file_id);
-    seg_id = rom_file_get_segment(file_id);
-    addr_offset = scGetAddress(g_scenario_arg_1, file_id) - g_scenario_arg_1;
-    script_pos = scenario_to_pointer(g_scenario_arg_1);
+    g_scenario_return_pos = (int)g_scenario_script_pos;
+    g_scenario_return_file_id = g_scenario_file_id;
+    g_scenario_file_id = g_scenario_arg_2;
+    PRINTF(("wavecall: %d\n", g_scenario_file_id));
+    g_scenario_progress.file_addr = wave_uty_get_addr(g_scenario_file_id);
+    g_scenario_seg_id = rom_file_get_segment(g_scenario_file_id);
+    g_scenario_addr_offset = scGetAddress(g_scenario_arg_1, g_scenario_file_id) - g_scenario_arg_1;
+    g_scenario_script_pos = scenario_to_pointer(g_scenario_arg_1);
 }
 
 void sc_wave_return(void)
 {
-    file_id = return_file_id;
-    progress.file_addr = wave_uty_get_addr(file_id);
-    seg_id = rom_file_get_segment(file_id);
-    addr_offset = scGetAddress(return_pos, file_id) - return_pos;
-    script_pos = scenario_to_pointer(return_pos);
+    g_scenario_file_id = g_scenario_return_file_id;
+    g_scenario_progress.file_addr = wave_uty_get_addr(g_scenario_file_id);
+    g_scenario_seg_id = rom_file_get_segment(g_scenario_file_id);
+    g_scenario_addr_offset =
+        scGetAddress(g_scenario_return_pos, g_scenario_file_id) - g_scenario_return_pos;
+    g_scenario_script_pos = scenario_to_pointer(g_scenario_return_pos);
 }
 
 void sc_task_create(void)
@@ -1704,8 +3035,8 @@ void sc_ene_create(void)
     Task *task;
 
     task = tsk_create_model_file_from(g_ene_mgr.main_task, (TaskFunc)g_scenario_arg_1, 0,
-                                      g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f,
-                                      0.1f, 0, 0, 0);
+                                      g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f,
+                                      0.1f, 0.1f, 0, 0, 0);
 
     task->Eid = g_ene_mgr.next_id;
     g_ene_mgr.next_id++;
@@ -1721,8 +3052,8 @@ void sc_task_kill(void)
 
 void sc_wait(void)
 {
-    progress.wait_frames = g_scenario_arg_1;
-    state[0] = SCENARIO_WAIT;
+    g_scenario_progress.wait_frames = g_scenario_arg_1;
+    g_scenario_state[0] = SCENARIO_WAIT;
 }
 
 void sc_number_put(void)
@@ -1756,7 +3087,7 @@ void sc_sub(void)
 
 void sc_jump(void)
 {
-    scrunPrepare(*script_pos, file_id);
+    scrunPrepare(*g_scenario_script_pos, g_scenario_file_id);
 }
 
 void sc_chr_get_1p(void)
@@ -1779,7 +3110,7 @@ void sc_chr_get_2p(void)
 
 void scenario_set_wait_frames(int frames)
 {
-    progress.wait_frames = frames;
+    g_scenario_progress.wait_frames = frames;
 }
 
 void sc_sd_play(void)

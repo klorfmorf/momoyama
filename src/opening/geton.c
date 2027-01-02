@@ -24,24 +24,24 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f eye_points[4] = {
+Vec3f g_geton_eye_points[4] = {
     { 200.0f, -200.0f, 0.0f },
     { 200.0f, -120.0f, 150.0f },
     { 0.0f, 0.0f, 200.0f },
     { -100.0f, 100.0f, 200.0f },
 };
 
-static SplinePath eye_path = { 1, 2, 1.0f, eye_points };
+SplinePath g_geton_eye_path = { 1, 2, 1.0f, g_geton_eye_points };
 
-static unsigned short files[] = { FILE_SC_MIZUKI_TLB, FILE_IMPACT_BUST, FILE_GETON_BEAM, FILE_GETON_MACHINERY, FILE_IMPACT, FILE_SAKURA, FILE_SAKURA_UNI_TEX, FILE_LBALL, FILE_KIRAKIRA, FILE_GOEMON_WINK, FILE_DEBRIS, 0 };
+unsigned short g_geton_files[] = { FILE_SC_MIZUKI_TLB, FILE_IMPACT_BUST, FILE_GETON_BEAM, FILE_GETON_MACHINERY, FILE_IMPACT, FILE_SAKURA, FILE_SAKURA_UNI_TEX, FILE_LBALL, FILE_KIRAKIRA, FILE_GOEMON_WINK, FILE_DEBRIS, 0 };
 // <<<<< bss >>>>>
-static AnimeCam cam;
+AnimeCam g_geton_cam;
 // clang-format on
 
 void geton_load_files(void)
 {
     PRINTF(("インパクト乗り込みデモ: vram の展開 \n"));
-    wave_uty_load_list(files);
+    wave_uty_load_list(g_geton_files);
 }
 
 void geton_nop(void) {}
@@ -576,9 +576,9 @@ void geton_main(Task *task, ObjSolid *obj)
 
         case 9:
 #ifdef EUROPE
-            spline_get_pos(&point, &eye_path, (float)L->timer / 84.0f);
+            spline_get_pos(&point, &g_geton_eye_path, (float)L->timer / 84.0f);
 #else
-            spline_get_pos(&point, &eye_path, (float)L->timer / 100.0);
+            spline_get_pos(&point, &g_geton_eye_path, (float)L->timer / 100.0);
 #endif
             dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
             dracam_move_pos(L->camera, point.x, point.y, point.z);

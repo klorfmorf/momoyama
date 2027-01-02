@@ -20,62 +20,62 @@
 #include "sys/vram.h"
 #include "sys/wave_uty.h"
 #include "files/enums.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 // clang-format off
 
 // <<<<< data >>>>>
-static StageFloor castle_floors_0[] = {
+StageFloor g_stage_setup_siro_floors_0[] = {
     { 0x00, 0, 0 }, { 0x0C, 0, 1 }, { 0x02, 0, 0 }, { 0x03, 0, 0 }, { 0x04, 0, 0 }, { 0x05, 0, 0 }, { 0x06, 0, 0 },
     { 0x07, 0, 0 }, { 0x08, 0, 0 }, { 0x09, 0, 0 }, { 0x0A, 1, 0 }, { 0x0B, 1, 0 }, { 0x0C, 1, 1 }, { 0x0D, 1, 0 },
     { 0x0E, 1, 0 }, { 0x0F, 1, 0 }, { 0x10, 1, 0 }, { 0x11, 1, 0 }, { 0x12, 1, 0 }, { 0x1A, 1, 2 }, { 0x14, 1, 0 },
     { 0x15, 1, 0 }, { 0x16, 2, 0 }, { 0x1A, 2, 2 }, { 0x28, 2, 0 }, { 0xFF, 0, 0 },
 };
 
-static StageFloor castle_floors_1[] = {
+StageFloor g_stage_setup_siro_floors_1[] = {
     { 0x30, 0, 4 }, { 0x2F, 1, 0 }, { 0x31, 1, 0 }, { 0x32, 1, 0 }, { 0x33, 1, 0 }, { 0x34, 1, 0 }, { 0x35, 1, 0 },
     { 0x36, 1, 0 }, { 0x30, 1, 4 }, { 0x30, 1, 4 }, { 0x39, 1, 0 }, { 0x3A, 1, 0 }, { 0x3B, 1, 0 }, { 0x3C, 1, 3 },
     { 0x3C, 2, 3 }, { 0x3E, 2, 0 }, { 0x3F, 2, 0 }, { 0x40, 2, 0 }, { 0x41, 2, 0 }, { 0x42, 2, 0 }, { 0x43, 2, 0 },
     { 0x44, 2, 0 }, { 0x45, 2, 0 }, { 0x46, 2, 0 }, { 0x49, 2, 5 }, { 0x49, 3, 5 }, { 0xFF, 0, 0 },
 };
 
-static StageFloor castle_floors_2[] = {
+StageFloor g_stage_setup_siro_floors_2[] = {
     { 0x5A, 0, 0 }, { 0x5B, 0, 0 }, { 0x5C, 0, 0 }, { 0x5D, 0, 0 }, { 0x5E, 0, 0 }, { 0x5F, 0, 0 }, { 0x60, 1, 0 },
     { 0x61, 1, 0 }, { 0x62, 1, 0 }, { 0x63, 1, 0 }, { 0x64, 1, 0 }, { 0x65, 1, 0 }, { 0x66, 1, 0 }, { 0x67, 1, 0 },
     { 0x6E, 1, 0 }, { 0x68, 2, 0 }, { 0x69, 2, 0 }, { 0x6A, 2, 0 }, { 0x6B, 2, 0 }, { 0x6C, 2, 0 }, { 0x6D, 2, 0 },
     { 0x6F, 2, 6 }, { 0x6F, 3, 6 }, { 0x70, 3, 0 }, { 0x71, 3, 0 }, { 0xFF, 0, 0 },
 };
 
-static StageFloor castle_floors_3[] = {
+StageFloor g_stage_setup_siro_floors_3[] = {
     { 0x91, 0, 7 }, { 0x81, 1, 0 }, { 0x82, 1, 0 }, { 0x83, 1, 0 }, { 0x85, 1, 0 }, { 0x86, 1, 0 }, { 0x87, 1, 0 },
     { 0x89, 1, 0 }, { 0x91, 1, 7 }, { 0x98, 1, 8 }, { 0x8A, 2, 9 }, { 0x8B, 2, 0 }, { 0x8C, 2, 0 }, { 0x8D, 2, 0 },
     { 0x8E, 2, 0 }, { 0x90, 2, 0 }, { 0x91, 2, 7 }, { 0x91, 2, 7 }, { 0x94, 2, 0 }, { 0x95, 2, 0 }, { 0x96, 2, 0 },
     { 0x97, 2, 0 }, { 0x98, 2, 8 }, { 0x99, 2, 0 }, { 0x8A, 3, 9 }, { 0x9D, 3, 0 }, { 0xFF, 0, 0 },
 };
 
-static StageFloor castle_floors_4[] = {
+StageFloor g_stage_setup_siro_floors_4[] = {
     { 0xB3, 0, 0 }, { 0xB4, 0, 0 }, { 0xBF, 0, 0 }, { 0xC0, 0, 0 }, { 0xC1, 0, 0 }, { 0xA8, 1, 0 }, { 0xA9, 1, 0 },
     { 0xAA, 1, 0 }, { 0xAB, 1, 0 }, { 0xAC, 1, 0 }, { 0xAD, 1, 0 }, { 0xAE, 1, 0 }, { 0xAF, 1, 0 }, { 0xB0, 1, 0 },
     { 0xB1, 1, 0 }, { 0xB2, 1, 0 }, { 0xB5, 1, 0 }, { 0xB6, 1, 0 }, { 0xB7, 1, 0 }, { 0xB8, 1, 0 }, { 0xB9, 1, 0 },
     { 0xBA, 1, 0 }, { 0xBB, 1, 0 }, { 0xBC, 1, 0 }, { 0xBD, 1, 0 }, { 0xBE, 1, 0 }, { 0xFF, 0, 0 },
 };
 
-static StageFloor *castle_floors[5] = {
-    castle_floors_0,
-    castle_floors_1,
-    castle_floors_2,
-    castle_floors_3,
-    castle_floors_4,
+StageFloor *g_stage_setup_siro_floors[5] = {
+    g_stage_setup_siro_floors_0,
+    g_stage_setup_siro_floors_1,
+    g_stage_setup_siro_floors_2,
+    g_stage_setup_siro_floors_3,
+    g_stage_setup_siro_floors_4,
 };
 
-ObjSpritePart g_minimap_frames[] = {
+ObjSpritePart g_stage_setup_minimap_frames[] = {
     { 0xC001, 64, 32, 0, 0, 0x0, 0x0 },
     { 0xC002, 64, 64, 0, 0, 0x0, 0x0 },
     { 0xC003, 8, 8, 0, 0, 0x300, 0x300 },
     { 0xC004, 16, 32, 0, 0, 0x600, 0x0 },
 };
 
-ObjSpritePart g_minimap_arrows[] = {
+ObjSpritePart g_stage_setup_minimap_arrows[] = {
     { 0xC005, 8, 8, 0, 0, 0x0, 0x300 },
     { 0xC005, 8, 8, 0, 0, 0x100, 0x300 },
     { 0xC005, 8, 8, 0, 0, 0x200, 0x300 },
@@ -94,7 +94,7 @@ ObjSpritePart g_minimap_arrows[] = {
     { 0xC005, 8, 8, 0, 0, 0x700, 0x300 },
 };
 
-ObjSpriteTex g_minimap_textures[] = {
+ObjSpriteTex g_stage_setup_minimap_textures[] = {
     { 64, 32, 0x10, 0, 0, NULL, 0x0, 0 },
     { 64, 32, 0x10, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
     { 64, 64, 0x1, 0, 0, (void *) FILE_SEGMENT_ADDR, 0x0, 0 },
@@ -103,13 +103,13 @@ ObjSpriteTex g_minimap_textures[] = {
     { 64, 32, 0x10, 0, 0, g_status_tex_camera, FILE_STATUS_UNI_TEX, 0 },
 };
 
-static unsigned short area_starts_road[6] = { 0, 6, 13, 20, 30, 0xFFFF };
+unsigned short g_stage_setup_area_starts_douchu[6] = { 0, 6, 13, 20, 30, 0xFFFF };
 
-static unsigned short area_starts_castle[6] = { 0, 47, 90, 128, 168, 0xFFFF };
+unsigned short g_stage_setup_area_starts_siro[6] = { 0, 47, 90, 128, 168, 0xFFFF };
 
-static unsigned short area_starts_town[6] = { 0, 9, 9, 23, 27, 0xFFFF };
+unsigned short g_stage_setup_area_starts_machi[6] = { 0, 9, 9, 23, 27, 0xFFFF };
 
-static StageIdleType idle_types[] = {
+StageIdleType g_stage_setup_idle_types[] = {
     { 0x12E, PL_IDLE_HOT }, { 0x12F, PL_IDLE_HOT }, { 0x14A, PL_IDLE_HOT },
     { 0x85, PL_IDLE_HOT }, { 0x8B, PL_IDLE_HOT }, { 0x95, PL_IDLE_HOT },
     { 0x97, PL_IDLE_HOT }, { 0xBB, PL_IDLE_HOT }, { 0x14B, PL_IDLE_COLD },
@@ -264,10 +264,10 @@ void stage_setup_set_area(void)
 
     stage_setup_set_idle_type();
 
-    if (g_sys->stage_group == STAGE_GROUP_ROAD || g_sys->stage_group == STAGE_GROUP_CASTLE
-        || g_sys->stage_group == STAGE_GROUP_TOWN) {
-        if (g_sys->stage_group == STAGE_GROUP_ROAD) {
-            while (area_starts_road[i] <= g_sys->stage_nai_no) {
+    if (g_sys->stage_group == STAGE_GROUP_DOUCHU || g_sys->stage_group == STAGE_GROUP_SIRO
+        || g_sys->stage_group == STAGE_GROUP_MACHI) {
+        if (g_sys->stage_group == STAGE_GROUP_DOUCHU) {
+            while (g_stage_setup_area_starts_douchu[i] <= g_sys->stage_nai_no) {
                 i++;
             }
 
@@ -275,8 +275,8 @@ void stage_setup_set_area(void)
             g_sys->SIRO_NO = g_sys->area;
         }
 
-        if (g_sys->stage_group == STAGE_GROUP_CASTLE) {
-            while (area_starts_castle[i] <= g_sys->stage_nai_no) {
+        if (g_sys->stage_group == STAGE_GROUP_SIRO) {
+            while (g_stage_setup_area_starts_siro[i] <= g_sys->stage_nai_no) {
                 i++;
             }
 
@@ -286,7 +286,7 @@ void stage_setup_set_area(void)
             i = 0;
             place = 0;
 
-            stages = castle_floors[g_sys->SIRO_NO];
+            stages = g_stage_setup_siro_floors[g_sys->SIRO_NO];
             while (stages[i].stage_no != g_sys->stage_no && stages[i].stage_no != 0xFF) {
                 i++;
                 place++;
@@ -301,7 +301,7 @@ void stage_setup_set_area(void)
             if (stages[i].stage_no != 0xFF) {
                 g_sys_real.floor_split = stages[i].split;
                 if (g_sys_real.floor_split == 0) {
-                    g_sys->floor = castle_floors[g_sys->SIRO_NO][i].floor;
+                    g_sys->floor = g_stage_setup_siro_floors[g_sys->SIRO_NO][i].floor;
                     g_sys->room = place;
                     PRINTF(("FLOOR_ROOM_NO %d\n", place));
                     g_save.area_map_flags[g_sys->SIRO_NO][g_sys->floor * 8 + g_sys->room / 8] |=
@@ -314,8 +314,8 @@ void stage_setup_set_area(void)
             }
         }
 
-        if (g_sys->stage_group == STAGE_GROUP_TOWN) {
-            while (area_starts_town[i] <= g_sys->stage_nai_no) {
+        if (g_sys->stage_group == STAGE_GROUP_MACHI) {
+            while (g_stage_setup_area_starts_machi[i] <= g_sys->stage_nai_no) {
                 i++;
             }
 
@@ -348,7 +348,9 @@ void stage_setup_load_stage_pl(Task *parent, unsigned short stage_no)
     PRINTF(("DEBUG 4\n"));
     g_sys->skybox_mgr_task = NULL;
 
-    if (((unsigned int *)g_backdrops[g_sys->table_stage_group])[g_sys->table_stage_nai_no] != 0) {
+    if (((unsigned int *)
+             g_stage_main_backdrops[g_sys->table_stage_group])[g_sys->table_stage_nai_no]
+        != 0) {
         g_sys->skybox_mgr_task = tsk_create_last_from(parent, stage_main_backdrop_init, 0);
     }
 
@@ -432,7 +434,9 @@ void stage_setup_load_stage(Task *task, unsigned short stage_no)
     stage_main_load_files(0);
     g_sys->skybox_mgr_task = NULL;
 
-    if (((unsigned int *)g_backdrops[g_sys->table_stage_group])[g_sys->table_stage_nai_no] != 0) {
+    if (((unsigned int *)
+             g_stage_main_backdrops[g_sys->table_stage_group])[g_sys->table_stage_nai_no]
+        != 0) {
         g_sys->skybox_mgr_task = tsk_create_last_from(task, stage_main_backdrop_init, 0);
     }
 
@@ -515,7 +519,7 @@ void stage_setup_update_floor(void)
 {
     int set = 1;
 
-    if (g_sys_real.stage_group != STAGE_GROUP_CASTLE) {
+    if (g_sys_real.stage_group != STAGE_GROUP_SIRO) {
         return;
     }
 
@@ -645,9 +649,9 @@ void stage_setup_set_idle_type(void)
 
     g_sys_real.stage_pl_idle_type = PL_IDLE_NORMAL;
     i = 0;
-    while (idle_types[i].stage_no != 0xFFFF) {
-        if (g_sys_real.stage_no == idle_types[i].stage_no) {
-            g_sys_real.stage_pl_idle_type = idle_types[i].type;
+    while (g_stage_setup_idle_types[i].stage_no != 0xFFFF) {
+        if (g_sys_real.stage_no == g_stage_setup_idle_types[i].stage_no) {
+            g_sys_real.stage_pl_idle_type = g_stage_setup_idle_types[i].type;
             return;
         }
 

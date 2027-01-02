@@ -23,45 +23,45 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static float head_delta_x;
-static float head_delta_y;
-static float head_delta_z;
-static Controller *move_pad;
-static Controller pad_copy;
-unsigned short g_wall_obj_kind;
-static unsigned short floor_result;
-ObjSolid *g_wall_model;
-ObjSolid *g_ground_model;
-ObjSolid *g_ledge_model;
-Task *g_wall_task;
-Task *g_ground_task;
-Task *g_water_task;
-unsigned short g_wall_kind;
-unsigned short g_ground_kind;
-unsigned short g_ledge_kind;
-unsigned short g_water_kind;
-unsigned char g_water_hit;
-Vec3f g_ground_normal;
-static int unused_1;
-Vec3f g_ground_point;
-float g_plane_normal_x;
-float g_plane_normal_y;
-float g_plane_normal_z;
-float g_plane_point_x;
-float g_plane_point_y;
-float g_plane_point_z;
-float g_wall_normal_x;
-float g_wall_normal_y;
-float g_wall_normal_z;
-float g_water_normal_x;
-float g_water_normal_y;
-float g_water_normal_z;
-static int unused_2;
-Vec3f g_head_move;
-static int unused_3;
-static Vec3f body_move;
-float g_water_height;
-unsigned char g_steer_mode;
+float g_pl_move_head_delta_x;
+float g_pl_move_head_delta_y;
+float g_pl_move_head_delta_z;
+Controller *g_pl_move_pad;
+Controller g_pl_move_pad_copy;
+unsigned short g_pl_move_wall_obj_kind;
+unsigned short g_pl_move_floor_result;
+ObjSolid *g_pl_move_wall_model;
+ObjSolid *g_pl_move_ground_model;
+ObjSolid *g_pl_move_ledge_model;
+Task *g_pl_move_wall_task;
+Task *g_pl_move_ground_task;
+Task *g_pl_move_water_task;
+unsigned short g_pl_move_wall_kind;
+unsigned short g_pl_move_ground_kind;
+unsigned short g_pl_move_ledge_kind;
+unsigned short g_pl_move_water_kind;
+unsigned char g_pl_move_water_hit;
+Vec3f g_pl_move_ground_normal;
+int g_pl_move_unused_1;
+Vec3f g_pl_move_ground_point;
+float g_pl_move_plane_normal_x;
+float g_pl_move_plane_normal_y;
+float g_pl_move_plane_normal_z;
+float g_pl_move_plane_point_x;
+float g_pl_move_plane_point_y;
+float g_pl_move_plane_point_z;
+float g_pl_move_wall_normal_x;
+float g_pl_move_wall_normal_y;
+float g_pl_move_wall_normal_z;
+float g_pl_move_water_normal_x;
+float g_pl_move_water_normal_y;
+float g_pl_move_water_normal_z;
+int g_pl_move_unused_2;
+Vec3f g_pl_move_head_move;
+int g_pl_move_unused_3;
+Vec3f g_pl_move_body_move;
+float g_pl_move_water_height;
+unsigned char g_pl_move_steer_mode;
 // clang-format on
 
 int pl_move_update(Task *task, float max_speed, float speed)
@@ -84,9 +84,9 @@ int pl_move_update(Task *task, float max_speed, float speed)
     short pitch;
 
     lead = g_pl_1_sld;
-    head_delta_x = lead->tx;
-    head_delta_y = lead->ty;
-    head_delta_z = lead->tz;
+    g_pl_move_head_delta_x = lead->tx;
+    g_pl_move_head_delta_y = lead->ty;
+    g_pl_move_head_delta_z = lead->tz;
 
     if (camera->Cactive == 0) {
         camera = task->Pcamera = g_cam_task;
@@ -118,9 +118,9 @@ int pl_move_update(Task *task, float max_speed, float speed)
         task->Ppushed = 0;
     }
 
-    floor_result = 0;
-    g_steer_mode = 0;
-    g_water_hit = 0;
+    g_pl_move_floor_result = 0;
+    g_pl_move_steer_mode = 0;
+    g_pl_move_water_hit = 0;
 
     if (camera->Cfreeze_pl) {
         task->Pvel_x = task->Pvel_y = task->Pvel_z = 0.0f;
@@ -128,8 +128,8 @@ int pl_move_update(Task *task, float max_speed, float speed)
         return 0;
     }
 
-    move_pad = &g_sys_real.pl_controller[task->Pjoypad];
-    pad_copy = *move_pad;
+    g_pl_move_pad = &g_sys_real.pl_controller[task->Pjoypad];
+    g_pl_move_pad_copy = *g_pl_move_pad;
     heading = pl_move_walk(task, max_speed, speed);
 
     if (task->Pledge_kind) {
@@ -152,83 +152,86 @@ int pl_move_update(Task *task, float max_speed, float speed)
         task->Pvertical_speed = 0.0f;
     }
 
-    g_ground_kind = 0;
-    body_move.x = task->Pvel_x;
-    body_move.y = task->Pvel_y;
-    body_move.z = task->Pvel_z;
-    pl_col_check(task, &g_head_move, &body_move);
+    g_pl_move_ground_kind = 0;
+    g_pl_move_body_move.x = task->Pvel_x;
+    g_pl_move_body_move.y = task->Pvel_y;
+    g_pl_move_body_move.z = task->Pvel_z;
+    pl_col_check(task, &g_pl_move_head_move, &g_pl_move_body_move);
 
-    if (task->Pmermaid && !g_water_kind
-        && (!g_water_hit || g_water_height < task->Pcontrol->water_height)) {
-        check = g_water_height;
+    if (task->Pmermaid && !g_pl_move_water_kind
+        && (!g_pl_move_water_hit || g_pl_move_water_height < task->Pcontrol->water_height)) {
+        check = g_pl_move_water_height;
         hi = task->Pcontrol->water_height;
         PRINTF(("DEBUG WATER HI2 check [%f] hi [%f]\n", check, hi));
         task->Pvertical_speed = 0;
         task->Pground_normal.z = 0;
         task->Pground_normal.x = 0;
 
-        g_head_move.z = 0;
-        g_head_move.y = 0;
-        g_head_move.x = 0;
+        g_pl_move_head_move.z = 0;
+        g_pl_move_head_move.y = 0;
+        g_pl_move_head_move.x = 0;
 
-        body_move.z = 0;
-        body_move.y = 0;
-        body_move.x = 0;
+        g_pl_move_body_move.z = 0;
+        g_pl_move_body_move.y = 0;
+        g_pl_move_body_move.x = 0;
 
-        g_ground_normal.x = 0;
-        g_ground_normal.z = 0;
+        g_pl_move_ground_normal.x = 0;
+        g_pl_move_ground_normal.z = 0;
         task->Pcontrol->swim_speed = 0;
-        pl_col_check(task, &g_head_move, &body_move);
+        pl_col_check(task, &g_pl_move_head_move, &g_pl_move_body_move);
 
-        if (task->Pground_kind && !g_ground_kind && 0.0f < g_head_move.y) {
-            g_head_move.y = 0.0f;
+        if (task->Pground_kind && !g_pl_move_ground_kind && 0.0f < g_pl_move_head_move.y) {
+            g_pl_move_head_move.y = 0.0f;
         }
 
         task->Pground_normal.y = 1.0f;
-        g_ground_normal.y = 1.0f;
+        g_pl_move_ground_normal.y = 1.0f;
         task->Pcontrol->swim_pitch = 0;
     }
 
-    floor_result = pl_move_find_floor(task, &body_move, &g_head_move);
-    task->Pvel_x = g_head_move.x;
-    task->Pvel_y = g_head_move.y;
-    task->Pvel_z = g_head_move.z;
-    task->Pcontrol->raw_vel_x = body_move.x;
-    task->Pcontrol->raw_vel_y = body_move.y;
-    task->Pcontrol->raw_vel_z = body_move.z;
+    g_pl_move_floor_result = pl_move_find_floor(task, &g_pl_move_body_move, &g_pl_move_head_move);
+    task->Pvel_x = g_pl_move_head_move.x;
+    task->Pvel_y = g_pl_move_head_move.y;
+    task->Pvel_z = g_pl_move_head_move.z;
+    task->Pcontrol->raw_vel_x = g_pl_move_body_move.x;
+    task->Pcontrol->raw_vel_y = g_pl_move_body_move.y;
+    task->Pcontrol->raw_vel_z = g_pl_move_body_move.z;
 
 #ifndef JAPAN_0
-    if (g_water_kind && !task->Pmermaid) {
-        task->Pcontrol->vel_len =
-            sqrtf(g_head_move.z * g_head_move.z + g_head_move.x * g_head_move.x);
+    if (g_pl_move_water_kind && !task->Pmermaid) {
+        task->Pcontrol->vel_len = sqrtf(g_pl_move_head_move.z * g_pl_move_head_move.z
+                                        + g_pl_move_head_move.x * g_pl_move_head_move.x);
     } else
 #endif
 
-        if (g_steer_mode == 0) {
-        dist = sqrtf(g_head_move.z * g_head_move.z
-                     + (g_head_move.x * g_head_move.x + g_head_move.y * g_head_move.y));
+        if (g_pl_move_steer_mode == 0) {
+        dist = sqrtf(g_pl_move_head_move.z * g_pl_move_head_move.z
+                     + (g_pl_move_head_move.x * g_pl_move_head_move.x
+                        + g_pl_move_head_move.y * g_pl_move_head_move.y));
         task->Pcontrol->vel_len = dist;
 #ifdef JAPAN_0
-    } else if (g_steer_mode == 1) {
+    } else if (g_pl_move_steer_mode == 1) {
 #else
-    } else if (g_steer_mode == 1 && !(task->Pcontrol->slide_flags & 1)) {
+    } else if (g_pl_move_steer_mode == 1 && !(task->Pcontrol->slide_flags & 1)) {
 #endif
         task->Pcontrol->vel_len = task->Pvel_y;
         task->Pvel_x = 0;
         task->Pvel_z = 0;
     }
 
-    if (g_ground_kind || (g_water_kind && !task->Pmermaid)) {
-        task->Pground_normal.x = g_ground_normal.x;
-        task->Pground_normal.y = g_ground_normal.y;
-        task->Pground_normal.z = g_ground_normal.z;
+    if (g_pl_move_ground_kind || (g_pl_move_water_kind && !task->Pmermaid)) {
+        task->Pground_normal.x = g_pl_move_ground_normal.x;
+        task->Pground_normal.y = g_pl_move_ground_normal.y;
+        task->Pground_normal.z = g_pl_move_ground_normal.z;
     }
 
-    if (g_ledge_kind || ((g_ground_kind || g_ledge_kind) && task->Pvertical_speed <= 0.0f)) {
+    if (g_pl_move_ledge_kind
+        || ((g_pl_move_ground_kind || g_pl_move_ledge_kind) && task->Pvertical_speed <= 0.0f)) {
         task->Pvertical_speed = 0.0f;
     }
 
-    if (!task->Pmermaid && (!(g_ground_kind || g_ledge_kind) || 0.0f < task->Pvertical_speed)) {
+    if (!task->Pmermaid
+        && (!(g_pl_move_ground_kind || g_pl_move_ledge_kind) || 0.0f < task->Pvertical_speed)) {
         task->Pvertical_speed += task->Pcontrol->gravity;
 
         if (task->Pvertical_speed < -8.0f) {
@@ -236,14 +239,14 @@ int pl_move_update(Task *task, float max_speed, float speed)
         }
     }
 
-    if (g_water_kind) {
+    if (g_pl_move_water_kind) {
         task->Pcontrol->slide_flags = 0;
 
         if ((task->Pcontrol->water_kind & 0x80) || 0.0f <= task->Pvertical_speed) {
-            g_water_kind |= 0x80;
+            g_pl_move_water_kind |= 0x80;
         }
 
-        if (!(g_water_kind & 0x80) || head->sy * 40.0f < g_water_height) {
+        if (!(g_pl_move_water_kind & 0x80) || head->sy * 40.0f < g_pl_move_water_height) {
             if (!task->Pmermaid && task->Pvertical_speed < 0.0f) {
                 task->Pvertical_speed *= 0.8;
             }
@@ -257,48 +260,48 @@ int pl_move_update(Task *task, float max_speed, float speed)
                 task->Pvertical_speed = 0;
             }
 
-            g_water_kind &= ~0x80;
+            g_pl_move_water_kind &= ~0x80;
         } else {
-            if (!g_ground_kind) {
+            if (!g_pl_move_ground_kind) {
                 file = trig_sin(g_sys_real.game_loops_count << 5);
                 bob = file * 7.0f;
                 task->Pvertical_speed =
-                    (g_water_height - 40.0f * g_pl_1_sld->sy * 0.5) + g_pl_1_sld->sy * bob;
+                    (g_pl_move_water_height - 40.0f * g_pl_1_sld->sy * 0.5) + g_pl_1_sld->sy * bob;
             }
 
-            g_water_kind |= 0x80;
+            g_pl_move_water_kind |= 0x80;
         }
 
-        task->Pcontrol->water_task = g_water_task;
-    } else if (task->Pcontrol->water_kind && !g_ground_kind) {
+        task->Pcontrol->water_task = g_pl_move_water_task;
+    } else if (task->Pcontrol->water_kind && !g_pl_move_ground_kind) {
         task->Pvertical_speed *= 0.5;
     }
 
-    task->Pcontrol->water_height = g_water_height;
+    task->Pcontrol->water_height = g_pl_move_water_height;
 
-    if (g_wall_kind) {
+    if (g_pl_move_wall_kind) {
         task->Pcontrol->held_dir.x = task->Pcontrol->held_dir.y = task->Pcontrol->held_dir.z = 0.0f;
     }
 
-    if (g_water_hit) {
+    if (g_pl_move_water_hit) {
         atk_main_start(task, ATK_KIND_WATER_CROWN);
         atk_main_start(task, ATK_KIND_WATER_CROWN_SPLASH);
     }
 
-    task->Pcontrol->water_kind = g_water_kind;
-    task->Pcontrol->water_hit = g_water_hit;
-    task->Pfloor_normal.x = g_plane_normal_x;
-    task->Pfloor_normal.y = g_plane_normal_y;
-    task->Pfloor_normal.z = g_plane_normal_z;
-    task->Pcontrol->contact_x = g_plane_point_x;
-    task->Pcontrol->contact_y = g_plane_point_y;
-    task->Pcontrol->contact_z = g_plane_point_z;
-    task->Pwall_normal.x = g_wall_normal_x;
-    task->Pwall_normal.y = g_wall_normal_y;
-    task->Pwall_normal.z = g_wall_normal_z;
-    task->Pcontrol->water_normal[0] = g_water_normal_x;
-    task->Pcontrol->water_normal[1] = g_water_normal_y;
-    task->Pcontrol->water_normal[2] = g_water_normal_z;
+    task->Pcontrol->water_kind = g_pl_move_water_kind;
+    task->Pcontrol->water_hit = g_pl_move_water_hit;
+    task->Pfloor_normal.x = g_pl_move_plane_normal_x;
+    task->Pfloor_normal.y = g_pl_move_plane_normal_y;
+    task->Pfloor_normal.z = g_pl_move_plane_normal_z;
+    task->Pcontrol->contact_x = g_pl_move_plane_point_x;
+    task->Pcontrol->contact_y = g_pl_move_plane_point_y;
+    task->Pcontrol->contact_z = g_pl_move_plane_point_z;
+    task->Pwall_normal.x = g_pl_move_wall_normal_x;
+    task->Pwall_normal.y = g_pl_move_wall_normal_y;
+    task->Pwall_normal.z = g_pl_move_wall_normal_z;
+    task->Pcontrol->water_normal[0] = g_pl_move_water_normal_x;
+    task->Pcontrol->water_normal[1] = g_pl_move_water_normal_y;
+    task->Pcontrol->water_normal[2] = g_pl_move_water_normal_z;
 
     if (!task->Pmermaid) {
         task->Pcontrol->swim_yaw = task->Pangle << 6;
@@ -312,13 +315,13 @@ int pl_move_update(Task *task, float max_speed, float speed)
         task->Pcontrol->swim_pitch = pitch;
     }
 
-    task->Pwall_group = g_wall_kind;
-    task->Pwall_solid = g_wall_model;
-    task->Pcontrol->wall_task = g_wall_task;
-    task->Pground_kind = g_ground_kind;
-    task->Pfloor_solid = g_ground_model;
-    task->Pcontrol->floor_task = g_ground_task;
-    task->Pledge_kind = g_ledge_kind;
+    task->Pwall_group = g_pl_move_wall_kind;
+    task->Pwall_solid = g_pl_move_wall_model;
+    task->Pcontrol->wall_task = g_pl_move_wall_task;
+    task->Pground_kind = g_pl_move_ground_kind;
+    task->Pfloor_solid = g_pl_move_ground_model;
+    task->Pcontrol->floor_task = g_pl_move_ground_task;
+    task->Pledge_kind = g_pl_move_ledge_kind;
 }
 
 int pl_move_apply(Task *task)
@@ -332,25 +335,26 @@ int pl_move_apply(Task *task)
         return 0;
     }
 
-    head->tx += g_head_move.x;
-    head->ty += g_head_move.y;
-    head->tz += g_head_move.z;
+    head->tx += g_pl_move_head_move.x;
+    head->ty += g_pl_move_head_move.y;
+    head->tz += g_pl_move_head_move.z;
 
-    body->tx += body_move.x;
-    body->ty += body_move.y;
-    body->tz += body_move.z;
+    body->tx += g_pl_move_body_move.x;
+    body->ty += g_pl_move_body_move.y;
+    body->tz += g_pl_move_body_move.z;
 
-    head_delta_x = g_pl_1_sld->tx - head_delta_x;
-    head_delta_z = g_pl_1_sld->tz - head_delta_z;
+    g_pl_move_head_delta_x = g_pl_1_sld->tx - g_pl_move_head_delta_x;
+    g_pl_move_head_delta_z = g_pl_1_sld->tz - g_pl_move_head_delta_z;
 
     if (task->Pcontrol->water_kind && !task->Pmermaid) {
-        head_delta_y = 0;
+        g_pl_move_head_delta_y = 0;
     } else {
-        head_delta_y = g_pl_1_sld->ty - head_delta_y;
+        g_pl_move_head_delta_y = g_pl_1_sld->ty - g_pl_move_head_delta_y;
     }
 
-    g_cam_obj->Opl_dist = sqrtf(head_delta_x * head_delta_x + head_delta_y * head_delta_y
-                                + head_delta_z * head_delta_z);
+    g_cam_obj->Opl_dist = sqrtf(g_pl_move_head_delta_x * g_pl_move_head_delta_x
+                                + g_pl_move_head_delta_y * g_pl_move_head_delta_y
+                                + g_pl_move_head_delta_z * g_pl_move_head_delta_z);
 
     switch (task->Pcontrol->up_mode) {
         case PL_UP_STRAIGHT:
@@ -429,7 +433,7 @@ unsigned short pl_move_walk(Task *task, float max_speed, float speed)
     }
 
     if (task->Pcontrol->slide_flags & 1) {
-        speed = move_pad->stick_magnitude;
+        speed = g_pl_move_pad->stick_magnitude;
         max_speed = 4.0f;
     }
 
@@ -807,7 +811,7 @@ int pl_move_read_stick(Task *task, float speed)
         return ANGLE_NONE;
     }
 
-    pad = move_pad;
+    pad = g_pl_move_pad;
     if (pad->stick_magnitude == 0.0f && !(task->Pcontrol->forced_move & 1)) {
         g_cam_task->Cswing_away = 0;
         task->Pcontrol->held_dir_frames = 0;
@@ -848,7 +852,7 @@ int pl_move_by_view(Task *task, float *move, float dir_x, float dir_y, float spe
     dir.x = key->eye.x - key->at.x;
     dir.y = key->eye.y - key->at.y;
     dir.z = key->eye.z - key->at.z;
-    stick_angle = trig_atan2(move_pad->stick_y, move_pad->stick_x);
+    stick_angle = trig_atan2(g_pl_move_pad->stick_y, g_pl_move_pad->stick_x);
     math_normalize(&dir);
     math_world_to_dir(view, (Vec3f *)local, &dir);
 
@@ -858,7 +862,7 @@ int pl_move_by_view(Task *task, float *move, float dir_x, float dir_y, float spe
 
     timer = task->Pcontrol->held_dir_frames;
     if (timer == 0 || (view->x == 0.0f && view->z == 0.0f) || (local[0] == 0.0f && local[1] == 0.0f)
-        || move_pad->stick_magnitude < 0.3
+        || g_pl_move_pad->stick_magnitude < 0.3
         || ((task->Pcontrol->held_stick_angle - stick_angle + 5) & ANGLE_MASK) > 10) {
         view->x = dir.x;
         view->y = dir.y;
@@ -960,7 +964,7 @@ unsigned short pl_move_swim_steer(Task *task, float *vel)
     float facing[3];
     float sin;
     float cos;
-    unsigned short turn = (int)(move_pad->stick_x * 96.0f);
+    unsigned short turn = (int)(g_pl_move_pad->stick_x * 96.0f);
     unsigned short pitch;
     unsigned short angle;
 
@@ -982,7 +986,7 @@ unsigned short pl_move_swim_steer(Task *task, float *vel)
     vel[2] = trig_cosf(task->Pcontrol->swim_yaw);
     vel[1] = 0.0f;
 
-    pitch = (int)(move_pad->stick_y * (-71680.0f / 3));
+    pitch = (int)(g_pl_move_pad->stick_y * (-71680.0f / 3));
     angle =
         ((task->Pcontrol->water_height < 10.0f) ? 0x800 : 0) + pitch - task->Pcontrol->swim_pitch;
     if ((short)angle > 0x300) {
@@ -1065,10 +1069,10 @@ unsigned short pl_move_find_floor(Task *task, Vec3f *out, Vec3f *move)
         y = (task->Pcontrol->body_height - 40.0f) * model->sy + y;
     }
 
-    if (task->Pmermaid == 0 && g_ground_kind == 0
+    if (task->Pmermaid == 0 && g_pl_move_ground_kind == 0
         && (task->Pstate < PL_STATE_LADDER_CLIMB_UP
             || task->Pstate >= PL_STATE_LADDER_CLIMB_ONTO_TOP_START)) {
-        if (!(ABS(task->Pfloor_normal.y) < 1e-05) || g_water_kind != 0) {
+        if (!(ABS(task->Pfloor_normal.y) < 1e-05) || g_pl_move_water_kind != 0) {
             a = task->Pfloor_normal.z;
             d = task->Pcontrol->contact_z * a
               + (task->Pfloor_normal.x * task->Pcontrol->contact_x
@@ -1112,17 +1116,18 @@ unsigned short pl_move_find_floor(Task *task, Vec3f *out, Vec3f *move)
         }
 
         if (ray.result == COL_HIT && -(y - bottom) < ray.ans_y) {
-            a = g_plane_normal_x * g_plane_point_x + g_plane_normal_y * g_plane_point_y
-              + g_plane_normal_z * g_plane_point_z;
+            a = g_pl_move_plane_normal_x * g_pl_move_plane_point_x
+              + g_pl_move_plane_normal_y * g_pl_move_plane_point_y
+              + g_pl_move_plane_normal_z * g_pl_move_plane_point_z;
             bottom = y + ray.ans_y;
             surface = ray.normal.x * x + ray.normal.y * bottom + ray.normal.z * z;
             if (!(ABS(a - surface) < 1e-05)) {
-                g_plane_normal_x = ray.normal.x;
-                g_plane_normal_y = ray.normal.y;
-                g_plane_normal_z = ray.normal.z;
-                g_plane_point_x = x + ray.hit_x;
-                g_plane_point_y = y + ray.ans_y;
-                g_plane_point_z = z + ray.hit_z;
+                g_pl_move_plane_normal_x = ray.normal.x;
+                g_pl_move_plane_normal_y = ray.normal.y;
+                g_pl_move_plane_normal_z = ray.normal.z;
+                g_pl_move_plane_point_x = x + ray.hit_x;
+                g_pl_move_plane_point_y = y + ray.ans_y;
+                g_pl_move_plane_point_z = z + ray.hit_z;
             }
 
             y += ray.ans_y;

@@ -32,17 +32,17 @@
 // clang-format off
 
 // <<<<< data >>>>>
-PlAnimFrame g_ring_anim[] = {
+PlAnimFrame g_atk_effect_ring_anim[] = {
     { (unsigned int) g_effect_uni_tex_ring, 1 },
     { 0, 0 },
 };
 
-static PlAnimFrame sword_shield_anim[] = {
+PlAnimFrame g_atk_effect_sword_shield_anim[] = {
     { (unsigned int) g_effect_uni_tex_glow, 1 },
     { 0, 0 },
 };
 
-PlAnimFrame g_smoke_anim[] = {
+PlAnimFrame g_atk_effect_smoke_anim[] = {
     { (unsigned int) g_item_effect_tex_smoke_1, 2 },
     { (unsigned int) g_item_effect_tex_smoke_2, 2 },
     { (unsigned int) g_item_effect_tex_smoke_3, 2 },
@@ -56,7 +56,7 @@ PlAnimFrame g_smoke_anim[] = {
     { 0, 0 },
 };
 
-static PlAnimFrame flame_koban_burst_anim[10] = {
+PlAnimFrame g_atk_effect_flame_koban_burst_anim[10] = {
     { (unsigned int) g_item_effect_tex_explosion_1, 2 },
     { (unsigned int) g_item_effect_tex_explosion_2, 2 },
     { (unsigned int) g_item_effect_tex_explosion_3, 2 },
@@ -69,7 +69,7 @@ static PlAnimFrame flame_koban_burst_anim[10] = {
     { (unsigned int) g_item_effect_tex_explosion_10, 2 },
 };
 
-static unsigned int glist_flags[] = {
+unsigned int g_atk_effect_glist_flags[] = {
     0,
     ANIME_GLIST_LOOKAT,
     ANIME_GLIST_COPY,
@@ -80,13 +80,13 @@ static unsigned int glist_flags[] = {
     ANIME_GLIST_LOOKAT | ANIME_GLIST_COPY | ANIME_GLIST_RELOAD,
 };
 
-static ObjSetup cam_flash_model = { ANIME_MODEL(g_ebisumaru_camera_flash_dl), 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EBISUMARU, 0, 7 };
+ObjSetup g_atk_effect_cam_flash_model = { ANIME_MODEL(g_ebisumaru_camera_flash_dl), 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EBISUMARU, 0, 7 };
 
-static ObjSetup unused_model = { (unsigned int) g_effect_uni_unused_anim + ANIME_KIND_ANIME, g_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 5 };
+ObjSetup g_atk_effect_unused_model = { (unsigned int) g_effect_uni_unused_anim + ANIME_KIND_ANIME, g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 5 };
 
-static ObjSetup backpack_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.02f, 0.02f, 0.02f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 10 };
+ObjSetup g_atk_effect_backpack_puff_model = { ANIME_MODEL(g_effect_uni_smoke_dl), 0, 0.02f, 0.02f, 0.02f, 0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT, 10 };
 
-Gfx g_xlu_prim_dl[] = {
+Gfx g_atk_effect_xlu_prim_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -100,20 +100,20 @@ Gfx g_xlu_prim_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_yellow_dl[3] = {
-    gsSPDisplayList(g_xlu_prim_dl),
+Gfx g_atk_effect_xlu_yellow_dl[3] = {
+    gsSPDisplayList(g_atk_effect_xlu_prim_dl),
     gsDPSetPrimColor(0, 0, 0xFF, 0xF0, 0x31, 0x00),
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_pink_dl[3] = {
-    gsSPDisplayList(g_xlu_prim_dl),
+Gfx g_atk_effect_xlu_pink_dl[3] = {
+    gsSPDisplayList(g_atk_effect_xlu_prim_dl),
     gsDPSetPrimColor(0, 0, 0xFF, 0xAD, 0xAD, 0x00),
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_orange_dl[3] = {
-    gsSPDisplayList(g_xlu_prim_dl),
+Gfx g_atk_effect_xlu_orange_dl[3] = {
+    gsSPDisplayList(g_atk_effect_xlu_prim_dl),
     gsDPSetPrimColor(0, 0, 0xFF, 0x6B, 0x00, 0x00),
     gsSPEndDisplayList(),
 };
@@ -178,7 +178,7 @@ void atk_effect_kunai_slash_start(Task *task, unsigned char kind, int slot)
         return;
     }
 
-    attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+    attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
     if (attack == NULL) {
         return;
     }
@@ -204,10 +204,11 @@ void atk_effect_kunai_slash_start(Task *task, unsigned char kind, int slot)
             }
 
             color[0] -= i * 37;
-            pl_act_build_tint_dl(0, (Gfx *)part->work,
-                                 level_2 ? (Gfx *)((unsigned int)xlu_yellow_dl | ANIME_GLIST_COPY)
-                                         : (Gfx *)((unsigned int)xlu_pink_dl | ANIME_GLIST_COPY),
-                                 0, 0, 0, color[1], color[2], color[3], color[0]);
+            pl_act_build_tint_dl(
+                0, (Gfx *)part->work,
+                level_2 ? (Gfx *)((unsigned int)g_atk_effect_xlu_yellow_dl | ANIME_GLIST_COPY)
+                        : (Gfx *)((unsigned int)g_atk_effect_xlu_pink_dl | ANIME_GLIST_COPY),
+                0, 0, 0, color[1], color[2], color[3], color[0]);
         } else {
             attack->PAquit = 1;
             break;
@@ -226,7 +227,7 @@ void atk_effect_kunai_slash_start(Task *task, unsigned char kind, int slot)
 #ifdef JAPAN_0
     atk_effect_set_col(attack, HIT_FLAG_ATK, -1, HIT_KIND_PL_BLADE_1, level_2 ? 5.0f : 7.5f, 0, 0);
 #else
-    atk_effect_set_col(attack, HIT_FLAG_ATK, -1, hit_kinds[g_save.wpn_level[CHR_SAS]],
+    atk_effect_set_col(attack, HIT_FLAG_ATK, -1, hit_kinds[g_save.weapon_level[CHR_SAS]],
                        level_2 ? 5.0f : 7.5f, 0, 0);
 #endif
 
@@ -247,7 +248,7 @@ void atk_effect_kunai_slash_set_part(ObjSolid *obj, Task *task)
                   (Gfx *)((unsigned int)(Gfx *)obj->work | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f,
                   0.0f, 0.0f, 0.0f, ANGLE_BILLBOARD, ANGLE_BILLBOARD, ANGLE_BILLBOARD, 0,
                   FILE_SASUKE, g_sys->common_file_id);
-    obj->SegWave[1].data = g_model_file_addrs[task->Pjoypad];
+    obj->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
     obj->header.pri = 7;
 }
 
@@ -345,11 +346,11 @@ void atk_effect_kunai_slash_step(Task *task)
                     gone++;
                 }
 
-                pl_act_build_tint_dl(0, (Gfx *)part->work,
-                                     level_2
-                                         ? (Gfx *)((unsigned int)xlu_yellow_dl | ANIME_GLIST_COPY)
-                                         : (Gfx *)((unsigned int)xlu_pink_dl | ANIME_GLIST_COPY),
-                                     0, 0, 0, color[1], color[2], color[3], color[0]);
+                pl_act_build_tint_dl(
+                    0, (Gfx *)part->work,
+                    level_2 ? (Gfx *)((unsigned int)g_atk_effect_xlu_yellow_dl | ANIME_GLIST_COPY)
+                            : (Gfx *)((unsigned int)g_atk_effect_xlu_pink_dl | ANIME_GLIST_COPY),
+                    0, 0, 0, color[1], color[2], color[3], color[0]);
                 part->sx += 0.025f;
                 part->sy = part->sz = part->sx;
                 i++;
@@ -382,14 +383,14 @@ void atk_effect_cam_flash_start(Task *task, unsigned char kind, int unused)
     Gfx *setup;
     unsigned char colors[7] = { 0xFF, 0xFF, 0xF5, 0xDE, 0xFF, 0xE8, 0x82 };
 
-    attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+    attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
     if (attack != NULL) {
         obj = obj_alloc_back(attack, 2, 1);
         if (obj != NULL) {
             atk_effect_cam_flash_set_model(attack, player);
             color = attack->PAwindup_cam_color;
             atk_effect_copy_bytes_7(color, colors);
-            setup = (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_COPY);
+            setup = (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_COPY);
             pl_act_build_tint_dl(1, (Gfx *)&attack->PAwindup_cam_list, setup, color[1], color[2],
                                  color[3], color[4], color[5], color[6], color[0]);
         } else {
@@ -407,8 +408,9 @@ void atk_effect_cam_flash_set_model(Task *attack, Task *player)
 {
     ObjSolid *model = (ObjSolid *)attack->obj_head;
 
-    atk_effect_setup_obj_list(model, &cam_flash_model, 2, (Gfx *)&attack->PAwindup_cam_list);
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+    atk_effect_setup_obj_list(model, &g_atk_effect_cam_flash_model, 2,
+                              (Gfx *)&attack->PAwindup_cam_list);
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
 }
 
 // clang-format off
@@ -463,9 +465,9 @@ void atk_effect_cam_flash_step(Task *task, float x, float y, float z, float fram
             }
 
             list = (Gfx *)&task->PAwindup_cam_list;
-            pl_act_build_tint_dl(1, list, (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_COPY),
-                                 color[1], color[2], color[3], color[4], color[5], color[6],
-                                 color[0]);
+            pl_act_build_tint_dl(
+                1, list, (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_COPY),
+                color[1], color[2], color[3], color[4], color[5], color[6], color[0]);
             break;
 
         case 2:
@@ -499,7 +501,7 @@ void atk_effect_bomb_start(Task *task, unsigned char kind, int unused)
           + atk_main_count(task, ATK_KIND_FIRECRACKER_BOMB_AIR)
           + atk_main_count(task, ATK_KIND_FIRECRACKER_BOMB_PRONE);
     if (count < 3) {
-        attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+        attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
         if (attack != NULL) {
             obj = obj_alloc_back(attack, 2, 3);
             if (obj == NULL) {
@@ -521,10 +523,10 @@ void atk_effect_bomb_set_model(Task *attack, Task *player)
     ObjSolid *pl_model = (ObjSolid *)player->obj_head;
 
     tsk_set_solid(model, (unsigned int)g_sasuke_hanabi_bakudan + ANIME_KIND_ANIME,
-                  (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f, 0.0f,
-                  0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0, FILE_SASUKE,
-                  g_sys->common_file_id);
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+                  (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
+                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, pl_model->rx, pl_model->ry, pl_model->rz, 0,
+                  FILE_SASUKE, g_sys->common_file_id);
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
     model->header.pri = 7;
     atk_effect_shadow_set_model((ObjSolid *)model->header.next->next, 3);
 }
@@ -647,8 +649,8 @@ void atk_effect_bomb_step(Task *task, float x, float y, float z)
             model->sy = model->sz = model->sx;
             next->sx = next->sy = next->sz = model->sx;
             list = (Gfx *)&task->PAbomb_list;
-            pl_act_build_tint_dl(0, list, g_xlu_env_dl, 0, 0, 0, color[1], color[2], color[3],
-                                 color[0]);
+            pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, color[1], color[2],
+                                 color[3], color[0]);
             break;
         }
 
@@ -666,8 +668,8 @@ void atk_effect_bomb_step(Task *task, float x, float y, float z)
             }
 
             list = (Gfx *)&task->PAbomb_list;
-            pl_act_build_tint_dl(0, list, g_xlu_env_dl, 0, 0, 0, color[1], color[2], color[3],
-                                 color[0]);
+            pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, color[1], color[2],
+                                 color[3], color[0]);
             break;
     }
 }
@@ -691,7 +693,7 @@ void atk_effect_bomb_burst(Task *task)
         model->SegWave[2].file_id = g_sys_real.common_file_id;
 
         wave_uty_set_solid_segments(model);
-        model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+        model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
         model->AModel = ANIME_MODEL(g_sasuke_hanabi_bakudan_blast_dl);
         model->init_glist = (Gfx *)((unsigned int)&task->PAbomb_list | ANIME_GLIST_COPY);
         model->sx = model->sy = model->sz = 0.025f;
@@ -706,8 +708,8 @@ void atk_effect_bomb_burst(Task *task)
 
     color = task->PAbomb_color;
     atk_effect_copy_bytes_4(color, tint);
-    pl_act_build_tint_dl(0, (Gfx *)&task->PAbomb_list, g_xlu_env_dl, 0, 0, 0, color[1], color[2],
-                         color[3], color[0]);
+    pl_act_build_tint_dl(0, (Gfx *)&task->PAbomb_list, g_atk_main_xlu_env_dl, 0, 0, 0, color[1],
+                         color[2], color[3], color[0]);
 }
 
 void atk_effect_charge_sparkle_start(Task *task, unsigned char kind)
@@ -728,7 +730,7 @@ void atk_effect_charge_sparkle_start(Task *task, unsigned char kind)
     }
 
     for (i = 0; i < 3; i++) {
-        attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+        attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
         if (attack == NULL) {
             PRINTF(("**** TAMEKIRA QUIT 0 ****\n"));
             return;
@@ -744,7 +746,8 @@ void atk_effect_charge_sparkle_start(Task *task, unsigned char kind)
         atk_effect_charge_sparkle_set_model(attack, player, i);
         color = attack->PAcharge_sparkle_color;
         atk_effect_copy_bytes_7(color, colors[i]);
-        setup = (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
+        setup =
+            (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
         pl_act_build_tint_dl(1, (Gfx *)&attack->PAcharge_sparkle_list, setup, color[1], color[2],
                              color[3], color[4], color[5], color[6], color[0]);
         Adm_atk_init(attack, task, kind);
@@ -870,8 +873,8 @@ void atk_effect_charge_sparkle_main(Task *task, ObjSolid *obj)
     obj->ty += heights[player->Pcharacter] * pl_model->sx;
     pl_act_build_tint_dl(
         1, (Gfx *)&task->PAcharge_sparkle_list,
-        (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), color[1],
-        color[2], color[3], color[4], color[5], color[6], color[0]);
+        (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
+        color[1], color[2], color[3], color[4], color[5], color[6], color[0]);
 }
 
 void atk_effect_flame_koban_start(Task *task, unsigned char kind)
@@ -933,8 +936,8 @@ void atk_effect_flame_koban_fly(Task *task, ObjSolid *obj)
                 task->PAquit = 1;
             }
 
-            pl_act_build_tint_dl(0, (Gfx *)&task->PAfire_list, g_xlu_env_dl, 0, 0, 0, 0, 0, 0,
-                                 *alpha);
+            pl_act_build_tint_dl(0, (Gfx *)&task->PAfire_list, g_atk_main_xlu_env_dl, 0, 0, 0, 0, 0,
+                                 0, *alpha);
             break;
     }
 }
@@ -948,10 +951,11 @@ void atk_effect_flame_koban_burst(Task *attack, Task *player)
                   (Gfx *)((unsigned int)&attack->PAfire_list | ANIME_GLIST_COPY), 0.2f, 0.2f, 0.2f,
                   model->tx, model->ty, model->tz, ANGLE_BILLBOARD, ANGLE_BILLBOARD,
                   ANGLE_BILLBOARD, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
-    atk_main_frames_start(model, 10, flame_koban_burst_anim);
+    atk_main_frames_start(model, 10, g_atk_effect_flame_koban_burst_anim);
     model->header.pri = 7;
     *alpha = 0xFF;
-    pl_act_build_tint_dl(0, (Gfx *)&attack->PAfire_list, g_xlu_env_dl, 0, 0, 0, 0, 0, 0, *alpha);
+    pl_act_build_tint_dl(0, (Gfx *)&attack->PAfire_list, g_atk_main_xlu_env_dl, 0, 0, 0, 0, 0, 0,
+                         *alpha);
 
     model->tx -= attack->PAvel.x;
     model->ty -= attack->PAvel.y + 15.0f;
@@ -972,8 +976,8 @@ void atk_effect_fire_glow_update(Task *attack, Task *player, int mode)
                 }
 
                 atk_effect_fire_glow_set_model(attack, player, glow);
-                pl_act_build_tint_dl(0, (Gfx *)&attack->PAfire_list, g_xlu_env_dl, 0, 0, 0, 0, 0, 0,
-                                     0x68);
+                pl_act_build_tint_dl(0, (Gfx *)&attack->PAfire_list, g_atk_main_xlu_env_dl, 0, 0, 0,
+                                     0, 0, 0, 0x68);
             }
 
             atk_effect_copy_pos(model, glow);
@@ -991,7 +995,7 @@ void atk_effect_fire_glow_set_model(Task *attack, Task *player, ObjSolid *glow)
     tsk_set_solid(glow, ANIME_MODEL(g_goemon_fire_ring_dl),
                   (Gfx *)((unsigned int)&attack->PAfire_list | ANIME_GLIST_COPY), 0.0f, 0.0f, 0.0f,
                   0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_GOEMON, FILE_ITEM_EFFECT);
-    glow->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+    glow->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
     glow->header.pri = 7;
     glow->sx = glow->sz = glow->sy = 0.125f;
 }
@@ -1058,13 +1062,14 @@ void atk_effect_fire_ring_main(Task *task, ObjSolid *obj)
     tsk_set_solid(model, ANIME_MODEL(g_goemon_fire_effect_dl),
                   (Gfx *)((unsigned int)(Gfx *)model->work | ANIME_GLIST_COPY), 0.25f, 0.25f, 0.25f,
                   0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
-    atk_main_frames_start(model, 9, g_ring_anim);
+    atk_main_frames_start(model, 9, g_atk_effect_ring_anim);
     model->SegWave[1].file_id = FILE_GOEMON;
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
     atk_effect_copy_pos(parent_model, model);
     atk_effect_copy_rot(parent_model, model);
     alpha[i] = 0xF0;
-    pl_act_build_tint_dl(0, (Gfx *)model->work, xlu_orange_dl, 0, 0, 0, 0xF5, 0x0D, 0, 0xF0);
+    pl_act_build_tint_dl(0, (Gfx *)model->work, g_atk_effect_xlu_orange_dl, 0, 0, 0, 0xF5, 0x0D, 0,
+                         0xF0);
 }
 
 void atk_effect_fire_ring_fade(Task *task)
@@ -1078,8 +1083,8 @@ void atk_effect_fire_ring_fade(Task *task)
             model->sx += 0.01f;
             model->sy = model->sz = model->sx;
             atk_effect_lower_byte(&alpha[i], 26, 0);
-            pl_act_build_tint_dl(0, (Gfx *)model->work, xlu_orange_dl, 0, 0, 0, 0xF5, 0x0D, 0,
-                                 alpha[i]);
+            pl_act_build_tint_dl(0, (Gfx *)model->work, g_atk_effect_xlu_orange_dl, 0, 0, 0, 0xF5,
+                                 0x0D, 0, alpha[i]);
         }
 
         model = (ObjSolid *)model->header.next;
@@ -1115,7 +1120,7 @@ void atk_effect_sword_shield_start(Task *task, unsigned char kind, int tint)
     }
 
     for (i = 0; i < 2; i++) {
-        attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+        attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
         if (attack == NULL) {
             PRINTF(("**** SHIELD QUIT 0 ****\n"));
             return;
@@ -1183,17 +1188,17 @@ void atk_effect_sword_shield_set_model(Task *attack, Task *player, int index, in
         pl_model->rx, pl_model->ry, pl_model->rz, 0, FILE_EFFECT_UNI, FILE_ITEM_EFFECT);
 
     if (index == 1) {
-        atk_main_frames_start(model, 9, sword_shield_anim);
+        atk_main_frames_start(model, 9, g_atk_effect_sword_shield_anim);
     }
 
     model->SegWave[1].file_id = FILE_YAE;
-    model->SegWave[1].data = g_model_file_addrs[player->Pjoypad];
+    model->SegWave[1].data = g_pl_change_model_file_addrs[player->Pjoypad];
     color = model->Oshield_color;
     atk_effect_copy_bytes_7(color, tints[!tint][index]);
     pl_act_build_tint_dl(
         1, (Gfx *)&attack->PAshield_list,
-        (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), color[1],
-        color[2], color[3], color[4], color[5], color[6], color[0]);
+        (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
+        color[1], color[2], color[3], color[4], color[5], color[6], color[0]);
 }
 
 void atk_effect_level_2_sword_shield_main(Task *task, ObjSolid *obj)
@@ -1264,8 +1269,8 @@ void atk_effect_sword_shield_step(Task *task)
 
     pl_act_build_tint_dl(
         1, (Gfx *)&task->PAshield_list,
-        (Gfx *)((unsigned int)g_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY), color[1],
-        color[2], color[3], color[4], color[5], color[6], color[0]);
+        (Gfx *)((unsigned int)g_atk_effect_xlu_prim_dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY),
+        color[1], color[2], color[3], color[4], color[5], color[6], color[0]);
     atk_effect_sword_shield_check_hit((Task *)&task->next);
 }
 
@@ -1298,7 +1303,7 @@ void atk_effect_backpack_start(Task *task, unsigned char kind)
 
     if (atk_main_count(task, kind) < 2) {
         for (i = 0; i < 2; i++) {
-            attack = tsk_create_last_from(task, g_atk_funcs[kind], 0);
+            attack = tsk_create_last_from(task, g_atk_main_funcs[kind], 0);
             if (attack == NULL) {
                 PRINTF((" BACKPACK QUIT 0 \n"));
                 return;
@@ -1365,12 +1370,13 @@ void atk_effect_backpack_main(Task *task, Obj *obj)
 
             task->PAcount = 0;
             list = (Gfx *)puff->work;
-            atk_effect_setup_obj_list(puff, &backpack_puff_model, 2, list);
+            atk_effect_setup_obj_list(puff, &g_atk_effect_backpack_puff_model, 2, list);
             atk_effect_backpack_anim_start(puff, (PlAnim *)&task->PAbackpack_anim(i));
             offset = &offsets[task->PAindex];
             atk_effect_place_offset(pl_model, puff, offset->x, offset->y, offset->z);
             alpha[i] = 0xE8;
-            pl_act_build_tint_dl(0, list, g_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF, 0xFF, alpha[i]);
+            pl_act_build_tint_dl(0, list, g_atk_main_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF, 0xFF,
+                                 alpha[i]);
             break;
 
         case 2:
@@ -1400,8 +1406,8 @@ int atk_effect_backpack_step_puffs(Task *task)
         } else {
             puff->sx += 0.004f;
             puff->sy = puff->sz = puff->sx;
-            pl_act_build_tint_dl(0, (Gfx *)puff->work, g_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF, 0xFF,
-                                 *alpha);
+            pl_act_build_tint_dl(0, (Gfx *)puff->work, g_atk_main_xlu_env_dl, 0, 0, 0, 0xFF, 0xFF,
+                                 0xFF, *alpha);
         }
 
         puff = (ObjSolid *)puff->header.next;
@@ -1412,7 +1418,7 @@ int atk_effect_backpack_step_puffs(Task *task)
 
 void atk_effect_backpack_anim_start(ObjSolid *obj, PlAnim *anim)
 {
-    anim->frames = g_smoke_anim;
+    anim->frames = g_atk_effect_smoke_anim;
     anim->index = 0;
     anim->timer = -1;
     atk_effect_anim_step_seg_10(obj, anim);
@@ -1426,8 +1432,8 @@ void atk_effect_anim_step_seg_10(ObjSolid *obj, PlAnim *anim)
 void atk_effect_shadow_set_model(ObjSolid *obj, int draw_list)
 {
     tsk_set_solid(obj, ANIME_MODEL(g_effect_uni_shadow_dl),
-                  (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f, 0.0f,
-                  0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, g_sys->common_file_id);
+                  (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
+                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, FILE_EFFECT_UNI, g_sys->common_file_id);
     obj->header.pri = draw_list;
 }
 
@@ -1633,5 +1639,5 @@ void atk_effect_setup_obj(ObjSolid *obj, ObjSetup *setup, int mode)
 void atk_effect_setup_obj_list(ObjSolid *obj, ObjSetup *setup, int mode, Gfx *list)
 {
     atk_effect_setup_obj(obj, setup, mode);
-    obj->init_glist = (Gfx *)(glist_flags[mode] | (unsigned int)list);
+    obj->init_glist = (Gfx *)(g_atk_effect_glist_flags[mode] | (unsigned int)list);
 }

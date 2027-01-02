@@ -2,7 +2,7 @@
  * Author: Tomoharu Okutani
  */
 
-#include "boss3d/boss3d_congratulations.h"
+#include "boss3d/boss3d_congrats.h"
 #include "boss3d/boss3d.h"
 #include "boss3d/boss3d_bg.h"
 #include "boss3d/boss3d_util.h"
@@ -20,19 +20,19 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dModelAnim oni_anims[3] = {
+Boss3dModelAnim g_boss3d_congrats_oni_anims[3] = {
     { (unsigned int)g_gameover_anim_C1C + ANIME_KIND_ANIME, 32, FILE_GAMEOVER },
     { (unsigned int)g_gameover_anim_1734 + ANIME_KIND_ANIME, 48, FILE_GAMEOVER },
     { (unsigned int)g_gameover_anim_1AAC + ANIME_KIND_ANIME, 14, FILE_GAMEOVER },
 };
 
-static int unused = 0;
+int g_boss3d_congrats_unused = 0;
 
 // <<<<< bss >>>>>
-static unsigned char *buf;
+unsigned char *g_boss3d_congrats_buf;
 // clang-format on
 
-void boss3d_congratulations_oni_init(Task *task, ObjSolid *obj)
+void boss3d_congrats_oni_init(Task *task, ObjSolid *obj)
 {
     ObjSolid *model;
     Boss3d *work = boss3D_all_work;
@@ -49,11 +49,11 @@ void boss3d_congratulations_oni_init(Task *task, ObjSolid *obj)
     task->height = 500;
     task->offset_y = 0;
 
-    boss3d_congratulations_oni_anim(model, 0);
-    tsk_chg(boss3d_congratulations_oni_main);
+    boss3d_congrats_oni_anim(model, 0);
+    tsk_chg(boss3d_congrats_oni_main);
 }
 
-void boss3d_congratulations_oni_main(Task *task, ObjSolid *obj)
+void boss3d_congrats_oni_main(Task *task, ObjSolid *obj)
 {
     static float oni_speed = 0.0f;
     Boss3d *work = boss3D_all_work;
@@ -113,25 +113,25 @@ void boss3d_congratulations_oni_main(Task *task, ObjSolid *obj)
     }
 }
 
-Task *boss3d_congratulations_oni_create(void)
+Task *boss3d_congrats_oni_create(void)
 {
     unsigned char *buffer;
     Task *task;
 
-    buf = NULL;
+    g_boss3d_congrats_buf = NULL;
     buffer = amem_alloc(g_sys->memory_blocks, 4);
     if (buffer == NULL) {
         PRINTF(("BOOOOOOOOOOOOOO malloc faild\n"));
         return NULL;
     }
 
-    buf = buffer;
-    task = tsk_create_last(boss3d_congratulations_oni_init, 0);
+    g_boss3d_congrats_buf = buffer;
+    task = tsk_create_last(boss3d_congrats_oni_init, 0);
     SdSet2(0x43);
     return task;
 }
 
-void boss3d_congratulations_start(void)
+void boss3d_congrats_start(void)
 {
     Boss3d *work = boss3D_all_work;
     AnimeCam *camera = &boss3D_all_work->view;
@@ -154,22 +154,22 @@ void boss3d_congratulations_start(void)
 
     boss3d_bg_create(BOSS3D_BG_STILL);
     SdSet2(0x43);
-    tsk_create_last(boss3d_congratulations_init, 0);
+    tsk_create_last(boss3d_congrats_init, 0);
 }
 
-int boss3d_congratulations_oni_anim(ObjSolid *obj, unsigned char index)
+int boss3d_congrats_oni_anim(ObjSolid *obj, unsigned char index)
 {
-    boss3d_util_anim_set(obj, &oni_anims[index]);
+    boss3d_util_anim_set(obj, &g_boss3d_congrats_oni_anims[index]);
     return 1;
 }
 
-void boss3d_congratulations_init(Task *task, ObjSolid *obj)
+void boss3d_congrats_init(Task *task, ObjSolid *obj)
 {
     task->BStimer = 1500;
-    tsk_chg(boss3d_congratulations_main);
+    tsk_chg(boss3d_congrats_main);
 }
 
-void boss3d_congratulations_main(Task *task, ObjSolid *obj)
+void boss3d_congrats_main(Task *task, ObjSolid *obj)
 {
     int pressed = 0;
 
@@ -180,11 +180,11 @@ void boss3d_congratulations_main(Task *task, ObjSolid *obj)
 
     if (--task->BStimer == 0 || pressed) {
         SdSet2(SD_FADE_OUT_FAST);
-        tsk_chg(boss3d_congratulations_leave);
+        tsk_chg(boss3d_congrats_leave);
     }
 }
 
-void boss3d_congratulations_leave(Task *task, ObjSolid *obj)
+void boss3d_congrats_leave(Task *task, ObjSolid *obj)
 {
     if (boss3d_util_letterbox_to(1.0f, 0x77, 0x77)) {
         warp_to_options();

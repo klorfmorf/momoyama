@@ -13,22 +13,22 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx *sprite_mode_dls[8] = {
-    g_sprite_copy_dl,
-    g_sprite_decal_dl,
-    g_sprite_prim_dl,
-    g_sprite_fill_dl,
-    g_sprite_decal_aa_dl,
-    g_sprite_decal_bilerp_dl,
-    g_sprite_prim_bilerp_dl,
-    g_sprite_prim_aa_bilerp_dl,
+Gfx *g_obj_sprite_mode_dls[8] = {
+    g_gfx_data_sprite_copy_dl,
+    g_gfx_data_sprite_decal_dl,
+    g_gfx_data_sprite_prim_dl,
+    g_gfx_data_sprite_fill_dl,
+    g_gfx_data_sprite_decal_aa_dl,
+    g_gfx_data_sprite_decal_bilerp_dl,
+    g_gfx_data_sprite_prim_bilerp_dl,
+    g_gfx_data_sprite_prim_aa_bilerp_dl,
 };
 
-static short sprite_ranges[1][2] = {
+short g_obj_sprite_ranges[1][2] = {
     { 0, SPRITE_MAX },
 };
 
-static ObjSolid solid_default = {
+ObjSolid g_obj_solid_default = {
     { NULL, 0x82, 0x05, 0x0000 },
     0.0f, 0.0f, 0.0f,
     0, 0, 0,
@@ -48,10 +48,10 @@ static ObjSolid solid_default = {
     { 0 },
 };
 
-static unsigned int unused = 0;
+unsigned int g_obj_unused = 0;
 
 // <<<<< rodata >>>>>
-static const unsigned int tex_tluts[] = {
+const unsigned int g_obj_tex_tluts[] = {
     0x00000000,
     0x00008000,
     0x0000C000,
@@ -59,7 +59,7 @@ static const unsigned int tex_tluts[] = {
     0x00008000
 };
 
-static const unsigned int tex_formats[] = {
+const unsigned int g_obj_tex_formats[] = {
     0x00000000,
     0x00000002,
     0x00000003,
@@ -68,22 +68,22 @@ static const unsigned int tex_formats[] = {
 };
 
 // <<<<< bss >>>>>
-static void (*tex_data)(void);
-static unsigned int   tex_addr;
-static unsigned short pal_slot;
-static unsigned int   pal_addr;
-static unsigned short sprite_mode;
-static unsigned short tlut_state;
-static unsigned short texel_offset;
+void (*g_obj_tex_data)(void);
+unsigned int   g_obj_tex_addr;
+unsigned short g_obj_pal_slot;
+unsigned int   g_obj_pal_addr;
+unsigned short g_obj_sprite_mode;
+unsigned short g_obj_tlut_state;
+unsigned short g_obj_texel_offset;
 
 // clang-format on
 
 void obj_reset_sprite_state(void)
 {
-    tex_data = obj_reset_sprite_state;
-    pal_slot = sprite_mode = tlut_state = 0xFFFF;
-    texel_offset = 0;
-    gSPDisplayList(g_glistp++, g_sprite_init_dl);
+    g_obj_tex_data = obj_reset_sprite_state;
+    g_obj_pal_slot = g_obj_sprite_mode = g_obj_tlut_state = 0xFFFF;
+    g_obj_texel_offset = 0;
+    gSPDisplayList(g_glistp++, g_gfx_data_sprite_init_dl);
     obj_set_sprite_mode(g_sys_real.sprite_override_flags, g_sys_real.sprite_color_r,
                         g_sys_real.sprite_color_g, g_sys_real.sprite_color_b,
                         g_sys_real.sprite_color_a);
@@ -91,7 +91,7 @@ void obj_reset_sprite_state(void)
 
 void obj_init_render_state(void)
 {
-    gSPDisplayList(g_glistp++, g_sprite_init_dl);
+    gSPDisplayList(g_glistp++, g_gfx_data_sprite_init_dl);
 }
 
 void obj_draw_layer(ObjLayer *layer)
@@ -114,24 +114,24 @@ void obj_draw_layer(ObjLayer *layer)
 
                 case OBJ_KIND_SOLID:
                     anime_draw((ObjSolid *)obj);
-                    tex_data = obj_reset_sprite_state;
-                    pal_slot = 0xFFFF;
+                    g_obj_tex_data = obj_reset_sprite_state;
+                    g_obj_pal_slot = 0xFFFF;
                     break;
 
                 case OBJ_KIND_MOJI:
                     break;
 
                 case OBJ_KIND_BG:
-                    tex_data = obj_reset_sprite_state;
-                    pal_slot = 0xFFFF;
-                    tlut_state = 0xFFFF;
+                    g_obj_tex_data = obj_reset_sprite_state;
+                    g_obj_pal_slot = 0xFFFF;
+                    g_obj_tlut_state = 0xFFFF;
                     break;
 
                 case OBJ_KIND_GBG:
                     gbg_init_render_state();
                     gbgDraw((ObjGbg *)obj);
-                    tex_data = obj_reset_sprite_state;
-                    pal_slot = tlut_state = 0xFFFF;
+                    g_obj_tex_data = obj_reset_sprite_state;
+                    g_obj_pal_slot = g_obj_tlut_state = 0xFFFF;
                     break;
             }
         }
@@ -270,18 +270,18 @@ void obj_draw_sprite(ObjSprite *sprite)
         }
 
         if (sprite->flags.flip_x) {
-            s = (part->s - tex_w + (part->width << 5)) * dir_x + tex_w - texel_offset;
+            s = (part->s - tex_w + (part->width << 5)) * dir_x + tex_w - g_obj_texel_offset;
         } else {
-            s = part->s - texel_offset;
+            s = part->s - g_obj_texel_offset;
         }
 
         if (!clip_y0_in) {
         }
 
         if (sprite->flags.flip_y) {
-            t = (part->t - tex_h + (part->height << 5)) * dir_y + tex_h - texel_offset;
+            t = (part->t - tex_h + (part->height << 5)) * dir_y + tex_h - g_obj_texel_offset;
         } else {
-            t = part->t - texel_offset;
+            t = part->t - g_obj_texel_offset;
         }
 
         if (scaled == 0) {
@@ -408,14 +408,14 @@ void obj_draw_sprite(ObjSprite *sprite)
 unsigned short obj_set_sprite_mode(ObjSpriteFlags flags, unsigned char r, unsigned char g,
                                    unsigned char b, unsigned char a)
 {
-    if (flags.mode != sprite_mode) {
-        sprite_mode = flags.mode;
-        gSPDisplayList(g_glistp++, sprite_mode_dls[sprite_mode]);
+    if (flags.mode != g_obj_sprite_mode) {
+        g_obj_sprite_mode = flags.mode;
+        gSPDisplayList(g_glistp++, g_obj_sprite_mode_dls[g_obj_sprite_mode]);
 
-        if (sprite_mode >= 5) {
-            texel_offset = 0x10;
+        if (g_obj_sprite_mode >= 5) {
+            g_obj_texel_offset = 0x10;
         } else {
-            texel_offset = 0;
+            g_obj_texel_offset = 0;
         }
     }
 
@@ -448,43 +448,43 @@ void obj_load_sprite_tex(ObjSprite *sprite, ObjSpriteTex *tex)
         slot = sprite->pal_slot;
     }
 
-    if (tex_data == tex->data && slot == pal_slot) {
+    if (g_obj_tex_data == tex->data && slot == g_obj_pal_slot) {
         return;
     }
 
-    tex_data = tex->data;
-    pal_slot = slot;
-    tex_addr = (unsigned int)tex_data;
-    pal_addr = (unsigned int)sprite->palette;
+    g_obj_tex_data = tex->data;
+    g_obj_pal_slot = slot;
+    g_obj_tex_addr = (unsigned int)g_obj_tex_data;
+    g_obj_pal_addr = (unsigned int)sprite->palette;
 
     if (tex->file != 0) {
         segment = rom_file_get_segment(tex->file);
         base = wave_uty_get_addr(tex->file);
-        tex_addr = (unsigned int)tex->data + base - (segment << 24);
+        g_obj_tex_addr = (unsigned int)tex->data + base - (segment << 24);
         gSPSegment(g_glistp++, segment, OS_K0_TO_PHYSICAL(base));
 
         if (sprite->palette != NULL) {
-            pal_addr = (unsigned int)sprite->palette + base - (segment << 24);
+            g_obj_pal_addr = (unsigned int)sprite->palette + base - (segment << 24);
         }
     }
 
     format_idx = tex->fmt & SPRITE_FMT_TYPE_MASK;
-    fmt = tex_formats[format_idx];
-    gDPSetTextureLUT(g_glistp++, tex_tluts[format_idx]);
+    fmt = g_obj_tex_formats[format_idx];
+    gDPSetTextureLUT(g_glistp++, g_obj_tex_tluts[format_idx]);
 
     switch (tex->fmt & SPRITE_FMT_SIZE_MASK) {
         case SPRITE_FMT_4B:
-            if (tlut_state != 0) {
-                tlut_state = 0;
+            if (g_obj_tlut_state != 0) {
+                g_obj_tlut_state = 0;
                 gDPLoadTLUT_pal256(g_glistp++, g_sys_real.tlut_buf);
             }
 
             if (slot == 15) {
-                gDPLoadTLUT_pal16(g_glistp++, 15, pal_addr);
-                pal_slot = 0;
+                gDPLoadTLUT_pal16(g_glistp++, 15, g_obj_pal_addr);
+                g_obj_pal_slot = 0;
             }
 
-            gDPLoadTextureBlock_4b(g_glistp++, tex_addr, fmt, tex->width, tex->height, slot,
+            gDPLoadTextureBlock_4b(g_glistp++, g_obj_tex_addr, fmt, tex->width, tex->height, slot,
                                    sprite->flags.wrap_s, sprite->flags.wrap_t,
                                    sprite->flags.tex_width_shift, sprite->flags.tex_height_shift,
                                    G_TX_NOLOD, G_TX_NOLOD);
@@ -492,17 +492,17 @@ void obj_load_sprite_tex(ObjSprite *sprite, ObjSpriteTex *tex)
 
         case SPRITE_FMT_8B:
         default:
-            gDPLoadTLUT_pal256(g_glistp++, pal_addr);
-            gDPLoadTextureBlock(g_glistp++, tex_addr, fmt, G_IM_SIZ_8b, tex->width, tex->height, 0,
-                                sprite->flags.wrap_s, sprite->flags.wrap_t,
+            gDPLoadTLUT_pal256(g_glistp++, g_obj_pal_addr);
+            gDPLoadTextureBlock(g_glistp++, g_obj_tex_addr, fmt, G_IM_SIZ_8b, tex->width,
+                                tex->height, 0, sprite->flags.wrap_s, sprite->flags.wrap_t,
                                 sprite->flags.tex_width_shift, sprite->flags.tex_height_shift,
                                 G_TX_NOLOD, G_TX_NOLOD);
-            pal_slot = tlut_state = 0xFFFF;
+            g_obj_pal_slot = g_obj_tlut_state = 0xFFFF;
             break;
 
         case SPRITE_FMT_16B:
-            gDPLoadTextureBlock(g_glistp++, tex_addr, fmt, G_IM_SIZ_16b, tex->width, tex->height, 0,
-                                sprite->flags.wrap_s, sprite->flags.wrap_t,
+            gDPLoadTextureBlock(g_glistp++, g_obj_tex_addr, fmt, G_IM_SIZ_16b, tex->width,
+                                tex->height, 0, sprite->flags.wrap_s, sprite->flags.wrap_t,
                                 sprite->flags.tex_width_shift, sprite->flags.tex_height_shift,
                                 G_TX_NOLOD, G_TX_NOLOD);
             break;
@@ -584,8 +584,8 @@ ObjSprite *obj_find_free_sprite(int group)
 
     full = 1;
 
-    for (i = 0, sprite = &g_sys_real.sprites[sprite_ranges[group][0]]; i < sprite_ranges[group][1];
-         i++, sprite++) {
+    for (i = 0, sprite = &g_sys_real.sprites[g_obj_sprite_ranges[group][0]];
+         i < g_obj_sprite_ranges[group][1]; i++, sprite++) {
         if (sprite->header.kind == OBJ_KIND_NONE) {
             full = 0;
             break;
@@ -707,7 +707,7 @@ void obj_init_solid(ObjSolid *solid)
     Obj *next;
 
     next = solid->header.next;
-    *solid = solid_default;
+    *solid = g_obj_solid_default;
     solid->header.next = next;
 }
 

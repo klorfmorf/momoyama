@@ -23,9 +23,15 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc sway_states[] = { bomber_bamboo_boat_sway_hold, bomber_bamboo_boat_sway_swing };
+TaskFunc g_bomber_bamboo_boat_sway_states[] = {
+    bomber_bamboo_boat_sway_hold,
+    bomber_bamboo_boat_sway_swing,
+};
 
-static TaskFunc bob_states[] = { bomber_bamboo_boat_bob_hold, bomber_bamboo_boat_bob_swing };
+TaskFunc g_bomber_bamboo_boat_bob_states[] = {
+    bomber_bamboo_boat_bob_hold,
+    bomber_bamboo_boat_bob_swing,
+};
 // clang-format on
 
 void bomber_bamboo_boat_init(Task *task, ObjSolid *obj)
@@ -86,8 +92,8 @@ void bomber_bamboo_boat_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    sway_states[BOMBER_WORK(task)->state](task, obj);
-    bob_states[BOMBER_WORK(task)->step](task, obj);
+    g_bomber_bamboo_boat_sway_states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_bamboo_boat_bob_states[BOMBER_WORK(task)->step](task, obj);
     game = BOMBER_WORK(task)->game;
     level = game->water_y;
     x = BOMBER_WORK(task)->x;

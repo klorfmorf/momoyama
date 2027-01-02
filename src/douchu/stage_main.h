@@ -64,7 +64,7 @@ unsigned short stage_main_get_bgm(unsigned short last);
 unsigned short stage_main_get_next_bgm(void);
 void stage_main_clear_frames(void);
 
-extern unsigned short *g_backdrops[6];
+extern unsigned short *g_stage_main_backdrops[6];
 extern AnimeCam g_stage_main_cam;
 extern AnimeLight g_stage_main_light;
 

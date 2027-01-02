@@ -67,6 +67,6 @@ void boss3d_bg_flash_main(Task *task, ObjSolid *obj);
 void boss3d_bg_flash(unsigned short r, unsigned short g, unsigned short b, unsigned short a);
 
 extern Boss3dBgCube *cube_all_work;
-extern int g_fog_near;
+extern int g_boss3d_bg_fog_near;
 
 #endif  // BOSS3D_BOSS3D_BG_H

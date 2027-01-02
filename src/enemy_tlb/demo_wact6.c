@@ -27,9 +27,9 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files[] = { FILE_EBISUMARU_DEMO, FILE_CAMERA_TEX, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KUNAI_TEX, FILE_SC_FACE_DANSHIN, FILE_SC_FACE_RANKO, FILE_SC_FACE_PLAYER, 0 };
-static int chara_types[4] = { 0, 730, 812, 726 };
-static int chara_shadows[4] = { 7, 9, 5, 7 };
+unsigned short g_demo_wact6_files[] = { FILE_EBISUMARU_DEMO, FILE_CAMERA_TEX, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KUNAI_TEX, FILE_SC_FACE_DANSHIN, FILE_SC_FACE_RANKO, FILE_SC_FACE_PLAYER, 0 };
+int g_demo_wact6_chara_types[4] = { 0, 730, 812, 726 };
+int g_demo_wact6_chara_shadows[4] = { 7, 9, 5, 7 };
 // clang-format on
 
 void demo193_init(Task *task, ObjSolid *obj)
@@ -136,7 +136,7 @@ void demo193_main(Task *task, ObjSolid *obj)
             break;
 
         case 5:
-            if ((*wave_uty_load_step)(files)) {
+            if ((*wave_uty_load_step)(g_demo_wact6_files)) {
                 work->step++;
             }
             break;
@@ -402,7 +402,7 @@ Task *demo_wact6_chara_create(Task *parent, int kind)
     base->file.data = (*wave_uty_get_addr)(FILE_DEMO_WACT6_TLB);
 
     work = task->Edemo_work = (*amem_alloc)(g_sys->memory_blocks, sizeof(DemoWact6CharaWork));
-    base->Etype2 = chara_types[kind];
+    base->Etype2 = g_demo_wact6_chara_types[kind];
     base->Eflags_04 = ENE_FLAG_ANIMATE | ENE_FLAG_VISIBLE | ENE_FLAG_STAGE_COLLIDE | ENE_FLAG_MOVE
                     | ENE_FLAG_GRAVITY | ENE_FLAG_STAGE_PUSH;
     base->Eflags_08 = ENE_ATTR_SHADOW_ON_FLOOR;
@@ -410,7 +410,7 @@ Task *demo_wact6_chara_create(Task *parent, int kind)
     demo_wact6_chara_set_anim(task, 0, 0.25f, 1);
     task->Eid = g_ene_mgr.next_id;
     g_ene_mgr.next_id++;
-    (*ene_util_shadow_create)(base, chara_shadows[kind], 0);
+    (*ene_util_shadow_create)(base, g_demo_wact6_chara_shadows[kind], 0);
 
     work->turn_frames = 0;
     work->turn_left = 0;

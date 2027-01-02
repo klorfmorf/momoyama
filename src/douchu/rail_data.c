@@ -7,14 +7,14 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static CamRail rail_0[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
-static CamRail rail_1[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
-static CamRail rail_2[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
-static CamRail end[2] = { { 0 }, { 0 } };
+CamRail g_rail_data_rail_0[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
+CamRail g_rail_data_rail_1[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
+CamRail g_rail_data_rail_2[5] = { { 0 }, { 0 }, { 0 }, { 0 }, { 0xFF } };
+CamRail g_rail_data_end[2] = { { 0 }, { 0 } };
 
-CamRail *g_rails[4] = {
-    rail_0,
-    rail_1,
-    rail_2,
-    end,
+CamRail *g_rail_data_rails[4] = {
+    g_rail_data_rail_0,
+    g_rail_data_rail_1,
+    g_rail_data_rail_2,
+    g_rail_data_end,
 };

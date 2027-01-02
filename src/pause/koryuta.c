@@ -26,7 +26,7 @@
 
 // clang-format off
 // <<<<< bss >>>>>
-static Gfx fade_dl[8];
+Gfx g_koryuta_fade_dl[8];
 // clang-format on
 
 void koryuta_body_main(Task *body, ObjSolid *obj)
@@ -130,12 +130,12 @@ Task *koryuta_body_create(Task *task, int segment)
             id = ANIME_MODEL(g_atlas_koryuta_body_4_dl);
             break;
         case 7:
-            id = ANIME_MODEL(g_empty_dl);
+            id = ANIME_MODEL(g_yamamoto_empty_dl);
             break;
     }
 
-    okutani_add_solid(body, id, g_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.03f, 0.03f, 0.03f,
-                      FILE_ATLAS, 0);
+    okutani_add_solid(body, id, g_gfx_data_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.03f, 0.03f,
+                      0.03f, FILE_ATLAS, 0);
 
     if (segment < 7) {
         KORYUTA_BODY_WORK(body)->next = koryuta_body_create(body, segment + 1);
@@ -172,8 +172,8 @@ Task *koryuta_head_create(Task *task)
     link3D_set_parent(head, task);
     link3D_set_pos(head, 0.0f, 0.0f, -2.18f);
     link3D_update(head);
-    okutani_add_solid(head, ANIME_MODEL(g_atlas_koryuta_head_dl), g_lit_opa_dl, 0.0f, 0.0f, 0.0f, 0,
-                      0, 0, 0.03f, 0.03f, 0.03f, FILE_ATLAS, 0);
+    okutani_add_solid(head, ANIME_MODEL(g_atlas_koryuta_head_dl), g_gfx_data_lit_opa_dl, 0.0f, 0.0f,
+                      0.0f, 0, 0, 0, 0.03f, 0.03f, 0.03f, FILE_ATLAS, 0);
 
     return head;
 }
@@ -563,8 +563,8 @@ void koryuta_fade_out(Task *atlas, ObjSolid *obj)
         g_sys->pause_close_state = PAUSE_CLOSE_DONE;
     }
 
-    L->fade_obj->init_glist = (Gfx *)((unsigned int)fade_dl | ANIME_GLIST_COPY);
-    gfx = yamamoto_begin_fill(fade_dl);
+    L->fade_obj->init_glist = (Gfx *)((unsigned int)g_koryuta_fade_dl | ANIME_GLIST_COPY);
+    gfx = yamamoto_begin_fill(g_koryuta_fade_dl);
     gfx = yamamoto_fill_rect(gfx, 0, 0, 320, 240, 0, 0, 0, L->fade * 28);
 
     ANIME_WRITEBACK(L->fade_obj->init_glist, (gfx + 1));

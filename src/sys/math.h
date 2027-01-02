@@ -62,9 +62,9 @@ void math_pick_nearest_rotation(unsigned short *x, unsigned short *y, unsigned s
                                 unsigned short tx, unsigned short ty, unsigned short tz);
 void math_flip_rotation(unsigned short *x, unsigned short *y, unsigned short *z);
 
-extern unsigned short g_solid_rx;
-extern unsigned short g_solid_ry;
-extern unsigned short g_solid_rz;
+extern unsigned short g_math_solid_rx;
+extern unsigned short g_math_solid_ry;
+extern unsigned short g_math_solid_rz;
 extern int g_math_rand_state;
 
 #endif  // SYS_MATH_H

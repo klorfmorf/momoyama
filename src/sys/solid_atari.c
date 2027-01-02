@@ -11,15 +11,15 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned int   cur_ref;
-static unsigned char *tracks;
-static float          frame_count;
-static float          time;
-static float          cur_x;
-static float          cur_y;
-static float          cur_z;
-static float          cur_radius;
-static unsigned char  shape_id[32];
+unsigned int   g_solid_atari_cur_ref;
+unsigned char *g_solid_atari_tracks;
+float          g_solid_atari_frame_count;
+float          g_solid_atari_time;
+float          g_solid_atari_cur_x;
+float          g_solid_atari_cur_y;
+float          g_solid_atari_cur_z;
+float          g_solid_atari_cur_radius;
+unsigned char  g_solid_atari_shape_id[32];
 
 // clang-format on
 
@@ -45,19 +45,19 @@ int solid_atari_check_se(Task *task, unsigned char *out, float a, float b, int c
         return 0;
     }
 
-    cur_ref = (unsigned int)data & ANIME_REF_MASK;
-    data = (unsigned int *)SOLID_FILE_ADDR(solid, cur_ref);
+    g_solid_atari_cur_ref = (unsigned int)data & ANIME_REF_MASK;
+    data = (unsigned int *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
     header = *data;
     if (header != 0) {
         count = ANIME_HDR_ROOTS(header);
-        frame_count = ANIME_HDR_FRAMES(header);
-        time = solid->time;
+        g_solid_atari_frame_count = ANIME_HDR_FRAMES(header);
+        g_solid_atari_time = solid->time;
         data++;
-        cur_ref = *data;
-        tracks = (unsigned char *)SOLID_FILE_ADDR(solid, cur_ref);
+        g_solid_atari_cur_ref = *data;
+        g_solid_atari_tracks = (unsigned char *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
         data++;
-        cur_ref = *data;
-        keys = (unsigned short *)SOLID_FILE_ADDR(solid, cur_ref);
+        g_solid_atari_cur_ref = *data;
+        keys = (unsigned short *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
 
         for (i = 0; i < count; i++) {
             if (!(*keys & ANIME_TRACK_FIXED)) {
@@ -94,8 +94,8 @@ unsigned char solid_atari_check_se_track(unsigned short track, Task *task, unsig
     } else if (now_frame == from_frame) {
         *out = 0;
         return 0;
-    } else if (frame_count <= now_frame && !c) {
-        value = solid_atari_decode_key(track, -1, NULL, frame_count - 1.0f);
+    } else if (g_solid_atari_frame_count <= now_frame && !c) {
+        value = solid_atari_decode_key(track, -1, NULL, g_solid_atari_frame_count - 1.0f);
     } else if (now_frame - from_frame == 1.0f) {
         value = solid_atari_decode_key(track, -1, NULL, now_frame);
     } else {
@@ -138,16 +138,16 @@ void solid_atari_check_hits(Task *list, Task *other)
         if (solid != NULL && solid->header.kind == OBJ_KIND_SOLID && (ref = list->hit_ref) != 0) {
             if (ref == -1) {
                 if (list->hit_by == NULL && (list->hit_flags & HIT_FLAG_ATK)) {
-                    cur_radius = (unsigned int)list->atk_radius;
-                    cur_x = 0.0f;
-                    cur_y = list->atk_offset_y;
-                    cur_z = list->atk_offset_z;
-                    shape_id[0] = 1;
+                    g_solid_atari_cur_radius = (unsigned int)list->atk_radius;
+                    g_solid_atari_cur_x = 0.0f;
+                    g_solid_atari_cur_y = list->atk_offset_y;
+                    g_solid_atari_cur_z = list->atk_offset_z;
+                    g_solid_atari_shape_id[0] = 1;
                     solid_atari_check_targets(solid, list, other);
                 }
             } else {
-                cur_ref = ref & ANIME_REF_MASK;
-                ref = SOLID_FILE_ADDR(solid, cur_ref);
+                g_solid_atari_cur_ref = ref & ANIME_REF_MASK;
+                ref = SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
                 if (ref < FILE_SEGMENT_ADDR) {
                     PRINTF(("**** WARNING in solid_atari.c : solid_init error ****\n"));
                     list = list->next;
@@ -161,16 +161,17 @@ void solid_atari_check_hits(Task *list, Task *other)
                     hdr = *(unsigned int *)ref;
                     if (hdr != 0) {
                         count = ANIME_HDR_ROOTS(hdr);
-                        frame_count = ANIME_HDR_FRAMES(hdr);
-                        time = solid->time;
-                        cur_ref = *(unsigned int *)(ref += 4);
-                        tracks = (unsigned char *)SOLID_FILE_ADDR(solid, cur_ref);
-                        cur_ref = *(unsigned int *)(ref += 4);
-                        shapes = SOLID_FILE_ADDR(solid, cur_ref);
+                        g_solid_atari_frame_count = ANIME_HDR_FRAMES(hdr);
+                        g_solid_atari_time = solid->time;
+                        g_solid_atari_cur_ref = *(unsigned int *)(ref += 4);
+                        g_solid_atari_tracks =
+                            (unsigned char *)SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
+                        g_solid_atari_cur_ref = *(unsigned int *)(ref += 4);
+                        shapes = SOLID_FILE_ADDR(solid, g_solid_atari_cur_ref);
 
                         for (i = 0; i < count; i++) {
                             solid_atari_load_shape((ColShape *)shapes);
-                            shape_id[0] = i + 1;
+                            g_solid_atari_shape_id[0] = i + 1;
                             solid_atari_check_targets(solid, list, other);
                             shapes += 8;
                         }
@@ -235,19 +236,19 @@ int solid_atari_can_hit(Task *self, Task *task)
 
 void solid_atari_load_shape(ColShape *shape)
 {
-    cur_radius = (float)(unsigned int)solid_atari_get_key_u16(shape->size) / 256.0;
-    cur_x = (float)solid_atari_get_key_s16(shape->x) / 32.0;
-    cur_y = (float)solid_atari_get_key_s16(shape->y) / 32.0;
-    cur_z = (float)solid_atari_get_key_s16(shape->z) / 32.0;
+    g_solid_atari_cur_radius = (float)(unsigned int)solid_atari_get_key_u16(shape->size) / 256.0;
+    g_solid_atari_cur_x = (float)solid_atari_get_key_s16(shape->x) / 32.0;
+    g_solid_atari_cur_y = (float)solid_atari_get_key_s16(shape->y) / 32.0;
+    g_solid_atari_cur_z = (float)solid_atari_get_key_s16(shape->z) / 32.0;
 }
 
 void solid_atari_check_hit(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, Task *dst)
 {
     float x, y, z;
 
-    x = src_solid->sx * cur_x;
-    y = src_solid->sy * cur_y;
-    z = src_solid->sz * cur_z;
+    x = src_solid->sx * g_solid_atari_cur_x;
+    y = src_solid->sy * g_solid_atari_cur_y;
+    z = src_solid->sz * g_solid_atari_cur_z;
     solid_atari_rotate(src_solid->rx & ANGLE_MASK, src_solid->ry & ANGLE_MASK,
                        src_solid->rz & ANGLE_MASK, &x, &y, &z);
 
@@ -266,10 +267,11 @@ void solid_atari_check_hit(ObjSolid *src_solid, ObjSolid *dst_solid, Task *src, 
 
     if (solid_atari_test_cylinder((float)(unsigned int)dst->width * dst_solid->sx,
                                   (float)(unsigned int)dst->height * dst_solid->sy, x, y, z,
-                                  src_solid->sx * cur_radius, src->contact, dst_solid)) {
+                                  src_solid->sx * g_solid_atari_cur_radius, src->contact,
+                                  dst_solid)) {
         src->hit = dst;
         dst->hit_by = src;
-        dst->hit_idx = shape_id[0];
+        dst->hit_idx = g_solid_atari_shape_id[0];
     }
 }
 
@@ -431,15 +433,15 @@ unsigned short solid_atari_get_key_u16(unsigned short track)
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = time;
-        frac = time - frame;
+        frame = g_solid_atari_time;
+        frac = g_solid_atari_time - frame;
     }
 
     if (frac == 0.0f) {
         return solid_atari_decode_key(track, -1, NULL, frame);
     }
 
-    if (frame_count - 1.0f <= frame) {
+    if (g_solid_atari_frame_count - 1.0f <= frame) {
         cur = solid_atari_decode_key(track, 0, (short *)&next, frame);
     } else {
         next = solid_atari_decode_key(track, frame, (short *)&cur, frame + 1);
@@ -467,15 +469,15 @@ short solid_atari_get_key_s16(unsigned short track)
         frac = 0.0f;
         frame = 0;
     } else {
-        frame = time;
-        frac = time - frame;
+        frame = g_solid_atari_time;
+        frac = g_solid_atari_time - frame;
     }
 
     if (frac == 0.0f) {
         return solid_atari_decode_key(track, -1, NULL, frame);
     }
 
-    if (frame_count - 1.0f <= frame) {
+    if (g_solid_atari_frame_count - 1.0f <= frame) {
         cur = solid_atari_decode_key(track, 0, &next, frame);
     } else {
         next = solid_atari_decode_key(track, frame, &cur, frame + 1);
@@ -495,12 +497,12 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
     hi = 0;
 
     while (1) {
-        op = tracks[pos];
+        op = g_solid_atari_tracks[pos];
         pos++;
 
         if (op < 0x78) {
             if (op >= 0x60) {
-                hi = tracks[pos++];
+                hi = g_solid_atari_tracks[pos++];
             } else if (op >= 0x40) {
                 hi++;
             } else if (op >= 0x20) {
@@ -511,7 +513,7 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
 
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = tracks[pos + frame_a] + (hi << 8);
+                    *value_a = g_solid_atari_tracks[pos + frame_a] + (hi << 8);
                     frame_a = -1;
                 } else {
                     frame_a -= n;
@@ -519,7 +521,7 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
             }
 
             if (!n || frame_b < n) {
-                return tracks[pos + frame_b] + (hi << 8);
+                return g_solid_atari_tracks[pos + frame_b] + (hi << 8);
             }
 
             frame_b -= n;
@@ -528,7 +530,7 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
             rep = op - 0x78;
 
             if (op >= 0xD8) {
-                hi = tracks[pos++];
+                hi = g_solid_atari_tracks[pos++];
             } else if (op >= 0xB8) {
                 hi++;
             } else if (op >= 0x98) {
@@ -542,7 +544,7 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
 
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = tracks[pos] + (hi << 8);
+                    *value_a = g_solid_atari_tracks[pos] + (hi << 8);
                     frame_a = -1;
                 } else {
                     frame_a -= n;
@@ -550,7 +552,7 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
             }
 
             if (!n || frame_b < n) {
-                return tracks[pos] + (hi << 8);
+                return g_solid_atari_tracks[pos] + (hi << 8);
             }
 
             frame_b -= n;
@@ -560,7 +562,8 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
 
             if (frame_a >= 0) {
                 if (!n || frame_a < n) {
-                    *value_a = (tracks[pos + frame_a * 2] << 8) + tracks[pos + frame_a * 2 + 1];
+                    *value_a = (g_solid_atari_tracks[pos + frame_a * 2] << 8)
+                             + g_solid_atari_tracks[pos + frame_a * 2 + 1];
                     frame_a = -1;
                 } else {
                     frame_a -= n;
@@ -568,11 +571,12 @@ unsigned short solid_atari_decode_key(unsigned short pos, int frame_a, unsigned 
             }
 
             if (!n || frame_b < n) {
-                return (tracks[pos + frame_b * 2] << 8) + tracks[pos + frame_b * 2 + 1];
+                return (g_solid_atari_tracks[pos + frame_b * 2] << 8)
+                     + g_solid_atari_tracks[pos + frame_b * 2 + 1];
             }
 
             frame_b -= n;
-            hi = tracks[pos + n * 2 - 2];
+            hi = g_solid_atari_tracks[pos + n * 2 - 2];
             pos += n * 2;
         }
     }

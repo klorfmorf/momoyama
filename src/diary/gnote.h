@@ -63,6 +63,6 @@ void gnote_select_main(Task *screen, ObjSolid *obj);
 void gnote_fade_in(Task *screen, ObjSolid *obj);
 void gnote_init(Task *screen, ObjSolid *obj);
 
-extern Gfx g_copy_mode_dl[];
+extern Gfx g_gnote_copy_mode_dl[];
 
 #endif  // DIARY_GNOTE_H

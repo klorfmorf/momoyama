@@ -20,30 +20,30 @@
 #include "gfx/textures.h"
 
 // <<<<< data >>>>>
-static unsigned short tex_files[] = {
+unsigned short g_wave_uty_tex_files[] = {
 #define PIC_TEXTURES(name, id) TEX_START_##name, id,
 #include "tex/textures.h"
     0x0000, 0x0000,
 };
 
-static unsigned int tex_offsets[] = {
+unsigned int g_wave_uty_tex_offsets[] = {
 #define TEXTURE(name) (unsigned int)name,
 #include "tex/textures.h"
     0x00000000,
 };
 
-static unsigned int no_textures = 0;
+unsigned int g_wave_uty_no_textures = 0;
 
 // Textures of each file, stored as pairs of a TextureId and its buffer and terminated by 0
-#define WAVE_TEXTURES(name) static unsigned int name##_textures[] = {
+#define WAVE_TEXTURES(name) unsigned int g_wave_uty_##name##_textures[] = {
 #define TEXTURE_BUFFER(buffer, texture) TEX_##texture, (unsigned int)buffer,
 #define WAVE_TEXTURES_END(name) 0x00000000, };
 #include "gfx/textures.h"
 
 void *g_wave_uty_textures[LOAD_FILE_MAX - 1] = {
-#define TEX_WAVE(name, id) name##_textures,
-#define TEX_BSS_WAVE(name, id) name##_textures,
-#define ANY_FILE(name, id) &no_textures,
+#define TEX_WAVE(name, id) g_wave_uty_##name##_textures,
+#define TEX_BSS_WAVE(name, id) g_wave_uty_##name##_textures,
+#define ANY_FILE(name, id) &g_wave_uty_no_textures,
 #include "files.h"
 };
 
@@ -60,7 +60,7 @@ void wave_uty_init(void)
     for (i = 0; i < WAVE_DECODE_MAX; i++) { WaveMem[i].data = WaveMem[i].file_id = 0; }
     // clang-format on
 
-    WaveMem[0].data = (int)&g_wave_uty_buffer;
+    WaveMem[0].data = (int)&g_wave_uty_buf;
     WaveMem[0].file_id = 0;
 }
 
@@ -273,7 +273,7 @@ int wave_uty_load_step_by(unsigned short *ids, unsigned char steps)
                     }
 
                     g_sys->disable_graphics_tasks = 1;
-                    step_buf = (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf];
+                    step_buf = (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf];
                     steps = 0;
                     wave_uty_load_tex(step_resource->file_id, step_buf,
                                       (unsigned char *)(step_resource->dest_addr + step_offset));
@@ -396,7 +396,7 @@ int wave_uty_load_textures(unsigned int id, unsigned int addr)
         }
 
         g_sys->disable_graphics_tasks = 1;
-        buf = (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf];
+        buf = (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf];
         wave_uty_load_tex(res->file_id, buf, (unsigned char *)(res->dest_addr + offset));
         g_sys->disable_graphics_tasks = saved;
         res++;
@@ -409,7 +409,8 @@ int wave_uty_load_textures(unsigned int id, unsigned int addr)
     return 1;
 }
 
-static char *pic_type_names[3] = {
+// Defined here to match the order of .rodata
+char *g_wave_uty_pic_type_names[3] = {
     "RGBA",
     "CI",
     "IA",
@@ -428,7 +429,8 @@ unsigned char *wave_uty_load_tex(unsigned int id, unsigned char *src, unsigned c
     if (src[0] == 'P' && src[1] == 'I' && src[2] == 'C') {
         pic_open(src, &pic);
         PRINTF(("\tDEBUG TEXTURE\t[%x]%x, ", id, src));
-        PRINTF(("%s%d, %dx%d\n", pic_type_names[pic.type], pic.bits, pic.width, pic.height));
+        PRINTF(("%s%d, %dx%d\n", g_wave_uty_pic_type_names[pic.type], pic.bits, pic.width,
+                pic.height));
         picDecode(src, dst, &pic);
         dst += pic.size;
     } else {
@@ -504,15 +506,16 @@ unsigned int wave_uty_get_file_size(unsigned int id, int *rom)
     }
 
     if (id >= 0x8000) {
-        for (i = 0; tex_files[i] != 0 && id >= tex_files[i]; i += 2) {
+        for (i = 0; g_wave_uty_tex_files[i] != 0 && id >= g_wave_uty_tex_files[i]; i += 2) {
         }
         i -= 2;
-        file_start = rom_file_get_start(tex_files[i + 1]);
-        file_end = rom_file_get_end(tex_files[i + 1]);
-        item = &tex_offsets[id - 0x8000];
+        file_start = rom_file_get_start(g_wave_uty_tex_files[i + 1]);
+        file_end = rom_file_get_end(g_wave_uty_tex_files[i + 1]);
+        item = &g_wave_uty_tex_offsets[id - 0x8000];
         start = (item[0] & 0xFFFFFF) + file_start;
 
-        if (item[1] != 0 && (tex_files[i + 2] == 0 || id + 1 < tex_files[i + 2])) {
+        if (item[1] != 0
+            && (g_wave_uty_tex_files[i + 2] == 0 || id + 1 < g_wave_uty_tex_files[i + 2])) {
             size = item[1] - item[0];
         } else {
             size = file_end - start;

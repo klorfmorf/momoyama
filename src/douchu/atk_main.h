@@ -150,7 +150,7 @@ void atk_main_change_smoke_end(Task *task, Obj *obj);
 void atk_main_change_smoke_place(Task *task);
 unsigned short atk_main_get_cam_angle(Task *task, float *x, float *y, float *z);
 
-extern TaskFunc g_atk_funcs[];
-extern Gfx g_xlu_env_dl[];
+extern TaskFunc g_atk_main_funcs[];
+extern Gfx g_atk_main_xlu_env_dl[];
 
 #endif  // DOUCHU_ATK_MAIN_H

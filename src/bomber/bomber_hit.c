@@ -10,15 +10,28 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned char (*tests[])(Task *, Task *) = {
-    bomber_hit_pt_pt,  bomber_hit_pt_seg,  bomber_hit_pt_box,       bomber_hit_seg_pt,      bomber_hit_seg_seg,
-    bomber_hit_seg_box, bomber_hit_box_pt, bomber_hit_box_seg, bomber_hit_box_box,
+unsigned char (*g_bomber_hit_tests[])(Task *, Task *) = {
+    bomber_hit_pt_pt,
+    bomber_hit_pt_seg,
+    bomber_hit_pt_box,
+    bomber_hit_seg_pt,
+    bomber_hit_seg_seg,
+    bomber_hit_seg_box,
+    bomber_hit_box_pt,
+    bomber_hit_box_seg,
+    bomber_hit_box_box,
 };
 
-static BomberHitFunc sweeps[] = {
-    (BomberHitFunc) bomber_hit_sweep_pt_pt, (BomberHitFunc) bomber_hit_sweep_pt_seg, bomber_hit_sweep_pt_box,
-    (BomberHitFunc) bomber_hit_sweep_seg_pt, (BomberHitFunc) bomber_hit_sweep_seg_seg, bomber_hit_sweep_seg_box,
-    bomber_hit_sweep_box_pt, bomber_hit_sweep_box_seg, bomber_hit_sweep_box_box,
+BomberHitFunc g_bomber_hit_sweeps[] = {
+    (BomberHitFunc) bomber_hit_sweep_pt_pt,
+    (BomberHitFunc) bomber_hit_sweep_pt_seg,
+    bomber_hit_sweep_pt_box,
+    (BomberHitFunc) bomber_hit_sweep_seg_pt,
+    (BomberHitFunc) bomber_hit_sweep_seg_seg,
+    bomber_hit_sweep_seg_box,
+    bomber_hit_sweep_box_pt,
+    bomber_hit_sweep_box_seg,
+    bomber_hit_sweep_box_box,
 };
 // clang-format on
 
@@ -80,7 +93,7 @@ void bomber_hit_ene(BomberGame *game, Task *target, Task **list, unsigned char c
         hit = 0;
 
         if (flags & BOMBER_HIT_BY_PL) {
-            hit = tests[(unsigned char)(row + shape)](target, actor);
+            hit = g_bomber_hit_tests[(unsigned char)(row + shape)](target, actor);
         }
 
         if (flags & BOMBER_HIT_BY_ATK) {
@@ -159,7 +172,7 @@ void bomber_hit_ene(BomberGame *game, Task *target, Task **list, unsigned char c
                         size[0] *= scale[0];
                     }
 
-                    test = (BomberSweepFunc)sweeps[pair];
+                    test = (BomberSweepFunc)g_bomber_hit_sweeps[pair];
                     hit = test(target, actor, ax, ay, az, bx, by, bz, a_size[0] + size[0]);
                     if (!hit) {
                         ax[1] = ax[0];
@@ -169,7 +182,7 @@ void bomber_hit_ene(BomberGame *game, Task *target, Task **list, unsigned char c
                         ay[2] = game->pipe_points[1].y;
                         az[2] = game->pipe_points[1].z;
                         a_size[0] = scale_a * 15.0;
-                        test = (BomberSweepFunc)sweeps[(unsigned char)(pair + 3)];
+                        test = (BomberSweepFunc)g_bomber_hit_sweeps[(unsigned char)(pair + 3)];
                         hit = test(target, actor, ax, ay, az, bx, by, bz, a_size[0] + size[0]);
                     }
                 }
@@ -182,7 +195,7 @@ void bomber_hit_ene(BomberGame *game, Task *target, Task **list, unsigned char c
                     i--;
                     shot = game->shot_list[i];
                     if (!(BOMBER_WORK(shot)->hit.flags & BOMBER_HIT_DONE)) {
-                        hit = tests[shape](shot, actor);
+                        hit = g_bomber_hit_tests[shape](shot, actor);
                     }
                 } while (!hit && i != 0);
 
@@ -303,7 +316,7 @@ void bomber_hit_bigs(BomberGame *game, Task *target, Task **list, unsigned char 
                         size[0] *= scale[0];
                     }
 
-                    test = (BomberSweepFunc)sweeps[pair];
+                    test = (BomberSweepFunc)g_bomber_hit_sweeps[pair];
                     hit = test(target, actor, ax, ay, az, bx, by, bz, a_size[0] + size[0]);
                     if (!hit) {
                         ax[1] = ax[0];
@@ -313,7 +326,7 @@ void bomber_hit_bigs(BomberGame *game, Task *target, Task **list, unsigned char 
                         ay[2] = game->pipe_points[1].y;
                         az[2] = game->pipe_points[1].z;
                         a_size[0] = scale_a * 15.0;
-                        test = (BomberSweepFunc)sweeps[(unsigned char)(pair + 3)];
+                        test = (BomberSweepFunc)g_bomber_hit_sweeps[(unsigned char)(pair + 3)];
                         hit = test(target, actor, ax, ay, az, bx, by, bz, a_size[0] + size[0]);
                     }
                 }
@@ -326,7 +339,7 @@ void bomber_hit_bigs(BomberGame *game, Task *target, Task **list, unsigned char 
                     i--;
                     shot = game->shot_list[i];
                     if (!(BOMBER_WORK(shot)->hit.flags & BOMBER_HIT_DONE)) {
-                        hit = tests[shape](shot, actor);
+                        hit = g_bomber_hit_tests[shape](shot, actor);
                     }
                 } while (!hit && i != 0);
 
@@ -368,7 +381,7 @@ void bomber_hit_shots(BomberGame *game, Task **list, unsigned char count)
                 i--;
                 shot = game->shot_list[i];
                 if (!(BOMBER_WORK(shot)->hit.flags & BOMBER_HIT_DONE)) {
-                    hit = tests[shape](shot, actor);
+                    hit = g_bomber_hit_tests[shape](shot, actor);
                 }
             } while (!hit && i != 0);
 
@@ -425,7 +438,7 @@ void bomber_hit_pl(BomberGame *game, Task *task)
 
         row = shapes * 3;
         shape = BOMBER_WORK(other)->hit.shape;
-        if (!tests[(unsigned char)(row + shape)](part, other)) {
+        if (!g_bomber_hit_tests[(unsigned char)(row + shape)](part, other)) {
             continue;
         }
 

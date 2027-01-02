@@ -61,9 +61,9 @@ void string_draw_all(void)
     short count;
     unsigned int digit;
 
-    gSPDisplayList(g_glistp++, g_string_dl);
+    gSPDisplayList(g_glistp++, g_gfx_data_string_dl);
     gDPLoadTLUT_pal16(g_glistp++, 0, g_string_font_pal);
-    gDPLoadTextureBlock_4b(g_glistp++, g_ascii_buffer, G_IM_FMT_CI, 128, 32, 0, G_TX_MIRROR,
+    gDPLoadTextureBlock_4b(g_glistp++, g_ascii_buf, G_IM_FMT_CI, 128, 32, 0, G_TX_MIRROR,
                            G_TX_MIRROR, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
 
     text = g_sys->text_label;
@@ -104,8 +104,8 @@ void string_draw_all(void)
                     y2 = y + 7;
                     digit = text->number;
                     digit >>= (7 - j) * 4;
-                    s = g_hex_digit_st[(digit & 0xF) << 1];
-                    t = g_hex_digit_st[((digit & 0xF) << 1) + 1];
+                    s = g_string_font_hex_digit_st[(digit & 0xF) << 1];
+                    t = g_string_font_hex_digit_st[((digit & 0xF) << 1) + 1];
                     gSPScisTextureRectangle(g_glistp++, x << 2, y << 2, x2 << 2, y2 << 2,
                                             G_TX_RENDERTILE, s, t, 4 << 10, 1 << 10);
                     count++;

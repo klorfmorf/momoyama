@@ -17,7 +17,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static void (*pulse_steps[])(Task *) = { bomber_water_brighten, bomber_water_darken };
+void (*g_bomber_water_pulse_steps[])(Task *) = {
+    bomber_water_brighten,
+    bomber_water_darken,
+};
 // clang-format on
 
 void bomber_water_init(Task *task, ObjSolid *obj)
@@ -80,7 +83,7 @@ void bomber_water_main(Task *task, ObjSolid *obj)
     Obj *last;
     int pos;
 
-    pulse_steps[BOMBER_WATER_WORK(task)->state](task);
+    g_bomber_water_pulse_steps[BOMBER_WATER_WORK(task)->state](task);
 
     if (game->flags & BOMBER_GAME_COURSE_MOVES) {
         reached = game->tile;

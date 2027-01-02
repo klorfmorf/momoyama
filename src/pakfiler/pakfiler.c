@@ -12,7 +12,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx init_dl[] = {
+Gfx g_pakfiler_init_dl[] = {
     gsDPPipeSync(),
     gsDPSetScissor(G_SC_NON_INTERLACE, 0, 0, 319, 239),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -29,7 +29,7 @@ static Gfx init_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx copy_dl[] = {
+Gfx g_pakfiler_copy_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_COPY),
     gsDPSetRenderMode(G_RM_NOOP, G_RM_NOOP2),
@@ -37,7 +37,7 @@ static Gfx copy_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_dl[] = {
+Gfx g_pakfiler_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetRenderMode(G_RM_XLU_SURF, G_RM_XLU_SURF2),
@@ -46,35 +46,35 @@ static Gfx xlu_dl[] = {
 };
 
 // <<<<< bss >>>>>
-static OSContStatus   cont_status[4];
-static OSPfsState     notes[16];
-static OSPfs          pfs[4];
-static signed char    cur_channel;
-static signed char    cursor;
-static unsigned short stick_held;
-static unsigned short stick_pressed;
-static signed char    repeat_timer;
-static unsigned short cur_keys;
-static unsigned short repeat_keys;
-static unsigned char  frame;
-static unsigned char  fade;
-static short          fade_alpha;
-static unsigned char  reload;
-static unsigned char  no_pak;
-static unsigned char  dialog;
-static unsigned char  damaged_shown;
-static unsigned char  answer;
-static s32            free_bytes;
-static s32            max_file_count;
-static s32            used_file_count;
-static unsigned char  pak_unusable[4];
-static s32            note_errors[16];
+OSContStatus   g_pakfiler_cont_status[4];
+OSPfsState     g_pakfiler_notes[16];
+OSPfs          g_pakfiler_pfs[4];
+signed char    g_pakfiler_cur_channel;
+signed char    g_pakfiler_cursor;
+unsigned short g_pakfiler_stick_held;
+unsigned short g_pakfiler_stick_pressed;
+signed char    g_pakfiler_repeat_timer;
+unsigned short g_pakfiler_cur_keys;
+unsigned short g_pakfiler_repeat_keys;
+unsigned char  g_pakfiler_frame;
+unsigned char  g_pakfiler_fade;
+short          g_pakfiler_fade_alpha;
+unsigned char  g_pakfiler_reload;
+unsigned char  g_pakfiler_no_pak;
+unsigned char  g_pakfiler_dialog;
+unsigned char  g_pakfiler_damaged_shown;
+unsigned char  g_pakfiler_answer;
+s32            g_pakfiler_free_bytes;
+s32            g_pakfiler_max_file_count;
+s32            g_pakfiler_used_file_count;
+unsigned char  g_pakfiler_pak_unusable[4];
+s32            g_pakfiler_note_errors[16];
 // clang-format on
 
 void pakfiler_query(OSContStatus *status)
 {
-    osContStartQuery(&g_si_queue);
-    osRecvMesg(&g_si_queue, NULL, OS_MESG_BLOCK);
+    osContStartQuery(&g_joypad_si_queue);
+    osRecvMesg(&g_joypad_si_queue, NULL, OS_MESG_BLOCK);
     osContGetQuery(status);
 }
 
@@ -84,18 +84,18 @@ void pakfiler_init_paks(void)
 
     for (channel = 0; channel < MAXCONTROLLERS; channel++) {
         if (g_joypad_status[channel].status & CONT_CARD_ON) {
-            osPfsInitPak(&g_si_queue, &g_pfs[channel], channel);
-            g_pak_state[channel] = 0;
+            osPfsInitPak(&g_joypad_si_queue, &g_joypad_pfs[channel], channel);
+            g_joypad_pak_state[channel] = 0;
         } else {
-            g_pak_state[channel] = 1;
+            g_joypad_pak_state[channel] = 1;
         }
     }
 }
 
 int pakfiler_allocate_file(unsigned char channel, OSPfsState *note, int length, s32 *file_no)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsAllocateFile(&g_pfs[channel], note->company_code, note->game_code,
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsAllocateFile(&g_joypad_pfs[channel], note->company_code, note->game_code,
                                  (unsigned char *)note->game_name, (unsigned char *)note->ext_name,
                                  length, file_no);
     }
@@ -105,8 +105,8 @@ int pakfiler_allocate_file(unsigned char channel, OSPfsState *note, int length, 
 
 int pakfiler_delete_file(unsigned char channel, OSPfsState *note)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsDeleteFile(&g_pfs[channel], note->company_code, note->game_code,
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsDeleteFile(&g_joypad_pfs[channel], note->company_code, note->game_code,
                                (unsigned char *)note->game_name, (unsigned char *)note->ext_name);
     }
 
@@ -115,8 +115,8 @@ int pakfiler_delete_file(unsigned char channel, OSPfsState *note)
 
 int pakfiler_find_file(unsigned char channel, OSPfsState *note, s32 *file_no)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsFindFile(&g_pfs[channel], note->company_code, note->game_code,
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsFindFile(&g_joypad_pfs[channel], note->company_code, note->game_code,
                              (unsigned char *)note->game_name, (unsigned char *)note->ext_name,
                              file_no);
     }
@@ -126,8 +126,8 @@ int pakfiler_find_file(unsigned char channel, OSPfsState *note, s32 *file_no)
 
 int pakfiler_get_file_state(unsigned char channel, int file_no, OSPfsState *state)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsFileState(&g_pfs[channel], file_no, state);
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsFileState(&g_joypad_pfs[channel], file_no, state);
     }
 
     return pakfiler_get_error(channel);
@@ -135,8 +135,8 @@ int pakfiler_get_file_state(unsigned char channel, int file_no, OSPfsState *stat
 
 int pakfiler_count_files(unsigned char channel, s32 *max_files, s32 *files_used)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsNumFiles(&g_pfs[channel], max_files, files_used);
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsNumFiles(&g_joypad_pfs[channel], max_files, files_used);
     }
 
     return pakfiler_get_error(channel);
@@ -144,8 +144,8 @@ int pakfiler_count_files(unsigned char channel, s32 *max_files, s32 *files_used)
 
 int pakfiler_count_free_blocks(unsigned char channel, s32 *bytes_free)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsFreeBlocks(&g_pfs[channel], bytes_free);
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsFreeBlocks(&g_joypad_pfs[channel], bytes_free);
     }
 
     return pakfiler_get_error(channel);
@@ -153,14 +153,14 @@ int pakfiler_count_free_blocks(unsigned char channel, s32 *bytes_free)
 
 int pakfiler_is_plugged(unsigned char *pattern)
 {
-    return osPfsIsPlug(&g_si_queue, pattern);
+    return osPfsIsPlug(&g_joypad_si_queue, pattern);
 }
 
 int pakfiler_read_file(unsigned char channel, int file_no, int offset, int size,
                        unsigned char *buffer)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsReadWriteFile(&g_pfs[channel], file_no, PFS_READ, offset, size, buffer);
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsReadWriteFile(&g_joypad_pfs[channel], file_no, PFS_READ, offset, size, buffer);
     }
 
     return pakfiler_get_error(channel);
@@ -169,8 +169,8 @@ int pakfiler_read_file(unsigned char channel, int file_no, int offset, int size,
 int pakfiler_write_file(unsigned char channel, int file_no, int offset, int size,
                         unsigned char *buffer)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsReadWriteFile(&g_pfs[channel], file_no, PFS_WRITE, offset, size, buffer);
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsReadWriteFile(&g_joypad_pfs[channel], file_no, PFS_WRITE, offset, size, buffer);
     }
 
     return pakfiler_get_error(channel);
@@ -179,8 +179,8 @@ int pakfiler_write_file(unsigned char channel, int file_no, int offset, int size
 #if defined(JAPAN_0) || defined(JAPAN_1)
 int pakfiler_resize_file(unsigned char channel, OSPfsState *note, int length)
 {
-    if (!g_pak_state[channel]) {
-        return osPfsReSizeFile(&g_pfs[channel], note->company_code, note->game_code,
+    if (!g_joypad_pak_state[channel]) {
+        return osPfsReSizeFile(&g_joypad_pfs[channel], note->company_code, note->game_code,
                                (unsigned char *)note->game_name, (unsigned char *)note->ext_name,
                                length);
     }
@@ -191,9 +191,9 @@ int pakfiler_resize_file(unsigned char channel, OSPfsState *note, int length)
 
 int pakfiler_get_error(unsigned char channel)
 {
-    pakfiler_query(cont_status);
+    pakfiler_query(g_pakfiler_cont_status);
 
-    if (cont_status[channel].status & CONT_CARD_ON) {
+    if (g_pakfiler_cont_status[channel].status & CONT_CARD_ON) {
         return PFS_ERR_NEW_PACK;
     }
 
@@ -204,35 +204,36 @@ int pakfiler_init(void)
 {
     unsigned char channel;
 
-    stick_held = 0;
-    stick_pressed = 0;
-    cur_channel = 0;
-    cursor = PAKFILER_CURSOR_EXIT;
-    repeat_timer = 18;
-    cur_keys = 0;
-    repeat_keys = 0;
-    frame = 0;
-    fade = 1;
-    fade_alpha = 255;
-    reload = 1;
-    no_pak = 0;
-    dialog = PAKFILER_DIALOG_NONE;
-    damaged_shown = 0;
+    g_pakfiler_stick_held = 0;
+    g_pakfiler_stick_pressed = 0;
+    g_pakfiler_cur_channel = 0;
+    g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
+    g_pakfiler_repeat_timer = 18;
+    g_pakfiler_cur_keys = 0;
+    g_pakfiler_repeat_keys = 0;
+    g_pakfiler_frame = 0;
+    g_pakfiler_fade = 1;
+    g_pakfiler_fade_alpha = 255;
+    g_pakfiler_reload = 1;
+    g_pakfiler_no_pak = 0;
+    g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
+    g_pakfiler_damaged_shown = 0;
     pakfiler_read_keys();
     SdSet2(SD_ALL_OFF);
     wave_uty_load(FILE_PAKFILER_TEX);
-    pakfiler_query(cont_status);
+    pakfiler_query(g_pakfiler_cont_status);
 
     for (channel = 0; channel < MAXCONTROLLERS; channel++) {
-        if (cont_status[channel].status & CONT_CARD_ON) {
-            pak_unusable[channel] = 0;
-            osPfsInit(&g_si_queue, &pfs[channel], channel);
+        if (g_pakfiler_cont_status[channel].status & CONT_CARD_ON) {
+            g_pakfiler_pak_unusable[channel] = 0;
+            osPfsInit(&g_joypad_si_queue, &g_pakfiler_pfs[channel], channel);
         } else {
-            pak_unusable[channel] = 1;
+            g_pakfiler_pak_unusable[channel] = 1;
         }
     }
 
-    if (pak_unusable[0] && pak_unusable[1] && pak_unusable[2] && pak_unusable[3]) {
+    if (g_pakfiler_pak_unusable[0] && g_pakfiler_pak_unusable[1] && g_pakfiler_pak_unusable[2]
+        && g_pakfiler_pak_unusable[3]) {
         return 1;
     }
 
@@ -247,71 +248,74 @@ int pakfiler_main(Gfx **gfx, unsigned char *data)
     int y;
     int result;
 
-    frame++;
+    g_pakfiler_frame++;
 
-    if (g_sys->controller[0].btn_pressed == A_BUTTON && fade == 0) {
-        switch (dialog) {
+    if (g_sys->controller[0].btn_pressed == A_BUTTON && g_pakfiler_fade == 0) {
+        switch (g_pakfiler_dialog) {
             case PAKFILER_DIALOG_NONE:
             case PAKFILER_DIALOG_NEW_PAK:
-                if (cursor == PAKFILER_CURSOR_EXIT) {
-                    fade = 2;
+                if (g_pakfiler_cursor == PAKFILER_CURSOR_EXIT) {
+                    g_pakfiler_fade = 2;
                 } else {
-                    dialog = PAKFILER_DIALOG_DELETE;
-                    answer = 1;
+                    g_pakfiler_dialog = PAKFILER_DIALOG_DELETE;
+                    g_pakfiler_answer = 1;
                 }
                 break;
 
             case PAKFILER_DIALOG_DELETE:
-                if (answer == 0) {
-                    if (osPfsDeleteFile(&pfs[cur_channel], notes[cursor].company_code,
-                                        notes[cursor].game_code,
-                                        (unsigned char *)notes[cursor].game_name,
-                                        (unsigned char *)notes[cursor].ext_name)
+                if (g_pakfiler_answer == 0) {
+                    if (osPfsDeleteFile(
+                            &g_pakfiler_pfs[g_pakfiler_cur_channel],
+                            g_pakfiler_notes[g_pakfiler_cursor].company_code,
+                            g_pakfiler_notes[g_pakfiler_cursor].game_code,
+                            (unsigned char *)g_pakfiler_notes[g_pakfiler_cursor].game_name,
+                            (unsigned char *)g_pakfiler_notes[g_pakfiler_cursor].ext_name)
                         != 0) {
-                        dialog = PAKFILER_DIALOG_DELETE_FAILED;
+                        g_pakfiler_dialog = PAKFILER_DIALOG_DELETE_FAILED;
                     }
 
-                    cursor = PAKFILER_CURSOR_EXIT;
-                    reload = 1;
-                    dialog = PAKFILER_DIALOG_NONE;
+                    g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
+                    g_pakfiler_reload = 1;
+                    g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
                 } else {
-                    dialog = PAKFILER_DIALOG_NONE;
+                    g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
                 }
                 break;
 
             case PAKFILER_DIALOG_DELETE_FAILED:
             case PAKFILER_DIALOG_DAMAGED:
-                dialog = PAKFILER_DIALOG_NONE;
+                g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
                 break;
         }
     }
 
-    if (fade == 0) {
+    if (g_pakfiler_fade == 0) {
         pakfiler_read_keys();
 
-        switch (dialog) {
+        switch (g_pakfiler_dialog) {
             case PAKFILER_DIALOG_NONE:
             case PAKFILER_DIALOG_NEW_PAK:
-                if ((g_sys->controller[0].btn_pressed | stick_pressed) & L_JPAD) {
-                    cur_channel--;
-                    reload = 1;
-                    no_pak = 0;
-                    dialog = PAKFILER_DIALOG_NONE;
-                    damaged_shown = 0;
+                if ((g_sys->controller[0].btn_pressed | g_pakfiler_stick_pressed) & L_JPAD) {
+                    g_pakfiler_cur_channel--;
+                    g_pakfiler_reload = 1;
+                    g_pakfiler_no_pak = 0;
+                    g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
+                    g_pakfiler_damaged_shown = 0;
                 }
 
-                if ((g_sys->controller[0].btn_pressed | stick_pressed) & R_JPAD) {
-                    cur_channel++;
-                    reload = 1;
-                    no_pak = 0;
-                    dialog = PAKFILER_DIALOG_NONE;
-                    damaged_shown = 0;
+                if ((g_sys->controller[0].btn_pressed | g_pakfiler_stick_pressed) & R_JPAD) {
+                    g_pakfiler_cur_channel++;
+                    g_pakfiler_reload = 1;
+                    g_pakfiler_no_pak = 0;
+                    g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
+                    g_pakfiler_damaged_shown = 0;
                 }
                 break;
 
             case PAKFILER_DIALOG_DELETE:
-                if ((g_sys->controller[0].btn_pressed | stick_pressed) & (L_JPAD | R_JPAD)) {
-                    answer ^= 1;
+                if ((g_sys->controller[0].btn_pressed | g_pakfiler_stick_pressed)
+                    & (L_JPAD | R_JPAD)) {
+                    g_pakfiler_answer ^= 1;
                 }
                 break;
 
@@ -321,92 +325,95 @@ int pakfiler_main(Gfx **gfx, unsigned char *data)
         }
     }
 
-    if (cur_channel < 0) {
-        cur_channel = 3;
+    if (g_pakfiler_cur_channel < 0) {
+        g_pakfiler_cur_channel = 3;
     }
-    if (cur_channel > 3) {
-        cur_channel = 0;
+    if (g_pakfiler_cur_channel > 3) {
+        g_pakfiler_cur_channel = 0;
     }
 
-    pakfiler_query(cont_status);
+    pakfiler_query(g_pakfiler_cont_status);
 
     for (i = 0; i < MAXCONTROLLERS; i++) {
-        if (cont_status[i].status & CONT_CARD_PULL) {
-            pak_unusable[i] = 1;
+        if (g_pakfiler_cont_status[i].status & CONT_CARD_PULL) {
+            g_pakfiler_pak_unusable[i] = 1;
         }
     }
 
-    if (cont_status[cur_channel].status & CONT_CARD_ON) {
-        no_pak = 0;
-        result = osPfsNumFiles(&pfs[cur_channel], &max_file_count, &used_file_count);
+    if (g_pakfiler_cont_status[g_pakfiler_cur_channel].status & CONT_CARD_ON) {
+        g_pakfiler_no_pak = 0;
+        result = osPfsNumFiles(&g_pakfiler_pfs[g_pakfiler_cur_channel], &g_pakfiler_max_file_count,
+                               &g_pakfiler_used_file_count);
         if (result == PFS_ERR_CONTRFAIL || result == PFS_ERR_INCONSISTENT) {
-            if (damaged_shown == 0) {
-                reload = 1;
-                cursor = PAKFILER_CURSOR_EXIT;
-                dialog = PAKFILER_DIALOG_DAMAGED;
-                no_pak = 1;
-                damaged_shown = 1;
+            if (g_pakfiler_damaged_shown == 0) {
+                g_pakfiler_reload = 1;
+                g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
+                g_pakfiler_dialog = PAKFILER_DIALOG_DAMAGED;
+                g_pakfiler_no_pak = 1;
+                g_pakfiler_damaged_shown = 1;
             }
         }
 
         if (result == PFS_ERR_NEW_PACK) {
-            pak_unusable[cur_channel] = 1;
+            g_pakfiler_pak_unusable[g_pakfiler_cur_channel] = 1;
         }
 
-        if (pak_unusable[cur_channel]) {
-            reload = 1;
-            cursor = PAKFILER_CURSOR_EXIT;
-            dialog = PAKFILER_DIALOG_NEW_PAK;
-            no_pak = 1;
+        if (g_pakfiler_pak_unusable[g_pakfiler_cur_channel]) {
+            g_pakfiler_reload = 1;
+            g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
+            g_pakfiler_dialog = PAKFILER_DIALOG_NEW_PAK;
+            g_pakfiler_no_pak = 1;
         }
     } else {
-        reload = 1;
-        cursor = PAKFILER_CURSOR_EXIT;
-        dialog = PAKFILER_DIALOG_NONE;
-        no_pak = 1;
+        g_pakfiler_reload = 1;
+        g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
+        g_pakfiler_dialog = PAKFILER_DIALOG_NONE;
+        g_pakfiler_no_pak = 1;
     }
 
-    if (no_pak == 0) {
-        if (reload) {
+    if (g_pakfiler_no_pak == 0) {
+        if (g_pakfiler_reload) {
             for (i = 0; i < 16; i++) {
-                note_errors[i] = osPfsFileState(&pfs[cur_channel], i, &notes[i]);
+                g_pakfiler_note_errors[i] = osPfsFileState(&g_pakfiler_pfs[g_pakfiler_cur_channel],
+                                                           i, &g_pakfiler_notes[i]);
             }
 
-            reload = 0;
-            osPfsFreeBlocks(&pfs[cur_channel], &free_bytes);
+            g_pakfiler_reload = 0;
+            osPfsFreeBlocks(&g_pakfiler_pfs[g_pakfiler_cur_channel], &g_pakfiler_free_bytes);
 
-            if (cursor < PAKFILER_CURSOR_EXIT && note_errors[cursor] != 0) {
-                cursor = PAKFILER_CURSOR_EXIT;
+            if (g_pakfiler_cursor < PAKFILER_CURSOR_EXIT
+                && g_pakfiler_note_errors[g_pakfiler_cursor] != 0) {
+                g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
             }
         }
 
-        if (fade == 0 && dialog == PAKFILER_DIALOG_NONE) {
-            if (cur_keys & U_JPAD) {
-                cursor--;
-                if (cursor < 0) {
-                    cursor = PAKFILER_CURSOR_EXIT;
+        if (g_pakfiler_fade == 0 && g_pakfiler_dialog == PAKFILER_DIALOG_NONE) {
+            if (g_pakfiler_cur_keys & U_JPAD) {
+                g_pakfiler_cursor--;
+                if (g_pakfiler_cursor < 0) {
+                    g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
                 } else {
-                    while (note_errors[cursor] != 0) {
-                        cursor--;
-                        if (cursor < 0) {
-                            cursor = PAKFILER_CURSOR_EXIT;
+                    while (g_pakfiler_note_errors[g_pakfiler_cursor] != 0) {
+                        g_pakfiler_cursor--;
+                        if (g_pakfiler_cursor < 0) {
+                            g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
                             break;
                         }
                     }
                 }
             }
 
-            if (cur_keys & D_JPAD) {
-                cursor++;
-                if (cursor > PAKFILER_CURSOR_EXIT) {
-                    cursor = 0;
+            if (g_pakfiler_cur_keys & D_JPAD) {
+                g_pakfiler_cursor++;
+                if (g_pakfiler_cursor > PAKFILER_CURSOR_EXIT) {
+                    g_pakfiler_cursor = 0;
                 }
 
-                if (cursor != PAKFILER_CURSOR_EXIT) {
-                    while (note_errors[cursor] != 0) {
-                        cursor++;
-                        if (cursor > 15) {
-                            cursor = PAKFILER_CURSOR_EXIT;
+                if (g_pakfiler_cursor != PAKFILER_CURSOR_EXIT) {
+                    while (g_pakfiler_note_errors[g_pakfiler_cursor] != 0) {
+                        g_pakfiler_cursor++;
+                        if (g_pakfiler_cursor > 15) {
+                            g_pakfiler_cursor = PAKFILER_CURSOR_EXIT;
                             break;
                         }
                     }
@@ -415,8 +422,8 @@ int pakfiler_main(Gfx **gfx, unsigned char *data)
         }
     }
 
-    gSPDisplayList((*gfx)++, init_dl);
-    gSPDisplayList((*gfx)++, copy_dl);
+    gSPDisplayList((*gfx)++, g_pakfiler_init_dl);
+    gSPDisplayList((*gfx)++, g_pakfiler_copy_dl);
     gDPLoadTLUT_pal256((*gfx)++, data);
 
     pakfiler_draw_tile_32(gfx, data + 0x6600, 96, 96, 0, 0, 319, 239, 5);
@@ -429,127 +436,130 @@ int pakfiler_main(Gfx **gfx, unsigned char *data)
     pakfiler_draw_tile_32(gfx, data + 0x4600, 0, 64, 226, 218, 257, 233, 0);
 
     for (i = 0; i < 16; i++) {
-        pal = (cursor == i) ? 8 : 0;
+        pal = (g_pakfiler_cursor == i) ? 8 : 0;
         pakfiler_draw_tile_16(gfx, data + 0x4600, (i * 16) & 0x7F, (i & 8) * 2, 31, i * 10 + 58, 46,
                               i * 10 + 67, pal);
     }
 
-    pal = (cursor == i) ? 8 : 0;
+    pal = (g_pakfiler_cursor == i) ? 8 : 0;
     pakfiler_draw_tile_32(gfx, data + 0x4600, 32, 96, 31, i * 10 + 58, 62, i * 10 + 73, pal);
 
-    if (no_pak == 0) {
+    if (g_pakfiler_no_pak == 0) {
         for (i = 0; i < 16; i++) {
-            if (note_errors[i] == 0) {
-                pal = (cursor == i) ? 8 : 0;
+            if (g_pakfiler_note_errors[i] == 0) {
+                pal = (g_pakfiler_cursor == i) ? 8 : 0;
                 y = i * 10 + 58;
-                pakfiler_draw_text(gfx, data, notes[i].game_name, 16, 44, y, pal);
+                pakfiler_draw_text(gfx, data, g_pakfiler_notes[i].game_name, 16, 44, y, pal);
 
-                if (notes[i].ext_name[0] || notes[i].ext_name[1] || notes[i].ext_name[2]
-                    || notes[i].ext_name[3]) {
+                if (g_pakfiler_notes[i].ext_name[0] || g_pakfiler_notes[i].ext_name[1]
+                    || g_pakfiler_notes[i].ext_name[2] || g_pakfiler_notes[i].ext_name[3]) {
                     pakfiler_draw_text(gfx, data, (char *)&ext_mark, 1, 204, y, pal);
                 }
 
-                pakfiler_draw_text(gfx, data, notes[i].ext_name, 4, 214, y, pal);
-                pakfiler_draw_number(gfx, data, (unsigned short)(notes[i].file_size + 255) >> 8,
+                pakfiler_draw_text(gfx, data, g_pakfiler_notes[i].ext_name, 4, 214, y, pal);
+                pakfiler_draw_number(gfx, data,
+                                     (unsigned short)(g_pakfiler_notes[i].file_size + 255) >> 8,
                                      264, y, pal);
             }
         }
 
-        pakfiler_draw_number(gfx, data, (unsigned short)free_bytes >> 8, 260, 218, 0);
+        pakfiler_draw_number(gfx, data, (unsigned short)g_pakfiler_free_bytes >> 8, 260, 218, 0);
     }
 
-    pakfiler_draw_tile_16(gfx, data + 0x4600, 16, 48, 20, cursor * 10 + 60, 35, cursor * 10 + 69,
-                          1);
+    pakfiler_draw_tile_16(gfx, data + 0x4600, 16, 48, 20, g_pakfiler_cursor * 10 + 60, 35,
+                          g_pakfiler_cursor * 10 + 69, 1);
 
-    if (!pak_unusable[cur_channel] || (frame & 4)) {
-        i = cur_channel * 6 + 113;
+    if (!g_pakfiler_pak_unusable[g_pakfiler_cur_channel] || (g_pakfiler_frame & 4)) {
+        i = g_pakfiler_cur_channel * 6 + 113;
 
-        if (cur_channel >= 2) {
+        if (g_pakfiler_cur_channel >= 2) {
             i += 8;
         }
 
         pakfiler_draw_tile_16(gfx, data + 0x4600, 0, 48, i, 32, i + 15, 47, 1);
     }
 
-    pakfiler_draw_tile_16(gfx, data + 0x4600, cur_channel * 16, 32, 180, 17, 195, 32, 1);
-    pakfiler_draw_tile_16(gfx, data + 0x4600, cur_channel * 16 + 64, 112, 180, 33, 195, 48, 1);
+    pakfiler_draw_tile_16(gfx, data + 0x4600, g_pakfiler_cur_channel * 16, 32, 180, 17, 195, 32, 1);
+    pakfiler_draw_tile_16(gfx, data + 0x4600, g_pakfiler_cur_channel * 16 + 64, 112, 180, 33, 195,
+                          48, 1);
 
-    if (cont_status[cur_channel].errno & CONT_NO_RESPONSE_ERROR) {
+    if (g_pakfiler_cont_status[g_pakfiler_cur_channel].errno & CONT_NO_RESPONSE_ERROR) {
         pakfiler_draw_tile_16(gfx, data + 0x4600, 112, 32, 202, 21, 217, 36, 1);
-    } else if (!(cont_status[cur_channel].status & CONT_CARD_ON) || pak_unusable[cur_channel]) {
+    } else if (!(g_pakfiler_cont_status[g_pakfiler_cur_channel].status & CONT_CARD_ON)
+               || g_pakfiler_pak_unusable[g_pakfiler_cur_channel]) {
         pakfiler_draw_tile_16(gfx, data + 0x4600, 96, 32, 203, 15, 218, 30, 1);
     }
 
-    if (dialog == PAKFILER_DIALOG_DELETE) {
-        if (cursor < 5 || cursor >= 13) {
+    if (g_pakfiler_dialog == PAKFILER_DIALOG_DELETE) {
+        if (g_pakfiler_cursor < 5 || g_pakfiler_cursor >= 13) {
             y = 106;
-        } else if (cursor >= 9) {
+        } else if (g_pakfiler_cursor >= 9) {
             y = 68;
         } else {
             y = 144;
         }
 
-        gSPDisplayList((*gfx)++, xlu_dl);
+        gSPDisplayList((*gfx)++, g_pakfiler_xlu_dl);
 
         gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, 224);
         pakfiler_draw_tile_16(gfx, data + 0x6600, 64, 64, 64, y, 255, y + 63, 1);
-        gSPDisplayList((*gfx)++, copy_dl);
+        gSPDisplayList((*gfx)++, g_pakfiler_copy_dl);
 
         pakfiler_draw_image(gfx, data + 0x8600, 0, 0, 136, y + 8, 183, y + 23, 6);
         pakfiler_draw_image(gfx, data + 0x6600, 0, 0, 64, y, 191, y + 63, 1);
         pakfiler_draw_image(gfx, data + 0x6600, 0, 64, 192, y, 255, y + 63, 1);
-        pakfiler_draw_tile_16(gfx, data + 0x4600, 32, 48, answer * 64 + 96, y + 40,
-                              answer * 64 + 111, y + 55, 1);
+        pakfiler_draw_tile_16(gfx, data + 0x4600, 32, 48, g_pakfiler_answer * 64 + 96, y + 40,
+                              g_pakfiler_answer * 64 + 111, y + 55, 1);
     }
 
-    if (dialog == PAKFILER_DIALOG_DELETE_FAILED) {
-        gSPDisplayList((*gfx)++, xlu_dl);
+    if (g_pakfiler_dialog == PAKFILER_DIALOG_DELETE_FAILED) {
+        gSPDisplayList((*gfx)++, g_pakfiler_xlu_dl);
         gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, 224);
         pakfiler_draw_tile_16(gfx, data + 0x6600, 64, 64, 48, 112, 271, 151, 1);
-        gSPDisplayList((*gfx)++, copy_dl);
+        gSPDisplayList((*gfx)++, g_pakfiler_copy_dl);
         pakfiler_draw_image(gfx, data + 0x9800, 0, 0, 48, 112, 175, 151, 1);
         pakfiler_draw_image(gfx, data + 0x9800, 0, 64, 176, 112, 271, 151, 1);
     }
 
-    if (dialog == PAKFILER_DIALOG_NEW_PAK) {
+    if (g_pakfiler_dialog == PAKFILER_DIALOG_NEW_PAK) {
         pakfiler_draw_image(gfx, data + 0xB200, 0, 0, 56, 112, 183, 151, 1);
         pakfiler_draw_image(gfx, data + 0xB200, 0, 64, 184, 112, 263, 151, 1);
     }
 
-    if (dialog == PAKFILER_DIALOG_DAMAGED) {
-        gSPDisplayList((*gfx)++, xlu_dl);
+    if (g_pakfiler_dialog == PAKFILER_DIALOG_DAMAGED) {
+        gSPDisplayList((*gfx)++, g_pakfiler_xlu_dl);
         gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, 224);
         pakfiler_draw_tile_16(gfx, data + 0x6600, 64, 64, 52, 112, 267, 151, 1);
-        gSPDisplayList((*gfx)++, copy_dl);
+        gSPDisplayList((*gfx)++, g_pakfiler_copy_dl);
         pakfiler_draw_image(gfx, data + 0xCC00, 0, 0, 52, 112, 179, 151, 1);
         pakfiler_draw_image(gfx, data + 0xCC00, 0, 64, 180, 112, 267, 151, 1);
     }
 
-    if (fade == 1) {
-        gSPDisplayList((*gfx)++, xlu_dl);
-        gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, fade_alpha);
+    if (g_pakfiler_fade == 1) {
+        gSPDisplayList((*gfx)++, g_pakfiler_xlu_dl);
+        gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, g_pakfiler_fade_alpha);
         pakfiler_draw_tile_16(gfx, data + 0x4600, 48, 112, 0, 0, 319, 239, 0);
-        fade_alpha -= 8;
+        g_pakfiler_fade_alpha -= 8;
 
-        if (fade_alpha <= 0) {
-            fade = 0;
-            fade_alpha = 0;
+        if (g_pakfiler_fade_alpha <= 0) {
+            g_pakfiler_fade = 0;
+            g_pakfiler_fade_alpha = 0;
         }
     }
 
-    if (fade == 2) {
-        gSPDisplayList((*gfx)++, xlu_dl);
-        gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, fade_alpha);
+    if (g_pakfiler_fade == 2) {
+        gSPDisplayList((*gfx)++, g_pakfiler_xlu_dl);
+        gDPSetPrimColor(g_glistp++, 0, 0, 255, 255, 255, g_pakfiler_fade_alpha);
         pakfiler_draw_tile_16(gfx, data + 0x4600, 48, 112, 0, 0, 319, 239, 0);
 
-        if (fade_alpha == 255) {
+        if (g_pakfiler_fade_alpha == 255) {
             return 1;
         }
 
-        fade_alpha += 8;
+        g_pakfiler_fade_alpha += 8;
 
-        if (fade_alpha >= 255) {
-            fade_alpha = 255;
+        if (g_pakfiler_fade_alpha >= 255) {
+            g_pakfiler_fade_alpha = 255;
         }
     }
 
@@ -692,23 +702,24 @@ void pakfiler_read_keys(void)
         keys |= D_JPAD;
     }
 
-    stick_pressed = (stick_held ^ keys) & keys;
-    stick_held = keys;
+    g_pakfiler_stick_pressed = (g_pakfiler_stick_held ^ keys) & keys;
+    g_pakfiler_stick_held = keys;
 
     keys = g_sys->controller[0].btn_pressed;
-    dpad = keys | stick_pressed;
+    dpad = keys | g_pakfiler_stick_pressed;
     if ((dpad &= U_JPAD | D_JPAD | L_JPAD | R_JPAD)
         || (g_sys->controller[0].btn_pressed & (A_BUTTON | B_BUTTON))) {
-        cur_keys = repeat_keys = dpad;
-        repeat_timer = 18;
+        g_pakfiler_cur_keys = g_pakfiler_repeat_keys = dpad;
+        g_pakfiler_repeat_timer = 18;
     } else {
-        cur_keys = 0;
+        g_pakfiler_cur_keys = 0;
     }
 
-    if (repeat_timer == 0) {
-        cur_keys = (g_sys->controller[0].btn_held_down | stick_held) & repeat_keys;
-        repeat_timer = 6;
+    if (g_pakfiler_repeat_timer == 0) {
+        g_pakfiler_cur_keys =
+            (g_sys->controller[0].btn_held_down | g_pakfiler_stick_held) & g_pakfiler_repeat_keys;
+        g_pakfiler_repeat_timer = 6;
     } else {
-        repeat_timer--;
+        g_pakfiler_repeat_timer--;
     }
 }

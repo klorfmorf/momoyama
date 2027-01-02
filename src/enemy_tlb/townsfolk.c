@@ -39,7 +39,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static short suri_path_a[] = {
+short g_townsfolk_suri_path_a[] = {
     0, 9999,
     -23, -193,
     -108, -200,
@@ -52,7 +52,7 @@ static short suri_path_a[] = {
     9999, 9999,
 };
 
-static short suri_path_b[] = {
+short g_townsfolk_suri_path_b[] = {
     0, 9999,
     982, -142,
     879, -250,
@@ -323,10 +323,10 @@ int townsfolk_suri_check_hit(Task *task)
 void townsfolk_suri_init(Task *task, ObjSolid *obj)
 {
     if (task->Ebuf02I == 0) {
-        task->Erunner_path = suri_path_b;
+        task->Erunner_path = g_townsfolk_suri_path_b;
     } else if (g_sys->controller[0].btn_held_down
                == (A_BUTTON | B_BUTTON | U_CBUTTONS | D_CBUTTONS | L_CBUTTONS | R_CBUTTONS)) {
-        task->Erunner_path = suri_path_a;
+        task->Erunner_path = g_townsfolk_suri_path_a;
     } else {
         return;
     }

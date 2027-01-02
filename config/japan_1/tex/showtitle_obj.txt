@@ -1,1 +1,2 @@
 I4_showtitle_stamp = 0x80213080; // size:0x3C0 raw:48x40
+showtitle_stamp_pal = 0x80213448; // size:0x20 raw:16x1

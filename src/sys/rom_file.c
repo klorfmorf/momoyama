@@ -18,14 +18,14 @@ unsigned short g_rom_file_segments[] = {
     0, 0x00,
 };
 
-static int vram_table[(LOAD_FILE_MAX - 1) * 2] = {
+int g_rom_file_vram_table[(LOAD_FILE_MAX - 1) * 2] = {
 #define ANY_FILE(name, id) FILE_RAM_START(name), FILE_RAM_END(name),
 #include "files.h"
 };
 
-static int unused = 0;
+int g_rom_file_unused = 0;
 
-static LoadRomTable rom_table = {
+LoadRomTable g_rom_file_rom_table = {
     "Nisitenma-Ichigo",
     {
 #define ANY_FILE(name, id) FILE_ROM_START(name),
@@ -60,8 +60,8 @@ int rom_file_load(unsigned int id, void *addr)
         g_rom_busy = 1;
 
         if (size != 0) {
-            if (!(rom_table.offsets[id - 1] & LOAD_ROM_COMPRESSED)) {
-                main_read_rom(rom_table.offsets[id - 1], addr, (size + 1) & ~1);
+            if (!(g_rom_file_rom_table.offsets[id - 1] & LOAD_ROM_COMPRESSED)) {
+                main_read_rom(g_rom_file_rom_table.offsets[id - 1], addr, (size + 1) & ~1);
                 p = (char *)addr + ((size + 1) & ~1);
             } else {
                 p = (char *)decode(rom, addr, LOAD_ROM_END(id) - rom);
@@ -83,9 +83,9 @@ int rom_file_load(unsigned int id, void *addr)
 }
 
 // clang-format off
-int rom_file_get_start(unsigned short id) { return rom_table.offsets[id - 1] & LOAD_ROM_MASK; }
+int rom_file_get_start(unsigned short id) { return g_rom_file_rom_table.offsets[id - 1] & LOAD_ROM_MASK; }
 
-int rom_file_get_end(unsigned short id) { return rom_table.offsets[id] & LOAD_ROM_MASK & LOAD_ROM_MASK; }
+int rom_file_get_end(unsigned short id) { return g_rom_file_rom_table.offsets[id] & LOAD_ROM_MASK & LOAD_ROM_MASK; }
 
 // clang-format on
 

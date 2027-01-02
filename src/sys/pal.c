@@ -5,44 +5,75 @@
 #include "sys/pal.h"
 #include "sys/sys.h"
 
-static unsigned short *bank_1[16];
-static unsigned short *bank_2[16];
-static unsigned short *bank_3[16];
-static unsigned short *bank_4[16];
-static unsigned short *bank_5[16];
-static unsigned short *bank_6[16];
-static unsigned short *bank_7[16];
-static unsigned short *bank_8[16];
+unsigned short *g_pal_bank_1[16];
+unsigned short *g_pal_bank_2[16];
+unsigned short *g_pal_bank_3[16];
+unsigned short *g_pal_bank_4[16];
+unsigned short *g_pal_bank_5[16];
+unsigned short *g_pal_bank_6[16];
+unsigned short *g_pal_bank_7[16];
+unsigned short *g_pal_bank_8[16];
 
 // clang-format off
 
 // <<<<< data >>>>>
-#include "sys/pal_red_colors.inc.c"
-#include "sys/pal_red_green_colors.inc.c"
-#include "sys/pal_blue_colors.inc.c"
-
-static unsigned short *bank_0[16] = {
-    red_colors, red_colors, red_green_colors, red_colors,
-    blue_colors, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
-    NULL, NULL, NULL, NULL,
+unsigned short g_pal_red_colors[] = {
+#include "tex/main/pal_red_colors.inc.c"
 };
 
-static unsigned short **banks[12] = {
-    bank_0, bank_1, bank_2, bank_3,
-    bank_4, bank_5, bank_6, bank_7,
-    bank_8, NULL, NULL, NULL,
+Gfx g_pal_red_green_colors_align[] = { gsSPEndDisplayList() };
+
+unsigned short g_pal_red_green_colors[] = {
+#include "tex/main/pal_red_green_colors.inc.c"
+};
+
+unsigned short g_pal_blue_colors[] = {
+#include "tex/main/pal_blue_colors.inc.c"
+};
+
+unsigned short *g_pal_bank_0[16] = {
+    g_pal_red_colors,
+    g_pal_red_colors,
+    g_pal_red_green_colors,
+    g_pal_red_colors,
+    g_pal_blue_colors,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+};
+
+unsigned short **g_pal_banks[12] = {
+    g_pal_bank_0,
+    g_pal_bank_1,
+    g_pal_bank_2,
+    g_pal_bank_3,
+    g_pal_bank_4,
+    g_pal_bank_5,
+    g_pal_bank_6,
+    g_pal_bank_7,
+    g_pal_bank_8,
+    NULL,
+    NULL,
+    NULL,
 };
 
 // <<<<< bss >>>>>
-static unsigned short *bank_1[16];
-static unsigned short *bank_2[16];
-static unsigned short *bank_3[16];
-static unsigned short *bank_4[16];
-static unsigned short *bank_5[16];
-static unsigned short *bank_6[16];
-static unsigned short *bank_7[16];
-static unsigned short *bank_8[16];
+unsigned short *g_pal_bank_1[16];
+unsigned short *g_pal_bank_2[16];
+unsigned short *g_pal_bank_3[16];
+unsigned short *g_pal_bank_4[16];
+unsigned short *g_pal_bank_5[16];
+unsigned short *g_pal_bank_6[16];
+unsigned short *g_pal_bank_7[16];
+unsigned short *g_pal_bank_8[16];
 
 // clang-format on
 
@@ -262,7 +293,8 @@ void tblPalDefBG(unsigned char bank, unsigned char entry, unsigned char slot, un
             PRINTF(("(%x, %x);\n", table, offset));
 
             for (i = first; i <= last; i++) {
-                pal_copy(banks[bank][table] + offset + i, &(&g_sys_real.tlut_buf[slot * 16])[i], 1);
+                pal_copy(g_pal_banks[bank][table] + offset + i,
+                         &(&g_sys_real.tlut_buf[slot * 16])[i], 1);
             }
             break;
     }
@@ -285,8 +317,8 @@ void pal_set_slot_entry(unsigned char bank, unsigned char entry, unsigned char s
             break;
 
         default:
-            pal_set_slot(&banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
-                               [(unsigned char)((entry & 0xF) * 16)],
+            pal_set_slot(&g_pal_banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                     [(unsigned char)((entry & 0xF) * 16)],
                          slot);
             break;
     }
@@ -316,8 +348,8 @@ void pal_load_sprite_entry(ObjSprite *sprite, unsigned char bank, unsigned char 
             break;
 
         default:
-            autoLoadPalW(sprite, &banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
-                                       [(unsigned char)((entry & 0xF) * 16)]);
+            autoLoadPalW(sprite, &g_pal_banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                             [(unsigned char)((entry & 0xF) * 16)]);
             break;
     }
 }
@@ -325,8 +357,8 @@ void pal_load_sprite_entry(ObjSprite *sprite, unsigned char bank, unsigned char 
 void pal_set_sprite_entry(ObjSprite *sprite, unsigned char bank, unsigned char entry)
 {
     sprite->pal_slot = 0;
-    sprite->palette =
-        &banks[bank][(unsigned char)((entry & 0xF0) >> 4)][(unsigned char)((entry & 0xF) * 16)];
+    sprite->palette = &g_pal_banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                                  [(unsigned char)((entry & 0xF) * 16)];
     sprite->attr |= SPRITE_ATTR_PAL;
 }
 
@@ -357,8 +389,9 @@ void pal_set_moji_colors(unsigned char moji, unsigned char bank, unsigned char e
             break;
 
         default:
-            g_sys_real.mojis[moji].pal_src = &banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
-                                                   [(unsigned char)((entry & 0xF) * 16)];
+            g_sys_real.mojis[moji].pal_src =
+                &g_pal_banks[bank][(unsigned char)((entry & 0xF0) >> 4)]
+                            [(unsigned char)((entry & 0xF) * 16)];
 
             for (i = first; i <= last; i++) {
                 pal_copy(&g_sys_real.mojis[moji].pal_src[i],

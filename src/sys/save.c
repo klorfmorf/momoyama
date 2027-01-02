@@ -10,7 +10,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EntryPoint entry_points[18] = {
+EntryPoint g_save_entry_points[18] = {
     { 0, 0, 0, 0, 0, 0 },
     { 351, -20, 0, -190, 256, 19 },
     { 358, 150, 171, -85, 512, 19 },
@@ -36,7 +36,7 @@ static EntryPoint entry_points[18] = {
 void save_start_game(void)
 {
     g_sys->used_stage_select = 0;
-    g_save.stats.weapon = WPN_MAIN;
+    g_save.stats.weapon = WEAPON_MAIN;
     sys_copy_mem(&g_save.stats, &g_stats, sizeof(SaveStats));
     sys_copy_mem(&g_save, &g_save_backup, 0x304);
     g_stats.pl_count = 1;
@@ -51,11 +51,11 @@ void save_init(void)
     g_save.stats.health = 10;
     g_save.stats.max_health = 10;
     g_save.stats.money = 100;
-    g_save.stats.weapon = WPN_MAIN;
+    g_save.stats.weapon = WEAPON_MAIN;
     g_save.chr_joined[0] = 1;
     g_save.chr_joined[1] = 1;
-    g_save.has_wpn_3[0] = 1;
-    g_save.stage_group = STAGE_GROUP_TOWN;
+    g_save.has_weapon_3[0] = 1;
+    g_save.stage_group = STAGE_GROUP_MACHI;
     g_save.stage_no = 0x1D1;
     g_save.x = -2;
     g_save.y = -40;
@@ -74,12 +74,12 @@ void save_restore_backup(void)
 
 void save_prepare(void)
 {
-    g_save.stage_no = entry_points[g_save.entry_id].stage_no;
-    g_save.x = entry_points[g_save.entry_id].x;
-    g_save.y = entry_points[g_save.entry_id].y;
-    g_save.z = entry_points[g_save.entry_id].z;
-    g_save.pl_yaw = entry_points[g_save.entry_id].pl_yaw;
-    g_save.cam_yaw = entry_points[g_save.entry_id].cam_yaw;
+    g_save.stage_no = g_save_entry_points[g_save.entry_id].stage_no;
+    g_save.x = g_save_entry_points[g_save.entry_id].x;
+    g_save.y = g_save_entry_points[g_save.entry_id].y;
+    g_save.z = g_save_entry_points[g_save.entry_id].z;
+    g_save.pl_yaw = g_save_entry_points[g_save.entry_id].pl_yaw;
+    g_save.cam_yaw = g_save_entry_points[g_save.entry_id].cam_yaw;
     sys_copy_mem(&g_stats, &g_save.stats, sizeof(SaveStats));
 
     if (g_save.stats.lives < 3) {

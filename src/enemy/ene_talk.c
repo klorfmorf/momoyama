@@ -29,8 +29,8 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneBoardArea board_area    = { 30, 30, 50, 32 };
-static Vec3f          corners[8] = {
+EneBoardArea g_ene_talk_board_area    = { 30, 30, 50, 32 };
+Vec3f          g_ene_talk_corners[8] = {
     { -1.0f, -1.0f, -1.0f },
     { -1.0f, -1.0f, 1.0f },
     { -1.0f, 1.0f, -1.0f },
@@ -42,8 +42,8 @@ static Vec3f          corners[8] = {
 };
 
 // <<<<< bss >>>>>
-Controller   g_ene_talk_controllers[4];
-static Task *controller_task;
+Controller g_ene_talk_controllers[4];
+Task      *g_ene_talk_controller_task;
 // clang-format on
 
 int ene_talk_check(Task *task)
@@ -353,7 +353,7 @@ void Ecastle_main(Task *task, ObjSolid *obj)
 {
     PRINTF(("########Ecastle_main\n"));
 
-    if (g_sys->prev_stage_group == STAGE_GROUP_ROAD) {
+    if (g_sys->prev_stage_group == STAGE_GROUP_DOUCHU) {
         PRINTF(("########Ecastle_main disp\n"));
         tsk_chg(ene_talk_show_place_name);
         task->exec[1](task, task->obj_head);
@@ -364,7 +364,7 @@ void Ecastle_main(Task *task, ObjSolid *obj)
 
 void ene_talk_show_town_name(Task *task, ObjSolid *obj)
 {
-    if (g_sys->prev_stage_group != STAGE_GROUP_CASTLE) {
+    if (g_sys->prev_stage_group != STAGE_GROUP_SIRO) {
         tsk_chg(ene_talk_show_place_name);
         task->exec[1](task, task->obj_head);
     } else {
@@ -854,10 +854,10 @@ void ene_talk_set_anim_start(Task *task, int index, float scale, int loop)
         model->ani_fg = 0;
     }
 
-    model->AModel = (unsigned int)g_ene_kinds[task->Etype2 - 1]->models[index];
+    model->AModel = (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index];
     model->time = 0.0f;
-    model->SegWave[0].file_id = *g_ene_kinds[task->Etype2 - 1]->file_id;
-    model->SegWave[1].file_id = g_ene_kinds[task->Etype2 - 1]->file_id[1];
+    model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
+    model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
 
     model->SegWave[2].file_id = FILE_ITEM_EFFECT;
     if (model->SegWave[0].file_id == model->SegWave[1].file_id
@@ -873,7 +873,7 @@ void ene_talk_controller_init(Task *task, ObjSolid *obj)
     int port;
 
     g_sys->pl_input_locked = 1;
-    controller_task = task;
+    g_ene_talk_controller_task = task;
 
     for (port = 0; port < 4; port++) {
         ene_talk_controller_clear(port);
@@ -905,7 +905,7 @@ void ene_talk_controller_end(void)
     int port;
 
     g_sys->pl_input_locked = 0;
-    tsk_kill_with_children(controller_task);
+    tsk_kill_with_children(g_ene_talk_controller_task);
 
     for (port = 0; port < 4; port++) {
         ene_talk_controller_clear(port);
@@ -927,7 +927,7 @@ void ene_talk_board_area_init(Task *task, ObjSolid *obj)
     ObjSolid *corner;
     int i;
 
-    task->Eboard_area = &board_area;
+    task->Eboard_area = &g_ene_talk_board_area;
     obj->tx = 0.0f;
     obj->ty = -50.0f;
     obj->tz = 50.0f;
@@ -963,9 +963,9 @@ void ene_talk_board_area_main(Task *task, ObjSolid *obj)
     corner = (ObjSolid *)obj->header.next;
 
     for (i = 0; i < 8; i++) {
-        corner->tx = corners[i].x * ((float)area->size_x * 0.5) + obj->tx;
-        corner->ty = corners[i].y * ((float)area->size_y * 0.5) + obj->ty;
-        corner->tz = corners[i].z * ((float)area->size_z * 0.5) + obj->tz;
+        corner->tx = g_ene_talk_corners[i].x * ((float)area->size_x * 0.5) + obj->tx;
+        corner->ty = g_ene_talk_corners[i].y * ((float)area->size_y * 0.5) + obj->ty;
+        corner->tz = g_ene_talk_corners[i].z * ((float)area->size_z * 0.5) + obj->tz;
 
         corner = (ObjSolid *)corner->header.next;
         if (corner == NULL) {
@@ -1105,10 +1105,10 @@ ObjSolid *ene_talk_add_model(Task *task, int index, float scale, int loop)
         model->ani_tm = scale * 256.0f;
         model->ani_fg = loop;
         model->AModel =
-            (unsigned int)g_ene_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
+            (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
         model->time = 0.0f;
-        model->SegWave[0].file_id = *g_ene_kinds[task->Etype2 - 1]->file_id;
-        model->SegWave[1].file_id = g_ene_kinds[task->Etype2 - 1]->file_id[1];
+        model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
+        model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
         model->SegWave[2].file_id = FILE_ITEM_EFFECT;
 
         if (prev->SegWave[0].file_id == prev->SegWave[1].file_id

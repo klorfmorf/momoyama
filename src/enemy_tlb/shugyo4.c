@@ -33,8 +33,8 @@
 #include "sys/yamamoto.h"
 #include "files/enums.h"
 #include "gfx/atlas_face/atlas_face.h"
-#include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
-#include "gfx/status_UNI_TEX/status_UNI_TEX.h"
+#include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
+#include "gfx/status_uni_tex/status_uni_tex.h"
 
 typedef enum Shugyo4State {
     SHUGYO4_INIT = 0,
@@ -77,7 +77,7 @@ typedef enum YaeninState {
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx tinfo_dl[] = {
+Gfx g_shugyo4_tinfo_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -99,19 +99,19 @@ static Gfx tinfo_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned short waves[] = { FILE_SHUGYO_UNI_TEX, FILE_ATLAS_FACE, FILE_D_KTE_B_BOMB, 0 };
+unsigned short g_shugyo4_waves[] = { FILE_SHUGYO_UNI_TEX, FILE_ATLAS_FACE, FILE_D_KTE_B_BOMB, 0 };
 // clang-format on
 
-static AnimeCam *cam;
+AnimeCam *g_shugyo4_cam;
 
-static int tex_0;
-static int tex_1;
-static int tex_2;
-static int tex_3;
-static int tex_4;
-static int tex_5;
-static int tex_6;
-static int tex_7;
+int g_shugyo4_tex_0;
+int g_shugyo4_tex_1;
+int g_shugyo4_tex_2;
+int g_shugyo4_tex_3;
+int g_shugyo4_tex_4;
+int g_shugyo4_tex_5;
+int g_shugyo4_tex_6;
+int g_shugyo4_tex_7;
 
 Task *shugyo4_start_task(Task *parent, TaskFunc func, unsigned char category)
 {
@@ -127,30 +127,36 @@ Task *shugyo4_start_task(Task *parent, TaskFunc func, unsigned char category)
 
 void shugyo4_load_files(void)
 {
-    (*wave_uty_load_list)(waves);
+    (*wave_uty_load_list)(g_shugyo4_waves);
 }
 
 void shugyo4_tinfo_load_sprites(void)
 {
-    tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
-    tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
-    tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
-    tex_3 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
-    tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
-    tex_5 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
-    tex_6 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
-    tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_0 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+    g_shugyo4_tex_1 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+    g_shugyo4_tex_2 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_silver, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_3 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kiseru_gold, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_4 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_koban, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_5 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_katana, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_6 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_bazooka, FILE_STATUS_UNI_TEX);
+    g_shugyo4_tex_7 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_status_tex_kunai, FILE_STATUS_UNI_TEX);
 }
 
 void shugyo4_tinfo_free_sprites(void)
 {
-    (*yamamoto_free_tex)(tex_0);
-    (*yamamoto_free_tex)(tex_1);
-    (*yamamoto_free_tex)(tex_2);
-    (*yamamoto_free_tex)(tex_3);
-    (*yamamoto_free_tex)(tex_4);
-    (*yamamoto_free_tex)(tex_5);
-    (*yamamoto_free_tex)(tex_6);
+    (*yamamoto_free_tex)(g_shugyo4_tex_0);
+    (*yamamoto_free_tex)(g_shugyo4_tex_1);
+    (*yamamoto_free_tex)(g_shugyo4_tex_2);
+    (*yamamoto_free_tex)(g_shugyo4_tex_3);
+    (*yamamoto_free_tex)(g_shugyo4_tex_4);
+    (*yamamoto_free_tex)(g_shugyo4_tex_5);
+    (*yamamoto_free_tex)(g_shugyo4_tex_6);
 }
 
 void shugyo4_nop(void) {}
@@ -175,7 +181,7 @@ void shugyo4_tinfo_task(Task *task, ObjSolid *obj)
     y = link->y;
     gfx = L->dl;
     L->marker->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)tinfo_dl, FILE_SHUGYO4_TLB));
+    gSPDisplayList(gfx++, (*GetAddress)((int)g_shugyo4_tinfo_dl, FILE_SHUGYO4_TLB));
     gSPEndDisplayList(gfx++);
     L->model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
 
@@ -289,15 +295,15 @@ Task *shugyo4_tinfo_create(Task *parent, int x, int y, int draw_list)
     }
 
     task->obj_tail->s_pri = 1;
-    L->marker =
-        (*okutani_add_solid)(task, ANIME_MODEL(g_atlas_face_yae_dl), g_lit_tex_edge_dl, 0.0f, 0.0f,
-                             0.0f, 0x8000, 0x8000, 0x8000, 3.0f, 3.0f, 3.0f, FILE_ATLAS_FACE, 0);
+    L->marker = (*okutani_add_solid)(task, ANIME_MODEL(g_atlas_face_yae_dl),
+                                     g_gfx_data_lit_tex_edge_dl, 0.0f, 0.0f, 0.0f, 0x8000, 0x8000,
+                                     0x8000, 3.0f, 3.0f, 3.0f, FILE_ATLAS_FACE, 0);
     L->marker->header.pri = 10;
     (*link2D_set_solid_pos)(L->marker, 30, 200);
-    (*write_sprite)(L->frame_sprite, 0, 19, 32, 16, tex_1, 32, 0);
-    (*write_sprite)(L->frame_sprite, 32, 19, 32, 16, tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 0, 19, 32, 16, g_shugyo4_tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 32, 19, 32, 16, g_shugyo4_tex_1, 32, 0);
     (*yamamoto_finish_sp_screen)(L->frame_sprite);
-    (*write_sprite)(L->sprite, 7, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 7, 9, 56, 32, g_shugyo4_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
 
     return task;
@@ -501,7 +507,8 @@ void soyakata(Task *task, ObjSolid *obj)
                 obj->ry += 1;
 
                 if (task->Eflags_0c & (ENE_STATE_TOUCHED | ENE_STATE_AT_WALL)) {
-                    (*sd_location_play_pos_range)(0x13B, cam, obj->tx, obj->ty, obj->tz, 1000.0f);
+                    (*sd_location_play_pos_range)(0x13B, g_shugyo4_cam, obj->tx, obj->ty, obj->tz,
+                                                  1000.0f);
                     L->rolling = 0;
                     L->timer = 0;
                     L->state = SOYAKATA_BOUNCE;
@@ -853,7 +860,7 @@ void Egyonin_task(Task *task, ObjSolid *obj)
                 (*dracam_set_view)(work->cam, 0xA00);
                 (*dracam_set_ipos)(work->cam, x, y + 50.0f, z);
                 (*dracam_set_pos)(work->cam, x, y + 100.0f, z - 300.0f);
-                cam = (*dracam_get_cam)(work->cam);
+                g_shugyo4_cam = (*dracam_get_cam)(work->cam);
                 (*SdSet)(100);
                 shugyo4_tfade_start(work->fade, 0.0f);
             } else if (work->timer == 40) {

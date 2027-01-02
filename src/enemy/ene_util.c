@@ -40,15 +40,16 @@ void ene_util_set_anim(Task *task, int index, float scale, int loop)
 
     model->ani_tm = scale * 256.0f;
     model->ani_fg = loop;
-    model->AModel = (unsigned int)g_ene_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
+    model->AModel =
+        (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
 
-    model->SegWave[0].file_id = *g_ene_kinds[task->Etype2 - 1]->file_id;
+    model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
     if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[0].file_id);
         wave_uty_load(model->SegWave[0].file_id);
     }
 
-    model->SegWave[1].file_id = g_ene_kinds[task->Etype2 - 1]->file_id[1];
+    model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
     if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[1].file_id);
         wave_uty_load(model->SegWave[1].file_id);
@@ -78,15 +79,15 @@ ObjSolid *ene_util_add_anim_model(Task *task, int index, float scale, int loop)
         model->ani_tm = scale * 256.0f;
         model->ani_fg = loop;
         model->AModel =
-            (unsigned int)g_ene_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
+            (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index] + ANIME_KIND_ANIME;
 
-        model->SegWave[0].file_id = *g_ene_kinds[task->Etype2 - 1]->file_id;
+        model->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
         if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
             ene_util_file_error(task->Etype, model->SegWave[0].file_id);
             wave_uty_load(model->SegWave[0].file_id);
         }
 
-        model->SegWave[1].file_id = g_ene_kinds[task->Etype2 - 1]->file_id[1];
+        model->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
         if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
             ene_util_file_error(task->Etype, model->SegWave[1].file_id);
             wave_uty_load(model->SegWave[1].file_id);
@@ -184,14 +185,14 @@ void ene_util_animate(Task *task)
 
 void ene_util_set_solid_model(Task *task, ObjSolid *obj, int index)
 {
-    obj->AModel = ANIME_MODEL(g_ene_kinds[task->Etype2 - 1]->models[index]);
-    obj->SegWave[0].file_id = *g_ene_kinds[task->Etype2 - 1]->file_id;
+    obj->AModel = ANIME_MODEL(g_ene_common_kinds[task->Etype2 - 1]->models[index]);
+    obj->SegWave[0].file_id = *g_ene_common_kinds[task->Etype2 - 1]->file_id;
     if (wave_uty_get_addr(obj->SegWave[0].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, obj->SegWave[0].file_id);
         wave_uty_load(obj->SegWave[0].file_id);
     }
 
-    obj->SegWave[1].file_id = g_ene_kinds[task->Etype2 - 1]->file_id[1];
+    obj->SegWave[1].file_id = g_ene_common_kinds[task->Etype2 - 1]->file_id[1];
     if (wave_uty_get_addr(obj->SegWave[1].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, obj->SegWave[1].file_id);
         wave_uty_load(obj->SegWave[1].file_id);
@@ -228,7 +229,8 @@ ObjSolid *ene_util_add_model(Task *task, int index)
     node = (ObjSolid *)obj_alloc_back(task, 2, 1);
     if (node != NULL) {
         if (node != NULL) {
-            node->init_glist = (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD);
+            node->init_glist =
+                (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD);
             node->sx = 0.1f;
             node->sy = 0.1f;
             node->sz = 0.1f;
@@ -249,15 +251,15 @@ void ene_util_set_parts_model(Task *task, int index)
     model->sx = 0.1f;
     model->sy = 0.1f;
     model->sz = 0.1f;
-    model->AModel = ANIME_MODEL(g_ene_kinds[object->Eparts_set - 1]->models[index]);
+    model->AModel = ANIME_MODEL(g_ene_common_kinds[object->Eparts_set - 1]->models[index]);
 
-    model->SegWave[0].file_id = *g_ene_kinds[object->Eparts_set - 1]->file_id;
+    model->SegWave[0].file_id = *g_ene_common_kinds[object->Eparts_set - 1]->file_id;
     if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[0].file_id);
         wave_uty_load(model->SegWave[0].file_id);
     }
 
-    model->SegWave[1].file_id = g_ene_kinds[object->Eparts_set - 1]->file_id[1];
+    model->SegWave[1].file_id = g_ene_common_kinds[object->Eparts_set - 1]->file_id[1];
     if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[1].file_id);
         wave_uty_load(model->SegWave[1].file_id);
@@ -279,15 +281,15 @@ void ene_util_set_model_of(Task *task, int kind, unsigned char index)
     model->sx = 0.1f;
     model->sy = 0.1f;
     model->sz = 0.1f;
-    model->AModel = ANIME_MODEL(g_ene_kinds[kind - 1]->models[index]);
+    model->AModel = ANIME_MODEL(g_ene_common_kinds[kind - 1]->models[index]);
 
-    model->SegWave[0].file_id = *g_ene_kinds[kind - 1]->file_id;
+    model->SegWave[0].file_id = *g_ene_common_kinds[kind - 1]->file_id;
     if (wave_uty_get_addr(model->SegWave[0].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[0].file_id);
         wave_uty_load(model->SegWave[0].file_id);
     }
 
-    model->SegWave[1].file_id = g_ene_kinds[kind - 1]->file_id[1];
+    model->SegWave[1].file_id = g_ene_common_kinds[kind - 1]->file_id[1];
     if (wave_uty_get_addr(model->SegWave[1].file_id) == (unsigned int)-1) {
         ene_util_file_error(task->Etype, model->SegWave[1].file_id);
         wave_uty_load(model->SegWave[1].file_id);
@@ -345,8 +347,9 @@ Task *ene_util_create_child(Task *parent, TaskFunc func, unsigned char category)
         holder = ene_util_get_parent(parent, category);
         if (holder != NULL) {
             task = tsk_create_model_last_from(
-                holder, func, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
-                head->tx, head->ty, head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0);
+                holder, func, 0,
+                (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), head->tx,
+                head->ty, head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0);
             if (task != NULL) {
                 ene_util_child_init(parent, task);
                 task->file.file_id = 0xFFFE;
@@ -363,8 +366,8 @@ Task *ene_util_create_child(Task *parent, TaskFunc func, unsigned char category)
     holder = ene_util_get_parent(parent, category);
     if (holder != NULL) {
         task = tsk_create_model_last_from(
-            holder, func, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f,
-            0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+            holder, func, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+            0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0);
         if (task != NULL) {
             ene_util_child_init(parent, task);
             task->file.file_id = 0xFFFE;
@@ -392,8 +395,8 @@ Task *apper_set(Task *task, unsigned short model, unsigned char category)
         if (holder != NULL) {
             child = tsk_create_model_file_last_from(
                 holder, g_ene_spawn_funcs[index - 1], 0,
-                (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), head->tx, head->ty,
-                head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0,
+                (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), head->tx,
+                head->ty, head->tz, head->rx, head->ry, head->rz, 0.1f, 0.1f, 0.1f, 0, 0,
                 g_ene_spawn_files[index - 1]);
             if (child != NULL) {
                 ene_util_child_init(task, child);
@@ -412,8 +415,8 @@ Task *apper_set(Task *task, unsigned short model, unsigned char category)
     if (holder != NULL) {
         child = tsk_create_model_file_last_from(
             holder, g_ene_spawn_funcs[index - 1], 0,
-            (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f, 0.0f, 0, 0,
-            0, 0.1f, 0.1f, 0.1f, 0, 0, g_ene_spawn_files[index - 1]);
+            (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), 0.0f, 0.0f,
+            0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0, g_ene_spawn_files[index - 1]);
         if (child != NULL) {
             ene_util_child_init(task, child);
             child->Etype2 = model;
@@ -1109,7 +1112,7 @@ void ene_util_set_atk_sphere(Task *task, int radius, int offset_y, int offset_z)
 
 void ene_util_set_hit_model(Task *task, int index)
 {
-    task->hit_ref = (unsigned int)g_ene_kinds[task->Etype2 - 1]->models[index];
+    task->hit_ref = (unsigned int)g_ene_common_kinds[task->Etype2 - 1]->models[index];
 }
 
 void ene_util_set_default_flags(Task *task)
@@ -1496,8 +1499,8 @@ Task *ene_util_bullet_create(Task *task, unsigned char height, unsigned char rad
     holder = ene_util_get_parent(task, ENE_CATEGORY_BULLET);
     if (holder != NULL) {
         shot = tsk_create_model_last_from(
-            holder, func, 0, (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), x, y, z,
-            model->rx, model->ry, model->rz, 0.1f, 0.1f, 0.1f, 0, 0);
+            holder, func, 0, (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+            x, y, z, model->rx, model->ry, model->rz, 0.1f, 0.1f, 0.1f, 0, 0);
         if (shot != NULL) {
             shot->Estart_flags = task->Eflags_04;
             shot->Ecategory = ENE_CATEGORY_BULLET;

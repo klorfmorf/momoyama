@@ -28,7 +28,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx portrait_dl[] = {
+Gfx g_ending_objs_portrait_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTextureFilter(G_TF_POINT),
@@ -42,14 +42,14 @@ static Gfx portrait_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Vtx space_quad[4] = {
+Vtx g_ending_objs_space_quad[4] = {
     { { { 0, 0, 0 }, 0, { 0, 60 << 6 }, { 0, 0, 0x7E, 0xFF } } },
     { { { 0, 2, 0 }, 0, { 0, 0 }, { 0, 0, 0x7E, 0xFF } } },
     { { { 1, 2, 0 }, 0, { 30 << 6, 0 }, { 0, 0, 0x7E, 0xFF } } },
     { { { 1, 0, 0 }, 0, { 30 << 6, 60 << 6 }, { 0, 0, 0x7E, 0xFF } } },
 };
 
-static Gfx photo_dl[] = {
+Gfx g_ending_objs_photo_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -70,9 +70,9 @@ static Gfx photo_dl[] = {
 };
 
 // <<<<< bss >>>>>
-static Vtx space_vtx[80][4];
-static Gfx space_dl[6600];
-static unsigned int photo_img;
+Vtx g_ending_objs_space_vtx[80][4];
+Gfx g_ending_objs_space_dl[6600];
+unsigned int g_ending_objs_photo_img;
 // clang-format on
 
 void xpot_main(Task *escape_pod, ObjSolid *obj)
@@ -200,9 +200,9 @@ Task *xpot_create(Task *task, float x, float y, float z)
     link3D_set_pos(escape_pod, x, y, z);
     link3D_update(escape_pod);
 
-    model = okutani_add_solid(escape_pod, ANIME_MODEL(g_ending_space_pod_dl), g_lit_tex_edge_dl,
-                              L->link.x, L->link.y, L->link.z, 0, 0, 0, 0.1f, 0.1f, 0.1f,
-                              FILE_ENDING_SPACE, 0);
+    model = okutani_add_solid(escape_pod, ANIME_MODEL(g_ending_space_pod_dl),
+                              g_gfx_data_lit_tex_edge_dl, L->link.x, L->link.y, L->link.z, 0, 0, 0,
+                              0.1f, 0.1f, 0.1f, FILE_ENDING_SPACE, 0);
     L->model = model;
     PRINTF(("xpot_create: out \n"));
     return escape_pod;
@@ -464,7 +464,7 @@ Task *ending_objs_dancin_portrait_create(Task *task, float x, float y, float z)
     }
 
     L = ENDING_OBJS_PORTRAIT_WORK(dancin);
-    L->gfx = portrait_dl;
+    L->gfx = g_ending_objs_portrait_dl;
     model = okutani_add_solid(dancin, ANIME_MODEL(g_ending_space_danshin_dl),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
                               0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, FILE_ENDING_SPACE, 0);
@@ -524,7 +524,7 @@ Task *ending_objs_lily_portrait_create(Task *task, float x, float y, float z)
     }
 
     L = ENDING_OBJS_PORTRAIT_WORK(lily);
-    L->gfx = portrait_dl;
+    L->gfx = g_ending_objs_portrait_dl;
     model = okutani_add_solid(lily, ANIME_MODEL(g_ending_space_ranko_dl),
                               (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
                               0x8000, 0x8000, 0x8000, 50.0f, 50.0f, 50.0f, FILE_ENDING_SPACE, 0);
@@ -579,7 +579,7 @@ Task *kirakira_create(Task *task, float x, float y, float z, float scale)
 
     L = KIRAKIRA_WORK(twinkle);
     L->anim_speed = 1.0f;
-    L->gfx = g_kiran_dl;
+    L->gfx = g_okutani_kiran_dl;
     L->model = okutani_add_solid(twinkle, (unsigned int)g_kirakira_anim_48 + ANIME_KIND_ANIME,
                                  (Gfx *)((unsigned int)g_opening_ldl | ANIME_GLIST_COPY), x, y, z,
                                  0, 0, 0, scale, scale, scale, FILE_KIRAKIRA, 0);
@@ -736,7 +736,8 @@ Task *ending_objs_impact_create(Task *task, float x, float y, float z)
     ENDING_OBJS_IMPACT_WORK(impact)->y = y;
     ENDING_OBJS_IMPACT_WORK(impact)->z = z;
     okutani_add_solid(impact, (unsigned int)g_impact_anim_39B0 + ANIME_KIND_ANIME,
-                      g_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f, FILE_IMPACT, 0);
+                      g_gfx_data_lit_tex_edge_dl, x, y, z, 0, 0, 0, 0.5f, 0.5f, 0.5f, FILE_IMPACT,
+                      0);
 
     return impact;
 }
@@ -751,8 +752,8 @@ Task *ending_objs_cockpit_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(cockpit, ANIME_MODEL(g_ending_space_cockpit_dl), g_lit_opa_dl, x, y, z, 0, 0,
-                      0, 0.1f, 0.1f, 0.1f, FILE_ENDING_SPACE, 0);
+    okutani_add_solid(cockpit, ANIME_MODEL(g_ending_space_cockpit_dl), g_gfx_data_lit_opa_dl, x, y,
+                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_SPACE, 0);
     return cockpit;
 }
 
@@ -775,8 +776,8 @@ Task *ending_objs_earth_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(earth, ANIME_MODEL(g_ending_space_earth_dl), g_lit_tex_edge_dl, x, y, z,
-                      0x8000, 0x8000, 0x8000, 0.3f, 0.3f, 0.3f, FILE_ENDING_SPACE, 0);
+    okutani_add_solid(earth, ANIME_MODEL(g_ending_space_earth_dl), g_gfx_data_lit_tex_edge_dl, x, y,
+                      z, 0x8000, 0x8000, 0x8000, 0.3f, 0.3f, 0.3f, FILE_ENDING_SPACE, 0);
     return earth;
 }
 
@@ -802,7 +803,7 @@ void ending_objs_space_main(Task *space, ObjSolid *obj)
 
 unsigned int g_make_space(unsigned int texels, unsigned int palette)
 {
-    Gfx *gfx = space_dl;
+    Gfx *gfx = g_ending_objs_space_dl;
     int i;
     int j;
     Vtx *v;
@@ -827,38 +828,38 @@ unsigned int g_make_space(unsigned int texels, unsigned int palette)
 
     for (j = 0; j < 4; j++) {
         for (i = 0; i < 20; i++) {
-            v = space_vtx[i + j * 20] + 0;
-            v->v = space_quad[0].v;
+            v = g_ending_objs_space_vtx[i + j * 20] + 0;
+            v->v = g_ending_objs_space_quad[0].v;
             v->v.ob[1] = 2 - j * 2;
             v->v.ob[0] = i - 10;
 
-            v = space_vtx[i + j * 20] + 1;
-            v->v = space_quad[1].v;
+            v = g_ending_objs_space_vtx[i + j * 20] + 1;
+            v->v = g_ending_objs_space_quad[1].v;
             v->v.ob[1] = 4 - j * 2;
             v->v.ob[0] = i - 10;
 
-            v = space_vtx[i + j * 20] + 2;
-            v->v = space_quad[2].v;
+            v = g_ending_objs_space_vtx[i + j * 20] + 2;
+            v->v = g_ending_objs_space_quad[2].v;
             v->v.ob[1] = 4 - j * 2;
             v->v.ob[0] = i - 9;
 
-            v = space_vtx[i + j * 20] + 3;
-            v->v = space_quad[3].v;
+            v = g_ending_objs_space_vtx[i + j * 20] + 3;
+            v->v = g_ending_objs_space_quad[3].v;
             v->v.ob[1] = 2 - j * 2;
             v->v.ob[0] = i - 9;
 
             SPACE_LOAD_TILE(gfx++, texels, i * 30, j * 60, i * 30 + 31, j * 60 + 63);
-            gSPVertex(gfx++, space_vtx[i + j * 20], 4, 0);
+            gSPVertex(gfx++, g_ending_objs_space_vtx[i + j * 20], 4, 0);
             gSP2Triangles(gfx++, 2, 1, 0, 0, 3, 2, 0, 0);
         }
     }
 
     gSPEndDisplayList(gfx);
-    PRINTF(("g_make_space: dl=%d \n", gfx - space_dl));
-    osWritebackDCache(space_vtx, sizeof(space_vtx));
-    osWritebackDCache(space_dl, sizeof(space_dl));
+    PRINTF(("g_make_space: dl=%d \n", gfx - g_ending_objs_space_dl));
+    osWritebackDCache(g_ending_objs_space_vtx, sizeof(g_ending_objs_space_vtx));
+    osWritebackDCache(g_ending_objs_space_dl, sizeof(g_ending_objs_space_dl));
 
-    return (unsigned int)space_dl;
+    return (unsigned int)g_ending_objs_space_dl;
 }
 
 void ending_objs_space_set_draw_list(Task *space, int draw_list)
@@ -899,8 +900,8 @@ Task *ending_objs_space_create(Task *task, float x, float y, float z, int draw_l
     texels = GetAddress((int)g_haikei_space_tex_1, FILE_HAIKEI_SPACE);
     palette = GetAddress((int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE);
     ENDING_OBJS_SPACE_WORK(space)->alpha = alpha;
-    model = okutani_add_solid(space, g_make_space(texels, palette) + ANIME_KIND_MODEL, g_lit_opa_dl,
-                              x, y, z, 0, 0, 0, 50.0f, 50.0f, 50.0f, 0, 0);
+    model = okutani_add_solid(space, g_make_space(texels, palette) + ANIME_KIND_MODEL,
+                              g_gfx_data_lit_opa_dl, x, y, z, 0, 0, 0, 50.0f, 50.0f, 50.0f, 0, 0);
     model->header.pri = draw_list;
 
     return space;
@@ -908,8 +909,8 @@ Task *ending_objs_space_create(Task *task, float x, float y, float z, int draw_l
 
 void ending_objs_photo_make(void)
 {
-    unsigned short *fb = g_frame_buffers[g_sys->cur_frame_buf];
-    unsigned char *dst = (unsigned char *)photo_img;
+    unsigned short *fb = g_frame_bufs[g_sys->cur_frame_buf];
+    unsigned char *dst = (unsigned char *)g_ending_objs_photo_img;
     unsigned short *tile;
     int tile_y;
     int tile_x;
@@ -946,7 +947,7 @@ Gfx *ending_objs_photo_draw(Gfx *gfx, unsigned char r1, unsigned char g1, unsign
                             unsigned char r2, unsigned char g2, unsigned char b2,
                             unsigned char alpha)
 {
-    unsigned char *image = (unsigned char *)photo_img;
+    unsigned char *image = (unsigned char *)g_ending_objs_photo_img;
     int width = 32;
     int height = 60;
     int size = width * height / 2;
@@ -954,7 +955,7 @@ Gfx *ending_objs_photo_draw(Gfx *gfx, unsigned char r1, unsigned char g1, unsign
     int j;
     int y;
 
-    gSPDisplayList(gfx++, photo_dl);
+    gSPDisplayList(gfx++, g_ending_objs_photo_dl);
     gDPSetPrimColor(gfx++, 0, 0, r1, g1, b1, 255);
     gDPSetEnvColor(gfx++, r2, g2, b2, alpha);
 
@@ -1029,7 +1030,7 @@ Task *ending_objs_photo_create(Task *task, unsigned char r1, unsigned char g1, u
     ENDING_OBJS_PHOTO_WORK(photo)->b2 = b2;
     ENDING_OBJS_PHOTO_WORK(photo)->alpha = 0.0f;
 
-    photo_img = (*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
+    g_ending_objs_photo_img = (*GetAddress)((int)g_ending_photo_tex_1, FILE_ENDING_PHOTO);
     ending_objs_photo_make();
     yamamoto_alloc_solid_back(photo, 9);
     return photo;

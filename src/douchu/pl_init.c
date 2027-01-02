@@ -25,21 +25,21 @@ Task     *g_pl_tasks[1] = { NULL };
 
 Task     *g_pl[2] = { NULL, NULL };
 ObjSolid *g_pl_sld[2] = { NULL, NULL };
-ObjSolid *g_pl_follow_objs[2] = { NULL, NULL };
-ObjSolid *g_pl_shadow_objs[2] = { NULL, NULL };
+ObjSolid *g_pl_init_follow_objs[2] = { NULL, NULL };
+ObjSolid *g_pl_init_shadow_objs[2] = { NULL, NULL };
 Task     *g_cam_task    = NULL;
 ObjSolid *g_cam_obj    = NULL;
-ObjSolid *g_head_cam_objs[2] = { NULL, NULL };
-ObjSolid *g_joy_cam_model    = NULL;
-Task     *g_atk_holders[2] = { NULL, NULL };
-float     g_hit_vector[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+ObjSolid *g_pl_init_head_cam_objs[2] = { NULL, NULL };
+ObjSolid *g_pl_init_joy_cam_model    = NULL;
+Task     *g_pl_init_atk_holders[2] = { NULL, NULL };
+float     g_pl_init_hit_vector[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 
-static unsigned short col_radii[4] = { 50, 65, 40, 40 };
-unsigned short g_col_heights[4] = { 200, 160, 140, 180 };
-short          g_slide_heights[4] = { 120, 120, 100, 100 };
-unsigned short g_height_steps[4] = { 80, 40, 40, 80 };
+unsigned short g_pl_init_col_radii[4] = { 50, 65, 40, 40 };
+unsigned short g_pl_init_col_heights[4] = { 200, 160, 140, 180 };
+short          g_pl_init_slide_heights[4] = { 120, 120, 100, 100 };
+unsigned short g_pl_init_height_steps[4] = { 80, 40, 40, 80 };
 
-static Gfx render_dl[] = {
+Gfx g_pl_init_render_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -64,7 +64,7 @@ static Gfx render_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx render_xlu_dl[] = {
+Gfx g_pl_init_render_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -100,10 +100,10 @@ void pl_init_rebind_files(void)
         solid = task->obj_head;
 
         solid->SegWave[2].file_id = g_sys->common_file_id;
-        solid->SegWave[1].file_id = g_model_file_ids[task->Pcharacter];
-        solid->SegWave[1].data = g_model_file_addrs[task->Pjoypad];
+        solid->SegWave[1].file_id = g_pl_change_model_file_ids[task->Pcharacter];
+        solid->SegWave[1].data = g_pl_change_model_file_addrs[task->Pjoypad];
         pl_change_load_chr_model(task, task->Pcharacter);
-        pl_change_load_model_resources(task, 0, g_res_load_entry);
+        pl_change_load_model_resources(task, 0, g_pl_state_res_load_entry);
     } else {
         PRINTF(("**** pl1D is NULL!! ****\n"));
     }
@@ -238,7 +238,7 @@ void pl_tsk_buf_init(Task *task)
     task->Pfacing_override = 0;
     task->Pinvincible_frames = 0;
     task->Pinteract_task = 0;
-    task->Pwpn_switch_locked = 0;
+    task->Pweapon_switch_locked = 0;
     task->Pjoy_cam_req = 0;
     task->Pidle_frames = 0;
     task->Paccel_z = 0.0f;
@@ -312,7 +312,7 @@ void pl_tsk_buf_init(Task *task)
     task->Pcontrol->swim_pitch = task->Pcontrol->swim_turn = 0;
     task->Pcontrol->water_hit = 0;
     task->Pcontrol->swim_speed = task->Pcontrol->vel_len = 0;
-    task->Pcontrol->wpn_trail = NULL;
+    task->Pcontrol->weapon_trail = NULL;
     pl_init_set_col(task);
 }
 
@@ -323,9 +323,9 @@ void pl_init_setup_task(Task *task)
     pl_init_set_col(task);
 
 #ifdef JAPAN_0
-    solid->init_glist = render_dl;
+    solid->init_glist = g_pl_init_render_dl;
 #else
-    solid->init_glist = (Gfx *)((unsigned int)render_dl | ANIME_GLIST_RELOAD);
+    solid->init_glist = (Gfx *)((unsigned int)g_pl_init_render_dl | ANIME_GLIST_RELOAD);
 #endif
 
     solid->header.pri = 2;
@@ -376,7 +376,7 @@ void pl_init_clear_controls(Task *task)
     task->Pcontrol->forced_angle = 0;
     task->Pcontrol->forced_speed = 0.0f;
     task->Pcontrol->aim_angle = 0;
-    task->Pwpn_switch_locked = 0;
+    task->Pweapon_switch_locked = 0;
 }
 
 void pl_init_set_col(Task *task)
@@ -384,8 +384,8 @@ void pl_init_set_col(Task *task)
     task->hit_flags = HIT_FLAG_HITTABLE | HIT_FLAG_ATK;
     task->hit_by = 0;
     task->hit = 0;
-    task->width = col_radii[task->Pcharacter];
-    task->height = g_col_heights[task->Pcharacter];
+    task->width = g_pl_init_col_radii[task->Pcharacter];
+    task->height = g_pl_init_col_heights[task->Pcharacter];
     task->atk_offset_z = 0;
     task->offset_y = 0;
     task->offset_z = 0;

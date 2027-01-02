@@ -21,7 +21,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = { bomber_daruma_fall, bomber_daruma_level, bomber_daruma_fly };
+TaskFunc g_bomber_daruma_states[] = {
+    bomber_daruma_fall,
+    bomber_daruma_level,
+    bomber_daruma_fly,
+};
 // clang-format on
 
 void bomber_daruma_init(Task *task, ObjSolid *obj)
@@ -55,7 +59,7 @@ void bomber_daruma_main(Task *task, ObjSolid *obj)
                         BOMBER_DARUMA_WORK(task)->speed_z, angle);
     angle += 0x30;
     BOMBER_DARUMA_WORK(task)->roll = angle & 0x3FF;
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_daruma_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_enes_remove(task);

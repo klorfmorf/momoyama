@@ -29,28 +29,28 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange a_ranges[ENE_RANGE_COUNT] = {
+EneRange g_power_otukitai_a_ranges[ENE_RANGE_COUNT] = {
     { d_kte_a_ready, 50 },
     { d_kte_a_chase_start, 100 },
     { d_kte_a_far_start, 150 },
     { d_kte_a_return_start, 0 },
 };
 
-static EneRange b_ranges[ENE_RANGE_COUNT] = {
+EneRange g_power_otukitai_b_ranges[ENE_RANGE_COUNT] = {
     { d_kte_b_aim, 300 },
     { d_kte_b_aim, 300 },
     { d_kte_b_far_start, 500 },
     { d_kte_b_next, 0 },
 };
 
-static EneRange c_ranges[ENE_RANGE_COUNT] = {
+EneRange g_power_otukitai_c_ranges[ENE_RANGE_COUNT] = {
     { d_kte_c_near, 100 },
     { d_kte_c_chase_start, 150 },
     { d_kte_c_far_start, 250 },
     { d_kte_c_go_home, 0 },
 };
 
-static EneRange d_ranges[ENE_RANGE_COUNT] = {
+EneRange g_power_otukitai_d_ranges[ENE_RANGE_COUNT] = {
     { d_kte_d_near, 50 },
     { d_kte_d_chase_start, 100 },
     { d_kte_d_far_start, 150 },
@@ -87,7 +87,7 @@ void d_kte(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_tex_3, 4, 2);
-    (*ene_move_range_init)(task, a_ranges, 0);
+    (*ene_move_range_init)(task, g_power_otukitai_a_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -328,7 +328,7 @@ void d_kte_b(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_present_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_present_tex_3, 4, 2);
-    (*ene_move_range_init)(task, b_ranges, 0);
+    (*ene_move_range_init)(task, g_power_otukitai_b_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -667,7 +667,7 @@ void d_kte_c(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 25, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_hanataba_otukitai_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_hanataba_otukitai_tex_3, 4, 2);
-    (*ene_move_range_init)(task, c_ranges, 0);
+    (*ene_move_range_init)(task, g_power_otukitai_c_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -870,7 +870,7 @@ void d_kte_d(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_jump_tex_1, 3, 2);
     (*ene_util_set_tex)(task, (unsigned int)g_otukitai_jump_tex_3, 4, 2);
-    (*ene_move_range_init)(task, d_ranges, 0);
+    (*ene_move_range_init)(task, g_power_otukitai_d_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 

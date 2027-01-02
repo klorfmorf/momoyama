@@ -31,7 +31,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f escape_pod_points[6] = {
+Vec3f g_ending_escape_pod_points[6] = {
     { 200.0f, -30.0f, 200.0f },
     { 50.0f, -20.0f, 150.0f },
     { 0.0f, 0.0f, 100.0f },
@@ -40,31 +40,31 @@ static Vec3f escape_pod_points[6] = {
     { -200.0f, 150.0f, -550.0f },
 };
 
-static SplinePath escape_pod_path = { 1, 4, 0.6f, escape_pod_points };
+SplinePath g_ending_escape_pod_path = { 1, 4, 0.6f, g_ending_escape_pod_points };
 
-static unsigned short chr_files[] = { FILE_SC_EDING_TLB, FILE_EBISUMARU_DEMO, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KSMOKE, 0 };
+unsigned short g_ending_chr_files[] = { FILE_SC_EDING_TLB, FILE_EBISUMARU_DEMO, FILE_YAE_DEMO, FILE_SASUKE_DEMO, FILE_KSMOKE, 0 };
 
-static unsigned short impact_files[] = { FILE_IMPACT, 0 };
+unsigned short g_ending_impact_files[] = { FILE_IMPACT, 0 };
 
-static unsigned short space_files[] = { FILE_ENDING_SPACE, FILE_HAIKEI_SPACE, FILE_KIRAKIRA, FILE_IMPACT_BUST, FILE_BSPARK, 0 };
+unsigned short g_ending_space_files[] = { FILE_ENDING_SPACE, FILE_HAIKEI_SPACE, FILE_KIRAKIRA, FILE_IMPACT_BUST, FILE_BSPARK, 0 };
 
-static unsigned short mountains_files[] = { FILE_ENDING_YAMA, FILE_HAIKEI_SUNSET, 0 };
+unsigned short g_ending_mountains_files[] = { FILE_ENDING_YAMA, FILE_HAIKEI_SUNSET, 0 };
 
-static unsigned short town_files[] = { FILE_ENDING_MATI, FILE_ENDING_PHOTO, 0 };
+unsigned short g_ending_town_files[] = { FILE_ENDING_MATI, FILE_ENDING_PHOTO, 0 };
 // clang-format on
 
 void ending_load_chr(void)
 {
     PRINTF(("インパクト乗り込みデモ: vram の展開 \n"));
     g_rom_busy = 1;
-    wave_uty_load_list(chr_files);
+    wave_uty_load_list(g_ending_chr_files);
     g_rom_busy = 0;
 }
 
 void ending_load_impact(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(impact_files);
+    wave_uty_load_list(g_ending_impact_files);
     g_rom_busy = 0;
 }
 
@@ -73,7 +73,7 @@ void ending_clear_impact(void) {}
 void ending_load_space(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(space_files);
+    wave_uty_load_list(g_ending_space_files);
     g_rom_busy = 0;
 }
 
@@ -85,7 +85,7 @@ void ending_clear_space(void)
 void ending_load_mountains(void)
 {
     g_rom_busy = 1;
-    wave_uty_load_list(mountains_files);
+    wave_uty_load_list(g_ending_mountains_files);
     g_rom_busy = 0;
 }
 
@@ -93,7 +93,7 @@ void ending_clear_mountains(void) {}
 
 void ending_load_town(void)
 {
-    wave_uty_load_list(town_files);
+    wave_uty_load_list(g_ending_town_files);
 }
 
 void ending_clear_town(void) {}
@@ -222,9 +222,9 @@ void ending_main(Task *ending, ObjSolid *obj)
 
             if (L->timer < OPENING_FRAMES(400)) {
 #ifdef EUROPE
-                spline_get_pos(&point, &escape_pod_path, (float)L->timer / 334.0f);
+                spline_get_pos(&point, &g_ending_escape_pod_path, (float)L->timer / 334.0f);
 #else
-                spline_get_pos(&point, &escape_pod_path, (float)L->timer / 400.0);
+                spline_get_pos(&point, &g_ending_escape_pod_path, (float)L->timer / 400.0);
 #endif
                 xpot_set_frames(L->objs[0], 5.0f);
                 xpot_move_to(L->objs[0], point.x, point.y, point.z);
@@ -1288,45 +1288,45 @@ void ending_main(Task *ending, ObjSolid *obj)
                 opening_fade_set_frames(L->fade, OPENING_FRAMES(32.0f));
                 opening_fade_to(L->fade, 255.0f);
             } else if (L->timer == OPENING_FRAMES(160)) {
-                g_dispname_id = 0;
+                g_yamamoto_dispname_id = 0;
 
                 switch (g_sys->stage_nai_no) {
                     default:
                     case 21:
-                        g_dispname_id = 0;
+                        g_yamamoto_dispname_id = 0;
                         break;
                     case 22:
-                        g_dispname_id = -1;
+                        g_yamamoto_dispname_id = -1;
                         break;
                     case 23:
-                        g_dispname_id = -2;
+                        g_yamamoto_dispname_id = -2;
                         break;
                     case 24:
-                        g_dispname_id = -3;
+                        g_yamamoto_dispname_id = -3;
                         break;
                     case 25:
-                        g_dispname_id = -4;
+                        g_yamamoto_dispname_id = -4;
                         break;
                     case 26:
-                        g_dispname_id = -6;
+                        g_yamamoto_dispname_id = -6;
                         break;
                     case 27:
-                        g_dispname_id = -7;
+                        g_yamamoto_dispname_id = -7;
                         break;
                     case 28:
-                        g_dispname_id = -8;
+                        g_yamamoto_dispname_id = -8;
                         break;
                     case 29:
-                        g_dispname_id = -9;
+                        g_yamamoto_dispname_id = -9;
                         break;
                     case 30:
-                        g_dispname_id = -10;
+                        g_yamamoto_dispname_id = -10;
                         break;
                     case 31:
-                        g_dispname_id = -11;
+                        g_yamamoto_dispname_id = -11;
                         break;
                     case 32:
-                        g_dispname_id = -12;
+                        g_yamamoto_dispname_id = -12;
                         break;
                 }
 

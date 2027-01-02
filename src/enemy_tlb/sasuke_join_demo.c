@@ -51,11 +51,11 @@ typedef enum SasukeJoinDemoStep {
 // clang-format off
 
 // <<<<< data >>>>>
-static int face_point[3] = { -10, -60, 299 };
+int g_sasuke_join_demo_face_point[3] = { -10, -60, 299 };
 
-static unsigned short parts_waves[] = { FILE_SASUKE_BATTERY, 0 };
+unsigned short g_sasuke_join_demo_parts_waves[] = { FILE_SASUKE_BATTERY, 0 };
 
-static unsigned short body_waves[] = { FILE_SASUKE_DEMO, 0 };
+unsigned short g_sasuke_join_demo_body_waves[] = { FILE_SASUKE_DEMO, 0 };
 // clang-format on
 
 void sasuke_join_demo_init(Task *task, ObjSolid *obj)
@@ -1022,8 +1022,8 @@ void sasuke_join_demo_kahanshin_end(Task *task, ObjSolid *obj)
 
 int sasuke_join_demo_is_pl_facing(Task *task)
 {
-    unsigned short yaw =
-        (*ene_move_atan2)(face_point[0] - task->Eplayer->tx, face_point[2] - task->Eplayer->tz);
+    unsigned short yaw = (*ene_move_atan2)(g_sasuke_join_demo_face_point[0] - task->Eplayer->tx,
+                                           g_sasuke_join_demo_face_point[2] - task->Eplayer->tz);
     unsigned short max = (yaw + 0x50) & 0x3FF;
     unsigned short min = (yaw - 0x50) & 0x3FF;
 
@@ -1036,7 +1036,7 @@ int sasuke_join_demo_is_pl_facing(Task *task)
 
 int sasuke_join_demo_load_parts_step(void)
 {
-    if ((*wave_uty_load_step_by)(parts_waves, 1) == 0) {
+    if ((*wave_uty_load_step_by)(g_sasuke_join_demo_parts_waves, 1) == 0) {
         return 1;
     }
 
@@ -1050,7 +1050,7 @@ void sasuke_join_demo_clear_parts(void)
 
 int sasuke_join_demo_load_body_step(void)
 {
-    if ((*wave_uty_load_step_by)(body_waves, 1) == 0) {
+    if ((*wave_uty_load_step_by)(g_sasuke_join_demo_body_waves, 1) == 0) {
         return 1;
     }
 

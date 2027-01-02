@@ -11,22 +11,22 @@
 #define TOU_LENS_MAX 3
 
 typedef enum CamModeId {
-    CAM_MODE_CASTLE = 0,
-    CAM_MODE_ROAD = 1,
-    CAM_MODE_TOWN = 2,
-    CAM_MODE_NARROW = 3,
-    CAM_MODE_PARALLEL = 4,
-    CAM_MODE_TOWER = 5,
-    CAM_MODE_TOWER_REVERSE = 6,
-    CAM_MODE_TOWER_2 = 7,
-    CAM_MODE_TOWER_REVERSE_2 = 8,
+    CAM_MODE_SIRO = 0,
+    CAM_MODE_DOUCHYU = 1,
+    CAM_MODE_MACHI = 2,
+    CAM_MODE_SEMAI = 3,
+    CAM_MODE_HEIKOU = 4,
+    CAM_MODE_TOU = 5,
+    CAM_MODE_G_TOU = 6,
+    CAM_MODE_TOU2 = 7,
+    CAM_MODE_G_TOU2 = 8,
     CAM_MODE_SWIM = 9,
-    CAM_MODE_UP_DOWN = 10,
-    CAM_MODE_FIXED = 11,
-    CAM_MODE_FIXED_2 = 12,
-    CAM_MODE_FIXED_3 = 13,
-    CAM_MODE_TOWER_H = 14,
-    CAM_MODE_TOWER_REVERSE_H = 15,
+    CAM_MODE_UPDOWN = 10,
+    CAM_MODE_KOTEI = 11,
+    CAM_MODE_KOTEI2 = 12,
+    CAM_MODE_KOTEI3 = 13,
+    CAM_MODE_TOU_H = 14,
+    CAM_MODE_G_TOU_H = 15,
     CAM_MODE_RAIL = 16,
     CAM_MODE_JOY_CAM = 17,
     CAM_MODE_COUNT = 18,
@@ -98,6 +98,6 @@ void cam_main_set_mode(Task *task, unsigned char mode);
 extern unsigned char rail_no_max;
 extern CamMode g_cam_main_modes[18];
 extern AnimeCam g_cam_main_cam[];
-extern AnimeCam g_head_cam;
+extern AnimeCam g_cam_main_head_cam;
 
 #endif  // DOUCHU_CAM_MAIN_H

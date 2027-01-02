@@ -9,13 +9,13 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned int   rom_addr;
-static unsigned int   pos;
-static int            rom_left;
-static int            left;
-static int            buf_left;
-static unsigned short plane;
-static unsigned short planes;
+unsigned int   g_decode_rom_addr;
+unsigned int   g_decode_pos;
+int            g_decode_rom_left;
+int            g_decode_left;
+int            g_decode_buf_left;
+unsigned short g_decode_plane;
+unsigned short g_decode_planes;
 
 // clang-format on
 
@@ -79,13 +79,13 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
     unsigned short passes;
     unsigned char *from;
 
-    rom_addr = pos = rom;
-    rom_left = left = size;
-    left--;
+    g_decode_rom_addr = g_decode_pos = rom;
+    g_decode_rom_left = g_decode_left = size;
+    g_decode_left--;
     in = g_sys->decode_buf;
     decode_fill_buf();
 
-    while (left > 0) {
+    while (g_decode_left > 0) {
         header = *in << 24;
         in = decode_next_byte(in);
         header += *in << 16;
@@ -94,10 +94,10 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
         in = decode_next_byte(in);
         header += *in;
         in = decode_next_byte(in);
-        end = pos + header - 4;
+        end = g_decode_pos + header - 4;
 
         if (header & 0xF0000000) {
-            while (pos < end) {
+            while (g_decode_pos < end) {
                 c = *in;
                 in = decode_next_byte(in);
 
@@ -136,11 +136,11 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
                 }
             }
         } else {
-            plane = 0;
+            g_decode_plane = 0;
             passes = (header & 0xF0000000) >> 28;
-            planes = passes + 1;
-            for (base = dst; plane < planes; base++, plane++) {
-                if (plane != 0) {
+            g_decode_planes = passes + 1;
+            for (base = dst; g_decode_plane < g_decode_planes; base++, g_decode_plane++) {
+                if (g_decode_plane != 0) {
                     header = *in << 24;
                     in = decode_next_byte(in);
                     header += *in << 16;
@@ -149,13 +149,13 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
                     in = decode_next_byte(in);
                     header += *in;
                     in = decode_next_byte(in);
-                    end = pos + header - 4;
+                    end = g_decode_pos + header - 4;
                     dst = base;
                 }
 
                 header &= 0x0FFFFFFF;
 
-                while (pos < end) {
+                while (g_decode_pos < end) {
                     c = *in;
                     in = decode_next_byte(in);
 
@@ -163,18 +163,18 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
                         dist = ((c << 8) + *in) & 0x3FF;
                         n = (c >> 2) + 2;
                         in = decode_next_byte(in);
-                        from = dst - dist * planes;
+                        from = dst - dist * g_decode_planes;
 
                         while (n--) {
                             *dst = *from;
-                            dst += planes;
-                            from += planes;
+                            dst += g_decode_planes;
+                            from += g_decode_planes;
                         }
                     } else if (c < 0xA0) {
                         n = c & 0x1F;
                         while (n--) {
                             *dst = *in;
-                            dst += planes;
+                            dst += g_decode_planes;
                             in = decode_next_byte(in);
                         }
                     } else {
@@ -193,7 +193,7 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
 
                         while (n--) {
                             *dst = fill;
-                            dst += planes;
+                            dst += g_decode_planes;
                         }
                     }
                 }
@@ -212,11 +212,11 @@ unsigned char *decode(unsigned int rom, unsigned char *dst, int size)
 
 unsigned char *decode_next_byte(unsigned char *p)
 {
-    pos++;
-    buf_left--;
-    left--;
+    g_decode_pos++;
+    g_decode_buf_left--;
+    g_decode_left--;
 
-    if (buf_left != 0) {
+    if (g_decode_buf_left != 0) {
         p++;
     } else {
         p = g_sys->decode_buf;
@@ -228,17 +228,17 @@ unsigned char *decode_next_byte(unsigned char *p)
 
 void decode_fill_buf(void)
 {
-    buf_left = 0x2000;
-    rom_left -= buf_left;
+    g_decode_buf_left = 0x2000;
+    g_decode_rom_left -= g_decode_buf_left;
 
-    if (rom_left < 0) {
-        buf_left += (rom_left + 1) & ~1;
-        rom_left = 0;
+    if (g_decode_rom_left < 0) {
+        g_decode_buf_left += (g_decode_rom_left + 1) & ~1;
+        g_decode_rom_left = 0;
     }
 
-    if (buf_left > 0) {
-        main_read_rom(rom_addr, g_sys->decode_buf, buf_left);
+    if (g_decode_buf_left > 0) {
+        main_read_rom(g_decode_rom_addr, g_sys->decode_buf, g_decode_buf_left);
     }
 
-    rom_addr += buf_left;
+    g_decode_rom_addr += g_decode_buf_left;
 }

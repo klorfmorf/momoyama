@@ -59,7 +59,7 @@ int okutani_create_kiran(Task *parent, float x, float y, float z, float growth, 
 void okutani_kiran_main(Task *task, ObjSolid *obj);
 void okutani_set_kiran_alpha(Task *task, unsigned char alpha);
 
-extern Gfx g_kiran_dl[];
+extern Gfx g_okutani_kiran_dl[];
 extern int g_okutani_rand_state[4];
 
 #endif  // SYS_OKUTANI_H

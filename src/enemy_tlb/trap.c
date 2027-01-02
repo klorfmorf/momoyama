@@ -21,7 +21,7 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static Task *yari_sound;
+Task *g_trap_yari_sound;
 // clang-format on
 
 void trap_naminori_unichikkun_float(Task *task, ObjSolid *obj)
@@ -240,7 +240,7 @@ void trap_yari_sound_main(Task *task, ObjSolid *obj)
     L = TRAP_YARI_SOUND_WORK(task);
     switch (L->state) {
         case 0:
-            yari_sound = task;
+            g_trap_yari_sound = task;
             L->state = 1;
             break;
 
@@ -259,14 +259,14 @@ void trap_yari_sound_main(Task *task, ObjSolid *obj)
 
 void trap_yari_report(ObjSolid *obj)
 {
-    TrapYariSoundWork *L = TRAP_YARI_SOUND_WORK(yari_sound);
+    TrapYariSoundWork *L = TRAP_YARI_SOUND_WORK(g_trap_yari_sound);
     AnimeCam *key = (AnimeCam *)(g_cam_obj->AModel & ANIME_REF_MASK);
     float dx;
     float dy;
     float dz;
     float dist;
 
-    if (yari_sound == NULL) {
+    if (g_trap_yari_sound == NULL) {
         return;
     }
 

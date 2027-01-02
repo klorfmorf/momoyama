@@ -11,48 +11,48 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-OSMesgQueue           g_si_queue;
-static unsigned char  si_msg[8];
-OSContStatus          g_joypad_status[4];
-static OSContPad      pads[4];
-unsigned short        g_btns_1p;
-static unsigned short btns_2p;
-unsigned char         g_demo_rec;
-static unsigned char  demo_rec_on;
-static unsigned char  unused;
-static unsigned char  unused_2;
-static DemoKeyState   demo_key_sys[4];
-static DemoKey       *demo_keys[4];
-OSPfs                 g_pfs[4];
-unsigned char         g_pak_state[4];
+OSMesgQueue    g_joypad_si_queue;
+unsigned char  g_joypad_si_msg[8];
+OSContStatus   g_joypad_status[4];
+OSContPad      g_joypad_pads[4];
+unsigned short g_joypad_btns_1p;
+unsigned short g_joypad_btns_2p;
+unsigned char  g_joypad_demo_rec;
+unsigned char  g_joypad_demo_rec_on;
+unsigned char  g_joypad_unused;
+unsigned char  g_joypad_unused_2;
+DemoKeyState   g_joypad_demo_key_sys[4];
+DemoKey       *g_joypad_demo_keys[4];
+OSPfs          g_joypad_pfs[4];
+unsigned char  g_joypad_pak_state[4];
 
 // clang-format on
 
 void joypad_clear_demo_keys(void)
 {
-    demo_rec_on = 0;
-    g_demo_rec = 0;
-    demo_keys[0] = NULL;
-    demo_keys[1] = NULL;
-    demo_keys[2] = NULL;
-    demo_keys[3] = NULL;
+    g_joypad_demo_rec_on = 0;
+    g_joypad_demo_rec = 0;
+    g_joypad_demo_keys[0] = NULL;
+    g_joypad_demo_keys[1] = NULL;
+    g_joypad_demo_keys[2] = NULL;
+    g_joypad_demo_keys[3] = NULL;
 
-    demo_key_sys[0].index = 0;
-    demo_key_sys[0].demo_key_time = 0;
-    demo_key_sys[1].index = 0;
-    demo_key_sys[1].demo_key_time = 0;
-    demo_key_sys[2].index = 0;
-    demo_key_sys[2].demo_key_time = 0;
-    demo_key_sys[3].index = 0;
-    demo_key_sys[3].demo_key_time = 0;
+    g_joypad_demo_key_sys[0].index = 0;
+    g_joypad_demo_key_sys[0].demo_key_time = 0;
+    g_joypad_demo_key_sys[1].index = 0;
+    g_joypad_demo_key_sys[1].demo_key_time = 0;
+    g_joypad_demo_key_sys[2].index = 0;
+    g_joypad_demo_key_sys[2].demo_key_time = 0;
+    g_joypad_demo_key_sys[3].index = 0;
+    g_joypad_demo_key_sys[3].demo_key_time = 0;
 }
 
 void joypad_set_demo_keys(unsigned char port, DemoKey *keys)
 {
     DemoKeyState *state;
 
-    demo_keys[port] = keys;
-    state = &demo_key_sys[port];
+    g_joypad_demo_keys[port] = keys;
+    state = &g_joypad_demo_key_sys[port];
     state->index = 0;
 
     if (g_sys->demo_mode == DEMO_MODE_STAFF_ROLL) {
@@ -74,8 +74,8 @@ int joypad_init(void)
     osCreateMesgQueue(&queue, &msg, 1);
     osSetEventMesg(OS_EVENT_SI, &queue, (OSMesg)1);
     osContInit(&queue, &bitpattern, g_joypad_status);
-    osCreateMesgQueue(&g_si_queue, (OSMesg *)si_msg, 1);
-    osSetEventMesg(OS_EVENT_SI, &g_si_queue, 0);
+    osCreateMesgQueue(&g_joypad_si_queue, (OSMesg *)g_joypad_si_msg, 1);
+    osSetEventMesg(OS_EVENT_SI, &g_joypad_si_queue, 0);
 
     for (i = 0; i < 4; i++) {
         if ((bitpattern & (1 << i)) && !(g_joypad_status[i].errno & CONT_NO_RESPONSE_ERROR)) {
@@ -86,8 +86,8 @@ int joypad_init(void)
     }
 
     joypad_clear_demo_keys();
-    g_btns_1p = 0;
-    btns_2p = 0;
+    g_joypad_btns_1p = 0;
+    g_joypad_btns_2p = 0;
 }
 
 void joypad_update(void)
@@ -100,14 +100,14 @@ void joypad_update(void)
     DemoKey *rec;
     unsigned short buttons;
 
-    osRecvMesg(&g_si_queue, NULL, OS_MESG_BLOCK);
-    osContGetReadData(pads);
+    osRecvMesg(&g_joypad_si_queue, NULL, OS_MESG_BLOCK);
+    osContGetReadData(g_joypad_pads);
 
 #ifndef JAPAN_0
     for (i = 0; i < 4; i++) {
         if (g_sys->controller[i].status == 0) {
             PRINTF(("OOOOOOOOOOOOOOOOFFFFFFFFFFFFF %d\n", i));
-            pad = &pads[i];
+            pad = &g_joypad_pads[i];
             pad->button = 0;
             pad->stick_x = 0;
             pad->stick_y = 0;
@@ -115,40 +115,40 @@ void joypad_update(void)
     }
 #endif
 
-    g_btns_1p = pads[0].button;
+    g_joypad_btns_1p = g_joypad_pads[0].button;
     ctrl = g_sys_real.controller;
     game = g_sys_real.pl_controller;
-    btns_2p = pads[1].button;
+    g_joypad_btns_2p = g_joypad_pads[1].button;
 
-    if (g_demo_rec) {
-        if (!demo_rec_on) {
+    if (g_joypad_demo_rec) {
+        if (!g_joypad_demo_rec_on) {
             PRINTF(("DEMO_KEY_START\n"));
         }
 
-        demo_rec_on = 1;
+        g_joypad_demo_rec_on = 1;
     } else {
-        if (demo_rec_on) {
+        if (g_joypad_demo_rec_on) {
             PRINTF(("DEMO_KEY_END\n"));
         }
 
-        demo_rec_on = 0;
+        g_joypad_demo_rec_on = 0;
     }
 
     for (i = 0; i < 4; i++, ctrl++, game++) {
         if (i != 0) {
-            pad = &pads[i];
+            pad = &g_joypad_pads[i];
             pad->button = 0;
             pad->stick_x = 0;
             pad->stick_y = 0;
         }
 
-        pad = &pads[i];
+        pad = &g_joypad_pads[i];
 
-        if (demo_keys[i] != NULL) {
-            DemoKey *data = demo_keys[i];
+        if (g_joypad_demo_keys[i] != NULL) {
+            DemoKey *data = g_joypad_demo_keys[i];
 
-            sys = &demo_key_sys[i];
-            rec = &demo_keys[i][sys->index];
+            sys = &g_joypad_demo_key_sys[i];
+            rec = &g_joypad_demo_keys[i][sys->index];
             pad->button = rec->button;
             pad->stick_x = rec->stick_x;
             pad->stick_y = rec->stick_y;
@@ -159,11 +159,11 @@ void joypad_update(void)
                     sys->demo_key_time = data[sys->index].time;
                 }
             } else {
-                demo_keys[i] = NULL;
+                g_joypad_demo_keys[i] = NULL;
             }
         }
 
-        if (demo_rec_on) {
+        if (g_joypad_demo_rec_on) {
             PRINTF(("DEMO_KEY_DATA[%d] { %d, %d, %d },\n", i, pad->button, pad->stick_x,
                     pad->stick_y));
         }

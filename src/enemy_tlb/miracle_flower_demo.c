@@ -33,7 +33,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Gfx hologram_dl[] = {
+Gfx g_miracle_flower_demo_hologram_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -703,7 +703,8 @@ void miracle_flower_demo_danshin_main(Task *task, ObjSolid *obj)
 
     gfx = L->gfx;
     model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
-    gSPDisplayList(gfx++, (*GetAddress)((int)hologram_dl, FILE_MIRACLE_FLOWER_DEMO_TLB));
+    gSPDisplayList(
+        gfx++, (*GetAddress)((int)g_miracle_flower_demo_hologram_dl, FILE_MIRACLE_FLOWER_DEMO_TLB));
 
     if (L->flicker_at < L->frame) {
         gDPSetAlphaCompare(gfx++, G_AC_DITHER);

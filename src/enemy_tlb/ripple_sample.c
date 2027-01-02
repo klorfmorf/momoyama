@@ -19,11 +19,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static int unused = 0;
+int g_ripple_sample_unused = 0;
 
-static int probe_size = 15;
+int g_ripple_sample_probe_size = 15;
 
-static unsigned char unused_colors[] = { 100, 30, 100, 255, 255, 255 };
+unsigned char g_ripple_sample_unused_colors[] = { 100, 30, 100, 255, 255, 255 };
 // clang-format on
 
 void ripple_sample_init(Task *task, ObjSolid *obj)
@@ -93,8 +93,8 @@ void ripple_sample_probe_init(Task *task, ObjSolid *obj)
     }
 
     task->Eripple_surface = surface;
-    surface->cols = probe_size;
-    surface->rows = probe_size;
+    surface->cols = g_ripple_sample_probe_size;
+    surface->rows = g_ripple_sample_probe_size;
     surface->width = 2000;
     surface->depth = 2000;
     surface->flags = RIPPLE_SMOOTH | RIPPLE_TEXTURED | RIPPLE_MIRROR_S | 0x8 | 0x20;

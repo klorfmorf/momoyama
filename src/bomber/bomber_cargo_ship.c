@@ -20,7 +20,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = { bomber_cargo_ship_hold, bomber_cargo_ship_swing };
+TaskFunc g_bomber_cargo_ship_states[] = {
+    bomber_cargo_ship_hold,
+    bomber_cargo_ship_swing,
+};
 // clang-format on
 
 void bomber_cargo_ship_init(Task *task, ObjSolid *obj)
@@ -60,7 +63,7 @@ void bomber_cargo_ship_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_cargo_ship_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_enes_remove(task);

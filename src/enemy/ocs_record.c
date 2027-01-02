@@ -22,13 +22,13 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short walk_speed = 55;
+unsigned short g_ocs_record_walk_speed = 55;
 
 // <<<<< bss >>>>>
-int         g_ocs_record_btn_mode;
-static int  walk_end;
-static int  walk_record_mode;
-static char btn_text[0x20];
+int  g_ocs_record_btn_mode;
+int  g_ocs_record_walk_end;
+int  g_ocs_record_walk_record_mode;
+char g_ocs_record_btn_text[0x20];
 // clang-format on
 
 void Eocs_record_button(Task *task)
@@ -132,15 +132,15 @@ int ocs_record_btn_act(Task *task)
 
     if (g_ocs_record_btn_mode == OCS_BTN_RECORD) {
         pressed = button_act_save(task);
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
         return ocs_obj_btns(task, task->Eocs_held, pressed);
     }
 
     if (g_ocs_record_btn_mode == OCS_BTN_PLAY) {
         pressed = ocs_record_btn_play(task);
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
         return ocs_obj_btns(task, task->Eocs_held, pressed);
     }
 
@@ -157,15 +157,15 @@ int button_player_act_sub(Task *task)
 
     if (g_ocs_record_btn_mode == OCS_BTN_RECORD) {
         pressed = button_act_save(task);
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
         return ocs_obj_steered_btns(task, task->Eocs_held, pressed);
     }
 
     if (g_ocs_record_btn_mode == OCS_BTN_PLAY) {
         pressed = ocs_record_btn_play(task);
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
         return ocs_obj_steered_btns(task, task->Eocs_held, pressed);
     }
 
@@ -181,8 +181,8 @@ int ocs_record_btn_controller(Task *task)
 
     if (g_ocs_record_btn_mode == OCS_BTN_RECORD) {
         button_act_save(task);
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
         g_sys->pl_controller[0].btn_held_down =
             g_sys->controller[0].btn_held_down | g_sys->controller[2].btn_held_down;
         g_sys->pl_controller[0].btn_pressed =
@@ -192,8 +192,8 @@ int ocs_record_btn_controller(Task *task)
     if (g_ocs_record_btn_mode == OCS_BTN_PLAY) {
         g_sys->pl_controller[task->Eocs_player_id].btn_pressed = ocs_record_btn_play(task);
         g_sys->pl_controller[task->Eocs_player_id].btn_held_down = task->Eocs_held;
-        sprintf(btn_text, " %04X", task->Eocs_held);
-        string_set_text(5, btn_text, 0x30, 0x30);
+        sprintf(g_ocs_record_btn_text, " %04X", task->Eocs_held);
+        string_set_text(5, g_ocs_record_btn_text, 0x30, 0x30);
     }
 }
 
@@ -258,14 +258,14 @@ void Eocs_record_pos(Task *task, ObjSolid *obj)
     step->y = g_pl_1_sld->ty;
     step->z = g_pl_1_sld->tz;
 
-    if (walk_record_mode == 2) {
-        step->speed = task->Eocs_record_speed = walk_speed;
+    if (g_ocs_record_walk_record_mode == 2) {
+        step->speed = task->Eocs_record_speed = g_ocs_record_walk_speed;
     } else {
         step->speed = g_pl_1_sld->ry;
     }
 
     task->Eocs_steps = ++step;
-    walk_end = 0;
+    g_ocs_record_walk_end = 0;
     tsk_chg(ocs_record_pos);
     PRINTF(("player rec\n"));
 }
@@ -275,10 +275,10 @@ void ocs_record_pos(Task *task, ObjSolid *obj)
     OCS_W *step = task->Eocs_steps;
     unsigned short mode;
 
-    if (walk_end) {
+    if (g_ocs_record_walk_end) {
         step--;
 
-        if (walk_record_mode == 1) {
+        if (g_ocs_record_walk_record_mode == 1) {
             step->speed |= OCS_NEXT;
         } else {
             step->speed |= OCS_END;
@@ -304,17 +304,17 @@ void ocs_record_pos(Task *task, ObjSolid *obj)
         if (g_sys_real.controller[0].btn_held_down & D_JPAD) {
             step->speed = task->Eocs_record_speed;
             mode = step->speed & 0xF000;
-            walk_speed = task->Eocs_record_speed = step->speed =
+            g_ocs_record_walk_speed = task->Eocs_record_speed = step->speed =
                 ((step->speed & OCS_SPEED) - 1) | mode;
-            PRINTF(("ocs speed: %d\n", walk_speed));
+            PRINTF(("ocs speed: %d\n", g_ocs_record_walk_speed));
         }
 
         if (g_sys_real.controller[0].btn_held_down & U_JPAD) {
             step->speed = task->Eocs_record_speed;
             mode = step->speed & 0xF000;
-            walk_speed = task->Eocs_record_speed = step->speed =
+            g_ocs_record_walk_speed = task->Eocs_record_speed = step->speed =
                 ((step->speed & OCS_SPEED) + 1) | mode;
-            PRINTF(("ocs speed: %d\n", walk_speed));
+            PRINTF(("ocs speed: %d\n", g_ocs_record_walk_speed));
         }
 
         task->Eocs_steps = step;

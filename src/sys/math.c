@@ -10,9 +10,9 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-unsigned short g_solid_rx;
-unsigned short g_solid_ry;
-unsigned short g_solid_rz;
+unsigned short g_math_solid_rx;
+unsigned short g_math_solid_ry;
+unsigned short g_math_solid_rz;
 int            g_math_rand_state;
 
 // clang-format on
@@ -90,7 +90,7 @@ float math_project_to_view(AnimeCam *camera, float x, float y, float z, float *v
 float math_project_to_screen(AnimeCam *camera, float x, float y, float z, float *screen_x,
                              float *screen_y)
 {
-    Vp *vp = &g_default_viewport;
+    Vp *vp = &g_anime_default_viewport;
     float depth = math_project_to_view(camera, x, y, z, screen_x, screen_y);
 
     if (depth < 0.0f) {
@@ -604,9 +604,9 @@ void math_tilt_rotation_any(unsigned short *rot, float y, float length, float z_
 
 void math_solid_to_mtx(float m[4][4], ObjSolid *obj)
 {
-    g_solid_rx = ANGLE_NO_BILLBOARD(obj->rx);
-    g_solid_ry = ANGLE_NO_BILLBOARD(obj->ry);
-    g_solid_rz = ANGLE_NO_BILLBOARD(obj->rz);
+    g_math_solid_rx = ANGLE_NO_BILLBOARD(obj->rx);
+    g_math_solid_ry = ANGLE_NO_BILLBOARD(obj->ry);
+    g_math_solid_rz = ANGLE_NO_BILLBOARD(obj->rz);
     math_mtx_transform(m, obj->tx, obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, obj->sx, obj->sy,
                        obj->sz);
 }

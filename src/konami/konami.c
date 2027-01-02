@@ -18,7 +18,7 @@ typedef enum KonamiState {
 
 // clang-format off
 
-static KonamiPoseKey model1_keys[24] = {
+KonamiPoseKey g_konami_model1_keys[24] = {
     { 0.0f, 900.0f, 0.0f, 119.892944f, 49.95539f, -199.8277f, 1.0f },
     { 1e-06f, 860.86957f, 0.0f, 114.658646f, 47.774437f, -191.40343f, 1.0f },
     { 3e-06f, 821.73914f, 0.0f, 104.56513f, 43.568806f, -175.15854f, 1.0f },
@@ -45,7 +45,7 @@ static KonamiPoseKey model1_keys[24] = {
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -6.867393f, 1.0f },
 };
 
-static KonamiPoseKey model0_keys[24] = {
+KonamiPoseKey g_konami_model0_keys[24] = {
     { 0.0f, 90.0f, 0.0f, -119.82188f, 49.930367f, -199.70982f, 1.0f },
     { 0.0f, 133.04349f, 0.0f, -111.71513f, 46.761314f, -186.5037f, 1.0f },
     { 0.0f, 176.08694f, 0.0f, -104.35322f, 43.883427f, -174.5109f, 1.0f },
@@ -72,7 +72,7 @@ static KonamiPoseKey model0_keys[24] = {
     { 0.0f, 1080.0f, 0.0f, -1.443304f, 3.654324f, -6.867393f, 1.0f },
 };
 
-static KonamiPoseKey model2_keys[24] = {
+KonamiPoseKey g_konami_model2_keys[24] = {
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 17.0f, 1.0f },
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 17.000916f, 1.0f },
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 17.001833f, 1.0f },
@@ -99,7 +99,7 @@ static KonamiPoseKey model2_keys[24] = {
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f },
 };
 
-static KonamiCameraKey camera_keys[24] = {
+KonamiCameraKey g_konami_cam_keys[24] = {
     { 0.0f, -0.034838f, 21.004913f, 0.0f, 0.0f, 0.0f, 41.53944f },
     { 0.0f, -0.034838f, 21.004913f, 0.0f, 0.0f, 0.0f, 41.53944f },
     { 0.0f, -0.034838f, 21.004913f, 0.0f, 0.0f, 0.0f, 41.53944f },
@@ -126,7 +126,7 @@ static KonamiCameraKey camera_keys[24] = {
     { 0.0f, -0.034838f, 21.004913f, 0.0f, 0.0f, 0.0f, 41.53944f },
 };
 
-static Vtx model0_vtx0[16] = {
+Vtx g_konami_model0_vtx0[16] = {
     { { { 153, 0, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 172, 1, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 187, 2, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -145,7 +145,7 @@ static Vtx model0_vtx0[16] = {
     { { { 322, 37, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model0_vtx1[16] = {
+Vtx g_konami_model0_vtx1[16] = {
     { { { 187, 2, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 322, 37, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 327, 40, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -164,7 +164,7 @@ static Vtx model0_vtx1[16] = {
     { { { 516, 348, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model0_vtx2[16] = {
+Vtx g_konami_model0_vtx2[16] = {
     { { { 187, 2, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 516, 348, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 523, 367, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -183,7 +183,7 @@ static Vtx model0_vtx2[16] = {
     { { { -157, 5, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model0_vtx3[16] = {
+Vtx g_konami_model0_vtx3[16] = {
     { { { 187, 2, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -157, 5, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -202, -1, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -202,7 +202,7 @@ static Vtx model0_vtx3[16] = {
     { { { -22, -99, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model0_vtx4[16] = {
+Vtx g_konami_model0_vtx4[16] = {
     { { { -291, -21, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -22, -99, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -6, -80, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -221,7 +221,7 @@ static Vtx model0_vtx4[16] = {
     { { { 187, 2, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model0_vtx5[16] = {
+Vtx g_konami_model0_vtx5[16] = {
     { { { -129, -364, 0 }, 0, { 0, 0 }, { 0x79, 0xDB, 0x00, 0xFF } } },
     { { { -129, -364, 99 }, 0, { 0, 0 }, { 0x79, 0xDB, 0x00, 0xFF } } },
     { { { -115, -319, 99 }, 0, { 0, 0 }, { 0x79, 0xDA, 0x00, 0xFF } } },
@@ -240,7 +240,7 @@ static Vtx model0_vtx5[16] = {
     { { { 10, -62, 0 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx6[16] = {
+Vtx g_konami_model0_vtx6[16] = {
     { { { 10, -62, 0 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
     { { { 10, -62, 99 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
     { { { 28, -47, 99 }, 0, { 0, 0 }, { 0x4C, 0x9B, 0x00, 0xFF } } },
@@ -259,7 +259,7 @@ static Vtx model0_vtx6[16] = {
     { { { 105, -10, 0 }, 0, { 0, 0 }, { 0x1C, 0x85, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx7[16] = {
+Vtx g_konami_model0_vtx7[16] = {
     { { { 105, -10, 0 }, 0, { 0, 0 }, { 0x1C, 0x85, 0x00, 0xFF } } },
     { { { 105, -10, 99 }, 0, { 0, 0 }, { 0x1C, 0x85, 0x00, 0xFF } } },
     { { { 124, -5, 99 }, 0, { 0, 0 }, { 0x1A, 0x84, 0x00, 0xFF } } },
@@ -278,7 +278,7 @@ static Vtx model0_vtx7[16] = {
     { { { 198, 3, 0 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx8[16] = {
+Vtx g_konami_model0_vtx8[16] = {
     { { { 198, 3, 0 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
     { { { 198, 3, 99 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
     { { { 209, 5, 99 }, 0, { 0, 0 }, { 0x14, 0x83, 0x00, 0xFF } } },
@@ -297,7 +297,7 @@ static Vtx model0_vtx8[16] = {
     { { { 268, 16, 0 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx9[16] = {
+Vtx g_konami_model0_vtx9[16] = {
     { { { 268, 16, 0 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
     { { { 268, 16, 99 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
     { { { 277, 19, 99 }, 0, { 0, 0 }, { 0x28, 0x88, 0x00, 0xFF } } },
@@ -316,7 +316,7 @@ static Vtx model0_vtx9[16] = {
     { { { 337, 46, 0 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx10[16] = {
+Vtx g_konami_model0_vtx10[16] = {
     { { { 337, 46, 0 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
     { { { 337, 46, 99 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
     { { { 361, 62, 99 }, 0, { 0, 0 }, { 0x4D, 0x9C, 0x00, 0xFF } } },
@@ -335,7 +335,7 @@ static Vtx model0_vtx10[16] = {
     { { { 460, 201, 0 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx11[14] = {
+Vtx g_konami_model0_vtx11[14] = {
     { { { 460, 201, 0 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
     { { { 460, 201, 99 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
     { { { 473, 232, 99 }, 0, { 0, 0 }, { 0x75, 0xD0, 0x00, 0xFF } } },
@@ -352,7 +352,7 @@ static Vtx model0_vtx11[14] = {
     { { { 523, 367, 0 }, 0, { 0, 0 }, { 0x77, 0xD6, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx12[16] = {
+Vtx g_konami_model0_vtx12[16] = {
     { { { 523, 367, 0 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
     { { { 523, 367, 99 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
     { { { 130, 367, 99 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
@@ -371,7 +371,7 @@ static Vtx model0_vtx12[16] = {
     { { { 64, 177, 0 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx13[16] = {
+Vtx g_konami_model0_vtx13[16] = {
     { { { 64, 177, 0 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
     { { { 64, 177, 99 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
     { { { 47, 140, 99 }, 0, { 0, 0 }, { 0x92, 0x3D, 0x00, 0xFF } } },
@@ -390,7 +390,7 @@ static Vtx model0_vtx13[16] = {
     { { { -157, 5, 0 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx14[16] = {
+Vtx g_konami_model0_vtx14[16] = {
     { { { -157, 5, 0 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
     { { { -157, 5, 99 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
     { { { -202, -1, 99 }, 0, { 0, 0 }, { 0xEC, 0x7D, 0x00, 0xFF } } },
@@ -409,7 +409,7 @@ static Vtx model0_vtx14[16] = {
     { { { -495, -282, 0 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
 };
 
-static Vtx model0_vtx15[16] = {
+Vtx g_konami_model0_vtx15[16] = {
     { { { -495, -282, 0 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
     { { { -495, -282, 99 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
     { { { -521, -364, 99 }, 0, { 0, 0 }, { 0x87, 0x26, 0x00, 0xFF } } },
@@ -428,7 +428,7 @@ static Vtx model0_vtx15[16] = {
     { { { -291, -21, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model0_vtx16[16] = {
+Vtx g_konami_model0_vtx16[16] = {
     { { { -115, -319, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -291, -21, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -247, -9, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -447,7 +447,7 @@ static Vtx model0_vtx16[16] = {
     { { { 486, 263, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model0_vtx17[16] = {
+Vtx g_konami_model0_vtx17[16] = {
     { { { 118, 328, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 486, 263, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 473, 232, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -466,7 +466,7 @@ static Vtx model0_vtx17[16] = {
     { { { 292, 25, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model0_vtx18[16] = {
+Vtx g_konami_model0_vtx18[16] = {
     { { { 118, 328, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 292, 25, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 277, 19, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -485,7 +485,7 @@ static Vtx model0_vtx18[16] = {
     { { { 134, -3, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model0_vtx19[16] = {
+Vtx g_konami_model0_vtx19[16] = {
     { { { 118, 328, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 134, -3, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 124, -5, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -504,7 +504,7 @@ static Vtx model0_vtx19[16] = {
     { { { -2, 76, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model0_vtx20[12] = {
+Vtx g_konami_model0_vtx20[12] = {
     { { { -99, -266, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -2, 76, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 24, 106, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -519,7 +519,7 @@ static Vtx model0_vtx20[12] = {
     { { { -53, -152, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx0[16] = {
+Vtx g_konami_model1_vtx0[16] = {
     { { { 272, 5, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 291, 7, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 306, 9, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -538,7 +538,7 @@ static Vtx model1_vtx0[16] = {
     { { { 441, 44, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model1_vtx1[16] = {
+Vtx g_konami_model1_vtx1[16] = {
     { { { 306, 9, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 441, 44, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 447, 47, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -557,7 +557,7 @@ static Vtx model1_vtx1[16] = {
     { { { 635, 355, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model1_vtx2[16] = {
+Vtx g_konami_model1_vtx2[16] = {
     { { { 306, 9, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 635, 355, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 642, 374, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -576,7 +576,7 @@ static Vtx model1_vtx2[16] = {
     { { { -38, 12, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model1_vtx3[16] = {
+Vtx g_konami_model1_vtx3[16] = {
     { { { 306, 9, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -38, 12, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { -83, 4, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -595,7 +595,7 @@ static Vtx model1_vtx3[16] = {
     { { { 96, -93, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model1_vtx4[16] = {
+Vtx g_konami_model1_vtx4[16] = {
     { { { -172, -14, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 96, -93, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
     { { { 112, -73, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
@@ -614,7 +614,7 @@ static Vtx model1_vtx4[16] = {
     { { { 306, 9, 0 }, 0, { 0, 0 }, { 0x00, 0x00, 0x81, 0xFF } } },
 };
 
-static Vtx model1_vtx5[16] = {
+Vtx g_konami_model1_vtx5[16] = {
     { { { -10, -358, 0 }, 0, { 0, 0 }, { 0x79, 0xDB, 0x00, 0xFF } } },
     { { { -10, -358, 99 }, 0, { 0, 0 }, { 0x79, 0xDB, 0x00, 0xFF } } },
     { { { 3, -313, 99 }, 0, { 0, 0 }, { 0x79, 0xDA, 0x00, 0xFF } } },
@@ -633,7 +633,7 @@ static Vtx model1_vtx5[16] = {
     { { { 129, -56, 0 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx6[16] = {
+Vtx g_konami_model1_vtx6[16] = {
     { { { 129, -56, 0 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
     { { { 129, -56, 99 }, 0, { 0, 0 }, { 0x55, 0xA3, 0x00, 0xFF } } },
     { { { 147, -40, 99 }, 0, { 0, 0 }, { 0x4C, 0x9B, 0x00, 0xFF } } },
@@ -652,7 +652,7 @@ static Vtx model1_vtx6[16] = {
     { { { 224, -3, 0 }, 0, { 0, 0 }, { 0x1D, 0x85, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx7[16] = {
+Vtx g_konami_model1_vtx7[16] = {
     { { { 224, -3, 0 }, 0, { 0, 0 }, { 0x1D, 0x85, 0x00, 0xFF } } },
     { { { 224, -3, 99 }, 0, { 0, 0 }, { 0x1D, 0x85, 0x00, 0xFF } } },
     { { { 243, 0, 99 }, 0, { 0, 0 }, { 0x1A, 0x84, 0x00, 0xFF } } },
@@ -671,7 +671,7 @@ static Vtx model1_vtx7[16] = {
     { { { 318, 10, 0 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx8[16] = {
+Vtx g_konami_model1_vtx8[16] = {
     { { { 318, 10, 0 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
     { { { 318, 10, 99 }, 0, { 0, 0 }, { 0x0F, 0x82, 0x00, 0xFF } } },
     { { { 328, 12, 99 }, 0, { 0, 0 }, { 0x14, 0x83, 0x00, 0xFF } } },
@@ -690,7 +690,7 @@ static Vtx model1_vtx8[16] = {
     { { { 387, 23, 0 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx9[16] = {
+Vtx g_konami_model1_vtx9[16] = {
     { { { 387, 23, 0 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
     { { { 387, 23, 99 }, 0, { 0, 0 }, { 0x25, 0x87, 0x00, 0xFF } } },
     { { { 396, 26, 99 }, 0, { 0, 0 }, { 0x28, 0x88, 0x00, 0xFF } } },
@@ -709,7 +709,7 @@ static Vtx model1_vtx9[16] = {
     { { { 456, 53, 0 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx10[16] = {
+Vtx g_konami_model1_vtx10[16] = {
     { { { 456, 53, 0 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
     { { { 456, 53, 99 }, 0, { 0, 0 }, { 0x44, 0x96, 0x00, 0xFF } } },
     { { { 480, 69, 99 }, 0, { 0, 0 }, { 0x4D, 0x9C, 0x00, 0xFF } } },
@@ -728,7 +728,7 @@ static Vtx model1_vtx10[16] = {
     { { { 579, 208, 0 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx11[14] = {
+Vtx g_konami_model1_vtx11[14] = {
     { { { 579, 208, 0 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
     { { { 579, 208, 99 }, 0, { 0, 0 }, { 0x73, 0xCC, 0x00, 0xFF } } },
     { { { 592, 238, 99 }, 0, { 0, 0 }, { 0x75, 0xD0, 0x00, 0xFF } } },
@@ -745,7 +745,7 @@ static Vtx model1_vtx11[14] = {
     { { { 642, 374, 0 }, 0, { 0, 0 }, { 0x77, 0xD6, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx12[16] = {
+Vtx g_konami_model1_vtx12[16] = {
     { { { 642, 374, 0 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
     { { { 642, 374, 99 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
     { { { 249, 374, 99 }, 0, { 0, 0 }, { 0x00, 0x7E, 0x00, 0xFF } } },
@@ -764,7 +764,7 @@ static Vtx model1_vtx12[16] = {
     { { { 183, 184, 0 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx13[16] = {
+Vtx g_konami_model1_vtx13[16] = {
     { { { 183, 184, 0 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
     { { { 183, 184, 99 }, 0, { 0, 0 }, { 0x8B, 0x31, 0x00, 0xFF } } },
     { { { 166, 146, 99 }, 0, { 0, 0 }, { 0x92, 0x3D, 0x00, 0xFF } } },
@@ -783,7 +783,7 @@ static Vtx model1_vtx13[16] = {
     { { { -38, 12, 0 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx14[16] = {
+Vtx g_konami_model1_vtx14[16] = {
     { { { -38, 12, 0 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
     { { { -38, 12, 99 }, 0, { 0, 0 }, { 0xE9, 0x7C, 0x00, 0xFF } } },
     { { { -83, 4, 99 }, 0, { 0, 0 }, { 0xEC, 0x7D, 0x00, 0xFF } } },
@@ -802,7 +802,7 @@ static Vtx model1_vtx14[16] = {
     { { { -376, -276, 0 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
 };
 
-static Vtx model1_vtx15[16] = {
+Vtx g_konami_model1_vtx15[16] = {
     { { { -376, -276, 0 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
     { { { -376, -276, 99 }, 0, { 0, 0 }, { 0x89, 0x29, 0x00, 0xFF } } },
     { { { -402, -358, 99 }, 0, { 0, 0 }, { 0x87, 0x26, 0x00, 0xFF } } },
@@ -821,7 +821,7 @@ static Vtx model1_vtx15[16] = {
     { { { -172, -14, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx16[16] = {
+Vtx g_konami_model1_vtx16[16] = {
     { { { 3, -313, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -172, -14, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -127, -2, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -840,7 +840,7 @@ static Vtx model1_vtx16[16] = {
     { { { 605, 269, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx17[16] = {
+Vtx g_konami_model1_vtx17[16] = {
     { { { 237, 335, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 605, 269, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 592, 238, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -859,7 +859,7 @@ static Vtx model1_vtx17[16] = {
     { { { 411, 31, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx18[16] = {
+Vtx g_konami_model1_vtx18[16] = {
     { { { 237, 335, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 411, 31, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 396, 26, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -878,7 +878,7 @@ static Vtx model1_vtx18[16] = {
     { { { 253, 2, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx19[16] = {
+Vtx g_konami_model1_vtx19[16] = {
     { { { 237, 335, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 253, 2, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 243, 0, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -897,7 +897,7 @@ static Vtx model1_vtx19[16] = {
     { { { 116, 82, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model1_vtx20[12] = {
+Vtx g_konami_model1_vtx20[12] = {
     { { { 20, -260, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 116, 82, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 143, 112, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -912,7 +912,7 @@ static Vtx model1_vtx20[12] = {
     { { { 65, -146, 99 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx0[16] = {
+Vtx g_konami_model2_vtx0[16] = {
     { { { 564, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 623, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 544, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -931,7 +931,7 @@ static Vtx model2_vtx0[16] = {
     { { { 461, -512, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx1[16] = {
+Vtx g_konami_model2_vtx1[16] = {
     { { { 461, -512, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 353, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 296, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -950,7 +950,7 @@ static Vtx model2_vtx1[16] = {
     { { { 117, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx2[16] = {
+Vtx g_konami_model2_vtx2[16] = {
     { { { 193, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 188, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 133, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -969,7 +969,7 @@ static Vtx model2_vtx2[16] = {
     { { { 47, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx3[16] = {
+Vtx g_konami_model2_vtx3[16] = {
     { { { -63, -640, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { 47, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -31, -688, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -988,7 +988,7 @@ static Vtx model2_vtx3[16] = {
     { { { -234, -633, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx4[16] = {
+Vtx g_konami_model2_vtx4[16] = {
     { { { -221, -604, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -234, -633, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -249, -655, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1007,7 +1007,7 @@ static Vtx model2_vtx4[16] = {
     { { { -402, -554, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx5[15] = {
+Vtx g_konami_model2_vtx5[15] = {
     { { { -383, -684, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -402, -554, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -388, -525, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1025,7 +1025,7 @@ static Vtx model2_vtx5[15] = {
     { { { -204, -549, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx6[16] = {
+Vtx g_konami_model2_vtx6[16] = {
     { { { -204, -549, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -207, -563, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -211, -577, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1044,7 +1044,7 @@ static Vtx model2_vtx6[16] = {
     { { { -287, -508, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx7[16] = {
+Vtx g_konami_model2_vtx7[16] = {
     { { { -327, -473, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -287, -508, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -297, -509, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1063,7 +1063,7 @@ static Vtx model2_vtx7[16] = {
     { { { -383, -684, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx8[14] = {
+Vtx g_konami_model2_vtx8[14] = {
     { { { -383, -684, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -360, -603, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -361, -609, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1080,7 +1080,7 @@ static Vtx model2_vtx8[14] = {
     { { { -302, -636, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx9[14] = {
+Vtx g_konami_model2_vtx9[14] = {
     { { { -282, -605, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -277, -593, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -221, -604, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
@@ -1097,17 +1097,22 @@ static Vtx model2_vtx9[14] = {
     { { { -436, -687, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-static Vtx model2_vtx10[4] = {
+Vtx g_konami_model2_vtx10[4] = {
     { { { -555, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -497, -471, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -575, -686, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
     { { { -634, -686, -687 }, 0, { 0, 0 }, { 0x00, 0x00, 0x7F, 0xFF } } },
 };
 
-#include "konami/konami_end_texels.inc.c"
-#include "konami/konami_start_texels.inc.c"
+unsigned char g_konami_end_tex[] = {
+#include "tex/konami_obj/I4_konami_end.inc.c"
+};
 
-static unsigned short start_cells[80] = {
+unsigned char g_konami_start_tex[] = {
+#include "tex/konami_obj/I4_konami_start.inc.c"
+};
+
+unsigned short g_konami_start_cells[80] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1118,9 +1123,9 @@ static unsigned short start_cells[80] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 };
 
-static unsigned char start_map[4] = { 0, 0, 0, 0 };
+unsigned char g_konami_start_map[4] = { 0, 0, 0, 0 };
 
-static unsigned short end_cells[80] = {
+unsigned short g_konami_end_cells[80] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0xE, 0xF, 0x10, 0, 0, 0,
     0, 0, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0, 0,
@@ -1131,33 +1136,42 @@ static unsigned short end_cells[80] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-static unsigned char end_map[4] = { 0, 0, 0, 0 };
+unsigned char g_konami_end_map[4] = { 0, 0, 0, 0 };
 
-static unsigned short start_cell_texels[6] = { 0, 1, 2, 3, 4, 0 };
+unsigned short g_konami_start_cell_tex[6] = { 0, 1, 2, 3, 4, 0 };
 
-static unsigned short end_cell_texels[30] = {
+unsigned short g_konami_end_cell_tex[30] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xA, 0xB, 0xC, 0xD, 0xE, 0xF,
     0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x106, 0x107, 0x108, 0x109, 0x10A, 0x10B, 0x10C, 0x10D,
 };
 
-#include "konami/konami_start_palettes.inc.c"
-#include "konami/konami_end_palettes.inc.c"
+Gfx g_konami_start_pal_align[] = { gsSPEndDisplayList() };
 
-static Lights1 light = gdSPDefLights1(5, 5, 5, 0xFF, 0xFF, 0xFF, 0, 64, 64);
+unsigned short g_konami_start_pal[] = {
+#include "tex/konami_obj/konami_start_pal.inc.c"
+};
 
-static KonamiImage end_image = {
-    1, { 0 }, end_map, end_cells, end_cell_texels, end_texels,
-    end_palettes[0], 30, KONAMI_IMAGE_CI4, 0,
+Gfx g_konami_end_pal_align[] = { gsSPEndDisplayList() };
+
+unsigned short g_konami_end_pal[] = {
+#include "tex/konami_obj/konami_end_pal.inc.c"
+};
+
+Lights1 g_konami_light = gdSPDefLights1(5, 5, 5, 0xFF, 0xFF, 0xFF, 0, 64, 64);
+
+KonamiImage g_konami_end_img = {
+    1, { 0 }, g_konami_end_map, g_konami_end_cells, g_konami_end_cell_tex, g_konami_end_tex,
+    g_konami_end_pal, 30, KONAMI_IMAGE_CI4, 0,
     1, 1, 320, 256,
 };
 
-static KonamiImage start_image = {
-    1, { 0 }, start_map, start_cells, start_cell_texels, start_texels,
-    start_palettes[0], 8, KONAMI_IMAGE_CI4, 0,
+KonamiImage g_konami_start_img = {
+    1, { 0 }, g_konami_start_map, g_konami_start_cells, g_konami_start_cell_tex, g_konami_start_tex,
+    g_konami_start_pal, 8, KONAMI_IMAGE_CI4, 0,
     1, 1, 320, 256,
 };
 
-static Gfx render_dl[] = {
+Gfx g_konami_render_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -1175,11 +1189,11 @@ static Gfx render_dl[] = {
     gsDPSetTextureConvert(G_TC_FILT),
     gsDPSetTextureFilter(G_TF_BILERP),
     gsDPSetTextureLUT(G_TT_NONE),
-    gsSPSetLights1(light),
+    gsSPSetLights1(g_konami_light),
     gsSPEndDisplayList(),
 };
 
-static Gfx fade_dl[] = {
+Gfx g_konami_fade_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -1200,14 +1214,14 @@ static Gfx fade_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx model0_dl[] = {
+Gfx g_konami_model0_dl[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_CULL_BACK | G_LIGHTING),
     gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF),
     gsDPSetCombineLERP(PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE),
     gsDPSetPrimColor(0, 0, 0x6D, 0x22, 0, 0xFF),
-    gsSPVertex(model0_vtx0, 16, 0),
+    gsSPVertex(g_konami_model0_vtx0, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(4, 3, 2, 0),
     gsSP1Triangle(5, 4, 2, 0),
@@ -1221,7 +1235,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 2, 0),
     gsSP1Triangle(14, 13, 2, 0),
     gsSP1Triangle(15, 14, 2, 0),
-    gsSPVertex(model0_vtx1, 16, 0),
+    gsSPVertex(g_konami_model0_vtx1, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1236,7 +1250,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model0_vtx2, 16, 0),
+    gsSPVertex(g_konami_model0_vtx2, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1251,7 +1265,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model0_vtx3, 16, 0),
+    gsSPVertex(g_konami_model0_vtx3, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1265,7 +1279,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 4, 0),
     gsSP1Triangle(14, 13, 4, 0),
     gsSP1Triangle(15, 14, 4, 0),
-    gsSPVertex(model0_vtx4, 16, 0),
+    gsSPVertex(g_konami_model0_vtx4, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1282,7 +1296,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(15, 14, 0, 0),
     gsDPPipeSync(),
     gsDPSetPrimColor(0, 0, 0xE3, 0x4C, 0, 0xFF),
-    gsSPVertex(model0_vtx5, 16, 0),
+    gsSPVertex(g_konami_model0_vtx5, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1297,7 +1311,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx6, 16, 0),
+    gsSPVertex(g_konami_model0_vtx6, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1312,7 +1326,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx7, 16, 0),
+    gsSPVertex(g_konami_model0_vtx7, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1327,7 +1341,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx8, 16, 0),
+    gsSPVertex(g_konami_model0_vtx8, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1342,7 +1356,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx9, 16, 0),
+    gsSPVertex(g_konami_model0_vtx9, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1357,7 +1371,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx10, 16, 0),
+    gsSPVertex(g_konami_model0_vtx10, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1372,7 +1386,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx11, 14, 0),
+    gsSPVertex(g_konami_model0_vtx11, 14, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1385,7 +1399,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(11, 10, 9, 0),
     gsSP1Triangle(12, 10, 11, 0),
     gsSP1Triangle(13, 12, 11, 0),
-    gsSPVertex(model0_vtx12, 16, 0),
+    gsSPVertex(g_konami_model0_vtx12, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1398,7 +1412,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx13, 16, 0),
+    gsSPVertex(g_konami_model0_vtx13, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1413,7 +1427,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx14, 16, 0),
+    gsSPVertex(g_konami_model0_vtx14, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1428,7 +1442,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx15, 16, 0),
+    gsSPVertex(g_konami_model0_vtx15, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1439,7 +1453,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 8, 0),
     gsSP1Triangle(14, 13, 8, 0),
     gsSP1Triangle(15, 14, 8, 0),
-    gsSPVertex(model0_vtx16, 16, 0),
+    gsSPVertex(g_konami_model0_vtx16, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1452,7 +1466,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 9, 0),
     gsSP1Triangle(14, 13, 9, 0),
     gsSP1Triangle(15, 14, 9, 0),
-    gsSPVertex(model0_vtx17, 16, 0),
+    gsSPVertex(g_konami_model0_vtx17, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1467,7 +1481,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model0_vtx18, 16, 0),
+    gsSPVertex(g_konami_model0_vtx18, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1482,7 +1496,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model0_vtx19, 16, 0),
+    gsSPVertex(g_konami_model0_vtx19, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1495,7 +1509,7 @@ static Gfx model0_dl[] = {
     gsSP1Triangle(11, 10, 0, 0),
     gsSP1Triangle(12, 11, 0, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model0_vtx20, 12, 0),
+    gsSPVertex(g_konami_model0_vtx20, 12, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1509,14 +1523,14 @@ static Gfx model0_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx model1_dl[] = {
+Gfx g_konami_model1_dl[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_CULL_BACK | G_LIGHTING),
     gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF),
     gsDPSetCombineLERP(PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE),
     gsDPSetPrimColor(0, 0, 0x61, 1, 0, 0xFF),
-    gsSPVertex(model1_vtx0, 16, 0),
+    gsSPVertex(g_konami_model1_vtx0, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(4, 3, 2, 0),
     gsSP1Triangle(5, 4, 2, 0),
@@ -1530,7 +1544,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 2, 0),
     gsSP1Triangle(14, 13, 2, 0),
     gsSP1Triangle(15, 14, 2, 0),
-    gsSPVertex(model1_vtx1, 16, 0),
+    gsSPVertex(g_konami_model1_vtx1, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1545,7 +1559,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model1_vtx2, 16, 0),
+    gsSPVertex(g_konami_model1_vtx2, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1560,7 +1574,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model1_vtx3, 16, 0),
+    gsSPVertex(g_konami_model1_vtx3, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1574,7 +1588,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 4, 0),
     gsSP1Triangle(14, 13, 4, 0),
     gsSP1Triangle(15, 14, 4, 0),
-    gsSPVertex(model1_vtx4, 16, 0),
+    gsSPVertex(g_konami_model1_vtx4, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1591,7 +1605,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(15, 14, 0, 0),
     gsDPPipeSync(),
     gsDPSetPrimColor(0, 0, 0xD5, 0, 0, 0xFF),
-    gsSPVertex(model1_vtx5, 16, 0),
+    gsSPVertex(g_konami_model1_vtx5, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1606,7 +1620,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx6, 16, 0),
+    gsSPVertex(g_konami_model1_vtx6, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1621,7 +1635,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx7, 16, 0),
+    gsSPVertex(g_konami_model1_vtx7, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1636,7 +1650,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx8, 16, 0),
+    gsSPVertex(g_konami_model1_vtx8, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1651,7 +1665,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx9, 16, 0),
+    gsSPVertex(g_konami_model1_vtx9, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1666,7 +1680,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx10, 16, 0),
+    gsSPVertex(g_konami_model1_vtx10, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1681,7 +1695,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx11, 14, 0),
+    gsSPVertex(g_konami_model1_vtx11, 14, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1694,7 +1708,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(11, 10, 9, 0),
     gsSP1Triangle(12, 10, 11, 0),
     gsSP1Triangle(13, 12, 11, 0),
-    gsSPVertex(model1_vtx12, 16, 0),
+    gsSPVertex(g_konami_model1_vtx12, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1707,7 +1721,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx13, 16, 0),
+    gsSPVertex(g_konami_model1_vtx13, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1722,7 +1736,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx14, 16, 0),
+    gsSPVertex(g_konami_model1_vtx14, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 2, 3, 0),
@@ -1737,7 +1751,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 11, 0),
     gsSP1Triangle(14, 12, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx15, 16, 0),
+    gsSPVertex(g_konami_model1_vtx15, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1748,7 +1762,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 8, 0),
     gsSP1Triangle(14, 13, 8, 0),
     gsSP1Triangle(15, 14, 8, 0),
-    gsSPVertex(model1_vtx16, 16, 0),
+    gsSPVertex(g_konami_model1_vtx16, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1761,7 +1775,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 9, 0),
     gsSP1Triangle(14, 13, 9, 0),
     gsSP1Triangle(15, 14, 9, 0),
-    gsSPVertex(model1_vtx17, 16, 0),
+    gsSPVertex(g_konami_model1_vtx17, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1776,7 +1790,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model1_vtx18, 16, 0),
+    gsSPVertex(g_konami_model1_vtx18, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1791,7 +1805,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(13, 12, 0, 0),
     gsSP1Triangle(14, 13, 0, 0),
     gsSP1Triangle(15, 14, 0, 0),
-    gsSPVertex(model1_vtx19, 16, 0),
+    gsSPVertex(g_konami_model1_vtx19, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1804,7 +1818,7 @@ static Gfx model1_dl[] = {
     gsSP1Triangle(11, 10, 0, 0),
     gsSP1Triangle(12, 11, 0, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model1_vtx20, 12, 0),
+    gsSPVertex(g_konami_model1_vtx20, 12, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1818,14 +1832,14 @@ static Gfx model1_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx model2_dl[] = {
+Gfx g_konami_model2_dl[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_CULL_BACK | G_LIGHTING),
     gsSPTexture(0x8000, 0x8000, 0, G_TX_RENDERTILE, G_OFF),
     gsDPSetCombineLERP(PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE, PRIMITIVE, 0, SHADE, 0, 0, 0, 0, PRIMITIVE),
     gsDPSetPrimColor(0, 0, 0x26, 0x26, 0x26, 0xFF),
-    gsSPVertex(model2_vtx0, 16, 0),
+    gsSPVertex(g_konami_model2_vtx0, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(6, 5, 4, 0),
@@ -1834,7 +1848,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(11, 10, 9, 0),
     gsSP1Triangle(14, 13, 12, 0),
     gsSP1Triangle(15, 14, 12, 0),
-    gsSPVertex(model2_vtx1, 16, 0),
+    gsSPVertex(g_konami_model2_vtx1, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(5, 4, 3, 0),
     gsSP1Triangle(6, 5, 3, 0),
@@ -1847,7 +1861,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(2, 0, 9, 0),
     gsSP1Triangle(14, 13, 12, 0),
     gsSP1Triangle(15, 14, 12, 0),
-    gsSPVertex(model2_vtx2, 16, 0),
+    gsSPVertex(g_konami_model2_vtx2, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1862,7 +1876,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(7, 0, 12, 0),
     gsSP1Triangle(10, 7, 12, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model2_vtx3, 16, 0),
+    gsSPVertex(g_konami_model2_vtx3, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1875,7 +1889,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(12, 11, 6, 0),
     gsSP1Triangle(0, 12, 6, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model2_vtx4, 16, 0),
+    gsSPVertex(g_konami_model2_vtx4, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1889,7 +1903,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(13, 12, 9, 0),
     gsSP1Triangle(14, 13, 9, 0),
     gsSP1Triangle(15, 14, 9, 0),
-    gsSPVertex(model2_vtx5, 15, 0),
+    gsSPVertex(g_konami_model2_vtx5, 15, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1902,7 +1916,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(12, 11, 6, 0),
     gsSP1Triangle(13, 12, 6, 0),
     gsSP1Triangle(14, 13, 6, 0),
-    gsSPVertex(model2_vtx6, 16, 0),
+    gsSPVertex(g_konami_model2_vtx6, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1917,7 +1931,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(10, 0, 13, 0),
     gsSP1Triangle(14, 10, 13, 0),
     gsSP1Triangle(15, 14, 13, 0),
-    gsSPVertex(model2_vtx7, 16, 0),
+    gsSPVertex(g_konami_model2_vtx7, 16, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1930,7 +1944,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(11, 10, 0, 0),
     gsSP1Triangle(14, 13, 12, 0),
     gsSP1Triangle(11, 0, 15, 0),
-    gsSPVertex(model2_vtx8, 14, 0),
+    gsSPVertex(g_konami_model2_vtx8, 14, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSP1Triangle(4, 3, 0, 0),
@@ -1943,7 +1957,7 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(11, 10, 0, 0),
     gsSP1Triangle(12, 11, 0, 0),
     gsSP1Triangle(13, 12, 0, 0),
-    gsSPVertex(model2_vtx9, 14, 0),
+    gsSPVertex(g_konami_model2_vtx9, 14, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(4, 3, 2, 0),
     gsSP1Triangle(5, 4, 2, 0),
@@ -1954,25 +1968,25 @@ static Gfx model2_dl[] = {
     gsSP1Triangle(12, 11, 9, 0),
     gsSP1Triangle(13, 12, 9, 0),
     gsSP1Triangle(7, 13, 9, 0),
-    gsSPVertex(model2_vtx10, 4, 0),
+    gsSPVertex(g_konami_model2_vtx10, 4, 0),
     gsSP1Triangle(2, 1, 0, 0),
     gsSP1Triangle(3, 2, 0, 0),
     gsSPEndDisplayList(),
 };
 
-static int active;
-static Mtx logo_mtx[2][KONAMI_MTX_COUNT];
-static int state;
-static int logo_frame;
-static int logo_key;
-static float key_t;
-static int hold;
-static Gfx *logo_gfx;
-static int logo_palette;
-static int unused_word;
-static int timer;
-static int fade_alpha;
-static KonamiImage logo_image;
+int g_konami_active;
+Mtx g_konami_logo_mtx[2][KONAMI_MTX_COUNT];
+int g_konami_state;
+int g_konami_logo_frame;
+int g_konami_logo_key;
+float g_konami_key_t;
+int g_konami_hold;
+Gfx *g_konami_logo_gfx;
+int g_konami_logo_pal;
+int g_konami_unused_word;
+int g_konami_timer;
+int g_konami_fade_alpha;
+KonamiImage g_konami_logo_img;
 
 // clang-format on
 
@@ -1990,162 +2004,165 @@ void konami_start(void)
     osViBlack(FALSE);
     SdSet2(SD_ALL_OFF);
     konami_reset();
-    konami_set_image(&start_image);
+    konami_set_image(&g_konami_start_img);
     g_sys->step_sub++;
 }
 
 void konami_run(void)
 {
     if (g_sys->controller[0].btn_pressed & (A_BUTTON | START_BUTTON)) {
-        if (state == KONAMI_MOVE) {
-            state = KONAMI_FLASH;
-        } else if (state >= KONAMI_FLASH) {
+        if (g_konami_state == KONAMI_MOVE) {
+            g_konami_state = KONAMI_FLASH;
+        } else if (g_konami_state >= KONAMI_FLASH) {
             SdSet2(SD_ALL_OFF);
             g_sys->stepw = 4;
             g_sys->step_sub = 0;
-            active = 0;
+            g_konami_active = 0;
         }
     }
 
-    if (state == KONAMI_END) {
+    if (g_konami_state == KONAMI_END) {
         g_sys->stepw_end = 1;
     }
 }
 
 void konami_reset(void)
 {
-    logo_key = 0;
-    key_t = 0.0f;
-    hold = 0;
-    active = 1;
-    timer = 0;
-    logo_palette = 0;
-    unused_word = 0;
-    fade_alpha = 0xFF;
-    state = KONAMI_FADE_IN;
+    g_konami_logo_key = 0;
+    g_konami_key_t = 0.0f;
+    g_konami_hold = 0;
+    g_konami_active = 1;
+    g_konami_timer = 0;
+    g_konami_logo_pal = 0;
+    g_konami_unused_word = 0;
+    g_konami_fade_alpha = 0xFF;
+    g_konami_state = KONAMI_FADE_IN;
 }
 
 Gfx *konami_draw(int frame, Gfx *gfx)
 {
     unsigned char alpha;
 
-    logo_frame = frame;
-    logo_gfx = gfx;
+    g_konami_logo_frame = frame;
+    g_konami_logo_gfx = gfx;
 
-    if (active == 0) {
-        return logo_gfx;
+    if (g_konami_active == 0) {
+        return g_konami_logo_gfx;
     }
 
-    switch (state) {
+    switch (g_konami_state) {
         case KONAMI_FADE_IN:
-            alpha = fade_alpha;
+            alpha = g_konami_fade_alpha;
             if (alpha == 0) {
-                state++;
+                g_konami_state++;
             }
 
             konami_draw_image();
             konami_draw_fade(alpha);
-            fade_alpha -= 16;
+            g_konami_fade_alpha -= 16;
 
-            if (fade_alpha < 0) {
-                fade_alpha = 0;
+            if (g_konami_fade_alpha < 0) {
+                g_konami_fade_alpha = 0;
             }
 
-            return logo_gfx;
+            return g_konami_logo_gfx;
 
         case KONAMI_MOVE:
-            if (key_t >= 1.0) {
-                logo_key++;
-                key_t = 0.0f;
+            if (g_konami_key_t >= 1.0) {
+                g_konami_logo_key++;
+                g_konami_key_t = 0.0f;
             }
 
-            if (logo_key >= 23) {
-                logo_key = 23;
-                hold = 1;
-                state++;
+            if (g_konami_logo_key >= 23) {
+                g_konami_logo_key = 23;
+                g_konami_hold = 1;
+                g_konami_state++;
             }
 
             konami_draw_image();
             konami_draw_models();
-            key_t += 0.25;
-            return logo_gfx;
+            g_konami_key_t += 0.25;
+            return g_konami_logo_gfx;
 
         case KONAMI_FLASH:
-            logo_key = 23;
-            hold = 1;
+            g_konami_logo_key = 23;
+            g_konami_hold = 1;
 
-            if (timer == 0) {
+            if (g_konami_timer == 0) {
                 SdSet2(47);
             }
 
-            timer++;
-            if (timer >= 7) {
-                konami_set_image(&end_image);
-                timer = 0;
-                state++;
+            g_konami_timer++;
+            if (g_konami_timer >= 7) {
+                konami_set_image(&g_konami_end_img);
+                g_konami_timer = 0;
+                g_konami_state++;
             }
 
             konami_draw_image();
             konami_draw_models();
-            return logo_gfx;
+            return g_konami_logo_gfx;
 
         case KONAMI_SHOW:
-            timer++;
-            if (timer > 256) {
-                fade_alpha = 0;
-                state++;
+            g_konami_timer++;
+            if (g_konami_timer > 256) {
+                g_konami_fade_alpha = 0;
+                g_konami_state++;
             }
 
-            if (logo_palette != 31) {
-                logo_palette++;
+            if (g_konami_logo_pal != 31) {
+                g_konami_logo_pal++;
             }
 
             konami_draw_image();
-            return logo_gfx;
+            return g_konami_logo_gfx;
 
         case KONAMI_FADE_OUT:
-            alpha = fade_alpha;
+            alpha = g_konami_fade_alpha;
             if (alpha == 255) {
-                state++;
+                g_konami_state++;
             }
 
             konami_draw_image();
             konami_draw_fade(alpha);
-            fade_alpha += 16;
+            g_konami_fade_alpha += 16;
 
-            if (fade_alpha >= 256) {
-                fade_alpha = 255;
+            if (g_konami_fade_alpha >= 256) {
+                g_konami_fade_alpha = 255;
             }
 
-            return logo_gfx;
+            return g_konami_logo_gfx;
 
         case KONAMI_END:
             SdSet2(SD_ALL_OFF);
-            active = 0;
+            g_konami_active = 0;
             game_step_set(4);
-            return logo_gfx;
+            return g_konami_logo_gfx;
     }
 }
 
 void konami_draw_fade(unsigned char alpha)
 {
     if (alpha != 0) {
-        gDPPipeSync(logo_gfx++);
-        gDPSetPrimColor(logo_gfx++, 0, 0, 0, 0, 0, alpha);
-        gSPDisplayList(logo_gfx++, fade_dl);
+        gDPPipeSync(g_konami_logo_gfx++);
+        gDPSetPrimColor(g_konami_logo_gfx++, 0, 0, 0, 0, 0, alpha);
+        gSPDisplayList(g_konami_logo_gfx++, g_konami_fade_dl);
     }
 }
 
 void konami_draw_models(void)
 {
-    Mtx *mtx = logo_mtx[logo_frame];
+    Mtx *mtx = g_konami_logo_mtx[g_konami_logo_frame];
 
-    konami_set_cam(mtx, camera_keys, logo_key, key_t);
-    gSPDisplayList(logo_gfx++, render_dl);
-    konami_draw_model(model0_dl, &mtx[3], model0_keys, logo_key, key_t);
-    konami_draw_model(model1_dl, &mtx[4], model1_keys, logo_key, key_t);
-    konami_draw_model(model2_dl, &mtx[5], model2_keys, logo_key, key_t);
-    gDPPipeSync(logo_gfx++);
+    konami_set_cam(mtx, g_konami_cam_keys, g_konami_logo_key, g_konami_key_t);
+    gSPDisplayList(g_konami_logo_gfx++, g_konami_render_dl);
+    konami_draw_model(g_konami_model0_dl, &mtx[3], g_konami_model0_keys, g_konami_logo_key,
+                      g_konami_key_t);
+    konami_draw_model(g_konami_model1_dl, &mtx[4], g_konami_model1_keys, g_konami_logo_key,
+                      g_konami_key_t);
+    konami_draw_model(g_konami_model2_dl, &mtx[5], g_konami_model2_keys, g_konami_logo_key,
+                      g_konami_key_t);
+    gDPPipeSync(g_konami_logo_gfx++);
 }
 
 void konami_draw_model(Gfx *dl, Mtx *mtx, KonamiPoseKey *keys, int key, float t)
@@ -2162,7 +2179,7 @@ void konami_draw_model(Gfx *dl, Mtx *mtx, KonamiPoseKey *keys, int key, float t)
     keys += key;
     to = keys + 1;
 
-    if (hold == 1) {
+    if (g_konami_hold == 1) {
         to = keys;
     }
 
@@ -2176,12 +2193,13 @@ void konami_draw_model(Gfx *dl, Mtx *mtx, KonamiPoseKey *keys, int key, float t)
     scale *= 0.01;
     guPosition(mtx, rx, ry, rz, scale, x, y, z);
 
-    gSPMatrix(logo_gfx++, mtx, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-    gSPDisplayList(logo_gfx++, dl);
-    gSPPopMatrix(logo_gfx++, G_MTX_MODELVIEW);
+    gSPMatrix(g_konami_logo_gfx++, mtx, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
+    gSPDisplayList(g_konami_logo_gfx++, dl);
+    gSPPopMatrix(g_konami_logo_gfx++, G_MTX_MODELVIEW);
 }
 
-static Vp viewport = { { { 640, 480, G_MAXZ / 2, 0 }, { 640, 480, G_MAXZ / 2, 0 } } };
+// Defined here to match the order of .data
+Vp g_konami_viewport = { { { 640, 480, G_MAXZ / 2, 0 }, { 640, 480, G_MAXZ / 2, 0 } } };
 
 void konami_set_cam(Mtx *mtx, KonamiCameraKey *keys, int key, float t)
 {
@@ -2198,7 +2216,7 @@ void konami_set_cam(Mtx *mtx, KonamiCameraKey *keys, int key, float t)
     keys += key;
     to = keys + 1;
 
-    if (hold == 1) {
+    if (g_konami_hold == 1) {
         to = keys;
     }
 
@@ -2209,26 +2227,27 @@ void konami_set_cam(Mtx *mtx, KonamiCameraKey *keys, int key, float t)
     at_y = keys->at_y + (to->at_y - keys->at_y) * t;
     at_z = keys->at_z + (to->at_z - keys->at_z) * t;
     fovy = keys->fovy + (to->fovy - keys->fovy) * t;
-    gSPViewport(logo_gfx++, &viewport);
+    gSPViewport(g_konami_logo_gfx++, &g_konami_viewport);
     guPerspective(mtx, &persp_norm, fovy, 4.0f / 3.0f, 1.0f, 1000.0f, 1.0f);
-    gSPPerspNormalize(logo_gfx++, persp_norm);
-    gSPMatrix(logo_gfx++, mtx, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPPerspNormalize(g_konami_logo_gfx++, persp_norm);
+    gSPMatrix(g_konami_logo_gfx++, mtx, G_MTX_PROJECTION | G_MTX_LOAD | G_MTX_NOPUSH);
     guLookAt(&mtx[1], eye_x, eye_y, eye_z, at_x, at_y, at_z, 0.0f, 1.0f, 0.0f);
 
-    gSPMatrix(logo_gfx++, &mtx[1], G_MTX_PROJECTION | G_MTX_MUL | G_MTX_NOPUSH);
-    gSPClipRatio(logo_gfx++, FRUSTRATIO_3);
-    gDPSetScissor(logo_gfx++, G_SC_NON_INTERLACE, 0, 0, 319, 239);
+    gSPMatrix(g_konami_logo_gfx++, &mtx[1], G_MTX_PROJECTION | G_MTX_MUL | G_MTX_NOPUSH);
+    gSPClipRatio(g_konami_logo_gfx++, FRUSTRATIO_3);
+    gDPSetScissor(g_konami_logo_gfx++, G_SC_NON_INTERLACE, 0, 0, 319, 239);
 
     guMtxIdent(&mtx[2]);
-    gSPMatrix(logo_gfx++, &mtx[2], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
+    gSPMatrix(g_konami_logo_gfx++, &mtx[2], G_MTX_MODELVIEW | G_MTX_LOAD | G_MTX_NOPUSH);
 }
 
 void konami_set_image(KonamiImage *src)
 {
-    logo_image = *src;
+    g_konami_logo_img = *src;
 }
 
-static Gfx image_dl[] = {
+// Defined here to match the order of .data
+Gfx g_konami_img_dl[] = {
     gsDPPipeSync(),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING
                           | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
@@ -2252,15 +2271,15 @@ static Gfx image_dl[] = {
 
 void konami_draw_image(void)
 {
-    KonamiImage *image = &logo_image;
+    KonamiImage *image = &g_konami_logo_img;
     unsigned short *palette;
 
     if (image->visible != 0) {
-        gSPDisplayList(logo_gfx++, image_dl);
-        palette = image->palettes + logo_palette * 16;
-        gDPLoadTLUT_pal16(logo_gfx++, 0, palette);
+        gSPDisplayList(g_konami_logo_gfx++, g_konami_img_dl);
+        palette = image->palettes + g_konami_logo_pal * 16;
+        gDPLoadTLUT_pal16(g_konami_logo_gfx++, 0, palette);
         konami_draw_cells(image);
-        gDPPipeSync(logo_gfx++);
+        gDPPipeSync(g_konami_logo_gfx++);
     }
 }
 
@@ -2398,7 +2417,7 @@ void konami_draw_cells(KonamiImage *image)
                 switch (image->format) {
                     case KONAMI_IMAGE_RGBA16:
                         gDPLoadTextureBlock(
-                            logo_gfx++, (unsigned short *)image->texels + (cell << 10) / 4,
+                            g_konami_logo_gfx++, (unsigned short *)image->texels + (cell << 10) / 4,
                             G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
                             G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
                         break;
@@ -2406,24 +2425,25 @@ void konami_draw_cells(KonamiImage *image)
                     case KONAMI_IMAGE_CI8:
                         block = ((image->cell_texels[cell] & 0xF00) << 3)
                               + ((image->cell_texels[cell] & 0xFF) << 7);
-                        gDPLoadTextureBlock(logo_gfx++, (unsigned short *)image->texels + block * 4,
-                                            G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0,
-                                            G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 5, 5,
-                                            G_TX_NOLOD, G_TX_NOLOD);
+                        gDPLoadTextureBlock(
+                            g_konami_logo_gfx++, (unsigned short *)image->texels + block * 4,
+                            G_IM_FMT_CI, G_IM_SIZ_8b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+                            G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
                         break;
 
                     case KONAMI_IMAGE_CI4:
                         block = ((image->cell_texels[cell] & 0xF00) << 2)
                               + ((image->cell_texels[cell] & 0xFF) << 6);
                         gDPLoadTextureBlock_4b(
-                            logo_gfx++, (unsigned short *)image->texels + block * 4, G_IM_FMT_CI,
-                            32, 32, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 5, 5,
-                            G_TX_NOLOD, G_TX_NOLOD);
+                            g_konami_logo_gfx++, (unsigned short *)image->texels + block * 4,
+                            G_IM_FMT_CI, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP,
+                            G_TX_MIRROR | G_TX_WRAP, 5, 5, G_TX_NOLOD, G_TX_NOLOD);
                         break;
                 }
             }
 
-            gSPTextureRectangle(logo_gfx++, xl, yl, xh, yh, G_TX_RENDERTILE, s, t, dsdx, dtdy);
+            gSPTextureRectangle(g_konami_logo_gfx++, xl, yl, xh, yh, G_TX_RENDERTILE, s, t, dsdx,
+                                dtdy);
         }
     }
 }

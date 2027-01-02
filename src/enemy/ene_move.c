@@ -42,7 +42,7 @@ Gfx g_ene_move_decal_dl[19] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx unused_dl[12] = {
+Gfx g_ene_move_unused_dl[12] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -71,7 +71,7 @@ Gfx g_ene_move_xlu_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx unused_dl_2[3] = {
+Gfx g_ene_move_unused_dl_2[3] = {
     gsSPNoOp(),
     gsSPNoOp(),
     gsSPNoOp(),
@@ -91,7 +91,7 @@ Gfx g_ene_move_fog_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx unused_dl_3[11] = {
+Gfx g_ene_move_unused_dl_3[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -135,7 +135,7 @@ Gfx g_ene_move_env_dl[] = {
 };
 #endif
 
-static float atan_table[513] = {
+float g_ene_move_atan_table[513] = {
     ATAN_ANGLE(0.0), ATAN_ANGLE(0.001953), ATAN_ANGLE(0.003906), ATAN_ANGLE(0.005859), ATAN_ANGLE(0.007812), ATAN_ANGLE(0.009765),
     ATAN_ANGLE(0.011718), ATAN_ANGLE(0.013671), ATAN_ANGLE(0.015624), ATAN_ANGLE(0.017576), ATAN_ANGLE(0.019529), ATAN_ANGLE(0.021481),
     ATAN_ANGLE(0.023433), ATAN_ANGLE(0.025385), ATAN_ANGLE(0.027337), ATAN_ANGLE(0.029288), ATAN_ANGLE(0.03124), ATAN_ANGLE(0.033191),
@@ -224,7 +224,7 @@ static float atan_table[513] = {
     ATAN_ANGLE(0.783441), ATAN_ANGLE(0.784421), ATAN_ANGLE(0.785398),
 };
 
-static EneProbe probes[] = {
+EneProbe g_ene_move_probes[] = {
     { ENE_COL_WALL_FRONT, 0.0f, 0.0f, 0.0f },
     { ENE_COL_WALL_LEFT, 0.0f, 0.0f, 0.0f },
     { ENE_COL_WALL_RIGHT, 0.0f, 0.0f, 0.0f },
@@ -239,7 +239,7 @@ static EneProbe probes[] = {
     { 0, 0.0f, 0.0f, 0.0f },
 };
 
-static Gfx dither_dl[12] = {
+Gfx g_ene_move_dither_dl[12] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -254,7 +254,7 @@ static Gfx dither_dl[12] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx fade_dl[11] = {
+Gfx g_ene_move_fade_dl[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -268,7 +268,7 @@ static Gfx fade_dl[11] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx tint_dl[11] = {
+Gfx g_ene_move_tint_dl[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -282,7 +282,7 @@ static Gfx tint_dl[11] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx tint_prim_dl[11] = {
+Gfx g_ene_move_tint_prim_dl[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -296,7 +296,7 @@ static Gfx tint_prim_dl[11] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx fade_lit_dl[12] = {
+Gfx g_ene_move_fade_lit_dl[12] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -311,7 +311,7 @@ static Gfx fade_lit_dl[12] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx two_color_dl[11] = {
+Gfx g_ene_move_two_color_dl[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -325,7 +325,7 @@ static Gfx two_color_dl[11] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx two_color_xlu_dl[11] = {
+Gfx g_ene_move_two_color_xlu_dl[11] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -359,7 +359,7 @@ unsigned short ene_move_atan2(float x, float z)
             ratio = 0x200;
         }
 
-        angle = atan_table[ratio];
+        angle = g_ene_move_atan_table[ratio];
     } else if (abs_z < abs_x) {
         if (x == 0.0f) {
             return 0;
@@ -370,7 +370,7 @@ unsigned short ene_move_atan2(float x, float z)
             ratio = 0x200;
         }
 
-        angle = 256.0f - atan_table[ratio];
+        angle = 256.0f - g_ene_move_atan_table[ratio];
     } else if (abs_z == abs_x) {
         angle = 128.0f;
     }
@@ -941,7 +941,7 @@ unsigned short ene_move_probe_stage(Task *task)
     float dir_y;
     float dir_z;
     ColHit ray;
-    EneProbe *probe = probes;
+    EneProbe *probe = g_ene_move_probes;
     ObjSolid *model;
 
     g_ene_mgr.col_hits = 0;
@@ -1232,9 +1232,9 @@ void ene_move_explosions_create(Task *task, signed char offset_x, signed char of
         case 0:
             spray = tsk_create_model_last_from(
                 g_ene_mgr.main_task, ene_move_explosions_main, 0,
-                (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), model->tx + offset_x,
-                model->ty + offset_y, model->tz + offset_z, model->rx, model->ry, model->rz, 0.1f,
-                0.1f, 0.1f, 0, 0);
+                (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+                model->tx + offset_x, model->ty + offset_y, model->tz + offset_z, model->rx,
+                model->ry, model->rz, 0.1f, 0.1f, 0.1f, 0, 0);
             if (spray != NULL) {
                 spray->Estart_flags = spray->Eflags_04;
                 tsk_chg_before_for(spray, ene_util_before);
@@ -1254,9 +1254,9 @@ void ene_move_explosions_create(Task *task, signed char offset_x, signed char of
         case 1:
             spray = tsk_create_model_last_from(
                 g_ene_mgr.main_task, ene_common_explosions_idle, 0,
-                (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), model->tx + offset_x,
-                model->ty + offset_y, model->tz + offset_z, model->rx, model->ry, model->rz, 0.1f,
-                0.1f, 0.1f, 0, 0);
+                (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD),
+                model->tx + offset_x, model->ty + offset_y, model->tz + offset_z, model->rx,
+                model->ry, model->rz, 0.1f, 0.1f, 0.1f, 0, 0);
             if (spray != NULL) {
                 spray->Estart_flags = task->Eflags_04;
                 tsk_chg_before_for(spray, ene_util_before);
@@ -1380,7 +1380,7 @@ Gfx *ene_move_dither_dl(Task *task, int alpha, int r, int g, int b)
     int size;
 
     head->header.pri = 7;
-    gSPDisplayList(dl++, dither_dl);
+    gSPDisplayList(dl++, g_ene_move_dither_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     size = (unsigned int)start - (unsigned int)dl;
@@ -1444,7 +1444,7 @@ Gfx *ene_move_fade_dl(Task *task, int alpha, int r, int g, int b)
     int size;
 
     head->header.pri = 7;
-    gSPDisplayList(dl++, fade_dl);
+    gSPDisplayList(dl++, g_ene_move_fade_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     size = (unsigned int)start - (unsigned int)dl;
@@ -1461,7 +1461,7 @@ Gfx *ene_move_tint_dl(Task *task, int alpha, int r, int g, int b)
     int size;
 
     head->header.pri = 1;
-    gSPDisplayList(dl++, tint_dl);
+    gSPDisplayList(dl++, g_ene_move_tint_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     size = (unsigned int)start - (unsigned int)dl;
@@ -1478,7 +1478,7 @@ Gfx *ene_move_tint_prim_dl(Task *task, int alpha, int r, int g, int b)
     int size;
 
     head->header.pri = 1;
-    gSPDisplayList(dl++, tint_prim_dl);
+    gSPDisplayList(dl++, g_ene_move_tint_prim_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     size = (unsigned int)start - (unsigned int)dl;
@@ -1495,7 +1495,7 @@ Gfx *ene_move_fade_lit_dl(Task *task, int alpha, int r, int g, int b)
     int size;
 
     head->header.pri = 7;
-    gSPDisplayList(dl++, fade_lit_dl);
+    gSPDisplayList(dl++, g_ene_move_fade_lit_dl);
     gDPSetEnvColor(dl++, r, g, b, alpha);
     gSPEndDisplayList(dl++);
     size = (unsigned int)start - (unsigned int)dl;
@@ -1517,9 +1517,9 @@ Gfx *ene_move_two_color_dl(Task *task, int r, int g, int b, int prim_r, int prim
 
     if (alpha < 255) {
         head->header.pri = 7;
-        gSPDisplayList(dl++, two_color_xlu_dl);
+        gSPDisplayList(dl++, g_ene_move_two_color_xlu_dl);
     } else {
-        gSPDisplayList(dl++, two_color_dl);
+        gSPDisplayList(dl++, g_ene_move_two_color_dl);
     }
 
     gDPSetEnvColor(dl++, r, g, b, alpha);

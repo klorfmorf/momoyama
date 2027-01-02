@@ -25,14 +25,14 @@
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned short g_model_file_ids[4] = { FILE_GOEMON, FILE_EBISUMARU, FILE_SASUKE, FILE_YAE };
+unsigned short g_pl_change_model_file_ids[4] = { FILE_GOEMON, FILE_EBISUMARU, FILE_SASUKE, FILE_YAE };
 
 // <<<<< bss >>>>>
-int                   g_model_file_addrs[1];
-static unsigned char *act_file_bufs[1];
-static unsigned int   act_bufs[1][2][2];
-static unsigned char  act_buf_idx[1][2];
-static unsigned int   act_buf_files[1][2][2];
+int            g_pl_change_model_file_addrs[1];
+unsigned char *g_pl_change_act_file_bufs[1];
+unsigned int   g_pl_change_act_bufs[1][2][2];
+unsigned char  g_pl_change_act_buf_idx[1][2];
+unsigned int   g_pl_change_act_buf_files[1][2][2];
 
 // clang-format on
 
@@ -46,22 +46,22 @@ void pl_change_init_memory(void)
     wave_uty_init();
 
     for (i = 0; i < 1; i++) {
-        act_file_bufs[i] = g_wave_uty_buffer;
+        g_pl_change_act_file_bufs[i] = g_wave_uty_buf;
     }
 
-    addr = (unsigned int)&g_wave_uty_buffer[0x1500];
+    addr = (unsigned int)&g_wave_uty_buf[0x1500];
 
     for (i = 0; i < 1; i++) {
         for (j = 0; j < 2; j++) {
             for (k = 0; k < 2; k++) {
-                act_bufs[i][j][k] = addr;
+                g_pl_change_act_bufs[i][j][k] = addr;
                 addr += 4096;
             }
         }
     }
 
     for (i = 0; i < 1; i++) {
-        g_model_file_addrs[i] = addr;
+        g_pl_change_model_file_addrs[i] = addr;
         addr += 98304;
     }
 
@@ -84,7 +84,7 @@ int pl_change_load_act_data(Task *task, unsigned char act)
     unsigned int end;
     unsigned int start;
 
-    action = &g_chr_actions[task->Pcharacter][act];
+    action = &g_pl_act_chr_actions[task->Pcharacter][act];
     offset = action->data_start - 0x07000000;
     length = action->data_end - action->data_start;
     busy = g_rom_busy;
@@ -99,19 +99,20 @@ int pl_change_load_act_data(Task *task, unsigned char act)
 #endif
     // clang-format on
 
-    main_read_rom(start + offset, act_file_bufs[port], size);
+    main_read_rom(start + offset, g_pl_change_act_file_bufs[port], size);
     g_rom_busy = busy;
-    head->SegWave[0].data = (unsigned int)act_file_bufs[port] - offset;
+    head->SegWave[0].data = (unsigned int)g_pl_change_act_file_bufs[port] - offset;
 
     return 1;
 }
 
 // clang-format off
-static unsigned int model_swap_on[3] = { (unsigned int) g_goemon_head_dl, (unsigned int) g_goemon_isshoku_head_dl, 0 };
+// Defined here to match the order of .data
+unsigned int g_pl_change_model_swap_on[3] = { (unsigned int) g_goemon_head_dl, (unsigned int) g_goemon_isshoku_head_dl, 0 };
 
-static unsigned int model_swap_off[3] = { (unsigned int) g_goemon_isshoku_head_dl, (unsigned int) g_goemon_head_dl, 0 };
+unsigned int g_pl_change_model_swap_off[3] = { (unsigned int) g_goemon_isshoku_head_dl, (unsigned int) g_goemon_head_dl, 0 };
 
-static unsigned int *model_swaps[6] = { NULL, model_swap_on, model_swap_off, NULL, NULL, NULL };
+unsigned int *g_pl_change_model_swaps[6] = { NULL, g_pl_change_model_swap_on, g_pl_change_model_swap_off, NULL, NULL, NULL };
 // clang-format on
 
 int pl_change_load_act_file(Task *task, unsigned int file, unsigned char slot)
@@ -125,15 +126,15 @@ int pl_change_load_act_file(Task *task, unsigned int file, unsigned char slot)
         return 0;
     }
 
-    buffer = act_buf_idx[port][slot - 3];
-    if (file == act_buf_files[port][buffer][slot - 3]) {
+    buffer = g_pl_change_act_buf_idx[port][slot - 3];
+    if (file == g_pl_change_act_buf_files[port][buffer][slot - 3]) {
         return 0;
     }
 
-    buffer = act_buf_idx[port][slot - 3] ^= 1;
-    wave_uty_read_file(file, (unsigned char *)act_bufs[port][buffer][slot - 3]);
-    head->SegWave[slot].data = act_bufs[port][buffer][slot - 3];
-    act_buf_files[port][buffer][slot - 3] = file;
+    buffer = g_pl_change_act_buf_idx[port][slot - 3] ^= 1;
+    wave_uty_read_file(file, (unsigned char *)g_pl_change_act_bufs[port][buffer][slot - 3]);
+    head->SegWave[slot].data = g_pl_change_act_bufs[port][buffer][slot - 3];
+    g_pl_change_act_buf_files[port][buffer][slot - 3] = file;
 
     return 1;
 }
@@ -144,7 +145,7 @@ void pl_change_clear_file_bufs(void)
 
     for (i = 0; i < 1; i++) {
         for (j = 0; j < 2; j++) {
-            act_buf_idx[i][j] = 0;
+            g_pl_change_act_buf_idx[i][j] = 0;
         }
     }
 }
@@ -156,14 +157,15 @@ int pl_change_load_chr_model(Task *task, unsigned char character)
     unsigned int end;
     unsigned short delay = 16;
 
-    head->SegWave[1].file_id = g_model_file_ids[character];
-    end = rom_file_load(g_model_file_ids[character], (void *)g_model_file_addrs[port]);
+    head->SegWave[1].file_id = g_pl_change_model_file_ids[character];
+    end = rom_file_load(g_pl_change_model_file_ids[character],
+                        (void *)g_pl_change_model_file_addrs[port]);
     while (--delay) {
     }
 
-    if (g_model_file_addrs[port] + 98304 < end) {
+    if (g_pl_change_model_file_addrs[port] + 98304 < end) {
         PRINTF(("************* pl_uni_exp_buf over error!!:[%x]H bytes OVER \n",
-                end - (g_model_file_addrs[port] + 98304)));
+                end - (g_pl_change_model_file_addrs[port] + 98304)));
         return 0;
     }
 
@@ -196,15 +198,15 @@ int pl_change_load_model_resources(Task *task, unsigned char count, unsigned cha
 
     while (res->file_id != 0 && (count == 0 || loaded < count)) {
         if (wave_uty_get_file_size(res->file_id, NULL) <= 8192) {
-            if (buf == NULL || buf == (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf]) {
+            if (buf == NULL || buf == (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf]) {
                 buf = amem_alloc(g_sys->memory_blocks, 8192);
             }
         } else {
-            if (buf != NULL && buf != (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf]) {
+            if (buf != NULL && buf != (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf]) {
                 amem_free(g_sys->memory_blocks, buf);
             }
 
-            buf = (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf];
+            buf = (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf];
         }
 
         wave_uty_load_tex(res->file_id, buf, (unsigned char *)(res->dest_addr + base));
@@ -213,7 +215,7 @@ int pl_change_load_model_resources(Task *task, unsigned char count, unsigned cha
         *entry += 2;
     }
 
-    if (buf != NULL && buf != (unsigned char *)g_frame_buffers[g_sys->cur_frame_buf]) {
+    if (buf != NULL && buf != (unsigned char *)g_frame_bufs[g_sys->cur_frame_buf]) {
         amem_free(g_sys->memory_blocks, buf);
     }
 
@@ -299,11 +301,11 @@ int pl_change_read_c_btns(Task *task)
             break;
 
         case 3:
-            if (pl_change_is_wpn_switch_locked(task)) {
+            if (pl_change_is_weapon_switch_locked(task)) {
                 return 0;
             }
 
-            if (pl_change_switch_next_wpn(task) == 3) {
+            if (pl_change_switch_next_weapon(task) == 3) {
                 SdSet2(0x2B1);
                 return 3;
             }
@@ -415,9 +417,9 @@ int pl_change_can_cancel_magic(Task *task)
     }
 }
 
-int pl_change_is_wpn_switch_locked(Task *task)
+int pl_change_is_weapon_switch_locked(Task *task)
 {
-    if (task->Pwpn_switch_locked != 0
+    if (task->Pweapon_switch_locked != 0
         || (task->Pstate >= PL_STATE_CHAIN_PIPE_START && task->Pstate < PL_STATE_THROW_KOBAN)
 #ifndef JAPAN_0
         || (task->Pstate >= PL_STATE_FLUTE && task->Pstate < PL_STATE_BAZOOKA)
@@ -430,51 +432,51 @@ int pl_change_is_wpn_switch_locked(Task *task)
     return 0;
 }
 
-int pl_change_switch_next_wpn(Task *task)
+int pl_change_switch_next_weapon(Task *task)
 {
     switch (g_stats.weapon) {
-        case WPN_NONE:
+        case WEAPON_NONE:
             PRINTF(("** NO WEAPON!! **\n"));
             return 0;
 
-        case WPN_MAIN:
+        case WEAPON_MAIN:
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif
 
-            if (g_save.has_wpn_2[task->Pcharacter]) {
-                g_stats.weapon = WPN_SUB_1;
+            if (g_save.has_weapon_2[task->Pcharacter]) {
+                g_stats.weapon = WEAPON_SUB_1;
                 return 3;
             }
 
-            if (g_save.has_wpn_3[task->Pcharacter]) {
-                g_stats.weapon = WPN_SUB_2;
+            if (g_save.has_weapon_3[task->Pcharacter]) {
+                g_stats.weapon = WEAPON_SUB_2;
                 return 3;
             }
             break;
 
-        case WPN_SUB_1:
+        case WEAPON_SUB_1:
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif
 
-            if (g_save.has_wpn_3[task->Pcharacter]) {
-                g_stats.weapon = WPN_SUB_2;
+            if (g_save.has_weapon_3[task->Pcharacter]) {
+                g_stats.weapon = WEAPON_SUB_2;
             } else {
-                g_stats.weapon = WPN_MAIN;
+                g_stats.weapon = WEAPON_MAIN;
             }
 
             return 3;
 
-        case WPN_SUB_2:
+        case WEAPON_SUB_2:
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
             task->Pcontrol->charge_frames = 0;
             task->Pcontrol->charge_level = 0;
 #endif
 
-            g_stats.weapon = WPN_MAIN;
+            g_stats.weapon = WEAPON_MAIN;
             return 3;
     }
 }
@@ -518,7 +520,7 @@ void pl_change_replace_models(Task *task)
 
     if (swap != 0) {
         solid = task->obj_head;
-        anime_replace_models(solid, 0, model_swaps[swap]);
+        anime_replace_models(solid, 0, g_pl_change_model_swaps[swap]);
     }
 }
 
@@ -552,7 +554,7 @@ int pl_change_switch_next_chr(Task *task)
 
     task->Pcharacter = next;
     g_stats.character = task->Pcharacter;
-    g_stats.weapon = WPN_MAIN;
+    g_stats.weapon = WEAPON_MAIN;
     Pl_chr_change(task, task->Pcharacter);
 
     return 0;

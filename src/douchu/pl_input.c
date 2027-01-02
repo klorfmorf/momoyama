@@ -35,63 +35,63 @@
 // clang-format off
 
 // <<<<< data >>>>>
-unsigned char g_teeter_states[] = {
+unsigned char g_pl_input_teeter_states[] = {
     PL_STATE_TEETER_FRONT, PL_STATE_TEETER_RIGHT, PL_STATE_TEETER_BACK,
     PL_STATE_TEETER_LEFT,
 };
 
-static PlPart wpn_parts_pipe_2[] = {
-    { (int) g_goemon_kiseru_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
+PlPart g_pl_input_weapon_parts_pipe_2[] = {
+    { (int) g_goemon_kiseru_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_pipe_3[] = {
-    { (int) g_goemon_kiseru_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
+PlPart g_pl_input_weapon_parts_pipe_3[] = {
+    { (int) g_goemon_kiseru_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_hammer_2[] = {
-    { (int) g_ebisumaru_kozuchi_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
+PlPart g_pl_input_weapon_parts_hammer_2[] = {
+    { (int) g_ebisumaru_kozuchi_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_hammer_3[] = {
-    { (int) g_ebisumaru_kozuchi_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
+PlPart g_pl_input_weapon_parts_hammer_3[] = {
+    { (int) g_ebisumaru_kozuchi_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_kunai_1[] = {
-    { (int) g_sasuke_kunai_1_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
-    { (int) g_sasuke_kunai_2_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
+PlPart g_pl_input_weapon_parts_kunai_1[] = {
+    { (int) g_sasuke_kunai_1_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
+    { (int) g_sasuke_kunai_2_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_kunai_3[] = {
-    { (int) g_sasuke_kunai_1_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
-    { (int) g_sasuke_kunai_2_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
+PlPart g_pl_input_weapon_parts_kunai_3[] = {
+    { (int) g_sasuke_kunai_1_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
+    { (int) g_sasuke_kunai_2_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_sword_1[] = {
-    { (int) g_yae_katana_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
+PlPart g_pl_input_weapon_parts_sword_1[] = {
+    { (int) g_yae_katana_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_silver },
     { 0, NULL, 0 },
 };
 
-static PlPart wpn_parts_sword_3[] = {
-    { (int) g_yae_katana_dl, g_wpn_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
+PlPart g_pl_input_weapon_parts_sword_3[] = {
+    { (int) g_yae_katana_dl, g_atk_shot_weapon_dl, (unsigned int) g_effect_uni_tex_weapon_gold },
     { 0, NULL, 0 },
 };
 
-PlPart *g_wpn_parts[4][3] = {
-    { NULL, wpn_parts_pipe_2, wpn_parts_pipe_3 },
-    { NULL, wpn_parts_hammer_2, wpn_parts_hammer_3 },
-    { wpn_parts_kunai_1, wpn_parts_kunai_1, wpn_parts_kunai_3 },
-    { wpn_parts_sword_1, wpn_parts_sword_1, wpn_parts_sword_3 },
+PlPart *g_pl_input_weapon_parts[4][3] = {
+    { NULL, g_pl_input_weapon_parts_pipe_2, g_pl_input_weapon_parts_pipe_3 },
+    { NULL, g_pl_input_weapon_parts_hammer_2, g_pl_input_weapon_parts_hammer_3 },
+    { g_pl_input_weapon_parts_kunai_1, g_pl_input_weapon_parts_kunai_1, g_pl_input_weapon_parts_kunai_3 },
+    { g_pl_input_weapon_parts_sword_1, g_pl_input_weapon_parts_sword_1, g_pl_input_weapon_parts_sword_3 },
 };
 
-static Vec3f teeter_points[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+Vec3f g_pl_input_teeter_points[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
-static Vec3f teeter_normals[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
+Vec3f g_pl_input_teeter_normals[2] = { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } };
 
 // clang-format on
 
@@ -108,10 +108,11 @@ void pl_input_teeter(Task *task)
         task->Pmove_accel = task->Pmax_speed = 0.0f;
 
 #ifdef JAPAN_0
-        task->Pfacing_override = pl_act_get_dir_to_model(head, &teeter_normals[task->Pjoypad]);
+        task->Pfacing_override =
+            pl_act_get_dir_to_model(head, &g_pl_input_teeter_normals[task->Pjoypad]);
 #else
         task->Pfacing_override =
-            pl_act_get_dir_to_model(head, &teeter_normals[task->Pjoypad]) | 0x8000;
+            pl_act_get_dir_to_model(head, &g_pl_input_teeter_normals[task->Pjoypad]) | 0x8000;
 #endif
 
         task->hit_flags &= ~HIT_FLAG_HITTABLE;
@@ -123,23 +124,27 @@ void pl_input_teeter(Task *task)
         && ABSF(task->Pground_normal.y) >= 0.9659258f && kind != OBJECT_hasigo
         && kind != OBJECT_hasigo_middle && kind != OBJECT_hasigo_long
         && task->Pground_kind != GROUND_NO_SLIDE_NO_EDGE
-        && g_sys_real.stage_group != STAGE_GROUP_TOWN && !pl_interact_is_ebi_magic_on(task)
+        && g_sys_real.stage_group != STAGE_GROUP_MACHI && !pl_interact_is_ebi_magic_on(task)
 #ifndef JAPAN_0
         && g_sys_real.stage_no != 0x1E1
 #endif
         && pl_act_find_side_ground(head, 54.0f, 5.0f, 6.0f, task->Pcontrol->contact_flags,
-                                   &teeter_points[task->Pjoypad], &teeter_normals[task->Pjoypad])) {
-        if (pl_interact_has_space_to_hang(&teeter_points[task->Pjoypad],
-                                          &teeter_normals[task->Pjoypad])) {
+                                   &g_pl_input_teeter_points[task->Pjoypad],
+                                   &g_pl_input_teeter_normals[task->Pjoypad])) {
+        if (pl_interact_has_space_to_hang(&g_pl_input_teeter_points[task->Pjoypad],
+                                          &g_pl_input_teeter_normals[task->Pjoypad])) {
             task->Pcontrol->forced_move = 1;
             task->Pvel_x = task->Pvel_y = task->Pvel_z = 0.0f;
-            task->Pcontrol->forced_speed = sqrtf(SQ(teeter_points[task->Pjoypad].x - head->tx)
-                                                 + SQ(teeter_points[task->Pjoypad].y - head->ty)
-                                                 + SQ(teeter_points[task->Pjoypad].z - head->tz));
+            task->Pcontrol->forced_speed =
+                sqrtf(SQ(g_pl_input_teeter_points[task->Pjoypad].x - head->tx)
+                      + SQ(g_pl_input_teeter_points[task->Pjoypad].y - head->ty)
+                      + SQ(g_pl_input_teeter_points[task->Pjoypad].z - head->tz));
             task->Pmax_speed = task->Pmove_accel = task->Pcontrol->forced_speed;
             task->Pcontrol->forced_angle =
-                math_angle_to_point(head, &task->Pground_normal, teeter_points[task->Pjoypad].x,
-                                    teeter_points[task->Pjoypad].y, teeter_points[task->Pjoypad].z)
+                math_angle_to_point(head, &task->Pground_normal,
+                                    g_pl_input_teeter_points[task->Pjoypad].x,
+                                    g_pl_input_teeter_points[task->Pjoypad].y,
+                                    g_pl_input_teeter_points[task->Pjoypad].z)
                 | ANGLE_NONE;
 
             return;
@@ -153,7 +158,7 @@ void pl_input_teeter(Task *task)
         return;
     }
 
-    state = g_teeter_states[(unsigned char)edge - 1];
+    state = g_pl_input_teeter_states[(unsigned char)edge - 1];
     if (task->Pstate != state) {
         pl_act_set(task, state);
 
@@ -379,7 +384,7 @@ void pl_input_jump_start(Task *task)
     if (task->Pcontrol->water_kind) {
         SdSet2(0x28A);
         SdSet2(0x289);
-    } else if (g_water_hit) {
+    } else if (g_pl_move_water_hit) {
         SdSet2(0x289);
     } else if (pl_interact_is_ebi_magic_on(task)) {
         SdSet2(0x2B5);
@@ -947,7 +952,7 @@ void pl_input_walk(Task *task)
     unsigned char state;
     unsigned char next;
 
-    if (g_water_hit) {
+    if (g_pl_move_water_hit) {
         pl_se_play_anim_sounds(task, 14);
     } else if (pl_interact_is_ebi_magic_on(task)) {
         pl_se_play_anim_sounds(task, 17);
@@ -1201,24 +1206,25 @@ void pl_input_atk_set_shape(Task *task, unsigned char type)
     if (powered) {
         switch (g_stats.weapon) {
             default:
-            case WPN_MAIN:
-                task->hit_kind = powered_kinds[g_save.wpn_level[task->Pcharacter]];
+            case WEAPON_MAIN:
+                task->hit_kind = powered_kinds[g_save.weapon_level[task->Pcharacter]];
                 break;
-            case WPN_SUB_1:
-            case WPN_SUB_2:
+            case WEAPON_SUB_1:
+            case WEAPON_SUB_2:
                 task->hit_kind = HIT_KIND_PL_BLUNT_2;
                 break;
         }
     } else {
         switch (g_stats.weapon) {
             default:
-            case WPN_MAIN:
-                task->hit_kind = level_kinds[task->Pcharacter][g_save.wpn_level[task->Pcharacter]];
+            case WEAPON_MAIN:
+                task->hit_kind =
+                    level_kinds[task->Pcharacter][g_save.weapon_level[task->Pcharacter]];
                 break;
-            case WPN_SUB_1:
+            case WEAPON_SUB_1:
                 task->hit_kind = mode2_kinds[task->Pcharacter];
                 break;
-            case WPN_SUB_2:
+            case WEAPON_SUB_2:
                 task->hit_kind = mode3_kinds[task->Pcharacter];
                 break;
         }
@@ -1241,9 +1247,9 @@ void pl_input_atk_wait_end(Task *task)
         task->Pcontrol->forced_move = 0;
         task->Pcontrol->forced_speed = 0.0f;
         pl_act_set(task, PL_STATE_IDLE);
-    } else if (g_stats.weapon == WPN_MAIN) {
-        pl_interact_attach_parts(task,
-                                 g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    } else if (g_stats.weapon == WEAPON_MAIN) {
+        pl_interact_attach_parts(
+            task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
     }
 }
 
@@ -1428,9 +1434,9 @@ int pl_input_combo_atk_step(Task *task, unsigned char kind, unsigned char first,
         return 1;
     }
 
-    if (g_stats.weapon == WPN_MAIN) {
-        pl_interact_attach_parts(task,
-                                 g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    if (g_stats.weapon == WEAPON_MAIN) {
+        pl_interact_attach_parts(
+            task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
     }
 
     pl_input_slow_down(task, -0.5f);
@@ -1452,9 +1458,9 @@ int pl_input_finisher_atk_step(Task *task, unsigned char act)
         return 1;
     }
 
-    if (g_stats.weapon == WPN_MAIN) {
-        pl_interact_attach_parts(task,
-                                 g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    if (g_stats.weapon == WEAPON_MAIN) {
+        pl_interact_attach_parts(
+            task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
     }
 
     pl_input_slow_down(task, -0.5f);
@@ -1503,9 +1509,9 @@ int pl_input_air_atk_step(Task *task)
 
     pl_input_walk_state_for_stick(task);
 
-    if (g_stats.weapon == WPN_MAIN) {
-        pl_interact_attach_parts(task,
-                                 g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+    if (g_stats.weapon == WEAPON_MAIN) {
+        pl_interact_attach_parts(
+            task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
     }
 
     return 0;
@@ -1524,10 +1530,10 @@ int pl_input_prone_atk_step(Task *task)
         return 1;
     }
 
-    if (g_stats.weapon == WPN_MAIN && task->Pcharacter != CHR_SAS
+    if (g_stats.weapon == WEAPON_MAIN && task->Pcharacter != CHR_SAS
         && task->Pstate >= PL_STATE_WHACK_PRONE && task->Pstate < PL_STATE_CHAIN_PIPE_START) {
-        pl_interact_attach_parts(task,
-                                 g_wpn_parts[task->Pcharacter][g_save.wpn_level[task->Pcharacter]]);
+        pl_interact_attach_parts(
+            task, g_pl_input_weapon_parts[task->Pcharacter][g_save.weapon_level[task->Pcharacter]]);
     }
 
     return 0;
@@ -1550,9 +1556,9 @@ void pl_input_atk_start(Task *task, unsigned char pose)
 
     switch (task->Pcharacter) {
         case CHR_GOE:
-            if (g_stats.weapon == WPN_MAIN) {
+            if (g_stats.weapon == WEAPON_MAIN) {
                 pl_input_whack_start(task, pose);
-            } else if (g_stats.weapon == WPN_SUB_1) {
+            } else if (g_stats.weapon == WEAPON_SUB_1) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         pl_input_chain_pipe_setup(task);
@@ -1567,7 +1573,7 @@ void pl_input_atk_start(Task *task, unsigned char pose)
                         pl_act_set(task, PL_STATE_CHAIN_PIPE_START_PRONE);
                         break;
                 }
-            } else if (g_stats.weapon == WPN_SUB_2 && g_stats.money > 0) {
+            } else if (g_stats.weapon == WEAPON_SUB_2 && g_stats.money > 0) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         pl_input_koban_setup(task);
@@ -1603,9 +1609,9 @@ void pl_input_atk_start(Task *task, unsigned char pose)
             break;
 
         case CHR_EBI:
-            if (g_stats.weapon == WPN_MAIN) {
+            if (g_stats.weapon == WEAPON_MAIN) {
                 pl_input_whack_start(task, pose);
-            } else if (g_stats.weapon == WPN_SUB_1) {
+            } else if (g_stats.weapon == WEAPON_SUB_1) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         pl_input_meat_hammer_setup(task);
@@ -1620,7 +1626,7 @@ void pl_input_atk_start(Task *task, unsigned char pose)
                         pl_act_set(task, PL_STATE_MEAT_HAMMER_PRONE);
                         break;
                 }
-            } else if (g_stats.weapon == WPN_SUB_2) {
+            } else if (g_stats.weapon == WEAPON_SUB_2) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         if (task->Pcontrol->charge_level == 3) {
@@ -1643,14 +1649,14 @@ void pl_input_atk_start(Task *task, unsigned char pose)
             break;
 
         case CHR_SAS:
-            if (g_stats.weapon == WPN_MAIN) {
+            if (g_stats.weapon == WEAPON_MAIN) {
                 switch (pose) {
                     case ATK_POSE_STAND:
-                        if (g_save.wpn_level[task->Pcharacter] == 1) {
+                        if (g_save.weapon_level[task->Pcharacter] == 1) {
                             pl_input_level_2_kunai_setup(task);
                             pl_act_set(task, PL_STATE_LEVEL_2_WHACK_1);
                             pl_sas_pose_atk_objs(task, 0);
-                        } else if (g_save.wpn_level[task->Pcharacter] == 2) {
+                        } else if (g_save.weapon_level[task->Pcharacter] == 2) {
                             pl_input_level_3_kunai_setup(task);
                             pl_act_set(task, PL_STATE_LEVEL_3_WHACK_1);
                             pl_sas_pose_atk_objs(task, 4);
@@ -1661,11 +1667,11 @@ void pl_input_atk_start(Task *task, unsigned char pose)
                         break;
 
                     case ATK_POSE_AIR:
-                        if (g_save.wpn_level[task->Pcharacter] == 1) {
+                        if (g_save.weapon_level[task->Pcharacter] == 1) {
                             pl_input_level_2_kunai_air_setup(task);
                             pl_act_set(task, PL_STATE_LEVEL_2_WHACK_AIR);
                             pl_sas_pose_atk_objs(task, 3);
-                        } else if (g_save.wpn_level[task->Pcharacter] == 2) {
+                        } else if (g_save.weapon_level[task->Pcharacter] == 2) {
                             pl_input_level_3_kunai_air_setup(task);
                             pl_act_set(task, PL_STATE_LEVEL_3_WHACK_AIR);
                             pl_sas_pose_atk_objs(task, 7);
@@ -1681,7 +1687,7 @@ void pl_input_atk_start(Task *task, unsigned char pose)
                         pl_act_set(task, PL_STATE_WHACK_PRONE);
                         break;
                 }
-            } else if (g_stats.weapon == WPN_SUB_1) {
+            } else if (g_stats.weapon == WEAPON_SUB_1) {
                 if (g_stats.money > 0) {
                     switch (pose) {
                         case ATK_POSE_STAND:
@@ -1698,7 +1704,7 @@ void pl_input_atk_start(Task *task, unsigned char pose)
                             break;
                     }
                 }
-            } else if (g_stats.weapon == WPN_SUB_2 && g_stats.money > 0) {
+            } else if (g_stats.weapon == WEAPON_SUB_2 && g_stats.money > 0) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         pl_input_ice_kunai_setup(task);
@@ -1734,16 +1740,16 @@ void pl_input_atk_start(Task *task, unsigned char pose)
             break;
 
         case CHR_YAE:
-            if (g_stats.weapon == WPN_MAIN) {
+            if (g_stats.weapon == WEAPON_MAIN) {
                 pl_input_whack_start(task, pose);
             }
 
-            if (g_stats.weapon == WPN_SUB_1 && pose == ATK_POSE_STAND) {
+            if (g_stats.weapon == WEAPON_SUB_1 && pose == ATK_POSE_STAND) {
                 pl_input_flute_setup(task);
                 pl_act_set(task, PL_STATE_FLUTE);
             }
 
-            if (g_stats.weapon == WPN_SUB_2 && g_stats.money > 0) {
+            if (g_stats.weapon == WEAPON_SUB_2 && g_stats.money > 0) {
                 switch (pose) {
                     case ATK_POSE_STAND:
                         pl_input_bazooka_setup(task);
@@ -1794,16 +1800,16 @@ void pl_input_whack_start(Task *task, unsigned char pose)
 
     switch (pose) {
         case ATK_POSE_STAND:
-            pl_input_whack_setup(task, types0[g_save.wpn_level[task->Pcharacter]]);
-            pl_act_set(task, acts0[g_save.wpn_level[task->Pcharacter]]);
+            pl_input_whack_setup(task, types0[g_save.weapon_level[task->Pcharacter]]);
+            pl_act_set(task, acts0[g_save.weapon_level[task->Pcharacter]]);
             break;
         case ATK_POSE_AIR:
-            pl_input_whack_air_setup(task, types1[g_save.wpn_level[task->Pcharacter]]);
-            pl_act_set(task, acts1[g_save.wpn_level[task->Pcharacter]]);
+            pl_input_whack_air_setup(task, types1[g_save.weapon_level[task->Pcharacter]]);
+            pl_act_set(task, acts1[g_save.weapon_level[task->Pcharacter]]);
             break;
         case ATK_POSE_PRONE:
-            pl_input_whack_prone_setup(task, types2[g_save.wpn_level[task->Pcharacter]]);
-            pl_act_set(task, acts2[g_save.wpn_level[task->Pcharacter]]);
+            pl_input_whack_prone_setup(task, types2[g_save.weapon_level[task->Pcharacter]]);
+            pl_act_set(task, acts2[g_save.weapon_level[task->Pcharacter]]);
             break;
     }
 }

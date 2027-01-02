@@ -16,7 +16,7 @@ void cam_update_clamp_pitch(unsigned short *angle);
 #endif
 int cam_update_follow_facing(Task *task);
 
-extern unsigned short g_pitch_target;
+extern unsigned short g_cam_update_pitch_target;
 extern unsigned char g_cam_update_mode_req;
 
 #endif  // DOUCHU_CAM_UPDATE_H

@@ -23,12 +23,16 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static void (*steps[])(void) = { bomber_init, bomber_run, bomber_end };
+void (*g_bomber_steps[])(void) = {
+    bomber_init,
+    bomber_run,
+    bomber_end,
+};
 // clang-format on
 
 void bomber_main(void)
 {
-    steps[g_sys->mode]();
+    g_bomber_steps[g_sys->mode]();
 }
 
 void bomber_init(void)

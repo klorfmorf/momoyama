@@ -24,9 +24,9 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Boss3dBgCubeModel cube_models[1] = { { 0, 0, 2.0f } };
+Boss3dBgCubeModel g_boss3d_bg_cube_models[1] = { { 0, 0, 2.0f } };
 
-static Boss3dBgImg images[5] = {
+Boss3dBgImg g_boss3d_bg_imgs[5] = {
     { 0, 0, 0, { 0, 0 } },
     { (int)g_haikei_congratulations_tex_1, 0, FILE_HAIKEI_CONGRATULATIONS, { 0, 0 } },
     { (int)g_haikei_sunset_tex_1, (int)(g_haikei_sunset_tex_1 + 640 * 240), FILE_HAIKEI_SUNSET, { 0, 0 } },
@@ -34,7 +34,7 @@ static Boss3dBgImg images[5] = {
     { (int)g_haikei_space_tex_1, (int)(g_haikei_space_tex_1 + 640 * 240), FILE_HAIKEI_SPACE, { 0, 0 } },
 };
 
-static Gfx cube_dl[] = {
+Gfx g_boss3d_bg_cube_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -51,9 +51,9 @@ static Gfx cube_dl[] = {
 
 // <<<<< bss >>>>>
 Boss3dBgCube *cube_all_work;
-static Task  *bg_task;
-static Task  *flash_task;
-int           g_fog_near;
+Task         *g_boss3d_bg_task;
+Task         *g_boss3d_bg_flash_task;
+int           g_boss3d_bg_fog_near;
 // clang-format on
 
 void boss3d_bg_cube_init(Task *task, ObjSolid *obj)
@@ -75,14 +75,15 @@ void boss3d_bg_cube_init(Task *task, ObjSolid *obj)
                                    0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, 0, 0);
     tint_model->header.pri = 1;
     kind = cube_all_work->kind;
-    model = okutani_add_solid(task, cube_models[kind].model, cube_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                              0.3f, 0.3f, 0.3f, cube_models[kind].file_id, 0);
+    model = okutani_add_solid(task, g_boss3d_bg_cube_models[kind].model, g_boss3d_bg_cube_dl, 0.0f,
+                              0.0f, 0.0f, 0, 0, 0, 0.3f, 0.3f, 0.3f,
+                              g_boss3d_bg_cube_models[kind].file_id, 0);
     cube_all_work->kind_changed = 0;
     cube_all_work->model = model;
     model->header.pri = 2;
     model->cull = 0;
     PRINTF(("cube_all_work->model = %08x\n", cube_all_work->model));
-    task->BScube_parallax = cube_models[kind].parallax;
+    task->BScube_parallax = g_boss3d_bg_cube_models[kind].parallax;
     tsk_chg(boss3d_bg_cube_main);
 }
 
@@ -108,9 +109,9 @@ void boss3d_bg_cube_main(Task *task, ObjSolid *obj)
 
     if (cube_all_work->kind_changed) {
         kind = cube_all_work->kind;
-        model->AModel = cube_models[kind].model;
-        model->SegWave[0].file_id = cube_models[kind].file_id;
-        task->BScube_parallax = cube_models[kind].parallax;
+        model->AModel = g_boss3d_bg_cube_models[kind].model;
+        model->SegWave[0].file_id = g_boss3d_bg_cube_models[kind].file_id;
+        task->BScube_parallax = g_boss3d_bg_cube_models[kind].parallax;
         wave_uty_set_solid_segments(model);
         cube_all_work->kind_changed = 0;
     }
@@ -162,7 +163,7 @@ Task *boss3d_bg_create(unsigned char mode)
     Task *tint;
 
     if (backdrop != NULL) {
-        bg_task = backdrop;
+        g_boss3d_bg_task = backdrop;
         backdrop->BSbg_mode = mode;
         backdrop->BSbg_scroll = 0.0f;
         backdrop->BSbg_scroll2 = 0.0f;
@@ -170,7 +171,7 @@ Task *boss3d_bg_create(unsigned char mode)
 
     tint = tsk_create_last(boss3d_bg_flash_init, 0);
     if (tint != NULL) {
-        flash_task = tint;
+        g_boss3d_bg_flash_task = tint;
     }
 
     return backdrop;
@@ -184,9 +185,9 @@ void boss3d_bg_init(Task *task, ObjSolid *obj)
     int palette;
 
     if (image != NULL) {
-        texels = images[task->BSbg_mode].texels;
-        palette = images[task->BSbg_mode].palette;
-        file_id = images[task->BSbg_mode].file_id;
+        texels = g_boss3d_bg_imgs[task->BSbg_mode].texels;
+        palette = g_boss3d_bg_imgs[task->BSbg_mode].palette;
+        file_id = g_boss3d_bg_imgs[task->BSbg_mode].file_id;
         image->header.pri = 2;
         image->file_id = file_id;
 
@@ -233,7 +234,7 @@ void boss3d_bg_start(Task *task, ObjSolid *obj)
             tsk_chg(boss3d_bg_sunset_main);
             break;
         case BOSS3D_BG_SKY:
-            g_fog_near = 0x3C0;
+            g_boss3d_bg_fog_near = 0x3C0;
             tsk_chg(boss3d_bg_sky_main);
             break;
         case BOSS3D_BG_SPACE:
@@ -349,15 +350,15 @@ void boss3d_bg_sky_main(Task *task, ObjSolid *obj)
         work->status.light_color[0] = 0xFF;
         work->status.light_color[1] = 0xFF;
         work->status.light_color[2] = 0xFF;
-        g_fog_near = 0x3C0;
+        g_boss3d_bg_fog_near = 0x3C0;
     } else {
-        if (g_fog_near < 0x3C0) {
-            g_fog_near++;
+        if (g_boss3d_bg_fog_near < 0x3C0) {
+            g_boss3d_bg_fog_near++;
         }
 
         list = gfx = (Gfx *)(Gwords *)&task->BSbg_glist;
         gSPDisplayList(gfx++, g_impact_atk_fog_sky_dark_dl);
-        gSPFogPosition(gfx++, g_fog_near, 1000);
+        gSPFogPosition(gfx++, g_boss3d_bg_fog_near, 1000);
         gSPEndDisplayList(gfx++);
 
         osWritebackDCache(list, (unsigned int)gfx - (unsigned int)list);
@@ -497,9 +498,9 @@ void boss3d_bg_flash_main(Task *task, ObjSolid *obj)
 
 void boss3d_bg_flash(unsigned short r, unsigned short g, unsigned short b, unsigned short a)
 {
-    flash_task->BSflash_r = r;
-    flash_task->BSflash_g = g;
-    flash_task->BSflash_b = b;
-    flash_task->BSflash_a = a;
-    flash_task->BSflash_is_new = 1;
+    g_boss3d_bg_flash_task->BSflash_r = r;
+    g_boss3d_bg_flash_task->BSflash_g = g;
+    g_boss3d_bg_flash_task->BSflash_b = b;
+    g_boss3d_bg_flash_task->BSflash_a = a;
+    g_boss3d_bg_flash_task->BSflash_is_new = 1;
 }

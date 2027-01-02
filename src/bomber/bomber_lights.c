@@ -14,40 +14,49 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static BomberAmbient ambient_1 = { { 0x60, 0x60, 0x60, 1 } };
+BomberAmbient g_bomber_lights_ambient_1 = { { 0x60, 0x60, 0x60, 1 } };
 
-static BomberAmbient ambient_2 = { { 0x60, 0x60, 0x60, 1 } };
+BomberAmbient g_bomber_lights_ambient_2 = { { 0x60, 0x60, 0x60, 1 } };
 
-static BomberAmbient ambient_3 = { { 0x40, 0x40, 0x40, 1 } };
+BomberAmbient g_bomber_lights_ambient_3 = { { 0x40, 0x40, 0x40, 1 } };
 
-static BomberAmbient *ambients[4] = {
-    &ambient_1, &ambient_2, &ambient_3, &ambient_1,
+BomberAmbient *g_bomber_lights_ambients[4] = {
+    &g_bomber_lights_ambient_1,
+    &g_bomber_lights_ambient_2,
+    &g_bomber_lights_ambient_3,
+    &g_bomber_lights_ambient_1,
 };
 
-static BomberLight lights_1[1] = {
+BomberLight g_bomber_lights_1[1] = {
     { { -15, 125, -15 }, { 0xFF, 0x90, 0x40 } },
 };
 
-static BomberLight lights_2[1] = {
+BomberLight g_bomber_lights_2[1] = {
     { { -15, 125, -15 }, { 0xFF, 0xFF, 0xFF } },
 };
 
-static BomberLight lights_3[2] = {
+BomberLight g_bomber_lights_3[2] = {
     { { -15, 125, -15 }, { 0xFF, 0xFF, 0xFF } },
     { { -54, -16, -112 }, { 0x80, 0x80, 0xA0 } },
 };
 
-static BomberLight *lights[4] = {
-    lights_1, lights_2, lights_3, lights_1,
+BomberLight *g_bomber_lights[4] = {
+    g_bomber_lights_1,
+    g_bomber_lights_2,
+    g_bomber_lights_3,
+    g_bomber_lights_1,
 };
 
-static unsigned char light_counts[4] = { 1, 1, 2, 1 };
+unsigned char g_bomber_lights_light_counts[4] = { 1, 1, 2, 1 };
 
-static Gfx *fog_dls[4] = {
-    g_bomber_dl_fog_1, g_bomber_dl_fog_2, g_bomber_dl_fog_3, g_bomber_dl_fog_1,
+Gfx *g_bomber_lights_fog_dls[4] = {
+    g_bomber_dl_fog_1,
+    g_bomber_dl_fog_2,
+    g_bomber_dl_fog_3,
+    g_bomber_dl_fog_1,
 };
 
-static short pulse_periods[4] = { 4, 8, 12, 16 };
+short g_bomber_lights_pulse_periods[4] = { 4, 8, 12, 16 };
 // clang-format on
 
 void bomber_lights_init(Task *task, ObjSolid *obj)
@@ -61,18 +70,18 @@ void bomber_lights_init(Task *task, ObjSolid *obj)
 
     game->light_bits = 0;
     room = g_sys->stage_nai_no;
-    ambient = ambients[room];
+    ambient = g_bomber_lights_ambients[room];
 
     node = (ObjSolid *)obj_alloc_back(task, 2, 1);
     if (node != NULL) {
         game->ambient = *ambient;
         node->AModel = (unsigned int)&game->ambient + ANIME_KIND_AMBIENT;
-        node->init_glist = fog_dls[room];
+        node->init_glist = g_bomber_lights_fog_dls[room];
         node->header.pri = 0;
     }
 
-    count = light_counts[room];
-    light = lights[room];
+    count = g_bomber_lights_light_counts[room];
+    light = g_bomber_lights[room];
     BOMBER_LIGHTS_WORK(task)->ambient = ambient;
     BOMBER_LIGHTS_WORK(task)->light_count = count;
     BOMBER_LIGHTS_WORK(task)->lights = light;
@@ -109,11 +118,12 @@ void bomber_lights_main(Task *task, ObjSolid *obj)
 
     if (BOMBER_LIGHTS_WORK(task)->timer < 0) {
         BOMBER_LIGHTS_WORK(task)->phase = (BOMBER_LIGHTS_WORK(task)->phase + 1) & 3;
-        BOMBER_LIGHTS_WORK(task)->timer = pulse_periods[BOMBER_LIGHTS_WORK(task)->phase];
+        BOMBER_LIGHTS_WORK(task)->timer =
+            g_bomber_lights_pulse_periods[BOMBER_LIGHTS_WORK(task)->phase];
     }
 
     if (BOMBER_LIGHTS_WORK(task)->phase & 1) {
-        period = pulse_periods[BOMBER_LIGHTS_WORK(task)->phase];
+        period = g_bomber_lights_pulse_periods[BOMBER_LIGHTS_WORK(task)->phase];
         level = BOMBER_LIGHTS_WORK(task)->timer;
 
         if (BOMBER_LIGHTS_WORK(task)->phase == 1) {

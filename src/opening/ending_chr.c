@@ -206,8 +206,8 @@ Task *ending_chr_sas_create(Task *task, float x, float y, float z)
 
     L = OPENING_CHR_WORK(sasuke);
     okutani_add_solid(sasuke, (unsigned int)g_sasuke_demo_anim_758 + ANIME_KIND_JCHAR,
-                      (Gfx *)((unsigned int)g_lit_tex_edge_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0,
-                      0, 0.1f, 0.1f, 0.1f, FILE_SASUKE_DEMO, 0);
+                      (Gfx *)((unsigned int)g_gfx_data_lit_tex_edge_dl | ANIME_GLIST_RELOAD), x, y,
+                      z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_SASUKE_DEMO, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -402,8 +402,8 @@ Task *ending_chr_yae_create(Task *task, float x, float y, float z)
 
     L = OPENING_CHR_WORK(yae);
     okutani_add_solid(yae, (unsigned int)g_yae_demo_anim_CFC + ANIME_KIND_JCHAR,
-                      (Gfx *)((unsigned int)g_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
-                      0.1f, 0.1f, 0.1f, FILE_YAE_DEMO, 0);
+                      (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
+                      0, 0, 0.1f, 0.1f, 0.1f, FILE_YAE_DEMO, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -610,8 +610,8 @@ Task *ending_chr_ebi_create(Task *task, float x, float y, float z)
 
     L = OPENING_CHR_WORK(ebisumaru);
     okutani_add_solid(ebisumaru, (unsigned int)g_ebisumaru_demo_anim_4B4 + ANIME_KIND_JCHAR,
-                      (Gfx *)((unsigned int)g_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0, 0, 0,
-                      0.1f, 0.1f, 0.1f, FILE_EBISUMARU_DEMO, 0);
+                      (Gfx *)((unsigned int)g_gfx_data_lit_opa_dl | ANIME_GLIST_RELOAD), x, y, z, 0,
+                      0, 0, 0.1f, 0.1f, 0.1f, FILE_EBISUMARU_DEMO, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -671,9 +671,9 @@ Task *ending_chr_tombi_create(Task *task, float x, float y, float z)
     // clang-format off
     OPENING_MOVE_WORK(tombi)->x = x; OPENING_MOVE_WORK(tombi)->y = y; OPENING_MOVE_WORK(tombi)->z = z;
     // clang-format on
-    OPENING_MOVE_WORK(tombi)->model =
-        okutani_add_solid(tombi, (unsigned int)g_ending_yama_anim_8D8 + ANIME_KIND_ANIME,
-                          g_lit_opa_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_YAMA, 0);
+    OPENING_MOVE_WORK(tombi)->model = okutani_add_solid(
+        tombi, (unsigned int)g_ending_yama_anim_8D8 + ANIME_KIND_ANIME, g_gfx_data_lit_opa_dl, x, y,
+        z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_YAMA, 0);
     return tombi;
 }
 
@@ -687,8 +687,8 @@ Task *ending_chr_town_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(town, ANIME_MODEL(g_ending_mati_dl_6240), g_lit_tex_edge_dl, x, y, z, 0, 0, 0,
-                      1.0f, 1.0f, 1.0f, FILE_ENDING_MATI, 0);
+    okutani_add_solid(town, ANIME_MODEL(g_ending_mati_dl_6240), g_gfx_data_lit_tex_edge_dl, x, y, z,
+                      0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_ENDING_MATI, 0);
     return town;
 }
 
@@ -702,8 +702,8 @@ Task *ending_chr_mountains_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(mountains, ANIME_MODEL(g_ending_yama_dl_4A70), g_lit_tex_edge_dl, x, y, z, 0,
-                      0x300, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_YAMA, 0);
+    okutani_add_solid(mountains, ANIME_MODEL(g_ending_yama_dl_4A70), g_gfx_data_lit_tex_edge_dl, x,
+                      y, z, 0, 0x300, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_YAMA, 0);
     return mountains;
 }
 
@@ -717,8 +717,8 @@ Task *ending_chr_fence_create(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(fence, ANIME_MODEL(g_ending_mati_dl_32D0), g_lit_tex_edge_dl, x, y, z, 0, 0,
-                      0, 0.5f, 0.5f, 0.5f, FILE_ENDING_MATI, 0);
+    okutani_add_solid(fence, ANIME_MODEL(g_ending_mati_dl_32D0), g_gfx_data_lit_tex_edge_dl, x, y,
+                      z, 0, 0, 0, 0.5f, 0.5f, 0.5f, FILE_ENDING_MATI, 0);
     return fence;
 }
 
@@ -801,8 +801,8 @@ Task *ending_chr_kyushu_create(Task *task, float x, float y, float z)
     }
 
     L = OPENING_MOVE_WORK(kyushu);
-    L->model = okutani_add_solid(kyushu, ANIME_MODEL(g_ending_yama_dl_4380), g_lit_opa_dl, x, y, z,
-                                 0, 0x200, 0, 0.4f, 0.4f, 0.4f, FILE_ENDING_YAMA, 0);
+    L->model = okutani_add_solid(kyushu, ANIME_MODEL(g_ending_yama_dl_4380), g_gfx_data_lit_opa_dl,
+                                 x, y, z, 0, 0x200, 0, 0.4f, 0.4f, 0.4f, FILE_ENDING_YAMA, 0);
     L->x = x;
     L->y = y;
     L->z = z;
@@ -910,8 +910,8 @@ Task *ending_chr_crowd_create(Task *task, float x, float y, float z)
     OPENING_MOVE_WORK(crowd)->x = x; OPENING_MOVE_WORK(crowd)->y = y; OPENING_MOVE_WORK(crowd)->z = z;
     // clang-format on
     OPENING_MOVE_WORK(crowd)->model =
-        okutani_add_solid(crowd, ANIME_MODEL(g_ending_mati_dl_6ED0), g_lit_tex_edge_dl, x, y, z,
-                          0x8000, 0x8000, 0x8000, 0.15f, 0.15f, 0.15f, FILE_ENDING_MATI, 0);
+        okutani_add_solid(crowd, ANIME_MODEL(g_ending_mati_dl_6ED0), g_gfx_data_lit_tex_edge_dl, x,
+                          y, z, 0x8000, 0x8000, 0x8000, 0.15f, 0.15f, 0.15f, FILE_ENDING_MATI, 0);
     return crowd;
 }
 
@@ -965,8 +965,8 @@ Task *amazones2_create(Task *task, int type, float x, float y, float z)
     }
 
     if (id != 0) {
-        model = okutani_add_solid(fan_girl, id + ANIME_KIND_ANIME, g_lit_tex_edge_dl, x, y, z, 0, 0,
-                                  0, 0.15f, 0.15f, 0.15f, FILE_ENDING_MATI, 0);
+        model = okutani_add_solid(fan_girl, id + ANIME_KIND_ANIME, g_gfx_data_lit_tex_edge_dl, x, y,
+                                  z, 0, 0, 0, 0.15f, 0.15f, 0.15f, FILE_ENDING_MATI, 0);
         model->time = okutani_rand(100) / 10.0;
     }
 
@@ -1122,8 +1122,8 @@ Task *ending_chr_straw_sandal_create(Task *task, float x, float y, float z, floa
     ENDING_CHR_STRAW_SANDAL_WORK(straw_sandal)->vel_x = vel_x;
     ENDING_CHR_STRAW_SANDAL_WORK(straw_sandal)->vel_y = vel_y;
     ENDING_CHR_STRAW_SANDAL_WORK(straw_sandal)->vel_z = vel_z;
-    okutani_add_solid(straw_sandal, ANIME_MODEL(g_ending_mati_dl_7700), g_lit_tex_edge_dl, x, y, z,
-                      0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_MATI, 0);
+    okutani_add_solid(straw_sandal, ANIME_MODEL(g_ending_mati_dl_7700), g_gfx_data_lit_tex_edge_dl,
+                      x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_ENDING_MATI, 0);
 
     return straw_sandal;
 }

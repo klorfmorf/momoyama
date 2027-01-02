@@ -21,14 +21,14 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f fsmoke_spots_0[4] = {
+Vec3f g_steam_fsmoke_spots_0[4] = {
     { -5.0f, -90.0f, -23.0f },
     { 4.0f, -90.0f, 5.0f },
     { -51.0f, -90.0f, 26.0f },
     { -62.0f, -90.0f, -8.0f },
 };
 
-static Vec3f fsmoke_spots_1[7] = {
+Vec3f g_steam_fsmoke_spots_1[7] = {
     { -336.0f, -100.0f, -17.0f },
     { -270.0f, -100.0f, 92.0f },
     { -163.0f, -100.0f, 23.0f },
@@ -38,7 +38,7 @@ static Vec3f fsmoke_spots_1[7] = {
     { 296.0f, -100.0f, -24.0f },
 };
 
-static Vec3f fsmoke_spots_2[5] = {
+Vec3f g_steam_fsmoke_spots_2[5] = {
     { 88.0f, -88.0f, -14.0f },
     { 22.0f, -88.0f, -63.0f },
     { -16.0f, -88.0f, -10.0f },
@@ -46,7 +46,7 @@ static Vec3f fsmoke_spots_2[5] = {
     { -110.0f, -88.0f, 4.0f },
 };
 
-static Vec3f fsmoke_spots_3[10] = {
+Vec3f g_steam_fsmoke_spots_3[10] = {
     { -4.0f, -90.0f, -163.0f },
     { 65.0f, -90.0f, -166.0f },
     { 43.0f, -90.0f, -135.0f },
@@ -59,7 +59,7 @@ static Vec3f fsmoke_spots_3[10] = {
     { 3.0f, -90.0f, 185.0f },
 };
 
-static Vec3f fsmoke_spots_4[9] = {
+Vec3f g_steam_fsmoke_spots_4[9] = {
     { -292.0f, -130.0f, -35.0f },
     { -325.0f, -130.0f, -1.0f },
     { -367.0f, -130.0f, -23.0f },
@@ -71,7 +71,7 @@ static Vec3f fsmoke_spots_4[9] = {
     { 285.0f, -130.0f, -30.0f },
 };
 
-static Vec3f fsmoke_spots_5[14] = {
+Vec3f g_steam_fsmoke_spots_5[14] = {
     { 639.0f, 140.0f, 10.0f },
     { 722.0f, 140.0f, 37.0f },
     { 733.0f, 140.0f, -56.0f },
@@ -88,11 +88,16 @@ static Vec3f fsmoke_spots_5[14] = {
     { 20.0f, 140.0f, -30.0f },
 };
 
-static Vec3f *fsmoke_spots[] = {
-    fsmoke_spots_0, fsmoke_spots_1, fsmoke_spots_2, fsmoke_spots_3, fsmoke_spots_4, fsmoke_spots_5,
+Vec3f *g_steam_fsmoke_spots[] = {
+    g_steam_fsmoke_spots_0,
+    g_steam_fsmoke_spots_1,
+    g_steam_fsmoke_spots_2,
+    g_steam_fsmoke_spots_3,
+    g_steam_fsmoke_spots_4,
+    g_steam_fsmoke_spots_5,
 };
 
-static int fsmoke_counts[] = { 4, 7, 5, 10, 9, 14 };
+int g_steam_fsmoke_counts[] = { 4, 7, 5, 10, 9, 14 };
 // clang-format on
 
 void steam_hot_spring_init(Task *task, ObjSolid *obj)
@@ -183,7 +188,7 @@ void steam_rise(Task *task, ObjSolid *obj)
 void steam_fsmoke_init(Task *task, ObjSolid *obj)
 {
     int stage = task->Efood_smoke_stage;
-    int count = fsmoke_counts[stage];
+    int count = g_steam_fsmoke_counts[stage];
     SteamSmokePuff *puffs;
     ObjSolid *node;
     int i;
@@ -215,9 +220,9 @@ void steam_fsmoke_init(Task *task, ObjSolid *obj)
                 node->SegWave[2].data - 0x0A000000 + (unsigned int)g_item_effect_tex_smoke_1;
             node->SegWave[4].data = 0;
             node->SegWave[5].data = 0;
-            node->tx = fsmoke_spots[stage][i].x;
-            node->ty = fsmoke_spots[stage][i].y;
-            node->tz = fsmoke_spots[stage][i].z;
+            node->tx = g_steam_fsmoke_spots[stage][i].x;
+            node->ty = g_steam_fsmoke_spots[stage][i].y;
+            node->tz = g_steam_fsmoke_spots[stage][i].z;
             node->rx = ANGLE_BILLBOARD;
             node->ry = ANGLE_BILLBOARD;
             node->rz = ANGLE_BILLBOARD;
@@ -245,9 +250,9 @@ void steam_fsmoke_main(Task *task, ObjSolid *obj)
 
     do {
         if (puffs[i].alpha < 2) {
-            node->tx = fsmoke_spots[stage][i].x + (*ene_util_rand)(10);
-            node->ty = fsmoke_spots[stage][i].y;
-            node->tz = fsmoke_spots[stage][i].z + (*ene_util_rand)(10);
+            node->tx = g_steam_fsmoke_spots[stage][i].x + (*ene_util_rand)(10);
+            node->ty = g_steam_fsmoke_spots[stage][i].y;
+            node->tz = g_steam_fsmoke_spots[stage][i].z + (*ene_util_rand)(10);
             node->sx = node->sy = node->sz = puffs[i].scale = (*ene_util_rand)(10) / 100.0f + 0.2;
 
             fade = (*ene_util_rand)(40);

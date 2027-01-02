@@ -12,9 +12,9 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Lights1 ambient_light = gdSPDefLights1(0x60, 0x60, 0x60, 0, 0, 0, 0, 0, 0);
+Lights1 g_ripple_ambient_light = gdSPDefLights1(0x60, 0x60, 0x60, 0, 0, 0, 0, 0, 0);
 
-static Gfx textured_dl[] = {
+Gfx g_ripple_textured_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_CULL_BOTH | G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
@@ -30,11 +30,11 @@ static Gfx textured_dl[] = {
     gsDPSetTextureFilter(G_TF_BILERP),
     gsDPSetAlphaCompare(G_AC_NONE),
     gsSPNumLights(2),
-    gsSPLight(&ambient_light.a, 3),
+    gsSPLight(&g_ripple_ambient_light.a, 3),
     gsSPEndDisplayList(),
 };
 
-static Gfx hilite_dl[] = {
+Gfx g_ripple_hilite_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsSPClearGeometryMode(G_CULL_BOTH | G_FOG | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
@@ -52,7 +52,7 @@ static Gfx hilite_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx lookat_dl[] = {
+Gfx g_ripple_lookat_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_CULL_BOTH | G_FOG | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
@@ -69,7 +69,7 @@ static Gfx lookat_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx empty_dl[] = {
+Gfx g_ripple_empty_dl[] = {
     gsSPEndDisplayList(),
 };
 
@@ -324,7 +324,7 @@ int ripple_build_glist(Task *task)
         }
 
         gSPNumLights(gfx++, NUMLIGHTS_2);
-        ambient = &ambient_light;
+        ambient = &g_ripple_ambient_light;
         gSPLight(gfx++, ambient, 3);
 
         if (surface->flags & RIPPLE_COPY_GLIST) {
@@ -337,7 +337,7 @@ int ripple_build_glist(Task *task)
                     (Gfx *)((unsigned int)surface->glists[buf] | ANIME_GLIST_COPY);
             }
 
-            id = ANIME_MODEL(empty_dl);
+            id = ANIME_MODEL(g_ripple_empty_dl);
             ((ObjSolid *)header->obj_head)->AModel = id;
         } else {
             gSPEndDisplayList(gfx++);
@@ -394,7 +394,7 @@ void ripple_set_textured(RippleSurface *surface, Gfx **gfxp)
     Gfx *gfx = *gfxp;
     int mask = 6;
 
-    gSPDisplayList(gfx++, textured_dl);
+    gSPDisplayList(gfx++, g_ripple_textured_dl);
     gDPSetPrimColor(gfx++, 0, 0, surface->r, surface->g, surface->b, surface->a);
 
     if (surface->flags & RIPPLE_CI4) {
@@ -431,7 +431,7 @@ void ripple_set_hilite(RippleSurface *surface, Gfx **gfxp)
 {
     Gfx *gfx = *gfxp;
 
-    gSPDisplayList(gfx++, hilite_dl);
+    gSPDisplayList(gfx++, g_ripple_hilite_dl);
     gDPSetPrimColor(gfx++, 0, 0, surface->r, surface->g, surface->b, surface->a);
     gDPSetRenderMode(gfx++, G_RM_PASS, G_RM_AA_ZB_XLU_INTER2);
     gDPLoadTextureBlock(gfx++, surface->env_tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0,
@@ -498,8 +498,8 @@ void ripple_set_scroll(RippleSurface *surface, Gfx **gfxp, int buf)
     Gfx *gfx = *gfxp;
 
     surface->tex_glists[buf] = gfx;
-    gfx = ripple_load_scroll_tex(gfx, surface->a, g_water_dl, 2, 0x100, surface->texture, 64, 32, 0,
-                                 5, 30, 0, 6, 5);
+    gfx = ripple_load_scroll_tex(gfx, surface->a, g_gfx_data_water_dl, 2, 0x100, surface->texture,
+                                 64, 32, 0, 5, 30, 0, 6, 5);
 
     if (surface->flags & RIPPLE_FOG) {
         gDPSetRenderMode(gfx++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_INTER2);
@@ -512,7 +512,7 @@ void ripple_set_lookat(RippleSurface *surface, Gfx **gfxp)
 {
     Gfx *gfx = *gfxp;
 
-    gSPDisplayList(gfx++, lookat_dl);
+    gSPDisplayList(gfx++, g_ripple_lookat_dl);
     gDPSetPrimColor(gfx++, 0, 0, surface->r, surface->g, surface->b, surface->a);
     gDPSetRenderMode(gfx++, G_RM_AA_ZB_XLU_INTER, G_RM_AA_ZB_XLU_INTER2);
     gDPLoadTextureBlock(gfx++, surface->texture, G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 32, 0,
@@ -566,9 +566,9 @@ void ripple_main(Task *task, Obj *obj)
 
     if (surface->flags & RIPPLE_SCROLL) {
         scroll = surface->scroll + 0.5;
-        gfx = ripple_load_scroll_tex(surface->tex_glists[buf], surface->a, g_water_dl, 2, 0x100,
-                                     surface->texture, 64, 32, scroll, scroll + 5, 30 - scroll,
-                                     scroll, 6, 5);
+        gfx = ripple_load_scroll_tex(surface->tex_glists[buf], surface->a, g_gfx_data_water_dl, 2,
+                                     0x100, surface->texture, 64, 32, scroll, scroll + 5,
+                                     30 - scroll, scroll, 6, 5);
         surface->scroll = surface->scroll + 0.5;
 
         ANIME_WRITEBACK(surface->tex_glists[buf], gfx);

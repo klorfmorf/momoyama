@@ -229,7 +229,7 @@ class Compiler:
         return f"(int)&{DEFAULT_STRUCT.variable}.{name}"
 
     def find_file(self, number: str) -> int:
-        """Return the index in g_scenario_file_ids of the script that defines a message."""
+        """Return the index in g_scenario_script_file_ids of the script that defines a message."""
         for index, source in enumerate(scenario_files()):
             path = self.path.with_name(f"{source}{self.path.suffix}")
             if path.exists() and label_name(number) in message_names(path):
@@ -270,7 +270,7 @@ def is_text_or_menu(line: str) -> bool:
 
 @cache
 def scenario_files() -> list[str]:
-    """Return the scripts in g_scenario_file_ids order, with the temporary script last."""
+    """Return the scripts in g_scenario_script_file_ids order, with the temporary script last."""
     files = (INCLUDE / "files.h").read_text(encoding="utf-8")
     sources = []
     for kind in ("SCENARIO", "TEMP_SCENARIO"):

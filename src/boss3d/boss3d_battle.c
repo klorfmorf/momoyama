@@ -6,9 +6,9 @@
 #include "math_types.h"
 #include "boss3d/boss3d.h"
 #include "boss3d/boss3d_bg.h"
-#include "boss3d/boss3d_congratulations.h"
+#include "boss3d/boss3d_congrats.h"
 #include "boss3d/boss3d_demo_keys.h"
-#include "boss3d/boss3d_images.h"
+#include "boss3d/boss3d_imgs.h"
 #include "boss3d/boss3d_util.h"
 #include "boss3d/boss3d_vram.h"
 #include "boss3d/impact_atk.h"
@@ -44,23 +44,23 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files_congratulations[5] = {
+unsigned short g_boss3d_battle_files_congratulations[5] = {
     FILE_BOSS3D_UNI, FILE_HAIKEI_CONGRATULATIONS, FILE_LOGO, FILE_SC_BOSSNAME_TLB, 0,
 };
 
-static unsigned short files_kashiwagi[14] = {
+unsigned short g_boss3d_battle_files_kashiwagi[14] = {
     FILE_BOSS3D_UNI, FILE_KSMOKE, FILE_BSPARK, FILE_BURST, FILE_KASHIWAGI, FILE_STAGE_ROAD,
     FILE_HAIKEI_SUNSET, FILE_SC_BOSSNAME_TLB, FILE_ROCK, FILE_IMPACT_BUST, FILE_KIRAKIRA, FILE_LOGO,
     FILE_RYO, 0,
 };
 
-static unsigned short files_taisanba[16] = {
+unsigned short g_boss3d_battle_files_taisanba[16] = {
     FILE_BOSS3D_UNI, FILE_KSMOKE, FILE_BSPARK, FILE_BURST, FILE_SPRAY, FILE_TAISANBA, FILE_MARBLE,
     FILE_STAGE_SEA, FILE_HAIKEI_SKY, FILE_SC_BOSSNAME_TLB, FILE_ROCK, FILE_IMPACT_BUST,
     FILE_KIRAKIRA, FILE_LOGO, FILE_RYO, 0,
 };
 
-static unsigned short files_momo[22] = {
+unsigned short g_boss3d_battle_files_momo[22] = {
     FILE_BOSS3D_UNI, FILE_KSMOKE, FILE_BSPARK, FILE_BURST, FILE_MOMO, FILE_MOMO_EF, FILE_MARBLE,
     FILE_IMPACT_GLOW, FILE_HAIKEI_SPACE, FILE_SC_BOSSNAME_TLB, FILE_SC_IMPACT_TLB, FILE_SC_FACE_DANSHIN,
     FILE_SC_FACE_RANKO, FILE_SC_FACE_PLAYER, FILE_ROCK, FILE_IMPACT_BUST, FILE_KIRAKIRA, FILE_LOGO,
@@ -68,65 +68,65 @@ static unsigned short files_momo[22] = {
     FILE_IMPACT, FILE_RYO, 0,
 };
 
-static unsigned short *room_files[5] = {
-    files_congratulations,
-    files_kashiwagi,
-    files_taisanba,
-    files_momo,
-    files_momo,
+unsigned short *g_boss3d_battle_room_files[5] = {
+    g_boss3d_battle_files_congratulations,
+    g_boss3d_battle_files_kashiwagi,
+    g_boss3d_battle_files_taisanba,
+    g_boss3d_battle_files_momo,
+    g_boss3d_battle_files_momo,
 };
 
-static unsigned short files_staff_roll[9] = {
+unsigned short g_boss3d_battle_files_staff_roll[9] = {
     FILE_BOSS3D_UNI, FILE_KSMOKE, FILE_BSPARK, FILE_SPRAY, FILE_TAISANBA, FILE_STAGE_SEA,
     FILE_HAIKEI_SKY, FILE_SC_BOSSNAME_TLB, 0,
 };
 
-static Boss3dStatus status_init = {
+Boss3dStatus g_boss3d_battle_status_init = {
     NULL, 0.0f, 0.0f, NULL, 0.0f, 0.0f, NULL, NULL, NULL, 0, NULL, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, NULL, NULL,
     NULL, NULL, NULL, NULL, NULL, 64, 200, 500, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 78.0f, 0.0f, { 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0 }, { 255, 255, 255 }, { 0 },
 };
 
-static Vp viewport = { { { 640, 480, 511, 0 }, { 640, 480, 511, 0 } } };
+Vp g_boss3d_battle_viewport = { { { 640, 480, 511, 0 }, { 640, 480, 511, 0 } } };
 
-static AnimeCam cam_init = {
+AnimeCam g_boss3d_battle_cam_init = {
     { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, -10.0f }, 0, 5120, 11.0f, 2710.0f, { 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f },
-    32, 32, 0, 0, &viewport, 3, 0, 0, 320, 240, -160.0f, -120.0f, 160.0f, 120.0f,
+    32, 32, 0, 0, &g_boss3d_battle_viewport, 3, 0, 0, 320, 240, -160.0f, -120.0f, 160.0f, 120.0f,
 };
 
-static AnimeLight light_init = { { 100, 100, 100 }, { 255, 255, 255 } };
+AnimeLight g_boss3d_battle_light_init = { { 100, 100, 100 }, { 255, 255, 255 } };
 
-static AnimeLight light_sunset = { { 30, 30, 30 }, { 255, 173, 104 } };
+AnimeLight g_boss3d_battle_light_sunset = { { 30, 30, 30 }, { 255, 173, 104 } };
 
-static AnimeLight light_sky = { { -30, 30, 30 }, { 255, 255, 255 } };
+AnimeLight g_boss3d_battle_light_sky = { { -30, 30, 30 }, { 255, 255, 255 } };
 
-static AnimeLight light_space = { { 30, 30, 30 }, { 255, 255, 255 } };
+AnimeLight g_boss3d_battle_light_space = { { 30, 30, 30 }, { 255, 255, 255 } };
 
-static AnimeLight win_light_0 = { { 62, -16, -48 }, { 255, 255, 255 } };
+AnimeLight g_boss3d_battle_win_light_0 = { { 62, -16, -48 }, { 255, 255, 255 } };
 
-static AnimeLight win_light_2 = { { 10, -20, -30 }, { 255, 255, 255 } };
+AnimeLight g_boss3d_battle_win_light_2 = { { 10, -20, -30 }, { 255, 255, 255 } };
 
-static AnimeAmbient ambient0 = { { 80, 80, 80 }, 1 };
+AnimeAmbient g_boss3d_battle_ambient0 = { { 80, 80, 80 }, 1 };
 
-static AnimeAmbient ambient1 = { { 48, 48, 48 }, 1 };
+AnimeAmbient g_boss3d_battle_ambient1 = { { 48, 48, 48 }, 1 };
 
-static AnimeAmbient win_ambient = { { 0, 0, 0 }, 1 };
+AnimeAmbient g_boss3d_battle_win_ambient = { { 0, 0, 0 }, 1 };
 
-static Boss3dControls controls_init = {
+Boss3dControls g_boss3d_battle_controls_init = {
     0, 0, 0, 0, 0, 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 0, 0, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, 0, 0, 0, 0,
     0, 0, { 0, 0, 0 }, 0, 0, 0, 0, 0, 0, { 0, 0, 0, 0 }, NULL,
 };
 
-static Boss3dStage stage_init = {
+Boss3dStage g_boss3d_battle_stage_init = {
     { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.0f, 0, 0, { NULL, NULL, NULL }, NULL, NULL, { 0, 0, 0, 0 },
 };
 
-static Boss3dFill fill_init = { 0, 200, 0, 0, 0, 0, 7 };
+Boss3dFill g_boss3d_battle_fill_init = { 0, 200, 0, 0, 0, 0, 7 };
 
 // <<<<< bss >>>>>
-Boss3d    *boss3D_all_work;
-static int debug_cam;
-static int debug_dist;
+Boss3d *boss3D_all_work;
+int     g_boss3d_battle_debug_cam;
+int     g_boss3d_battle_debug_dist;
 // clang-format on
 
 void boss3d_battle_staff_roll_init(Task *task, ObjSolid *obj)
@@ -139,7 +139,7 @@ void boss3d_battle_staff_roll_init(Task *task, ObjSolid *obj)
 
 void boss3d_battle_staff_roll_load(Task *task, ObjSolid *obj)
 {
-    if (wave_uty_load_step(files_staff_roll)) {
+    if (wave_uty_load_step(g_boss3d_battle_files_staff_roll)) {
         PRINTF(("WAVE SYSTEM END\n"));
         g_sys->disable_graphics_tasks = 0;
         tsk_chg(boss3d_battle_init);
@@ -163,13 +163,13 @@ void boss3d_battle_init(Task *task, ObjSolid *obj)
     Task *room;
     Task *scene;
 
-    debug_cam = 0;
+    g_boss3d_battle_debug_cam = 0;
 
     if (g_sys->demo_mode != DEMO_MODE_STAFF_ROLL) {
         osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
         wave_uty_init();
         SdSet2(SD_ALL_OFF);
-        files = room_files[g_sys->stage_nai_no];
+        files = g_boss3d_battle_room_files[g_sys->stage_nai_no];
         wave_uty_load_list(files);
         anime_set_default_ambient(0x80, 0x80, 0x80);
     }
@@ -185,28 +185,28 @@ void boss3d_battle_init(Task *task, ObjSolid *obj)
     boss3d_vram_clear();
     cube_all_work = NULL;
     status = &boss3D_all_work->status;
-    *status = status_init;
+    *status = g_boss3d_battle_status_init;
     controls = &boss3D_all_work->controls;
-    *controls = controls_init;
+    *controls = g_boss3d_battle_controls_init;
     camera = &boss3D_all_work->view;
-    *camera = cam_init;
+    *camera = g_boss3d_battle_cam_init;
     lights = boss3D_all_work->lights;
-    lights[0] = lights[1] = lights[2] = lights[3] = light_init;
+    lights[0] = lights[1] = lights[2] = lights[3] = g_boss3d_battle_light_init;
     light_goals = boss3D_all_work->light_goals;
-    light_goals[0] = light_goals[1] = light_goals[2] = light_goals[3] = light_init;
+    light_goals[0] = light_goals[1] = light_goals[2] = light_goals[3] = g_boss3d_battle_light_init;
 
     ambient = boss3D_all_work->ambients;
-    ambient[0] = ambient0;
-    ambient[1] = ambient1;
+    ambient[0] = g_boss3d_battle_ambient0;
+    ambient[1] = g_boss3d_battle_ambient1;
 
     ambient_goals = boss3D_all_work->ambient_goals;
-    ambient_goals[0] = ambient0;
-    ambient_goals[1] = ambient1;
+    ambient_goals[0] = g_boss3d_battle_ambient0;
+    ambient_goals[1] = g_boss3d_battle_ambient1;
 
     stage = &boss3D_all_work->stage;
-    *stage = stage_init;
+    *stage = g_boss3d_battle_stage_init;
     fill = &boss3D_all_work->fill;
-    *fill = fill_init;
+    *fill = g_boss3d_battle_fill_init;
 
     work->system_task = task;
     work->scene_task = NULL;
@@ -291,7 +291,7 @@ void boss3d_battle_init(Task *task, ObjSolid *obj)
 
     switch (g_sys->stage_nai_no) {
         case BOSS3D_ROOM_CONGRATULATIONS:
-            boss3d_congratulations_start();
+            boss3d_congrats_start();
             break;
         case BOSS3D_ROOM_KASHIWAGI:
             kashiwagi_intro_start();
@@ -406,7 +406,7 @@ void boss3d_battle_cam_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    if (debug_cam == 0) {
+    if (g_boss3d_battle_debug_cam == 0) {
         if (status->impact_model != NULL) {
             status->impact_model->AModel = ANIME_MODEL(g_boss3d_uni_dl_8F50);
             all->in_demo = 0;
@@ -497,16 +497,16 @@ void boss3d_battle_cam_main(Task *task, ObjSolid *obj)
         camera->eye.z = 0.0f;
     } else {
         if (g_sys->controller[3].btn_held_down & U_JPAD) {
-            debug_dist -= 2.0;
+            g_boss3d_battle_debug_dist -= 2.0;
         }
         if (g_sys->controller[3].btn_held_down & D_JPAD) {
-            debug_dist += 2.0;
+            g_boss3d_battle_debug_dist += 2.0;
         }
-        if (debug_dist > 2000) {
-            debug_dist = 2000;
+        if (g_boss3d_battle_debug_dist > 2000) {
+            g_boss3d_battle_debug_dist = 2000;
         }
-        if (debug_dist < 100) {
-            debug_dist = 100;
+        if (g_boss3d_battle_debug_dist < 100) {
+            g_boss3d_battle_debug_dist = 100;
         }
 
         camera->fovy = 0xA00;
@@ -515,8 +515,8 @@ void boss3d_battle_cam_main(Task *task, ObjSolid *obj)
 
         status->cam_yaw += step_x;
         status->cam_pitch += step_y;
-        status->cam_y = __sinf(status->cam_pitch * M_PI / 180.0) * debug_dist;
-        status->cam_z = __cosf(status->cam_pitch * M_PI / 180.0) * debug_dist;
+        status->cam_y = __sinf(status->cam_pitch * M_PI / 180.0) * g_boss3d_battle_debug_dist;
+        status->cam_z = __cosf(status->cam_pitch * M_PI / 180.0) * g_boss3d_battle_debug_dist;
         status->cam_x = __sinf(status->cam_yaw * M_PI / 180.0) * status->cam_z;
         status->cam_z = __cosf(status->cam_yaw * M_PI / 180.0) * status->cam_z;
 
@@ -886,34 +886,34 @@ void boss3d_battle_cockpit_model_init(Task *task, ObjSolid *obj)
     part = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_BE40), g_impact_atk_opa_dl, obj->tx,
                              obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, obj->sx / 10.0,
                              obj->sy / 10.0, obj->sz / 10.0, FILE_BOSS3D_UNI, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 1);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 2);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 0);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 1);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 2);
 
     part->header.pri = 10;
     work->status.money_digits = part;
     part = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_BC40), g_impact_atk_opa_dl, obj->tx,
                              obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, obj->sx, obj->sy, obj->sz,
                              FILE_BOSS3D_UNI, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 1);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 2);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 0);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 1);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 2);
 
     part->header.pri = 10;
     work->status.oil_digits = part;
     part = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_C000), g_impact_atk_opa_dl, obj->tx,
                              obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, obj->sx, obj->sy, obj->sz,
                              FILE_BOSS3D_UNI, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 1);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 0);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 1);
 
     part->header.pri = 10;
     work->status.hp_high = part;
     part = okutani_add_solid(task, ANIME_MODEL(g_boss3d_uni_dl_C170), g_impact_atk_opa_dl, obj->tx,
                              obj->ty, obj->tz, obj->rx, obj->ry, obj->rz, obj->sx, obj->sy, obj->sz,
                              FILE_BOSS3D_UNI, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 0);
-    okutani_init_tex_anim(part, g_boss3d_images_digit, 1);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 0);
+    okutani_init_tex_anim(part, g_boss3d_imgs_digit, 1);
 
     part->header.pri = 10;
     work->status.hp_low = part;
@@ -1317,9 +1317,9 @@ void boss3d_battle_cockpit_model_main(Task *task, ObjSolid *obj)
     digit0 = work->status.money % 1000;
     digit0 /= 100;
 
-    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_images_digit, 0, digit0);
-    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_images_digit, 1, digit1);
-    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_images_digit, 2, digit2);
+    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_imgs_digit, 0, digit0);
+    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_imgs_digit, 1, digit1);
+    okutani_set_tex_anim_frame(work->status.money_digits, g_boss3d_imgs_digit, 2, digit2);
 
     if (work->status.reacting >= 2) {
         work->status.money_digits->hidden = 1;
@@ -1337,9 +1337,9 @@ void boss3d_battle_cockpit_model_main(Task *task, ObjSolid *obj)
     digit0 = work->status.oil % 1000;
     digit0 /= 100;
 
-    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_images_digit, 0, digit0);
-    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_images_digit, 1, digit1);
-    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_images_digit, 2, digit2);
+    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_imgs_digit, 0, digit0);
+    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_imgs_digit, 1, digit1);
+    okutani_set_tex_anim_frame(work->status.oil_digits, g_boss3d_imgs_digit, 2, digit2);
 
     if (work->status.reacting >= 2) {
         work->status.oil_digits->hidden = 1;
@@ -1358,11 +1358,11 @@ void boss3d_battle_cockpit_model_main(Task *task, ObjSolid *obj)
     digit0 /= 1000;
 
     okutani_copy_solid_transform(obj, work->status.hp_high);
-    okutani_set_tex_anim_frame(work->status.hp_high, g_boss3d_images_digit, 0, digit0);
-    okutani_set_tex_anim_frame(work->status.hp_high, g_boss3d_images_digit, 1, digit1);
+    okutani_set_tex_anim_frame(work->status.hp_high, g_boss3d_imgs_digit, 0, digit0);
+    okutani_set_tex_anim_frame(work->status.hp_high, g_boss3d_imgs_digit, 1, digit1);
     okutani_copy_solid_transform(obj, work->status.hp_low);
-    okutani_set_tex_anim_frame(work->status.hp_low, g_boss3d_images_digit, 0, digit2);
-    okutani_set_tex_anim_frame(work->status.hp_low, g_boss3d_images_digit, 1, digit3);
+    okutani_set_tex_anim_frame(work->status.hp_low, g_boss3d_imgs_digit, 0, digit2);
+    okutani_set_tex_anim_frame(work->status.hp_low, g_boss3d_imgs_digit, 1, digit3);
 
     if (work->status.reacting >= 2) {
         work->status.hp_high->hidden = 1;
@@ -1803,31 +1803,31 @@ void boss3d_battle_stage_init(Task *task, ObjSolid *obj)
         switch (g_sys->stage_nai_no) {
             case BOSS3D_ROOM_CONGRATULATIONS:
                 // clang-format off
-                model->init_glist = g_impact_atk_fog_sunset_dl; lights[2] = goals[2] = light_sunset;
+                model->init_glist = g_impact_atk_fog_sunset_dl; lights[2] = goals[2] = g_boss3d_battle_light_sunset;
                 // clang-format on
                 boss3d_bg_create(BOSS3D_BG_STILL);
                 break;
             case BOSS3D_ROOM_KASHIWAGI:
                 // clang-format off
-                model->init_glist = g_impact_atk_fog_sunset_dl; lights[2] = goals[2] = light_sunset;
+                model->init_glist = g_impact_atk_fog_sunset_dl; lights[2] = goals[2] = g_boss3d_battle_light_sunset;
                 // clang-format on
                 boss3d_bg_create(BOSS3D_BG_SUNSET);
                 break;
             case BOSS3D_ROOM_TAISANBA:
                 // clang-format off
-                model->init_glist = g_impact_atk_fog_sky_dl; lights[2] = goals[2] = light_sky;
+                model->init_glist = g_impact_atk_fog_sky_dl; lights[2] = goals[2] = g_boss3d_battle_light_sky;
                 // clang-format on
                 boss3d_bg_create(BOSS3D_BG_SKY);
                 break;
             case BOSS3D_ROOM_BALBERRA:
                 // clang-format off
-                model->init_glist = g_impact_atk_fog_space_dl; lights[2] = goals[2] = light_space;
+                model->init_glist = g_impact_atk_fog_space_dl; lights[2] = goals[2] = g_boss3d_battle_light_space;
                 // clang-format on
                 boss3d_bg_create(BOSS3D_BG_SPACE);
                 break;
             case BOSS3D_ROOM_MOMO:
                 // clang-format off
-                model->init_glist = g_impact_atk_fog_space_glass_dl; lights[2] = goals[2] = light_space;
+                model->init_glist = g_impact_atk_fog_space_glass_dl; lights[2] = goals[2] = g_boss3d_battle_light_space;
                 // clang-format on
                 boss3d_bg_create(BOSS3D_BG_SPACE);
                 break;
@@ -1838,7 +1838,7 @@ void boss3d_battle_stage_init(Task *task, ObjSolid *obj)
 
         switch (g_sys->stage_nai_no) {
             case BOSS3D_ROOM_CONGRATULATIONS:
-                boss = boss3d_congratulations_oni_create();
+                boss = boss3d_congrats_oni_create();
                 work->BOSS_MAIN = boss;
                 break;
             case BOSS3D_ROOM_KASHIWAGI:
@@ -2212,7 +2212,7 @@ void boss3d_battle_fill_init(Task *task, ObjSolid *obj)
     list = okutani_set_env_color(task, g_impact_atk_flash_dl, fill->r, fill->g, fill->b, fill->a);
     model->init_glist = (Gfx *)((unsigned int)list | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     model->header.pri = fill->priority;
-    boss3d_util_seg_anim_reset(model, g_boss3d_images_fill, 0);
+    boss3d_util_seg_anim_reset(model, g_boss3d_imgs_fill, 0);
     tsk_chg(boss3d_battle_fill_main);
 }
 
@@ -2226,7 +2226,7 @@ void boss3d_battle_fill_main(Task *task, ObjSolid *obj)
     if (fill->set) {
         fill->set = 0;
     } else {
-        *fill = fill_init;
+        *fill = g_boss3d_battle_fill_init;
     }
 
     obj->header.pri = fill->priority;
@@ -2244,7 +2244,7 @@ void boss3d_battle_fill_main(Task *task, ObjSolid *obj)
         list =
             okutani_set_env_color(task, g_impact_atk_flash_dl, fill->r, fill->g, fill->b, fill->a);
     } else {
-        boss3d_util_seg_anim_loop(obj, g_boss3d_images_fill, 0, 4);
+        boss3d_util_seg_anim_loop(obj, g_boss3d_imgs_fill, 0, 4);
         list = okutani_set_env_color(task, g_impact_atk_noise_dl, 0, 0, 0, fill->a);
     }
 
@@ -2293,11 +2293,12 @@ void boss3d_battle_check_hits(Task *task, ObjSolid *obj)
 }
 
 // clang-format off
-static Boss3dModelAnim win_impact_anim = {
+// Defined here to match the order of .data
+Boss3dModelAnim g_boss3d_battle_win_impact_anim = {
     (unsigned int)g_impact_bust_anim_190 + ANIME_KIND_ANIME, 10, FILE_IMPACT_BUST,
 };
 
-static Boss3dModelAnim win_impact_anim2 = {
+Boss3dModelAnim g_boss3d_battle_win_impact_anim2 = {
     (unsigned int)g_impact_bust_anim_1E0 + ANIME_KIND_ANIME, 10, FILE_IMPACT_BUST,
 };
 // clang-format on
@@ -2326,12 +2327,12 @@ void boss3d_battle_win_demo_start(void)
     camera->at.z = 0.0f;
     camera->eye.z = -48.0f;
 
-    lights[0] = win_light_0;
-    lights[2] = win_light_2;
+    lights[0] = g_boss3d_battle_win_light_0;
+    lights[2] = g_boss3d_battle_win_light_2;
     goals[2].dir[0] = 0;
     goals[2].dir[1] = 10;
     goals[2].dir[2] = -30;
-    ambient[1] = win_ambient;
+    ambient[1] = g_boss3d_battle_win_ambient;
 
     demo = tsk_create_last_from(work->stage_task, IMPACT_WINING_DEMO0_tsk, 0);
     if (demo != NULL) {
@@ -2351,7 +2352,7 @@ void boss3d_battle_win_demo_start(void)
     if (task != NULL) {
         model = (ObjSolid *)task->obj_head;
         model->header.pri = 5;
-        boss3d_util_anim_set(model, &win_impact_anim);
+        boss3d_util_anim_set(model, &g_boss3d_battle_win_impact_anim);
     }
 
     task = tsk_create_model_last_from(work->scene_task, boss3d_battle_win_model_2_main,
@@ -2361,7 +2362,7 @@ void boss3d_battle_win_demo_start(void)
     if (task != NULL) {
         model = (ObjSolid *)task->obj_head;
         model->header.pri = 5;
-        boss3d_util_anim_set(model, &win_impact_anim2);
+        boss3d_util_anim_set(model, &g_boss3d_battle_win_impact_anim2);
     }
 }
 
@@ -2710,7 +2711,7 @@ void boss3d_battle_set_view_scissor(Task *task)
                     || mode == IMPACT_REACTION_SHAKE) {
                     band_top = 14.0f;
                     band_bottom = 224.0f;
-                } else if (debug_cam == 1) {
+                } else if (g_boss3d_battle_debug_cam == 1) {
                     band_top = 14.0f;
                     band_bottom = 224.0f;
                 } else {

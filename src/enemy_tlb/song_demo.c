@@ -54,14 +54,14 @@ typedef enum SongDemoStep {
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f eye_path[4] = {
+Vec3f g_song_demo_eye_path[4] = {
     { -357.0f, -126.0f, -284.0f },
     { -383.0f, -126.0f, -184.0f },
     { 189.0f, -60.0f, 198.0f },
     { 284.0f, -39.0f, 211.0f },
 };
 
-static unsigned short files[] = {
+unsigned short g_song_demo_files[] = {
     FILE_BUTAI_LIGHT_1, FILE_BUTAI_LIGHT_2, FILE_DANSHIN_RANKO, FILE_COLON, FILE_BARON, FILE_POLON, FILE_SHALON, FILE_OTUKITAI, FILE_BUTAI, FILE_KAIDAN, FILE_DANSHIN_RANKO_TEX, FILE_BARON_TEX, FILE_OTUKITAI_UNI_TEX, FILE_BUTAI_LIGHT_TEX, 0,
 };
 // clang-format on
@@ -292,7 +292,7 @@ void song_demo_setup(Task *task, ObjSolid *obj)
     key->near = 10.0f;
 
     work->viewport = key->vp;
-    key->vp = &g_default_viewport;
+    key->vp = &g_anime_default_viewport;
     (*gauge_hide)();
     task->Etimer = 0;
     (*tsk_chg)(song_demo_main);
@@ -337,9 +337,9 @@ void song_demo_main(Task *task, ObjSolid *obj)
                 (*dracam_move_ipos)(DEMO_DRACAM, 471.0f, -15.0f, 19.0f);
                 (*dracam_set_steps)(DEMO_DRACAM, 5.0f);
 #ifdef EUROPE
-                (*dracam_move_pos_path)(DEMO_DRACAM, 2, eye_path, 1.0f, 175);
+                (*dracam_move_pos_path)(DEMO_DRACAM, 2, g_song_demo_eye_path, 1.0f, 175);
 #else
-                (*dracam_move_pos_path)(DEMO_DRACAM, 2, eye_path, 1.0f, 210);
+                (*dracam_move_pos_path)(DEMO_DRACAM, 2, g_song_demo_eye_path, 1.0f, 210);
 #endif
             }
 
@@ -1412,7 +1412,7 @@ void song_demo_butai_light_scroll_by(Task *task, int scroll)
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
     task->Ebutai_light_scroll_t = (task->Ebutai_light_scroll_t + scroll) & 0xFF;
-    (*ene_util_2_scroll_dl_make)(1, 0, 0, 0, 0x60, g_scroll_dl, task->Ebutai_light_dl, 0,
+    (*ene_util_2_scroll_dl_make)(1, 0, 0, 0, 0x60, g_ene_util_2_scroll_dl, task->Ebutai_light_dl, 0,
                                  model->SegWave[1].data - FILE_SEGMENT_INDEX_ADDR(1)
                                      + (unsigned int)g_butai_light_tex_1,
                                  G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, task->Ebutai_light_scroll_s,
@@ -1423,7 +1423,7 @@ void song_demo_load_files(void)
 {
     (*osViSetSpecialFeatures)(OS_VI_DITHER_FILTER_ON);
     (*SdSet2)(SD_ALL_OFF);
-    (*wave_uty_load_list)(files);
+    (*wave_uty_load_list)(g_song_demo_files);
 }
 
 void song_demo_clear_files(void)

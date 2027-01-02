@@ -23,35 +23,35 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange kadomatu_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_3_kadomatu_ranges[ENE_RANGE_COUNT] = {
     { kadomatu_near, 200 },
     { kadomatu_mid, 300 },
     { kadomatu_far, 500 },
     { kadomatu_far, 1 },
 };
 
-static EneRange syouyu_uo_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_3_syouyu_uo_ranges[ENE_RANGE_COUNT] = {
     { syouyu_uo_move_start, 120 },
     { syouyu_uo_move_start, 120 },
     { syouyu_uo_move_start, 120 },
     { syouyu_uo_move_start, 2 },
 };
 
-static EneRange kabukimono_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_3_kabukimono_ranges[ENE_RANGE_COUNT] = {
     { kabukimono_near, 90 },
     { kabukimono_stop, 200 },
     { kabukimono_far_step, 300 },
     { kabukimono_far_step, 2 },
 };
 
-static EneRange musical_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_3_musical_ranges[ENE_RANGE_COUNT] = {
     { musical_near, 100 },
     { musical_mid, 150 },
     { musical_far, 200 },
     { musical_far, 2 },
 };
 
-static EneRange kitune_omen_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_3_kitune_omen_ranges[ENE_RANGE_COUNT] = {
     { kitune_omen_near, 100 },
     { kitune_omen_stop, 200 },
     { kitune_omen_stop, 200 },
@@ -78,7 +78,7 @@ void kadomatu_init(Task *task, ObjSolid *obj)
     (*ene_move_ground_set)(task);
     (*ene_util_set_hit_cylinder)(task, 60, 120, 0);
     (*ene_util_set_atk_sphere)(task, 30, 15, 0);
-    (*ene_move_range_init)(task, kadomatu_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_3_kadomatu_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -276,7 +276,7 @@ void syouyu_uo_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 5, 0);
 
     obj->sx = obj->sy = obj->sz = 0.1f;
-    (*ene_move_range_init)(task, syouyu_uo_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_3_syouyu_uo_ranges, 0);
     (*ene_move_range_check)(task, 1, 1);
 }
 
@@ -935,7 +935,7 @@ void kabukimono_init(Task *task, ObjSolid *obj)
 
     (*ene_util_shadow_create)(task, 10, 0);
 
-    (*ene_move_range_init)(task, kabukimono_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_3_kabukimono_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -1276,7 +1276,7 @@ void musical_init(Task *task, ObjSolid *obj)
     (*ene_util_set_atk_sphere)(task, 100, 100, 0);
     (*ene_move_ground_set)(task);
     (*ene_util_shadow_create)(task, 15, 0);
-    (*ene_move_range_init)(task, musical_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_3_musical_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -1555,7 +1555,7 @@ void kitune_omen_init(Task *task, ObjSolid *obj)
     g_ene_mgr.limits[0] = 20;
     (*ene_util_shadow_create)(task, 10, 0);
     obj->sx = obj->sy = obj->sz = 0.1f;
-    (*ene_move_range_init)(task, kitune_omen_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_3_kitune_omen_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 

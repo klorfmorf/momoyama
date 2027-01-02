@@ -16,7 +16,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EntryPoint entry_points[16] = {
+EntryPoint g_warp_entry_points[16] = {
     { 350, -440, 0, 57, 512, 19 },
     { 300, 730, 222, 334, 135, 19 },
     { 358, 150, 171, -55, 512, 19 },
@@ -94,7 +94,7 @@ void warp_to_sas_training(void)
 
 int warp_try_to_world_map(void)
 {
-    if (g_sys->stage_group != STAGE_GROUP_ROAD && g_sys->stage_group != STAGE_GROUP_TOWN) {
+    if (g_sys->stage_group != STAGE_GROUP_DOUCHU && g_sys->stage_group != STAGE_GROUP_MACHI) {
         return 0;
     }
 
@@ -111,7 +111,7 @@ void warp_to_world_map(void)
 
 void warp_to_entry_point(unsigned char index)
 {
-    EntryPoint *params = &entry_points[index];
+    EntryPoint *params = &g_warp_entry_points[index];
 
     g_sys->next_stage_no = params->stage_no;
     g_sys->next_pos.x = params->x;

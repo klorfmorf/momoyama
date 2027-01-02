@@ -35,14 +35,14 @@ typedef enum ComebackDemoStep {
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f taisanbar_path[4] = {
+Vec3f g_comeback_demo_taisanbar_path[4] = {
     { 26.0f, 179.0f, -657.0f },
     { 85.0f, 389.0f, -437.0f },
     { 215.0f, 496.0f, -126.0f },
     { 452.0f, 670.0f, -1.0f },
 };
 
-static Vec3f kashiwagi_path[4] = {
+Vec3f g_comeback_demo_kashiwagi_path[4] = {
     { 1732.0f, 434.0f, 5.0f },
     { 1711.0f, 316.0f, 40.0f },
     { 2131.0f, 362.0f, 107.0f },
@@ -212,7 +212,7 @@ void comeback_demo_kashiwagi(Task *task, ObjSolid *obj)
                 (*dracam_move_ipos)(work->cam, task->Eplayer->tx, task->Eplayer->ty,
                                     task->Eplayer->tz);
                 (*dracam_set_steps)(work->cam, 5.0f);
-                (*dracam_move_pos_path)(work->cam, 2, kashiwagi_path, 1.0f, 60);
+                (*dracam_move_pos_path)(work->cam, 2, g_comeback_demo_kashiwagi_path, 1.0f, 60);
             }
 
             moving = (*dracam_is_moving)(work->cam);
@@ -411,7 +411,7 @@ void comeback_demo_taisanbar(Task *task, ObjSolid *obj)
                 (*dracam_move_ipos)(work->cam, task->Eplayer->tx, task->Eplayer->ty,
                                     task->Eplayer->tz);
                 (*dracam_set_steps)(work->cam, 5.0f);
-                (*dracam_move_pos_path)(work->cam, 2, taisanbar_path, 1.0f, 60);
+                (*dracam_move_pos_path)(work->cam, 2, g_comeback_demo_taisanbar_path, 1.0f, 60);
             }
 
             moving = (*dracam_is_moving)(work->cam);

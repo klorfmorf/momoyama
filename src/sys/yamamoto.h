@@ -109,12 +109,12 @@ ObjSolid *yamamoto_alloc_solid_back(void *task, int priority);
 void dbprint(void);
 void yamamoto_print_solid(ObjSolid *obj);
 
-extern AnimeCam g_link2D_cam;
+extern AnimeCam g_yamamoto_link2D_cam;
 extern int g_yamamoto_font_width;
 extern int g_yamamoto_font_space_x;
-extern Gfx g_fill_dl[];
-extern Gfx g_empty_dl[];
-extern short g_dispname_id;
-extern ObjSpriteTex g_tex_table[40];
+extern Gfx g_yamamoto_fill_dl[];
+extern Gfx g_yamamoto_empty_dl[];
+extern short g_yamamoto_dispname_id;
+extern ObjSpriteTex g_yamamoto_tex_table[40];
 
 #endif  // SYS_YAMAMOTO_H

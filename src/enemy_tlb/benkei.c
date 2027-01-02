@@ -28,7 +28,7 @@
 #include "sys/yamamoto.h"
 #include "files/enums.h"
 #include "gfx/benkei/benkei.h"
-#include "gfx/shugyo_UNI_TEX/shugyo_UNI_TEX.h"
+#include "gfx/shugyo_uni_tex/shugyo_uni_tex.h"
 
 typedef enum BowlingState {
     BOWLING_INIT = 0,
@@ -80,12 +80,12 @@ typedef enum BenkeiState {
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
+unsigned short g_benkei_waves[] = { FILE_SHUGYO_UNI_TEX, 0 };
 // clang-format on
 
-static int tex_0;
-static int tex_1;
-static int tex_2;
+int g_benkei_vram_tex_0;
+int g_benkei_vram_tex_1;
+int g_benkei_vram_tex_2;
 
 Task *benkei_start_task(Task *parent, TaskFunc func, unsigned char category, unsigned short file_id)
 {
@@ -101,21 +101,24 @@ Task *benkei_start_task(Task *parent, TaskFunc func, unsigned char category, uns
 
 void benkei_load_files(void)
 {
-    (*wave_uty_load_list)(waves);
+    (*wave_uty_load_list)(g_benkei_waves);
 }
 
 void benkei_tinfo_load_sprites(void)
 {
-    tex_0 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_1, FILE_SHUGYO_UNI_TEX);
-    tex_1 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_2, FILE_SHUGYO_UNI_TEX);
-    tex_2 = (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_UNI_TEX_tex_3, FILE_SHUGYO_UNI_TEX);
+    g_benkei_vram_tex_0 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_1, FILE_SHUGYO_UNI_TEX);
+    g_benkei_vram_tex_1 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_2, FILE_SHUGYO_UNI_TEX);
+    g_benkei_vram_tex_2 =
+        (*yamamoto_alloc_tex)(64, 32, 16, 0, g_shugyo_uni_tex_tex_3, FILE_SHUGYO_UNI_TEX);
 }
 
 void benkei_tinfo_free_sprites(void)
 {
-    (*yamamoto_free_tex)(tex_0);
-    (*yamamoto_free_tex)(tex_1);
-    (*yamamoto_free_tex)(tex_2);
+    (*yamamoto_free_tex)(g_benkei_vram_tex_0);
+    (*yamamoto_free_tex)(g_benkei_vram_tex_1);
+    (*yamamoto_free_tex)(g_benkei_vram_tex_2);
 }
 
 void benkei_tinfo_task(Task *task, ObjSolid *obj)
@@ -132,10 +135,10 @@ void benkei_tinfo_task(Task *task, ObjSolid *obj)
     (*yamamoto_clear_sp_screen)(L->sprite);
 
     for (i = 0; i < L->icons; i++) {
-        (*write_sprite)(L->sprite, 185 + i * 32, 8, 32, 32, tex_2, 32, 0);
+        (*write_sprite)(L->sprite, 185 + i * 32, 8, 32, 32, g_benkei_vram_tex_2, 32, 0);
     }
 
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_benkei_vram_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
     gfx = L->dl;
     L->model->init_glist = (Gfx *)((unsigned int)gfx | ANIME_GLIST_COPY);
@@ -241,10 +244,10 @@ Task *benkei_tinfo_create(Task *parent, int x, int y, int draw_list)
         return NULL;
     }
 
-    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, tex_1, 32, 0);
-    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 112, 19, 32, 16, g_benkei_vram_tex_1, 32, 0);
+    (*write_sprite)(L->frame_sprite, 144, 19, 32, 16, g_benkei_vram_tex_1, 32, 0);
     (*yamamoto_finish_sp_screen)(L->frame_sprite);
-    (*write_sprite)(L->sprite, 119, 9, 56, 32, tex_0, 0, 0);
+    (*write_sprite)(L->sprite, 119, 9, 56, 32, g_benkei_vram_tex_0, 0, 0);
     (*yamamoto_finish_sp_screen)(L->sprite);
 
     return task;

@@ -29,72 +29,72 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f castle_eye_points[4] = {
+Vec3f g_opening_castle_eye_points[4] = {
     { 0.0f, 250.0f, 150.0f },
     { -50.0f, 250.0f, 150.0f },
     { -80.0f, 250.0f, 100.0f },
     { -80.0f, 250.0f, 85.0f },
 };
 
-static SplinePath castle_eye_path = { 1, 2, 1.0f, castle_eye_points };
+SplinePath g_opening_castle_eye_path = { 1, 2, 1.0f, g_opening_castle_eye_points };
 
-static Vec3f battleship_eye_points[4] = {
+Vec3f g_opening_battleship_eye_points[4] = {
     { 0.0f, 207.5884f, -970.811f },
     { 0.0f, 60.6491f, -396.724f },
     { 0.0f, 425.0582f, 708.385f },
     { 0.0f, 607.2626f, 886.6285f },
 };
 
-static SplinePath battleship_eye_path = { 1, 2, 1.0f, battleship_eye_points };
+SplinePath g_opening_battleship_eye_path = { 1, 2, 1.0f, g_opening_battleship_eye_points };
 
-static Vec3f western_castle_eye_points[4] = {
+Vec3f g_opening_western_castle_eye_points[4] = {
     { -50.0f, 250.0f, 150.0f },
     { -80.0f, 250.0f, 100.0f },
     { -100.0f, 250.0f, 50.0f },
     { -100.0f, 250.0f, 0.0f },
 };
 
-static SplinePath western_castle_eye_path = { 1, 2, 1.0f, western_castle_eye_points };
+SplinePath g_opening_western_castle_eye_path = { 1, 2, 1.0f, g_opening_western_castle_eye_points };
 
-static unsigned short vram_files[] = { FILE_SC_OPING_TLB, FILE_OPENING_EBISUMARU, FILE_KSMOKE, FILE_LBALL, 0 };
+unsigned short g_opening_vram_files[] = { FILE_SC_OPING_TLB, FILE_OPENING_EBISUMARU, FILE_KSMOKE, FILE_LBALL, 0 };
 
-static unsigned short battleship_files[] = { FILE_SENKAN, FILE_OPENING_SIRO, 0 };
+unsigned short g_opening_battleship_files[] = { FILE_SENKAN, FILE_OPENING_SIRO, 0 };
 
-static unsigned short opening_chr_files[] = { FILE_TOMBI, FILE_TOWNSFOLK_RED_WOMAN, FILE_TOWNSFOLK_OLD_MAN, FILE_TOWNSFOLK_BOY, FILE_TOWNSFOLK_BLUE_MAN, FILE_TOWNSFOLK_BROWN_MAN, FILE_DANGO_PLATE, FILE_DOOR_DOTYU_UNI_TEX, FILE_OOEDO_TOBIRA, FILE_EDO_TOBIRA, 0 };
+unsigned short g_opening_chr_files[] = { FILE_TOMBI, FILE_TOWNSFOLK_RED_WOMAN, FILE_TOWNSFOLK_OLD_MAN, FILE_TOWNSFOLK_BOY, FILE_TOWNSFOLK_BLUE_MAN, FILE_TOWNSFOLK_BROWN_MAN, FILE_DANGO_PLATE, FILE_DOOR_DOTYU_UNI_TEX, FILE_OOEDO_TOBIRA, FILE_EDO_TOBIRA, 0 };
 
-static unsigned short battleship_interior_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
+unsigned short g_opening_battleship_interior_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
 
-static unsigned short battleship_interior_step_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
+unsigned short g_opening_battleship_interior_step_files[] = { FILE_OPENING_DANSHIN_RANKO, 0 };
 
-static unsigned short castle_files[] = { FILE_OPENING_LORD_PRINCESS, FILE_362, 0 };
+unsigned short g_opening_castle_files[] = { FILE_OPENING_LORD_PRINCESS, FILE_362, 0 };
 
 // <<<<< bss >>>>>
-static AnimeCam cam;
-static int stage_nai_no;
+AnimeCam g_opening_cam;
+int g_opening_stage_nai_no;
 Gfx *g_opening_ldl;
-static Gfx *ldl_buffers[2];
-static Gfx ldl_buf_0[1000];
-static Gfx ldl_buf_1[1000];
-static Gfx *ldl_top;
+Gfx *g_opening_ldl_bufs[2];
+Gfx g_opening_ldl_buf_0[1000];
+Gfx g_opening_ldl_buf_1[1000];
+Gfx *g_opening_ldl_top;
 // clang-format on
 
 void opening_ldl_start(void)
 {
-    int size = (unsigned int)g_opening_ldl - (unsigned int)ldl_top;
+    int size = (unsigned int)g_opening_ldl - (unsigned int)g_opening_ldl_top;
 
-    if (size > sizeof(ldl_buf_0)) {
+    if (size > sizeof(g_opening_ldl_buf_0)) {
         PRINTF(("Error: local display list buffer over! \n"));
         PRINTF(("  local display list size = %d \n", size));
     }
 
-    ldl_top = g_opening_ldl = ldl_buffers[g_sys->cur_graphics_pool];
+    g_opening_ldl_top = g_opening_ldl = g_opening_ldl_bufs[g_sys->cur_graphics_pool];
 }
 
 void opening_ldl_init(void)
 {
-    ldl_buffers[0] = ldl_buf_0;
-    ldl_buffers[1] = ldl_buf_1;
-    ldl_top = g_opening_ldl = ldl_buffers[g_sys->cur_graphics_pool];
+    g_opening_ldl_bufs[0] = g_opening_ldl_buf_0;
+    g_opening_ldl_bufs[1] = g_opening_ldl_buf_1;
+    g_opening_ldl_top = g_opening_ldl = g_opening_ldl_bufs[g_sys->cur_graphics_pool];
 }
 
 void opening_fade_main(Task *fade, ObjSolid *obj)
@@ -257,12 +257,12 @@ void opening_load_vram(void)
     PRINTF(("opening: vram の展開 \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(vram_files);
+    wave_uty_load_list(g_opening_vram_files);
 }
 
 void opening_load_battleship(void)
 {
-    wave_uty_load_list(battleship_files);
+    wave_uty_load_list(g_opening_battleship_files);
 }
 
 void opening_clear_battleship(void)
@@ -278,7 +278,7 @@ void opening_load_chr(void)
     PRINTF(("opening: 町人 \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
     SdSet2(SD_ALL_OFF);
-    wave_uty_load_list(opening_chr_files);
+    wave_uty_load_list(g_opening_chr_files);
 }
 
 void opening_clear_tombi(void)
@@ -289,13 +289,13 @@ void opening_clear_tombi(void)
 void opening_load_battleship_interior(void)
 {
     PRINTF(("桃戦艦内部: 分割転送 \n"));
-    wave_uty_load_list(battleship_interior_files);
+    wave_uty_load_list(g_opening_battleship_interior_files);
 }
 
 int opening_load_battleship_interior_step(void)
 {
     PRINTF(("桃戦艦内部:\n"));
-    return wave_uty_load_step(battleship_interior_step_files);
+    return wave_uty_load_step(g_opening_battleship_interior_step_files);
 }
 
 void opening_clear_battleship_interior(void)
@@ -307,7 +307,7 @@ void opening_load_castle(void)
 {
     PRINTF(("爆破光１: \n"));
     osViSetSpecialFeatures(OS_VI_DITHER_FILTER_ON);
-    wave_uty_load_list(castle_files);
+    wave_uty_load_list(g_opening_castle_files);
 }
 
 void opening_clear_castle(void)
@@ -360,7 +360,7 @@ void opening_main(Task *opening, ObjSolid *obj)
             L->timer = 0;
             L->state = 3;
 
-            switch (stage_nai_no) {
+            switch (g_opening_stage_nai_no) {
                 case 1:
                     L->timer = OPENING_FRAMES(449);
                     L->state = 10;
@@ -439,13 +439,13 @@ void opening_main(Task *opening, ObjSolid *obj)
                 dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
                 dracam_move_ipos(L->camera, 20.0f, 20.0f, -400.0f);
                 dracam_move_pos(L->camera, 20.0f, 20.0f, -100.0f);
-                dracam_copy_cam(L->camera, &cam);
-                g_sys->skybox_fallback_view = &cam;
+                dracam_copy_cam(L->camera, &g_opening_cam);
+                g_sys->skybox_fallback_view = &g_opening_cam;
             }
             break;
 
         case 6:
-            cam.at.y -= 0.8;
+            g_opening_cam.at.y -= 0.8;
 
             if (L->timer == OPENING_FRAMES(120)) {
                 dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
@@ -465,7 +465,7 @@ void opening_main(Task *opening, ObjSolid *obj)
             break;
 
         case 7:
-            cam.at.y -= 0.8;
+            g_opening_cam.at.y -= 0.8;
             dracam_set_steps(L->camera, OPENING_FRAMES(240.0f));
             dracam_move_ipos(L->camera, 20.0f, 12.0f, 0.0f);
             dracam_move_pos(L->camera, 20.0f, 5.0f, 80.0f);
@@ -865,7 +865,8 @@ void opening_main(Task *opening, ObjSolid *obj)
                 L->timer = 0;
                 L->state = 18;
                 dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
-                dracam_move_pos_path(L->camera, 2, castle_eye_points, 1.0f, OPENING_FRAMES(500));
+                dracam_move_pos_path(L->camera, 2, g_opening_castle_eye_points, 1.0f,
+                                     OPENING_FRAMES(500));
             }
             break;
 
@@ -993,7 +994,7 @@ void opening_main(Task *opening, ObjSolid *obj)
             dralig_set_color(L->light, 255, 255, 255);
             dralig_set_ambient(L->light, 0x60, 0x60, 0x60);
 
-            spline_get_pos(&point, &battleship_eye_path, 0.0f);
+            spline_get_pos(&point, &g_opening_battleship_eye_path, 0.0f);
             dracam_set_view(L->camera, 0xDC0);
             dracam_set_ipos(L->camera, 0.0f, 353.671 * 0.305, -1139.84 * 0.305);
             dracam_set_pos(L->camera, point.x * 0.305, point.y * 0.305, point.z * 0.305);
@@ -1004,10 +1005,10 @@ void opening_main(Task *opening, ObjSolid *obj)
 
         case 23:
             if (L->timer < OPENING_FRAMES(500)) {
-                spline_get_pos(&point, &battleship_eye_path, (float)L->timer / 600.0);
+                spline_get_pos(&point, &g_opening_battleship_eye_path, (float)L->timer / 600.0);
                 dracam_set_steps(L->camera, OPENING_FRAMES(20.0f));
             } else {
-                spline_get_pos(&point, &battleship_eye_path, 1.0f);
+                spline_get_pos(&point, &g_opening_battleship_eye_path, 1.0f);
                 dracam_set_steps(L->camera, OPENING_FRAMES(160.0f));
             }
 
@@ -1349,7 +1350,7 @@ void opening_main(Task *opening, ObjSolid *obj)
         case 30:
             if (L->timer > 0 && L->timer < OPENING_FRAMES(420)) {
                 i = L->timer;
-                spline_get_pos(&point, &western_castle_eye_path, (float)i / 600.0);
+                spline_get_pos(&point, &g_opening_western_castle_eye_path, (float)i / 600.0);
                 dracam_set_steps(L->camera, OPENING_FRAMES(10.0f));
                 dracam_move_pos(L->camera, point.x, point.y, point.z);
             }
@@ -1570,14 +1571,14 @@ void opening_entry_main(Task *entry, ObjSolid *obj)
 
     switch (L->state) {
         case 0:
-            stage_nai_no = g_sys->stage_nai_no;
+            g_opening_stage_nai_no = g_sys->stage_nai_no;
             PRINTF(("OPENING_START:\n"));
 
-            if (stage_nai_no < 8) {
+            if (g_opening_stage_nai_no < 8) {
                 opening_create(entry);
-            } else if (stage_nai_no < 15) {
+            } else if (g_opening_stage_nai_no < 15) {
                 geton_create(entry);
-            } else if (stage_nai_no < 28) {
+            } else if (g_opening_stage_nai_no < 28) {
                 ending_create(entry);
             }
 

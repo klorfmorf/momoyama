@@ -12,7 +12,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static StageSelectEntry start_pos[620] = {
+StageSelectEntry g_stage_select_start_pos[620] = {
     { 130, -75, 300, 768, 16 },
     { -150, -80, -130, 0, 16 },
     { -165, -75, 0, 256, 16 },
@@ -643,11 +643,11 @@ static StageSelectEntry start_pos[620] = {
     { 0, 0, 0, 0, 0 },
 };
 
-static unsigned int pl = 0;
+unsigned int g_stage_select_pl = 0;
 
-static unsigned int group_cursor = 0;
+unsigned int g_stage_select_group_cursor = 0;
 
-static unsigned int unused[2] = {
+unsigned int g_stage_select_unused[2] = {
     0x00000000, 0x00000000,
 };
 
@@ -666,7 +666,7 @@ void stage_select_init_pl(void)
 {
     osViBlack(0);
     string_clear_all();
-    pl = g_stats.character;
+    g_stage_select_pl = g_stats.character;
     string_set_text(0, "PLAYER SELECT", 112, 48);
     game_step_next_sub();
 }
@@ -676,25 +676,25 @@ void stage_select_choose_pl(void)
     char *names[5] = { "GOEMON   ", "EBISUMARU", "SASKE    ", "YAE      ", NULL };
 
     if (g_sys->controller[0].btn_pressed & U_JPAD) {
-        if (pl == 0) {
-            pl = 4;
+        if (g_stage_select_pl == 0) {
+            g_stage_select_pl = 4;
         }
 
-        if (pl == 0) {
-            pl = 4;
+        if (g_stage_select_pl == 0) {
+            g_stage_select_pl = 4;
         }
 
-        pl--;
+        g_stage_select_pl--;
     }
 
     if (g_sys->controller[0].btn_pressed & D_JPAD) {
-        pl++;
+        g_stage_select_pl++;
     }
-    if (pl >= 4) {
-        pl = 0;
+    if (g_stage_select_pl >= 4) {
+        g_stage_select_pl = 0;
     }
 
-    string_set_text(3, names[pl], 136, 96);
+    string_set_text(3, names[g_stage_select_pl], 136, 96);
 
     if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
@@ -709,7 +709,7 @@ void stage_select_choose_pl(void)
 void stage_select_init_group(void)
 {
     string_clear_all();
-    group_cursor = g_sys->stage_group + 1;
+    g_stage_select_group_cursor = g_sys->stage_group + 1;
     g_sys->mode_frame_count = 0;
     game_step_next_sub();
 }
@@ -722,25 +722,26 @@ void stage_select_choose_group(void)
         "OPENING", "GOPENING", "BOSS3D_OP", "DIARY", "GOETEAM", "GAMEOVER", NULL,
     };
 
-    string_set_text(1, "0", 128, group_cursor * 15 + 24);
+    string_set_text(1, "0", 128, g_stage_select_group_cursor * 15 + 24);
 
     if ((g_sys->controller[0].btn_pressed | g_sys->controller[1].btn_pressed) & U_JPAD) {
-        if (group_cursor == 0) {
-            group_cursor = 13;
+        if (g_stage_select_group_cursor == 0) {
+            g_stage_select_group_cursor = 13;
         } else {
-            group_cursor--;
+            g_stage_select_group_cursor--;
         }
     }
 
     if ((g_sys->controller[1].btn_pressed | g_sys->controller[0].btn_pressed) & D_JPAD) {
-        group_cursor++;
-        if (modes[group_cursor] == NULL) {
-            group_cursor = 0;
+        g_stage_select_group_cursor++;
+        if (modes[g_stage_select_group_cursor] == NULL) {
+            g_stage_select_group_cursor = 0;
         }
     }
 
     while (modes[i] != NULL) {
-        string_set_text(i + 2, modes[i], (i == group_cursor) ? 136 : 144, i * 15 + 24);
+        string_set_text(i + 2, modes[i], (i == g_stage_select_group_cursor) ? 136 : 144,
+                        i * 15 + 24);
         i++;
     }
 
@@ -750,19 +751,19 @@ void stage_select_choose_group(void)
 
     if ((g_sys->controller[1].btn_pressed | g_sys->controller[0].btn_pressed)
         & (A_BUTTON | START_BUTTON)) {
-        if (group_cursor == 0) {
-            group_cursor = 0xFF;
+        if (g_stage_select_group_cursor == 0) {
+            g_stage_select_group_cursor = 0xFF;
             stage_select_start();
             return;
         }
 
-        g_sys->stage_group = group_cursor - 1;
+        g_sys->stage_group = g_stage_select_group_cursor - 1;
         PRINTF(("COMAND_STAGE %d\n", g_sys->stage_group));
 
         switch (g_sys->stage_group) {
-            case STAGE_GROUP_CASTLE:
-            case STAGE_GROUP_ROAD:
-            case STAGE_GROUP_TOWN:
+            case STAGE_GROUP_SIRO:
+            case STAGE_GROUP_DOUCHU:
+            case STAGE_GROUP_MACHI:
             case STAGE_GROUP_SHOP:
             case STAGE_GROUP_BOMBER:
             case STAGE_GROUP_BOSS3D:
@@ -839,7 +840,7 @@ void stage_select_choose_nai_no(void)
     char *digits[11] = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", " " };
 
     unsigned short first_stage[12] = {
-        STAGE_FIRST_CASTLE,  STAGE_FIRST_ROAD,      STAGE_FIRST_TOWN,      STAGE_FIRST_SHOP,
+        STAGE_FIRST_SIRO,    STAGE_FIRST_DOUCHU,    STAGE_FIRST_MACHI,     STAGE_FIRST_SHOP,
         STAGE_FIRST_BOMBER,  STAGE_FIRST_BOSS3D,    STAGE_FIRST_WORLD_MAP, STAGE_FIRST_OP,
         STAGE_FIRST_GAME_OP, STAGE_FIRST_BOSS3D_OP, STAGE_FIRST_DIARY,     STAGE_FIRST_GAMEOVER
     };
@@ -940,11 +941,11 @@ void stage_select_choose_nai_no(void)
 
 void stage_select_start(void)
 {
-    if (group_cursor != 0xFF) {
+    if (g_stage_select_group_cursor != 0xFF) {
         g_sys->used_stage_select = 1;
         g_save.stage_no = g_sys->stage_no;
         g_save.stage_group = g_sys->stage_group;
-        g_stats.character = pl;
+        g_stats.character = g_stage_select_pl;
         stage_select_set_save_pos();
         save_init_impact();
         game_step_set(GAME_STEP_START_SAVED);
@@ -955,13 +956,14 @@ void stage_select_start(void)
 
 void stage_select_set_save_pos(void)
 {
-    if (start_pos[g_sys->stage_no].x != 0 || start_pos[g_sys->stage_no].y != 0
-        || start_pos[g_sys->stage_no].z != 0) {
-        g_save.x = start_pos[g_sys->stage_no].x;
-        g_save.y = start_pos[g_sys->stage_no].y;
-        g_save.z = start_pos[g_sys->stage_no].z;
-        g_save.pl_yaw = start_pos[g_sys->stage_no].pl_yaw;
-        g_save.cam_yaw = start_pos[g_sys->stage_no].cam_yaw;
+    if (g_stage_select_start_pos[g_sys->stage_no].x != 0
+        || g_stage_select_start_pos[g_sys->stage_no].y != 0
+        || g_stage_select_start_pos[g_sys->stage_no].z != 0) {
+        g_save.x = g_stage_select_start_pos[g_sys->stage_no].x;
+        g_save.y = g_stage_select_start_pos[g_sys->stage_no].y;
+        g_save.z = g_stage_select_start_pos[g_sys->stage_no].z;
+        g_save.pl_yaw = g_stage_select_start_pos[g_sys->stage_no].pl_yaw;
+        g_save.cam_yaw = g_stage_select_start_pos[g_sys->stage_no].cam_yaw;
     } else {
         g_save.x = 0;
         g_save.y = 0;

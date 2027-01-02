@@ -1,3 +1,6 @@
+pal_red_colors = 0x8005B6A0; // size:0x30 raw:8x3
+pal_red_green_colors = 0x8005B6D8; // size:0x200 raw:16x16
+pal_blue_colors = 0x8005B8D8; // size:0x48 raw:12x3
 I4_window_large = 0x8005BDC0; // size:0x2400 raw:256x72
 I4_window_small = 0x8005E1C0; // size:0x2400 raw:256x72
 I4_window_medium = 0x800605C0; // size:0x2400 raw:256x72

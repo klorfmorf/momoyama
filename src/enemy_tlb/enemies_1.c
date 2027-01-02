@@ -22,42 +22,42 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange daruma_san_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_daruma_san_ranges[ENE_RANGE_COUNT] = {
     { daruma_san_wait_pl, 100 },
     { daruma_san_wait_pl, 100 },
     { daruma_san_land, 200 },
     { daruma_san_turn_home, 0 },
 };
 
-static EneRange oba_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_oba_ranges[ENE_RANGE_COUNT] = {
     { oba_stop, 1000 },
     { oba_stop, 1000 },
     { oba_turn_start, 1000 },
     { oba_turn_home, 0 },
 };
 
-static EneRange take_hebi_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_take_hebi_ranges[ENE_RANGE_COUNT] = {
     { take_hebi_chase, 150 },
     { take_hebi_chase, 150 },
     { take_hebi_wander, 350 },
     { take_hebi_turn_home, 0 },
 };
 
-static EneRange sumotako_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_sumotako_ranges[ENE_RANGE_COUNT] = {
     { sumotako_follow_start, 100 },
     { sumotako_follow_start, 100 },
     { sumotako_sway_start, 300 },
     { sumotako_return_start, 0 },
 };
 
-static EneRange hikeshi_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_hikeshi_ranges[ENE_RANGE_COUNT] = {
     { hikeshi_crouch, 200 },
     { hikeshi_crouch, 200 },
     { hikeshi_drop_start, 300 },
     { hikeshi_turn_home, 0 },
 };
 
-static EneRange danser_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_1_danser_ranges[ENE_RANGE_COUNT] = {
     { danser_hop_start, 100 },
     { danser_hop_start, 100 },
     { danser_turn_home, 200 },
@@ -97,7 +97,7 @@ void daruma_san_init(Task *task, ObjSolid *obj)
     (*ene_move_ground_set)(task);
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_col_size)(task, 10, 7, 7, 0);
-    (*ene_move_range_init)(task, daruma_san_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_daruma_san_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -268,7 +268,7 @@ void oba_init(Task *task, ObjSolid *obj)
                               | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
     (*ene_util_set_anim)(task, 0, 1.0f, 1);
     obj->sx = obj->sy = obj->sz = 0.4f;
-    (*ene_move_range_init)(task, oba_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_oba_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -353,7 +353,7 @@ void take_hebi_init(Task *task, ObjSolid *obj)
     (*ene_util_set_hit_cylinder)(task, 200, 30, 0);
     (*ene_util_set_atk_sphere)(task, 50, 0, 0);
     (*ene_util_shadow_create)(task, 10, 0);
-    (*ene_move_range_init)(task, take_hebi_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_take_hebi_ranges, 0);
     (*ene_util_set_tex)(task, (unsigned int)g_take_hebi_tex_1, 3, 2);
     (*ene_util_set_hit_model)(task, 1);
     (*ene_move_range_check)(task, 0, 1);
@@ -418,7 +418,7 @@ void sumotako_init(Task *task, ObjSolid *obj)
     (*ene_util_set_anim)(task, 0, 1.0f / 3, 1);
     (*ene_util_shadow_create)(task, 10, 0);
     (*ene_util_set_col_size)(task, 40, 20, 20, -20);
-    (*ene_move_range_init)(task, sumotako_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_sumotako_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -503,7 +503,7 @@ void hikeshi_init(Task *task, ObjSolid *obj)
     (*ene_util_set_hit_cylinder)(task, 100, 50, -20);
     (*ene_util_set_atk_sphere)(task, 20, 60, 0);
     (*ene_util_set_col_size)(task, 20, 7, 7, 0);
-    (*ene_move_range_init)(task, hikeshi_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_hikeshi_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -695,7 +695,7 @@ void danser_set_sides(Task *task, ObjSolid *obj)
 {
     Task *part;
 
-    (*ene_move_range_init)(task, danser_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_1_danser_ranges, 0);
     part = (*apper_set)(task, 0x10F, ENE_CATEGORY_ENEMY);
     if (part != NULL) {
         PRINTF(("danser1set\n"));

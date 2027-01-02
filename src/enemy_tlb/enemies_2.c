@@ -27,14 +27,14 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange wagashi_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_2_wagashi_ranges[ENE_RANGE_COUNT] = {
     { wagashi_wait_start, 35 },
     { wagashi_turn_start, 140 },
     { wagashi_spin_start, 250 },
     { wagashi_turn_back_start, 0 },
 };
 
-static EneRange hannya_ranges[ENE_RANGE_COUNT] = {
+EneRange g_enemies_2_hannya_ranges[ENE_RANGE_COUNT] = {
     { hannya_near_init, 60 },
     { hannya_mid_init, 150 },
     { hannya_far_init, 200 },
@@ -853,7 +853,7 @@ void wagashi_init(Task *task, ObjSolid *obj)
     (*ene_util_shadow_create)(task, 20, 0);
     obj->sx = obj->sy = obj->sz = 0.15f;
 
-    (*ene_move_range_init)(task, wagashi_ranges, 0);
+    (*ene_move_range_init)(task, g_enemies_2_wagashi_ranges, 0);
     PRINTF(("Set [wagashi]\n"));
     (*ene_move_range_check)(task, 0, 1);
 }

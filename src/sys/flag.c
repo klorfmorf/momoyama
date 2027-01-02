@@ -8,10 +8,10 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned char temp[100];
-static unsigned char unused[4];
-static unsigned char temp_2[100];
-static unsigned char unused_2[4];
+unsigned char g_flag_temp[100];
+unsigned char g_flag_unused[4];
+unsigned char g_flag_temp_2[100];
+unsigned char g_flag_unused_2[4];
 
 // clang-format on
 
@@ -24,7 +24,7 @@ void flag_set_temp(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    temp[byte] |= mask;
+    g_flag_temp[byte] |= mask;
 }
 
 void flag_clear_temp(int index)
@@ -36,7 +36,7 @@ void flag_clear_temp(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    temp[byte] &= ~mask;
+    g_flag_temp[byte] &= ~mask;
 }
 
 unsigned char flag_test_temp(int index)
@@ -48,7 +48,7 @@ unsigned char flag_test_temp(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    return temp[byte] & mask;
+    return g_flag_temp[byte] & mask;
 }
 
 void flag_clear_all_temp(void)
@@ -56,7 +56,7 @@ void flag_clear_all_temp(void)
     int i;
 
     for (i = 0; i < 100; i++) {
-        temp[i] = 0;
+        g_flag_temp[i] = 0;
     }
 }
 
@@ -69,7 +69,7 @@ void flag_set_temp_2(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    temp_2[byte] |= mask;
+    g_flag_temp_2[byte] |= mask;
 }
 
 void flag_clear_temp_2(int index)
@@ -81,7 +81,7 @@ void flag_clear_temp_2(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    temp_2[byte] &= ~mask;
+    g_flag_temp_2[byte] &= ~mask;
 }
 
 unsigned char flag_test_temp_2(int index)
@@ -93,7 +93,7 @@ unsigned char flag_test_temp_2(int index)
     byte = index / 8;
     bit = index % 8;
     mask = 1 << bit;
-    return temp_2[byte] & mask;
+    return g_flag_temp_2[byte] & mask;
 }
 
 void flag_clear_all_temp_2(void)
@@ -101,7 +101,7 @@ void flag_clear_all_temp_2(void)
     int i;
 
     for (i = 0; i < 100; i++) {
-        temp_2[i] = 0;
+        g_flag_temp_2[i] = 0;
     }
 }
 

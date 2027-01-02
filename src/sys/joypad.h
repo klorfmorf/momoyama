@@ -31,11 +31,11 @@ void joypad_set_demo_keys(unsigned char port, DemoKey *keys);
 int joypad_init(void);
 void joypad_update(void);
 
-extern OSMesgQueue g_si_queue;
+extern OSMesgQueue g_joypad_si_queue;
 extern OSContStatus g_joypad_status[4];
-extern unsigned short g_btns_1p;
-extern unsigned char g_demo_rec;
-extern OSPfs g_pfs[4];
-extern unsigned char g_pak_state[4];
+extern unsigned short g_joypad_btns_1p;
+extern unsigned char g_joypad_demo_rec;
+extern OSPfs g_joypad_pfs[4];
+extern unsigned char g_joypad_pak_state[4];
 
 #endif  // SYS_JOYPAD_H

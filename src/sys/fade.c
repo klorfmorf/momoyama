@@ -12,7 +12,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short tex[64] = {
+unsigned short g_fade_tex[64] = {
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
@@ -23,11 +23,11 @@ static unsigned short tex[64] = {
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
 };
 
-static ObjSpritePart parts = { SPRITE_PART_END | SPRITE_PART_TEX | 1, 8, 8, 0, 0, 0, 0 };
+ObjSpritePart g_fade_parts = { SPRITE_PART_END | SPRITE_PART_TEX | 1, 8, 8, 0, 0, 0, 0 };
 
-static ObjSpriteTex textures[2] = {
-    { 8, 8, 16, 0, 0, tex, 0, 0 },
-    { 8, 8, 16, 0, 0, tex, 0, 0 },
+ObjSpriteTex g_fade_textures[2] = {
+    { 8, 8, 16, 0, 0, g_fade_tex, 0, 0 },
+    { 8, 8, 16, 0, 0, g_fade_tex, 0, 0 },
 };
 
 // clang-format on
@@ -111,8 +111,8 @@ void fade_create(Task *task)
 
     g_sys->fade = (ObjSprite *)task->obj_tail;
     fade = (ObjSprite *)task->obj_tail;
-    g_sys->sprite_tex_table = textures;
-    sprite_set_parts(fade, &parts);
+    g_sys->sprite_tex_table = g_fade_textures;
+    sprite_set_parts(fade, &g_fade_parts);
 
     fade->header.kind = OBJ_KIND_2D;
     fade->flags.scaled = 1;
@@ -147,8 +147,8 @@ void fade_create_color(Task *task)
 
     g_sys_real.color_fade = (ObjSprite *)task->obj_tail;
     fade = (ObjSprite *)task->obj_tail;
-    g_sys->sprite_tex_table = textures;
-    sprite_set_parts(fade, &parts);
+    g_sys->sprite_tex_table = g_fade_textures;
+    sprite_set_parts(fade, &g_fade_parts);
 
     fade->header.kind = OBJ_KIND_2D;
     fade->flags.scaled = 1;

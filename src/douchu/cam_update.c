@@ -15,10 +15,10 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned char obj_hidden = 0;
+unsigned char g_cam_update_obj_hidden = 0;
 
 // <<<<< bss >>>>>
-unsigned short g_pitch_target;
+unsigned short g_cam_update_pitch_target;
 unsigned char  g_cam_update_mode_req;
 
 // clang-format on
@@ -28,14 +28,14 @@ void cam_update_main(Task *task, ObjSolid *obj)
     AnimeCam *motion = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
     if (g_cam_obj->hidden != 0) {
-        obj_hidden = g_cam_obj->hidden;
+        g_cam_update_obj_hidden = g_cam_obj->hidden;
     }
 
     g_pl_1->Pjoy_cam_req = 0;
-    g_pl_move = g_cam_obj->Opl_dist;
+    g_cam_mode_pl_move = g_cam_obj->Opl_dist;
     g_cam_obj->Opl_dist = 0.0f;
 
-    if (g_pl_move < 0.0001
+    if (g_cam_mode_pl_move < 0.0001
         && (g_sys_real.pl_controller[0].stick_magnitude < 0.1
             || ((g_pl_1->Pcontrol->forced_move & 2) && g_pl_1->Pcontrol->forced_speed < 0.1))) {
         if (task->Cstill_frames != 0xFF) {
@@ -47,8 +47,8 @@ void cam_update_main(Task *task, ObjSolid *obj)
     }
 
     cam_mode_update_view(motion);
-    g_key_point_yaw = cam_mode_get_point_angle(task, motion);
-    g_key_yaw = trig_atan2f(motion->eye.z - motion->at.z, motion->eye.x - motion->at.x);
+    g_cam_mode_key_point_yaw = cam_mode_get_point_angle(task, motion);
+    g_cam_mode_key_yaw = trig_atan2f(motion->eye.z - motion->at.z, motion->eye.x - motion->at.x);
     task->exec[1] = (TaskFunc)((unsigned int)task->exec[1] & 0xFF7FFFFF);
 
     if (obj->hidden != 0 || task->Cactive == 0 || g_pl_1->Ptalk_fg >= 4
@@ -116,11 +116,11 @@ int cam_update_place_key(Task *task, AnimeCam *motion)
     angle = trig_atan2f(240.0f, 289.0f / trig_tanf(motion->fovy));
     scaled = (float)angle * 0.55;
     sin = trig_tanf(scaled);
-    dist = task->Clook_scale * (g_eye_dist * sin) / 256;
+    dist = task->Clook_scale * (g_cam_mode_eye_dist * sin) / 256;
     v.z = trig_sincosf(task->Clook_angle, &v.x);
     v.y = 0.0f;
     math_normalize(&v);
-    math_world_to_dir(&v, &out, &g_view_dir);
+    math_world_to_dir(&v, &out, &g_cam_mode_view_dir);
     out.z = 0.0f;
 
     if (task->Cmode != CAM_MODE_JOY_CAM) {
@@ -128,9 +128,9 @@ int cam_update_place_key(Task *task, AnimeCam *motion)
         target[1] = (g_pl_follow_obj->ty + g_pl_1_sld->ty) * 0.5 - motion->eye.y + 20.0;
         target[2] = g_pl_follow_obj->tz - motion->eye.z;
     } else {
-        target[0] = g_joy_cam_model->tx - motion->eye.x;
+        target[0] = g_pl_init_joy_cam_model->tx - motion->eye.x;
         target[1] = (g_pl_follow_obj->ty + g_pl_1_sld->ty) * 0.5 - motion->eye.y + 20.0;
-        target[2] = g_joy_cam_model->tz - motion->eye.z;
+        target[2] = g_pl_init_joy_cam_model->tz - motion->eye.z;
     }
 
     if (task->Clook_angle == task->Csettled_look_angle || task->Clook_blend_frames == 0) {
@@ -144,36 +144,36 @@ int cam_update_place_key(Task *task, AnimeCam *motion)
         task->Clook_blend_frames--;
     }
 
-    root = sqrtf(g_eye_dist * g_eye_dist - dist * dist * 0.25);
+    root = sqrtf(g_cam_mode_eye_dist * g_cam_mode_eye_dist - dist * dist * 0.25);
 
-    if (ABSF(g_eye_dist) < 0.00001) {
+    if (ABSF(g_cam_mode_eye_dist) < 0.00001) {
         return 0;
     }
 
-    q = dist * root / g_eye_dist;
+    q = dist * root / g_cam_mode_eye_dist;
     out.x = offset[0] * -q;
     out.y = offset[1] * -q;
     out.z = -dist * dist / (2 * root);
 
-    math_dir_to_world(&out, &v, &g_view_dir);
+    math_dir_to_world(&out, &v, &g_cam_mode_view_dir);
     target[0] += v.x;
     target[1] += v.y;
     target[2] += v.z;
 
     if (task->Ctarget_blend_frames != 0) {
-        target[0] =
-            (target[0] + g_eye_offset.x) / (task->Ctarget_blend_frames + 1.0f) - g_eye_offset.x;
-        target[1] =
-            (target[1] + g_eye_offset.y) / (task->Ctarget_blend_frames + 1.0f) - g_eye_offset.y;
-        target[2] =
-            (target[2] + g_eye_offset.z) / (task->Ctarget_blend_frames + 1.0f) - g_eye_offset.z;
+        target[0] = (target[0] + g_cam_mode_eye_offset.x) / (task->Ctarget_blend_frames + 1.0f)
+                  - g_cam_mode_eye_offset.x;
+        target[1] = (target[1] + g_cam_mode_eye_offset.y) / (task->Ctarget_blend_frames + 1.0f)
+                  - g_cam_mode_eye_offset.y;
+        target[2] = (target[2] + g_cam_mode_eye_offset.z) / (task->Ctarget_blend_frames + 1.0f)
+                  - g_cam_mode_eye_offset.z;
         task->Ctarget_blend_frames--;
     }
 
     v.x = motion->eye.x - motion->at.x;
     v.y = motion->eye.y - motion->at.y;
     v.z = motion->eye.z - motion->at.z;
-    g_pitch_target = trig_atan2f(v.y, sqrtf(v.z * v.z + v.x * v.x));
+    g_cam_update_pitch_target = trig_atan2f(v.y, sqrtf(v.z * v.z + v.x * v.x));
 
     motion->at.x = target[0] + motion->eye.x;
     motion->at.y = target[1] + motion->eye.y;
@@ -271,7 +271,7 @@ int cam_update_follow_facing(Task *task)
     unsigned short angle;
 
     trig_sincosf(task->Cpitch, &cos);
-    speed = g_eye_dist * cos;
+    speed = g_cam_mode_eye_dist * cos;
     if (speed < 0.0f) {
         abs_speed = -speed;
     } else {

@@ -11,7 +11,7 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static unsigned short sort_keys[224];
+unsigned short g_obj_sort_keys[224];
 
 // clang-format on
 
@@ -137,8 +137,8 @@ void obj_sort_layer(ObjLayer *layer)
     short count;
 
     if (layer->sort_flags & LAYER_SORT_ENABLE) {
-        if ((count = obj_sort_make_keys(layer, sort_keys)) >= 2) {
-            obj_sort_quick(layer->objects, sort_keys, count);
+        if ((count = obj_sort_make_keys(layer, g_obj_sort_keys)) >= 2) {
+            obj_sort_quick(layer->objects, g_obj_sort_keys, count);
         }
     }
 }

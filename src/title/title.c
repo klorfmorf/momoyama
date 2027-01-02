@@ -50,28 +50,28 @@
 
 // <<<<< data >>>>>
 
-static Vec3f demo_cam_path_1[4] = {
+Vec3f g_title_demo_cam_path_1[4] = {
     { 0.0f, -15.0f, -800.0f },
     { 400.0f, -12.0f, -512.0f },
     { 52.0f, 2.0f, 64.0f },
     { -400.0f, 12.0f, -400.0f },
 };
 
-static Vec3f demo_cam_path_2[4] = {
+Vec3f g_title_demo_cam_path_2[4] = {
     { 0.0f, 36.0f, -100.0f },
     { 58.0f, -6.0f, 2.0f },
     { 0.0f, 36.0f, 316.0f },
     { -58.0f, 36.0f, 50.0f },
 };
 
-static Vec3f demo_cam_path_3[4] = {
+Vec3f g_title_demo_cam_path_3[4] = {
     { 200.0f, -120.0f, 150.0f },
     { 90.6f, -53.0f, 194.4f },
     { 0.0f, 0.0f, 200.0f },
     { -30.0f, 30.0f, 200.0f },
 };
 
-static Vec3f demo_cam_path_4[6] = {
+Vec3f g_title_demo_cam_path_4[6] = {
     { 48.0f, -28.0f, -50.0f },
     { 48.0f, -16.0f, -82.0f },
     { -16.0f, 6.0f, -134.0f },
@@ -80,7 +80,7 @@ static Vec3f demo_cam_path_4[6] = {
     { -35.0f, 24.0f, -66.0f },
 };
 
-static Gfx edge_dl[] = {
+Gfx g_title_edge_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -103,7 +103,7 @@ static Gfx edge_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static unsigned int epl_anims[6] = {
+unsigned int g_title_epl_anims[6] = {
     (unsigned int)g_goemon_demo_anim_BDC,
     (unsigned int)g_ebisumaru_demo_anim_4B4,
     (unsigned int)g_sasuke_demo_anim_758,
@@ -112,13 +112,13 @@ static unsigned int epl_anims[6] = {
     (unsigned int)g_title_kashiwagi_anim_E64,
 };
 
-static unsigned short epl_files[6] = {
+unsigned short g_title_epl_files[6] = {
     FILE_GOEMON_DEMO, FILE_EBISUMARU_DEMO, FILE_SASUKE_DEMO, FILE_YAE_DEMO, FILE_IMPACT_DEMO, FILE_TITLE_KASHIWAGI,
 };
 
-static unsigned short epl_tex_files[6] = { FILE_METAL_TEX, FILE_CAMERA_TEX, FILE_KUNAI_TEX };
+unsigned short g_title_epl_tex_files[6] = { FILE_METAL_TEX, FILE_CAMERA_TEX, FILE_KUNAI_TEX };
 
-static Gfx logo_opa_dl[] = {
+Gfx g_title_logo_opa_dl[] = {
     gsDPPipeSync(),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
     gsDPSetAlphaDither(G_AD_DISABLE),
@@ -142,7 +142,7 @@ static Gfx logo_opa_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx xlu_dl[] = {
+Gfx g_title_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPSetAlphaDither(G_AD_DISABLE),
     gsDPSetColorDither(G_CD_DISABLE),
@@ -163,7 +163,7 @@ static Gfx xlu_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx inter_dl[] = {
+Gfx g_title_inter_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -178,7 +178,7 @@ static Gfx inter_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx fog_dl[] = {
+Gfx g_title_fog_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_2CYCLE),
     gsDPPipelineMode(G_PM_NPRIMITIVE),
@@ -202,7 +202,7 @@ static Gfx fog_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx scroll_dl[] = {
+Gfx g_title_scroll_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_ZBUFFER | G_SHADE | G_SHADING_SMOOTH | G_CULL_BOTH | G_FOG | G_LIGHTING | G_TEXTURE_GEN |
@@ -224,7 +224,7 @@ static Gfx scroll_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx bust_xlu_dl[] = {
+Gfx g_title_bust_xlu_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsDPSetTexturePersp(G_TP_PERSP),
@@ -239,7 +239,7 @@ static Gfx bust_xlu_dl[] = {
 
 // <<<<< bss >>>>>
 
-static TitleState state;
+TitleState g_title_state;
 
 // clang-format on
 
@@ -255,15 +255,15 @@ void title_init(Task *task, ObjSolid *obj)
     g_sys_real.title_menu_choice = TITLE_MENU_START;
     fade_create_black(task);
     title_new(task);
-    state.select = tselect_new(task);
+    g_title_state.select = tselect_new(task);
     g_sys->mode_frame_count = 0;
-    state.phase = 0;
+    g_title_state.phase = 0;
     tsk_chg(title_main);
 }
 
 void title_main(Task *task, ObjSolid *obj)
 {
-    switch (state.phase) {
+    switch (g_title_state.phase) {
         case 0:
             if (fade_in(task)) {
                 break;
@@ -275,25 +275,26 @@ void title_main(Task *task, ObjSolid *obj)
             }
 #endif
 
-            state.phase++;
+            g_title_state.phase++;
             break;
 
         case 1:
-            if (tselect_get_mode(state.select) == TITLE_MENU_START) {
+            if (tselect_get_mode(g_title_state.select) == TITLE_MENU_START) {
                 if (g_sys_real.controller[0].stick_raw_x > 40
                     || (g_sys_real.controller[0].btn_pressed & R_JPAD)) {
                     SdSet(0x2A6);
-                    tselect_set_mode(state.select,
+                    tselect_set_mode(g_title_state.select,
                                      g_sys_real.title_menu_choice = TITLE_MENU_OPTION);
-                    tselect_set_timer(state.select, 0);
+                    tselect_set_timer(g_title_state.select, 0);
                     g_sys->mode_frame_count = 0;
                 }
             } else {
                 if (g_sys_real.controller[0].stick_raw_x < -40
                     || (g_sys_real.controller[0].btn_pressed & L_JPAD)) {
                     SdSet(0x2A6);
-                    tselect_set_mode(state.select, g_sys_real.title_menu_choice = TITLE_MENU_START);
-                    tselect_set_timer(state.select, 0);
+                    tselect_set_mode(g_title_state.select,
+                                     g_sys_real.title_menu_choice = TITLE_MENU_START);
+                    tselect_set_timer(g_title_state.select, 0);
                     g_sys->mode_frame_count = 0;
                 }
             }
@@ -301,16 +302,16 @@ void title_main(Task *task, ObjSolid *obj)
             if (g_sys_real.controller[0].btn_pressed & B_BUTTON) {
                 SdSet(0x2A6);
                 g_sys_real.title_menu_choice ^= 1;
-                tselect_set_mode(state.select, g_sys_real.title_menu_choice);
-                tselect_set_timer(state.select, 0);
+                tselect_set_mode(g_title_state.select, g_sys_real.title_menu_choice);
+                tselect_set_timer(g_title_state.select, 0);
                 g_sys->mode_frame_count = 0;
             }
 
             if (g_sys_real.controller[0].btn_pressed & (A_BUTTON | START_BUTTON)) {
                 SdSet(0x167);
-                tselect_decide(state.select);
+                tselect_decide(g_title_state.select);
                 g_sys->mode_frame_count = 0;
-                state.phase++;
+                g_title_state.phase++;
 
                 return;
             }
@@ -604,7 +605,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_steps(L->camera, TITLE_FRAMES(270.0f));
             dracam_move_ipos(L->camera, 6.0f, 4.0f, 0.0f);
             dracam_set_steps(L->camera, 5.0f);
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_1, 1.0f, TITLE_FRAMES(270));
+            dracam_move_pos_path(L->camera, 2, g_title_demo_cam_path_1, 1.0f, TITLE_FRAMES(270));
             L->timer = 0;
             L->state++;
             break;
@@ -640,7 +641,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_ipos(L->camera, 0.0f, 10.0f, 0.0f);
             dracam_set_steps(L->camera, TITLE_FRAMES(180.0f));
             dracam_set_steps(L->camera, TITLE_FRAMES(5.0f));
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_2, 1.0f, TITLE_FRAMES(240));
+            dracam_move_pos_path(L->camera, 2, g_title_demo_cam_path_2, 1.0f, TITLE_FRAMES(240));
 
             L->timer = 0;
             L->state++;
@@ -920,7 +921,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
             dracam_set_ipos(L->camera, 0.0f, 0.0f, 0.0f);
             dracam_set_pos(L->camera, 90.6f, -53.0f, 194.4f);
             dracam_set_steps(L->camera, TITLE_FRAMES(3.0f));
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_3, 1.0f, TITLE_FRAMES(60));
+            dracam_move_pos_path(L->camera, 2, g_title_demo_cam_path_3, 1.0f, TITLE_FRAMES(60));
 
             L->bust_count = 0;
             L->timer = -40;
@@ -1034,7 +1035,7 @@ void title_demo_main(Task *task, ObjSolid *obj)
 
             dracam_set_ipos(L->camera, x, y + 25.0f, z);
             dracam_set_steps(L->camera, TITLE_FRAMES(5.0f));
-            dracam_move_pos_path(L->camera, 2, demo_cam_path_4, 1.0f, TITLE_FRAMES(120));
+            dracam_move_pos_path(L->camera, 2, g_title_demo_cam_path_4, 1.0f, TITLE_FRAMES(120));
 
             L->building = building_new(task, g_title_field_dl_50B0, FILE_TITLE_FIELD);
             building_scale(L->building, 0.1f);
@@ -1357,8 +1358,9 @@ Task *epl_new(Task *task, int type)
     }
 
     L = TITLE_EPL_WORK(chara);
-    model = okutani_add_solid(chara, epl_anims[type] + ANIME_KIND_JCHAR, edge_dl, 0.0f, 0.0f, 0.0f,
-                              0, 0, 0, 0.1f, 0.1f, 0.1f, epl_files[type], epl_tex_files[type]);
+    model = okutani_add_solid(chara, g_title_epl_anims[type] + ANIME_KIND_JCHAR, g_title_edge_dl,
+                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, g_title_epl_files[type],
+                              g_title_epl_tex_files[type]);
     L->x = L->y = L->z = 0.0f;
     L->model = yamamoto_alloc_solid_back(chara, 9);
     PRINTF(("epl_new success (%08x)\n", model));
@@ -1670,9 +1672,9 @@ Task *impact_new(Task *task)
     }
 
     L = TITLE_IMPACT_WORK(impact);
-    model =
-        okutani_add_solid(impact, (unsigned int)g_impact_demo_anim_123C + ANIME_KIND_JCHAR, edge_dl,
-                          0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_IMPACT_DEMO, 0);
+    model = okutani_add_solid(impact, (unsigned int)g_impact_demo_anim_123C + ANIME_KIND_JCHAR,
+                              g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
+                              FILE_IMPACT_DEMO, 0);
     L->x = L->y = L->z = 0.0f;
     L->model = yamamoto_alloc_solid_back(impact, 9);
     PRINTF(("impact_new success (%08x)\n", model));
@@ -1766,8 +1768,8 @@ Task *building_new(Task *task, Gfx *model_dl, unsigned short file_id)
     }
 
     L = TITLE_BUILDING_WORK(building);
-    model = okutani_add_solid(building, ANIME_MODEL(model_dl), edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                              0.1f, 0.1f, 0.1f, file_id, 0);
+    model = okutani_add_solid(building, ANIME_MODEL(model_dl), g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0,
+                              0, 0, 0.1f, 0.1f, 0.1f, file_id, 0);
     L->x = L->y = L->z = 0.0f;
     model->sx = model->sy = model->sz = 1.0f;
     PRINTF(("building_new success\n"));
@@ -1841,9 +1843,9 @@ Task *building2_new(Task *task)
     }
 
     L = TITLE_BUILDING_WORK(building);
-    model =
-        okutani_add_solid(building, (unsigned int)g_title_town_anim_BB8 + ANIME_KIND_ANIME, edge_dl,
-                          0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_TITLE_TOWN, 0);
+    model = okutani_add_solid(building, (unsigned int)g_title_town_anim_BB8 + ANIME_KIND_ANIME,
+                              g_title_edge_dl, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f,
+                              FILE_TITLE_TOWN, 0);
     L->x = L->y = L->z = 0.0f;
     model->sx = model->sy = model->sz = 0.5f;
     L->vel_x -= 0.2;
@@ -2026,14 +2028,14 @@ void logo_set_opaque(Task *task)
 {
     ObjSolid *model = (ObjSolid *)task->obj_head;
 
-    model->init_glist = logo_opa_dl;
+    model->init_glist = g_title_logo_opa_dl;
 }
 
 Gfx *logo_make_xlu_dl(Gfx *dl, int r, int g, int b, int a)
 {
     Gfx *start = dl;
 
-    gSPDisplayList(dl++, xlu_dl);
+    gSPDisplayList(dl++, g_title_xlu_dl);
     gDPSetEnvColor(dl++, r, g, b, a);
     gSPEndDisplayList(dl++);
     osWritebackDCache(start, (unsigned int)start - (unsigned int)dl);
@@ -2045,7 +2047,7 @@ Gfx *logo_make_inter_dl(Gfx *dl, int r, int g, int b, int a)
 {
     Gfx *start = dl;
 
-    gSPDisplayList(dl++, inter_dl);
+    gSPDisplayList(dl++, g_title_inter_dl);
     gDPSetEnvColor(dl++, r, g, b, a);
     gSPEndDisplayList(dl++);
     osWritebackDCache(start, (unsigned int)start - (unsigned int)dl);
@@ -2057,7 +2059,7 @@ Gfx *logo_make_edge_dl(Gfx *dl, int r, int g, int b, int a)
 {
     Gfx *start = dl;
 
-    gSPDisplayList(dl++, edge_dl);
+    gSPDisplayList(dl++, g_title_edge_dl);
     gDPSetEnvColor(dl++, r, g, b, a);
     gDPSetColorDither(dl++, G_CD_DISABLE);
     gSPEndDisplayList(dl++);
@@ -2087,8 +2089,8 @@ Task *title_tube_new(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(tube, ANIME_MODEL(g_geton_machinery_tube_dl), fog_dl, x, y, z, 0, 0, 0, 0.3f,
-                      0.3f, 0.3f, FILE_GETON_MACHINERY, 0);
+    okutani_add_solid(tube, ANIME_MODEL(g_geton_machinery_tube_dl), g_title_fog_dl, x, y, z, 0, 0,
+                      0, 0.3f, 0.3f, 0.3f, FILE_GETON_MACHINERY, 0);
     return tube;
 }
 
@@ -2135,7 +2137,7 @@ void title_foot_main(Task *task, ObjSolid *obj)
             L->model->ry, L->model->sx, L->model->time));
     dl = L->dl;
     L->model->init_glist = (Gfx *)((unsigned int)L->dl | ANIME_GLIST_RELOAD | ANIME_GLIST_COPY);
-    gSPDisplayList(dl++, scroll_dl);
+    gSPDisplayList(dl++, g_title_scroll_dl);
     gDPPipeSync(dl++);
     GDP_LOAD_SCROLLED_BLOCK(dl++, g_geton_machinery_tex_15, 0, G_TX_RENDERTILE, G_IM_FMT_RGBA,
                             G_IM_SIZ_16b, 32, 64, L->scroll, 0, G_TX_NOMIRROR | G_TX_WRAP,
@@ -2188,9 +2190,9 @@ Task *title_foot_new(Task *task, float x, float y, float z)
     // clang-format off
     TITLE_FOOT_WORK(foot)->x = x; TITLE_FOOT_WORK(foot)->y = y; TITLE_FOOT_WORK(foot)->z = z;
     // clang-format on
-    TITLE_FOOT_WORK(foot)->model =
-        okutani_add_solid(foot, (unsigned int)g_geton_machinery_foot_anim + ANIME_KIND_ANIME,
-                          scroll_dl, x, y, z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
+    TITLE_FOOT_WORK(foot)->model = okutani_add_solid(
+        foot, (unsigned int)g_geton_machinery_foot_anim + ANIME_KIND_ANIME, g_title_scroll_dl, x, y,
+        z, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_GETON_MACHINERY, 0);
     return foot;
 }
 
@@ -2228,7 +2230,7 @@ void title_arm_main(Task *task, ObjSolid *obj)
         L->models[i]->init_glist = ANIME_COPY_GLIST(dl, 0);
     }
 
-    gSPDisplayList(dl++, scroll_dl);
+    gSPDisplayList(dl++, g_title_scroll_dl);
     gDPPipeSync(dl++);
     GDP_LOAD_SCROLLED_BLOCK(dl++, g_geton_machinery_tex_15, 0, G_TX_RENDERTILE, G_IM_FMT_RGBA,
                             G_IM_SIZ_16b, 32, 64, L->scroll, 0, G_TX_NOMIRROR | G_TX_WRAP,
@@ -2245,7 +2247,7 @@ Task *title_arm_new(Task *task, float x, float y, float z)
     TitleArmWork *L;
     ObjSolid *model;
     int i;
-    unsigned int dl = (unsigned int)scroll_dl;
+    unsigned int dl = (unsigned int)g_title_scroll_dl;
 
     if (arm == NULL) {
         PRINTF(("Error: task work が確保出来ませんでした \n"));
@@ -2308,7 +2310,7 @@ void title_body_main(Task *task, ObjSolid *obj)
     }
 
     L->model->init_glist = (Gfx *)((unsigned int)dl | ANIME_GLIST_COPY);
-    gSPDisplayList(dl++, scroll_dl);
+    gSPDisplayList(dl++, g_title_scroll_dl);
     gDPPipeSync(dl++);
     gDPSetCycleType(dl++, G_CYC_2CYCLE);
 
@@ -2353,7 +2355,7 @@ Task *title_body_new(Task *task, float x, float y, float z)
 
     L = TITLE_BODY_WORK(body);
     model = okutani_add_solid(body, (unsigned int)g_geton_machinery_body_anim + ANIME_KIND_ANIME,
-                              scroll_dl, x, y, z, 0, 0, 0, 0.08f, 0.08f, 0.08f,
+                              g_title_scroll_dl, x, y, z, 0, 0, 0, 0.08f, 0.08f, 0.08f,
                               FILE_GETON_MACHINERY, 0);
     L->model = model;
     L->alpha = 255.0f;
@@ -2481,9 +2483,9 @@ void title_bust_main(Task *task, ObjSolid *obj)
     L->eyes->init_glist = ANIME_COPY_GLIST(dl, 0);
 
     if ((unsigned int)L->alpha >= 255) {
-        gSPDisplayList(dl++, edge_dl);
+        gSPDisplayList(dl++, g_title_edge_dl);
     } else {
-        gSPDisplayList(dl++, bust_xlu_dl);
+        gSPDisplayList(dl++, g_title_bust_xlu_dl);
     }
 
     gDPSetEnvColor(dl++, 0, 0, 0, L->alpha);
@@ -2495,9 +2497,9 @@ void title_bust_main(Task *task, ObjSolid *obj)
         L->eyes->init_glist = ANIME_COPY_GLIST(dl, 0);
 
         if ((unsigned int)L->eye_alpha >= 255) {
-            gSPDisplayList(dl++, edge_dl);
+            gSPDisplayList(dl++, g_title_edge_dl);
         } else {
-            gSPDisplayList(dl++, bust_xlu_dl);
+            gSPDisplayList(dl++, g_title_bust_xlu_dl);
         }
 
         gDPSetEnvColor(dl++, 0, 0, 0, L->eye_alpha);
@@ -2616,11 +2618,11 @@ Task *title_bust_new(Task *task, float x, float y, float z)
     work = amem_alloc(g_sys->memory_blocks, sizeof(TitleBustWork));
     TITLE_BUST_WORK(bust) = work;
     work->model =
-        okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_37C + ANIME_KIND_ANIME, edge_dl, x,
-                          y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
+        okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_37C + ANIME_KIND_ANIME,
+                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
     work->eyes =
-        okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_3C8 + ANIME_KIND_ANIME, edge_dl, x,
-                          y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
+        okutani_add_solid(bust, (unsigned int)g_impact_bust_anim_3C8 + ANIME_KIND_ANIME,
+                          g_title_edge_dl, x, y, z, 0, 0, 0, 0.3f, 0.3f, 0.3f, FILE_IMPACT_BUST, 0);
     work->x = x;
     work->y = y;
     work->z = z;
@@ -2954,19 +2956,20 @@ int title_demo_load_files(int scene)
     return 0;
 }
 
-static unsigned short files[] = {
+// Defined here to match the order of .data
+unsigned short g_title_files[] = {
     FILE_TITLE_TOWN,      FILE_BACKDROP_1, FILE_LOGO, FILE_START_OPTION,
     FILE_GETON_MACHINERY, FILE_GLOGO,      0
 };
 
-static Vtx cursor_vtx[] = {
+Vtx g_title_cursor_vtx[] = {
     { { { -40, -8, 0 }, 0, { 0, 0 }, { 0, 0, 0x7F, 0xFF } } },
     { { { -40, 8, 0 }, 0, { 0, 0 }, { 0, 0, 0x7F, 0xFF } } },
     { { { 40, 8, 0 }, 0, { 0, 0 }, { 0, 0, 0x7F, 0xFF } } },
     { { { 40, -8, 0 }, 0, { 0, 0 }, { 0, 0, 0x7F, 0xFF } } },
 };
 
-static Gfx cursor_setup_dl[] = {
+Gfx g_title_cursor_setup_dl[] = {
     gsDPPipeSync(),
     gsDPSetCycleType(G_CYC_1CYCLE),
     gsSPClearGeometryMode(G_SHADE | G_SHADING_SMOOTH | G_LIGHTING | G_TEXTURE_GEN
@@ -2979,8 +2982,8 @@ static Gfx cursor_setup_dl[] = {
     gsSPEndDisplayList(),
 };
 
-static Gfx cursor_dl[] = {
-    gsSPVertex(cursor_vtx, 4, 0),
+Gfx g_title_cursor_dl[] = {
+    gsSPVertex(g_title_cursor_vtx, 4, 0),
     gsSP2Triangles(2, 1, 0, 0, 3, 2, 0, 0),
     gsSPEndDisplayList(),
 };
@@ -3095,7 +3098,7 @@ Task *title_new(Task *task)
         return NULL;
     }
 
-    wave_uty_load_list(files);
+    wave_uty_load_list(g_title_files);
     g_sys->retraces_per_game_step = 1;
     anime_set_default_ambient(255, 255, 255);
     L = TITLE_SCENE_WORK(scene);
@@ -3225,7 +3228,7 @@ void tselect_main(Task *task, ObjSolid *obj)
     }
 
     dl = L->dl;
-    gSPDisplayList(dl++, cursor_setup_dl);
+    gSPDisplayList(dl++, g_title_cursor_setup_dl);
     gDPSetPrimColor(dl++, 0, 0, L->prim_r, L->prim_g, L->prim_b, L->prim_a);
     gSPEndDisplayList(dl++);
 
@@ -3249,8 +3252,8 @@ Task *tselect_new(Task *task)
     }
 
     L = TITLE_SELECT_WORK(marker);
-    model = okutani_add_solid(marker, ANIME_MODEL(cursor_dl), cursor_setup_dl, 0.0f, 0.0f, 0.0f, 0,
-                              0, 0, 0.1f, 0.1f, 0.1f, 0, 0);
+    model = okutani_add_solid(marker, ANIME_MODEL(g_title_cursor_dl), g_title_cursor_setup_dl, 0.0f,
+                              0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, 0, 0);
     model->header.pri = 8;
     model->sx = model->sy = model->sz = 1.0f;
     L->rot_y = 0x200;
@@ -3330,8 +3333,8 @@ Task *start_select_new(Task *task)
     }
 
     L = TITLE_START_SELECT_WORK(start_select);
-    model = okutani_add_solid(start_select, ANIME_MODEL(g_start_option_dl_40), edge_dl, 0.0f, 0.0f,
-                              0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_START_OPTION, 0);
+    model = okutani_add_solid(start_select, ANIME_MODEL(g_start_option_dl_40), g_title_edge_dl,
+                              0.0f, 0.0f, 0.0f, 0, 0, 0, 0.1f, 0.1f, 0.1f, FILE_START_OPTION, 0);
     model->header.pri = 9;
     model->sx = model->sy = model->sz = 1.6f;
     L->rot_y = 0x200;
@@ -3381,7 +3384,7 @@ Task *title_sun_new(Task *task, float x, float y, float z)
         return NULL;
     }
 
-    okutani_add_solid(sun, ANIME_MODEL(g_geton_machinery_rising_sun_dl), g_lit_opa_dl, x, y, z,
-                      0x100, 0, 0, 1.0f, 1.0f, 1.0f, FILE_GETON_MACHINERY, 0);
+    okutani_add_solid(sun, ANIME_MODEL(g_geton_machinery_rising_sun_dl), g_gfx_data_lit_opa_dl, x,
+                      y, z, 0x100, 0, 0, 1.0f, 1.0f, 1.0f, FILE_GETON_MACHINERY, 0);
     return sun;
 }

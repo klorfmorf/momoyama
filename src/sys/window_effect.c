@@ -199,7 +199,7 @@ void window_effect_update_pulse(Window *w)
 
 void window_effect_start_pulse(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->flags |= WINDOW_PULSE;
@@ -209,7 +209,7 @@ void window_effect_start_pulse(int id)
 
 void window_effect_stop_pulse(int id)
 {
-    Window *w = g_windows[id];
+    Window *w = g_window_windows[id];
 
     if (w != NULL) {
         w->flags &= ~WINDOW_PULSE;

@@ -18,22 +18,22 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-Vec3f                 g_view_dir;
-Vec3f                 g_eye_offset;
-float                 g_eye_dist;
-float                 g_eye_ground_dist;
-unsigned short        g_eye_pitch;
-unsigned short        g_eye_yaw;
-unsigned short        g_point_yaw;
-float                 g_point_dist;
-unsigned short        g_key_yaw;
-unsigned short        g_key_point_yaw;
-float                 g_pl_move;
-static float          near_limit;
-unsigned short        g_no_wall_probe;
-static unsigned short view_turned;
-static unsigned short pitch_no_return;
-static unsigned short pitch_floor;
+Vec3f          g_cam_mode_view_dir;
+Vec3f          g_cam_mode_eye_offset;
+float          g_cam_mode_eye_dist;
+float          g_cam_mode_eye_ground_dist;
+unsigned short g_cam_mode_eye_pitch;
+unsigned short g_cam_mode_eye_yaw;
+unsigned short g_cam_mode_point_yaw;
+float          g_cam_mode_point_dist;
+unsigned short g_cam_mode_key_yaw;
+unsigned short g_cam_mode_key_point_yaw;
+float          g_cam_mode_pl_move;
+float          g_cam_mode_near_limit;
+unsigned short g_cam_mode_no_wall_probe;
+unsigned short g_cam_mode_view_turned;
+unsigned short g_cam_mode_pitch_no_return;
+unsigned short g_cam_mode_pitch_floor;
 
 // clang-format on
 
@@ -42,18 +42,18 @@ void cam_mode_key_move(Task *task, AnimeCam *key)
     AnimeCam from = *key;
 
     cam_mode_update_view(key);
-    near_limit = g_cam_main_cam[0].near * 70.0f / 35.0f;
+    g_cam_mode_near_limit = g_cam_main_cam[0].near * 70.0f / 35.0f;
     cam_mode_limit_pitch(task, &from);
 
-    if (task->exec[1] == cam_mode_update_tower_reverse || task->exec[1] == cam_mode_update_tower) {
-        cam_mode_key_tower_angle(task, &from);
+    if (task->exec[1] == cam_mode_update_g_tou || task->exec[1] == cam_mode_update_tou) {
+        cam_mode_key_tou_angle(task, &from);
     }
 
     if (g_pl_1->Pvel_x * g_pl_1->Pvel_x + g_pl_1->Pvel_z * g_pl_1->Pvel_z > 0.1) {
         task->Cblocked_sides = 0;
     }
 
-    view_turned = cam_mode_key_turn(task, &from);
+    g_cam_mode_view_turned = cam_mode_key_turn(task, &from);
     cam_mode_key_take_copy(task, key, &from);
 }
 
@@ -62,20 +62,22 @@ void cam_mode_update_view(AnimeCam *key)
     float diff;
 
     diff = key->eye.x - key->at.x;
-    g_view_dir.x = diff;
-    g_eye_offset.x = diff;
+    g_cam_mode_view_dir.x = diff;
+    g_cam_mode_eye_offset.x = diff;
     diff = key->eye.y - key->at.y;
-    g_eye_offset.y = diff;
-    g_view_dir.y = diff;
+    g_cam_mode_eye_offset.y = diff;
+    g_cam_mode_view_dir.y = diff;
     diff = key->eye.z - key->at.z;
-    g_eye_offset.z = diff;
-    g_view_dir.z = diff;
-    g_eye_dist = sqrtf(g_eye_offset.z * g_eye_offset.z
-                       + (g_eye_offset.x * g_eye_offset.x + g_eye_offset.y * g_eye_offset.y));
-    g_eye_ground_dist = sqrtf(g_eye_offset.z * g_eye_offset.z + g_eye_offset.x * g_eye_offset.x);
-    g_eye_pitch = trig_atan2f(g_eye_offset.y, g_eye_ground_dist);
-    g_eye_yaw = trig_atan2f(g_eye_offset.z, g_eye_offset.x);
-    math_normalize(&g_view_dir);
+    g_cam_mode_eye_offset.z = diff;
+    g_cam_mode_view_dir.z = diff;
+    g_cam_mode_eye_dist = sqrtf(g_cam_mode_eye_offset.z * g_cam_mode_eye_offset.z
+                                + (g_cam_mode_eye_offset.x * g_cam_mode_eye_offset.x
+                                   + g_cam_mode_eye_offset.y * g_cam_mode_eye_offset.y));
+    g_cam_mode_eye_ground_dist = sqrtf(g_cam_mode_eye_offset.z * g_cam_mode_eye_offset.z
+                                       + g_cam_mode_eye_offset.x * g_cam_mode_eye_offset.x);
+    g_cam_mode_eye_pitch = trig_atan2f(g_cam_mode_eye_offset.y, g_cam_mode_eye_ground_dist);
+    g_cam_mode_eye_yaw = trig_atan2f(g_cam_mode_eye_offset.z, g_cam_mode_eye_offset.x);
+    math_normalize(&g_cam_mode_view_dir);
 }
 
 unsigned short cam_mode_key_shift_view(Task *task, AnimeCam *key, Vec3f *move, Vec3f *offset,
@@ -111,7 +113,8 @@ int cam_mode_key_shift(Task *task, AnimeCam *key, Vec3f *move, Vec3f *offset, un
         to.at.z += offset->z;
     }
 
-    if (g_no_wall_probe == 0 && g_eye_dist < task->Ctarget_dist * 220.0f / 140.0f) {
+    if (g_cam_mode_no_wall_probe == 0
+        && g_cam_mode_eye_dist < task->Ctarget_dist * 220.0f / 140.0f) {
         length = sqrtf(step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
         if (!(ABS(length) < 1e-05)) {
             ray = xvram_cast(to.eye.x + step[0], to.eye.y + step[1], to.eye.z + step[2], step[0],
@@ -222,14 +225,14 @@ unsigned short cam_mode_key_clamp_far(Task *task, AnimeCam *key)
     float move[3];
     unsigned short moved = 0;
 
-    if (task->Ctarget_dist * 180.0f / 140.0f < g_eye_dist) {
+    if (task->Ctarget_dist * 180.0f / 140.0f < g_cam_mode_eye_dist) {
         step[0] = step[1] = 0.0f;
         step[2] = -(float)task->Czoom_speed;
-        if (task->Ctarget_dist * 180.0f / 140.0f - g_eye_dist > step[2]) {
-            step[2] = task->Ctarget_dist * 180.0f / 140.0f - g_eye_dist;
+        if (task->Ctarget_dist * 180.0f / 140.0f - g_cam_mode_eye_dist > step[2]) {
+            step[2] = task->Ctarget_dist * 180.0f / 140.0f - g_cam_mode_eye_dist;
         }
 
-        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
+        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
         moved = cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0);
         if (moved) {
             cam_mode_limit_pitch(task, key);
@@ -246,14 +249,14 @@ unsigned short cam_mode_key_clamp_near(Task *task, AnimeCam *key)
     float move[3];
     unsigned short moved = 0;
 
-    if (g_eye_dist < task->Ctarget_dist) {
+    if (g_cam_mode_eye_dist < task->Ctarget_dist) {
         step[0] = step[1] = 0.0f;
         step[2] = task->Czoom_speed;
-        if (task->Ctarget_dist - g_eye_dist < step[2]) {
-            step[2] = task->Ctarget_dist - g_eye_dist;
+        if (task->Ctarget_dist - g_cam_mode_eye_dist < step[2]) {
+            step[2] = task->Ctarget_dist - g_cam_mode_eye_dist;
         }
 
-        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
+        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
         moved = cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0);
         if (moved) {
             cam_mode_limit_pitch(task, key);
@@ -270,9 +273,9 @@ unsigned short cam_mode_key_seek_dist(Task *task, AnimeCam *key)
     unsigned short moved = 0;
     float limit;
 
-    if (g_eye_dist != task->Ctarget_dist) {
+    if (g_cam_mode_eye_dist != task->Ctarget_dist) {
         step[0] = step[1] = 0.0f;
-        step[2] = task->Ctarget_dist - g_eye_dist;
+        step[2] = task->Ctarget_dist - g_cam_mode_eye_dist;
 
         limit = task->Czoom_speed;
         if (limit < step[2]) {
@@ -281,7 +284,7 @@ unsigned short cam_mode_key_seek_dist(Task *task, AnimeCam *key)
             step[2] = -limit;
         }
 
-        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
+        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
         moved = cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0);
     }
 
@@ -295,14 +298,14 @@ unsigned short cam_mode_key_clamp_min(Task *task, AnimeCam *key)
     float move[3];
     unsigned short moved = 0;
 
-    if (g_eye_dist < near_limit) {
+    if (g_cam_mode_eye_dist < g_cam_mode_near_limit) {
         step[0] = step[1] = 0.0f;
         step[2] = task->Czoom_speed;
-        if (near_limit - g_eye_dist < step[2]) {
-            step[2] = near_limit - g_eye_dist;
+        if (g_cam_mode_near_limit - g_cam_mode_eye_dist < step[2]) {
+            step[2] = g_cam_mode_near_limit - g_cam_mode_eye_dist;
         }
 
-        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_view_dir);
+        math_dir_to_world((Vec3f *)step, (Vec3f *)move, &g_cam_mode_view_dir);
         moved = cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0);
         if (moved) {
             cam_mode_limit_pitch(task, key);
@@ -324,20 +327,20 @@ void cam_mode_update_follow(Task *task, ObjSolid *obj)
         task->Cyaw = task->Clook_angle;
         cam_mode_key_turn_blend(task, key, 0x12, 0x200);
     } else {
-        task->Cyaw = g_eye_yaw;
+        task->Cyaw = g_cam_mode_eye_yaw;
         task->Cyaw_speed = 0;
     }
 
     cam_mode_key_pitch_follow(task, key);
     cam_mode_key_clamp_far(task, key);
 
-    if (g_pl_move > 1.7 || task->Cstill_frames > 20 || g_eye_ground_dist < near_limit
-        || task->Coccluded_sides) {
+    if (g_cam_mode_pl_move > 1.7 || task->Cstill_frames > 20
+        || g_cam_mode_eye_ground_dist < g_cam_mode_near_limit || task->Coccluded_sides) {
         cam_mode_key_clamp_near(task, key);
     }
 }
 
-void cam_mode_update_castle(Task *task, ObjSolid *obj)
+void cam_mode_update_siro(Task *task, ObjSolid *obj)
 {
     AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
@@ -345,9 +348,9 @@ void cam_mode_update_castle(Task *task, ObjSolid *obj)
         task->Cyaw = task->Clook_angle;
         task->Cswing_away = 0;
         cam_mode_key_turn_blend(task, key, 0x120, 0x120);
-    } else if (g_eye_ground_dist < near_limit
-               && (unsigned short)(task->Clook_angle - g_eye_yaw + 0xB800) < 0x7000) {
-        if ((task->Clook_angle - g_eye_yaw) & 0x8000) {
+    } else if (g_cam_mode_eye_ground_dist < g_cam_mode_near_limit
+               && (unsigned short)(task->Clook_angle - g_cam_mode_eye_yaw + 0xB800) < 0x7000) {
+        if ((task->Clook_angle - g_cam_mode_eye_yaw) & 0x8000) {
             task->Cyaw = task->Clook_angle - 0x4000;
         } else {
             task->Cyaw = task->Clook_angle + 0x4000;
@@ -360,7 +363,7 @@ void cam_mode_update_castle(Task *task, ObjSolid *obj)
         task->Cswing_away = 0;
         cam_mode_key_turn_blend(task, key, 0x12, 0x200);
     } else {
-        task->Cyaw = g_eye_yaw;
+        task->Cyaw = g_cam_mode_eye_yaw;
         task->Cswing_away = 0;
         task->Cyaw_speed = 0;
     }
@@ -371,12 +374,12 @@ void cam_mode_update_castle(Task *task, ObjSolid *obj)
     if ((task->Cstill_frames > 20 && (task->Cmode_flags & 0x10))
         || (g_pl_1->Pcontrol->slide_flags & 1)) {
         cam_mode_key_clamp_near(task, key);
-    } else if (g_eye_ground_dist < near_limit || task->Cswing_away) {
+    } else if (g_cam_mode_eye_ground_dist < g_cam_mode_near_limit || task->Cswing_away) {
         cam_mode_key_clamp_min(task, key);
     }
 }
 
-void cam_mode_update_parallel(Task *task, ObjSolid *obj)
+void cam_mode_update_heikou(Task *task, ObjSolid *obj)
 {
     AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
@@ -384,13 +387,13 @@ void cam_mode_update_parallel(Task *task, ObjSolid *obj)
         task->Cswing_away = 0;
         task->Cyaw = task->Clook_angle;
         cam_mode_key_turn_blend(task, key, 0x120, 0x120);
-        task->Cyaw = g_eye_yaw;
+        task->Cyaw = g_cam_mode_eye_yaw;
     } else {
         task->Cyaw_speed = 0;
         cam_mode_key_turn_blend(task, key, 0x7800, 0x7800);
 
         if (task->Cturn_dir) {
-            task->Cyaw = g_eye_yaw;
+            task->Cyaw = g_cam_mode_eye_yaw;
         }
 
         task->Cyaw_speed = 0;
@@ -401,13 +404,13 @@ void cam_mode_update_parallel(Task *task, ObjSolid *obj)
     cam_mode_key_clamp_near(task, key);
 }
 
-void cam_mode_update_tower(Task *task, ObjSolid *obj)
+void cam_mode_update_tou(Task *task, ObjSolid *obj)
 {
     AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
-    task->Cyaw = g_point_yaw;
+    task->Cyaw = g_cam_mode_point_yaw;
 
-    if ((task->Clook_angle - g_point_yaw) & 0x8000) {
+    if ((task->Clook_angle - g_cam_mode_point_yaw) & 0x8000) {
         task->Cyaw -= task->Cyaw_shift;
     } else {
         task->Cyaw += task->Cyaw_shift;
@@ -422,13 +425,13 @@ void cam_mode_update_tower(Task *task, ObjSolid *obj)
     cam_mode_key_clamp_near(task, key);
 }
 
-void cam_mode_update_tower_reverse(Task *task, ObjSolid *obj)
+void cam_mode_update_g_tou(Task *task, ObjSolid *obj)
 {
     AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
-    task->Cyaw = g_point_yaw + 0x8000;
+    task->Cyaw = g_cam_mode_point_yaw + 0x8000;
 
-    if ((task->Clook_angle - g_point_yaw) & 0x8000) {
+    if ((task->Clook_angle - g_cam_mode_point_yaw) & 0x8000) {
         task->Cyaw += task->Cyaw_shift;
     } else {
         task->Cyaw -= task->Cyaw_shift;
@@ -441,12 +444,12 @@ void cam_mode_update_tower_reverse(Task *task, ObjSolid *obj)
     cam_mode_key_pitch_follow(task, key);
     cam_mode_key_clamp_far(task, key);
 
-    if (task->Ctarget_dist < g_point_dist) {
+    if (task->Ctarget_dist < g_cam_mode_point_dist) {
         cam_mode_key_clamp_near(task, key);
     }
 }
 
-void cam_mode_update_fixed(Task *task, ObjSolid *obj)
+void cam_mode_update_kotei(Task *task, ObjSolid *obj)
 {
     ObjSolid *cam_obj = obj;
     float move[3];
@@ -458,10 +461,10 @@ void cam_mode_update_fixed(Task *task, ObjSolid *obj)
     key = (AnimeCam *)((unsigned int)key & ANIME_REF_MASK);
 
     if (task->Cmode_flags & 2) {
-        dist = g_point_dist;
+        dist = g_cam_mode_point_dist;
     } else {
         trig_tanf(task->Cpitch);
-        dist = g_point_dist;
+        dist = g_cam_mode_point_dist;
     }
 
     half = sqrtf(4900.0f - dist * dist);
@@ -491,23 +494,23 @@ void cam_mode_update_rail(Task *task, ObjSolid *obj)
         return;
     }
 
-    g_point_yaw = angle = cam_mode_get_point_angle(task, key);
+    g_cam_mode_point_yaw = angle = cam_mode_get_point_angle(task, key);
 
-    if (g_point_dist < 5.0f) {
+    if (g_cam_mode_point_dist < 5.0f) {
         task->Cswing_away = 1;
     }
-    if (task->Ctarget_dist < g_point_dist) {
+    if (task->Ctarget_dist < g_cam_mode_point_dist) {
         task->Cswing_away = 0;
     }
 
     if ((task->Cmode_flags & 8) || (task->Coccluded_sides & 0x80)
-        || task->Ctarget_dist * 180.0f / 140.0f < g_point_dist || task->Cswing_away) {
+        || task->Ctarget_dist * 180.0f / 140.0f < g_cam_mode_point_dist || task->Cswing_away) {
         point.x = task->Cpoint_x;
         point.y = task->Cpoint_y;
         point.z = task->Cpoint_z;
         saved_d8 = task->Crail_dist;
 
-        if (g_pl_move > 1.7 && !(task->Coccluded_sides & 0x80)
+        if (g_cam_mode_pl_move > 1.7 && !(task->Coccluded_sides & 0x80)
             && task->Crail_radius <= task->Crail_max_radius) {
             task->Crail_radius += 6;
         }
@@ -557,7 +560,8 @@ void cam_mode_update_swim(Task *task, ObjSolid *obj)
     AnimeCam *key = (AnimeCam *)(obj->AModel & ANIME_REF_MASK);
 
     task->Cyaw = -0x4000 - g_pl_1->Pcontrol->swim_yaw;
-    if (task->Cyaw_speed != 0 && ((task->Cyaw_speed ^ (task->Cyaw - g_eye_yaw)) & 0x8000)) {
+    if (task->Cyaw_speed != 0
+        && ((task->Cyaw_speed ^ (task->Cyaw - g_cam_mode_eye_yaw)) & 0x8000)) {
         task->Cyaw_speed = 0;
     }
 
@@ -610,8 +614,8 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
     }
 #ifndef JAPAN_0
     else {
-        if (g_head_cam_objs[0]->Ostart_look_scale > task->Clook_scale_target) {
-            task->Clook_scale_target = g_head_cam_objs[0]->Ostart_look_scale;
+        if (g_pl_init_head_cam_objs[0]->Ostart_look_scale > task->Clook_scale_target) {
+            task->Clook_scale_target = g_pl_init_head_cam_objs[0]->Ostart_look_scale;
         }
         if (task->Clook_scale < task->Clook_scale_target) {
             if (task->Clook_scale_target - task->Clook_scale >= 8) {
@@ -631,11 +635,11 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
             break;
 
         case 0:
-            g_no_wall_probe = 1;
+            g_cam_mode_no_wall_probe = 1;
             task->Coccluded_sides = task->Cblocked_sides = 0;
             cam_mode_key_seek_dist(task, key);
             task->Cyaw = task->Clook_angle;
-            g_no_wall_probe = 1;
+            g_cam_mode_no_wall_probe = 1;
             task->Coccluded_sides = task->Cblocked_sides = 0;
 
             if (cam_mode_key_turn_yaw(task, key, 8, 0x80, 0xE00) == 0xFF) {
@@ -644,7 +648,7 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
             break;
 
         case 1:
-            g_no_wall_probe = 1;
+            g_cam_mode_no_wall_probe = 1;
             task->Coccluded_sides = task->Cblocked_sides = 0;
             cam_mode_key_seek_dist(task, key);
             task->Cflags |= 2;
@@ -657,7 +661,7 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
                 turn = -0x200;
             }
 
-            yaw = g_eye_yaw + turn;
+            yaw = g_cam_mode_eye_yaw + turn;
             tilt = (short)(-g_sys_real.controller_copy.stick_y * (1280.0f / 3));
             if ((short)tilt > 0x100) {
                 tilt = 0x100;
@@ -666,7 +670,7 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
                 tilt = -0x100;
             }
 
-            pitch = g_eye_pitch + tilt;
+            pitch = g_cam_mode_eye_pitch + tilt;
 #ifdef JAPAN_0
             if (!(pitch & 0x8000)) {
                 if (pitch > 0x3000) {
@@ -679,20 +683,20 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
             cam_update_clamp_pitch(&pitch);
 #endif
             sin = trig_sincosf(pitch, &cos);
-            g_eye_ground_dist = g_eye_dist * cos;
-            move.y = g_eye_dist * sin - g_eye_offset.y;
+            g_cam_mode_eye_ground_dist = g_cam_mode_eye_dist * cos;
+            move.y = g_cam_mode_eye_dist * sin - g_cam_mode_eye_offset.y;
             sin = trig_sincosf(yaw, &cos);
-            move.x = g_eye_ground_dist * cos - g_eye_offset.x;
-            move.z = g_eye_ground_dist * sin - g_eye_offset.z;
+            move.x = g_cam_mode_eye_ground_dist * cos - g_cam_mode_eye_offset.x;
+            move.z = g_cam_mode_eye_ground_dist * sin - g_cam_mode_eye_offset.z;
             cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
             break;
 
         case 2:
-            if (g_cam_main_modes[g_cam_update_mode_req].update == cam_mode_update_fixed) {
+            if (g_cam_main_modes[g_cam_update_mode_req].update == cam_mode_update_kotei) {
                 task->Cyaw = trig_atan2f(task->Cpoint_z - key->at.z, task->Cpoint_x - key->at.x);
             } else {
-                task->Cyaw = trig_atan2f(g_head_cam_objs[0]->Ostart_view_z,
-                                         g_head_cam_objs[0]->Ostart_view_x);
+                task->Cyaw = trig_atan2f(g_pl_init_head_cam_objs[0]->Ostart_view_z,
+                                         g_pl_init_head_cam_objs[0]->Ostart_view_x);
             }
 
             task->Cmode = g_cam_update_mode_req;
@@ -709,19 +713,19 @@ void cam_mode_update_joy_cam(Task *task, ObjSolid *obj)
             task->Ctarget_dist =
                 g_cam_main_modes[g_cam_update_mode_req].zooms[task->Czoom_level].distance;
 
-            if (g_cam_main_modes[g_cam_update_mode_req].update == cam_mode_update_fixed
+            if (g_cam_main_modes[g_cam_update_mode_req].update == cam_mode_update_kotei
                 && !(g_cam_main_modes[g_cam_update_mode_req].mode_flags & 4)) {
-                task->Ctarget_dist = g_point_dist;
+                task->Ctarget_dist = g_cam_mode_point_dist;
             }
 
 #ifndef JAPAN_0
-            if (g_eye_dist < near_limit) {
-                g_no_wall_probe = 1;
+            if (g_cam_mode_eye_dist < g_cam_mode_near_limit) {
+                g_cam_mode_no_wall_probe = 1;
             }
 #endif
 
             moved = cam_mode_key_clamp_near(task, key);
-            if (task->Ctarget_dist <= g_eye_dist || !moved) {
+            if (task->Ctarget_dist <= g_cam_mode_eye_dist || !moved) {
                 task->Cjoy_step++;
             }
             break;
@@ -733,16 +737,16 @@ int cam_mode_joy_cam_settle(Task *task, AnimeCam *key)
 #ifdef JAPAN_0
     unsigned short settle;
 
-    g_no_wall_probe = 1;
+    g_cam_mode_no_wall_probe = 1;
     task->Coccluded_sides = task->Cblocked_sides = 0;
 
     if (cam_mode_key_turn_yaw(task, key, 8, 0x80, 0xE00) == 0xFF) {
-        g_no_wall_probe = 1;
+        g_cam_mode_no_wall_probe = 1;
         task->Coccluded_sides = task->Cblocked_sides = 0;
-        pitch_no_return = 0;
+        g_cam_mode_pitch_no_return = 0;
         cam_mode_key_pitch(task, key, 0x200, 0x600);
 
-        settle = task->Cpitch - g_eye_pitch + 8;
+        settle = task->Cpitch - g_cam_mode_eye_pitch + 8;
         if (settle < 16) {
             task->Cjoy_step++;
             return 1;
@@ -755,23 +759,23 @@ int cam_mode_joy_cam_settle(Task *task, AnimeCam *key)
     unsigned short diff;
     unsigned char blocked;
 
-    g_no_wall_probe = 1;
+    g_cam_mode_no_wall_probe = 1;
     task->Coccluded_sides = task->Cblocked_sides = 0;
     blocked = cam_mode_key_turn_yaw(task, key, 8, 0x80, 0xE00);
 
     diff = trig_atan2f(g_cam_main_cam[0].eye.z - g_pl_1_sld->tz,
                        g_cam_main_cam[0].eye.x - g_pl_1_sld->tx)
-         - g_head_cam_objs[0]->Ostart_yaw;
+         - g_pl_init_head_cam_objs[0]->Ostart_yaw;
     if (diff & 0x8000) {
         diff = 0x10000 - diff;
     }
 
-    g_no_wall_probe = 1;
+    g_cam_mode_no_wall_probe = 1;
     task->Coccluded_sides = task->Cblocked_sides = 0;
-    pitch_no_return = 0;
+    g_cam_mode_pitch_no_return = 0;
     cam_mode_key_pitch(task, key, 0x200, 0x600);
 
-    settle = task->Cpitch - g_eye_pitch + 8;
+    settle = task->Cpitch - g_cam_mode_eye_pitch + 8;
     if (settle < 16 && (blocked == 0xFF || diff < 8)) {
         task->Cjoy_step++;
         return 1;
@@ -801,10 +805,10 @@ void cam_mode_move_to_point(Task *task, AnimeCam *key, Vec3f *move)
         y = task->Cpoint_y;
     } else {
         sine = trig_tanf(task->Cpitch);
-        y = sine * g_point_dist + key->at.y;
+        y = sine * g_cam_mode_point_dist + key->at.y;
     }
 
-    len = sqrtf(g_point_dist * g_point_dist + (y - key->at.y) * (y - key->at.y));
+    len = sqrtf(g_cam_mode_point_dist * g_cam_mode_point_dist + (y - key->at.y) * (y - key->at.y));
 
     if (task->Cmode_flags & 4) {
         limit = task->Ctarget_dist;
@@ -841,46 +845,50 @@ void cam_mode_limit_pitch(Task *task, AnimeCam *key)
     unsigned short limit;
     float height;
 
-    pitch_no_return = 0;
-    pitch_floor = 0xC000;
+    g_cam_mode_pitch_no_return = 0;
+    g_cam_mode_pitch_floor = 0xC000;
 
     if (vram_is_inside(key->eye.x, key->eye.y, key->eye.z) == 0) {
-        g_no_wall_probe = 0;
+        g_cam_mode_no_wall_probe = 0;
         ray = vram_find_ground(key->eye.x, key->eye.y, key->eye.z);
         if (ray.result == COL_HIT && math_normalize(&ray.normal)
             && ray.normal.y > PL_GROUND_NORMAL_Y) {
-            pitch_floor = trig_atan2f(g_eye_offset.y + 15.0f + ray.ans_y, g_eye_ground_dist);
+            g_cam_mode_pitch_floor = trig_atan2f(g_cam_mode_eye_offset.y + 15.0f + ray.ans_y,
+                                                 g_cam_mode_eye_ground_dist);
 
             if (ray.ans_y > -15.0f) {
-                angle = pitch_floor;
+                angle = g_cam_mode_pitch_floor;
             }
         }
     } else {
-        g_no_wall_probe = 1;
+        g_cam_mode_no_wall_probe = 1;
         ray = vram_cast(key->eye.x, key->eye.y, key->eye.z, 0.0f, -1.0f, 0.0f);
         if (ray.result == COL_HIT && math_normalize(&ray.normal)
             && ray.normal.y > PL_GROUND_NORMAL_Y && ray.ans_y < 5.0f) {
-            pitch_floor = angle = trig_atan2f(g_eye_offset.y + ray.ans_y, g_eye_ground_dist);
+            g_cam_mode_pitch_floor = angle =
+                trig_atan2f(g_cam_mode_eye_offset.y + ray.ans_y, g_cam_mode_eye_ground_dist);
         }
     }
 
     if (!g_pl_1->Pmermaid) {
-        depth = g_eye_dist - key->near;
+        depth = g_cam_mode_eye_dist - key->near;
         half = trig_tanf(key->fovy) * key->near;
         diag = sqrtf((depth * depth) + (half * half));
         pitch = trig_atan2f(half, depth);
 
-        slope = trig_tanf(g_eye_pitch - pitch);
-        height = slope * g_eye_ground_dist;
-        above = water_find_surface(key->eye.x, key->eye.y + height - g_eye_offset.y, key->eye.z);
-        if (above.result == COL_HIT && above.ans_y < trig_tanf(0x3000) * g_eye_ground_dist) {
-            limit = trig_atan2f(height + above.ans_y, g_eye_ground_dist) + pitch;
+        slope = trig_tanf(g_cam_mode_eye_pitch - pitch);
+        height = slope * g_cam_mode_eye_ground_dist;
+        above = water_find_surface(key->eye.x, key->eye.y + height - g_cam_mode_eye_offset.y,
+                                   key->eye.z);
+        if (above.result == COL_HIT
+            && above.ans_y < trig_tanf(0x3000) * g_cam_mode_eye_ground_dist) {
+            limit = trig_atan2f(height + above.ans_y, g_cam_mode_eye_ground_dist) + pitch;
             if ((unsigned short)(limit + 0x4000) > 0x7000) {
                 limit = 0x3000;
             }
 
             if ((unsigned short)(angle + 0x4000) < (unsigned short)(limit + 0x4000)) {
-                pitch_floor = limit;
+                g_cam_mode_pitch_floor = limit;
                 angle = limit;
             }
         }
@@ -893,31 +901,35 @@ void cam_mode_limit_pitch(Task *task, AnimeCam *key)
         angle = 0xC800;
     }
 
-    if ((unsigned short)(g_eye_pitch + 0x4000) > 0x7800) {
+    if ((unsigned short)(g_cam_mode_eye_pitch + 0x4000) > 0x7800) {
         angle = 0x3800;
         clamped = 1;
     }
 
-    if (clamped || (unsigned short)(g_eye_pitch + 0x4000) < (unsigned short)(angle + 0x4000)) {
-        if (angle == pitch_floor) {
-            pitch_no_return = 1;
+    if (clamped
+        || (unsigned short)(g_cam_mode_eye_pitch + 0x4000) < (unsigned short)(angle + 0x4000)) {
+        if (angle == g_cam_mode_pitch_floor) {
+            g_cam_mode_pitch_no_return = 1;
         }
         if (task->Cpitch_speed & 0x8000) {
             task->Cpitch_speed = 0;
         }
 
         sin = trig_sincosf(angle, &cos);
-        move[0] = g_eye_dist * cos * g_eye_offset.x / g_eye_ground_dist - g_eye_offset.x;
-        move[1] = g_eye_dist * sin - g_eye_offset.y;
-        move[2] = g_eye_dist * cos * g_eye_offset.z / g_eye_ground_dist - g_eye_offset.z;
+        move[0] = g_cam_mode_eye_dist * cos * g_cam_mode_eye_offset.x / g_cam_mode_eye_ground_dist
+                - g_cam_mode_eye_offset.x;
+        move[1] = g_cam_mode_eye_dist * sin - g_cam_mode_eye_offset.y;
+        move[2] = g_cam_mode_eye_dist * cos * g_cam_mode_eye_offset.z / g_cam_mode_eye_ground_dist
+                - g_cam_mode_eye_offset.z;
 
-        if (cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0x3F00) && g_no_wall_probe) {
-            g_no_wall_probe = vram_is_inside(key->eye.x, key->eye.y, key->eye.z);
+        if (cam_mode_key_shift_view(task, key, (Vec3f *)move, NULL, 0x3F00)
+            && g_cam_mode_no_wall_probe) {
+            g_cam_mode_no_wall_probe = vram_is_inside(key->eye.x, key->eye.y, key->eye.z);
         }
     }
 }
 
-unsigned char cam_mode_key_tower_angle(Task *task, AnimeCam *key)
+unsigned char cam_mode_key_tou_angle(Task *task, AnimeCam *key)
 {
     Vec3f move;
     float sin;
@@ -925,16 +937,16 @@ unsigned char cam_mode_key_tower_angle(Task *task, AnimeCam *key)
     unsigned short angle;
     unsigned char moved;
 
-    g_point_yaw = cam_mode_get_point_angle(task, key);
-    angle = g_key_yaw + g_point_yaw - g_key_point_yaw;
+    g_cam_mode_point_yaw = cam_mode_get_point_angle(task, key);
+    angle = g_cam_mode_key_yaw + g_cam_mode_point_yaw - g_cam_mode_key_point_yaw;
 
-    if ((unsigned short)(angle - g_eye_yaw + 0x20) <= 0x40) {
+    if ((unsigned short)(angle - g_cam_mode_eye_yaw + 0x20) <= 0x40) {
         return 1;
     }
 
     sin = trig_sincosf(angle, &cos);
-    move.x = g_eye_ground_dist * cos - g_eye_offset.x;
-    move.z = g_eye_ground_dist * sin - g_eye_offset.z;
+    move.x = g_cam_mode_eye_ground_dist * cos - g_cam_mode_eye_offset.x;
+    move.z = g_cam_mode_eye_ground_dist * sin - g_cam_mode_eye_offset.z;
     move.y = 0.0f;
 
     moved = cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
@@ -950,7 +962,7 @@ unsigned short cam_mode_get_point_angle(Task *task, AnimeCam *key)
     float dx = key->at.x - task->Cpoint_x;
     float dz = key->at.z - task->Cpoint_z;
 
-    g_point_dist = sqrtf(dx * dx + dz * dz);
+    g_cam_mode_point_dist = sqrtf(dx * dx + dz * dz);
     return trig_atan2f(dz, dx);
 }
 
@@ -1016,14 +1028,14 @@ unsigned short cam_mode_key_turn(Task *task, AnimeCam *key)
     float sin;
     float cos;
     unsigned short step = 0x400;
-    unsigned short diff = task->Cyaw - g_eye_yaw;
+    unsigned short diff = task->Cyaw - g_cam_mode_eye_yaw;
     unsigned short moved;
 
     if (task->Cswing_away) {
         task->Cyaw_speed = 0;
 
         if ((unsigned short)(diff + 0x20) <= 0x40) {
-            g_eye_yaw = task->Cyaw;
+            g_cam_mode_eye_yaw = task->Cyaw;
             task->Cswing_away = task->Cyaw_speed = 0;
             return 1;
         }
@@ -1034,36 +1046,39 @@ unsigned short cam_mode_key_turn(Task *task, AnimeCam *key)
             task->Cyaw_speed = 0xFF00;
         }
 
-        g_eye_yaw = task->Cyaw_speed + g_eye_yaw;
-        if (!((task->Cyaw_speed ^ diff) & 0x8000) && ((task->Cyaw - g_eye_yaw) ^ diff) & 0x8000) {
-            g_eye_yaw = task->Cyaw;
+        g_cam_mode_eye_yaw = task->Cyaw_speed + g_cam_mode_eye_yaw;
+        if (!((task->Cyaw_speed ^ diff) & 0x8000)
+            && ((task->Cyaw - g_cam_mode_eye_yaw) ^ diff) & 0x8000) {
+            g_cam_mode_eye_yaw = task->Cyaw;
         }
     } else if (task->Cturn_dir) {
         if (task->Cturn_dir & 1) {
-            if (task->Cturn_dir && (unsigned short)(task->Cturn_target_yaw - g_eye_yaw) < step) {
-                step = task->Cturn_target_yaw - g_eye_yaw;
+            if (task->Cturn_dir
+                && (unsigned short)(task->Cturn_target_yaw - g_cam_mode_eye_yaw) < step) {
+                step = task->Cturn_target_yaw - g_cam_mode_eye_yaw;
             }
         }
 
         if (task->Cturn_dir & 2) {
-            if (task->Cturn_dir && (unsigned short)(g_eye_yaw - task->Cturn_target_yaw) < step) {
-                step = task->Cturn_target_yaw - g_eye_yaw;
+            if (task->Cturn_dir
+                && (unsigned short)(g_cam_mode_eye_yaw - task->Cturn_target_yaw) < step) {
+                step = task->Cturn_target_yaw - g_cam_mode_eye_yaw;
             } else {
                 step = -step;
             }
         }
 
-        g_eye_yaw += step;
+        g_cam_mode_eye_yaw += step;
     } else if (task->Coccluded_sides & 0x80) {
         cam_mode_turn_side_speed(task, key, (task->Coccluded_sides & 1) ? 1 : 0xFFFF, 0x120, 0x120);
-        g_eye_yaw = task->Cyaw_speed + g_eye_yaw;
+        g_cam_mode_eye_yaw = task->Cyaw_speed + g_cam_mode_eye_yaw;
     } else {
         return 0;
     }
 
-    sin = trig_sincosf(g_eye_yaw, &cos);
-    move.x = g_eye_ground_dist * cos - g_eye_offset.x;
-    move.z = g_eye_ground_dist * sin - g_eye_offset.z;
+    sin = trig_sincosf(g_cam_mode_eye_yaw, &cos);
+    move.x = g_cam_mode_eye_ground_dist * cos - g_cam_mode_eye_offset.x;
+    move.z = g_cam_mode_eye_ground_dist * sin - g_cam_mode_eye_offset.z;
     move.y = 0.0f;
 
     moved = cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
@@ -1082,7 +1097,7 @@ void cam_mode_key_turn_blend(Task *task, AnimeCam *key, unsigned short step, uns
     AnimeCam copy = *key;
     unsigned short turned;
 
-    if (view_turned == 0) {
+    if (g_cam_mode_view_turned == 0) {
         turned = cam_mode_key_turn_yaw(task, &copy, 0x20, step, limit);
         if (turned != 0xFF) {
             if (turned) {
@@ -1102,9 +1117,9 @@ unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCam *key, unsigned short ra
     float cosine;
     unsigned short diff;
 
-    diff = task->Cyaw - g_eye_yaw;
+    diff = task->Cyaw - g_cam_mode_eye_yaw;
     if ((unsigned short)(diff + range) <= range * 2) {
-        g_eye_yaw = task->Cyaw;
+        g_cam_mode_eye_yaw = task->Cyaw;
         task->Cyaw_speed = 0;
         task->Coccluded_sides = 0;
         return 0xFF;
@@ -1117,15 +1132,16 @@ unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCam *key, unsigned short ra
         }
     } else {
         cam_mode_turn_side_speed(task, key, diff, step, limit);
-        g_eye_yaw = task->Cyaw_speed + g_eye_yaw;
-        if (!((task->Cyaw_speed ^ diff) & 0x8000) && ((task->Cyaw - g_eye_yaw) ^ diff) & 0x8000) {
-            g_eye_yaw = task->Cyaw;
+        g_cam_mode_eye_yaw = task->Cyaw_speed + g_cam_mode_eye_yaw;
+        if (!((task->Cyaw_speed ^ diff) & 0x8000)
+            && ((task->Cyaw - g_cam_mode_eye_yaw) ^ diff) & 0x8000) {
+            g_cam_mode_eye_yaw = task->Cyaw;
         }
     }
 
-    sine = trig_sincosf(g_eye_yaw, &cosine);
-    move.x = g_eye_ground_dist * cosine - g_eye_offset.x;
-    move.z = g_eye_ground_dist * sine - g_eye_offset.z;
+    sine = trig_sincosf(g_cam_mode_eye_yaw, &cosine);
+    move.x = g_cam_mode_eye_ground_dist * cosine - g_cam_mode_eye_offset.x;
+    move.z = g_cam_mode_eye_ground_dist * sine - g_cam_mode_eye_offset.z;
     move.y = 0.0f;
 
     return cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
@@ -1134,12 +1150,12 @@ unsigned char cam_mode_key_turn_yaw(Task *task, AnimeCam *key, unsigned short ra
 unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short step,
                                        unsigned short limit)
 {
-    unsigned short angle = g_eye_pitch;
-    unsigned short diff = task->Cpitch - g_eye_pitch;
+    unsigned short angle = g_cam_mode_eye_pitch;
+    unsigned short diff = task->Cpitch - g_cam_mode_eye_pitch;
 
     if (diff) {
         if (diff & 0x8000) {
-            if (pitch_no_return != 0) {
+            if (g_cam_mode_pitch_no_return != 0) {
                 return angle;
             }
 
@@ -1153,8 +1169,9 @@ unsigned short cam_mode_get_next_pitch(Task *task, AnimeCam *key, unsigned short
                 task->Cpitch_speed = -limit;
             }
             angle += task->Cpitch_speed;
-            if (pitch_floor != 0x8000
-                && (unsigned short)(angle + 0x4000) < (unsigned short)(pitch_floor + 0x4000)) {
+            if (g_cam_mode_pitch_floor != 0x8000
+                && (unsigned short)(angle + 0x4000)
+                       < (unsigned short)(g_cam_mode_pitch_floor + 0x4000)) {
                 return angle;
             }
 
@@ -1192,17 +1209,20 @@ void cam_mode_key_pitch_follow(Task *task, AnimeCam *key)
     float sine;
     float horiz;
 
-    if ((unsigned short)(g_eye_pitch + 0x4000) < (unsigned short)(g_pitch_target + 0x4000)) {
-        sine = trig_sincosf(g_pitch_target, &cosine);
-        dist = g_eye_dist;
+    if ((unsigned short)(g_cam_mode_eye_pitch + 0x4000)
+        < (unsigned short)(g_cam_update_pitch_target + 0x4000)) {
+        sine = trig_sincosf(g_cam_update_pitch_target, &cosine);
+        dist = g_cam_mode_eye_dist;
         horiz = dist * cosine;
-        move.x = horiz * g_eye_offset.x / g_eye_ground_dist - g_eye_offset.x;
-        move.y = dist * sine - g_eye_offset.y;
-        move.z = horiz * g_eye_offset.z / g_eye_ground_dist - g_eye_offset.z;
+        move.x =
+            horiz * g_cam_mode_eye_offset.x / g_cam_mode_eye_ground_dist - g_cam_mode_eye_offset.x;
+        move.y = dist * sine - g_cam_mode_eye_offset.y;
+        move.z =
+            horiz * g_cam_mode_eye_offset.z / g_cam_mode_eye_ground_dist - g_cam_mode_eye_offset.z;
         cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
     }
 
-    if (near_limit < g_eye_ground_dist) {
+    if (g_cam_mode_near_limit < g_cam_mode_eye_ground_dist) {
 #if defined(JAPAN_0) || defined(JAPAN_1)
         cam_mode_key_pitch(task, key, 3, 0x10);
 #else
@@ -1229,11 +1249,11 @@ unsigned char cam_mode_key_pitch(Task *task, AnimeCam *key, unsigned short step,
 
     angle = cam_mode_get_next_pitch(task, key, step, limit);
     sine = trig_sincosf(angle, &cosine);
-    dist = g_eye_dist;
+    dist = g_cam_mode_eye_dist;
     horiz = dist * cosine;
-    move.x = horiz * g_eye_offset.x / g_eye_ground_dist - g_eye_offset.x;
-    move.y = dist * sine - g_eye_offset.y;
-    move.z = horiz * g_eye_offset.z / g_eye_ground_dist - g_eye_offset.z;
+    move.x = horiz * g_cam_mode_eye_offset.x / g_cam_mode_eye_ground_dist - g_cam_mode_eye_offset.x;
+    move.y = dist * sine - g_cam_mode_eye_offset.y;
+    move.z = horiz * g_cam_mode_eye_offset.z / g_cam_mode_eye_ground_dist - g_cam_mode_eye_offset.z;
 
 #ifdef JAPAN_0
     cam_mode_key_shift_view(task, key, &move, NULL, 0x3F00);
@@ -1316,11 +1336,11 @@ signed char cam_mode_check_wall(Task *task, AnimeCam *key)
             task->Cturn_dir = 0;
         }
     } else if (ground == 0) {
-        math_world_to_dir(&dir, &side, &g_view_dir);
+        math_world_to_dir(&dir, &side, &g_cam_mode_view_dir);
         shift = trig_tanf(key->fovy) * key->near * 0.75f;
         side.z -= key->near;
         side.x -= shift;
-        math_dir_to_world(&side, &dir, &g_view_dir);
+        math_dir_to_world(&side, &dir, &g_cam_mode_view_dir);
         dist = sqrtf(dir.z * dir.z + (dir.x * dir.x + dir.y * dir.y));
         math_normalize(&dir);
 
@@ -1330,7 +1350,7 @@ signed char cam_mode_check_wall(Task *task, AnimeCam *key)
             result = 2;
         } else {
             side.x += shift * 2;
-            math_dir_to_world(&side, &dir, &g_view_dir);
+            math_dir_to_world(&side, &dir, &g_cam_mode_view_dir);
             math_normalize(&dir);
 
             ray = xvram_cast(g_pl_follow_obj->tx, g_pl_follow_obj->ty + 20.0f, g_pl_follow_obj->tz,

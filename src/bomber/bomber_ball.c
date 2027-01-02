@@ -5,7 +5,7 @@
 #include "bomber/bomber_ball.h"
 #include "math_types.h"
 #include "bomber/bomber.h"
-#include "bomber/bomber_balls.h"
+#include "bomber/bomber_ball_list.h"
 #include "bomber/bomber_dl.h"
 #include "bomber/bomber_hit.h"
 #include "bomber/bomber_spark.h"
@@ -18,9 +18,11 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned int models[] = {
-    (unsigned int)g_marble_dl_40, (unsigned int)g_marble_dl_120,
-    (unsigned int)g_marble_dl_200, (unsigned int)g_marble_dl_2E0,
+unsigned int g_bomber_ball_models[] = {
+    (unsigned int)g_marble_dl_40,
+    (unsigned int)g_marble_dl_120,
+    (unsigned int)g_marble_dl_200,
+    (unsigned int)g_marble_dl_2E0,
 };
 // clang-format on
 
@@ -98,7 +100,7 @@ void bomber_ball_main(Task *task, ObjSolid *obj)
     }
 
     if (bomber_util_is_out(actor)) {
-        bomber_balls_remove(actor);
+        bomber_ball_list_remove(actor);
         return;
     }
 
@@ -110,7 +112,7 @@ void bomber_ball_burst(Task *task, ObjSolid *obj)
 {
     bomber_spark_create(task, 0, BOMBER_BALL_WORK(task)->size * 1.5, 1, 0xC0, BOMBER_WORK(task)->x,
                         BOMBER_WORK(task)->y, BOMBER_WORK(task)->z, 0.0f, 0.0f, 0.0f);
-    bomber_balls_remove(task);
+    bomber_ball_list_remove(task);
 }
 
 int bomber_ball_create(Task *task, unsigned char kind, float size, float x, float y, float z,
@@ -120,14 +122,15 @@ int bomber_ball_create(Task *task, unsigned char kind, float size, float x, floa
     Task *ball;
     float scale;
 
-    if (bomber_balls_is_full(game)) {
+    if (bomber_ball_list_is_full(game)) {
         return 0;
     }
 
     scale = (float)(size / 80.0) * 0.1;
-    ball = tsk_create_model_last_from(
-        game->balls, bomber_ball_init, models[kind] + ANIME_KIND_MODEL, g_bomber_dl_lit, 0.0f, 0.0f,
-        0.0f, 0x8000, 0x8000, 0x8000, scale, scale, scale, FILE_MARBLE, 0);
+    ball = tsk_create_model_last_from(game->balls, bomber_ball_init,
+                                      g_bomber_ball_models[kind] + ANIME_KIND_MODEL,
+                                      g_bomber_dl_lit, 0.0f, 0.0f, 0.0f, 0x8000, 0x8000, 0x8000,
+                                      scale, scale, scale, FILE_MARBLE, 0);
     if (ball != NULL) {
         BOMBER_WORK(ball)->game = game;
         BOMBER_BALL_WORK(ball)->vel_x = dx;
@@ -137,6 +140,6 @@ int bomber_ball_create(Task *task, unsigned char kind, float size, float x, floa
         BOMBER_WORK(ball)->y = y;
         BOMBER_WORK(ball)->z = z;
         BOMBER_BALL_WORK(ball)->size = size;
-        bomber_balls_add(ball);
+        bomber_ball_list_add(ball);
     }
 }

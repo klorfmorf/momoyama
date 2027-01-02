@@ -21,7 +21,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static EneRange ranges[ENE_RANGE_COUNT] = {
+EneRange g_sensha_ranges[ENE_RANGE_COUNT] = {
     { sensha_turn_then_advance, 100 },
     { sensha_aim, 300 },
     { sensha_idle, 0x4240 },
@@ -91,7 +91,7 @@ void sensha_init(Task *task, ObjSolid *obj)
         task->Eflags_08 |= ENE_ATTR_LEDGE_CHECK;
     }
 
-    (*ene_move_range_init)(task, ranges, 0);
+    (*ene_move_range_init)(task, g_sensha_ranges, 0);
     (*ene_move_range_check)(task, 0, 1);
 }
 
@@ -529,7 +529,7 @@ void sensha_belt_scroll(Task *task, int scroll)
 
     task->Ebelt_scroll_t = (task->Ebelt_scroll_t + scroll) & (64 * 4 - 1);
     (*ene_util_2_scroll_dl_make)(
-        1, 0, 0, 0, 0xFF, g_decal_tex_edge_dl, task->Ebelt_gfx, 0,
+        1, 0, 0, 0, 0xFF, g_gfx_data_decal_tex_edge_dl, task->Ebelt_gfx, 0,
         model->SegWave[0].data - FILE_SEGMENT_ADDR + (unsigned int)g_sensha_tex_1, G_IM_FMT_RGBA,
         G_IM_SIZ_16b, 32, 64, task->Ebelt_scroll_s, task->Ebelt_scroll_t, 0, 0, 2, 0, 5, 4, 0, 0);
 }

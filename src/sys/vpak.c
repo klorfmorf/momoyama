@@ -10,7 +10,7 @@
 // clang-format off
 
 // <<<<< bss >>>>>
-static VibPak paks[4];
+VibPak g_vpak_paks[4];
 
 // clang-format on
 
@@ -21,7 +21,7 @@ void vpak_update(void)
     int state;
 
     if (g_sys_real.demo_mode == DEMO_MODE_OFF) {
-        pak = paks;
+        pak = g_vpak_paks;
         for (i = 0; i != 4; i++, pak++) {
             if (pak->active != 0 && (state = pak->state) != VPAK_IDLE) {
                 switch (state) {
@@ -59,7 +59,7 @@ void vpak_update(void)
 
 int vpak_init(int port)
 {
-    VibPak *pak = &paks[port];
+    VibPak *pak = &g_vpak_paks[port];
 
     pak->status = vpak_init_motor(port);
     pak->duration = 30;
@@ -76,8 +76,8 @@ int vpak_init_motor(int port)
 {
     VibPak *pak;
 
-    pak = &paks[port];
-    pak->status = osMotorInit(&g_si_queue, &g_pfs[port], port);
+    pak = &g_vpak_paks[port];
+    pak->status = osMotorInit(&g_joypad_si_queue, &g_joypad_pfs[port], port);
     if (pak->status != 0) {
         pak->active = 0;
     } else {
@@ -90,7 +90,7 @@ int vpak_init_motor(int port)
 
 int vpak_get_status(int port)
 {
-    return paks[port].status;
+    return g_vpak_paks[port].status;
 }
 
 int vpak_action(int port, int action, int pattern)
@@ -99,7 +99,7 @@ int vpak_action(int port, int action, int pattern)
 
     switch (action) {
         case VPAK_START:
-            p = &paks[port];
+            p = &g_vpak_paks[port];
             p->timer = p->duration;
             p->state = VPAK_START;
             p->pattern = pattern;
@@ -109,7 +109,7 @@ int vpak_action(int port, int action, int pattern)
         case VPAK_IDLE:
         case VPAK_STOP:
         case VPAK_SHUT_DOWN:
-            paks[port].state = action;
+            g_vpak_paks[port].state = action;
             break;
 
         default:
@@ -122,7 +122,7 @@ int vpak_action(int port, int action, int pattern)
 
 void vpak_set_duration(int port, int duration)
 {
-    paks[port].duration = duration;
+    g_vpak_paks[port].duration = duration;
 }
 
 int motor_control(int port, int on)
@@ -130,11 +130,11 @@ int motor_control(int port, int on)
     VibPak *pak;
 
     if (on) {
-        pak = &paks[port];
-        pak->status = osMotorStart(&g_pfs[port]);
+        pak = &g_vpak_paks[port];
+        pak->status = osMotorStart(&g_joypad_pfs[port]);
     } else {
-        pak = &paks[port];
-        pak->status = osMotorStop(&g_pfs[port]);
+        pak = &g_vpak_paks[port];
+        pak->status = osMotorStop(&g_joypad_pfs[port]);
     }
 
     if (pak->status == 0) {

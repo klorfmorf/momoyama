@@ -20,7 +20,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc states[] = {
+TaskFunc g_bomber_kiuso_states[] = {
     bomber_kiuso_wait,
     bomber_kiuso_fall,
     bomber_kiuso_landed,
@@ -52,7 +52,7 @@ void bomber_kiuso_main(Task *task, ObjSolid *obj)
         return;
     }
 
-    states[BOMBER_WORK(task)->state](task, obj);
+    g_bomber_kiuso_states[BOMBER_WORK(task)->state](task, obj);
 
     if (bomber_util_is_out(task)) {
         bomber_bigs_remove(task);

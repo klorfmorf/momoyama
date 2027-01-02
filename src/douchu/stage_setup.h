@@ -60,8 +60,8 @@ void stage_setup_update_floor(void);
 void stage_setup_set_idle_type(void);
 double stage_setup_atan(double x);
 
-extern ObjSpritePart g_minimap_arrows[16];
-extern ObjSpritePart g_minimap_frames[];
-extern ObjSpriteTex g_minimap_textures[];
+extern ObjSpritePart g_stage_setup_minimap_arrows[16];
+extern ObjSpritePart g_stage_setup_minimap_frames[];
+extern ObjSpriteTex g_stage_setup_minimap_textures[];
 
 #endif  // DOUCHU_STAGE_SETUP_H

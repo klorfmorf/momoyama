@@ -10,7 +10,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short voice_ids[][4] = {
+unsigned short g_pl_se_voice_ids[][4] = {
     { 0x201, 0x201, 0x201, 0x201 }, { 0x379, 0x36B, 0x38B, 0x39F }, { 0x37A, 0x36C, 0x38C, 0x3A0 }, { 0x37A, 0x36D, 0x38C, 0x3A1 },
     { 0x383, 0x361, 0x388, 0x399 }, { 0x374, 0x362, 0x388, 0x39A }, { 0x374, 0x363, 0x388, 0x39B }, { 0x37F, 0x36E, 0x38F, 0x3A4 },
     { 0x377, 0x368, 0x389, 0x39D }, { 0x378, 0x36A, 0x392, 0x3A5 }, { 0x382, 0x364, 0x38A, 0x39E }, { 0x382, 0x364, 0x38A, 0x39E },
@@ -27,74 +27,94 @@ static unsigned short voice_ids[][4] = {
     { 0x201, 0x217, 0x201, 0x201 }, { 0x201, 0x201, 0x201, 0x201 }, { 0x20F, 0x201, 0x201, 0x201 },
 };
 
-static unsigned short anim_sounds_1[] = { 30, 27, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_1[] = { 30, 27, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_2[] = { 30, 28, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_2[] = { 30, 28, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_3[] = { 30, 29, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_3[] = { 30, 29, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_4[] = { 8, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_4[] = { 8, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_5[] = { 35, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_5[] = { 35, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_6[] = { 46, 47, 48, 33 };
+unsigned short g_pl_se_anim_sounds_6[] = { 46, 47, 48, 33 };
 
-static unsigned short anim_sounds_7[] = { 49, 50, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_7[] = { 49, 50, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_8[] = { 51, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_8[] = { 51, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_9[] = { 52, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_9[] = { 52, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_10[] = { 53, 54, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_10[] = { 53, 54, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_11[] = { 30, 36, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_11[] = { 30, 36, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_12[] = { 37, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_12[] = { 37, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_13[] = { 25, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_13[] = { 25, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_14[] = { 39, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_14[] = { 39, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_15[] = { 40, 41, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_15[] = { 40, 41, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_16[] = { 42, 43, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_16[] = { 42, 43, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_17[] = { 44, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_17[] = { 44, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short anim_sounds_18[] = { 45, 0xFFFF, 0xFFFF, 0xFFFF };
+unsigned short g_pl_se_anim_sounds_18[] = { 45, 0xFFFF, 0xFFFF, 0xFFFF };
 
-static unsigned short *anim_sounds[] = {
-    NULL, anim_sounds_1, anim_sounds_2, anim_sounds_3, anim_sounds_4, anim_sounds_5,
-    anim_sounds_6, anim_sounds_7, anim_sounds_8, anim_sounds_9, anim_sounds_10, anim_sounds_11,
-    anim_sounds_12, anim_sounds_13, anim_sounds_14, anim_sounds_15, anim_sounds_16, anim_sounds_17,
-    anim_sounds_18,
+unsigned short *g_pl_se_anim_sounds[] = {
+    NULL,
+    g_pl_se_anim_sounds_1,
+    g_pl_se_anim_sounds_2,
+    g_pl_se_anim_sounds_3,
+    g_pl_se_anim_sounds_4,
+    g_pl_se_anim_sounds_5,
+    g_pl_se_anim_sounds_6,
+    g_pl_se_anim_sounds_7,
+    g_pl_se_anim_sounds_8,
+    g_pl_se_anim_sounds_9,
+    g_pl_se_anim_sounds_10,
+    g_pl_se_anim_sounds_11,
+    g_pl_se_anim_sounds_12,
+    g_pl_se_anim_sounds_13,
+    g_pl_se_anim_sounds_14,
+    g_pl_se_anim_sounds_15,
+    g_pl_se_anim_sounds_16,
+    g_pl_se_anim_sounds_17,
+    g_pl_se_anim_sounds_18,
 };
 
-static unsigned short rand_sounds_1[] = { 3, 1, 2, 3 };
+unsigned short g_pl_se_rand_sounds_1[] = { 3, 1, 2, 3 };
 
-static unsigned short rand_sounds_2[] = { 3, 4, 5, 6 };
+unsigned short g_pl_se_rand_sounds_2[] = { 3, 4, 5, 6 };
 
-static unsigned short rand_sounds_3[] = { 2, 9, 10, 0 };
+unsigned short g_pl_se_rand_sounds_3[] = { 2, 9, 10, 0 };
 
-static unsigned short rand_sounds_4[] = { 3, 13, 14, 15 };
+unsigned short g_pl_se_rand_sounds_4[] = { 3, 13, 14, 15 };
 
-static unsigned short rand_sounds_5[] = { 3, 16, 17, 18 };
+unsigned short g_pl_se_rand_sounds_5[] = { 3, 16, 17, 18 };
 
-static unsigned short rand_sounds_6[] = { 3, 19, 20, 21 };
+unsigned short g_pl_se_rand_sounds_6[] = { 3, 19, 20, 21 };
 
-static unsigned short *rand_sounds[] = {
-    NULL, rand_sounds_1, rand_sounds_2, rand_sounds_3, rand_sounds_4, rand_sounds_5,
-    rand_sounds_6,
+unsigned short *g_pl_se_rand_sounds[] = {
+    NULL,
+    g_pl_se_rand_sounds_1,
+    g_pl_se_rand_sounds_2,
+    g_pl_se_rand_sounds_3,
+    g_pl_se_rand_sounds_4,
+    g_pl_se_rand_sounds_5,
+    g_pl_se_rand_sounds_6,
 };
 
 // <<<<< bss >>>>>
-static unsigned char anim_sd_hits[1][4];
+unsigned char g_pl_se_anim_sd_hits[1][4];
 
 // clang-format on
 
 void pl_se_play_voice(Task *task, unsigned short index)
 {
-    SdSet2(voice_ids[index][task->Pcharacter]);
+    SdSet2(g_pl_se_voice_ids[index][task->Pcharacter]);
 }
 
 void pl_se_play_anim_sounds(Task *task, unsigned char index)
@@ -103,17 +123,17 @@ void pl_se_play_anim_sounds(Task *task, unsigned char index)
     int i;
 
     if (task->anim_se != 0) {
-        table = anim_sounds[index];
+        table = g_pl_se_anim_sounds[index];
         if (table != NULL) {
             for (i = 0; i < 4; i++) {
-                anim_sd_hits[task->Pjoypad][i] = 0;
+                g_pl_se_anim_sd_hits[task->Pjoypad][i] = 0;
             }
 
-            solid_atari_check_se(task, anim_sd_hits[task->Pjoypad], task->Ptm_inc,
+            solid_atari_check_se(task, g_pl_se_anim_sd_hits[task->Pjoypad], task->Ptm_inc,
                                  task->Pcontrol->tm_axc, task->Panim_mode);
 
             for (i = 0; i < 4; i++) {
-                if (anim_sd_hits[task->Pjoypad][i] != 0 && table[i] != 0xFFFF) {
+                if (g_pl_se_anim_sd_hits[task->Pjoypad][i] != 0 && table[i] != 0xFFFF) {
                     pl_se_play_voice(task, table[i]);
                 }
             }
@@ -130,7 +150,7 @@ void pl_se_play_rand_sd(Task *task, int index)
         return;
     }
 
-    entry = rand_sounds[index];
+    entry = g_pl_se_rand_sounds[index];
     if (entry[0] == 0) {
         PRINTF(("** RND SE no exist **\n"));
         return;

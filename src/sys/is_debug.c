@@ -12,8 +12,11 @@ int _Printf(char *(*prout)(char *, const char *, int), char *arg, const char *fm
 // clang-format off
 
 // <<<<< data >>>>>
-static void *printf_funcs[4] = {
-    rmonPrintf, osSyncPrintf, NULL, NULL,
+void *g_is_debug_printf_funcs[4] = {
+    rmonPrintf,
+    osSyncPrintf,
+    NULL,
+    NULL,
 };
 
 // clang-format on
@@ -32,11 +35,11 @@ void is_debug_hook_printf(void)
     unsigned short i;
 
     if (*KMC_DEBUG_ADDR != 0x4B4D4300) {
-        main_read_rom(0, &g_wave_uty_buffer[0x000], 0x100);
-        main_read_rom(0x01000000, &g_wave_uty_buffer[0x100], 0x100);
+        main_read_rom(0, &g_wave_uty_buf[0x000], 0x100);
+        main_read_rom(0x01000000, &g_wave_uty_buf[0x100], 0x100);
 
         for (i = 0; i < 0x100; i++) {
-            if (g_wave_uty_buffer[i] != g_wave_uty_buffer[i + 0x100]) {
+            if (g_wave_uty_buf[i] != g_wave_uty_buf[i + 0x100]) {
                 is_debug_write_jump((unsigned int *)osSyncPrintf,
                                     (unsigned int)is_debug_sync_printf);
                 is_debug_write_jump((unsigned int *)rmonPrintf, (unsigned int)is_debug_rmon_printf);

@@ -9,7 +9,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static float sin_table[514] = {
+float g_trig_sin_table[514] = {
     0.0f,
     1.0f, 0.0061359f, 0.9999812f, 0.0122715f, 0.9999247f, 0.0184067f,
     0.9998306f, 0.0245412f, 0.9996988f, 0.0306748f, 0.9995294f, 0.0368072f,
@@ -99,7 +99,7 @@ static float sin_table[514] = {
     0.0061359f, 1.0f, 0.0f,
 };
 
-static unsigned char atan_table[8193] = {
+unsigned char g_trig_atan_table[8193] = {
     0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 19,
     20, 21, 22, 24, 25, 26, 28, 29, 30, 31, 33, 34, 35, 36, 38, 39,
     40, 42, 43, 44, 45, 47, 48, 49, 50, 52, 53, 54, 56, 57, 58, 59,
@@ -615,7 +615,7 @@ static unsigned char atan_table[8193] = {
     0,
 };
 
-static unsigned short atan_starts[32] = {
+unsigned short g_trig_atan_starts[32] = {
     202, 403, 605, 807, 1011, 1216, 1422, 1630, 1840, 2052, 2268, 2486,
     2707, 2932, 3161, 3394, 3632, 3875, 4124, 4379, 4641, 4911, 5188, 5474,
     5770, 6076, 6394, 6724, 7067, 7425, 7800, 8192,
@@ -629,19 +629,19 @@ unsigned short trig_lookup_atan(unsigned int idx)
 
     if (idx < 0xD42) {
         for (i = 0; i < 16; i++) {
-            if (idx < atan_starts[i]) {
-                return atan_table[idx] + i * 256;
+            if (idx < g_trig_atan_starts[i]) {
+                return g_trig_atan_table[idx] + i * 256;
             }
         }
     }
 
     for (i = 0x1F; i >= 16; i--) {
-        if (idx >= atan_starts[i]) {
-            return atan_table[idx] + i * 256 + 0x100;
+        if (idx >= g_trig_atan_starts[i]) {
+            return g_trig_atan_table[idx] + i * 256 + 0x100;
         }
     }
 
-    return atan_table[idx] + 0x1000;
+    return g_trig_atan_table[idx] + 0x1000;
 }
 
 unsigned short trig_atan2f(float y, float x)
@@ -745,16 +745,16 @@ float trig_sin(unsigned short angle)
     angle &= ANGLE_MASK;
     angle *= 2;
     if (angle < 0x200) {
-        return sin_table[angle];
+        return g_trig_sin_table[angle];
     }
     if (angle < 0x400) {
-        return sin_table[0x400 - angle];
+        return g_trig_sin_table[0x400 - angle];
     }
     if (angle < 0x600) {
-        return -sin_table[angle - 0x400];
+        return -g_trig_sin_table[angle - 0x400];
     }
 
-    return -sin_table[0x800 - angle];
+    return -g_trig_sin_table[0x800 - angle];
 }
 
 float trig_cos(unsigned short angle)
@@ -762,16 +762,16 @@ float trig_cos(unsigned short angle)
     angle &= ANGLE_MASK;
     angle *= 2;
     if (angle < 0x200) {
-        return sin_table[angle + 1];
+        return g_trig_sin_table[angle + 1];
     }
     if (angle < 0x400) {
-        return -sin_table[0x401 - angle];
+        return -g_trig_sin_table[0x401 - angle];
     }
     if (angle < 0x600) {
-        return -sin_table[angle - 0x3FF];
+        return -g_trig_sin_table[angle - 0x3FF];
     }
 
-    return sin_table[0x801 - angle];
+    return g_trig_sin_table[0x801 - angle];
 }
 
 // clang-format off
@@ -779,13 +779,13 @@ float trig_sincos(unsigned short angle, float *cos)
 {
     angle &= ANGLE_MASK;
     angle *= 2;
-    if (angle < 0x200) { angle++; *cos = sin_table[angle]; angle--; return sin_table[angle]; }
-    if (angle < 0x400) { angle = 0x401 - angle; *cos = -sin_table[angle]; angle--; return sin_table[angle]; }
-    if (angle < 0x600) { angle = angle - 0x3FF; *cos = -sin_table[angle]; angle--; return -sin_table[angle]; }
+    if (angle < 0x200) { angle++; *cos = g_trig_sin_table[angle]; angle--; return g_trig_sin_table[angle]; }
+    if (angle < 0x400) { angle = 0x401 - angle; *cos = -g_trig_sin_table[angle]; angle--; return g_trig_sin_table[angle]; }
+    if (angle < 0x600) { angle = angle - 0x3FF; *cos = -g_trig_sin_table[angle]; angle--; return -g_trig_sin_table[angle]; }
     angle = 0x801 - angle;
-    *cos = sin_table[angle];
+    *cos = g_trig_sin_table[angle];
     angle--;
-    return -sin_table[angle];
+    return -g_trig_sin_table[angle];
 }
 
 // clang-format on

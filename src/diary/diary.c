@@ -33,41 +33,45 @@ extern Vtx g_diary_uni_vtx_BB0[];
 // clang-format off
 
 // <<<<< data >>>>>
-static unsigned short files[] = { FILE_DIARY_UNI, 0 };
+unsigned short g_diary_files[] = { FILE_DIARY_UNI, 0 };
 
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short entry_texts[] = { 0xE5, 0xE6, 0xE7, 0 };
+// 旅日記
+unsigned short g_diary_entry_texts[] = { 0xE5, 0xE6, 0xE7, 0 };
 
-static unsigned short beginning_text[] = { 0x27, 0x46, 0x2F, 0x13, 0x34, 0, 0x61, 0x85, 0x5E, 0, 0x65, 0x85, 0x5E, 0 };
+// はじめから\0エリア\0クリア
+unsigned short g_diary_beginning_text[] = { 0x27, 0x46, 0x2F, 0x13, 0x34, 0, 0x61, 0x85, 0x5E, 0, 0x65, 0x85, 0x5E, 0 };
 
-static unsigned short time_text[] = { 0xA6, 0x87, 0x5F, 0x6D, 0x5F, 0x7E, 0 };
+// プレイタイム
+unsigned short g_diary_time_text[] = { 0xA6, 0x87, 0x5F, 0x6D, 0x5F, 0x7E, 0 };
 
-static unsigned short rest_text[] = { 0xC9, 0xEB, 0 };
+// P×
+unsigned short g_diary_rest_text[] = { 0xC9, 0xEB, 0 };
 #else
-static unsigned char *entry_texts[5] = { NULL };
+unsigned char *g_diary_entry_texts[5] = { NULL };
 #endif
 
 // <<<<< bss >>>>>
-static Gfx  *dl_bufs[2];
-Gfx         *g_diary_dl;
-static Gfx   dl_buf_0[DIARY_LOCAL_DL_LENGTH];
-static Gfx   dl_buf_1[DIARY_LOCAL_DL_LENGTH];
-static Gfx   panel_buffer[0x800];
-AnimeCam     *g_diary_cam;
-static int   unused;
-static int   unused_2;
-static int   icons;
-static int   hata_tex;
-static Task *hata;
-static Gfx  *dl_start;
+Gfx      *g_diary_dl_bufs[2];
+Gfx      *g_diary_dl;
+Gfx       g_diary_dl_buf_0[DIARY_LOCAL_DL_LENGTH];
+Gfx       g_diary_dl_buf_1[DIARY_LOCAL_DL_LENGTH];
+Gfx       g_diary_panel_buf[0x800];
+AnimeCam *g_diary_cam;
+int       g_diary_unused;
+int       g_diary_unused_2;
+int       g_diary_icons;
+int       g_diary_hata_tex;
+Task     *g_diary_hata;
+Gfx      *g_diary_dl_start;
 // clang-format on
 
 void diary_load_tex(void)
 {
-    wave_uty_load_list(files);
-    PRINTF(("wave decode = %08XU \n", files));
-    icons = yamamoto_alloc_tex(32, 64, 16, 0, g_diary_uni_tex_1, FILE_DIARY_UNI);
-    hata_tex = yamamoto_alloc_tex(64, 32, 16, 0, g_diary_uni_tex_2, FILE_DIARY_UNI);
+    wave_uty_load_list(g_diary_files);
+    PRINTF(("wave decode = %08XU \n", g_diary_files));
+    g_diary_icons = yamamoto_alloc_tex(32, 64, 16, 0, g_diary_uni_tex_1, FILE_DIARY_UNI);
+    g_diary_hata_tex = yamamoto_alloc_tex(64, 32, 16, 0, g_diary_uni_tex_2, FILE_DIARY_UNI);
 }
 
 void diary_put_health(int sprite, int x, int y, int count)
@@ -87,7 +91,7 @@ void diary_put_health(int sprite, int x, int y, int count)
             icon_y += 8;
         }
 
-        write_sprite(sprite, icon_x, icon_y, 8, 8, icons, 24, 0);
+        write_sprite(sprite, icon_x, icon_y, 8, 8, g_diary_icons, 24, 0);
         icon_x += 8;
     }
 }
@@ -163,46 +167,47 @@ Task *diary_text_create(Task *task, int x, int y, int draw_list, unsigned char *
 }
 
 // clang-format off
+// Defined here to match the order of .rodata
 #if defined(JAPAN_0) || defined(JAPAN_1)
-static unsigned short place_names[][12] = {
-    { 0x27, 0x42, 0x37, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },
-    { 0x123, 0x111, 0x112, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },
-    { 0x123, 0x111, 0x112, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },
-    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB1, 0 },
-    { 0x5F, 0xD, 0x90, 0 },
-    { 0x45, 0x48, 0x3B, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },
-    { 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0xD, 0x31, 0x4E, 0x31, 0 },
-    { 0x12, 0x30, 0x1E, 0x3D, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },
-    { 0x12, 0x30, 0x1E, 0x3D, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },
-    { 0x20, 0x3B, 0x56, 0x36, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },
-    { 0x20, 0x3B, 0x56, 0x36, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },
-    { 0x12, 0x2C, 0x1F, 0x35, 0x115, 0xD, 0x31, 0x4E, 0x31, 0 },
-    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB2, 0 },
-    { 0x21, 0x10, 0x2B, 0x15, 0xD, 0x13, 0xF, 0x40, 0x3B, 0x1B, 0x3B, 0 },
-    { 0xA7, 0x80, 0x18, 0xF, 0x4A, 0x3B, 0 },
-    { 0x1C, 0x43, 0x3B, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },
-    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB3, 0 },
+unsigned short g_diary_place_names[][12] = {
+    { 0x27, 0x42, 0x37, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },  // はぐれ町 やどや
+    { 0x123, 0x111, 0x112, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },  // 大江戸じょう まえ
+    { 0x123, 0x111, 0x112, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },  // 大江戸じょう クリア
+    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB1, 0 },  // インパクト戦 1
+    { 0x5F, 0xD, 0x90, 0 },  // イ ガ
+    { 0x45, 0x48, 0x3B, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },  // ざぜん町 やどや
+    { 0x11, 0x34, 0x31, 0x3C, 0x1E, 0x3D, 0x115, 0xD, 0x31, 0x4E, 0x31, 0 },  // えらやっちゃ村 やどや
+    { 0x12, 0x30, 0x1E, 0x3D, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },  // おもちゃじょう まえ
+    { 0x12, 0x30, 0x1E, 0x3D, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },  // おもちゃじょう クリア
+    { 0x20, 0x3B, 0x56, 0x36, 0x46, 0x3F, 0x10, 0xD, 0x2C, 0x11, 0 },  // てんぷるじょう まえ
+    { 0x20, 0x3B, 0x56, 0x36, 0x46, 0x3F, 0x10, 0xD, 0x65, 0x85, 0x5E, 0 },  // てんぷるじょう クリア
+    { 0x12, 0x2C, 0x1F, 0x35, 0x115, 0xD, 0x31, 0x4E, 0x31, 0 },  // おまつり村 やどや
+    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB2, 0 },  // インパクト戦 2
+    { 0x21, 0x10, 0x2B, 0x15, 0xD, 0x13, 0xF, 0x40, 0x3B, 0x1B, 0x3B, 0 },  // とうほく かいがんせん
+    { 0xA7, 0x80, 0x18, 0xF, 0x4A, 0x3B, 0 },  // ペモさいだん
+    { 0x1C, 0x43, 0x3B, 0x114, 0xD, 0x31, 0x4E, 0x31, 0 },  // そげん町 やどや
+    { 0x5F, 0x8B, 0xA4, 0x65, 0x71, 0x121, 0xD, 0xB3, 0 },  // インパクト戦 3
 };
 #else
-static unsigned char *place_names[] = {
+unsigned char *g_diary_place_names[] = {
     NULL,
-    (unsigned char *) "Oedo Town:INN",
-    (unsigned char *) "Oedo Castle:Front",
-    (unsigned char *) "Oedo Castle:complete",
-    (unsigned char *) "The Battle of Large Boss 1",
-    (unsigned char *) "Iga",
-    (unsigned char *) "Zazen Town:INN",
-    (unsigned char *) "Folkypoke Village:INN",
-    (unsigned char *) "Ghost Toys Castle:Front",
-    (unsigned char *) "Ghost Toys Castle:complete",
-    (unsigned char *) "Festival Temple Castle:Front",
-    (unsigned char *) "Festival Temple Castle:complete",
-    (unsigned char *) "Festival Village:INN",
-    (unsigned char *) "The Battle of Large Boss 2",
-    (unsigned char *) "The Northeast:Shoreline",
-    (unsigned char *) "Pemopemo God:Altar",
-    (unsigned char *) "Sogen Town:INN",
-    (unsigned char *) "The Battle of Large Boss 3",
+    "Oedo Town:INN",
+    "Oedo Castle:Front",
+    "Oedo Castle:complete",
+    "The Battle of Large Boss 1",
+    "Iga",
+    "Zazen Town:INN",
+    "Folkypoke Village:INN",
+    "Ghost Toys Castle:Front",
+    "Ghost Toys Castle:complete",
+    "Festival Temple Castle:Front",
+    "Festival Temple Castle:complete",
+    "Festival Village:INN",
+    "The Battle of Large Boss 2",
+    "The Northeast:Shoreline",
+    "Pemopemo God:Altar",
+    "Sogen Town:INN",
+    "The Battle of Large Boss 3",
 };
 #endif
 // clang-format on
@@ -221,19 +226,20 @@ void diary_entry_main(Task *entry, ObjSolid *obj)
     g_diary_dl = yamamoto_begin_text(g_diary_dl);
 #if defined(JAPAN_0) || defined(JAPAN_1)
     yamamoto_set_font_size(12, 12, 2, 4);
-    g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y, entry_texts);
+    g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y, g_diary_entry_texts);
     g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 42, y, L->number, 1);
 
     if (L->health == 0) {
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 80, y + 6, beginning_text);
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 80, y + 6, g_diary_beginning_text);
     } else {
         yamamoto_set_font_size(8, 8, 2, 4);
 
         if (L->place != 0) {
-            g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y + 16, place_names[L->place - 1]);
+            g_diary_dl =
+                yamamoto_draw_text(g_diary_dl, x, y + 16, g_diary_place_names[L->place - 1]);
         }
 
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 120, y + 16, time_text);
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 120, y + 16, g_diary_time_text);
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 188, y + 16, L->minutes, 10);
         g_diary_dl = yamamoto_draw_char(g_diary_dl, x + 208, y + 16, 0xDE);
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 218, y + 16, L->seconds, 2);
@@ -241,7 +247,7 @@ void diary_entry_main(Task *entry, ObjSolid *obj)
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 146, y, L->money, 10000);
         g_diary_dl = yamamoto_draw_char(g_diary_dl, x + 196, y, 0xEC);
         yamamoto_set_font_size(8, 10, 1, 3);
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 208, y + 2, rest_text);
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 208, y + 2, g_diary_rest_text);
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 228, y + 2, L->lives - 1, 1);
     }
 #else
@@ -252,25 +258,24 @@ void diary_entry_main(Task *entry, ObjSolid *obj)
 
     if (L->health == 0) {
         yamamoto_set_font_size(8, 12, 2, 4);
-        g_diary_dl =
-            yamamoto_draw_text(g_diary_dl, x + 50, y + 6, (unsigned char *)"From the beginning");
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 50, y + 6, "From the beginning");
     } else {
         yamamoto_set_font_size(6, 12, 1, 4);
 
         if (L->place != 0) {
-            g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y + 15, place_names[L->place]);
+            g_diary_dl = yamamoto_draw_text(g_diary_dl, x, y + 15, g_diary_place_names[L->place]);
         }
 
         yamamoto_set_font_size(8, 12, 1, 4);
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 164, y + 15, (unsigned char *)"Time");
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 164, y + 15, "Time");
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 195, y + 15, L->minutes, 10);
         g_diary_dl = yamamoto_draw_char(g_diary_dl, x + 214, y + 15, 0x3A);
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 218, y + 15, L->seconds, 2);
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 100, y, L->money, 10000);
         yamamoto_set_font_size(8, 12, 0, 4);
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 146, y, (unsigned char *)"ryo");
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 146, y, "ryo");
         yamamoto_set_font_size(8, 12, 1, 2);
-        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 184, y, (unsigned char *)"Rest %");
+        g_diary_dl = yamamoto_draw_text(g_diary_dl, x + 184, y, "Rest %");
         g_diary_dl = yamamoto_draw_number(g_diary_dl, x + 228, y, L->lives - 1, 1);
     }
 #endif
@@ -347,8 +352,8 @@ void diary_arrow_main(Task *task, ObjSolid *obj)
 Task *diary_arrow_create(Task *parent, int x, int y, int draw_list)
 {
     Task *task = tsk_create_model_last_from(
-        parent, diary_arrow_main, ANIME_MODEL(g_diary_uni_arrow_dl), g_lit_opa_dl, 0.0f, 0.0f, 0.0f,
-        0, 0, 0, 0.06f, 0.06f, 0.06f, FILE_DIARY_UNI, 0);
+        parent, diary_arrow_main, ANIME_MODEL(g_diary_uni_arrow_dl), g_gfx_data_lit_opa_dl, 0.0f,
+        0.0f, 0.0f, 0, 0, 0, 0.06f, 0.06f, 0.06f, FILE_DIARY_UNI, 0);
     Obj *model;
 
     if (task == NULL) {
@@ -377,8 +382,8 @@ void diary_cube_main(Task *task, ObjSolid *obj)
 Task *diary_cube_create(Task *parent, int x, int y, int draw_list)
 {
     Task *task = tsk_create_model_last_from(
-        parent, diary_cube_main, ANIME_MODEL(g_diary_uni_cube_dl), g_lit_opa_dl, 0.0f, 0.0f, 0.0f,
-        0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
+        parent, diary_cube_main, ANIME_MODEL(g_diary_uni_cube_dl), g_gfx_data_lit_opa_dl, 0.0f,
+        0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
     Obj *model;
 
     if (task == NULL) {
@@ -542,10 +547,10 @@ Task *diary_panel_create(Task *parent, int x, int y, int draw_list, int type)
 
     switch (kind) {
         default:
-            id = ANIME_MODEL(g_empty_dl);
+            id = ANIME_MODEL(g_yamamoto_empty_dl);
             break;
         case 0:
-            id = ANIME_MODEL(g_empty_dl);
+            id = ANIME_MODEL(g_yamamoto_empty_dl);
             break;
         case 1:
             id = ANIME_MODEL(g_diary_uni_panel_1_dl);
@@ -570,8 +575,8 @@ Task *diary_panel_create(Task *parent, int x, int y, int draw_list, int type)
             break;
     }
 
-    task = tsk_create_model_last_from(parent, diary_panel_main, id, g_lit_opa_dl, 0.0f, 0.0f, 0.0f,
-                                      0, 0, 0, 0.61f, 0.61f, 0.61f, FILE_DIARY_UNI, 0);
+    task = tsk_create_model_last_from(parent, diary_panel_main, id, g_gfx_data_lit_opa_dl, 0.0f,
+                                      0.0f, 0.0f, 0, 0, 0, 0.61f, 0.61f, 0.61f, FILE_DIARY_UNI, 0);
     panel = task;
     if (panel == NULL) {
         return NULL;
@@ -585,7 +590,7 @@ Task *diary_panel_create(Task *parent, int x, int y, int draw_list, int type)
     link2D_set_pos(panel, x, y);
     L->type = kind;
     diary_panel_measure(panel, &L->width, &L->height);
-    buffer = (unsigned short *)panel_buffer;
+    buffer = (unsigned short *)g_diary_panel_buf;
     L->buffer = buffer;
     diary_panel_get_vtx(panel);
 
@@ -657,8 +662,8 @@ void diary_rect_get_size(Task *rect, int *width, int *height)
 Task *diary_rect_create(Task *task, int x, int y, int draw_list, int type)
 {
     Task *rect =
-        tsk_create_model_last_from(task, diary_rect_main, ANIME_MODEL(g_empty_dl), NULL, 0.0f, 0.0f,
-                                   0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
+        tsk_create_model_last_from(task, diary_rect_main, ANIME_MODEL(g_yamamoto_empty_dl), NULL,
+                                   0.0f, 0.0f, 0.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f, FILE_DIARY_UNI, 0);
     int width;
     int height;
     Obj *node;
@@ -711,8 +716,8 @@ void diary_check_hata(int value)
 {
     RippleSurface *rp;
 
-    if (hata != NULL) {
-        rp = hata->Ebuf00P;
+    if (g_diary_hata != NULL) {
+        rp = g_diary_hata->Ebuf00P;
         if (rp->texture == NULL) {
             PRINTF(("Coution!!: wrong rp->texture in hata\n"));
             PRINTF(("  --> "));
@@ -733,7 +738,7 @@ void Eripple_hata(Task *task, ObjSolid *obj)
         return;
     }
 
-    hata = task;
+    g_diary_hata = task;
     task->Ebuf00P = surface;
     surface->cols = 15;
     surface->rows = 15;
@@ -779,15 +784,15 @@ void diary_init_mempack(Task *diary, ObjSolid *obj)
 
 void diary_swap_dl(Task *task, ObjSolid *obj)
 {
-    int size = (unsigned int)g_diary_dl - (unsigned int)dl_start;
+    int size = (unsigned int)g_diary_dl - (unsigned int)g_diary_dl_start;
 
-    if (size > sizeof(dl_buf_0)) {
+    if (size > sizeof(g_diary_dl_buf_0)) {
         PRINTF(("Error: local display list buffer over! \n"));
         PRINTF(("  local display list size = %d \n", size));
     }
 
-    g_diary_dl = dl_bufs[g_sys->cur_graphics_pool];
-    dl_start = g_diary_dl;
+    g_diary_dl = g_diary_dl_bufs[g_sys->cur_graphics_pool];
+    g_diary_dl_start = g_diary_dl;
 }
 
 void diary_nop(Task *task, ObjSolid *obj) {}
@@ -799,13 +804,13 @@ void Dtsk_start_diary(Task *diary, ObjSolid *obj)
     init_sp_screen();
 
     PRINTF((" Dtsk_start_diary: init_sp_screen \n"));
-    dl_bufs[0] = dl_buf_0;
-    dl_bufs[1] = dl_buf_1;
+    g_diary_dl_bufs[0] = g_diary_dl_buf_0;
+    g_diary_dl_bufs[1] = g_diary_dl_buf_1;
 
-    dl_start = g_diary_dl = dl_bufs[g_sys->cur_graphics_pool];
+    g_diary_dl_start = g_diary_dl = g_diary_dl_bufs[g_sys->cur_graphics_pool];
     PRINTF((" Dtsk_start_diary: keep local dl \n"));
 
-    if (dl_bufs[0] == NULL || dl_bufs[1] == NULL) {
+    if (g_diary_dl_bufs[0] == NULL || g_diary_dl_bufs[1] == NULL) {
         PRINTF(("Error: dl_buff no memory \n"));
     }
 

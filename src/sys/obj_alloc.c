@@ -12,13 +12,13 @@
 
 // <<<<< data >>>>>
 
-static unsigned short max_counts[8] = {
+unsigned short g_obj_alloc_max_counts[8] = {
     0, SPRITE_MAX, SOLID_MAX, MOJI_MAX, 64, GBG_MAX, 0, 0,
 };
 
 // <<<<< bss >>>>>
-static Obj  *free_lists[6];
-static short used_counts[6];
+Obj  *g_obj_alloc_free_lists[6];
+short g_obj_alloc_used_counts[6];
 
 // clang-format on
 
@@ -34,13 +34,13 @@ void obj_alloc_init_sprites(void)
 {
     unsigned short i;
 
-    free_lists[1] = &g_sys_real.sprites[0].header;
+    g_obj_alloc_free_lists[1] = &g_sys_real.sprites[0].header;
 
     for (i = 0; i < SPRITE_MAX; i++) {
         g_sys_real.sprites[i].header.next = &g_sys_real.sprites[i + 1].header;
     }
 
-    used_counts[1] = 0;
+    g_obj_alloc_used_counts[1] = 0;
     g_sys_real.sprites[SPRITE_MAX - 1].header.next = NULL;
 }
 
@@ -48,13 +48,13 @@ void obj_alloc_init_solids(void)
 {
     unsigned short i;
 
-    free_lists[2] = &g_sys_real.solids[0].header;
+    g_obj_alloc_free_lists[2] = &g_sys_real.solids[0].header;
 
     for (i = 0; i < SOLID_MAX; i++) {
         g_sys_real.solids[i].header.next = &g_sys_real.solids[i + 1].header;
     }
 
-    used_counts[OBJ_KIND_SOLID] = 0;
+    g_obj_alloc_used_counts[OBJ_KIND_SOLID] = 0;
     g_sys_real.solids[SOLID_MAX - 1].header.next = NULL;
 }
 
@@ -62,13 +62,13 @@ void obj_alloc_init_mojis(void)
 {
     unsigned short i;
 
-    free_lists[3] = &g_sys_real.mojis[0].header;
+    g_obj_alloc_free_lists[3] = &g_sys_real.mojis[0].header;
 
     for (i = 0; i < MOJI_MAX; i++) {
         g_sys_real.mojis[i].header.next = &g_sys_real.mojis[i + 1].header;
     }
 
-    used_counts[3] = 0;
+    g_obj_alloc_used_counts[3] = 0;
     g_sys_real.mojis[MOJI_MAX - 1].header.next = NULL;
 }
 
@@ -76,13 +76,13 @@ void obj_alloc_init_gbgs(void)
 {
     unsigned short i;
 
-    free_lists[5] = &g_sys_real.backgrounds[0].header;
+    g_obj_alloc_free_lists[5] = &g_sys_real.backgrounds[0].header;
 
     for (i = 0; i < GBG_MAX; i++) {
         g_sys_real.backgrounds[i].header.next = &g_sys_real.backgrounds[i + 1].header;
     }
 
-    used_counts[5] = 0;
+    g_obj_alloc_used_counts[5] = 0;
     g_sys_real.mojis[MOJI_MAX - 1].header.next = NULL;
 }
 
@@ -90,7 +90,7 @@ void obj_alloc_nop(void) {}
 
 Obj *obj_alloc_pop_free(short kind)
 {
-    Obj **head = &free_lists[kind];
+    Obj **head = &g_obj_alloc_free_lists[kind];
     Obj *node;
 
     if (*head != NULL) {
@@ -98,7 +98,7 @@ Obj *obj_alloc_pop_free(short kind)
         *head = node->next;
         node->next = NULL;
         node->kind &= OBJ_KIND_MASK;
-        used_counts[kind]++;
+        g_obj_alloc_used_counts[kind]++;
 
         return node;
     }
@@ -113,7 +113,7 @@ void *obj_alloc_front(Task *task, short kind, unsigned char count)
     Obj *head;
     unsigned short i;
 
-    if (max_counts[kind] - used_counts[kind] < count) {
+    if (g_obj_alloc_max_counts[kind] - g_obj_alloc_used_counts[kind] < count) {
         return NULL;
     }
 
@@ -146,7 +146,7 @@ void *obj_alloc_back(Task *task, short kind, unsigned char count)
     Obj *obj;
     unsigned short i;
 
-    if (max_counts[kind] - used_counts[kind] < count) {
+    if (g_obj_alloc_max_counts[kind] - g_obj_alloc_used_counts[kind] < count) {
         return NULL;
     }
 
@@ -177,9 +177,9 @@ Obj *obj_alloc_push_free(Obj *obj)
     short kind = obj->kind & OBJ_KIND_MASK;
 
     old = obj->next;
-    obj->next = free_lists[kind];
-    free_lists[kind] = obj;
-    used_counts[kind]--;
+    obj->next = g_obj_alloc_free_lists[kind];
+    g_obj_alloc_free_lists[kind] = obj;
+    g_obj_alloc_used_counts[kind]--;
 
     if (kind == OBJ_KIND_SOLID) {
         obj_alloc_free_below((ObjSolid *)obj);
@@ -377,16 +377,17 @@ ObjSolid *Net_sld_req(ObjSolid *solid)
 {
     ObjSolid *obj;
 
-    g_net_solid_count++;
-    if (g_net_solid_max < g_net_solid_count) {
-        g_net_solid_max = g_net_solid_count;
+    g_tsk_net_solid_count++;
+    if (g_tsk_net_solid_max < g_tsk_net_solid_count) {
+        g_tsk_net_solid_max = g_tsk_net_solid_count;
     }
 
-    if (g_net_solid != NULL) {
-        if (obj_alloc_free_front(g_net_solid, 1) == NULL) {
+    if (g_tsk_net_solid != NULL) {
+        if (obj_alloc_free_front(g_tsk_net_solid, 1) == NULL) {
             PRINTF(("JCHR_tcb[%x] Net_sld_req OVER!!\n", solid));
         }
-    } else if (max_counts[OBJ_KIND_SOLID] - used_counts[OBJ_KIND_SOLID] <= 0) {
+    } else if (g_obj_alloc_max_counts[OBJ_KIND_SOLID] - g_obj_alloc_used_counts[OBJ_KIND_SOLID]
+               <= 0) {
         PRINTF(("JCHR_tcb[%x] Net_sld_req OVER!!\n", solid));
         return NULL;
     }
@@ -461,17 +462,17 @@ void obj_alloc_free_solid(ObjSolid *solid)
     while (obj != NULL) {
         solid->header.next = obj->next;
         kind = obj->kind & OBJ_KIND_MASK;
-        obj->next = free_lists[kind];
-        free_lists[kind] = obj;
-        used_counts[kind]--;
+        obj->next = g_obj_alloc_free_lists[kind];
+        g_obj_alloc_free_lists[kind] = obj;
+        g_obj_alloc_used_counts[kind]--;
         obj_alloc_reset(obj);
         obj = solid->header.next;
     }
 
     kind = solid->header.kind & OBJ_KIND_MASK;
-    solid->header.next = free_lists[kind];
-    free_lists[kind] = &solid->header;
-    used_counts[OBJ_KIND_SOLID]--;
+    solid->header.next = g_obj_alloc_free_lists[kind];
+    g_obj_alloc_free_lists[kind] = &solid->header;
+    g_obj_alloc_used_counts[OBJ_KIND_SOLID]--;
     obj_alloc_reset(&solid->header);
 }
 
@@ -513,10 +514,10 @@ void obj_alloc_free_net_solid(ObjSolid *solid)
 {
     if (solid != NULL) {
         obj_alloc_free_solid(solid);
-        g_net_solid_count--;
+        g_tsk_net_solid_count--;
 
-        if (g_net_solid != NULL) {
-            obj_alloc_front(g_net_solid, OBJ_KIND_SOLID, 1);
+        if (g_tsk_net_solid != NULL) {
+            obj_alloc_front(g_tsk_net_solid, OBJ_KIND_SOLID, 1);
         }
     }
 }

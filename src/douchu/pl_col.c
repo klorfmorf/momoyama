@@ -20,18 +20,18 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static int unused = 0;
+int g_pl_col_unused = 0;
 
-int g_ledge_check_on = 1;
+int g_pl_col_ledge_check_on = 1;
 
 // <<<<< bss >>>>>
-static ColHit ground_ray;
-static int ledge_check;
-static int unused_2;
-static Vec3f up;
-static unsigned short pl_ground_kind;
-static Vec3f restore_pos;
-static int restore_pending;
+ColHit g_pl_col_ground_ray;
+int g_pl_col_ledge_check;
+int g_pl_col_unused_2;
+Vec3f g_pl_col_up;
+unsigned short g_pl_col_pl_ground_kind;
+Vec3f g_pl_col_restore_pos;
+int g_pl_col_restore_pending;
 // clang-format on
 
 int pl_col_check(Task *task, Vec3f *pos, Vec3f *move)
@@ -50,9 +50,9 @@ int pl_col_check(Task *task, Vec3f *pos, Vec3f *move)
     int inside;
     ObjSolid *obj = (ObjSolid *)task->obj_head;
 
-    restore_pending = 0;
-    g_water_normal_x = g_water_normal_z = 0.0f;
-    g_water_normal_y = 1.0f;
+    g_pl_col_restore_pending = 0;
+    g_pl_move_water_normal_x = g_pl_move_water_normal_z = 0.0f;
+    g_pl_move_water_normal_y = 1.0f;
 
     saved[0] = move->x;
     saved[1] = move->y;
@@ -61,13 +61,13 @@ int pl_col_check(Task *task, Vec3f *pos, Vec3f *move)
     facing = task->Pangle;
     result = pl_col_step(task, pos, move);
 
-    if (g_ledge_kind != 0
+    if (g_pl_move_ledge_kind != 0
         && !(((x = pos->x) < 0 ? -pos->x : pos->x) < 1e-05 && ABS(pos->y) < 1e-05
              && ABS(pos->z) < 1e-05)) {
         result = pl_col_step(task, pos, (Vec3f *)saved);
     }
 
-    if (g_ledge_kind != 0) {
+    if (g_pl_move_ledge_kind != 0) {
         offset[0] = 0;
         offset[0] = trig_sincos(task->Pangle, &offset[2]);
         offset[0] = offset[0] * (65.0f * obj->sx + 1.0f);
@@ -91,56 +91,57 @@ int pl_col_check(Task *task, Vec3f *pos, Vec3f *move)
                 pl_interact_raise_cam_blend(g_cam_task, 16);
 
 #ifndef JAPAN_0
-                g_ground_kind = 1;
+                g_pl_move_ground_kind = 1;
 #endif
             } else {
                 PRINTF(("************* BURA NOHIT ********************\n"));
-                g_ledge_kind = 0;
+                g_pl_move_ledge_kind = 0;
             }
         } else {
             PRINTF(("************* BURA NOHIT ********************\n"));
-            g_ledge_kind = 0;
+            g_pl_move_ledge_kind = 0;
         }
     }
 
-    if (g_ledge_kind == 0) {
+    if (g_pl_move_ledge_kind == 0) {
         task->Pangle = facing;
 
-        if (restore_pending != 0) {
-            pos->x = restore_pos.x;
-            pos->y = restore_pos.y;
-            pos->z = restore_pos.z;
+        if (g_pl_col_restore_pending != 0) {
+            pos->x = g_pl_col_restore_pos.x;
+            pos->y = g_pl_col_restore_pos.y;
+            pos->z = g_pl_col_restore_pos.z;
         }
     }
 
-    ground_ray = water_find_surface(pos->x + obj->tx, pos->y + obj->ty, pos->z + obj->tz);
-    g_water_hit = ground_ray.result;
+    g_pl_col_ground_ray = water_find_surface(pos->x + obj->tx, pos->y + obj->ty, pos->z + obj->tz);
+    g_pl_move_water_hit = g_pl_col_ground_ray.result;
 
-    if (ground_ray.result == COL_HIT) {
-        g_water_normal_x = ground_ray.normal.x;
-        g_water_normal_y = ground_ray.normal.y;
-        g_water_normal_z = ground_ray.normal.z;
-        math_normalize((Vec3f *)&g_water_normal_x);
-        g_water_height = ground_ray.ans_y - (task->Pcontrol->body_height - 40.0f) * obj->sy;
-        check = ground_ray.ans_y;
-        hi = g_water_height;
+    if (g_pl_col_ground_ray.result == COL_HIT) {
+        g_pl_move_water_normal_x = g_pl_col_ground_ray.normal.x;
+        g_pl_move_water_normal_y = g_pl_col_ground_ray.normal.y;
+        g_pl_move_water_normal_z = g_pl_col_ground_ray.normal.z;
+        math_normalize((Vec3f *)&g_pl_move_water_normal_x);
+        g_pl_move_water_height =
+            g_pl_col_ground_ray.ans_y - (task->Pcontrol->body_height - 40.0f) * obj->sy;
+        check = g_pl_col_ground_ray.ans_y;
+        hi = g_pl_move_water_height;
 
-        if (g_water_height >= 0) {
-            g_water_kind = 1;
-            g_water_task = ground_ray.obj;
+        if (g_pl_move_water_height >= 0) {
+            g_pl_move_water_kind = 1;
+            g_pl_move_water_task = g_pl_col_ground_ray.obj;
 
-            if (g_ground_kind == 0) {
+            if (g_pl_move_ground_kind == 0) {
                 PRINTF(("DEBUG WATER HI1 check [%f] hi [%f]\n", check, hi));
-                g_ground_normal.y = g_plane_normal_y = 1.0f;
-                g_plane_normal_x = g_plane_normal_z = 0.0f;
-                g_ground_normal.z = g_plane_normal_x;
-                g_ground_normal.x = g_plane_normal_x;
+                g_pl_move_ground_normal.y = g_pl_move_plane_normal_y = 1.0f;
+                g_pl_move_plane_normal_x = g_pl_move_plane_normal_z = 0.0f;
+                g_pl_move_ground_normal.z = g_pl_move_plane_normal_x;
+                g_pl_move_ground_normal.x = g_pl_move_plane_normal_x;
             }
         } else {
-            g_water_kind = 0;
+            g_pl_move_water_kind = 0;
         }
     } else {
-        g_water_kind = 0;
+        g_pl_move_water_kind = 0;
     }
 
     return result;
@@ -165,24 +166,24 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
     Vec3f saved;
     int pad3[2];
 
-    g_plane_normal_x = task->Pfloor_normal.x;
-    g_plane_normal_y = task->Pfloor_normal.y;
-    g_plane_normal_z = task->Pfloor_normal.z;
-    g_wall_normal_x = task->Pwall_normal.x;
-    g_wall_normal_y = task->Pwall_normal.y;
-    g_wall_normal_z = task->Pwall_normal.z;
-    g_plane_point_x = task->Pcontrol->contact_x;
-    g_plane_point_y = task->Pcontrol->contact_y;
-    g_plane_point_z = task->Pcontrol->contact_z;
+    g_pl_move_plane_normal_x = task->Pfloor_normal.x;
+    g_pl_move_plane_normal_y = task->Pfloor_normal.y;
+    g_pl_move_plane_normal_z = task->Pfloor_normal.z;
+    g_pl_move_wall_normal_x = task->Pwall_normal.x;
+    g_pl_move_wall_normal_y = task->Pwall_normal.y;
+    g_pl_move_wall_normal_z = task->Pwall_normal.z;
+    g_pl_move_plane_point_x = task->Pcontrol->contact_x;
+    g_pl_move_plane_point_y = task->Pcontrol->contact_y;
+    g_pl_move_plane_point_z = task->Pcontrol->contact_z;
     value = task->Pground_normal.x;
-    g_ground_normal.x = value;
-    up.x = value;
+    g_pl_move_ground_normal.x = value;
+    g_pl_col_up.x = value;
     value = task->Pground_normal.y;
-    g_ground_normal.y = value;
-    up.y = value;
+    g_pl_move_ground_normal.y = value;
+    g_pl_col_up.y = value;
     value = task->Pground_normal.z;
-    g_ground_normal.z = value;
-    up.z = value;
+    g_pl_move_ground_normal.z = value;
+    g_pl_col_up.z = value;
     value = move->x;
     pos->x = value;
     step[0] = value;
@@ -194,21 +195,21 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
     step[2] = value;
 
 #ifdef JAPAN_0
-    pl_ground_kind = task->Pground_kind;
+    g_pl_col_pl_ground_kind = task->Pground_kind;
     length = sqrtf(step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
 #else
     length = sqrtf(step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
-    pl_ground_kind = task->Pground_kind;
+    g_pl_col_pl_ground_kind = task->Pground_kind;
 #endif
     task->Pcontrol->contact_flags = 0;
-    g_wall_kind = g_ground_kind = g_ledge_kind = g_water_kind = 0;
-    g_wall_model = g_ground_model = g_ledge_model = NULL;
-    g_wall_task = g_ground_task = NULL;
-    g_wall_obj_kind = 0;
-    ledge_check = g_ledge_check_on;
+    g_pl_move_wall_kind = g_pl_move_ground_kind = g_pl_move_ledge_kind = g_pl_move_water_kind = 0;
+    g_pl_move_wall_model = g_pl_move_ground_model = g_pl_move_ledge_model = NULL;
+    g_pl_move_wall_task = g_pl_move_ground_task = NULL;
+    g_pl_move_wall_obj_kind = 0;
+    g_pl_col_ledge_check = g_pl_col_ledge_check_on;
 
     if (task->Pcontrol->water_kind != 0) {
-        ledge_check = 0;
+        g_pl_col_ledge_check = 0;
     }
 
     down[0] = down[2] = 0.0f;
@@ -224,7 +225,7 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
 
     speed = pl_col_probe_walls(task, obj, pos, &dir, points, &moved);
     if (length < speed) {
-        if (g_wall_obj_kind != 0) {
+        if (g_pl_move_wall_obj_kind != 0) {
             speed = length;
         } else {
             speed = 0.0f;
@@ -236,14 +237,14 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
         scale = speed / length;
 #endif
 
-        if (g_wall_normal_y < PL_GROUND_NORMAL_Y) {
+        if (g_pl_move_wall_normal_y < PL_GROUND_NORMAL_Y) {
 #ifndef JAPAN_0
             scale = speed / length;
 #endif
             steer = math_slide_along((Vec3f *)out, (Vec3f *)step, &task->Pground_normal,
                                      &task->Pwall_normal, scale);
             if ((steer & 0x400) && steer >= 0x431) {
-                g_steer_mode = 1;
+                g_pl_move_steer_mode = 1;
             }
         } else {
 #ifndef JAPAN_0
@@ -251,19 +252,19 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
 #endif
             math_move_onto_plane((Vec3f *)out, (Vec3f *)step, &task->Pground_normal,
                                  &task->Pwall_normal, scale);
-            g_steer_mode = 2;
-            g_wall_kind = 0;
-            g_wall_model = NULL;
-            g_wall_task = NULL;
-            up.x = g_wall_normal_x;
-            up.y = g_wall_normal_y;
-            up.z = g_wall_normal_z;
+            g_pl_move_steer_mode = 2;
+            g_pl_move_wall_kind = 0;
+            g_pl_move_wall_model = NULL;
+            g_pl_move_wall_task = NULL;
+            g_pl_col_up.x = g_pl_move_wall_normal_x;
+            g_pl_col_up.y = g_pl_move_wall_normal_y;
+            g_pl_col_up.z = g_pl_move_wall_normal_z;
 
             if (task->Pvertical_speed > 0.0f) {
                 task->Pvertical_speed = 0.0f;
             }
 
-            pl_ground_kind = 1;
+            g_pl_col_pl_ground_kind = 1;
         }
 
 #ifdef JAPAN_0
@@ -288,12 +289,12 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
         pl_col_probe_ceiling(task, obj, pos, &dir, points, (Vec3f *)down);
         pl_col_probe_floor(task, obj, pos, &dir, points, (Vec3f *)down);
 
-        if (g_wall_kind != 0 && g_ground_kind != 0) {
+        if (g_pl_move_wall_kind != 0 && g_pl_move_ground_kind != 0) {
             task->Pcontrol->contact_flags |= 1;
         }
     }
 
-    if (ledge_check != 0 && g_ground_kind == 0
+    if (g_pl_col_ledge_check != 0 && g_pl_move_ground_kind == 0
 #ifndef JAPAN_0
         && !pl_interact_is_in_ladder_state(task)
 #endif
@@ -301,18 +302,18 @@ int pl_col_step(Task *task, Vec3f *pos, Vec3f *move)
 #ifndef JAPAN_0
         && g_sys_real.stage_no != 0x1E1
 #endif
-        && g_sys_real.stage_group != STAGE_GROUP_TOWN) {
-        if (restore_pending == 0) {
-            restore_pos.x = pos->x;
-            restore_pos.y = pos->y;
-            restore_pos.z = pos->z;
-            restore_pending++;
+        && g_sys_real.stage_group != STAGE_GROUP_MACHI) {
+        if (g_pl_col_restore_pending == 0) {
+            g_pl_col_restore_pos.x = pos->x;
+            g_pl_col_restore_pos.y = pos->y;
+            g_pl_col_restore_pos.z = pos->z;
+            g_pl_col_restore_pending++;
         }
 
         PL_BURA(task, obj, pos, &saved, points, (Vec3f *)down);
     }
 
-    return (int)g_ground_model;
+    return (int)g_pl_move_ground_model;
 }
 
 void pl_col_move_level_dir(Task *task, ObjSolid *obj, Vec3f *move, Vec3f *moved, Vec3f *dir)
@@ -330,7 +331,7 @@ void pl_col_move_level_dir(Task *task, ObjSolid *obj, Vec3f *move, Vec3f *moved,
     moved->x = move->x;
     moved->y = move->y;
     moved->z = move->z;
-    frame = &up;
+    frame = &g_pl_col_up;
     math_world_to_plane(move, dir, frame);
 
     len_sq = dir->z * dir->z + dir->x * dir->x;
@@ -436,7 +437,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
                           centre[2], radius);
     result = ray.result;
     if (result == COL_HIT) {
-        g_wall_obj_kind = 0;
+        g_pl_move_wall_obj_kind = 0;
         hit_x = ray.hit_x;
         hit_y = ray.ans_y;
         hit_z = ray.hit_z;
@@ -449,12 +450,12 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
         normal_x = ray.normal.x;
         normal_y = ray.normal.y;
         normal_z = ray.normal.z;
-        g_wall_normal_x = normal_x;
-        g_wall_normal_y = normal_y;
-        g_wall_normal_z = normal_z;
-        g_wall_kind = ray.group;
-        g_wall_model = ray.solid;
-        g_wall_task = ray.obj;
+        g_pl_move_wall_normal_x = normal_x;
+        g_pl_move_wall_normal_y = normal_y;
+        g_pl_move_wall_normal_z = normal_z;
+        g_pl_move_wall_kind = ray.group;
+        g_pl_move_wall_model = ray.solid;
+        g_pl_move_wall_task = ray.obj;
     }
 
     centre[0] = pos->x + obj->tx;
@@ -466,7 +467,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
     result = ray.result;
     if (result == COL_HIT) {
 #ifndef USA_0
-        g_wall_obj_kind = 0;
+        g_pl_move_wall_obj_kind = 0;
 #endif
 
         hit_x = ray.hit_x;
@@ -479,7 +480,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
 #else
         near_dist = hit_x * hit_x + hit_y * hit_y + hit_z * hit_z;
         if (best <= near_dist) {
-            g_wall_obj_kind = 0;
+            g_pl_move_wall_obj_kind = 0;
             best = near_dist;
 #endif
 
@@ -489,12 +490,12 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
             normal_x = ray.normal.x;
             normal_y = ray.normal.y;
             normal_z = ray.normal.z;
-            g_wall_normal_x = normal_x;
-            g_wall_normal_y = normal_y;
-            g_wall_normal_z = normal_z;
-            g_wall_kind = ray.group;
-            g_wall_model = ray.solid;
-            g_wall_task = ray.obj;
+            g_pl_move_wall_normal_x = normal_x;
+            g_pl_move_wall_normal_y = normal_y;
+            g_pl_move_wall_normal_z = normal_z;
+            g_pl_move_wall_kind = ray.group;
+            g_pl_move_wall_model = ray.solid;
+            g_pl_move_wall_task = ray.obj;
         }
     }
 
@@ -539,7 +540,7 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
             hit_z = ray.hit_z;
             dist = hit_x * hit_x + hit_y * hit_y + hit_z * hit_z;
             if (best < dist) {
-                g_wall_obj_kind = kind;
+                g_pl_move_wall_obj_kind = kind;
                 best = dist;
                 place[0] = pos->x + hit_x;
                 place[1] = pos->y + hit_y;
@@ -548,12 +549,12 @@ float pl_col_probe_walls(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3
                 normal_x = ray.normal.x;
                 normal_y = ray.normal.y;
                 normal_z = ray.normal.z;
-                g_wall_normal_x = normal_x;
-                g_wall_normal_y = normal_y;
-                g_wall_normal_z = normal_z;
-                g_wall_kind = ray.group;
-                g_wall_model = ray.solid;
-                g_wall_task = ray.obj;
+                g_pl_move_wall_normal_x = normal_x;
+                g_pl_move_wall_normal_y = normal_y;
+                g_pl_move_wall_normal_z = normal_z;
+                g_pl_move_wall_kind = ray.group;
+                g_pl_move_wall_model = ray.solid;
+                g_pl_move_wall_task = ray.obj;
             }
         }
 
@@ -607,7 +608,7 @@ void pl_col_probe_floor(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3f
     offset[1] = obj->sy * -30.0f;
     offset[0] = offset[2] = 0.0f;
 
-    if (pl_ground_kind == 0 || task->Pvertical_speed > 0.0f || task->Pmermaid != 0) {
+    if (g_pl_col_pl_ground_kind == 0 || task->Pvertical_speed > 0.0f || task->Pmermaid != 0) {
         offset[1] = 0.0f;
     }
 
@@ -643,42 +644,44 @@ void pl_col_probe_floor(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3f
 #endif
 
         task->Pcontrol->contact_flags |= 0x10;
-        g_ground_model = NULL;
-        g_ground_task = NULL;
+        g_pl_move_ground_model = NULL;
+        g_pl_move_ground_task = NULL;
         ray.ans_y = lift + ray.ans_y;
         place[0] = pos->x + ray.hit_x;
         place[1] = pos->y + ray.ans_y;
         place[2] = pos->z + ray.hit_z;
-        g_ground_normal.x = ray.normal.x;
-        g_ground_normal.y = ray.normal.y;
-        g_ground_normal.z = ray.normal.z;
-        g_ground_point.x = probe[0] + ray.hit_x;
-        g_ground_point.y = probe[1] + ray.ans_y;
-        g_ground_point.z = probe[2] + ray.hit_z;
-        if (g_ground_normal.x != g_plane_normal_x || g_ground_normal.y != g_plane_normal_y
-            || g_ground_normal.z != g_plane_normal_z
-            || !(ABS((g_plane_normal_x * g_plane_point_x + g_plane_normal_y * g_plane_point_y
-                      + g_plane_normal_z * g_plane_point_z)
-                     - (g_ground_point.z * g_ground_normal.z
-                        + (g_ground_normal.x * g_ground_point.x
-                           + g_ground_normal.y * g_ground_point.y)))
+        g_pl_move_ground_normal.x = ray.normal.x;
+        g_pl_move_ground_normal.y = ray.normal.y;
+        g_pl_move_ground_normal.z = ray.normal.z;
+        g_pl_move_ground_point.x = probe[0] + ray.hit_x;
+        g_pl_move_ground_point.y = probe[1] + ray.ans_y;
+        g_pl_move_ground_point.z = probe[2] + ray.hit_z;
+        if (g_pl_move_ground_normal.x != g_pl_move_plane_normal_x
+            || g_pl_move_ground_normal.y != g_pl_move_plane_normal_y
+            || g_pl_move_ground_normal.z != g_pl_move_plane_normal_z
+            || !(ABS((g_pl_move_plane_normal_x * g_pl_move_plane_point_x
+                      + g_pl_move_plane_normal_y * g_pl_move_plane_point_y
+                      + g_pl_move_plane_normal_z * g_pl_move_plane_point_z)
+                     - (g_pl_move_ground_point.z * g_pl_move_ground_normal.z
+                        + (g_pl_move_ground_normal.x * g_pl_move_ground_point.x
+                           + g_pl_move_ground_normal.y * g_pl_move_ground_point.y)))
                  < 1e-05)) {
-            g_plane_normal_x = g_ground_normal.x;
-            g_plane_normal_y = g_ground_normal.y;
-            g_plane_normal_z = g_ground_normal.z;
-            g_plane_point_x = g_ground_point.x;
-            g_plane_point_y = g_ground_point.y;
-            g_plane_point_z = g_ground_point.z;
+            g_pl_move_plane_normal_x = g_pl_move_ground_normal.x;
+            g_pl_move_plane_normal_y = g_pl_move_ground_normal.y;
+            g_pl_move_plane_normal_z = g_pl_move_ground_normal.z;
+            g_pl_move_plane_point_x = g_pl_move_ground_point.x;
+            g_pl_move_plane_point_y = g_pl_move_ground_point.y;
+            g_pl_move_plane_point_z = g_pl_move_ground_point.z;
         }
-        if (g_ground_model == NULL) {
+        if (g_pl_move_ground_model == NULL) {
             kind = ray.group;
-            g_ground_kind = kind;
-            if (g_ground_kind == 0) {
-                g_ground_kind = 1;
+            g_pl_move_ground_kind = kind;
+            if (g_pl_move_ground_kind == 0) {
+                g_pl_move_ground_kind = 1;
             }
-            g_ground_model = ray.solid;
-            g_ground_task = ray.obj;
-            ledge_check = 0;
+            g_pl_move_ground_model = ray.solid;
+            g_pl_move_ground_task = ray.obj;
+            g_pl_col_ledge_check = 0;
         }
     }
 
@@ -699,7 +702,7 @@ void pl_col_probe_floor(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3f
         }
     }
 
-    if (g_ground_kind == 0) {
+    if (g_pl_move_ground_kind == 0) {
         task->Pcontrol->contact_flags = 0;
     }
 
@@ -911,14 +914,14 @@ void PL_BURA(Task *task, ObjSolid *obj, Vec3f *pos, Vec3f *dir, Vec3f *points, V
 #endif
 
                         offset[2] = wall_pos[2] + wall.hit_z - (obj->tz + pos->z) - sides[i].z;
-                        g_ledge_kind = wall.group;
-                        if (g_ledge_kind == 0) {
-                            g_ledge_kind = 1;
+                        g_pl_move_ledge_kind = wall.group;
+                        if (g_pl_move_ledge_kind == 0) {
+                            g_pl_move_ledge_kind = 1;
                         }
 
-                        g_ledge_model = wall.solid;
+                        g_pl_move_ledge_model = wall.solid;
                         math_normalize(&wall.normal);
-                        math_world_to_plane(&wall.normal, &facing, &up);
+                        math_world_to_plane(&wall.normal, &facing, &g_pl_col_up);
                         facing.y = 0.0f;
                         math_normalize(&facing);
                         task->Pangle = (trig_atan2(facing.x, facing.z) + ANGLE_HALF) & ANGLE_MASK;
@@ -961,7 +964,7 @@ int pl_col_is_obj_at_point(float mode, float x, float y, float z)
     }
 
     if (mode != 2.0f
-        || ((g_sys_real.stage_group == STAGE_GROUP_TOWN
+        || ((g_sys_real.stage_group == STAGE_GROUP_MACHI
              || g_sys_real.stage_group == STAGE_GROUP_SHOP)
             && ene_util_find_solid_at(x, y, z) != NULL)) {
         return COL_HIT;
@@ -994,7 +997,7 @@ ColHit pl_col_ray_vs_obj(float mode, float x, float y, float z, float dir_x, flo
     }
 
     if (mode != 2.0f
-        || (g_sys_real.stage_group != STAGE_GROUP_TOWN
+        || (g_sys_real.stage_group != STAGE_GROUP_MACHI
             && g_sys_real.stage_group != STAGE_GROUP_SHOP)
         || (hit.obj = ene_util_find_solid_at(x, y, z)) == NULL) {
         return miss;

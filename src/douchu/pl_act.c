@@ -39,7 +39,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static TaskFunc state_funcs[233] = {
+TaskFunc g_pl_act_state_funcs[233] = {
     pl_state_idle,
     pl_state_low_health_idle,
     pl_state_hot_idle,
@@ -275,7 +275,7 @@ static TaskFunc state_funcs[233] = {
     NULL,
 };
 
-PlAct *g_chr_actions[] = {
+PlAct *g_pl_act_chr_actions[] = {
     g_pl_goe_data_actions,
     g_pl_ebi_data_actions,
     g_pl_sas_data_actions,
@@ -283,11 +283,11 @@ PlAct *g_chr_actions[] = {
     NULL,
 };
 
-static Gfx shadow_dl_0[8] = { 0 };
+Gfx g_pl_act_shadow_dl_0[8] = { 0 };
 
-static Gfx shadow_dl_1[8] = { 0 };
+Gfx g_pl_act_shadow_dl_1[8] = { 0 };
 
-static PlFaceFrame unused_face_frames[] = {
+PlFaceFrame g_pl_act_unused_face_frames[] = {
     { TEX_goemon_face12_Gtex, 1 },
     { 0, 0 },
     { TEX_goemon_face15_Gtex, 1 },
@@ -296,7 +296,7 @@ static PlFaceFrame unused_face_frames[] = {
 };
 
 // <<<<< bss >>>>>
-static unsigned char face_anim_started[4][2];
+unsigned char g_pl_act_face_anim_started[4][2];
 
 // clang-format on
 
@@ -341,15 +341,15 @@ void pl_act_init_shadow(ObjSolid *obj)
     obj->Oshade_alpha = 0x68;
 
     if (obj == g_pl_shadow_obj) {
-        gfx = shadow_dl_0;
+        gfx = g_pl_act_shadow_dl_0;
     }
     if (obj == g_pl_shadow_obj_2) {
-        gfx = shadow_dl_1;
+        gfx = g_pl_act_shadow_dl_1;
     }
 
     obj->Oshade_glist = gfx;
     gDPSetPrimColor(gfx++, 0, 0, 0, 0, 0, obj->Oshade_alpha);
-    gSPDisplayList(gfx++, g_xlu_decal_dl);
+    gSPDisplayList(gfx++, g_gfx_data_xlu_decal_dl);
     gSPEndDisplayList(gfx++);
     obj->init_glist = obj->Oshade_glist;
 }
@@ -529,7 +529,7 @@ int pl_act_dmg_react(Task *task)
             }
 
             MUTEKI_init(task);
-            g_ledge_check_on = 0;
+            g_pl_col_ledge_check_on = 0;
             pl_interact_hang_drop_back(task);
             pl_input_fall_setup(task);
             pl_act_set_hold(task, PL_STATE_FALL, 0.0f, task->Panim_mode);
@@ -936,8 +936,8 @@ unsigned char pl_act_begin(Task *task, unsigned char act_kind, float blend)
         }
     }
 
-    g_ledge_check_on = 1;
-    action = &g_chr_actions[task->Pcharacter][act_kind];
+    g_pl_col_ledge_check_on = 1;
+    action = &g_pl_act_chr_actions[task->Pcharacter][act_kind];
 
     if (!task->Pcontrol->changing_chr) {
         task->Ptm_inc = (float)action->speed / 100.0;
@@ -968,14 +968,14 @@ unsigned char pl_act_begin(Task *task, unsigned char act_kind, float blend)
         pl_act_face_anim_start(task);
     }
 
-    tsk_chg_for(task, state_funcs[act_kind]);
+    tsk_chg_for(task, g_pl_act_state_funcs[act_kind]);
     pl_act_sync_shadow(task);
     return act_kind;
 }
 
 void pl_act_face_anim_start(Task *task)
 {
-    PlAct *action = &g_chr_actions[task->Pcharacter][task->Pstate];
+    PlAct *action = &g_pl_act_chr_actions[task->Pcharacter][task->Pstate];
     PlFaceFrame *faces = action->face_frames;
     unsigned short slots[3] = { 3, 4, 5 };
     int i;
@@ -986,7 +986,7 @@ void pl_act_face_anim_start(Task *task)
         row = pl_act_get_face_row(task, i);
         file = (faces + row)->texture;
         pl_change_load_act_file(task, file, slots[i]);
-        face_anim_started[task->Pjoypad][i] = 1;
+        g_pl_act_face_anim_started[task->Pjoypad][i] = 1;
         task->Pface_anim[i] = 0;
         task->Pface_anim[3 + i] = 0;
     }
@@ -994,7 +994,7 @@ void pl_act_face_anim_start(Task *task)
 
 void pl_act_face_anim_step(Task *task)
 {
-    PlAct *action = &g_chr_actions[task->Pcharacter][task->Pstate];
+    PlAct *action = &g_pl_act_chr_actions[task->Pcharacter][task->Pstate];
     PlFaceFrame *faces = action->face_frames;
     unsigned short slots[3] = { 3, 4, 5 };
     int i;
@@ -1006,8 +1006,8 @@ void pl_act_face_anim_step(Task *task)
         row = pl_act_get_face_row(task, i);
         step = &task->Pface_anim[i];
 
-        if (face_anim_started[task->Pjoypad][i]) {
-            face_anim_started[task->Pjoypad][i] = 0;
+        if (g_pl_act_face_anim_started[task->Pjoypad][i]) {
+            g_pl_act_face_anim_started[task->Pjoypad][i] = 0;
         } else {
             start = &task->Pface_anim[3 + i];
             pl_act_face_anim_advance(task, (faces + *step + row)->end_frame, step, start, row,
@@ -1018,7 +1018,7 @@ void pl_act_face_anim_step(Task *task)
 
 unsigned char pl_act_get_face_row(Task *task, int part)
 {
-    PlAct *action = &g_chr_actions[task->Pcharacter][task->Pstate];
+    PlAct *action = &g_pl_act_chr_actions[task->Pcharacter][task->Pstate];
 
     if (part == 0) {
         return 0;
@@ -1525,7 +1525,7 @@ int WATER_CK(Task *task)
     return 0;
 }
 
-int pl_act_charge_wpn(Task *task)
+int pl_act_charge_weapon(Task *task)
 {
 #if !defined(JAPAN_0) && !defined(JAPAN_1)
     if (g_stats.health <= 0) {
@@ -1535,11 +1535,11 @@ int pl_act_charge_wpn(Task *task)
 #endif
 
     if (task->Pcharacter == CHR_YAE) {
-        if (g_stats.weapon == WPN_SUB_1 || pl_interact_is_in_mermaid_state(task)) {
+        if (g_stats.weapon == WEAPON_SUB_1 || pl_interact_is_in_mermaid_state(task)) {
             task->Pcontrol->charge_frames = 0;
             return 0;
         }
-    } else if (g_stats.weapon != WPN_SUB_2 || g_save.has_charge[task->Pjoypad] == 0) {
+    } else if (g_stats.weapon != WEAPON_SUB_2 || g_save.has_charge[task->Pjoypad] == 0) {
         task->Pcontrol->charge_frames = 0;
         return 0;
     }
@@ -1557,7 +1557,7 @@ int pl_act_charge_wpn(Task *task)
         task->Pcontrol->charge_frames++;
         pl_act_start_sword_shield(task);
 
-        if ((task->Pcharacter != CHR_YAE || g_stats.weapon != WPN_MAIN)
+        if ((task->Pcharacter != CHR_YAE || g_stats.weapon != WEAPON_MAIN)
             && task->Pcontrol->charge_frames == 15) {
             PRINTF(("TAMEKIRA REQ\n"));
             SdSet2(0x24C);
@@ -1565,7 +1565,7 @@ int pl_act_charge_wpn(Task *task)
         }
 
         if (task->Pcontrol->charge_frames == 60 && task->Pcharacter == CHR_YAE
-            && g_stats.weapon == WPN_SUB_2) {
+            && g_stats.weapon == WEAPON_SUB_2) {
             atk_main_start(task, ATK_KIND_LOCK_ON);
         }
 
@@ -1591,12 +1591,12 @@ int pl_act_charge_wpn(Task *task)
 int pl_act_start_sword_shield(Task *task)
 {
     if (task->Pcharacter == CHR_YAE && task->Pcontrol->charge_frames == 20
-        && g_stats.weapon == WPN_MAIN && g_save.wpn_level[task->Pcharacter] > 0
+        && g_stats.weapon == WEAPON_MAIN && g_save.weapon_level[task->Pcharacter] > 0
         && (task->Pstate == PL_STATE_IDLE || task->Pstate == PL_STATE_LOW_HEALTH_IDLE)) {
-        if (g_save.wpn_level[task->Pcharacter] == 1) {
+        if (g_save.weapon_level[task->Pcharacter] == 1) {
             PRINTF(("SHIELD 1\n"));
             pl_act_set(task, PL_STATE_LEVEL_2_SWORD_SHIELD_START);
-        } else if (g_save.wpn_level[task->Pcharacter] == 2) {
+        } else if (g_save.weapon_level[task->Pcharacter] == 2) {
             PRINTF(("SHIELD 2\n"));
             pl_act_set(task, PL_STATE_LEVEL_3_SWORD_SHIELD_START);
         }

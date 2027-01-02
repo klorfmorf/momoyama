@@ -57,7 +57,7 @@ void pic_set_chain_flag(unsigned char *bits, int i);
 void pic_clear_chain_flag(unsigned char *bits, int i);
 int pic_test_chain_flag(unsigned char *bits, int i);
 
-extern FileReq g_ascii_req;
-extern FileReq g_sprite_req;
+extern FileReq g_pic_ascii_req;
+extern FileReq g_pic_sprite_req;
 
 #endif  // SYS_PIC_H

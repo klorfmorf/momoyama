@@ -31,7 +31,7 @@
 // clang-format off
 
 // <<<<< data >>>>>
-static Vec3f cam_path[4] = {
+Vec3f g_dogu_demo_cam_path[4] = {
     { -340.9f, -63.2f, -131.7f },
     { 6.2f, -33.1f, -222.6f },
     { 254.1f, 121.5f, 239.7f },
@@ -86,7 +86,7 @@ void dogu_demo_main(Task *task, ObjSolid *obj)
             (*dracam_set_steps)(work->cam, 60.0f);
             (*dracam_move_ipos)(work->cam, g_pl_1_sld->tx, g_pl_1_sld->ty, g_pl_1_sld->tz);
             (*dracam_set_steps)(work->cam, 5.0f);
-            (*dracam_move_pos_path)(work->cam, 2, cam_path, 1.0f, 120);
+            (*dracam_move_pos_path)(work->cam, 2, g_dogu_demo_cam_path, 1.0f, 120);
 
             (*flag_set_temp)(0);
             work->step++;
@@ -399,7 +399,7 @@ Task *dogu_demo_dogu_create(Task *parent)
     task->Eid = g_ene_mgr.next_id;
     g_ene_mgr.next_id++;
 
-    model->init_glist = g_stage_fog_dl;
+    model->init_glist = g_gfx_data_stage_fog_dl;
     model->sx = 0.1f;
     model->sy = 0.1f;
     model->sz = 0.1f;
